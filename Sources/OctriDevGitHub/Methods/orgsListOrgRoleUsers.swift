@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists organization members that are assigned to an organization role. For more information on organization
     /// roles, see "Using organization roles." To use this endpoint, you must be an administrator for the organization.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -19,7 +19,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListOrgRoleUsers(
+    static func orgsListOrgRoleUsers(
         config: ClientConfig,
         org: String,
         roleId: Int,
@@ -34,13 +34,14 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/organization-roles/",
                 sdkPathParameter("role_id", roleId),
-                "/users"
+                "/users",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListOrgRoleUsers", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListOrgRoleUsers", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

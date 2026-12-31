@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct OrgsCreateArtifactStorageRecordOptions: Codable {
+public extension OrgsMethods {
+    struct OrgsCreateArtifactStorageRecordOptions: Codable {
         public var org: String
         public var name: String
         public var digest: String
@@ -70,7 +70,7 @@ extension OrgsMethods {
     ///     attestation instead of this parameter.
     ///   - returnRecords: If true, the endpoint will return the created record in the
     ///     response body.
-    public static func orgsCreateArtifactStorageRecord(
+    static func orgsCreateArtifactStorageRecord(
         config: ClientConfig,
         options: OrgsCreateArtifactStorageRecordOptions,
         requestOptions: RequestOptions? = nil
@@ -149,28 +149,28 @@ struct OrgsCreateArtifactStorageRecordRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.digest, forKey: SdkCodingKey("digest"))
-        try keyedContainer.encode(self.registryUrl, forKey: SdkCodingKey("registry_url"))
-        try keyedContainer.encodeIfPresent(self.version, forKey: SdkCodingKey("version"))
-        try keyedContainer.encodeIfPresent(self.artifactUrl, forKey: SdkCodingKey("artifact_url"))
-        try keyedContainer.encodeIfPresent(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encodeIfPresent(self.repository, forKey: SdkCodingKey("repository"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.githubRepository, forKey: SdkCodingKey("github_repository"))
-        try keyedContainer.encodeIfPresent(self.returnRecords, forKey: SdkCodingKey("return_records"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(digest, forKey: SdkCodingKey("digest"))
+        try keyedContainer.encode(registryUrl, forKey: SdkCodingKey("registry_url"))
+        try keyedContainer.encodeIfPresent(version, forKey: SdkCodingKey("version"))
+        try keyedContainer.encodeIfPresent(artifactUrl, forKey: SdkCodingKey("artifact_url"))
+        try keyedContainer.encodeIfPresent(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encodeIfPresent(repository, forKey: SdkCodingKey("repository"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(githubRepository, forKey: SdkCodingKey("github_repository"))
+        try keyedContainer.encodeIfPresent(returnRecords, forKey: SdkCodingKey("return_records"))
     }
 
     init(options: OrgsMethods.OrgsCreateArtifactStorageRecordOptions) {
-        self.name = options.name
-        self.digest = options.digest
-        self.registryUrl = options.registryUrl
-        self.version = options.version
-        self.artifactUrl = options.artifactUrl
-        self.path = options.path
-        self.repository = options.repository
-        self.status = options.status
-        self.githubRepository = options.githubRepository
-        self.returnRecords = options.returnRecords
+        name = options.name
+        digest = options.digest
+        registryUrl = options.registryUrl
+        version = options.version
+        artifactUrl = options.artifactUrl
+        path = options.path
+        repository = options.repository
+        status = options.status
+        githubRepository = options.githubRepository
+        returnRecords = options.returnRecords
     }
 }

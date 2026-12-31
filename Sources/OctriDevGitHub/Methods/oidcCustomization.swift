@@ -9,7 +9,7 @@ import Foundation
 
 public enum OidcMethods {}
 
-extension OidcMethods {
+public extension OidcMethods {
     /// Lists the repository custom properties that are included in the OIDC token for repository actions in an
     /// enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this
     /// endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To
@@ -17,7 +17,7 @@ extension OidcMethods {
     ///
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
-    public static func oidcListOidcCustomPropertyInclusionsForEnterprise(
+    static func oidcListOidcCustomPropertyInclusionsForEnterprise(
         config: ClientConfig,
         enterprise: String,
         requestOptions: RequestOptions? = nil
@@ -27,7 +27,7 @@ extension OidcMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/actions/oidc/customization/properties/repo"
+                "/actions/oidc/customization/properties/repo",
             ].joined(),
             config: config,
             decoder: .json,
@@ -47,20 +47,21 @@ extension OidcMethods {
     ///   - enterprise: The slug version of the enterprise name.
     ///   - customPropertyName: The name of the custom property to include in the OIDC
     ///     token
-    public static func oidcCreateOidcCustomPropertyInclusionForEnterprise(
+    static func oidcCreateOidcCustomPropertyInclusionForEnterprise(
         config: ClientConfig,
         enterprise: String,
         customPropertyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OidcCustomPropertyInclusion {
-        let requestBody = OidcCreateOidcCustomPropertyInclusionForEnterpriseRequestBody(customPropertyName: customPropertyName)
+        let requestBody =
+            OidcCreateOidcCustomPropertyInclusionForEnterpriseRequestBody(customPropertyName: customPropertyName)
 
         let responseEnvelope: SdkResponse<OidcCustomPropertyInclusion> = try await sdkRequest(
             "POST",
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/actions/oidc/customization/properties/repo"
+                "/actions/oidc/customization/properties/repo",
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,7 +82,7 @@ extension OidcMethods {
     ///   - enterprise: The slug version of the enterprise name.
     ///   - customPropertyName: The name of the custom property to remove from OIDC
     ///     token inclusion
-    public static func oidcDeleteOidcCustomPropertyInclusionForEnterprise(
+    static func oidcDeleteOidcCustomPropertyInclusionForEnterprise(
         config: ClientConfig,
         enterprise: String,
         customPropertyName: String,
@@ -93,7 +94,7 @@ extension OidcMethods {
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
                 "/actions/oidc/customization/properties/repo/",
-                sdkPathParameter("custom_property_name", customPropertyName)
+                sdkPathParameter("custom_property_name", customPropertyName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -110,6 +111,6 @@ struct OidcCreateOidcCustomPropertyInclusionForEnterpriseRequestBody: Encodable 
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.customPropertyName, forKey: SdkCodingKey("custom_property_name"))
+        try keyedContainer.encode(customPropertyName, forKey: SdkCodingKey("custom_property_name"))
     }
 }

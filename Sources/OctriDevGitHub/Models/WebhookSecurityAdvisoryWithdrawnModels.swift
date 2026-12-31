@@ -16,15 +16,15 @@ public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesItem: Co
 
     public init(url: String) throws {
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -46,11 +46,11 @@ public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCwesItem: Codable 
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCwesItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCwesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cweId = try container.sdkDecodeRequired(.cweId)
-        self.name = try container.sdkDecodeRequired(.name)
+        cweId = try container.sdkDecodeRequired(.cweId)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -142,22 +142,22 @@ public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisory: Codable {
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisory {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cvss = try container.sdkDecodeRequired(.cvss)
-        self.cwes = try container.sdkDecodeRequired(.cwes)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.ghsaId = try container.sdkDecodeRequired(.ghsaId)
-        self.identifiers = try container.sdkDecodeRequired(.identifiers)
-        self.publishedAt = try container.sdkDecodeRequired(.publishedAt)
-        self.references = try container.sdkDecodeRequired(.references)
-        self.severity = try container.sdkDecodeRequired(.severity)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.vulnerabilities = try container.sdkDecodeRequired(.vulnerabilities)
-        self.withdrawnAt = try container.sdkDecodeRequired(.withdrawnAt)
-        self.cvssSeverities = try container.sdkDecodeIfPresent(.cvssSeverities)
+        cvss = try container.sdkDecodeRequired(.cvss)
+        cwes = try container.sdkDecodeRequired(.cwes)
+        description = try container.sdkDecodeRequired(.description)
+        ghsaId = try container.sdkDecodeRequired(.ghsaId)
+        identifiers = try container.sdkDecodeRequired(.identifiers)
+        publishedAt = try container.sdkDecodeRequired(.publishedAt)
+        references = try container.sdkDecodeRequired(.references)
+        severity = try container.sdkDecodeRequired(.severity)
+        summary = try container.sdkDecodeRequired(.summary)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        vulnerabilities = try container.sdkDecodeRequired(.vulnerabilities)
+        withdrawnAt = try container.sdkDecodeRequired(.withdrawnAt)
+        cvssSeverities = try container.sdkDecodeIfPresent(.cvssSeverities)
     }
 }
 
@@ -179,11 +179,11 @@ public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss: Codable {
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.score = try container.sdkDecodeRequired(.score)
-        self.vectorString = try container.sdkDecodeIfPresent(.vectorString)
+        score = try container.sdkDecodeRequired(.score)
+        vectorString = try container.sdkDecodeIfPresent(.vectorString)
     }
 }
 
@@ -201,10 +201,10 @@ public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesIte
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.identifier = try container.sdkDecodeRequired(.identifier)
+        identifier = try container.sdkDecodeRequired(.identifier)
     }
 }
 
@@ -226,11 +226,11 @@ public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesIte
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPackage {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPackage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ecosystem = try container.sdkDecodeRequired(.ecosystem)
-        self.name = try container.sdkDecodeRequired(.name)
+        ecosystem = try container.sdkDecodeRequired(.ecosystem)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -252,11 +252,11 @@ public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIdentifiersItem: C
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIdentifiersItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIdentifiersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -311,16 +311,16 @@ public struct WebhookSecurityAdvisoryWithdrawn: Codable {
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawn {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawn {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.securityAdvisory = try container.sdkDecodeRequired(.securityAdvisory)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        securityAdvisory = try container.sdkDecodeRequired(.securityAdvisory)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 
@@ -356,13 +356,13 @@ public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesIte
     }
 }
 
-extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.firstPatchedVersion = try container.sdkDecodeIfPresent(.firstPatchedVersion)
-        self.package = try container.sdkDecodeRequired(.package)
-        self.severity = try container.sdkDecodeRequired(.severity)
-        self.vulnerableVersionRange = try container.sdkDecodeRequired(.vulnerableVersionRange)
+        firstPatchedVersion = try container.sdkDecodeIfPresent(.firstPatchedVersion)
+        package = try container.sdkDecodeRequired(.package)
+        severity = try container.sdkDecodeRequired(.severity)
+        vulnerableVersionRange = try container.sdkDecodeRequired(.vulnerableVersionRange)
     }
 }
 

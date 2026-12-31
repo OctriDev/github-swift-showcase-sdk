@@ -9,7 +9,7 @@ import Foundation
 
 public enum PackagesMethods {}
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists packages in an organization readable by the user. OAuth app tokens and personal access tokens (classic)
     /// need the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
     /// Packages."
@@ -32,7 +32,7 @@ extension PackagesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func packagesListPackagesForOrganization(
+    static func packagesListPackagesForOrganization(
         config: ClientConfig,
         org: String,
         packageType: PackagesListPackagesForOrganizationPackageType,
@@ -54,7 +54,8 @@ extension PackagesMethods {
             decoder: .json,
             operationId: "packagesListPackagesForOrganization",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

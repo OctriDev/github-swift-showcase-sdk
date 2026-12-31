@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Get the GitHub-hosted runners limits for an organization.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetHostedRunnersLimitsForOrg(
+    static func actionsGetHostedRunnersLimitsForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetHostedRunnersMachineSpecsForOrg(
+    static func actionsGetHostedRunnersMachineSpecsForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -52,7 +52,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetHostedRunnersPlatformsForOrg(
+    static func actionsGetHostedRunnersPlatformsForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -74,7 +74,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - hostedRunnerId: Unique identifier of the GitHub-hosted runner.
-    public static func actionsGetHostedRunnerForOrg(
+    static func actionsGetHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         hostedRunnerId: Int,
@@ -86,7 +86,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/hosted-runners/",
-                sdkPathParameter("hosted_runner_id", hostedRunnerId)
+                sdkPathParameter("hosted_runner_id", hostedRunnerId),
             ].joined(),
             config: config,
             decoder: .json,

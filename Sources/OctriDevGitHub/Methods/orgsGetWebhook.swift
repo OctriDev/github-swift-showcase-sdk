@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Returns a webhook configured in an organization. To get only the webhook `config` properties, see "Get a webhook
     /// configuration for an organization. You must be an organization owner to use this endpoint. OAuth app tokens and
     /// personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func orgsGetWebhook(
+    static func orgsGetWebhook(
         config: ClientConfig,
         org: String,
         hookId: Int,

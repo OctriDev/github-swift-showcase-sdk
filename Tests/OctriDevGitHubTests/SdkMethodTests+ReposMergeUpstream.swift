@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposMergeUpstream")
         let actual = try await client.repos.mergeUpstream(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "main"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "main"
+        )
         try example.expect(actual)
     }
 }

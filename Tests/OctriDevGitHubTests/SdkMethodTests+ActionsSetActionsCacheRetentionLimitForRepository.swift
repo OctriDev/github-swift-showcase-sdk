@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testActionsSetActionsCacheRetentionLimitForRepository() async throws {
         let client = try mockClient()
         _ = try await client.actions.setActionsCacheRetentionLimitForRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    maxCacheRetentionDays: 80
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            maxCacheRetentionDays: 80
+        )
     }
 
     func testActionsSetActionsCacheRetentionLimitForRepository400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("actionsSetActionsCacheRetentionLimitForRepository", "400")
         await example.expectError(400) {
-        try await client.actions.setActionsCacheRetentionLimitForRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    maxCacheRetentionDays: 80
-                )
+            try await client.actions.setActionsCacheRetentionLimitForRepository(
+                owner: "octocat",
+                repo: "Hello-World",
+                maxCacheRetentionDays: 80
+            )
         }
     }
 }

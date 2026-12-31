@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetRunnerVersionDeprecationForRepo")
         let actual = try await client.actions.getRunnerVersionDeprecationForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    version: "2.300.0"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            version: "2.300.0"
+        )
         try example.expect(actual)
     }
 }

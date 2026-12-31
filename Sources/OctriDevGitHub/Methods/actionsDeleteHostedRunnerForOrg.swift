@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Deletes a GitHub-hosted runner for an organization.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - hostedRunnerId: Unique identifier of the GitHub-hosted runner.
-    public static func actionsDeleteHostedRunnerForOrg(
+    static func actionsDeleteHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         hostedRunnerId: Int,
@@ -25,7 +25,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/hosted-runners/",
-                sdkPathParameter("hosted_runner_id", hostedRunnerId)
+                sdkPathParameter("hosted_runner_id", hostedRunnerId),
             ].joined(),
             config: config,
             decoder: .json,

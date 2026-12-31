@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a specific workflow run attempt. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///   - attemptNumber: The attempt number of the workflow run.
     ///   - excludePullRequests: If `true` pull requests are omitted from the response
     ///     (empty array).
-    public static func actionsGetWorkflowRunAttempt(
+    static func actionsGetWorkflowRunAttempt(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,12 +40,13 @@ extension ActionsMethods {
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
                 "/attempts/",
-                sdkPathParameter("attempt_number", attemptNumber)
+                sdkPathParameter("attempt_number", attemptNumber),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("exclude_pull_requests", value: excludePullRequests),
-            ], decoder: .json, operationId: "actionsGetWorkflowRunAttempt", options: requestOptions)
+            ], decoder: .json, operationId: "actionsGetWorkflowRunAttempt", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

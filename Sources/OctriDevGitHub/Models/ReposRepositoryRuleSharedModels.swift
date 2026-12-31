@@ -36,7 +36,6 @@ public indirect enum RepositoryRule {
 }
 
 extension RepositoryRule: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -59,9 +58,15 @@ extension RepositoryRule: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromRepositoryRuleCreation(to: encoder) { return }
-        if try encodeBranchesFromRepositoryRuleCommitterEmailPattern(to: encoder) { return }
-        if try encodeBranchesFromRepositoryRuleMaxFileSize(to: encoder) { return }
+        if try encodeBranchesFromRepositoryRuleCreation(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromRepositoryRuleCommitterEmailPattern(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromRepositoryRuleMaxFileSize(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -75,44 +80,44 @@ extension RepositoryRule {
         from decoder: Decoder
     ) throws -> Self? {
         switch discriminator {
-        case "creation": return .repositoryRuleCreation(try RepositoryRuleCreation(from: decoder))
-        case "update": return .repositoryRuleUpdate(try RepositoryRuleUpdate(from: decoder))
-        case "deletion": return .repositoryRuleDeletion(try RepositoryRuleDeletion(from: decoder))
-        case "required_linear_history": return .repositoryRuleRequiredLinearHistory(
-            try RepositoryRuleRequiredLinearHistory(from: decoder)
-        )
-        case "merge_queue": return .repositoryRuleMergeQueue(try RepositoryRuleMergeQueue(from: decoder))
-        case "required_deployments": return .repositoryRuleRequiredDeployments(
-            try RepositoryRuleRequiredDeployments(from: decoder)
-        )
-        case "required_signatures": return .repositoryRuleRequiredSignatures(
-            try RepositoryRuleRequiredSignatures(from: decoder)
-        )
-        case "pull_request": return .repositoryRulePullRequest(try RepositoryRulePullRequest(from: decoder))
-        case "required_status_checks": return .repositoryRuleRequiredStatusChecks(
-            try RepositoryRuleRequiredStatusChecks(from: decoder)
-        )
-        case "non_fast_forward": return .repositoryRuleNonFastForward(try RepositoryRuleNonFastForward(from: decoder))
-        case "commit_message_pattern": return .repositoryRuleCommitMessagePattern(
-            try RepositoryRuleCommitMessagePattern(from: decoder)
-        )
+        case "creation": try .repositoryRuleCreation(RepositoryRuleCreation(from: decoder))
+        case "update": try .repositoryRuleUpdate(RepositoryRuleUpdate(from: decoder))
+        case "deletion": try .repositoryRuleDeletion(RepositoryRuleDeletion(from: decoder))
+        case "required_linear_history": try .repositoryRuleRequiredLinearHistory(
+                RepositoryRuleRequiredLinearHistory(from: decoder)
+            )
+        case "merge_queue": try .repositoryRuleMergeQueue(RepositoryRuleMergeQueue(from: decoder))
+        case "required_deployments": try .repositoryRuleRequiredDeployments(
+                RepositoryRuleRequiredDeployments(from: decoder)
+            )
+        case "required_signatures": try .repositoryRuleRequiredSignatures(
+                RepositoryRuleRequiredSignatures(from: decoder)
+            )
+        case "pull_request": try .repositoryRulePullRequest(RepositoryRulePullRequest(from: decoder))
+        case "required_status_checks": try .repositoryRuleRequiredStatusChecks(
+                RepositoryRuleRequiredStatusChecks(from: decoder)
+            )
+        case "non_fast_forward": try .repositoryRuleNonFastForward(RepositoryRuleNonFastForward(from: decoder))
+        case "commit_message_pattern": try .repositoryRuleCommitMessagePattern(
+                RepositoryRuleCommitMessagePattern(from: decoder)
+            )
         case "commit_author_email_pattern":
-        return .repositoryRuleCommitAuthorEmailPattern(try RepositoryRuleCommitAuthorEmailPattern(from: decoder))
-        case "committer_email_pattern": return .repositoryRuleCommitterEmailPattern(
-            try RepositoryRuleCommitterEmailPattern(from: decoder)
-        )
-        case "branch_name_pattern": return .repositoryRuleBranchNamePattern(
-            try RepositoryRuleBranchNamePattern(from: decoder)
-        )
-        case "tag_name_pattern": return .repositoryRuleTagNamePattern(try RepositoryRuleTagNamePattern(from: decoder))
-        case "workflows": return .repositoryRuleWorkflows(try RepositoryRuleWorkflows(from: decoder))
-        case "code_scanning": return .repositoryRuleCodeScanning(try RepositoryRuleCodeScanning(from: decoder))
-        case "code_quality": return .repositoryRuleCodeQuality(try RepositoryRuleCodeQuality(from: decoder))
-        case "code_coverage": return .repositoryRuleCodeCoverage(try RepositoryRuleCodeCoverage(from: decoder))
-        case "copilot_code_review": return .repositoryRuleCopilotCodeReview(
-            try RepositoryRuleCopilotCodeReview(from: decoder)
-        )
-        default: return nil
+            try .repositoryRuleCommitAuthorEmailPattern(RepositoryRuleCommitAuthorEmailPattern(from: decoder))
+        case "committer_email_pattern": try .repositoryRuleCommitterEmailPattern(
+                RepositoryRuleCommitterEmailPattern(from: decoder)
+            )
+        case "branch_name_pattern": try .repositoryRuleBranchNamePattern(
+                RepositoryRuleBranchNamePattern(from: decoder)
+            )
+        case "tag_name_pattern": try .repositoryRuleTagNamePattern(RepositoryRuleTagNamePattern(from: decoder))
+        case "workflows": try .repositoryRuleWorkflows(RepositoryRuleWorkflows(from: decoder))
+        case "code_scanning": try .repositoryRuleCodeScanning(RepositoryRuleCodeScanning(from: decoder))
+        case "code_quality": try .repositoryRuleCodeQuality(RepositoryRuleCodeQuality(from: decoder))
+        case "code_coverage": try .repositoryRuleCodeCoverage(RepositoryRuleCodeCoverage(from: decoder))
+        case "copilot_code_review": try .repositoryRuleCopilotCodeReview(
+                RepositoryRuleCopilotCodeReview(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -124,17 +129,17 @@ extension RepositoryRule {
     ) throws -> Self? {
         switch discriminator {
         case "license_compliance_scanning":
-        return .repositoryRuleLicenseComplianceScanning(try RepositoryRuleLicenseComplianceScanning(from: decoder))
-        case "file_path_restriction": return .repositoryRuleFilePathRestriction(
-            try RepositoryRuleFilePathRestriction(from: decoder)
-        )
-        case "max_file_path_length": return .repositoryRuleMaxFilePathLength(
-            try RepositoryRuleMaxFilePathLength(from: decoder)
-        )
+            try .repositoryRuleLicenseComplianceScanning(RepositoryRuleLicenseComplianceScanning(from: decoder))
+        case "file_path_restriction": try .repositoryRuleFilePathRestriction(
+                RepositoryRuleFilePathRestriction(from: decoder)
+            )
+        case "max_file_path_length": try .repositoryRuleMaxFilePathLength(
+                RepositoryRuleMaxFilePathLength(from: decoder)
+            )
         case "file_extension_restriction":
-        return .repositoryRuleFileExtensionRestriction(try RepositoryRuleFileExtensionRestriction(from: decoder))
-        case "max_file_size": return .repositoryRuleMaxFileSize(try RepositoryRuleMaxFileSize(from: decoder))
-        default: return nil
+            try .repositoryRuleFileExtensionRestriction(RepositoryRuleFileExtensionRestriction(from: decoder))
+        case "max_file_size": try .repositoryRuleMaxFileSize(RepositoryRuleMaxFileSize(from: decoder))
+        default: nil
         }
     }
 }
@@ -210,25 +215,25 @@ public struct RepositoryRuleBranchNamePatternParameters: Codable {
     }
 
     public init(
-        `operator`: RepositoryRuleBranchNamePatternParametersOperator,
+        operator: RepositoryRuleBranchNamePatternParametersOperator,
         pattern: String,
         name: String? = nil,
         negate: Bool? = nil
     ) {
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.pattern = pattern
         self.name = name
         self.negate = negate
     }
 }
 
-extension RepositoryRuleBranchNamePatternParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleBranchNamePatternParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`operator` = try container.sdkDecodeRequired(.`operator`)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.negate = try container.sdkDecodeIfPresent(.negate)
+        self.operator = try container.sdkDecodeRequired(.operator)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        name = try container.sdkDecodeIfPresent(.name)
+        negate = try container.sdkDecodeIfPresent(.negate)
     }
 }
 
@@ -250,11 +255,11 @@ public struct RepositoryRuleWorkflowsParameters: Codable {
     }
 }
 
-extension RepositoryRuleWorkflowsParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleWorkflowsParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflows = try container.sdkDecodeRequired(.workflows)
-        self.doNotEnforceOnCreate = try container.sdkDecodeIfPresent(.doNotEnforceOnCreate)
+        workflows = try container.sdkDecodeRequired(.workflows)
+        doNotEnforceOnCreate = try container.sdkDecodeIfPresent(.doNotEnforceOnCreate)
     }
 }
 
@@ -272,10 +277,10 @@ public struct RepositoryRuleUpdateParameters: Codable {
     }
 }
 
-extension RepositoryRuleUpdateParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleUpdateParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.updateAllowsFetchAndMerge = try container.sdkDecodeRequired(.updateAllowsFetchAndMerge)
+        updateAllowsFetchAndMerge = try container.sdkDecodeRequired(.updateAllowsFetchAndMerge)
     }
 }
 
@@ -297,16 +302,16 @@ public struct RepositoryRuleCommitMessagePattern: Codable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCommitMessagePatternType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleCommitMessagePatternType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleCommitMessagePattern {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCommitMessagePattern {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCommitMessagePatternType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleCommitMessagePatternType.allCases.map(\.rawValue))
     }
 }
 
@@ -321,15 +326,15 @@ public struct RepositoryRuleRequiredSignatures: Codable {
 
     public init(type: RepositoryRuleRequiredSignaturesType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredSignaturesType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredSignaturesType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleRequiredSignatures {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleRequiredSignatures {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredSignaturesType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RepositoryRuleRequiredSignaturesType.allCases.map(\.rawValue))
     }
 }
 
@@ -350,16 +355,16 @@ public struct RepositoryRuleCodeCoverage: Codable {
     public init(type: RepositoryRuleCodeCoverageType, parameters: RepositoryRuleCodeCoverageParameters? = nil) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeCoverageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeCoverageType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleCodeCoverage {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCodeCoverage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeCoverageType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleCodeCoverageType.allCases.map(\.rawValue))
     }
 }
 
@@ -382,16 +387,16 @@ public struct RepositoryRuleMaxFilePathLength: Codable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleMaxFilePathLengthType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleMaxFilePathLengthType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleMaxFilePathLength {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleMaxFilePathLength {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleMaxFilePathLengthType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleMaxFilePathLengthType.allCases.map(\.rawValue))
     }
 }
 
@@ -414,25 +419,25 @@ public struct RepositoryRuleCommitAuthorEmailPatternParameters: Codable {
     }
 
     public init(
-        `operator`: RepositoryRuleCommitAuthorEmailPatternParametersOperator,
+        operator: RepositoryRuleCommitAuthorEmailPatternParametersOperator,
         pattern: String,
         name: String? = nil,
         negate: Bool? = nil
     ) {
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.pattern = pattern
         self.name = name
         self.negate = negate
     }
 }
 
-extension RepositoryRuleCommitAuthorEmailPatternParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCommitAuthorEmailPatternParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`operator` = try container.sdkDecodeRequired(.`operator`)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.negate = try container.sdkDecodeIfPresent(.negate)
+        self.operator = try container.sdkDecodeRequired(.operator)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        name = try container.sdkDecodeIfPresent(.name)
+        negate = try container.sdkDecodeIfPresent(.negate)
     }
 }
 
@@ -464,12 +469,12 @@ public struct RepositoryRuleParamsCodeScanningTool: Codable {
     }
 }
 
-extension RepositoryRuleParamsCodeScanningTool {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleParamsCodeScanningTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alertsThreshold = try container.sdkDecodeRequired(.alertsThreshold)
-        self.securityAlertsThreshold = try container.sdkDecodeRequired(.securityAlertsThreshold)
-        self.tool = try container.sdkDecodeRequired(.tool)
+        alertsThreshold = try container.sdkDecodeRequired(.alertsThreshold)
+        securityAlertsThreshold = try container.sdkDecodeRequired(.securityAlertsThreshold)
+        tool = try container.sdkDecodeRequired(.tool)
     }
 }
 
@@ -487,10 +492,10 @@ public struct RepositoryRuleFileExtensionRestrictionParameters: Codable {
     }
 }
 
-extension RepositoryRuleFileExtensionRestrictionParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleFileExtensionRestrictionParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.restrictedFileExtensions = try container.sdkDecodeRequired(.restrictedFileExtensions)
+        restrictedFileExtensions = try container.sdkDecodeRequired(.restrictedFileExtensions)
     }
 }
 
@@ -509,16 +514,16 @@ public struct RepositoryRulePullRequest: Codable {
     public init(type: RepositoryRulePullRequestType, parameters: RepositoryRulePullRequestParameters? = nil) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRulePullRequestType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRulePullRequestType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRulePullRequest {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulePullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRulePullRequestType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRulePullRequestType.allCases.map(\.rawValue))
     }
 }
 
@@ -540,16 +545,16 @@ public struct RepositoryRuleTagNamePattern: Codable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleTagNamePatternType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleTagNamePatternType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleTagNamePattern {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleTagNamePattern {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleTagNamePatternType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleTagNamePatternType.allCases.map(\.rawValue))
     }
 }
 
@@ -571,10 +576,10 @@ public struct RepositoryRuleParamsActor: Codable {
     }
 }
 
-extension RepositoryRuleParamsActor {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleParamsActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
     }
 }

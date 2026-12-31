@@ -199,60 +199,60 @@ extension IssuesUpdateResponse {
     }
 }
 
-extension IssuesUpdateResponse {
+public extension IssuesUpdateResponse {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.id),
-            nodeId: try container.sdkDecodeRequired(.nodeId),
-            url: try container.sdkDecodeRequired(.url),
-            repositoryUrl: try container.sdkDecodeRequired(.repositoryUrl),
-            labelsUrl: try container.sdkDecodeRequired(.labelsUrl),
-            commentsUrl: try container.sdkDecodeRequired(.commentsUrl),
-            eventsUrl: try container.sdkDecodeRequired(.eventsUrl),
-            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
-            number: try container.sdkDecodeRequired(.number),
-            state: try container.sdkDecodeRequired(.state),
-            title: try container.sdkDecodeRequired(.title),
-            user: try container.sdkDecodeIfPresent(.user),
-            labels: try container.sdkDecodeRequired(.labels),
-            assignee: try container.sdkDecodeIfPresent(.assignee),
-            milestone: try container.sdkDecodeIfPresent(.milestone),
-            locked: try container.sdkDecodeRequired(.locked),
-            comments: try container.sdkDecodeRequired(.comments),
-            closedAt: try container.sdkDecodeIfPresent(.closedAt),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            updatedAt: try container.sdkDecodeRequired(.updatedAt)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.id),
+            nodeId: container.sdkDecodeRequired(.nodeId),
+            url: container.sdkDecodeRequired(.url),
+            repositoryUrl: container.sdkDecodeRequired(.repositoryUrl),
+            labelsUrl: container.sdkDecodeRequired(.labelsUrl),
+            commentsUrl: container.sdkDecodeRequired(.commentsUrl),
+            eventsUrl: container.sdkDecodeRequired(.eventsUrl),
+            htmlUrl: container.sdkDecodeRequired(.htmlUrl),
+            number: container.sdkDecodeRequired(.number),
+            state: container.sdkDecodeRequired(.state),
+            title: container.sdkDecodeRequired(.title),
+            user: container.sdkDecodeIfPresent(.user),
+            labels: container.sdkDecodeRequired(.labels),
+            assignee: container.sdkDecodeIfPresent(.assignee),
+            milestone: container.sdkDecodeIfPresent(.milestone),
+            locked: container.sdkDecodeRequired(.locked),
+            comments: container.sdkDecodeRequired(.comments),
+            closedAt: container.sdkDecodeIfPresent(.closedAt),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            updatedAt: container.sdkDecodeRequired(.updatedAt)
         )
-        self.stateReason = try container.sdkDecodeIfPresent(.stateReason)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
-        self.pullRequest = try container.sdkDecodeIfPresent(.pullRequest)
-        self.draft = try container.sdkDecodeIfPresent(.draft)
-        self.closedBy = try container.sdkDecodeIfPresent(.closedBy)
-        self.bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
-        self.bodyText = try container.sdkDecodeIfPresent(.bodyText)
-        self.timelineUrl = try container.sdkDecodeIfPresent(.timelineUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.authorAssociation = try container.sdkDecodeIfPresent(.authorAssociation)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
-        self.subIssuesSummary = try container.sdkDecodeIfPresent(.subIssuesSummary)
-        self.parentIssueUrl = try container.sdkDecodeIfPresent(.parentIssueUrl)
-        self.pinnedComment = try container.sdkDecodeIfPresent(.pinnedComment)
-        self.issueDependenciesSummary = try container.sdkDecodeIfPresent(.issueDependenciesSummary)
-        self.issueFieldValues = try container.sdkDecodeIfPresent(.issueFieldValues)
-        self.suggestions = try container.sdkDecodeIfPresent(.suggestions)
+        stateReason = try container.sdkDecodeIfPresent(.stateReason)
+        body = try container.sdkDecodeIfPresent(.body)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
+        pullRequest = try container.sdkDecodeIfPresent(.pullRequest)
+        draft = try container.sdkDecodeIfPresent(.draft)
+        closedBy = try container.sdkDecodeIfPresent(.closedBy)
+        bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
+        bodyText = try container.sdkDecodeIfPresent(.bodyText)
+        timelineUrl = try container.sdkDecodeIfPresent(.timelineUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        authorAssociation = try container.sdkDecodeIfPresent(.authorAssociation)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
+        subIssuesSummary = try container.sdkDecodeIfPresent(.subIssuesSummary)
+        parentIssueUrl = try container.sdkDecodeIfPresent(.parentIssueUrl)
+        pinnedComment = try container.sdkDecodeIfPresent(.pinnedComment)
+        issueDependenciesSummary = try container.sdkDecodeIfPresent(.issueDependenciesSummary)
+        issueFieldValues = try container.sdkDecodeIfPresent(.issueFieldValues)
+        suggestions = try container.sdkDecodeIfPresent(.suggestions)
         try sdkValidateConstraints()
     }
 }
 
-extension IssuesUpdateResponse {
+public extension IssuesUpdateResponse {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         id: Int,
         nodeId: String,
         url: String,
@@ -344,20 +344,20 @@ extension IssuesUpdateResponse {
 
 extension IssuesUpdateResponse {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
-            try sdkValidateUri("comments_url", self.commentsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-        if let value = self.closedAt {
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("repository_url", repositoryUrl)
+        try sdkValidateUri("comments_url", commentsUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.timelineUrl {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = timelineUrl {
             try sdkValidateUri("timeline_url", value)
         }
-        if let value = self.parentIssueUrl {
+        if let value = parentIssueUrl {
             try sdkValidateUri("parent_issue_url", value)
         }
     }
@@ -369,7 +369,6 @@ public indirect enum IssuesCreateRequestBodyTitle {
 }
 
 extension IssuesCreateRequestBodyTitle: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -421,10 +420,10 @@ public struct IssuesSetLabelsRequestBodyWithObjectListLabelsLabelsItem: Codable 
     }
 }
 
-extension IssuesSetLabelsRequestBodyWithObjectListLabelsLabelsItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesSetLabelsRequestBodyWithObjectListLabelsLabelsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -463,14 +462,14 @@ public struct IssuesUpdateRequestBodyIssueFieldValuesItem: Codable {
     }
 }
 
-extension IssuesUpdateRequestBodyIssueFieldValuesItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesUpdateRequestBodyIssueFieldValuesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fieldId = try container.sdkDecodeRequired(.fieldId)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
+        fieldId = try container.sdkDecodeRequired(.fieldId)
+        value = try container.sdkDecodeRequired(.value)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
     }
 }
 
@@ -497,10 +496,10 @@ public struct IssuesSetLabelsRequestBodyObjectListItem: Codable {
     }
 }
 
-extension IssuesSetLabelsRequestBodyObjectListItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesSetLabelsRequestBodyObjectListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -510,7 +509,6 @@ public indirect enum IssuesUpdateRequestBodyMilestone {
 }
 
 extension IssuesUpdateRequestBodyMilestone: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -584,15 +582,15 @@ public struct IssuesUpdateResponseSuggestionsTypeItem: Codable {
     }
 }
 
-extension IssuesUpdateResponseSuggestionsTypeItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesUpdateResponseSuggestionsTypeItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
-        self.ignored = try container.sdkDecodeIfPresent(.ignored)
-        self.ignoredReason = try container.sdkDecodeIfPresent(.ignoredReason)
+        value = try container.sdkDecodeIfPresent(.value)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
+        ignored = try container.sdkDecodeIfPresent(.ignored)
+        ignoredReason = try container.sdkDecodeIfPresent(.ignoredReason)
     }
 }
 

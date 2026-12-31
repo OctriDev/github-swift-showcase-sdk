@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application
     /// with an OAuth authorization.
     ///
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///   - clientId: The client ID of the GitHub app.
     ///   - accessToken: The OAuth access token used to authenticate to the GitHub
     ///     API.
-    public static func appsDeleteToken(
+    static func appsDeleteToken(
         config: ClientConfig,
         clientId: String,
         accessToken: String,
@@ -42,6 +42,6 @@ struct AppsDeleteTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.accessToken, forKey: SdkCodingKey("access_token"))
+        try keyedContainer.encode(accessToken, forKey: SdkCodingKey("access_token"))
     }
 }

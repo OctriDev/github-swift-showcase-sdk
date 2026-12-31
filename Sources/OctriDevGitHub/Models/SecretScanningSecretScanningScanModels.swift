@@ -40,17 +40,17 @@ public struct SecretScanningScan: Codable {
     }
 }
 
-extension SecretScanningScan {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningScan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        if let value = self.completedAt {
+        type = try container.sdkDecodeIfPresent(.type)
+        status = try container.sdkDecodeIfPresent(.status)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }
@@ -93,14 +93,14 @@ public struct SecretScanningScanHistory: Codable, SdkResource {
     }
 }
 
-extension SecretScanningScanHistory {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningScanHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.incrementalScans = try container.sdkDecodeIfPresent(.incrementalScans)
-        self.patternUpdateScans = try container.sdkDecodeIfPresent(.patternUpdateScans)
-        self.backfillScans = try container.sdkDecodeIfPresent(.backfillScans)
-        self.customPatternBackfillScans = try container.sdkDecodeIfPresent(.customPatternBackfillScans)
-        self.genericSecretsBackfillScans = try container.sdkDecodeIfPresent(.genericSecretsBackfillScans)
+        incrementalScans = try container.sdkDecodeIfPresent(.incrementalScans)
+        patternUpdateScans = try container.sdkDecodeIfPresent(.patternUpdateScans)
+        backfillScans = try container.sdkDecodeIfPresent(.backfillScans)
+        customPatternBackfillScans = try container.sdkDecodeIfPresent(.customPatternBackfillScans)
+        genericSecretsBackfillScans = try container.sdkDecodeIfPresent(.genericSecretsBackfillScans)
     }
 }
 
@@ -154,19 +154,19 @@ public struct SecretScanningScanHistoryCustomPatternBackfillScansItem: Codable {
     }
 }
 
-extension SecretScanningScanHistoryCustomPatternBackfillScansItem {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningScanHistoryCustomPatternBackfillScansItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.patternName = try container.sdkDecodeIfPresent(.patternName)
-        self.patternScope = try container.sdkDecodeIfPresent(.patternScope)
-        if let value = self.completedAt {
+        type = try container.sdkDecodeIfPresent(.type)
+        status = try container.sdkDecodeIfPresent(.status)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        patternName = try container.sdkDecodeIfPresent(.patternName)
+        patternScope = try container.sdkDecodeIfPresent(.patternScope)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }

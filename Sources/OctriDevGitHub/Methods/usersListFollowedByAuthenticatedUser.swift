@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the people who the authenticated user follows.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListFollowedByAuthenticatedUser(
+    static func usersListFollowedByAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -32,7 +32,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListFollowedByAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -41,7 +42,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersCheckPersonIsFollowedByAuthenticated(
+    static func usersCheckPersonIsFollowedByAuthenticated(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil
@@ -64,7 +65,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersFollow(
+    static func usersFollow(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil
@@ -80,7 +81,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data

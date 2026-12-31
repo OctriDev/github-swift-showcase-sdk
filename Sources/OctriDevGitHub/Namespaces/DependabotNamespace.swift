@@ -13,33 +13,38 @@ public class DependabotNamespace {
         self.config = config
     }
 
-/// Lists Dependabot alerts for repositories that are owned by the specified enterprise. The authenticated user must be
-/// a member of the enterprise to use this endpoint. Alerts are only returned for organizations in the enterprise for
-/// which you are an organization owner or a security manager. For more information about security managers, see
-/// "Managing security managers in your organization." OAuth app tokens and personal access tokens (classic) need the
-/// `repo` or `security_events` scope to use this endpoint.
+    /// Lists Dependabot alerts for repositories that are owned by the specified enterprise. The authenticated user must
+    /// be
+    /// a member of the enterprise to use this endpoint. Alerts are only returned for organizations in the enterprise
+    /// for
+    /// which you are an organization owner or a security manager. For more information about security managers, see
+    /// "Managing security managers in your organization." OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `repo` or `security_events` scope to use this endpoint.
     public func listAlertsForEnterprise(
         options: DependabotMethods.DependabotListAlertsForEnterpriseOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DependabotAlertWithRepository] {
-        return try await DependabotMethods.dependabotListAlertsForEnterprise(
+        try await DependabotMethods.dependabotListAlertsForEnterprise(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
-/// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. > [!NOTE] >
-/// The "Enterprise administration" fine-grained permission is not available to callers. To use this API, you must use
-/// an OAuth app token or a personal access token (classic).
+    /// Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
+    /// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
+    /// [!NOTE] >
+    /// The "Enterprise administration" fine-grained permission is not available to callers. To use this API, you must
+    /// use
+    /// an OAuth app token or a personal access token (classic).
     public func repositoryAccessForEnterprise(
         enterprise: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotRepositoryAccessDetails {
-        return try await DependabotMethods.dependabotRepositoryAccessForEnterprise(
+        try await DependabotMethods.dependabotRepositoryAccessForEnterprise(
             config: config,
             enterprise: enterprise,
             page: page,
@@ -48,11 +53,13 @@ public class DependabotNamespace {
         )
     }
 
-/// Updates repositories according to the list of repositories that enterprise admins have given Dependabot access to
-/// when they've updated dependencies across organizations in the enterprise. The authenticated user must be an
-/// enterprise owner to use this endpoint. **Example request body:** ```json { "repository_ids_to_add": [123, 456],
-/// "repository_ids_to_remove": [789] } ``` > [!NOTE] > The "Enterprise administration" fine-grained permission is not
-/// available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
+    /// Updates repositories according to the list of repositories that enterprise admins have given Dependabot access
+    /// to
+    /// when they've updated dependencies across organizations in the enterprise. The authenticated user must be an
+    /// enterprise owner to use this endpoint. **Example request body:** ```json { "repository_ids_to_add": [123, 456],
+    /// "repository_ids_to_remove": [789] } ``` > [!NOTE] > The "Enterprise administration" fine-grained permission is
+    /// not
+    /// available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
     @discardableResult
     public func updateRepositoryAccessForEnterprise(
         enterprise: String,
@@ -60,7 +67,7 @@ public class DependabotNamespace {
         repositoryIdsToRemove: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotUpdateRepositoryAccessForEnterprise(
+        try await DependabotMethods.dependabotUpdateRepositoryAccessForEnterprise(
             config: config,
             enterprise: enterprise,
             repositoryIdsToAdd: repositoryIdsToAdd,
@@ -69,19 +76,24 @@ public class DependabotNamespace {
         )
     }
 
-/// Sets the default level of repository access Dependabot will have while performing an update across organizations in
-/// the enterprise. Available values are: - 'public' - Dependabot will only have access to public repositories, unless
-/// access is explicitly granted to non-public repositories. - 'internal' - Dependabot will only have access to public
-/// and internal repositories, unless access is explicitly granted to private repositories. The authenticated user must
-/// be an enterprise owner to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission is
-/// not available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
+    /// Sets the default level of repository access Dependabot will have while performing an update across organizations
+    /// in
+    /// the enterprise. Available values are: - 'public' - Dependabot will only have access to public repositories,
+    /// unless
+    /// access is explicitly granted to non-public repositories. - 'internal' - Dependabot will only have access to
+    /// public
+    /// and internal repositories, unless access is explicitly granted to private repositories. The authenticated user
+    /// must
+    /// be an enterprise owner to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission
+    /// is
+    /// not available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
     @discardableResult
     public func setRepositoryAccessDefaultLevelForEnterprise(
         enterprise: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+        try await DependabotMethods.dependabotSetRepositoryAccessDefaultLevelForEnterprise(
             config: config,
             enterprise: enterprise,
             defaultLevel: defaultLevel,
@@ -89,31 +101,33 @@ public class DependabotNamespace {
         )
     }
 
-/// Lists Dependabot alerts for an organization. The authenticated user must be an owner or security manager for the
-/// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
-/// scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the
-/// `public_repo` scope instead.
+    /// Lists Dependabot alerts for an organization. The authenticated user must be an owner or security manager for the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events`
+    /// scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the
+    /// `public_repo` scope instead.
     public func listAlertsForOrg(
         options: DependabotMethods.DependabotListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DependabotAlertWithRepository] {
-        return try await DependabotMethods.dependabotListAlertsForOrg(
+        try await DependabotMethods.dependabotListAlertsForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. > [!NOTE] >
-/// This operation supports both server-to-server and user-to-server access. Unauthorized users will not see the
-/// existence of this endpoint.
+    /// Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. >
+    /// [!NOTE] >
+    /// This operation supports both server-to-server and user-to-server access. Unauthorized users will not see the
+    /// existence of this endpoint.
     public func repositoryAccessForOrg(
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotRepositoryAccessDetails {
-        return try await DependabotMethods.dependabotRepositoryAccessForOrg(
+        try await DependabotMethods.dependabotRepositoryAccessForOrg(
             config: config,
             org: org,
             page: page,
@@ -122,11 +136,13 @@ public class DependabotNamespace {
         )
     }
 
-/// Updates repositories according to the list of repositories that organization admins have given Dependabot access to
-/// when they've updated dependencies. > [!NOTE] > This operation supports both server-to-server and user-to-server
-/// access. Unauthorized users will not see the existence of this endpoint. OAuth app tokens and personal access tokens
-/// (classic) need the `write:org` scope to use this endpoint. **Example request body:** ```json {
-/// "repository_ids_to_add": [123, 456], "repository_ids_to_remove": [789] } ```
+    /// Updates repositories according to the list of repositories that organization admins have given Dependabot access
+    /// to
+    /// when they've updated dependencies. > [!NOTE] > This operation supports both server-to-server and user-to-server
+    /// access. Unauthorized users will not see the existence of this endpoint. OAuth app tokens and personal access
+    /// tokens
+    /// (classic) need the `write:org` scope to use this endpoint. **Example request body:** ```json {
+    /// "repository_ids_to_add": [123, 456], "repository_ids_to_remove": [789] } ```
     @discardableResult
     public func updateRepositoryAccessForOrg(
         org: String,
@@ -134,7 +150,7 @@ public class DependabotNamespace {
         repositoryIdsToRemove: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotUpdateRepositoryAccessForOrg(
+        try await DependabotMethods.dependabotUpdateRepositoryAccessForOrg(
             config: config,
             org: org,
             repositoryIdsToAdd: repositoryIdsToAdd,
@@ -143,19 +159,21 @@ public class DependabotNamespace {
         )
     }
 
-/// Sets the default level of repository access Dependabot will have while performing an update. Available values are: -
-/// 'public' - Dependabot will only have access to public repositories, unless access is explicitly granted to
-/// non-public repositories. - 'internal' - Dependabot will only have access to public and internal repositories, unless
-/// access is explicitly granted to private repositories. Unauthorized users will not see the existence of this
-/// endpoint. This operation supports both server-to-server and user-to-server access. OAuth app tokens and personal
-/// access tokens (classic) need the `write:org` scope to use this endpoint.
+    /// Sets the default level of repository access Dependabot will have while performing an update. Available values
+    /// are: -
+    /// 'public' - Dependabot will only have access to public repositories, unless access is explicitly granted to
+    /// non-public repositories. - 'internal' - Dependabot will only have access to public and internal repositories,
+    /// unless
+    /// access is explicitly granted to private repositories. Unauthorized users will not see the existence of this
+    /// endpoint. This operation supports both server-to-server and user-to-server access. OAuth app tokens and personal
+    /// access tokens (classic) need the `write:org` scope to use this endpoint.
     @discardableResult
     public func setRepositoryAccessDefaultLevel(
         org: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotSetRepositoryAccessDefaultLevel(
+        try await DependabotMethods.dependabotSetRepositoryAccessDefaultLevel(
             config: config,
             org: org,
             defaultLevel: defaultLevel,
@@ -164,16 +182,16 @@ public class DependabotNamespace {
     }
 }
 
-extension DependabotNamespace {
-/// Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
-/// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listOrgSecrets(
+public extension DependabotNamespace {
+    /// Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
+    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    func listOrgSecrets(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotListOrgSecretsResponse {
-        return try await DependabotMethods.dependabotListOrgSecrets(
+        try await DependabotMethods.dependabotListOrgSecrets(
             config: config,
             org: org,
             perPage: perPage,
@@ -182,28 +200,29 @@ extension DependabotNamespace {
         )
     }
 
-/// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-/// update secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-/// endpoint.
-    public func getOrgPublicKey(
+    /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
+    /// update secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+    /// endpoint.
+    func getOrgPublicKey(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotPublicKey {
-        return try await DependabotMethods.dependabotGetOrgPublicKey(
+        try await DependabotMethods.dependabotGetOrgPublicKey(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Gets a single organization secret without revealing its encrypted value. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:org` scope to use this endpoint.
-    public func getOrgSecret(
+    /// Gets a single organization secret without revealing its encrypted value. OAuth app tokens and personal access
+    /// tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
+    func getOrgSecret(
         org: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDependabotSecret {
-        return try await DependabotMethods.dependabotGetOrgSecret(
+        try await DependabotMethods.dependabotGetOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -211,11 +230,13 @@ extension DependabotNamespace {
         )
     }
 
-/// Creates or updates an organization secret with an encrypted value. Encrypt your secret using
-/// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "Encrypting
-/// secrets for the REST API." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
-/// this endpoint.
-    public func createOrUpdateOrgSecret(
+    /// Creates or updates an organization secret with an encrypted value. Encrypt your secret using
+    /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
+    /// "Encrypting
+    /// secrets for the REST API." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+    /// use
+    /// this endpoint.
+    func createOrUpdateOrgSecret(
         org: String,
         secretName: String,
         visibility: DependabotCreateOrUpdateOrgSecretRequestBodyVisibility,
@@ -224,7 +245,7 @@ extension DependabotNamespace {
         selectedRepositoryIds: [DependabotCreateOrUpdateOrgSecretRequestBodySelectedRepositoryIdsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await DependabotMethods.dependabotCreateOrUpdateOrgSecret(
+        try await DependabotMethods.dependabotCreateOrUpdateOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -236,15 +257,15 @@ extension DependabotNamespace {
         )
     }
 
-/// Deletes a secret in an organization using the secret name. OAuth app tokens and personal access tokens (classic)
-/// need the `admin:org` scope to use this endpoint.
+    /// Deletes a secret in an organization using the secret name. OAuth app tokens and personal access tokens (classic)
+    /// need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func deleteOrgSecret(
+    func deleteOrgSecret(
         org: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotDeleteOrgSecret(
+        try await DependabotMethods.dependabotDeleteOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -252,16 +273,17 @@ extension DependabotNamespace {
         )
     }
 
-/// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-/// `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listSelectedReposForOrgSecret(
+    /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
+    /// `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+    /// endpoint.
+    func listSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotListSelectedReposForOrgSecretResponse {
-        return try await DependabotMethods.dependabotListSelectedReposForOrgSecret(
+        try await DependabotMethods.dependabotListSelectedReposForOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -271,17 +293,18 @@ extension DependabotNamespace {
         )
     }
 
-/// Replaces all repositories for an organization secret when the `visibility` for repository access is set to
-/// `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens and personal
-/// access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Replaces all repositories for an organization secret when the `visibility` for repository access is set to
+    /// `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens and
+    /// personal
+    /// access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setSelectedReposForOrgSecret(
+    func setSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotSetSelectedReposForOrgSecret(
+        try await DependabotMethods.dependabotSetSelectedReposForOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -290,21 +313,21 @@ extension DependabotNamespace {
         )
     }
 
-/// Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
-/// repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
-/// `admin:org` scope.
+    /// Adds a repository to an organization secret's selected repository list. Use this operation when the secret's
+    /// repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:org` scope.
     ///
     /// Adds a repository to an organization secret when the `visibility` for repository access is set to `selected`.
     /// The visibility is set when you Create or update an organization secret. OAuth app tokens and personal access
     /// tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func addSelectedRepoToOrgSecret(
+    func addSelectedRepoToOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotAddSelectedRepoToOrgSecret(
+        try await DependabotMethods.dependabotAddSelectedRepoToOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -314,22 +337,23 @@ extension DependabotNamespace {
     }
 }
 
-extension DependabotNamespace {
-/// Removes a repository from an organization secret's selected repository list. Use this operation when the secret's
-/// repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
-/// `admin:org` scope.
+public extension DependabotNamespace {
+    /// Removes a repository from an organization secret's selected repository list. Use this operation when the
+    /// secret's
+    /// repository `visibility` is set to `selected`; OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:org` scope.
     ///
     /// Removes a repository from an organization secret when the `visibility` for repository access is set to
     /// `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens and
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func removeSelectedRepoFromOrgSecret(
+    func removeSelectedRepoFromOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotRemoveSelectedRepoFromOrgSecret(
+        try await DependabotMethods.dependabotRemoveSelectedRepoFromOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -338,31 +362,33 @@ extension DependabotNamespace {
         )
     }
 
-/// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint. If this
-/// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
-    public func listAlertsForRepo(
+    /// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint. If
+    /// this
+    /// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+    func listAlertsForRepo(
         options: DependabotMethods.DependabotListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DependabotAlert] {
-        return try await DependabotMethods.dependabotListAlertsForRepo(
+        try await DependabotMethods.dependabotListAlertsForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a Dependabot alert from a repository by its alert number. Use the `alert_number` value returned by the
-/// repository's Dependabot alerts listing, and provide a token with the required scope for the repository's visibility.
+    /// Retrieves a Dependabot alert from a repository by its alert number. Use the `alert_number` value returned by the
+    /// repository's Dependabot alerts listing, and provide a token with the required scope for the repository's
+    /// visibility.
     ///
     /// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint. If
     /// this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
-    public func getAlert(
+    func getAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotAlert {
-        return try await DependabotMethods.dependabotGetAlert(
+        try await DependabotMethods.dependabotGetAlert(
             config: config,
             owner: owner,
             repo: repo,
@@ -371,37 +397,41 @@ extension DependabotNamespace {
         )
     }
 
-/// Updates a Dependabot alert in a repository, changing its state, dismissal details, assignees, or agent assignment.
-/// Provide `state` or `assignees` at minimum; when dismissing an alert, include `dismissed_reason`, and use `assignees`
-/// to replace or clear the existing assignments. The authenticated user needs access to repository security alerts, and
-/// OAuth app tokens or classic personal access tokens need the `security_events` scope, or `public_repo` for public
-/// repositories.
+    /// Updates a Dependabot alert in a repository, changing its state, dismissal details, assignees, or agent
+    /// assignment.
+    /// Provide `state` or `assignees` at minimum; when dismissing an alert, include `dismissed_reason`, and use
+    /// `assignees`
+    /// to replace or clear the existing assignments. The authenticated user needs access to repository security alerts,
+    /// and
+    /// OAuth app tokens or classic personal access tokens need the `security_events` scope, or `public_repo` for public
+    /// repositories.
     ///
     /// The authenticated user must have access to security alerts for the repository to use this endpoint. For more
     /// information, see "Granting access to security alerts." OAuth app tokens and personal access tokens (classic)
     /// need the `security_events` scope to use this endpoint. If this endpoint is only used with public repositories,
     /// the token can use the `public_repo` scope instead.
-    public func updateAlert(
+    func updateAlert(
         options: DependabotMethods.DependabotUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotAlert {
-        return try await DependabotMethods.dependabotUpdateAlert(
+        try await DependabotMethods.dependabotUpdateAlert(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists all secrets available in a repository without revealing their encrypted values. OAuth app tokens and personal
-/// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func listRepoSecrets(
+    /// Lists all secrets available in a repository without revealing their encrypted values. OAuth app tokens and
+    /// personal
+    /// access tokens (classic) need the `repo` scope to use this endpoint.
+    func listRepoSecrets(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotListRepoSecretsResponse {
-        return try await DependabotMethods.dependabotListRepoSecrets(
+        try await DependabotMethods.dependabotListRepoSecrets(
             config: config,
             owner: owner,
             repo: repo,
@@ -411,15 +441,15 @@ extension DependabotNamespace {
         )
     }
 
-/// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-/// update secrets. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
-/// access tokens (classic) need the `repo` scope to use this endpoint if the repository is private.
-    public func getRepoPublicKey(
+    /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
+    /// update secrets. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
+    /// access tokens (classic) need the `repo` scope to use this endpoint if the repository is private.
+    func getRepoPublicKey(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotPublicKey {
-        return try await DependabotMethods.dependabotGetRepoPublicKey(
+        try await DependabotMethods.dependabotGetRepoPublicKey(
             config: config,
             owner: owner,
             repo: repo,
@@ -427,15 +457,16 @@ extension DependabotNamespace {
         )
     }
 
-/// Gets a single repository secret without revealing its encrypted value. OAuth app tokens and personal access tokens
-/// (classic) need the `repo` scope to use this endpoint.
-    public func getRepoSecret(
+    /// Gets a single repository secret without revealing its encrypted value. OAuth app tokens and personal access
+    /// tokens
+    /// (classic) need the `repo` scope to use this endpoint.
+    func getRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotSecret {
-        return try await DependabotMethods.dependabotGetRepoSecret(
+        try await DependabotMethods.dependabotGetRepoSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -444,11 +475,13 @@ extension DependabotNamespace {
         )
     }
 
-/// Creates or updates a repository secret with an encrypted value. Encrypt your secret using
-/// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "Encrypting
-/// secrets for the REST API." OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-/// endpoint.
-    public func createOrUpdateRepoSecret(
+    /// Creates or updates a repository secret with an encrypted value. Encrypt your secret using
+    /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
+    /// "Encrypting
+    /// secrets for the REST API." OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
+    /// this
+    /// endpoint.
+    func createOrUpdateRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
@@ -456,7 +489,7 @@ extension DependabotNamespace {
         keyId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await DependabotMethods.dependabotCreateOrUpdateRepoSecret(
+        try await DependabotMethods.dependabotCreateOrUpdateRepoSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -468,17 +501,18 @@ extension DependabotNamespace {
     }
 }
 
-extension DependabotNamespace {
-/// Deletes a secret in a repository using the secret name. OAuth app tokens and personal access tokens (classic) need
-/// the `repo` scope to use this endpoint.
+public extension DependabotNamespace {
+    /// Deletes a secret in a repository using the secret name. OAuth app tokens and personal access tokens (classic)
+    /// need
+    /// the `repo` scope to use this endpoint.
     @discardableResult
-    public func deleteRepoSecret(
+    func deleteRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotDeleteRepoSecret(
+        try await DependabotMethods.dependabotDeleteRepoSecret(
             config: config,
             owner: owner,
             repo: repo,

@@ -51,15 +51,15 @@ public struct WebhookGollum: Codable {
     }
 }
 
-extension WebhookGollum {
-    public init(from decoder: Decoder) throws {
+public extension WebhookGollum {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pages = try container.sdkDecodeRequired(.pages)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        pages = try container.sdkDecodeRequired(.pages)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -101,20 +101,20 @@ public struct WebhookGollumPagesItem: Codable {
         self.sha = sha
         self.summary = summary
         self.title = title
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
     }
 }
 
-extension WebhookGollumPagesItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookGollumPagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.pageName = try container.sdkDecodeRequired(.pageName)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.title = try container.sdkDecodeRequired(.title)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        action = try container.sdkDecodeRequired(.action)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        pageName = try container.sdkDecodeRequired(.pageName)
+        sha = try container.sdkDecodeRequired(.sha)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        title = try container.sdkDecodeRequired(.title)
+        try sdkValidateUri("html_url", htmlUrl)
     }
 }
 

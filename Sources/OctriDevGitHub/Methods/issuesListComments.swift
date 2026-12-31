@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
     /// filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
     /// plain text, or rendered HTML according to the requested media type.
@@ -34,7 +34,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListComments(
+    static func issuesListComments(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueComment] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -57,7 +57,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/comments"
+                "/comments",
             ].joined(),
             config: config,
             query: [
@@ -68,7 +68,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListComments",
             options: requestOptions,
-            errors: ["404": BasicError.self, "410": BasicError.self])
+            errors: ["404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -13,32 +13,35 @@ public class CodeScanningNamespace {
         self.config = config
     }
 
-/// Gets the AI Scan setting stored on an organization. The response reports the value stored on the organization.
-/// Organization respects enterprise policy. The authenticated user must be an owner or security manager for the
-/// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`,
-/// `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security
-/// managers need `write:org`.
+    /// Gets the AI Scan setting stored on an organization. The response reports the value stored on the organization.
+    /// Organization respects enterprise policy. The authenticated user must be an owner or security manager for the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`,
+    /// `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security
+    /// managers need `write:org`.
     public func getAiScanEnablementForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAiScanOrgSettings {
-        return try await CodeScanningMethods.codeScanningGetAiScanEnablementForOrg(
+        try await CodeScanningMethods.codeScanningGetAiScanEnablementForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the AI Scan setting stored on an organization. The organization respects the enterprise policy, so enabling
-/// is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens (classic) need the
-/// `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`;
-/// security managers need `write:org`.
+    /// Updates the AI Scan setting stored on an organization. The organization respects the enterprise policy, so
+    /// enabling
+    /// is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or
+    /// `repo`;
+    /// security managers need `write:org`.
     public func updateAiScanEnablementForOrg(
         org: String,
         prScan: CodeScanningAiScanOrgEnablementUpdatePrScan? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAiScanOrgSettings {
-        return try await CodeScanningMethods.codeScanningUpdateAiScanEnablementForOrg(
+        try await CodeScanningMethods.codeScanningUpdateAiScanEnablementForOrg(
             config: config,
             org: org,
             prScan: prScan,
@@ -46,32 +49,36 @@ public class CodeScanningNamespace {
         )
     }
 
-/// Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
-/// repositories are repositories that are owned by organizations that you own or for which you are a security manager.
-/// For more information, see "Managing security managers in your organization." The authenticated user must be an owner
-/// or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-/// need the `security_events` or `repo`s cope to use this endpoint with private or public repositories, or the
-/// `public_repo` scope to use this endpoint with only public repositories.
+    /// Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
+    /// repositories are repositories that are owned by organizations that you own or for which you are a security
+    /// manager.
+    /// For more information, see "Managing security managers in your organization." The authenticated user must be an
+    /// owner
+    /// or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `security_events` or `repo`s cope to use this endpoint with private or public repositories, or the
+    /// `public_repo` scope to use this endpoint with only public repositories.
     public func listAlertsForOrg(
         options: CodeScanningMethods.CodeScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningOrganizationAlertItems] {
-        return try await CodeScanningMethods.codeScanningListAlertsForOrg(
+        try await CodeScanningMethods.codeScanningListAlertsForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
-/// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
-/// this endpoint with only public repositories.
+    /// Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
+    /// use
+    /// this endpoint with only public repositories.
     public func getAiScanEnablement(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAiScanEnablement {
-        return try await CodeScanningMethods.codeScanningGetAiScanEnablement(
+        try await CodeScanningMethods.codeScanningGetAiScanEnablement(
             config: config,
             owner: owner,
             repo: repo,
@@ -79,16 +86,17 @@ public class CodeScanningNamespace {
         )
     }
 
-/// Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
-/// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-/// endpoint with only public repositories.
+    /// Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
+    /// endpoint with only public repositories.
     public func updateAiScanEnablement(
         owner: String,
         repo: String,
         prScan: CodeScanningAiScanEnablementUpdatePrScan? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAiScanEnablement {
-        return try await CodeScanningMethods.codeScanningUpdateAiScanEnablement(
+        try await CodeScanningMethods.codeScanningUpdateAiScanEnablement(
             config: config,
             owner: owner,
             repo: repo,
@@ -97,32 +105,36 @@ public class CodeScanningNamespace {
         )
     }
 
-/// Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the most
-/// recent instance of this alert for the default branch (or for the specified Git reference if you used `ref` in the
-/// request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
-/// endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public
-/// repositories.
+    /// Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the
+    /// most
+    /// recent instance of this alert for the default branch (or for the specified Git reference if you used `ref` in
+    /// the
+    /// request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
+    /// endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public
+    /// repositories.
     public func listAlertsForRepo(
         options: CodeScanningMethods.CodeScanningListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningAlertItems] {
-        return try await CodeScanningMethods.codeScanningListAlertsForRepo(
+        try await CodeScanningMethods.codeScanningListAlertsForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the `security_events`
-/// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
-/// only public repositories.
+    /// Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events`
+    /// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
+    /// with
+    /// only public repositories.
     public func getAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAlert {
-        return try await CodeScanningMethods.codeScanningGetAlert(
+        try await CodeScanningMethods.codeScanningGetAlert(
             config: config,
             owner: owner,
             repo: repo,
@@ -131,14 +143,16 @@ public class CodeScanningNamespace {
         )
     }
 
-/// Updates the status of a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
-/// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
-/// this endpoint with only public repositories.
+    /// Updates the status of a single code scanning alert. OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
+    /// use
+    /// this endpoint with only public repositories.
     public func updateAlert(
         options: CodeScanningMethods.CodeScanningUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAlert {
-        return try await CodeScanningMethods.codeScanningUpdateAlert(
+        try await CodeScanningMethods.codeScanningUpdateAlert(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -146,17 +160,19 @@ public class CodeScanningNamespace {
     }
 }
 
-extension CodeScanningNamespace {
-/// Gets the status and description of an autofix for a code scanning alert on the repository's default branch. OAuth
-/// app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with private
-/// or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
-    public func getAutofix(
+public extension CodeScanningNamespace {
+    /// Gets the status and description of an autofix for a code scanning alert on the repository's default branch.
+    /// OAuth
+    /// app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with
+    /// private
+    /// or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+    func getAutofix(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAutofix {
-        return try await CodeScanningMethods.codeScanningGetAutofix(
+        try await CodeScanningMethods.codeScanningGetAutofix(
             config: config,
             owner: owner,
             repo: repo,
@@ -165,10 +181,13 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Creates an autofix for a code scanning alert using the repository's default branch. If an autofix already exists,
-/// the response returns it; if one is being generated, the response confirms the request was accepted. OAuth app tokens
-/// and personal access tokens (classic) require the `security_events` scope for public or private repositories, or the
-/// `public_repo` scope for public repositories only.
+    /// Creates an autofix for a code scanning alert using the repository's default branch. If an autofix already
+    /// exists,
+    /// the response returns it; if one is being generated, the response confirms the request was accepted. OAuth app
+    /// tokens
+    /// and personal access tokens (classic) require the `security_events` scope for public or private repositories, or
+    /// the
+    /// `public_repo` scope for public repositories only.
     ///
     /// Creates an autofix for a code scanning alert from the repository's default branch. If a new autofix is to be
     /// created as a result of this request or is currently being generated, then this endpoint will return a 202
@@ -176,13 +195,13 @@ extension CodeScanningNamespace {
     /// response. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
     /// endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public
     /// repositories.
-    public func createAutofix(
+    func createAutofix(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAutofix {
-        return try await CodeScanningMethods.codeScanningCreateAutofix(
+        try await CodeScanningMethods.codeScanningCreateAutofix(
             config: config,
             owner: owner,
             repo: repo,
@@ -191,11 +210,13 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed as a
-/// result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and personal access
-/// tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the
-/// `public_repo` scope to use this endpoint with only public repositories.
-    public func commitAutofix(
+    /// Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed as
+    /// a
+    /// result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and personal
+    /// access
+    /// tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the
+    /// `public_repo` scope to use this endpoint with only public repositories.
+    func commitAutofix(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
@@ -203,7 +224,7 @@ extension CodeScanningNamespace {
         message: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAutofixCommitsResponse {
-        return try await CodeScanningMethods.codeScanningCommitAutofix(
+        try await CodeScanningMethods.codeScanningCommitAutofix(
             config: config,
             owner: owner,
             repo: repo,
@@ -214,10 +235,12 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic) need
-/// the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
-/// use this endpoint with only public repositories.
-    public func listAlertInstances(
+    /// Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
+    /// need
+    /// the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope
+    /// to
+    /// use this endpoint with only public repositories.
+    func listAlertInstances(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
@@ -227,7 +250,7 @@ extension CodeScanningNamespace {
         pr: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningAlertInstanceList] {
-        return try await CodeScanningMethods.codeScanningListAlertInstances(
+        try await CodeScanningMethods.codeScanningListAlertInstances(
             config: config,
             owner: owner,
             repo: repo,
@@ -240,42 +263,51 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
-/// paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By default
-/// 30 analyses are listed per page. The `rules_count` field in the response give the number of rules that were run in
-/// the analysis. For very old analyses this data is not available, and `0` is returned in this field. > [!WARNING] >
-/// **Closing down notice:** The `tool_name` field is closing down and will, in future, not be included in the response
-/// for this endpoint. The example response reflects this change. The tool name can now be found inside the `tool`
-/// field. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint
-/// with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
-    public func listRecentAnalyses(
+    /// Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
+    /// paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By
+    /// default
+    /// 30 analyses are listed per page. The `rules_count` field in the response give the number of rules that were run
+    /// in
+    /// the analysis. For very old analyses this data is not available, and `0` is returned in this field. > [!WARNING]
+    /// >
+    /// **Closing down notice:** The `tool_name` field is closing down and will, in future, not be included in the
+    /// response
+    /// for this endpoint. The example response reflects this change. The tool name can now be found inside the `tool`
+    /// field. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
+    /// endpoint
+    /// with private or public repositories, or the `public_repo` scope to use this endpoint with only public
+    /// repositories.
+    func listRecentAnalyses(
         options: CodeScanningMethods.CodeScanningListRecentAnalysesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningAnalysis] {
-        return try await CodeScanningMethods.codeScanningListRecentAnalyses(
+        try await CodeScanningMethods.codeScanningListRecentAnalyses(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Gets a specified code scanning analysis for a repository. The default JSON response contains fields that describe
-/// the analysis. This includes the Git reference and commit SHA to which the analysis relates, the datetime of the
-/// analysis, the name of the code scanning tool, and the number of alerts. The `rules_count` field in the default
-/// response give the number of rules that were run in the analysis. For very old analyses this data is not available,
-/// and `0` is returned in this field. This endpoint supports the following custom media types. For more information,
-/// see "Media types." - **`application/sarif+json`**: Instead of returning a summary of the analysis, this endpoint
-/// returns a subset of the analysis data that was uploaded. The data is formatted as SARIF version 2.1.0. It also
-/// returns additional data such as the `github/alertNumber` and `github/alertUrl` properties. OAuth app tokens and
-/// personal access tokens (classic) need the `security_events` scope to use this endpoint with private or public
-/// repositories, or the `public_repo` scope to use this endpoint with only public repositories.
-    public func getAnalysis(
+    /// Gets a specified code scanning analysis for a repository. The default JSON response contains fields that
+    /// describe
+    /// the analysis. This includes the Git reference and commit SHA to which the analysis relates, the datetime of the
+    /// analysis, the name of the code scanning tool, and the number of alerts. The `rules_count` field in the default
+    /// response give the number of rules that were run in the analysis. For very old analyses this data is not
+    /// available,
+    /// and `0` is returned in this field. This endpoint supports the following custom media types. For more
+    /// information,
+    /// see "Media types." - **`application/sarif+json`**: Instead of returning a summary of the analysis, this endpoint
+    /// returns a subset of the analysis data that was uploaded. The data is formatted as SARIF version 2.1.0. It also
+    /// returns additional data such as the `github/alertNumber` and `github/alertUrl` properties. OAuth app tokens and
+    /// personal access tokens (classic) need the `security_events` scope to use this endpoint with private or public
+    /// repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+    func getAnalysis(
         owner: String,
         repo: String,
         analysisId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAnalysis {
-        return try await CodeScanningMethods.codeScanningGetAnalysis(
+        try await CodeScanningMethods.codeScanningGetAnalysis(
             config: config,
             owner: owner,
             repo: repo,
@@ -284,32 +316,44 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Deletes a specified code scanning analysis from a repository. You can delete one analysis at a time. To delete a
-/// series of analyses, start with the most recent analysis and work backwards. Conceptually, the process is similar to
-/// the undo function in a text editor. When you list the analyses for a repository, one or more will be identified as
-/// deletable in the response: ``` "deletable": true ``` An analysis is deletable when it's the most recent in a set of
-/// analyses. Typically, a repository will have multiple sets of analyses for each enabled code scanning tool, where a
-/// set is determined by a unique combination of analysis values: * `ref` * `tool` * `category` If you attempt to delete
-/// an analysis that is not the most recent in a set, you'll get a 400 response with the message: ``` Analysis specified
-/// is not deletable. ``` The response from a successful `DELETE` operation provides you with two alternative URLs for
-/// deleting the next analysis in the set: `next_analysis_url` and `confirm_delete_url`. Use the `next_analysis_url` URL
-/// if you want to avoid accidentally deleting the final analysis in a set. This is a useful option if you want to
-/// preserve at least one analysis for the specified tool in your repository. Use the `confirm_delete_url` URL if you
-/// are content to remove all analyses for a tool. When you delete the last analysis in a set, the value of
-/// `next_analysis_url` and `confirm_delete_url` in the 200 response is `null`. As an example of the deletion process,
-/// let's imagine that you added a workflow that configured a particular code scanning tool to analyze the code in a
-/// repository. This tool has added 15 analyses: 10 on the default branch, and another 5 on a topic branch. You
-/// therefore have two separate sets of analyses for this tool. You've now decided that you want to remove all of the
-/// analyses for the tool. To do this you must make 15 separate deletion requests. To start, you must find an analysis
-/// that's identified as deletable. Each set of analyses always has…
-    public func deleteAnalysis(
+    /// Deletes a specified code scanning analysis from a repository. You can delete one analysis at a time. To delete a
+    /// series of analyses, start with the most recent analysis and work backwards. Conceptually, the process is similar
+    /// to
+    /// the undo function in a text editor. When you list the analyses for a repository, one or more will be identified
+    /// as
+    /// deletable in the response: ``` "deletable": true ``` An analysis is deletable when it's the most recent in a set
+    /// of
+    /// analyses. Typically, a repository will have multiple sets of analyses for each enabled code scanning tool, where
+    /// a
+    /// set is determined by a unique combination of analysis values: * `ref` * `tool` * `category` If you attempt to
+    /// delete
+    /// an analysis that is not the most recent in a set, you'll get a 400 response with the message: ``` Analysis
+    /// specified
+    /// is not deletable. ``` The response from a successful `DELETE` operation provides you with two alternative URLs
+    /// for
+    /// deleting the next analysis in the set: `next_analysis_url` and `confirm_delete_url`. Use the `next_analysis_url`
+    /// URL
+    /// if you want to avoid accidentally deleting the final analysis in a set. This is a useful option if you want to
+    /// preserve at least one analysis for the specified tool in your repository. Use the `confirm_delete_url` URL if
+    /// you
+    /// are content to remove all analyses for a tool. When you delete the last analysis in a set, the value of
+    /// `next_analysis_url` and `confirm_delete_url` in the 200 response is `null`. As an example of the deletion
+    /// process,
+    /// let's imagine that you added a workflow that configured a particular code scanning tool to analyze the code in a
+    /// repository. This tool has added 15 analyses: 10 on the default branch, and another 5 on a topic branch. You
+    /// therefore have two separate sets of analyses for this tool. You've now decided that you want to remove all of
+    /// the
+    /// analyses for the tool. To do this you must make 15 separate deletion requests. To start, you must find an
+    /// analysis
+    /// that's identified as deletable. Each set of analyses always has…
+    func deleteAnalysis(
         owner: String,
         repo: String,
         analysisId: Int,
         confirmDelete: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAnalysisDeletion {
-        return try await CodeScanningMethods.codeScanningDeleteAnalysis(
+        try await CodeScanningMethods.codeScanningDeleteAnalysis(
             config: config,
             owner: owner,
             repo: repo,
@@ -319,15 +363,17 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
-/// this endpoint with only public repositories.
-    public func listCodeqlDatabases(
+    /// Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
+    /// use
+    /// this endpoint with only public repositories.
+    func listCodeqlDatabases(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningCodeqlDatabase] {
-        return try await CodeScanningMethods.codeScanningListCodeqlDatabases(
+        try await CodeScanningMethods.codeScanningListCodeqlDatabases(
             config: config,
             owner: owner,
             repo: repo,
@@ -336,20 +382,23 @@ extension CodeScanningNamespace {
     }
 }
 
-extension CodeScanningNamespace {
-/// Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON metadata about the
-/// CodeQL database. To download the CodeQL database binary content, set the `Accept` header of the request to
-/// `application/zip`, and make sure your HTTP client is configured to follow redirects or use the `Location` header to
-/// make a second request to get the redirect URL. OAuth app tokens and personal access tokens (classic) need the `repo`
-/// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
-/// only public repositories.
-    public func getCodeqlDatabase(
+public extension CodeScanningNamespace {
+    /// Gets a CodeQL database for a language in a repository. By default this endpoint returns JSON metadata about the
+    /// CodeQL database. To download the CodeQL database binary content, set the `Accept` header of the request to
+    /// `application/zip`, and make sure your HTTP client is configured to follow redirects or use the `Location` header
+    /// to
+    /// make a second request to get the redirect URL. OAuth app tokens and personal access tokens (classic) need the
+    /// `repo`
+    /// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
+    /// with
+    /// only public repositories.
+    func getCodeqlDatabase(
         owner: String,
         repo: String,
         language: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningCodeqlDatabase {
-        return try await CodeScanningMethods.codeScanningGetCodeqlDatabase(
+        try await CodeScanningMethods.codeScanningGetCodeqlDatabase(
             config: config,
             owner: owner,
             repo: repo,
@@ -358,17 +407,19 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal access tokens (classic) need
-/// the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-/// endpoint with only public repositories.
+    /// Deletes a CodeQL database for a language in a repository. OAuth app tokens and personal access tokens (classic)
+    /// need
+    /// the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
+    /// this
+    /// endpoint with only public repositories.
     @discardableResult
-    public func deleteCodeqlDatabase(
+    func deleteCodeqlDatabase(
         owner: String,
         repo: String,
         language: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodeScanningMethods.codeScanningDeleteCodeqlDatabase(
+        try await CodeScanningMethods.codeScanningDeleteCodeqlDatabase(
             config: config,
             owner: owner,
             repo: repo,
@@ -377,12 +428,14 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories. Get started
-/// by learning more about running CodeQL queries at scale with Multi-Repository Variant Analysis. Use the `owner` and
-/// `repo` parameters in the URL to specify the controller repository that will be used for running GitHub Actions
-/// workflows and storing the results of the CodeQL variant analysis. OAuth app tokens and personal access tokens
-/// (classic) need the `repo` scope to use this endpoint.
-    public func createVariantAnalysis(
+    /// Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories. Get
+    /// started
+    /// by learning more about running CodeQL queries at scale with Multi-Repository Variant Analysis. Use the `owner`
+    /// and
+    /// `repo` parameters in the URL to specify the controller repository that will be used for running GitHub Actions
+    /// workflows and storing the results of the CodeQL variant analysis. OAuth app tokens and personal access tokens
+    /// (classic) need the `repo` scope to use this endpoint.
+    func createVariantAnalysis(
         owner: String,
         repo: String,
         language: CodeScanningVariantAnalysisLanguage,
@@ -392,7 +445,7 @@ extension CodeScanningNamespace {
         repositoryOwners: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningVariantAnalysis {
-        return try await CodeScanningMethods.codeScanningCreateVariantAnalysis(
+        try await CodeScanningMethods.codeScanningCreateVariantAnalysis(
             config: config,
             owner: owner,
             repo: repo,
@@ -405,16 +458,17 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
-/// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
-/// this endpoint with only public repositories.
-    public func getVariantAnalysis(
+    /// Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
+    /// use
+    /// this endpoint with only public repositories.
+    func getVariantAnalysis(
         owner: String,
         repo: String,
         codeqlVariantAnalysisId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningVariantAnalysis {
-        return try await CodeScanningMethods.codeScanningGetVariantAnalysis(
+        try await CodeScanningMethods.codeScanningGetVariantAnalysis(
             config: config,
             owner: owner,
             repo: repo,
@@ -423,10 +477,11 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access tokens
-/// (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the
-/// `public_repo` scope to use this endpoint with only public repositories.
-    public func getVariantAnalysisRepoTask(
+    /// Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access
+    /// tokens
+    /// (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the
+    /// `public_repo` scope to use this endpoint with only public repositories.
+    func getVariantAnalysisRepoTask(
         owner: String,
         repo: String,
         codeqlVariantAnalysisId: Int,
@@ -434,7 +489,7 @@ extension CodeScanningNamespace {
         repoName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningVariantAnalysisRepoTask {
-        return try await CodeScanningMethods.codeScanningGetVariantAnalysisRepoTask(
+        try await CodeScanningMethods.codeScanningGetVariantAnalysisRepoTask(
             config: config,
             owner: owner,
             repo: repo,
@@ -445,15 +500,15 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
-/// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-/// endpoint with only public repositories.
-    public func getDefaultSetup(
+    /// Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
+    /// endpoint with only public repositories.
+    func getDefaultSetup(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningDefaultSetup {
-        return try await CodeScanningMethods.codeScanningGetDefaultSetup(
+        try await CodeScanningMethods.codeScanningGetDefaultSetup(
             config: config,
             owner: owner,
             repo: repo,
@@ -461,40 +516,52 @@ extension CodeScanningNamespace {
         )
     }
 
-/// Updates a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
-/// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
-/// endpoint with only public repositories.
-    public func updateDefaultSetup(
+    /// Updates a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
+    /// endpoint with only public repositories.
+    func updateDefaultSetup(
         options: CodeScanningMethods.CodeScanningUpdateDefaultSetupOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await CodeScanningMethods.codeScanningUpdateDefaultSetup(
+        try await CodeScanningMethods.codeScanningUpdateDefaultSetup(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Uploads SARIF data containing the results of a code scanning analysis to make the results available in a repository.
-/// For troubleshooting information, see "Troubleshooting SARIF uploads." There are two places where you can upload code
-/// scanning results. - If you upload to a pull request, for example `--ref refs/pull/42/merge` or `--ref
-/// refs/pull/42/head`, then the results appear as alerts in a pull request check. For more information, see "Triaging
-/// code scanning alerts in pull requests." - If you upload to a branch, for example `--ref refs/heads/my-branch`, then
-/// the results appear in the **Security** tab for your repository. For more information, see "Managing code scanning
-/// alerts for your repository." You must compress the SARIF-formatted analysis data that you want to upload, using
-/// `gzip`, and then encode it as a Base64 format string. For example: ``` gzip -c analysis-data.sarif | base64 -w0 ```
-/// SARIF upload supports a maximum number of entries per the following data objects, and an analysis will be rejected
-/// if any of these objects is above its maximum value. For some objects, there are additional values over which the
-/// entries will be ignored while keeping the most important entries whenever applicable. To get the most out of your
-/// analysis when it includes data above the supported limits, try to optimize the analysis configuration. For example,
-/// for the CodeQL tool, identify and remove the most noisy queries. For more information, see "SARIF results exceed one
-/// or more limits." | **SARIF data** | **Maximum values** | **Additional limits** | |----------------------------------|:------------------:|----------------------------------------------------------------------------------| |
-/// Runs per file | 20 | | | Results per run | 25,000 | Only the top 5,000 results will be included, prioritized by…
-    public func uploadSarif(
+    /// Uploads SARIF data containing the results of a code scanning analysis to make the results available in a
+    /// repository.
+    /// For troubleshooting information, see "Troubleshooting SARIF uploads." There are two places where you can upload
+    /// code
+    /// scanning results. - If you upload to a pull request, for example `--ref refs/pull/42/merge` or `--ref
+    /// refs/pull/42/head`, then the results appear as alerts in a pull request check. For more information, see
+    /// "Triaging
+    /// code scanning alerts in pull requests." - If you upload to a branch, for example `--ref refs/heads/my-branch`,
+    /// then
+    /// the results appear in the **Security** tab for your repository. For more information, see "Managing code
+    /// scanning
+    /// alerts for your repository." You must compress the SARIF-formatted analysis data that you want to upload, using
+    /// `gzip`, and then encode it as a Base64 format string. For example: ``` gzip -c analysis-data.sarif | base64 -w0
+    /// ```
+    /// SARIF upload supports a maximum number of entries per the following data objects, and an analysis will be
+    /// rejected
+    /// if any of these objects is above its maximum value. For some objects, there are additional values over which the
+    /// entries will be ignored while keeping the most important entries whenever applicable. To get the most out of
+    /// your
+    /// analysis when it includes data above the supported limits, try to optimize the analysis configuration. For
+    /// example,
+    /// for the CodeQL tool, identify and remove the most noisy queries. For more information, see "SARIF results exceed
+    /// one
+    /// or more limits." | **SARIF data** | **Maximum values** | **Additional limits** | |----------------------------------|:------------------:|----------------------------------------------------------------------------------|
+    /// |
+    /// Runs per file | 20 | | | Results per run | 25,000 | Only the top 5,000 results will be included, prioritized by…
+    func uploadSarif(
         options: CodeScanningMethods.CodeScanningUploadSarifOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningSarifsReceipt {
-        return try await CodeScanningMethods.codeScanningUploadSarif(
+        try await CodeScanningMethods.codeScanningUploadSarif(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -502,18 +569,20 @@ extension CodeScanningNamespace {
     }
 }
 
-extension CodeScanningNamespace {
-/// Gets information about a SARIF upload, including the status and the URL of the analysis that was uploaded so that
-/// you can retrieve details of the analysis. For more information, see "Get a code scanning analysis for a repository."
-/// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with
-/// private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
-    public func getSarif(
+public extension CodeScanningNamespace {
+    /// Gets information about a SARIF upload, including the status and the URL of the analysis that was uploaded so
+    /// that
+    /// you can retrieve details of the analysis. For more information, see "Get a code scanning analysis for a
+    /// repository."
+    /// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with
+    /// private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+    func getSarif(
         owner: String,
         repo: String,
         sarifId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningSarifsStatus {
-        return try await CodeScanningMethods.codeScanningGetSarif(
+        try await CodeScanningMethods.codeScanningGetSarif(
             config: config,
             owner: owner,
             repo: repo,

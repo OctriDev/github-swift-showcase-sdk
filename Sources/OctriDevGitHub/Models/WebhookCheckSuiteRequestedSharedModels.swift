@@ -46,15 +46,15 @@ public struct WebhookCheckSuiteRequestedCheckSuiteHeadCommit: Codable {
     }
 }
 
-extension WebhookCheckSuiteRequestedCheckSuiteHeadCommit {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckSuiteRequestedCheckSuiteHeadCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.committer = try container.sdkDecodeRequired(.committer)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.treeId = try container.sdkDecodeRequired(.treeId)
+        author = try container.sdkDecodeRequired(.author)
+        committer = try container.sdkDecodeRequired(.committer)
+        id = try container.sdkDecodeRequired(.id)
+        message = try container.sdkDecodeRequired(.message)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        treeId = try container.sdkDecodeRequired(.treeId)
     }
 }
 
@@ -90,17 +90,17 @@ public struct WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter: Codable {
     }
 }
 
-extension WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        if let value = self.email {
+        email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeRequired(.name)
+        date = try container.sdkDecodeIfPresent(.date)
+        username = try container.sdkDecodeIfPresent(.username)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
-        if let value = self.date {
+        if let value = date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }
@@ -128,12 +128,12 @@ public struct WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHead: Codable 
     }
 }
 
-extension WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHead {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHead {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.sha = try container.sdkDecodeRequired(.sha)
+        ref = try container.sdkDecodeRequired(.ref)
+        repo = try container.sdkDecodeRequired(.repo)
+        sha = try container.sdkDecodeRequired(.sha)
     }
 }
 
@@ -188,16 +188,16 @@ public struct WebhookCheckSuiteRequested: Codable {
     }
 }
 
-extension WebhookCheckSuiteRequested {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckSuiteRequested {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.checkSuite = try container.sdkDecodeRequired(.checkSuite)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        checkSuite = try container.sdkDecodeRequired(.checkSuite)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -305,38 +305,38 @@ public struct WebhookCheckSuiteRequestedCheckSuite: Codable {
         self.url = url
         self.rerequestable = rerequestable
         self.runsRerequestable = runsRerequestable
-            try sdkValidateUri("check_runs_url", self.checkRunsUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("check_runs_url", self.checkRunsUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookCheckSuiteRequestedCheckSuite {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckSuiteRequestedCheckSuite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.after = try container.sdkDecodeIfPresent(.after)
-        self.app = try container.sdkDecodeRequired(.app)
-        self.before = try container.sdkDecodeIfPresent(.before)
-        self.checkRunsUrl = try container.sdkDecodeRequired(.checkRunsUrl)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.headBranch = try container.sdkDecodeIfPresent(.headBranch)
-        self.headCommit = try container.sdkDecodeRequired(.headCommit)
-        self.headSha = try container.sdkDecodeRequired(.headSha)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.latestCheckRunsCount = try container.sdkDecodeRequired(.latestCheckRunsCount)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.pullRequests = try container.sdkDecodeRequired(.pullRequests)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.rerequestable = try container.sdkDecodeIfPresent(.rerequestable)
-        self.runsRerequestable = try container.sdkDecodeIfPresent(.runsRerequestable)
-            try sdkValidateUri("check_runs_url", self.checkRunsUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        after = try container.sdkDecodeIfPresent(.after)
+        app = try container.sdkDecodeRequired(.app)
+        before = try container.sdkDecodeIfPresent(.before)
+        checkRunsUrl = try container.sdkDecodeRequired(.checkRunsUrl)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        headBranch = try container.sdkDecodeIfPresent(.headBranch)
+        headCommit = try container.sdkDecodeRequired(.headCommit)
+        headSha = try container.sdkDecodeRequired(.headSha)
+        id = try container.sdkDecodeRequired(.id)
+        latestCheckRunsCount = try container.sdkDecodeRequired(.latestCheckRunsCount)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        pullRequests = try container.sdkDecodeRequired(.pullRequests)
+        status = try container.sdkDecodeIfPresent(.status)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
+        rerequestable = try container.sdkDecodeIfPresent(.rerequestable)
+        runsRerequestable = try container.sdkDecodeIfPresent(.runsRerequestable)
+        try sdkValidateUri("check_runs_url", checkRunsUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -362,11 +362,11 @@ public struct WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase: Codable 
     }
 }
 
-extension WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.sha = try container.sdkDecodeRequired(.sha)
+        ref = try container.sdkDecodeRequired(.ref)
+        repo = try container.sdkDecodeRequired(.repo)
+        sha = try container.sdkDecodeRequired(.sha)
     }
 }

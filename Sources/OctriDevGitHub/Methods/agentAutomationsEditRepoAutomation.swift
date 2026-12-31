@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentAutomationsMethods {
-    public struct AgentAutomationsEditRepoAutomationOptions: Codable {
+public extension AgentAutomationsMethods {
+    struct AgentAutomationsEditRepoAutomationOptions: Codable {
         public var owner: String
         public var repo: String
         public var automationId: String
@@ -95,7 +95,7 @@ extension AgentAutomationsMethods {
     ///     all tools.
     ///   - allowedCustomAgents: Custom agents (subagents) this automation is allowed
     ///     to invoke. Send an empty array to clear all custom agents.
-    public static func agentAutomationsEditRepoAutomation(
+    static func agentAutomationsEditRepoAutomation(
         config: ClientConfig,
         options: AgentAutomationsEditRepoAutomationOptions,
         requestOptions: RequestOptions? = nil
@@ -110,7 +110,7 @@ extension AgentAutomationsMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/automations/",
-                sdkPathParameter("automation_id", options.automationId)
+                sdkPathParameter("automation_id", options.automationId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -121,7 +121,7 @@ extension AgentAutomationsMethods {
                 "400": AgentAutomationsEditRepoAutomationBadRequestError.self,
                 "401": AgentAutomationsEditRepoAutomationUnauthorizedError.self,
                 "404": AgentAutomationsEditRepoAutomationNotFoundError.self,
-                "422": AgentAutomationsEditRepoAutomationUnprocessableEntityError.self
+                "422": AgentAutomationsEditRepoAutomationUnprocessableEntityError.self,
             ]
         )
         return responseEnvelope.data
@@ -170,31 +170,31 @@ struct AgentAutomationsEditRepoAutomationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.writeScope, forKey: SdkCodingKey("write_scope"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(writeScope, forKey: SdkCodingKey("write_scope"))
         try keyedContainer.encodeIfPresent(
-            self.requireActorWritePermission,
+            requireActorWritePermission,
             forKey: SdkCodingKey("require_actor_write_permission")
         )
-        try keyedContainer.encodeIfPresent(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encodeIfPresent(self.reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
-        try keyedContainer.encodeIfPresent(self.triggers, forKey: SdkCodingKey("triggers"))
-        try keyedContainer.encodeIfPresent(self.prompt, forKey: SdkCodingKey("prompt"))
-        try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-        try keyedContainer.encodeIfPresent(self.allowedCustomAgents, forKey: SdkCodingKey("allowed_custom_agents"))
+        try keyedContainer.encodeIfPresent(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encodeIfPresent(reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
+        try keyedContainer.encodeIfPresent(triggers, forKey: SdkCodingKey("triggers"))
+        try keyedContainer.encodeIfPresent(prompt, forKey: SdkCodingKey("prompt"))
+        try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+        try keyedContainer.encodeIfPresent(allowedCustomAgents, forKey: SdkCodingKey("allowed_custom_agents"))
     }
 
     init(options: AgentAutomationsMethods.AgentAutomationsEditRepoAutomationOptions) {
-        self.name = options.name
-        self.enabled = options.enabled
-        self.writeScope = options.writeScope
-        self.requireActorWritePermission = options.requireActorWritePermission
-        self.model = options.model
-        self.reasoningEffort = options.reasoningEffort
-        self.triggers = options.triggers
-        self.prompt = options.prompt
-        self.tools = options.tools
-        self.allowedCustomAgents = options.allowedCustomAgents
+        name = options.name
+        enabled = options.enabled
+        writeScope = options.writeScope
+        requireActorWritePermission = options.requireActorWritePermission
+        model = options.model
+        reasoningEffort = options.reasoningEffort
+        triggers = options.triggers
+        prompt = options.prompt
+        tools = options.tools
+        allowedCustomAgents = options.allowedCustomAgents
     }
 }

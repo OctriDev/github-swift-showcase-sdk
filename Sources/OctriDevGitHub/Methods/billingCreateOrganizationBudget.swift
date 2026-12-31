@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
-    public struct BillingCreateOrganizationBudgetOptions: Codable {
+public extension BillingMethods {
+    struct BillingCreateOrganizationBudgetOptions: Codable {
         public var org: String
         public var budgetAmount: Int?
         public var preventFurtherUsage: Bool?
@@ -80,7 +80,7 @@ extension BillingMethods {
     ///   - expiresAt: The date the budget will expire in `YYYY-MM-DD` format. Only
     ///     dates in the future are accepted. If not provided, the budget will not
     ///     expire. Only supported for budgets with `budget_scope` of `user`
-    public static func billingCreateOrganizationBudget(
+    static func billingCreateOrganizationBudget(
         config: ClientConfig,
         options: BillingCreateOrganizationBudgetOptions,
         requestOptions: RequestOptions? = nil
@@ -105,7 +105,7 @@ extension BillingMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -156,26 +156,26 @@ struct BillingCreateOrganizationBudgetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.budgetAmount, forKey: SdkCodingKey("budget_amount"))
-        try keyedContainer.encodeIfPresent(self.preventFurtherUsage, forKey: SdkCodingKey("prevent_further_usage"))
-        try keyedContainer.encodeIfPresent(self.budgetAlerting, forKey: SdkCodingKey("budget_alerting"))
-        try keyedContainer.encodeIfPresent(self.budgetScope, forKey: SdkCodingKey("budget_scope"))
-        try keyedContainer.encodeIfPresent(self.budgetEntityName, forKey: SdkCodingKey("budget_entity_name"))
-        try keyedContainer.encodeIfPresent(self.budgetType, forKey: SdkCodingKey("budget_type"))
-        try keyedContainer.encodeIfPresent(self.budgetProductSku, forKey: SdkCodingKey("budget_product_sku"))
-        try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encodeIfPresent(self.expiresAt, forKey: SdkCodingKey("expires_at"))
+        try keyedContainer.encodeIfPresent(budgetAmount, forKey: SdkCodingKey("budget_amount"))
+        try keyedContainer.encodeIfPresent(preventFurtherUsage, forKey: SdkCodingKey("prevent_further_usage"))
+        try keyedContainer.encodeIfPresent(budgetAlerting, forKey: SdkCodingKey("budget_alerting"))
+        try keyedContainer.encodeIfPresent(budgetScope, forKey: SdkCodingKey("budget_scope"))
+        try keyedContainer.encodeIfPresent(budgetEntityName, forKey: SdkCodingKey("budget_entity_name"))
+        try keyedContainer.encodeIfPresent(budgetType, forKey: SdkCodingKey("budget_type"))
+        try keyedContainer.encodeIfPresent(budgetProductSku, forKey: SdkCodingKey("budget_product_sku"))
+        try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encodeIfPresent(expiresAt, forKey: SdkCodingKey("expires_at"))
     }
 
     init(options: BillingMethods.BillingCreateOrganizationBudgetOptions) {
-        self.budgetAmount = options.budgetAmount
-        self.preventFurtherUsage = options.preventFurtherUsage
-        self.budgetAlerting = options.budgetAlerting
-        self.budgetScope = options.budgetScope
-        self.budgetEntityName = options.budgetEntityName
-        self.budgetType = options.budgetType
-        self.budgetProductSku = options.budgetProductSku
-        self.user = options.user
-        self.expiresAt = options.expiresAt
+        budgetAmount = options.budgetAmount
+        preventFurtherUsage = options.preventFurtherUsage
+        budgetAlerting = options.budgetAlerting
+        budgetScope = options.budgetScope
+        budgetEntityName = options.budgetEntityName
+        budgetType = options.budgetType
+        budgetProductSku = options.budgetProductSku
+        user = options.user
+        expiresAt = options.expiresAt
     }
 }

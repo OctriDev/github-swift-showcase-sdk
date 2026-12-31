@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateDeployKey")
         let actual = try await client.repos.createDeployKey(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    key: "ssh-rsa AAA...",
-                    title: "octocat@octomac",
-                    readOnly: true
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            key: "ssh-rsa AAA...",
+            title: "octocat@octomac",
+            readOnly: true
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposCreateDeployKey", "422")
         await example.expectError(422) {
-        try await client.repos.createDeployKey(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    key: "ssh-rsa AAA...",
-                    title: "octocat@octomac",
-                    readOnly: true
-                )
+            try await client.repos.createDeployKey(
+                owner: "octocat",
+                repo: "Hello-World",
+                key: "ssh-rsa AAA...",
+                title: "octocat@octomac",
+                readOnly: true
+            )
         }
     }
 }

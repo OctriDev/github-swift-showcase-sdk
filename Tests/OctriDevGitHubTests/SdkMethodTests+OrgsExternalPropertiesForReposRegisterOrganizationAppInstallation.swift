@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsExternalPropertiesForReposRegisterOrganizationAppInstallation")
         let actual = try await client.orgs.externalPropertiesForReposRegisterOrganizationAppInstallation(
-                    org: "org",
-                    displayName: "Acme",
-                    installationId: 67890
-                )
+            org: "org",
+            displayName: "Acme",
+            installationId: 67890
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsExternalPropertiesForReposRegisterOrganizationAppInstallation", "403")
         await example.expectError(403) {
-        try await client.orgs.externalPropertiesForReposRegisterOrganizationAppInstallation(
-                    org: "org",
-                    displayName: "Acme",
-                    installationId: 67890
-                )
+            try await client.orgs.externalPropertiesForReposRegisterOrganizationAppInstallation(
+                org: "org",
+                displayName: "Acme",
+                installationId: 67890
+            )
         }
     }
 }

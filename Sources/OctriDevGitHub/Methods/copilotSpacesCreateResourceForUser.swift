@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Creates a new resource in a specific Copilot Space owned by a user. The authenticated user must have write
     /// permissions on the space. The following resource types are supported: `repository`, `github_file`, `free_text`,
     /// `github_issue`, `github_pull_request`. The `uploaded_text_file` and `media_content` types are not supported via
@@ -20,7 +20,7 @@ extension CopilotSpacesMethods {
     ///   - spaceNumber: The unique identifier of the Copilot Space.
     ///   - resourceType: The type of resource to create.
     ///   - metadata: Resource-specific metadata.
-    public static func copilotSpacesCreateResourceForUser(
+    static func copilotSpacesCreateResourceForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -37,7 +37,7 @@ extension CopilotSpacesMethods {
                 sdkPathParameter("username", username),
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
-                "/resources"
+                "/resources",
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension CopilotSpacesMethods {
     ///   - username: The handle for the GitHub user account.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
     ///   - spaceResourceId: The unique identifier of the resource.
-    public static func copilotSpacesGetResourceForUser(
+    static func copilotSpacesGetResourceForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -72,7 +72,7 @@ extension CopilotSpacesMethods {
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
                 "/resources/",
-                sdkPathParameter("space_resource_id", spaceResourceId)
+                sdkPathParameter("space_resource_id", spaceResourceId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -103,7 +103,7 @@ struct CopilotSpacesCreateResourceForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.resourceType, forKey: SdkCodingKey("resource_type"))
-        try keyedContainer.encode(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(resourceType, forKey: SdkCodingKey("resource_type"))
+        try keyedContainer.encode(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint,
     /// the organization permission policy for `enabled_repositories` must be configured to `selected`. For more
     /// information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
+    static func actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -28,16 +28,17 @@ extension ActionsMethods {
     ) async throws -> ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse {
         let responseEnvelope: SdkResponse<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse> =
             try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/actions/permissions/repositories"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "actionsListSelectedRepositoriesEnabledGithubActionsOrganization",
-            options: requestOptions)
+                "GET",
+                ["/orgs/", sdkPathParameter("org", org), "/actions/permissions/repositories"].joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("per_page", value: perPage),
+                    SdkQueryParameter("page", value: page),
+                ],
+                decoder: .json,
+                operationId: "actionsListSelectedRepositoriesEnabledGithubActionsOrganization",
+                options: requestOptions
+            )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - selectedRepositoryIds: List of repository IDs to enable for GitHub
     ///     Actions.
-    public static func actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
+    static func actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
         config: ClientConfig,
         org: String,
         selectedRepositoryIds: [Int],
@@ -78,6 +79,6 @@ struct ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

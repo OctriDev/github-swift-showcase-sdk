@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsListSelfHostedRunnerGroupsForOrg")
         let actual = try await client.actions.listSelfHostedRunnerGroupsForOrg(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    visibleToRepository: "visible_to_repository"
-                )
+            org: "org",
+            perPage: 30,
+            page: 1,
+            visibleToRepository: "visible_to_repository"
+        )
         try example.expect(actual)
     }
 }

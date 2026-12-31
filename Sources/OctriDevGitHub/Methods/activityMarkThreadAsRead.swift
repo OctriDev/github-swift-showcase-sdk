@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Marks a thread as "read." Marking a thread as "read" is equivalent to clicking a notification in your
     /// notification inbox on GitHub: https://github.com/notifications.
     ///
@@ -15,7 +15,7 @@ extension ActivityMethods {
     ///   - threadId: The unique identifier of the notification thread. This
     ///     corresponds to the value returned in the `id` field when you retrieve
     ///     notifications (for example with the `GET /notifications` operation).
-    public static func activityMarkThreadAsRead(
+    static func activityMarkThreadAsRead(
         config: ClientConfig,
         threadId: Int,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension ActivityMethods {
     ///   - threadId: The unique identifier of the notification thread. This
     ///     corresponds to the value returned in the `id` field when you retrieve
     ///     notifications (for example with the `GET /notifications` operation).
-    public static func activityMarkThreadAsDone(
+    static func activityMarkThreadAsDone(
         config: ClientConfig,
         threadId: Int,
         requestOptions: RequestOptions? = nil
@@ -63,7 +63,7 @@ extension ActivityMethods {
     ///   - threadId: The unique identifier of the notification thread. This
     ///     corresponds to the value returned in the `id` field when you retrieve
     ///     notifications (for example with the `GET /notifications` operation).
-    public static func activityGetThreadSubscriptionForAuthenticatedUser(
+    static func activityGetThreadSubscriptionForAuthenticatedUser(
         config: ClientConfig,
         threadId: Int,
         requestOptions: RequestOptions? = nil

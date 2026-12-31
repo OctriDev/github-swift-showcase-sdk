@@ -141,118 +141,117 @@ public struct WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermis
         keys: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsKeys? = nil,
         members: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsMembers? = nil,
         metadata: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsMetadata? = nil,
-        organizationAdministration:
-                WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationAdministration? =
-                    nil,
-                organizationHooks: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationHooks? =
-                    nil,
-                organizationPackages: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationPackages? =
-                    nil,
-                organizationPlan: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationPlan? =
-                    nil,
-                organizationProjects: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationProjects? =
-                    nil,
-                organizationSecrets: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationSecrets? =
-                    nil,
-                organizationSelfHostedRunners:
-                WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? =
-                    nil,
-                organizationUserBlocking: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking? =
-                    nil,
-                packages: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsPackages? = nil,
-                pages: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsPages? = nil,
-                pullRequests: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsPullRequests? =
-                    nil,
-                repositoryHooks: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsRepositoryHooks? =
-                    nil,
-                repositoryProjects: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsRepositoryProjects? =
-                    nil,
-                secretScanningAlerts: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSecretScanningAlerts? =
-                    nil,
-                secrets: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSecrets? = nil,
-                securityEvents: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSecurityEvents? =
-                    nil,
-                securityScanningAlert: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSecurityScanningAlert? =
-                    nil,
-                singleFile: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSingleFile? = nil,
-                statuses: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsStatuses? = nil,
-                vulnerabilityAlerts: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts? =
-                    nil,
-                workflows: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsWorkflows? = nil) {
-            self.actions = actions
-            self.administration = administration
-            self.checks = checks
-            self.contentReferences = contentReferences
-            self.contents = contents
-            self.deployments = deployments
-            self.discussions = discussions
-            self.emails = emails
-            self.environments = environments
-            self.issues = issues
-            self.keys = keys
-            self.members = members
-            self.metadata = metadata
-            self.organizationAdministration = organizationAdministration
-            self.organizationHooks = organizationHooks
-            self.organizationPackages = organizationPackages
-            self.organizationPlan = organizationPlan
-            self.organizationProjects = organizationProjects
-            self.organizationSecrets = organizationSecrets
-            self.organizationSelfHostedRunners = organizationSelfHostedRunners
-            self.organizationUserBlocking = organizationUserBlocking
-            self.packages = packages
-            self.pages = pages
-            self.pullRequests = pullRequests
-            self.repositoryHooks = repositoryHooks
-            self.repositoryProjects = repositoryProjects
-            self.secretScanningAlerts = secretScanningAlerts
-            self.secrets = secrets
-            self.securityEvents = securityEvents
-            self.securityScanningAlert = securityScanningAlert
-            self.singleFile = singleFile
-            self.statuses = statuses
-            self.vulnerabilityAlerts = vulnerabilityAlerts
-            self.workflows = workflows
-        }
+        organizationAdministration: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationAdministration? =
+            nil,
+        organizationHooks: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationHooks? =
+            nil,
+        organizationPackages: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationPackages? =
+            nil,
+        organizationPlan: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationPlan? =
+            nil,
+        organizationProjects: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationProjects? =
+            nil,
+        organizationSecrets: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationSecrets? =
+            nil,
+        organizationSelfHostedRunners: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? =
+            nil,
+        organizationUserBlocking: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking? =
+            nil,
+        packages: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsPackages? = nil,
+        pages: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsPages? = nil,
+        pullRequests: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsPullRequests? =
+            nil,
+        repositoryHooks: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsRepositoryHooks? =
+            nil,
+        repositoryProjects: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsRepositoryProjects? =
+            nil,
+        secretScanningAlerts: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSecretScanningAlerts? =
+            nil,
+        secrets: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSecrets? = nil,
+        securityEvents: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSecurityEvents? =
+            nil,
+        securityScanningAlert: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSecurityScanningAlert? =
+            nil,
+        singleFile: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsSingleFile? = nil,
+        statuses: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsStatuses? = nil,
+        vulnerabilityAlerts: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts? =
+            nil,
+        workflows: WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissionsWorkflows? = nil
+    ) {
+        self.actions = actions
+        self.administration = administration
+        self.checks = checks
+        self.contentReferences = contentReferences
+        self.contents = contents
+        self.deployments = deployments
+        self.discussions = discussions
+        self.emails = emails
+        self.environments = environments
+        self.issues = issues
+        self.keys = keys
+        self.members = members
+        self.metadata = metadata
+        self.organizationAdministration = organizationAdministration
+        self.organizationHooks = organizationHooks
+        self.organizationPackages = organizationPackages
+        self.organizationPlan = organizationPlan
+        self.organizationProjects = organizationProjects
+        self.organizationSecrets = organizationSecrets
+        self.organizationSelfHostedRunners = organizationSelfHostedRunners
+        self.organizationUserBlocking = organizationUserBlocking
+        self.packages = packages
+        self.pages = pages
+        self.pullRequests = pullRequests
+        self.repositoryHooks = repositoryHooks
+        self.repositoryProjects = repositoryProjects
+        self.secretScanningAlerts = secretScanningAlerts
+        self.secrets = secrets
+        self.securityEvents = securityEvents
+        self.securityScanningAlert = securityScanningAlert
+        self.singleFile = singleFile
+        self.statuses = statuses
+        self.vulnerabilityAlerts = vulnerabilityAlerts
+        self.workflows = workflows
+    }
 }
 
-extension WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissions {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesTransferredChangesNewIssuePerformedViaGithubAppPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.administration = try container.sdkDecodeIfPresent(.administration)
-        self.checks = try container.sdkDecodeIfPresent(.checks)
-        self.contentReferences = try container.sdkDecodeIfPresent(.contentReferences)
-        self.contents = try container.sdkDecodeIfPresent(.contents)
-        self.deployments = try container.sdkDecodeIfPresent(.deployments)
-        self.discussions = try container.sdkDecodeIfPresent(.discussions)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.environments = try container.sdkDecodeIfPresent(.environments)
-        self.issues = try container.sdkDecodeIfPresent(.issues)
-        self.keys = try container.sdkDecodeIfPresent(.keys)
-        self.members = try container.sdkDecodeIfPresent(.members)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
-        self.organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
-        self.organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
-        self.organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
-        self.organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
-        self.organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
-        self.organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
-        self.organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
-        self.repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
-        self.repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
-        self.secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
-        self.secrets = try container.sdkDecodeIfPresent(.secrets)
-        self.securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
-        self.securityScanningAlert = try container.sdkDecodeIfPresent(.securityScanningAlert)
-        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
-        self.statuses = try container.sdkDecodeIfPresent(.statuses)
-        self.vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
-        self.workflows = try container.sdkDecodeIfPresent(.workflows)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        administration = try container.sdkDecodeIfPresent(.administration)
+        checks = try container.sdkDecodeIfPresent(.checks)
+        contentReferences = try container.sdkDecodeIfPresent(.contentReferences)
+        contents = try container.sdkDecodeIfPresent(.contents)
+        deployments = try container.sdkDecodeIfPresent(.deployments)
+        discussions = try container.sdkDecodeIfPresent(.discussions)
+        emails = try container.sdkDecodeIfPresent(.emails)
+        environments = try container.sdkDecodeIfPresent(.environments)
+        issues = try container.sdkDecodeIfPresent(.issues)
+        keys = try container.sdkDecodeIfPresent(.keys)
+        members = try container.sdkDecodeIfPresent(.members)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
+        organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
+        organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
+        organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
+        organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
+        organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
+        organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
+        organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
+        repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
+        secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
+        secrets = try container.sdkDecodeIfPresent(.secrets)
+        securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
+        securityScanningAlert = try container.sdkDecodeIfPresent(.securityScanningAlert)
+        singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        statuses = try container.sdkDecodeIfPresent(.statuses)
+        vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
+        workflows = try container.sdkDecodeIfPresent(.workflows)
     }
 }
 
@@ -336,36 +335,36 @@ public struct WebhookIssuesTransferredChangesNewIssuePerformedViaGithubApp: Coda
         if let value = self.externalUrl {
             try sdkValidateUri("external_url", value)
         }
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
         if let value = self.updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
 }
 
-extension WebhookIssuesTransferredChangesNewIssuePerformedViaGithubApp {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesTransferredChangesNewIssuePerformedViaGithubApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.events = try container.sdkDecodeIfPresent(.events)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        events = try container.sdkDecodeIfPresent(.events)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.externalUrl {
+        if let value = externalUrl {
             try sdkValidateUri("external_url", value)
         }
-            try sdkValidateUri("html_url", self.htmlUrl)
-        if let value = self.updatedAt {
+        try sdkValidateUri("html_url", htmlUrl)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -404,15 +403,15 @@ public struct WebhookIssuesTransferredChangesNewRepositoryLicense: Codable {
     }
 }
 
-extension WebhookIssuesTransferredChangesNewRepositoryLicense {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesTransferredChangesNewRepositoryLicense {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.spdxId = try container.sdkDecodeRequired(.spdxId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        key = try container.sdkDecodeRequired(.key)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        spdxId = try container.sdkDecodeRequired(.spdxId)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -424,7 +423,6 @@ public indirect enum WebhookIssuesTransferredChangesNewRepositoryPushedAt {
 }
 
 extension WebhookIssuesTransferredChangesNewRepositoryPushedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {

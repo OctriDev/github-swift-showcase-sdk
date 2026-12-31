@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListCommentsForCommit")
         let actual = try await client.repos.listCommentsForCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commitSha: "commit_sha",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 }

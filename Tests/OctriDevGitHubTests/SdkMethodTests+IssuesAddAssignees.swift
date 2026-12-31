@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesAddAssignees")
         let actual = try await client.issues.addAssignees(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    assignees: example.argument("assignees")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            assignees: example.argument("assignees")
+        )
         try example.expect(actual)
     }
 }

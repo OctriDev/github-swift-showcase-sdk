@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date,
     /// single_select, or iteration and provide the configuration required for that type. A 201 response returns the
     /// created field, including its identifier and project URL.
@@ -17,7 +17,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
     ///   - projectNumber: The project's number.
-    public static func projectsAddFieldForUser(
+    static func projectsAddFieldForUser(
         config: ClientConfig,
         username: String,
         projectNumber: Int,
@@ -31,10 +31,10 @@ extension ProjectsMethods {
                 sdkPathParameter("username", username),
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
-                "/fields"
+                "/fields",
             ].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "projectsAddFieldForUser",
             options: requestOptions,
@@ -53,7 +53,7 @@ extension ProjectsMethods {
     ///   - projectNumber: The project's number.
     ///   - fieldId: The unique identifier of the field.
     ///   - username: The handle for the GitHub user account.
-    public static func projectsGetFieldForUser(
+    static func projectsGetFieldForUser(
         config: ClientConfig,
         projectNumber: Int,
         fieldId: Int,
@@ -68,7 +68,7 @@ extension ProjectsMethods {
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
                 "/fields/",
-                sdkPathParameter("field_id", fieldId)
+                sdkPathParameter("field_id", fieldId),
             ].joined(),
             config: config,
             decoder: .json,

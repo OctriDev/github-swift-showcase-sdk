@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitignoreGetTemplate")
         let actual = try await client.gitignore.getTemplate(
-                    name: "Example Name"
-                )
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 

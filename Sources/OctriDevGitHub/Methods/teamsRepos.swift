@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Lists a team's repositories visible to the authenticated user. OAuth app tokens and personal access tokens
     /// (classic) need the `read:org` or `repo` scope to use this endpoint. > [!NOTE] > You can also specify a team by
     /// `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/repos`.
@@ -19,7 +19,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListReposInOrg(
+    static func teamsListReposInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -34,13 +34,14 @@ extension TeamsMethods {
                 sdkPathParameter("org", org),
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
-                "/repos"
+                "/repos",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListReposInOrg", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListReposInOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -60,7 +61,7 @@ extension TeamsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func teamsCheckPermissionsForRepoInOrg(
+    static func teamsCheckPermissionsForRepoInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -78,7 +79,7 @@ extension TeamsMethods {
                 "/repos/",
                 sdkPathParameter("owner", owner),
                 "/",
-                sdkPathParameter("repo", repo)
+                sdkPathParameter("repo", repo),
             ].joined(),
             config: config,
             decoder: .json,

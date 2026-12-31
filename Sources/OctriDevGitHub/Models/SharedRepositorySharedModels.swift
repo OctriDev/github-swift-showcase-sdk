@@ -19,10 +19,10 @@ public struct RepositoryRuleViolationErrorMetadata: Codable {
     }
 }
 
-extension RepositoryRuleViolationErrorMetadata {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleViolationErrorMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secretScanning = try container.sdkDecodeIfPresent(.secretScanning)
+        secretScanning = try container.sdkDecodeIfPresent(.secretScanning)
     }
 }
 
@@ -56,14 +56,14 @@ public struct RepositoryPermissions: Codable {
     }
 }
 
-extension RepositoryPermissions {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
+        admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        push = try container.sdkDecodeRequired(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
     }
 }
 
@@ -85,11 +85,11 @@ public struct RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholde
     }
 }
 
-extension RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleViolationErrorMetadataSecretScanningBypassPlaceholdersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.placeholderId = try container.sdkDecodeIfPresent(.placeholderId)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        placeholderId = try container.sdkDecodeIfPresent(.placeholderId)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
     }
 }
 
@@ -107,10 +107,10 @@ public struct RepositoryRulesetConditionsRepositoryIdTargetRepositoryId: Codable
     }
 }
 
-extension RepositoryRulesetConditionsRepositoryIdTargetRepositoryId {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetConditionsRepositoryIdTargetRepositoryId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryIds = try container.sdkDecodeIfPresent(.repositoryIds)
+        repositoryIds = try container.sdkDecodeIfPresent(.repositoryIds)
     }
 }
 
@@ -137,11 +137,11 @@ public struct RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryPrope
     }
 }
 
-extension RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.exclude = try container.sdkDecodeIfPresent(.exclude)
+        include = try container.sdkDecodeIfPresent(.include)
+        exclude = try container.sdkDecodeIfPresent(.exclude)
     }
 }
 
@@ -159,10 +159,10 @@ public struct RepositoryRulesetConditionsRepositoryIdTarget: Codable {
     }
 }
 
-extension RepositoryRulesetConditionsRepositoryIdTarget {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetConditionsRepositoryIdTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
     }
 }
 
@@ -452,7 +452,7 @@ public struct Repository: Codable, SdkResource {
         license: NullableLicenseSimple?,
         forks: Int,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -526,7 +526,7 @@ public struct Repository: Codable, SdkResource {
         self.license = license
         self.forks = forks
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.htmlUrl = htmlUrl
         self.description = description
         self.fork = fork

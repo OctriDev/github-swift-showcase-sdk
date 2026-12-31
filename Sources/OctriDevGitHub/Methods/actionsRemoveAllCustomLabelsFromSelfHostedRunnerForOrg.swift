@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Remove all custom labels from a self-hosted runner configured in an organization. Returns the remaining
     /// read-only labels from the runner. Authenticated users must have admin access to the organization to use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -16,7 +16,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
+    static func actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -29,7 +29,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             decoder: .json,
@@ -50,7 +50,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
     ///   - name: The name of a self-hosted runner's custom label.
-    public static func actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
+    static func actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -65,7 +65,7 @@ extension ActionsMethods {
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
                 "/labels/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             decoder: .json,

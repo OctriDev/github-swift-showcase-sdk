@@ -37,16 +37,16 @@ public struct CodeScanningDefaultSetupOptions: Codable {
     }
 }
 
-extension CodeScanningDefaultSetupOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningDefaultSetupOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runnerType = try container.sdkDecodeIfPresent(.runnerType)
-        self.runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
+        runnerType = try container.sdkDecodeIfPresent(.runnerType)
+        runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
     }
 }
 
-extension CodeScanningDefaultSetupOptions {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeScanningDefaultSetupOptions {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(runnerType, forKey: .runnerType)
         try container.encodeIfPresent(runnerLabel, forKey: .runnerLabel)
@@ -68,10 +68,10 @@ public struct CodeSecurityConfigurationCodeScanningOptions: Codable {
     }
 }
 
-extension CodeSecurityConfigurationCodeScanningOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityConfigurationCodeScanningOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowAdvanced = try container.sdkDecodeIfPresent(.allowAdvanced)
+        allowAdvanced = try container.sdkDecodeIfPresent(.allowAdvanced)
     }
 }
 
@@ -96,11 +96,11 @@ public struct CodeSecurityConfigurationCodeScanningDefaultSetupOptions: Codable 
     }
 }
 
-extension CodeSecurityConfigurationCodeScanningDefaultSetupOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityConfigurationCodeScanningDefaultSetupOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runnerType = try container.sdkDecodeIfPresent(.runnerType)
-        self.runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
+        runnerType = try container.sdkDecodeIfPresent(.runnerType)
+        runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
     }
 }
 
@@ -118,10 +118,10 @@ public struct CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions: C
     }
 }
 
-extension CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
+        labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
     }
 }
 
@@ -156,13 +156,13 @@ public struct CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsRevie
     }
 }
 
-extension CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewerId = try container.sdkDecodeRequired(.reviewerId)
-        self.reviewerType = try container.sdkDecodeRequired(.reviewerType)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.securityConfigurationId = try container.sdkDecodeIfPresent(.securityConfigurationId)
+        reviewerId = try container.sdkDecodeRequired(.reviewerId)
+        reviewerType = try container.sdkDecodeRequired(.reviewerType)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        securityConfigurationId = try container.sdkDecodeIfPresent(.securityConfigurationId)
     }
 }
 
@@ -187,11 +187,11 @@ public struct CodeSecurityDefaultConfigurationsItem: Codable {
     }
 }
 
-extension CodeSecurityDefaultConfigurationsItem {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityDefaultConfigurationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultForNewRepos = try container.sdkDecodeIfPresent(.defaultForNewRepos)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        defaultForNewRepos = try container.sdkDecodeIfPresent(.defaultForNewRepos)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 
@@ -217,15 +217,15 @@ public struct CodeScanningOptions: Codable {
     }
 }
 
-extension CodeScanningOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowAdvanced = try container.sdkDecodeIfPresent(.allowAdvanced)
+        allowAdvanced = try container.sdkDecodeIfPresent(.allowAdvanced)
     }
 }
 
-extension CodeScanningOptions {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeScanningOptions {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowAdvanced, forKey: .allowAdvanced)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -251,11 +251,11 @@ public struct CodeSecurityConfigurationRepositories: Codable, SdkResource {
     }
 }
 
-extension CodeSecurityConfigurationRepositories {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityConfigurationRepositories {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        status = try container.sdkDecodeIfPresent(.status)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 
@@ -433,53 +433,53 @@ public struct CodeSecurityConfiguration: Codable, SdkResource {
     }
 }
 
-extension CodeSecurityConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.targetType = try container.sdkDecodeIfPresent(.targetType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.advancedSecurity = try container.sdkDecodeIfPresent(.advancedSecurity)
-        self.dependencyGraph = try container.sdkDecodeIfPresent(.dependencyGraph)
-        self.dependencyGraphAutosubmitAction = try container.sdkDecodeIfPresent(.dependencyGraphAutosubmitAction)
-        self.dependencyGraphAutosubmitActionOptions =
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        targetType = try container.sdkDecodeIfPresent(.targetType)
+        description = try container.sdkDecodeIfPresent(.description)
+        advancedSecurity = try container.sdkDecodeIfPresent(.advancedSecurity)
+        dependencyGraph = try container.sdkDecodeIfPresent(.dependencyGraph)
+        dependencyGraphAutosubmitAction = try container.sdkDecodeIfPresent(.dependencyGraphAutosubmitAction)
+        dependencyGraphAutosubmitActionOptions =
             try container.sdkDecodeIfPresent(.dependencyGraphAutosubmitActionOptions)
-        self.dependabotAlerts = try container.sdkDecodeIfPresent(.dependabotAlerts)
-        self.dependabotSecurityUpdates = try container.sdkDecodeIfPresent(.dependabotSecurityUpdates)
-        self.dependabotDelegatedAlertDismissal = try container.sdkDecodeIfPresent(.dependabotDelegatedAlertDismissal)
-        self.codeScanningOptions = try container.sdkDecodeIfPresent(.codeScanningOptions)
-        self.codeScanningDefaultSetup = try container.sdkDecodeIfPresent(.codeScanningDefaultSetup)
-        self.codeScanningDefaultSetupOptions = try container.sdkDecodeIfPresent(.codeScanningDefaultSetupOptions)
-        self.codeScanningDelegatedAlertDismissal =
+        dependabotAlerts = try container.sdkDecodeIfPresent(.dependabotAlerts)
+        dependabotSecurityUpdates = try container.sdkDecodeIfPresent(.dependabotSecurityUpdates)
+        dependabotDelegatedAlertDismissal = try container.sdkDecodeIfPresent(.dependabotDelegatedAlertDismissal)
+        codeScanningOptions = try container.sdkDecodeIfPresent(.codeScanningOptions)
+        codeScanningDefaultSetup = try container.sdkDecodeIfPresent(.codeScanningDefaultSetup)
+        codeScanningDefaultSetupOptions = try container.sdkDecodeIfPresent(.codeScanningDefaultSetupOptions)
+        codeScanningDelegatedAlertDismissal =
             try container.sdkDecodeIfPresent(.codeScanningDelegatedAlertDismissal)
-        self.secretScanning = try container.sdkDecodeIfPresent(.secretScanning)
-        self.secretScanningPushProtection = try container.sdkDecodeIfPresent(.secretScanningPushProtection)
-        self.secretScanningDelegatedBypass = try container.sdkDecodeIfPresent(.secretScanningDelegatedBypass)
-        self.secretScanningDelegatedBypassOptions =
+        secretScanning = try container.sdkDecodeIfPresent(.secretScanning)
+        secretScanningPushProtection = try container.sdkDecodeIfPresent(.secretScanningPushProtection)
+        secretScanningDelegatedBypass = try container.sdkDecodeIfPresent(.secretScanningDelegatedBypass)
+        secretScanningDelegatedBypassOptions =
             try container.sdkDecodeIfPresent(.secretScanningDelegatedBypassOptions)
-        self.secretScanningValidityChecks = try container.sdkDecodeIfPresent(.secretScanningValidityChecks)
-        self.secretScanningNonProviderPatterns = try container.sdkDecodeIfPresent(.secretScanningNonProviderPatterns)
-        self.secretScanningGenericSecrets = try container.sdkDecodeIfPresent(.secretScanningGenericSecrets)
-        self.secretScanningDelegatedAlertDismissal =
+        secretScanningValidityChecks = try container.sdkDecodeIfPresent(.secretScanningValidityChecks)
+        secretScanningNonProviderPatterns = try container.sdkDecodeIfPresent(.secretScanningNonProviderPatterns)
+        secretScanningGenericSecrets = try container.sdkDecodeIfPresent(.secretScanningGenericSecrets)
+        secretScanningDelegatedAlertDismissal =
             try container.sdkDecodeIfPresent(.secretScanningDelegatedAlertDismissal)
-        self.secretScanningExtendedMetadata = try container.sdkDecodeIfPresent(.secretScanningExtendedMetadata)
-        self.privateVulnerabilityReporting = try container.sdkDecodeIfPresent(.privateVulnerabilityReporting)
-        self.enforcement = try container.sdkDecodeIfPresent(.enforcement)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.url {
+        secretScanningExtendedMetadata = try container.sdkDecodeIfPresent(.secretScanningExtendedMetadata)
+        privateVulnerabilityReporting = try container.sdkDecodeIfPresent(.privateVulnerabilityReporting)
+        enforcement = try container.sdkDecodeIfPresent(.enforcement)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -503,10 +503,10 @@ public struct CodeSecurityConfigurationSecretScanningDelegatedBypassOptions: Cod
     }
 }
 
-extension CodeSecurityConfigurationSecretScanningDelegatedBypassOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityConfigurationSecretScanningDelegatedBypassOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewers = try container.sdkDecodeIfPresent(.reviewers)
+        reviewers = try container.sdkDecodeIfPresent(.reviewers)
     }
 }
 

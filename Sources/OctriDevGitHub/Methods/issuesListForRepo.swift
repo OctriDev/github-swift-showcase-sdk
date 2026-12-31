@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
-    public struct IssuesListForRepoOptions: Codable {
+public extension IssuesMethods {
+    struct IssuesListForRepoOptions: Codable {
         public var owner: String
         public var repo: String
         public var milestone: String?
@@ -108,7 +108,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListForRepo(
+    static func issuesListForRepo(
         config: ClientConfig,
         options: IssuesListForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -124,7 +124,7 @@ extension IssuesMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/issues"
+                "/issues",
             ].joined(),
             config: config,
             query: [
@@ -145,7 +145,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListForRepo",
             options: requestOptions,
-            errors: ["301": BasicError.self, "404": BasicError.self, "422": ValidationError.self])
+            errors: ["301": BasicError.self, "404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

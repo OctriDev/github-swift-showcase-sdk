@@ -56,16 +56,16 @@ public struct WebhookOrganizationDeleted: Codable {
     }
 }
 
-extension WebhookOrganizationDeleted {
-    public init(from decoder: Decoder) throws {
+public extension WebhookOrganizationDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.membership = try container.sdkDecodeIfPresent(.membership)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        organization = try container.sdkDecodeRequired(.organization)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        membership = try container.sdkDecodeIfPresent(.membership)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 

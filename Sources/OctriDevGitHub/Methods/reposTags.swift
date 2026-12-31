@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per
     /// page.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListTags(
+    static func reposListTags(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,8 @@ extension ReposMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListTags", options: requestOptions)
+            ], decoder: .json, operationId: "reposListTags", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

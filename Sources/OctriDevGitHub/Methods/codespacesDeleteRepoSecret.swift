@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Deletes a development environment secret in a repository using the secret name. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a repository
     /// admin.
@@ -18,7 +18,7 @@ extension CodespacesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func codespacesDeleteRepoSecret(
+    static func codespacesDeleteRepoSecret(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension CodespacesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/codespaces/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -52,7 +52,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListSecretsForAuthenticatedUser(
+    static func codespacesListSecretsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -65,14 +65,15 @@ extension CodespacesMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "codespacesListSecretsForAuthenticatedUser", options: requestOptions)
+            ], decoder: .json, operationId: "codespacesListSecretsForAuthenticatedUser", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
     /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
     /// update secrets. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
     /// personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-    public static func codespacesGetPublicKeyForAuthenticatedUser(
+    static func codespacesGetPublicKeyForAuthenticatedUser(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesUserPublicKey {

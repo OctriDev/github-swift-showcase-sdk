@@ -9,7 +9,7 @@ import Foundation
 
 public enum PrivateRegistriesMethods {}
 
-extension PrivateRegistriesMethods {
+public extension PrivateRegistriesMethods {
     /// Lists all private registry configurations available at the organization-level without revealing their encrypted
     /// values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension PrivateRegistriesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func privateRegistriesListOrgPrivateRegistries(
+    static func privateRegistriesListOrgPrivateRegistries(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -37,7 +37,8 @@ extension PrivateRegistriesMethods {
             decoder: .json,
             operationId: "privateRegistriesListOrgPrivateRegistries",
             options: requestOptions,
-            errors: ["400": BasicError.self, "404": BasicError.self])
+            errors: ["400": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

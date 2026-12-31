@@ -7,17 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each entry
-/// contains key details and its access mode.
-    public func listDeployKeys(
+public extension ReposNamespace {
+    /// Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each
+    /// entry
+    /// contains key details and its access mode.
+    func listDeployKeys(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DeployKey] {
-        return try await ReposMethods.reposListDeployKeys(
+        try await ReposMethods.reposListDeployKeys(
             config: config,
             owner: owner,
             repo: repo,
@@ -27,11 +28,12 @@ extension ReposNamespace {
         )
     }
 
-/// Creates a deploy key that grants access to a repository. Provide the public key in `key` and optionally set `title`
-/// and `read_only` to name the key and control its access. A 201 response returns the created deploy key.
+    /// Creates a deploy key that grants access to a repository. Provide the public key in `key` and optionally set
+    /// `title`
+    /// and `read_only` to name the key and control its access. A 201 response returns the created deploy key.
     ///
     /// You can create a read-only deploy key.
-    public func createDeployKey(
+    func createDeployKey(
         owner: String,
         repo: String,
         key: String,
@@ -39,7 +41,7 @@ extension ReposNamespace {
         readOnly: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeployKey {
-        return try await ReposMethods.reposCreateDeployKey(
+        try await ReposMethods.reposCreateDeployKey(
             config: config,
             owner: owner,
             repo: repo,
@@ -50,15 +52,15 @@ extension ReposNamespace {
         )
     }
 
-/// Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the key whose details you
-/// need.
-    public func getDeployKey(
+    /// Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the key whose details you
+    /// need.
+    func getDeployKey(
         owner: String,
         repo: String,
         keyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeployKey {
-        return try await ReposMethods.reposGetDeployKey(
+        try await ReposMethods.reposGetDeployKey(
             config: config,
             owner: owner,
             repo: repo,
@@ -67,15 +69,15 @@ extension ReposNamespace {
         )
     }
 
-/// Deploy keys are immutable. If you need to update a key, remove the key and create a new one instead.
+    /// Deploy keys are immutable. If you need to update a key, remove the key and create a new one instead.
     @discardableResult
-    public func deleteDeployKey(
+    func deleteDeployKey(
         owner: String,
         repo: String,
         keyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteDeployKey(
+        try await ReposMethods.reposDeleteDeployKey(
             config: config,
             owner: owner,
             repo: repo,

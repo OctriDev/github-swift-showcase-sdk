@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Deletes a secret in an organization using the secret name. OAuth app tokens and personal access tokens (classic)
     /// need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func dependabotDeleteOrgSecret(
+    static func dependabotDeleteOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -26,7 +26,7 @@ extension DependabotMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/dependabot/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -47,7 +47,7 @@ extension DependabotMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func dependabotListSelectedReposForOrgSecret(
+    static func dependabotListSelectedReposForOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -62,13 +62,14 @@ extension DependabotMethods {
                 sdkPathParameter("org", org),
                 "/dependabot/secrets/",
                 sdkPathParameter("secret_name", secretName),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "dependabotListSelectedReposForOrgSecret", options: requestOptions)
+            ], decoder: .json, operationId: "dependabotListSelectedReposForOrgSecret", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

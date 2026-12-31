@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use
     /// `page` and `per_page` to paginate the results.
     ///
@@ -25,7 +25,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListMilestones(
+    static func issuesListMilestones(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -50,7 +50,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListMilestones",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

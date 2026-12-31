@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Users with pull access can view deployment statuses for a deployment:
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeploymentStatuses(
+    static func reposListDeploymentStatuses(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/deployments/",
                 sdkPathParameter("deployment_id", deploymentId),
-                "/statuses"
+                "/statuses",
             ].joined(),
             config: config,
             query: [
@@ -48,7 +48,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListDeploymentStatuses",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

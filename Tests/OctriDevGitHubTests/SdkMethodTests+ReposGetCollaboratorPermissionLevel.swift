@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetCollaboratorPermissionLevel")
         await example.expectRefusal {
-        try await client.repos.getCollaboratorPermissionLevel(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    username: "Example Name"
-                )
+            try await client.repos.getCollaboratorPermissionLevel(
+                owner: "octocat",
+                repo: "Hello-World",
+                username: "Example Name"
+            )
         }
     }
 
@@ -22,11 +22,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetCollaboratorPermissionLevel", "404")
         await example.expectError(404) {
-        try await client.repos.getCollaboratorPermissionLevel(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    username: "Example Name"
-                )
+            try await client.repos.getCollaboratorPermissionLevel(
+                owner: "octocat",
+                repo: "Hello-World",
+                username: "Example Name"
+            )
         }
     }
 }

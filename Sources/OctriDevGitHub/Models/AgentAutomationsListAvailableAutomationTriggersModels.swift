@@ -18,14 +18,11 @@ public indirect enum AgentAutomationsListAvailableAutomationTriggersResponseItem
 }
 
 extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -37,9 +34,12 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString(value): try container.encode(value)
-        case let .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray(value): try container.encode(value)
-        case let .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger(value): try container.encode(value)
+        case let .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString(value): try container
+            .encode(value)
+        case let .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray(value): try container
+            .encode(value)
+        case let .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger(value): try container
+            .encode(value)
         }
     }
 }
@@ -47,20 +47,20 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
 extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(
-            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString.self
-        ),
+               AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString.self
+           ),
            sdkKeepsEveryKey(value, of: raw) {
             return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString(value)
         }
         if let value = try? container.decode(
-            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray.self
-        ),
+               AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray.self
+           ),
            sdkKeepsEveryKey(value, of: raw) {
             return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray(value)
         }
         if let value = try? container.decode(
-            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger.self
-        ),
+               AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger.self
+           ),
            sdkKeepsEveryKey(value, of: raw) {
             return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger(value)
         }
@@ -73,17 +73,17 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
         if let value = try? container.decode(
             AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString.self
         ) {
-            return             .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString(value)
+            return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString(value)
         }
         if let value = try? container.decode(
             AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray.self
         ) {
-            return             .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray(value)
+            return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray(value)
         }
         if let value = try? container.decode(
             AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger.self
         ) {
-            return             .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger(value)
+            return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger(value)
         }
         return nil
     }
@@ -98,23 +98,25 @@ public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsI
 
     public init(type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -139,11 +141,11 @@ public struct AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorEr
     }
 }
 
-extension AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -178,12 +180,12 @@ public struct AgentAutomationsListAvailableAutomationTriggersUnauthorizedError: 
     }
 }
 
-extension AgentAutomationsListAvailableAutomationTriggersUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAvailableAutomationTriggersUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -217,12 +219,12 @@ public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsI
     }
 }
 
-extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItems {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItems {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.minLength = try container.sdkDecodeIfPresent(.minLength)
-        if let value = self.minLength {
+        type = try container.sdkDecodeRequired(.type)
+        minLength = try container.sdkDecodeIfPresent(.minLength)
+        if let value = minLength {
             try validateRange(
                 "minLength",
                 Double(value),
@@ -252,11 +254,12 @@ public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsI
     ) throws {
         self.type = type
         self.minLength = minLength
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringType.allCases
+                .map(\.rawValue)
+        )
         if let value = self.minLength {
             try validateRange(
                 "minLength",
@@ -271,17 +274,18 @@ public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsI
     }
 }
 
-extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.minLength = try container.sdkDecodeIfPresent(.minLength)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringType.allCases.map(\.rawValue)
-            )
-        if let value = self.minLength {
+        type = try container.sdkDecodeRequired(.type)
+        minLength = try container.sdkDecodeIfPresent(.minLength)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringType.allCases
+                .map(\.rawValue)
+        )
+        if let value = minLength {
             try validateRange(
                 "minLength",
                 Double(value),
@@ -325,11 +329,12 @@ public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsI
         self.minItems = minItems
         self.maxItems = maxItems
         self.uniqueItems = uniqueItems
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayType.allCases
+                .map(\.rawValue)
+        )
         if let value = self.minItems {
             try validateRange(
                 "minItems",
@@ -355,20 +360,21 @@ public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsI
     }
 }
 
-extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.items = try container.sdkDecodeRequired(.items)
-        self.minItems = try container.sdkDecodeIfPresent(.minItems)
-        self.maxItems = try container.sdkDecodeIfPresent(.maxItems)
-        self.uniqueItems = try container.sdkDecodeIfPresent(.uniqueItems)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayType.allCases.map(\.rawValue)
-            )
-        if let value = self.minItems {
+        type = try container.sdkDecodeRequired(.type)
+        items = try container.sdkDecodeRequired(.items)
+        minItems = try container.sdkDecodeIfPresent(.minItems)
+        maxItems = try container.sdkDecodeIfPresent(.maxItems)
+        uniqueItems = try container.sdkDecodeIfPresent(.uniqueItems)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayType.allCases
+                .map(\.rawValue)
+        )
+        if let value = minItems {
             try validateRange(
                 "minItems",
                 Double(value),
@@ -379,7 +385,7 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
                 multipleOf: nil
             )
         }
-        if let value = self.maxItems {
+        if let value = maxItems {
             try validateRange(
                 "maxItems",
                 Double(value),

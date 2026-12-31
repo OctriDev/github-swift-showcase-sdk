@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetOrgRuleSuites")
         let actual = try await client.repos.getOrgRuleSuites(
-                    options: ReposMethods.ReposGetOrgRuleSuitesOptions(
-                        org: "org",
-                        ref: "ref",
-                        repositoryName: "Example Name",
-                        timePeriod: example.argument("timePeriod"),
-                        actorName: "Example Name",
-                        ruleSuiteResult: example.argument("ruleSuiteResult"),
-                        evaluateStatus: example.argument("ruleSuiteResult"),
-                        perPage: 30,
-                        page: 1
-                    )
-                )
+            options: ReposMethods.ReposGetOrgRuleSuitesOptions(
+                org: "org",
+                ref: "ref",
+                repositoryName: "Example Name",
+                timePeriod: example.argument("timePeriod"),
+                actorName: "Example Name",
+                ruleSuiteResult: example.argument("ruleSuiteResult"),
+                evaluateStatus: example.argument("ruleSuiteResult"),
+                perPage: 30,
+                page: 1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetOrgRuleSuites", "404")
         await example.expectError(404) {
-        try await client.repos.getOrgRuleSuites(
-                    options: ReposMethods.ReposGetOrgRuleSuitesOptions(
-                        org: "org",
-                        ref: "ref",
-                        repositoryName: "Example Name",
-                        timePeriod: example.argument("timePeriod"),
-                        actorName: "Example Name",
-                        ruleSuiteResult: example.argument("ruleSuiteResult"),
-                        evaluateStatus: example.argument("ruleSuiteResult"),
-                        perPage: 30,
-                        page: 1
-                    )
+            try await client.repos.getOrgRuleSuites(
+                options: ReposMethods.ReposGetOrgRuleSuitesOptions(
+                    org: "org",
+                    ref: "ref",
+                    repositoryName: "Example Name",
+                    timePeriod: example.argument("timePeriod"),
+                    actorName: "Example Name",
+                    ruleSuiteResult: example.argument("ruleSuiteResult"),
+                    evaluateStatus: example.argument("ruleSuiteResult"),
+                    perPage: 30,
+                    page: 1
                 )
+            )
         }
     }
 }

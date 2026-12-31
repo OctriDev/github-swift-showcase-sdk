@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
     /// for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate
     /// the results.
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListBranches(
+    static func reposListBranches(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListBranches",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

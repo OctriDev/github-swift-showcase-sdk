@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Gets a comment on a gist. This endpoint supports the following custom media types. For more information, see
     /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
     /// not pass any specific media type.
@@ -15,7 +15,7 @@ extension GistsMethods {
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
     ///   - commentId: The unique identifier of the comment.
-    public static func gistsGetComment(
+    static func gistsGetComment(
         config: ClientConfig,
         gistId: String,
         commentId: Int,
@@ -27,7 +27,7 @@ extension GistsMethods {
                 "/gists/",
                 sdkPathParameter("gist_id", gistId),
                 "/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -46,7 +46,7 @@ extension GistsMethods {
     ///   - gistId: The unique identifier of the gist.
     ///   - commentId: The unique identifier of the comment.
     ///   - body: The comment text.
-    public static func gistsUpdateComment(
+    static func gistsUpdateComment(
         config: ClientConfig,
         gistId: String,
         commentId: Int,
@@ -63,7 +63,7 @@ extension GistsMethods {
                 "/gists/",
                 sdkPathParameter("gist_id", gistId),
                 "/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,7 +81,7 @@ extension GistsMethods {
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
     ///   - commentId: The unique identifier of the comment.
-    public static func gistsDeleteComment(
+    static func gistsDeleteComment(
         config: ClientConfig,
         gistId: String,
         commentId: Int,
@@ -93,7 +93,7 @@ extension GistsMethods {
                 "/gists/",
                 sdkPathParameter("gist_id", gistId),
                 "/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -110,6 +110,6 @@ struct GistsUpdateCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
     }
 }

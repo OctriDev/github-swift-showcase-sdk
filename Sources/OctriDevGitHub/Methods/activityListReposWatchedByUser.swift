@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Lists repositories that a specified GitHub user is watching. Use `page` and `per_page` to paginate the results.
     ///
     /// Lists repositories a user is watching.
@@ -18,7 +18,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReposWatchedByUser(
+    static func activityListReposWatchedByUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListReposWatchedByUser", options: requestOptions)
+            ], decoder: .json, operationId: "activityListReposWatchedByUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

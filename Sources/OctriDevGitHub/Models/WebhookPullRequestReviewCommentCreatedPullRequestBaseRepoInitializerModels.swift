@@ -5,9 +5,9 @@ import Foundation
 
 // WebhookPullRequestReviewCommentCreated domain models
 
-extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
+public extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         archiveUrl: String,
         archived: Bool,
         assigneesUrl: String,
@@ -62,7 +62,7 @@ extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoPushedAt?,
         releasesUrl: String,
@@ -100,7 +100,7 @@ extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
         mergeCommitTitle: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoMergeCommitTitle? = nil,
         organization: String? = nil,
         permissions: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoPermissions? = nil,
-        `public`: Bool? = nil,
+        public: Bool? = nil,
         roleName: String? = nil,
         squashMergeCommitMessage: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitMessage? =
             nil,
@@ -164,7 +164,7 @@ extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
             openIssues: openIssues,
             openIssuesCount: openIssuesCount,
             owner: owner,
-            `private`: `private`,
+            private: `private`,
             pullsUrl: pullsUrl,
             pushedAt: pushedAt,
             releasesUrl: releasesUrl,
@@ -202,7 +202,7 @@ extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
         self.mergeCommitTitle = mergeCommitTitle
         self.organization = organization
         self.permissions = permissions
-        self.`public` = `public`
+        self.public = `public`
         self.roleName = roleName
         self.squashMergeCommitMessage = squashMergeCommitMessage
         self.squashMergeCommitTitle = squashMergeCommitTitle
@@ -216,18 +216,18 @@ extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
 
 extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
     func sdkValidateConstraintsFromCloneUrl() throws {
-            try sdkValidateUri("clone_url", self.cloneUrl)
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("git_url", self.gitUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-        if let value = self.mirrorUrl {
+        try sdkValidateUri("clone_url", cloneUrl)
+        try sdkValidateUri("contributors_url", contributorsUrl)
+        try sdkValidateUri("deployments_url", deploymentsUrl)
+        try sdkValidateUri("downloads_url", downloadsUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("git_url", gitUrl)
+        try sdkValidateUri("hooks_url", hooksUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("languages_url", languagesUrl)
+        try sdkValidateUri("merges_url", mergesUrl)
+        if let value = mirrorUrl {
             try sdkValidateUri("mirror_url", value)
         }
     }
@@ -235,14 +235,14 @@ extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
 
 extension WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo {
     func sdkValidateConstraintsFromStargazersUrl() throws {
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
-            try sdkValidateUri("svn_url", self.svnUrl)
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("stargazers_url", stargazersUrl)
+        try sdkValidateUri("subscribers_url", subscribersUrl)
+        try sdkValidateUri("subscription_url", subscriptionUrl)
+        try sdkValidateUri("svn_url", svnUrl)
+        try sdkValidateUri("tags_url", tagsUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -252,7 +252,6 @@ public indirect enum WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoCr
 }
 
 extension WebhookPullRequestReviewCommentCreatedPullRequestHeadRepoCreatedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -317,7 +316,7 @@ public struct WebhookPullRequestReviewCommentCreatedPullRequestLabelsItem: Codab
 
     public init(
         color: String,
-        `default`: Bool,
+        default: Bool,
         description: String?,
         id: Int,
         name: String,
@@ -325,27 +324,27 @@ public struct WebhookPullRequestReviewCommentCreatedPullRequestLabelsItem: Codab
         url: String
     ) throws {
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.description = description
         self.id = id
         self.name = name
         self.nodeId = nodeId
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookPullRequestReviewCommentCreatedPullRequestLabelsItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewCommentCreatedPullRequestLabelsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        color = try container.sdkDecodeRequired(.color)
+        self.default = try container.sdkDecodeRequired(.default)
+        description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -434,29 +433,29 @@ public struct WebhookPullRequestReviewCommentCreatedPullRequestRequestedTeamsIte
     }
 }
 
-extension WebhookPullRequestReviewCommentCreatedPullRequestRequestedTeamsItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewCommentCreatedPullRequestRequestedTeamsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.membersUrl = try container.sdkDecodeIfPresent(.membersUrl)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.parent = try container.sdkDecodeIfPresent(.parent)
-        self.permission = try container.sdkDecodeIfPresent(.permission)
-        self.privacy = try container.sdkDecodeIfPresent(.privacy)
-        self.repositoriesUrl = try container.sdkDecodeIfPresent(.repositoriesUrl)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.htmlUrl {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        description = try container.sdkDecodeIfPresent(.description)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        membersUrl = try container.sdkDecodeIfPresent(.membersUrl)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        parent = try container.sdkDecodeIfPresent(.parent)
+        permission = try container.sdkDecodeIfPresent(.permission)
+        privacy = try container.sdkDecodeIfPresent(.privacy)
+        repositoriesUrl = try container.sdkDecodeIfPresent(.repositoriesUrl)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.repositoriesUrl {
+        if let value = repositoriesUrl {
             try sdkValidateUri("repositories_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -554,41 +553,41 @@ public struct WebhookPullRequestReviewCommentCreatedPullRequestMilestone: Codabl
     }
 }
 
-extension WebhookPullRequestReviewCommentCreatedPullRequestMilestone {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewCommentCreatedPullRequestMilestone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.closedAt = try container.sdkDecodeIfPresent(.closedAt)
-        self.closedIssues = try container.sdkDecodeRequired(.closedIssues)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.dueOn = try container.sdkDecodeIfPresent(.dueOn)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.labelsUrl = try container.sdkDecodeRequired(.labelsUrl)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.openIssues = try container.sdkDecodeRequired(.openIssues)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
+        closedAt = try container.sdkDecodeIfPresent(.closedAt)
+        closedIssues = try container.sdkDecodeRequired(.closedIssues)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        description = try container.sdkDecodeIfPresent(.description)
+        dueOn = try container.sdkDecodeIfPresent(.dueOn)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        labelsUrl = try container.sdkDecodeRequired(.labelsUrl)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        number = try container.sdkDecodeRequired(.number)
+        openIssues = try container.sdkDecodeRequired(.openIssues)
+        state = try container.sdkDecodeRequired(.state)
+        title = try container.sdkDecodeRequired(.title)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
         try sdkValidateConstraints()
     }
 }
 
 extension WebhookPullRequestReviewCommentCreatedPullRequestMilestone {
     func sdkValidateConstraints() throws {
-        if let value = self.closedAt {
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.dueOn {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = dueOn {
             try sdkValidateDateTime("due_on", sdkWireString(value))
         }
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("labels_url", self.labelsUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("labels_url", labelsUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("url", url)
     }
 }

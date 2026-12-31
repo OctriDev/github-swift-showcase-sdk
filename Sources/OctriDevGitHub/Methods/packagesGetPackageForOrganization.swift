@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Gets a specific package in an organization. OAuth app tokens and personal access tokens (classic) need the
     /// `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub Packages."
     ///
@@ -20,7 +20,7 @@ extension PackagesMethods {
     ///     Container registry.
     ///   - packageName: The name of the package.
     ///   - org: The organization name. The name is not case sensitive.
-    public static func packagesGetPackageForOrganization(
+    static func packagesGetPackageForOrganization(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -35,7 +35,7 @@ extension PackagesMethods {
                 "/packages/",
                 sdkPathParameter("package_type", packageType),
                 "/",
-                sdkPathParameter("package_name", packageName)
+                sdkPathParameter("package_name", packageName),
             ].joined(),
             config: config,
             decoder: .json,

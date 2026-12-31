@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
     /// than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint.
     /// This endpoint supports the following custom media types. For more information, see "Media types." -
@@ -28,7 +28,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListCommits(
+    static func pullsListCommits(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,13 +46,14 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/commits"
+                "/commits",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "pullsListCommits", options: requestOptions)
+            ], decoder: .json, operationId: "pullsListCommits", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

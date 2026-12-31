@@ -148,49 +148,49 @@ public struct WebhookPullRequestReviewThreadResolvedThreadCommentsItem: Codable 
         self.user = user
         self.inReplyToId = inReplyToId
         self.subjectType = subjectType
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("pull_request_url", self.pullRequestUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookPullRequestReviewThreadResolvedThreadCommentsItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewThreadResolvedThreadCommentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.commitId = try container.sdkDecodeRequired(.commitId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.diffHunk = try container.sdkDecodeRequired(.diffHunk)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.line = try container.sdkDecodeIfPresent(.line)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.originalCommitId = try container.sdkDecodeRequired(.originalCommitId)
-        self.originalLine = try container.sdkDecodeIfPresent(.originalLine)
-        self.originalPosition = try container.sdkDecodeRequired(.originalPosition)
-        self.originalStartLine = try container.sdkDecodeIfPresent(.originalStartLine)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.position = try container.sdkDecodeIfPresent(.position)
-        self.pullRequestReviewId = try container.sdkDecodeIfPresent(.pullRequestReviewId)
-        self.pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
-        self.reactions = try container.sdkDecodeRequired(.reactions)
-        self.side = try container.sdkDecodeRequired(.side)
-        self.startLine = try container.sdkDecodeIfPresent(.startLine)
-        self.startSide = try container.sdkDecodeIfPresent(.startSide)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.inReplyToId = try container.sdkDecodeIfPresent(.inReplyToId)
-        self.subjectType = try container.sdkDecodeIfPresent(.subjectType)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        links = try container.sdkDecodeRequired(.links)
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        body = try container.sdkDecodeRequired(.body)
+        commitId = try container.sdkDecodeRequired(.commitId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        diffHunk = try container.sdkDecodeRequired(.diffHunk)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        line = try container.sdkDecodeIfPresent(.line)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        originalCommitId = try container.sdkDecodeRequired(.originalCommitId)
+        originalLine = try container.sdkDecodeIfPresent(.originalLine)
+        originalPosition = try container.sdkDecodeRequired(.originalPosition)
+        originalStartLine = try container.sdkDecodeIfPresent(.originalStartLine)
+        path = try container.sdkDecodeRequired(.path)
+        position = try container.sdkDecodeIfPresent(.position)
+        pullRequestReviewId = try container.sdkDecodeIfPresent(.pullRequestReviewId)
+        pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
+        reactions = try container.sdkDecodeRequired(.reactions)
+        side = try container.sdkDecodeRequired(.side)
+        startLine = try container.sdkDecodeIfPresent(.startLine)
+        startSide = try container.sdkDecodeIfPresent(.startSide)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
+        user = try container.sdkDecodeIfPresent(.user)
+        inReplyToId = try container.sdkDecodeIfPresent(.inReplyToId)
+        subjectType = try container.sdkDecodeIfPresent(.subjectType)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("pull_request_url", pullRequestUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -439,7 +439,7 @@ public struct WebhookPullRequestReviewThreadResolvedPullRequestBaseRepo: Codable
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestReviewThreadResolvedPullRequestBaseRepoPushedAt?,
         releasesUrl: String,
@@ -515,7 +515,7 @@ public struct WebhookPullRequestReviewThreadResolvedPullRequestBaseRepo: Codable
         self.openIssues = openIssues
         self.openIssuesCount = openIssuesCount
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.pushedAt = pushedAt
         self.releasesUrl = releasesUrl

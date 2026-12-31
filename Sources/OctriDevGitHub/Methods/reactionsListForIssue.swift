@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit
     /// it to list all reactions; use `page` and `per_page` to paginate the results.
     ///
@@ -26,7 +26,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForIssue(
+    static func reactionsListForIssue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension ReactionsMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/reactions"
+                "/reactions",
             ].joined(),
             config: config,
             query: [
@@ -56,7 +56,8 @@ extension ReactionsMethods {
             decoder: .json,
             operationId: "reactionsListForIssue",
             options: requestOptions,
-            errors: ["404": BasicError.self, "410": BasicError.self])
+            errors: ["404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in
     /// a repository. Authenticated users must have admin access to the repository to use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -20,7 +20,7 @@ extension ActionsMethods {
     ///   - runnerId: Unique identifier of the self-hosted runner.
     ///   - labels: The names of the custom labels to set for the runner. You can pass
     ///     an empty array to remove all custom labels.
-    public static func actionsSetCustomLabelsForSelfHostedRunnerForRepo(
+    static func actionsSetCustomLabelsForSelfHostedRunnerForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             body: requestBody,
@@ -63,7 +63,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
+    static func actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -79,7 +79,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             decoder: .json,
@@ -96,6 +96,6 @@ struct ActionsSetCustomLabelsForSelfHostedRunnerForRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.labels, forKey: SdkCodingKey("labels"))
+        try keyedContainer.encode(labels, forKey: SdkCodingKey("labels"))
     }
 }

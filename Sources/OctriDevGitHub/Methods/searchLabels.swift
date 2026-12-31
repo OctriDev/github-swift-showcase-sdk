@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results
     /// [per page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for labels, you
     /// can get text match metadata for the label **name** and **description** fields when you pass the `text-match`
@@ -32,7 +32,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchLabels(
+    static func searchLabels(
         config: ClientConfig,
         repositoryId: Int,
         q: String,
@@ -57,7 +57,8 @@ extension SearchMethods {
             decoder: .json,
             operationId: "searchLabels",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.data
     }
 }

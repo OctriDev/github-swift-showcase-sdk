@@ -7,10 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotNamespace {
-/// Retrieves an organization's Copilot subscription details, including its seat breakdown and feature policies. Use
-/// `org` to identify the organization; only organization owners can view these details. OAuth app tokens and classic
-/// personal access tokens need the `manage_billing:copilot` or `read:org` scope.
+public extension CopilotNamespace {
+    /// Retrieves an organization's Copilot subscription details, including its seat breakdown and feature policies. Use
+    /// `org` to identify the organization; only organization owners can view these details. OAuth app tokens and
+    /// classic
+    /// personal access tokens need the `manage_billing:copilot` or `read:org` scope.
     ///
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets information about an
     /// organization's Copilot subscription, including seat breakdown and feature policies. To configure these settings,
@@ -18,31 +19,33 @@ extension CopilotNamespace {
     /// your organization." Only organization owners can view details about the organization's Copilot Business or
     /// Copilot Enterprise subscription. OAuth app tokens and personal access tokens (classic) need either the
     /// `manage_billing:copilot` or `read:org` scopes to use this endpoint.
-    public func getCopilotOrganizationDetails(
+    func getCopilotOrganizationDetails(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotOrganizationDetails {
-        return try await CopilotMethods.copilotGetCopilotOrganizationDetails(
+        try await CopilotMethods.copilotGetCopilotOrganizationDetails(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Lists all Copilot seats for which an
-/// organization with a Copilot Business or Copilot Enterprise subscription is currently being billed. Only organization
-/// owners can view assigned seats. Each seat object contains information about the assigned user's most recent Copilot
-/// activity. Users must have telemetry enabled in their IDE for Copilot in the IDE activity to be reflected in
-/// `last_activity_at`. For more information about activity data, see [Metrics data properties for GitHub
-/// Copilot](https://docs.github.com/copilot/reference/metrics-data). OAuth app tokens and personal access tokens
-/// (classic) need either the `manage_billing:copilot` or `read:org` scopes to use this endpoint.
-    public func listCopilotSeats(
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Lists all Copilot seats for which an
+    /// organization with a Copilot Business or Copilot Enterprise subscription is currently being billed. Only
+    /// organization
+    /// owners can view assigned seats. Each seat object contains information about the assigned user's most recent
+    /// Copilot
+    /// activity. Users must have telemetry enabled in their IDE for Copilot in the IDE activity to be reflected in
+    /// `last_activity_at`. For more information about activity data, see [Metrics data properties for GitHub
+    /// Copilot](https://docs.github.com/copilot/reference/metrics-data). OAuth app tokens and personal access tokens
+    /// (classic) need either the `manage_billing:copilot` or `read:org` scopes to use this endpoint.
+    func listCopilotSeats(
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotListCopilotSeatsResponse {
-        return try await CopilotMethods.copilotListCopilotSeats(
+        try await CopilotMethods.copilotListCopilotSeats(
             config: config,
             org: org,
             page: page,
@@ -51,9 +54,11 @@ extension CopilotNamespace {
         )
     }
 
-/// Creates Copilot seats for users in the specified organization teams. Supply `selected_teams` with at least one team
-/// name; the organization must have a Copilot Business or Copilot Enterprise subscription and a configured public code
-/// suggestions policy. The organization is billed for each seat according to its Copilot plan.
+    /// Creates Copilot seats for users in the specified organization teams. Supply `selected_teams` with at least one
+    /// team
+    /// name; the organization must have a Copilot Business or Copilot Enterprise subscription and a configured public
+    /// code
+    /// suggestions policy. The organization is billed for each seat according to its Copilot plan.
     ///
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Purchases a GitHub Copilot seat for all
     /// users within each specified team. The organization will be billed for each seat based on the organization's
@@ -65,12 +70,12 @@ extension CopilotNamespace {
     /// Copilot in your organization." The response contains the total number of new seats that were created and
     /// existing seats that were refreshed. OAuth app tokens and personal access tokens (classic) need either the
     /// `manage_billing:copilot` or `admin:org` scopes to use this endpoint.
-    public func addCopilotSeatsForTeams(
+    func addCopilotSeatsForTeams(
         org: String,
         selectedTeams: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotAddCopilotSeatsForTeamsResponse {
-        return try await CopilotMethods.copilotAddCopilotSeatsForTeams(
+        try await CopilotMethods.copilotAddCopilotSeatsForTeams(
             config: config,
             org: org,
             selectedTeams: selectedTeams,
@@ -78,10 +83,11 @@ extension CopilotNamespace {
         )
     }
 
-/// Triggers cancellation of Copilot seats for users in the specified organization teams by setting those seats to
-/// pending cancellation. Supply `selected_teams` with at least one team name; only organization owners can cancel seats
-/// for organization members. Affected users lose Copilot access at the end of the current billing cycle unless they
-/// retain access through another team.
+    /// Triggers cancellation of Copilot seats for users in the specified organization teams by setting those seats to
+    /// pending cancellation. Supply `selected_teams` with at least one team name; only organization owners can cancel
+    /// seats
+    /// for organization members. Affected users lose Copilot access at the end of the current billing cycle unless they
+    /// retain access through another team.
     ///
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Sets seats for all members of each team
     /// specified to "pending cancellation". This will cause the members of the specified team(s) to lose access to
@@ -90,12 +96,12 @@ extension CopilotNamespace {
     /// organization." Only organization owners can cancel Copilot seats for their organization members. The response
     /// contains the total number of seats set to "pending cancellation". OAuth app tokens and personal access tokens
     /// (classic) need either the `manage_billing:copilot` or `admin:org` scopes to use this endpoint.
-    public func cancelCopilotSeatAssignmentForTeams(
+    func cancelCopilotSeatAssignmentForTeams(
         org: String,
         selectedTeams: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotCancelCopilotSeatAssignmentForTeamsResponse {
-        return try await CopilotMethods.copilotCancelCopilotSeatAssignmentForTeams(
+        try await CopilotMethods.copilotCancelCopilotSeatAssignmentForTeams(
             config: config,
             org: org,
             selectedTeams: selectedTeams,
@@ -103,9 +109,10 @@ extension CopilotNamespace {
         )
     }
 
-/// Creates Copilot seats for organization members listed in `selected_usernames`. Submit at least one username; the
-/// organization must have a Copilot Business or Copilot Enterprise subscription, billing configured, and a suggestion
-/// matching policy set. The organization is billed for each seat, and only organization owners can purchase seats.
+    /// Creates Copilot seats for organization members listed in `selected_usernames`. Submit at least one username; the
+    /// organization must have a Copilot Business or Copilot Enterprise subscription, billing configured, and a
+    /// suggestion
+    /// matching policy set. The organization is billed for each seat, and only organization owners can purchase seats.
     ///
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Purchases a GitHub Copilot seat for
     /// each user specified. The organization will be billed for each seat based on the organization's Copilot plan. For
@@ -117,12 +124,12 @@ extension CopilotNamespace {
     /// organization." The response contains the total number of new seats that were created and existing seats that
     /// were refreshed. OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot`
     /// or `admin:org` scopes to use this endpoint.
-    public func addCopilotSeatsForUsers(
+    func addCopilotSeatsForUsers(
         org: String,
         selectedUsernames: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotAddCopilotSeatsForUsersResponse {
-        return try await CopilotMethods.copilotAddCopilotSeatsForUsers(
+        try await CopilotMethods.copilotAddCopilotSeatsForUsers(
             config: config,
             org: org,
             selectedUsernames: selectedUsernames,
@@ -130,9 +137,9 @@ extension CopilotNamespace {
         )
     }
 
-/// Cancels Copilot seat assignments for the organization members listed in `selected_usernames`. Their seats become
-/// pending cancellation, and members lose access at the end of the current billing cycle unless they retain access
-/// through team membership. Only organization owners can cancel seats for organization members.
+    /// Cancels Copilot seat assignments for the organization members listed in `selected_usernames`. Their seats become
+    /// pending cancellation, and members lose access at the end of the current billing cycle unless they retain access
+    /// through team membership. Only organization owners can cancel seats for organization members.
     ///
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Sets seats for all users specified to
     /// "pending cancellation". This will cause the specified users to lose access to GitHub Copilot at the end of the
@@ -141,12 +148,12 @@ extension CopilotNamespace {
     /// can cancel Copilot seats for their organization members. The response contains the total number of seats set to
     /// "pending cancellation". OAuth app tokens and personal access tokens (classic) need either the
     /// `manage_billing:copilot` or `admin:org` scopes to use this endpoint.
-    public func cancelCopilotSeatAssignmentForUsers(
+    func cancelCopilotSeatAssignmentForUsers(
         org: String,
         selectedUsernames: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotCancelCopilotSeatAssignmentForUsersResponse {
-        return try await CopilotMethods.copilotCancelCopilotSeatAssignmentForUsers(
+        try await CopilotMethods.copilotCancelCopilotSeatAssignmentForUsers(
             config: config,
             org: org,
             selectedUsernames: selectedUsernames,

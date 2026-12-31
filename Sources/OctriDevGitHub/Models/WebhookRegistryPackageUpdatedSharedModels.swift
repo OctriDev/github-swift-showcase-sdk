@@ -56,16 +56,16 @@ public struct WebhookRegistryPackageUpdated: Codable {
     }
 }
 
-extension WebhookRegistryPackageUpdated {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackageUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.registryPackage = try container.sdkDecodeRequired(.registryPackage)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        registryPackage = try container.sdkDecodeRequired(.registryPackage)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 
@@ -208,33 +208,33 @@ public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersion: Codabl
     }
 }
 
-extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersion {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.bodyHtml = try container.sdkDecodeRequired(.bodyHtml)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.installationCommand = try container.sdkDecodeRequired(.installationCommand)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.packageFiles = try container.sdkDecodeRequired(.packageFiles)
-        self.packageUrl = try container.sdkDecodeRequired(.packageUrl)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.targetCommitish = try container.sdkDecodeRequired(.targetCommitish)
-        self.targetOid = try container.sdkDecodeRequired(.targetOid)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.dockerMetadata = try container.sdkDecodeIfPresent(.dockerMetadata)
-        self.draft = try container.sdkDecodeIfPresent(.draft)
-        self.manifest = try container.sdkDecodeIfPresent(.manifest)
-        self.prerelease = try container.sdkDecodeIfPresent(.prerelease)
-        self.release = try container.sdkDecodeIfPresent(.release)
-        self.rubygemsMetadata = try container.sdkDecodeIfPresent(.rubygemsMetadata)
-        self.tagName = try container.sdkDecodeIfPresent(.tagName)
+        author = try container.sdkDecodeRequired(.author)
+        body = try container.sdkDecodeRequired(.body)
+        bodyHtml = try container.sdkDecodeRequired(.bodyHtml)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeRequired(.description)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        installationCommand = try container.sdkDecodeRequired(.installationCommand)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        name = try container.sdkDecodeRequired(.name)
+        packageFiles = try container.sdkDecodeRequired(.packageFiles)
+        packageUrl = try container.sdkDecodeRequired(.packageUrl)
+        summary = try container.sdkDecodeRequired(.summary)
+        targetCommitish = try container.sdkDecodeRequired(.targetCommitish)
+        targetOid = try container.sdkDecodeRequired(.targetOid)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        version = try container.sdkDecodeRequired(.version)
+        dockerMetadata = try container.sdkDecodeIfPresent(.dockerMetadata)
+        draft = try container.sdkDecodeIfPresent(.draft)
+        manifest = try container.sdkDecodeIfPresent(.manifest)
+        prerelease = try container.sdkDecodeIfPresent(.prerelease)
+        release = try container.sdkDecodeIfPresent(.release)
+        rubygemsMetadata = try container.sdkDecodeIfPresent(.rubygemsMetadata)
+        tagName = try container.sdkDecodeIfPresent(.tagName)
     }
 }
 
@@ -304,20 +304,20 @@ public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageF
     }
 }
 
-extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.md5 = try container.sdkDecodeIfPresent(.md5)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.sha1 = try container.sdkDecodeIfPresent(.sha1)
-        self.sha256 = try container.sdkDecodeIfPresent(.sha256)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        md5 = try container.sdkDecodeIfPresent(.md5)
+        name = try container.sdkDecodeIfPresent(.name)
+        sha1 = try container.sdkDecodeIfPresent(.sha1)
+        sha256 = try container.sdkDecodeIfPresent(.sha256)
+        size = try container.sdkDecodeIfPresent(.size)
+        state = try container.sdkDecodeIfPresent(.state)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -427,28 +427,28 @@ public struct WebhookRegistryPackageUpdatedRegistryPackageOwner: Codable {
     }
 }
 
-extension WebhookRegistryPackageUpdatedRegistryPackageOwner {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackageUpdatedRegistryPackageOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeRequired(.followersUrl)
-        self.followingUrl = try container.sdkDecodeRequired(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeRequired(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeRequired(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeRequired(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeRequired(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeRequired(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeRequired(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeRequired(.subscriptionsUrl)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
+        followersUrl = try container.sdkDecodeRequired(.followersUrl)
+        followingUrl = try container.sdkDecodeRequired(.followingUrl)
+        gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
+        gravatarId = try container.sdkDecodeRequired(.gravatarId)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        organizationsUrl = try container.sdkDecodeRequired(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeRequired(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeRequired(.reposUrl)
+        siteAdmin = try container.sdkDecodeRequired(.siteAdmin)
+        starredUrl = try container.sdkDecodeRequired(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeRequired(.subscriptionsUrl)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
     }
 }
 
@@ -466,10 +466,10 @@ public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMe
     }
 }
 
-extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
@@ -544,20 +544,20 @@ public struct WebhookRegistryPackageUpdatedRegistryPackage: Codable {
     }
 }
 
-extension WebhookRegistryPackageUpdatedRegistryPackage {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackageUpdatedRegistryPackage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.ecosystem = try container.sdkDecodeRequired(.ecosystem)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.namespace = try container.sdkDecodeRequired(.namespace)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.packageType = try container.sdkDecodeRequired(.packageType)
-        self.packageVersion = try container.sdkDecodeRequired(.packageVersion)
-        self.registry = try container.sdkDecodeIfPresent(.registry)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        ecosystem = try container.sdkDecodeRequired(.ecosystem)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        namespace = try container.sdkDecodeRequired(.namespace)
+        owner = try container.sdkDecodeRequired(.owner)
+        packageType = try container.sdkDecodeRequired(.packageType)
+        packageVersion = try container.sdkDecodeRequired(.packageVersion)
+        registry = try container.sdkDecodeIfPresent(.registry)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }

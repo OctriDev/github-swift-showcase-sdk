@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Invite people to an organization by using their GitHub user ID or their email address. In order to create
     /// invitations in an organization, the authenticated user must be an organization owner. This endpoint triggers
     /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
@@ -29,7 +29,7 @@ extension OrgsMethods {
     ///     be one of the roles listed above. Only works if the invitee was previously
     ///     part of your organization.
     ///   - teamIds: Specify IDs for the teams you want to invite new members to.
-    public static func orgsCreateInvitation(
+    static func orgsCreateInvitation(
         config: ClientConfig,
         org: String,
         inviteeId: Int? = nil,
@@ -83,9 +83,9 @@ struct OrgsCreateInvitationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.inviteeId, forKey: SdkCodingKey("invitee_id"))
-        try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.role, forKey: SdkCodingKey("role"))
-        try keyedContainer.encodeIfPresent(self.teamIds, forKey: SdkCodingKey("team_ids"))
+        try keyedContainer.encodeIfPresent(inviteeId, forKey: SdkCodingKey("invitee_id"))
+        try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(teamIds, forKey: SdkCodingKey("team_ids"))
     }
 }

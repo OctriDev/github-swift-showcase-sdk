@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for their own account.
     /// Users can update their personal Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the
     /// `read:user` scope to use this endpoint.
@@ -23,7 +23,7 @@ extension CopilotSpacesMethods {
     ///     access (default) - `reader`: Makes the space publicly readable Note: User
     ///     spaces do not support writer or admin base roles.
     ///   - resourcesAttributes: Resources to attach to the space.
-    public static func copilotSpacesUpdateForUser(
+    static func copilotSpacesUpdateForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -34,7 +34,7 @@ extension CopilotSpacesMethods {
         resourcesAttributes: [CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        if let generalInstructions = generalInstructions {
+        if let generalInstructions {
             try validateLength("general_instructions", generalInstructions, max: 4000)
         }
 
@@ -52,7 +52,7 @@ extension CopilotSpacesMethods {
                 "/users/",
                 sdkPathParameter("username", username),
                 "/copilot-spaces/",
-                sdkPathParameter("space_number", spaceNumber)
+                sdkPathParameter("space_number", spaceNumber),
             ].joined(),
             config: config,
             body: requestBody,
@@ -72,7 +72,7 @@ extension CopilotSpacesMethods {
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
-    public static func copilotSpacesDeleteForUser(
+    static func copilotSpacesDeleteForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -84,7 +84,7 @@ extension CopilotSpacesMethods {
                 "/users/",
                 sdkPathParameter("username", username),
                 "/copilot-spaces/",
-                sdkPathParameter("space_number", spaceNumber)
+                sdkPathParameter("space_number", spaceNumber),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -117,10 +117,10 @@ struct CopilotSpacesUpdateForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.generalInstructions, forKey: SdkCodingKey("general_instructions"))
-        try keyedContainer.encodeIfPresent(self.baseRole, forKey: SdkCodingKey("base_role"))
-        try keyedContainer.encodeIfPresent(self.resourcesAttributes, forKey: SdkCodingKey("resources_attributes"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(generalInstructions, forKey: SdkCodingKey("general_instructions"))
+        try keyedContainer.encodeIfPresent(baseRole, forKey: SdkCodingKey("base_role"))
+        try keyedContainer.encodeIfPresent(resourcesAttributes, forKey: SdkCodingKey("resources_attributes"))
     }
 }

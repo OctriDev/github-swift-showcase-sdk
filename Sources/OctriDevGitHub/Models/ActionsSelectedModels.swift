@@ -34,11 +34,11 @@ public struct SelectedActions: Codable, SdkResource {
     }
 }
 
-extension SelectedActions {
-    public init(from decoder: Decoder) throws {
+public extension SelectedActions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.githubOwnedAllowed = try container.sdkDecodeIfPresent(.githubOwnedAllowed)
-        self.verifiedAllowed = try container.sdkDecodeIfPresent(.verifiedAllowed)
-        self.patternsAllowed = try container.sdkDecodeIfPresent(.patternsAllowed)
+        githubOwnedAllowed = try container.sdkDecodeIfPresent(.githubOwnedAllowed)
+        verifiedAllowed = try container.sdkDecodeIfPresent(.verifiedAllowed)
+        patternsAllowed = try container.sdkDecodeIfPresent(.patternsAllowed)
     }
 }

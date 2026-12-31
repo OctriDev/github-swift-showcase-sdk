@@ -7,18 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
-/// Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
-/// then use `page` and `per_page` to paginate the results.
+public extension IssuesNamespace {
+    /// Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
+    /// then use `page` and `per_page` to paginate the results.
     ///
     /// You can use the REST API to list the issues that are related to an issue. This endpoint supports the following
     /// custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+    /// -
     /// **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
     /// representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listRelatesTo(
+    func listRelatesTo(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -26,7 +27,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Issue] {
-        return try await IssuesMethods.issuesListRelatesTo(
+        try await IssuesMethods.issuesListRelatesTo(
             config: config,
             owner: owner,
             repo: repo,
@@ -37,9 +38,10 @@ extension IssuesNamespace {
         )
     }
 
-/// Adds a relationship marking one issue as related to another issue in a repository. Identify the issue with `owner`,
-/// `repo`, and `issue_number`, and provide the related issue's `issue_id` in the request body. Creating content too
-/// quickly with this operation may result in secondary rate limiting.
+    /// Adds a relationship marking one issue as related to another issue in a repository. Identify the issue with
+    /// `owner`,
+    /// `repo`, and `issue_number`, and provide the related issue's `issue_id` in the request body. Creating content too
+    /// quickly with this operation may result in secondary rate limiting.
     ///
     /// You can use the REST API to mark an issue as related to another issue. Creating content too quickly using this
     /// endpoint may result in secondary rate limiting. For more information, see Rate limits for the API and Best
@@ -50,14 +52,14 @@ extension IssuesNamespace {
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
     /// representations. Response will include `body`, `body_text`, and `body_html`.
-    public func addRelatesTo(
+    func addRelatesTo(
         owner: String,
         repo: String,
         issueNumber: Int,
         issueId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesAddRelatesTo(
+        try await IssuesMethods.issuesAddRelatesTo(
             config: config,
             owner: owner,
             repo: repo,
@@ -67,8 +69,9 @@ extension IssuesNamespace {
         )
     }
 
-/// Removes the related-issue relationship between two issues in a repository. Use `owner`, `repo`, `issue_number`, and
-/// `issue_id` to identify the issue pair whose relationship you want to remove.
+    /// Removes the related-issue relationship between two issues in a repository. Use `owner`, `repo`, `issue_number`,
+    /// and
+    /// `issue_id` to identify the issue pair whose relationship you want to remove.
     ///
     /// You can use the REST API to remove a 'relates to' relationship between two issues. Removing content too quickly
     /// using this endpoint may result in secondary rate limiting. For more information, see Rate limits for the API and
@@ -79,14 +82,14 @@ extension IssuesNamespace {
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
     /// representations. Response will include `body`, `body_text`, and `body_html`.
-    public func removeRelatesTo(
+    func removeRelatesTo(
         owner: String,
         repo: String,
         issueNumber: Int,
         issueId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesRemoveRelatesTo(
+        try await IssuesMethods.issuesRemoveRelatesTo(
             config: config,
             owner: owner,
             repo: repo,

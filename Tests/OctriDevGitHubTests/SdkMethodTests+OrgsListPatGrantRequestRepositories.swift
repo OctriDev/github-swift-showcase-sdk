@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListPatGrantRequestRepositories")
         let actual = try await client.orgs.listPatGrantRequestRepositories(
-                    org: "org",
-                    patRequestId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            patRequestId: 1,
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsListPatGrantRequestRepositories", "403")
         await example.expectError(403) {
-        try await client.orgs.listPatGrantRequestRepositories(
-                    org: "org",
-                    patRequestId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.orgs.listPatGrantRequestRepositories(
+                org: "org",
+                patRequestId: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

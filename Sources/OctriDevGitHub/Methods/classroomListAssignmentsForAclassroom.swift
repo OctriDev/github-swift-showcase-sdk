@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ClassroomMethods {
+public extension ClassroomMethods {
     /// Lists assignments for a classroom. Supply `classroom_id` to identify the classroom whose assignments you want to
     /// retrieve. This operation is no longer available as of August 28, 2026.
     ///
@@ -18,7 +18,7 @@ extension ClassroomMethods {
     ///   - classroomId: The unique identifier of the classroom.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func classroomListAssignmentsForAClassroom(
+    static func classroomListAssignmentsForAClassroom(
         config: ClientConfig,
         classroomId: Int,
         requestOptions: RequestOptions? = nil

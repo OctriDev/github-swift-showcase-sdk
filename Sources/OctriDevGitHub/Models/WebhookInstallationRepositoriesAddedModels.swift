@@ -71,19 +71,19 @@ public struct WebhookInstallationRepositoriesAdded: Codable {
     }
 }
 
-extension WebhookInstallationRepositoriesAdded {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationRepositoriesAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.installation = try container.sdkDecodeRequired(.installation)
-        self.repositoriesAdded = try container.sdkDecodeRequired(.repositoriesAdded)
-        self.repositoriesRemoved = try container.sdkDecodeRequired(.repositoriesRemoved)
-        self.repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
-        self.requester = try container.sdkDecodeIfPresent(.requester)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        installation = try container.sdkDecodeRequired(.installation)
+        repositoriesAdded = try container.sdkDecodeRequired(.repositoriesAdded)
+        repositoriesRemoved = try container.sdkDecodeRequired(.repositoriesRemoved)
+        repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
+        requester = try container.sdkDecodeIfPresent(.requester)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 
@@ -113,24 +113,24 @@ public struct WebhookInstallationRepositoriesAddedRepositoriesRemovedItem: Codab
         id: Int? = nil,
         name: String? = nil,
         nodeId: String? = nil,
-        `private`: Bool? = nil
+        private: Bool? = nil
     ) {
         self.fullName = fullName
         self.id = id
         self.name = name
         self.nodeId = nodeId
-        self.`private` = `private`
+        self.private = `private`
     }
 }
 
-extension WebhookInstallationRepositoriesAddedRepositoriesRemovedItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationRepositoriesAddedRepositoriesRemovedItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fullName = try container.sdkDecodeIfPresent(.fullName)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.`private` = try container.sdkDecodeIfPresent(.`private`)
+        fullName = try container.sdkDecodeIfPresent(.fullName)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        self.private = try container.sdkDecodeIfPresent(.private)
     }
 }
 

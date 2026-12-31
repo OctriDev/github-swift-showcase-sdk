@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// List any syntax errors that are detected in the CODEOWNERS file. For more information about the correct
     /// CODEOWNERS syntax, see "About code owners."
     ///
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - ref: A branch, tag or commit name used to determine which version of the
     ///     CODEOWNERS file to use. Default: the repository's default branch (e.g.
     ///     `main`)
-    public static func reposCodeownersErrors(
+    static func reposCodeownersErrors(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,12 +33,13 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/codeowners/errors"
+                "/codeowners/errors",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("ref", value: ref),
-            ], decoder: .json, operationId: "reposCodeownersErrors", options: requestOptions)
+            ], decoder: .json, operationId: "reposCodeownersErrors", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

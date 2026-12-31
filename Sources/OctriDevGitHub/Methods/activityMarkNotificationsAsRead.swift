@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Marks all notifications as "read" for the current user. If the number of notifications is too large to complete
     /// in one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous process to mark
     /// notifications as "read." To check whether any "unread" notifications remain, you can use the List notifications
@@ -20,13 +20,13 @@ extension ActivityMethods {
     ///     [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`. Default: The current timestamp.
     ///   - read: Whether the notification has been read.
-    public static func activityMarkNotificationsAsRead(
+    static func activityMarkNotificationsAsRead(
         config: ClientConfig,
         lastReadAt: Date? = nil,
         read: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityMarkNotificationsAsReadResponse {
-        if let lastReadAt = lastReadAt {
+        if let lastReadAt {
             try sdkValidateDateTime("last_read_at", lastReadAt)
         }
 
@@ -54,7 +54,7 @@ extension ActivityMethods {
     ///   - threadId: The unique identifier of the notification thread. This
     ///     corresponds to the value returned in the `id` field when you retrieve
     ///     notifications (for example with the `GET /notifications` operation).
-    public static func activityGetThread(
+    static func activityGetThread(
         config: ClientConfig,
         threadId: Int,
         requestOptions: RequestOptions? = nil
@@ -78,7 +78,7 @@ struct ActivityMarkNotificationsAsReadRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.lastReadAt, forKey: SdkCodingKey("last_read_at"))
-        try keyedContainer.encodeIfPresent(self.read, forKey: SdkCodingKey("read"))
+        try keyedContainer.encodeIfPresent(lastReadAt, forKey: SdkCodingKey("last_read_at"))
+        try keyedContainer.encodeIfPresent(read, forKey: SdkCodingKey("read"))
     }
 }

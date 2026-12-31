@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Deletes a commit comment from the specified repository. Use `owner`, `repo`, and `comment_id` to identify the
     /// repository and comment to remove.
     ///
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
-    public static func reposDeleteCommitComment(
+    static func reposDeleteCommitComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             decoder: .empty,

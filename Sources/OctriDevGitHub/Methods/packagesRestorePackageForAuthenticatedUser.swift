@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Restores a package owned by the authenticated user. You can restore a deleted package under the following
     /// conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
     /// available and not reused for a new package. If the same package namespace is not available, you will not be able
@@ -25,7 +25,7 @@ extension PackagesMethods {
     ///     Container registry.
     ///   - packageName: The name of the package.
     ///   - token: package token
-    public static func packagesRestorePackageForAuthenticatedUser(
+    static func packagesRestorePackageForAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -39,7 +39,7 @@ extension PackagesMethods {
                 sdkPathParameter("package_type", packageType),
                 "/",
                 sdkPathParameter("package_name", packageName),
-                "/restore"
+                "/restore",
             ].joined(),
             config: config,
             query: [
@@ -48,7 +48,8 @@ extension PackagesMethods {
             decoder: .empty,
             operationId: "packagesRestorePackageForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

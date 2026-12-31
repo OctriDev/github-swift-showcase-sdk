@@ -201,46 +201,46 @@ public struct WebhookPackagePublishedPackagePackageVersionNpmMetadata: Codable {
     }
 }
 
-extension WebhookPackagePublishedPackagePackageVersionNpmMetadata {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPackagePublishedPackagePackageVersionNpmMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.npmUser = try container.sdkDecodeIfPresent(.npmUser)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.bugs = try container.sdkDecodeIfPresent(.bugs)
-        self.dependencies = try container.sdkDecodeIfPresent(.dependencies)
-        self.devDependencies = try container.sdkDecodeIfPresent(.devDependencies)
-        self.peerDependencies = try container.sdkDecodeIfPresent(.peerDependencies)
-        self.optionalDependencies = try container.sdkDecodeIfPresent(.optionalDependencies)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.dist = try container.sdkDecodeIfPresent(.dist)
-        self.gitHead = try container.sdkDecodeIfPresent(.gitHead)
-        self.homepage = try container.sdkDecodeIfPresent(.homepage)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.main = try container.sdkDecodeIfPresent(.main)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.scripts = try container.sdkDecodeIfPresent(.scripts)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
-        self.npmVersion = try container.sdkDecodeIfPresent(.npmVersion)
-        self.hasShrinkwrap = try container.sdkDecodeIfPresent(.hasShrinkwrap)
-        self.maintainers = try container.sdkDecodeIfPresent(.maintainers)
-        self.contributors = try container.sdkDecodeIfPresent(.contributors)
-        self.engines = try container.sdkDecodeIfPresent(.engines)
-        self.keywords = try container.sdkDecodeIfPresent(.keywords)
-        self.files = try container.sdkDecodeIfPresent(.files)
-        self.bin = try container.sdkDecodeIfPresent(.bin)
-        self.man = try container.sdkDecodeIfPresent(.man)
-        self.directories = try container.sdkDecodeIfPresent(.directories)
-        self.os = try container.sdkDecodeIfPresent(.os)
-        self.cpu = try container.sdkDecodeIfPresent(.cpu)
-        self.readme = try container.sdkDecodeIfPresent(.readme)
-        self.installationCommand = try container.sdkDecodeIfPresent(.installationCommand)
-        self.releaseId = try container.sdkDecodeIfPresent(.releaseId)
-        self.commitOid = try container.sdkDecodeIfPresent(.commitOid)
-        self.publishedViaActions = try container.sdkDecodeIfPresent(.publishedViaActions)
-        self.deletedById = try container.sdkDecodeIfPresent(.deletedById)
+        name = try container.sdkDecodeIfPresent(.name)
+        version = try container.sdkDecodeIfPresent(.version)
+        npmUser = try container.sdkDecodeIfPresent(.npmUser)
+        author = try container.sdkDecodeIfPresent(.author)
+        bugs = try container.sdkDecodeIfPresent(.bugs)
+        dependencies = try container.sdkDecodeIfPresent(.dependencies)
+        devDependencies = try container.sdkDecodeIfPresent(.devDependencies)
+        peerDependencies = try container.sdkDecodeIfPresent(.peerDependencies)
+        optionalDependencies = try container.sdkDecodeIfPresent(.optionalDependencies)
+        description = try container.sdkDecodeIfPresent(.description)
+        dist = try container.sdkDecodeIfPresent(.dist)
+        gitHead = try container.sdkDecodeIfPresent(.gitHead)
+        homepage = try container.sdkDecodeIfPresent(.homepage)
+        license = try container.sdkDecodeIfPresent(.license)
+        main = try container.sdkDecodeIfPresent(.main)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        scripts = try container.sdkDecodeIfPresent(.scripts)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        npmVersion = try container.sdkDecodeIfPresent(.npmVersion)
+        hasShrinkwrap = try container.sdkDecodeIfPresent(.hasShrinkwrap)
+        maintainers = try container.sdkDecodeIfPresent(.maintainers)
+        contributors = try container.sdkDecodeIfPresent(.contributors)
+        engines = try container.sdkDecodeIfPresent(.engines)
+        keywords = try container.sdkDecodeIfPresent(.keywords)
+        files = try container.sdkDecodeIfPresent(.files)
+        bin = try container.sdkDecodeIfPresent(.bin)
+        man = try container.sdkDecodeIfPresent(.man)
+        directories = try container.sdkDecodeIfPresent(.directories)
+        os = try container.sdkDecodeIfPresent(.os)
+        cpu = try container.sdkDecodeIfPresent(.cpu)
+        readme = try container.sdkDecodeIfPresent(.readme)
+        installationCommand = try container.sdkDecodeIfPresent(.installationCommand)
+        releaseId = try container.sdkDecodeIfPresent(.releaseId)
+        commitOid = try container.sdkDecodeIfPresent(.commitOid)
+        publishedViaActions = try container.sdkDecodeIfPresent(.publishedViaActions)
+        deletedById = try container.sdkDecodeIfPresent(.deletedById)
     }
 }
 
@@ -271,21 +271,21 @@ public struct WebhookPackagePublishedPackageRegistry: Codable {
         self.type = type
         self.url = url
         self.vendor = vendor
-            try sdkValidateUri("about_url", self.aboutUrl)
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("about_url", self.aboutUrl)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookPackagePublishedPackageRegistry {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPackagePublishedPackageRegistry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aboutUrl = try container.sdkDecodeRequired(.aboutUrl)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.vendor = try container.sdkDecodeRequired(.vendor)
-            try sdkValidateUri("about_url", self.aboutUrl)
-            try sdkValidateUri("url", self.url)
+        aboutUrl = try container.sdkDecodeRequired(.aboutUrl)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        vendor = try container.sdkDecodeRequired(.vendor)
+        try sdkValidateUri("about_url", aboutUrl)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -411,59 +411,59 @@ public struct WebhookPackagePublishedPackagePackageVersionAuthor: Codable {
     }
 }
 
-extension WebhookPackagePublishedPackagePackageVersionAuthor {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPackagePublishedPackagePackageVersionAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension WebhookPackagePublishedPackagePackageVersionAuthor {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }

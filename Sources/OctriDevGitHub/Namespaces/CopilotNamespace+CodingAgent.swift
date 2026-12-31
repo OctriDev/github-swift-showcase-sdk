@@ -7,33 +7,37 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotNamespace {
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets information about which repositories
-/// in an organization have been enabled or disabled for the Copilot cloud agent. Organization owners can configure
-/// whether Copilot cloud agent is enabled for all repositories, selected repositories, or no repositories owned by
-/// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func getCopilotCodingAgentPermissionsOrganization(
+public extension CopilotNamespace {
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets information about which
+    /// repositories
+    /// in an organization have been enabled or disabled for the Copilot cloud agent. Organization owners can configure
+    /// whether Copilot cloud agent is enabled for all repositories, selected repositories, or no repositories owned by
+    /// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+    /// endpoint.
+    func getCopilotCodingAgentPermissionsOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotGetCopilotCodingAgentPermissionsOrganizationResponse {
-        return try await CopilotMethods.copilotGetCopilotCodingAgentPermissionsOrganization(
+        try await CopilotMethods.copilotGetCopilotCodingAgentPermissionsOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Sets the policy for which repositories in
-/// an organization can use Copilot cloud agent. Organization owners can configure whether Copilot cloud agent is
-/// enabled for all repositories, selected repositories, or no repositories owned by the organization. OAuth app tokens
-/// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Sets the policy for which repositories
+    /// in
+    /// an organization can use Copilot cloud agent. Organization owners can configure whether Copilot cloud agent is
+    /// enabled for all repositories, selected repositories, or no repositories owned by the organization. OAuth app
+    /// tokens
+    /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setCopilotCodingAgentPermissionsOrganization(
+    func setCopilotCodingAgentPermissionsOrganization(
         org: String,
         enabledRepositories: CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotMethods.copilotSetCopilotCodingAgentPermissionsOrganization(
+        try await CopilotMethods.copilotSetCopilotCodingAgentPermissionsOrganization(
             config: config,
             org: org,
             enabledRepositories: enabledRepositories,
@@ -41,17 +45,20 @@ extension CopilotNamespace {
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Lists the selected repositories that are
-/// enabled for Copilot cloud agent in an organization. Organization owners can use this endpoint when the coding agent
-/// repository policy is set to `selected` to see which repositories have been enabled. OAuth app tokens and personal
-/// access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listCopilotCodingAgentSelectedRepositoriesForOrganization(
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Lists the selected repositories that
+    /// are
+    /// enabled for Copilot cloud agent in an organization. Organization owners can use this endpoint when the coding
+    /// agent
+    /// repository policy is set to `selected` to see which repositories have been enabled. OAuth app tokens and
+    /// personal
+    /// access tokens (classic) need the `admin:org` scope to use this endpoint.
+    func listCopilotCodingAgentSelectedRepositoriesForOrganization(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse {
-        return try await CopilotMethods.copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
+        try await CopilotMethods.copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
             config: config,
             org: org,
             perPage: perPage,
@@ -60,17 +67,19 @@ extension CopilotNamespace {
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Replaces the list of selected repositories
-/// that are enabled for Copilot cloud agent in an organization. This method can only be called when the cloud agent
-/// repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-/// scope to use this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Replaces the list of selected
+    /// repositories
+    /// that are enabled for Copilot cloud agent in an organization. This method can only be called when the cloud agent
+    /// repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:org`
+    /// scope to use this endpoint.
     @discardableResult
-    public func setCopilotCodingAgentSelectedRepositoriesForOrganization(
+    func setCopilotCodingAgentSelectedRepositoriesForOrganization(
         org: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotMethods.copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
+        try await CopilotMethods.copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
             config: config,
             org: org,
             selectedRepositoryIds: selectedRepositoryIds,
@@ -78,17 +87,20 @@ extension CopilotNamespace {
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Adds a repository to the list of selected
-/// repositories enabled for Copilot cloud agent in an organization. This method can only be called when the cloud agent
-/// repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-/// scope to use this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Adds a repository to the list of
+    /// selected
+    /// repositories enabled for Copilot cloud agent in an organization. This method can only be called when the cloud
+    /// agent
+    /// repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:org`
+    /// scope to use this endpoint.
     @discardableResult
-    public func enableCopilotCodingAgentForRepositoryInOrganization(
+    func enableCopilotCodingAgentForRepositoryInOrganization(
         org: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotMethods.copilotEnableCopilotCodingAgentForRepositoryInOrganization(
+        try await CopilotMethods.copilotEnableCopilotCodingAgentForRepositoryInOrganization(
             config: config,
             org: org,
             repositoryId: repositoryId,
@@ -96,17 +108,19 @@ extension CopilotNamespace {
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Removes a repository from the list of
-/// selected repositories enabled for Copilot cloud agent in an organization. This method can only be called when the
-/// cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need the
-/// `admin:org` scopes to use this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Removes a repository from the list of
+    /// selected repositories enabled for Copilot cloud agent in an organization. This method can only be called when
+    /// the
+    /// cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `admin:org` scopes to use this endpoint.
     @discardableResult
-    public func disableCopilotCodingAgentForRepositoryInOrganization(
+    func disableCopilotCodingAgentForRepositoryInOrganization(
         org: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotMethods.copilotDisableCopilotCodingAgentForRepositoryInOrganization(
+        try await CopilotMethods.copilotDisableCopilotCodingAgentForRepositoryInOrganization(
             config: config,
             org: org,
             repositoryId: repositoryId,

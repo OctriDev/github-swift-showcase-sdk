@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
     /// failed and the reason for the failure.
     ///
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListFailedInvitations(
+    static func orgsListFailedInvitations(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -35,7 +35,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListFailedInvitations",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

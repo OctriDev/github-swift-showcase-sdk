@@ -50,15 +50,15 @@ public struct WebhookCustomPropertyUpdated: Codable {
     }
 }
 
-extension WebhookCustomPropertyUpdated {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCustomPropertyUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.definition = try container.sdkDecodeRequired(.definition)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        definition = try container.sdkDecodeRequired(.definition)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 

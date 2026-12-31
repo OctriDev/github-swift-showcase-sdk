@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// This will trigger a [ping event](https://docs.github.com/webhooks/#ping-event) to be sent to the hook.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func reposPingWebhook(
+    static func reposPingWebhook(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
-                "/pings"
+                "/pings",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -55,7 +55,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func reposTestPushWebhook(
+    static func reposTestPushWebhook(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,7 +71,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
-                "/tests"
+                "/tests",
             ].joined(),
             config: config,
             decoder: .empty,

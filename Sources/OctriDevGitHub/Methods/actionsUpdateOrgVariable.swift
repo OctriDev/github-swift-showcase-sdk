@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Updates an organization variable that you can reference in a GitHub Actions workflow. Authenticated users must
     /// have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
@@ -24,7 +24,7 @@ extension ActionsMethods {
     ///   - selectedRepositoryIds: An array of repository ids that can access the
     ///     organization variable. You can only provide a list of repository ids when
     ///     the `visibility` is set to `selected`.
-    public static func actionsUpdateOrgVariable(
+    static func actionsUpdateOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -61,7 +61,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - name: The name of the variable.
-    public static func actionsDeleteOrgVariable(
+    static func actionsDeleteOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -99,9 +99,9 @@ struct ActionsUpdateOrgVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name2, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.value, forKey: SdkCodingKey("value"))
-        try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
-        try keyedContainer.encodeIfPresent(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encodeIfPresent(name2, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(value, forKey: SdkCodingKey("value"))
+        try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encodeIfPresent(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

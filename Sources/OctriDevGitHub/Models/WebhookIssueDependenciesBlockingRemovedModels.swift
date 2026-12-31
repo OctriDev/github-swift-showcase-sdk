@@ -69,19 +69,19 @@ public struct WebhookIssueDependenciesBlockingRemoved: Codable {
     }
 }
 
-extension WebhookIssueDependenciesBlockingRemoved {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssueDependenciesBlockingRemoved {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.blockedIssueId = try container.sdkDecodeIfPresent(.blockedIssueId)
-        self.blockedIssue = try container.sdkDecodeIfPresent(.blockedIssue)
-        self.blockedIssueRepo = try container.sdkDecodeIfPresent(.blockedIssueRepo)
-        self.blockingIssueId = try container.sdkDecodeIfPresent(.blockingIssueId)
-        self.blockingIssue = try container.sdkDecodeIfPresent(.blockingIssue)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        organization = try container.sdkDecodeRequired(.organization)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        blockedIssueId = try container.sdkDecodeIfPresent(.blockedIssueId)
+        blockedIssue = try container.sdkDecodeIfPresent(.blockedIssue)
+        blockedIssueRepo = try container.sdkDecodeIfPresent(.blockedIssueRepo)
+        blockingIssueId = try container.sdkDecodeIfPresent(.blockingIssueId)
+        blockingIssue = try container.sdkDecodeIfPresent(.blockingIssue)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 

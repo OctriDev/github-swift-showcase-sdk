@@ -23,11 +23,11 @@ public struct WebhookGithubAppAuthorizationRevoked: Codable {
     }
 }
 
-extension WebhookGithubAppAuthorizationRevoked {
-    public init(from decoder: Decoder) throws {
+public extension WebhookGithubAppAuthorizationRevoked {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.sender = try container.sdkDecodeRequired(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        sender = try container.sdkDecodeRequired(.sender)
     }
 }
 

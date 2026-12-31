@@ -31,11 +31,11 @@ public struct ReferrerTraffic: Codable, SdkResource {
     }
 }
 
-extension ReferrerTraffic {
-    public init(from decoder: Decoder) throws {
+public extension ReferrerTraffic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.referrer = try container.sdkDecodeRequired(.referrer)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.uniques = try container.sdkDecodeRequired(.uniques)
+        referrer = try container.sdkDecodeRequired(.referrer)
+        count = try container.sdkDecodeRequired(.count)
+        uniques = try container.sdkDecodeRequired(.uniques)
     }
 }

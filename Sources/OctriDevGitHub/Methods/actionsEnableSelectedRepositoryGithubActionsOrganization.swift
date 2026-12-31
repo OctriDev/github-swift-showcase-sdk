@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Adds a repository to the list of selected repositories that are enabled for GitHub Actions in an organization.
     /// To use this endpoint, the organization permission policy for `enabled_repositories` must be must be configured
     /// to `selected`. For more information, see "Set GitHub Actions permissions for an organization." OAuth tokens and
@@ -16,7 +16,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func actionsEnableSelectedRepositoryGithubActionsOrganization(
+    static func actionsEnableSelectedRepositoryGithubActionsOrganization(
         config: ClientConfig,
         org: String,
         repositoryId: Int,
@@ -28,7 +28,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/permissions/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -46,7 +46,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func actionsDisableSelectedRepositoryGithubActionsOrganization(
+    static func actionsDisableSelectedRepositoryGithubActionsOrganization(
         config: ClientConfig,
         org: String,
         repositoryId: Int,
@@ -58,7 +58,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/permissions/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -75,7 +75,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetAllowedActionsOrganization(
+    static func actionsGetAllowedActionsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

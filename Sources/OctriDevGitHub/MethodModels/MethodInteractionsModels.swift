@@ -8,9 +8,7 @@ import Foundation
 #endif
 
 public struct InteractionsGetRestrictionsForRepoResponseValue: Codable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public indirect enum InteractionsGetRestrictionsForAuthenticatedUserResponse {
@@ -19,7 +17,6 @@ public indirect enum InteractionsGetRestrictionsForAuthenticatedUserResponse {
 }
 
 extension InteractionsGetRestrictionsForAuthenticatedUserResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(InteractionLimitResponse.self) {
@@ -48,7 +45,6 @@ public indirect enum InteractionsGetRestrictionsForRepoResponse {
 }
 
 extension InteractionsGetRestrictionsForRepoResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(InteractionLimitResponse.self) {
@@ -89,33 +85,33 @@ public struct InteractionsGetPullRequestCreationCapForRepoResponse: Codable {
         self.enabled = enabled
         self.maxOpenPullRequests = maxOpenPullRequests
         self.includeDrafts = includeDrafts
-            try validateRange(
-                "max_open_pull_requests",
-                Double(self.maxOpenPullRequests),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "max_open_pull_requests",
+            Double(self.maxOpenPullRequests),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension InteractionsGetPullRequestCreationCapForRepoResponse {
-    public init(from decoder: Decoder) throws {
+public extension InteractionsGetPullRequestCreationCapForRepoResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxOpenPullRequests = try container.sdkDecodeRequired(.maxOpenPullRequests)
-        self.includeDrafts = try container.sdkDecodeIfPresent(.includeDrafts)
-            try validateRange(
-                "max_open_pull_requests",
-                Double(self.maxOpenPullRequests),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxOpenPullRequests = try container.sdkDecodeRequired(.maxOpenPullRequests)
+        includeDrafts = try container.sdkDecodeIfPresent(.includeDrafts)
+        try validateRange(
+            "max_open_pull_requests",
+            Double(maxOpenPullRequests),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -125,7 +121,6 @@ public indirect enum InteractionsGetRestrictionsForOrgResponse {
 }
 
 extension InteractionsGetRestrictionsForOrgResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(InteractionLimitResponse.self) {
@@ -149,9 +144,7 @@ extension InteractionsGetRestrictionsForOrgResponse: Codable {
 }
 
 public struct InteractionsGetRestrictionsForOrgResponseValue: Codable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct InteractionsUpdatePullRequestCreationCapForOrgResponse: Codable {
@@ -172,33 +165,33 @@ public struct InteractionsUpdatePullRequestCreationCapForOrgResponse: Codable {
         self.enabled = enabled
         self.maxOpenPullRequests = maxOpenPullRequests
         self.includeDrafts = includeDrafts
-            try validateRange(
-                "max_open_pull_requests",
-                Double(self.maxOpenPullRequests),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "max_open_pull_requests",
+            Double(self.maxOpenPullRequests),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension InteractionsUpdatePullRequestCreationCapForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension InteractionsUpdatePullRequestCreationCapForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxOpenPullRequests = try container.sdkDecodeRequired(.maxOpenPullRequests)
-        self.includeDrafts = try container.sdkDecodeIfPresent(.includeDrafts)
-            try validateRange(
-                "max_open_pull_requests",
-                Double(self.maxOpenPullRequests),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxOpenPullRequests = try container.sdkDecodeRequired(.maxOpenPullRequests)
+        includeDrafts = try container.sdkDecodeIfPresent(.includeDrafts)
+        try validateRange(
+            "max_open_pull_requests",
+            Double(maxOpenPullRequests),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -220,40 +213,38 @@ public struct InteractionsUpdatePullRequestCreationCapForRepoResponse: Codable {
         self.enabled = enabled
         self.maxOpenPullRequests = maxOpenPullRequests
         self.includeDrafts = includeDrafts
-            try validateRange(
-                "max_open_pull_requests",
-                Double(self.maxOpenPullRequests),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "max_open_pull_requests",
+            Double(self.maxOpenPullRequests),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension InteractionsUpdatePullRequestCreationCapForRepoResponse {
-    public init(from decoder: Decoder) throws {
+public extension InteractionsUpdatePullRequestCreationCapForRepoResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxOpenPullRequests = try container.sdkDecodeRequired(.maxOpenPullRequests)
-        self.includeDrafts = try container.sdkDecodeIfPresent(.includeDrafts)
-            try validateRange(
-                "max_open_pull_requests",
-                Double(self.maxOpenPullRequests),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxOpenPullRequests = try container.sdkDecodeRequired(.maxOpenPullRequests)
+        includeDrafts = try container.sdkDecodeIfPresent(.includeDrafts)
+        try validateRange(
+            "max_open_pull_requests",
+            Double(maxOpenPullRequests),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
 public struct InteractionsGetRestrictionsForAuthenticatedUserResponseValue: Codable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct InteractionsGetPullRequestCreationCapForOrgResponse: Codable {
@@ -274,32 +265,32 @@ public struct InteractionsGetPullRequestCreationCapForOrgResponse: Codable {
         self.enabled = enabled
         self.maxOpenPullRequests = maxOpenPullRequests
         self.includeDrafts = includeDrafts
-            try validateRange(
-                "max_open_pull_requests",
-                Double(self.maxOpenPullRequests),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "max_open_pull_requests",
+            Double(self.maxOpenPullRequests),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension InteractionsGetPullRequestCreationCapForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension InteractionsGetPullRequestCreationCapForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxOpenPullRequests = try container.sdkDecodeRequired(.maxOpenPullRequests)
-        self.includeDrafts = try container.sdkDecodeIfPresent(.includeDrafts)
-            try validateRange(
-                "max_open_pull_requests",
-                Double(self.maxOpenPullRequests),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxOpenPullRequests = try container.sdkDecodeRequired(.maxOpenPullRequests)
+        includeDrafts = try container.sdkDecodeIfPresent(.includeDrafts)
+        try validateRange(
+            "max_open_pull_requests",
+            Double(maxOpenPullRequests),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }

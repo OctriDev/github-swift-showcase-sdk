@@ -7,16 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per page.
-    public func listTags(
+public extension ReposNamespace {
+    /// Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per
+    /// page.
+    func listTags(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Tag] {
-        return try await ReposMethods.reposListTags(
+        try await ReposMethods.reposListTags(
             config: config,
             owner: owner,
             repo: repo,

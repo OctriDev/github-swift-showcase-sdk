@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsDeleteAttestationsBulk")
         _ = try await client.orgs.deleteAttestationsBulk(
-                    org: "org",
-                    body: example.argument("body")
-                )
+            org: "org",
+            body: example.argument("body")
+        )
     }
 
     func testOrgsDeleteAttestationsBulk404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsDeleteAttestationsBulk", "404")
         await example.expectError(404) {
-        try await client.orgs.deleteAttestationsBulk(
-                    org: "org",
-                    body: example.argument("body")
-                )
+            try await client.orgs.deleteAttestationsBulk(
+                org: "org",
+                body: example.argument("body")
+            )
         }
     }
 }

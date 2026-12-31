@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists the files in a specified pull request. > [!NOTE] > Responses include a maximum of 3000 files. The
     /// paginated response returns 30 files per page by default. This endpoint supports the following custom media
     /// types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
@@ -27,7 +27,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListFiles(
+    static func pullsListFiles(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/files"
+                "/files",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension PullsMethods {
             decoder: .json,
             operationId: "pullsListFiles",
             options: requestOptions,
-            errors: ["422": ValidationError.self, "500": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["422": ValidationError.self, "500": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

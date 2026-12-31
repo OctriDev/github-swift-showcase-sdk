@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be
     /// an organization owner. This endpoint triggers notifications.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - invitationId: The unique identifier of the invitation.
-    public static func orgsCancelInvitation(
+    static func orgsCancelInvitation(
         config: ClientConfig,
         org: String,
         invitationId: Int,
@@ -26,7 +26,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/invitations/",
-                sdkPathParameter("invitation_id", invitationId)
+                sdkPathParameter("invitation_id", invitationId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -47,7 +47,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListInvitationTeams(
+    static func orgsListInvitationTeams(
         config: ClientConfig,
         org: String,
         invitationId: Int,
@@ -62,7 +62,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/invitations/",
                 sdkPathParameter("invitation_id", invitationId),
-                "/teams"
+                "/teams",
             ].joined(),
             config: config,
             query: [
@@ -72,7 +72,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListInvitationTeams",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

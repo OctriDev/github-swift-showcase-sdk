@@ -7,11 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter for
-/// protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate the
-/// results.
-    public func listBranches(
+public extension ReposNamespace {
+    /// Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
+    /// for
+    /// protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate the
+    /// results.
+    func listBranches(
         owner: String,
         repo: String,
         protected: Bool? = nil,
@@ -19,7 +20,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ShortBranch] {
-        return try await ReposMethods.reposListBranches(
+        try await ReposMethods.reposListBranches(
             config: config,
             owner: owner,
             repo: repo,
@@ -30,15 +31,15 @@ extension ReposNamespace {
         )
     }
 
-/// Retrieves a branch and its protection details from a repository. Use `branch` to identify the branch; its name
-/// cannot contain wildcard characters.
-    public func getBranch(
+    /// Retrieves a branch and its protection details from a repository. Use `branch` to identify the branch; its name
+    /// cannot contain wildcard characters.
+    func getBranch(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchWithProtection {
-        return try await ReposMethods.reposGetBranch(
+        try await ReposMethods.reposGetBranch(
             config: config,
             owner: owner,
             repo: repo,
@@ -47,16 +48,18 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation.
-    public func getBranchProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation.
+    func getBranchProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchProtection {
-        return try await ReposMethods.reposGetBranchProtection(
+        try await ReposMethods.reposGetBranchProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -65,33 +68,39 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Protecting a branch requires admin or
-/// owner permissions to the repository. > [!NOTE] > Passing new arrays of `users` and `teams` replaces their previous
-/// values. > [!NOTE] > The list of users, apps, and teams in total is limited to 100 items.
-    public func updateBranchProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Protecting a branch requires admin
+    /// or
+    /// owner permissions to the repository. > [!NOTE] > Passing new arrays of `users` and `teams` replaces their
+    /// previous
+    /// values. > [!NOTE] > The list of users, apps, and teams in total is limited to 100 items.
+    func updateBranchProtection(
         options: ReposMethods.ReposUpdateBranchProtectionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProtectedBranch {
-        return try await ReposMethods.reposUpdateBranchProtection(
+        try await ReposMethods.reposUpdateBranchProtection(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation.
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation.
     @discardableResult
-    public func deleteBranchProtection(
+    func deleteBranchProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteBranchProtection(
+        try await ReposMethods.reposDeleteBranchProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -100,16 +109,18 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation.
-    public func getAdminBranchProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation.
+    func getAdminBranchProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProtectedBranchAdminEnforced {
-        return try await ReposMethods.reposGetAdminBranchProtection(
+        try await ReposMethods.reposGetAdminBranchProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -118,17 +129,19 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Adding admin enforcement requires
-/// admin or owner permissions to the repository and branch protection to be enabled.
-    public func setAdminBranchProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Adding admin enforcement requires
+    /// admin or owner permissions to the repository and branch protection to be enabled.
+    func setAdminBranchProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProtectedBranchAdminEnforced {
-        return try await ReposMethods.reposSetAdminBranchProtection(
+        try await ReposMethods.reposSetAdminBranchProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -137,18 +150,21 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Removing admin enforcement requires
-/// admin or owner permissions to the repository and branch protection to be enabled.
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Removing admin enforcement
+    /// requires
+    /// admin or owner permissions to the repository and branch protection to be enabled.
     @discardableResult
-    public func deleteAdminBranchProtection(
+    func deleteAdminBranchProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteAdminBranchProtection(
+        try await ReposMethods.reposDeleteAdminBranchProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -158,17 +174,19 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation.
-    public func getPullRequestReviewProtection(
+public extension ReposNamespace {
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation.
+    func getPullRequestReviewProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProtectedBranchPullRequestReview {
-        return try await ReposMethods.reposGetPullRequestReviewProtection(
+        try await ReposMethods.reposGetPullRequestReviewProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -177,33 +195,38 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Updating pull request review
-/// enforcement requires admin or owner permissions to the repository and branch protection to be enabled. > [!NOTE] >
-/// Passing new arrays of `users` and `teams` replaces their previous values.
-    public func updatePullRequestReviewProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Updating pull request review
+    /// enforcement requires admin or owner permissions to the repository and branch protection to be enabled. > [!NOTE]
+    /// >
+    /// Passing new arrays of `users` and `teams` replaces their previous values.
+    func updatePullRequestReviewProtection(
         options: ReposMethods.ReposUpdatePullRequestReviewProtectionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProtectedBranchPullRequestReview {
-        return try await ReposMethods.reposUpdatePullRequestReviewProtection(
+        try await ReposMethods.reposUpdatePullRequestReviewProtection(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation.
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation.
     @discardableResult
-    public func deletePullRequestReviewProtection(
+    func deletePullRequestReviewProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeletePullRequestReviewProtection(
+        try await ReposMethods.reposDeletePullRequestReviewProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -212,20 +235,24 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. When authenticated with admin or owner
-/// permissions to the repository, you can use this endpoint to check whether a branch requires signed commits. An
-/// enabled status of `true` indicates you must sign commits on this branch. For more information, see [Signing commits
-/// with GPG](https://docs.github.com/articles/signing-commits-with-gpg) in GitHub Help. > [!NOTE] > You must enable
-/// branch protection to require signed commits.
-    public func getCommitSignatureProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. When authenticated with admin or
+    /// owner
+    /// permissions to the repository, you can use this endpoint to check whether a branch requires signed commits. An
+    /// enabled status of `true` indicates you must sign commits on this branch. For more information, see [Signing
+    /// commits
+    /// with GPG](https://docs.github.com/articles/signing-commits-with-gpg) in GitHub Help. > [!NOTE] > You must enable
+    /// branch protection to require signed commits.
+    func getCommitSignatureProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProtectedBranchAdminEnforced {
-        return try await ReposMethods.reposGetCommitSignatureProtection(
+        try await ReposMethods.reposGetCommitSignatureProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -234,18 +261,21 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. When authenticated with admin or owner
-/// permissions to the repository, you can use this endpoint to require signed commits on a branch. You must enable
-/// branch protection to require signed commits.
-    public func createCommitSignatureProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. When authenticated with admin or
+    /// owner
+    /// permissions to the repository, you can use this endpoint to require signed commits on a branch. You must enable
+    /// branch protection to require signed commits.
+    func createCommitSignatureProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProtectedBranchAdminEnforced {
-        return try await ReposMethods.reposCreateCommitSignatureProtection(
+        try await ReposMethods.reposCreateCommitSignatureProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -254,19 +284,23 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. When authenticated with admin or owner
-/// permissions to the repository, you can use this endpoint to disable required signed commits on a branch. You must
-/// enable branch protection to require signed commits.
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. When authenticated with admin or
+    /// owner
+    /// permissions to the repository, you can use this endpoint to disable required signed commits on a branch. You
+    /// must
+    /// enable branch protection to require signed commits.
     @discardableResult
-    public func deleteCommitSignatureProtection(
+    func deleteCommitSignatureProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteCommitSignatureProtection(
+        try await ReposMethods.reposDeleteCommitSignatureProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -275,16 +309,18 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation.
-    public func getStatusChecksProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation.
+    func getStatusChecksProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> StatusCheckPolicy {
-        return try await ReposMethods.reposGetStatusChecksProtection(
+        try await ReposMethods.reposGetStatusChecksProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -293,11 +329,13 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Updating required status checks
-/// requires admin or owner permissions to the repository and branch protection to be enabled.
-    public func updateStatusCheckProtection(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Updating required status checks
+    /// requires admin or owner permissions to the repository and branch protection to be enabled.
+    func updateStatusCheckProtection(
         owner: String,
         repo: String,
         branch: String,
@@ -306,7 +344,7 @@ extension ReposNamespace {
         checks: [ReposUpdateStatusCheckProtectionRequestBodyChecksItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StatusCheckPolicy {
-        return try await ReposMethods.reposUpdateStatusCheckProtection(
+        try await ReposMethods.reposUpdateStatusCheckProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -319,18 +357,20 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation.
+public extension ReposNamespace {
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation.
     @discardableResult
-    public func removeStatusCheckProtection(
+    func removeStatusCheckProtection(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposRemoveStatusCheckProtection(
+        try await ReposMethods.reposRemoveStatusCheckProtection(
             config: config,
             owner: owner,
             repo: repo,
@@ -339,16 +379,18 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation.
-    public func getAllStatusCheckContexts(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation.
+    func getAllStatusCheckContexts(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String] {
-        return try await ReposMethods.reposGetAllStatusCheckContexts(
+        try await ReposMethods.reposGetAllStatusCheckContexts(
             config: config,
             owner: owner,
             repo: repo,
@@ -357,21 +399,22 @@ extension ReposNamespace {
         )
     }
 
-/// Adds status check contexts to a protected branch in a repository. Supply the context names in `contexts`, either in
-/// an object or as a top-level array; the request body can be omitted. The `branch` name cannot contain wildcard
-/// characters.
+    /// Adds status check contexts to a protected branch in a repository. Supply the context names in `contexts`, either
+    /// in
+    /// an object or as a top-level array; the request body can be omitted. The `branch` name cannot contain wildcard
+    /// characters.
     ///
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation.
-    public func addStatusCheckContexts(
+    func addStatusCheckContexts(
         owner: String,
         repo: String,
         branch: String,
         body: ReposAddStatusCheckContextsRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String] {
-        return try await ReposMethods.reposAddStatusCheckContexts(
+        try await ReposMethods.reposAddStatusCheckContexts(
             config: config,
             owner: owner,
             repo: repo,
@@ -381,21 +424,21 @@ extension ReposNamespace {
         )
     }
 
-/// Replaces the status check contexts configured for a protected branch in a repository. Supply the complete set of
-/// context names in `contexts`, either in an object or as a top-level array; the request body can be omitted. The
-/// `branch` name cannot contain wildcard characters.
+    /// Replaces the status check contexts configured for a protected branch in a repository. Supply the complete set of
+    /// context names in `contexts`, either in an object or as a top-level array; the request body can be omitted. The
+    /// `branch` name cannot contain wildcard characters.
     ///
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation.
-    public func setStatusCheckContexts(
+    func setStatusCheckContexts(
         owner: String,
         repo: String,
         branch: String,
         body: ReposSetStatusCheckContextsRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String] {
-        return try await ReposMethods.reposSetStatusCheckContexts(
+        try await ReposMethods.reposSetStatusCheckContexts(
             config: config,
             owner: owner,
             repo: repo,
@@ -405,21 +448,22 @@ extension ReposNamespace {
         )
     }
 
-/// Removes status check contexts from a protected branch in a repository. Supply the context names to remove in
-/// `contexts`, either in an object or as a top-level array; the request body can be omitted. The `branch` name cannot
-/// contain wildcard characters.
+    /// Removes status check contexts from a protected branch in a repository. Supply the context names to remove in
+    /// `contexts`, either in an object or as a top-level array; the request body can be omitted. The `branch` name
+    /// cannot
+    /// contain wildcard characters.
     ///
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation.
-    public func removeStatusCheckContexts(
+    func removeStatusCheckContexts(
         owner: String,
         repo: String,
         branch: String,
         body: ReposRemoveStatusCheckContextsRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String] {
-        return try await ReposMethods.reposRemoveStatusCheckContexts(
+        try await ReposMethods.reposRemoveStatusCheckContexts(
             config: config,
             owner: owner,
             repo: repo,
@@ -429,17 +473,21 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Lists who has access to this protected
-/// branch. > [!NOTE] > Users, apps, and teams `restrictions` are only available for organization-owned repositories.
-    public func getAccessRestrictions(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Lists who has access to this
+    /// protected
+    /// branch. > [!NOTE] > Users, apps, and teams `restrictions` are only available for organization-owned
+    /// repositories.
+    func getAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchRestrictionPolicy {
-        return try await ReposMethods.reposGetAccessRestrictions(
+        try await ReposMethods.reposGetAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -448,18 +496,21 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Disables the ability to restrict who
-/// can push to this branch.
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Disables the ability to restrict
+    /// who
+    /// can push to this branch.
     @discardableResult
-    public func deleteAccessRestrictions(
+    func deleteAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteAccessRestrictions(
+        try await ReposMethods.reposDeleteAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -468,18 +519,22 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Lists the GitHub Apps that have push
-/// access to this branch. Only GitHub Apps that are installed on the repository and that have been granted write access
-/// to the repository contents can be added as authorized actors on a protected branch.
-    public func getAppsWithAccessToProtectedBranch(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Lists the GitHub Apps that have
+    /// push
+    /// access to this branch. Only GitHub Apps that are installed on the repository and that have been granted write
+    /// access
+    /// to the repository contents can be added as authorized actors on a protected branch.
+    func getAppsWithAccessToProtectedBranch(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Integration?] {
-        return try await ReposMethods.reposGetAppsWithAccessToProtectedBranch(
+        try await ReposMethods.reposGetAppsWithAccessToProtectedBranch(
             config: config,
             owner: owner,
             repo: repo,

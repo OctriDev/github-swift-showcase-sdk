@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InteractionsMethods {
+public extension InteractionsMethods {
     /// Adds users to the pull request creation cap bypass list for a repository. Users on this list can create pull
     /// requests regardless of any configured pull request creation cap. Only users with maintainer permissions can
     /// modify the bypass list. You can add a maximum of 100 users per request. The bypass list can only hold a maximum
@@ -19,7 +19,7 @@ extension InteractionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - users: A list of user logins to add or remove from the bypass list.
-    public static func interactionsSetPullRequestBypassListForRepo(
+    static func interactionsSetPullRequestBypassListForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension InteractionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/interaction-limits/pulls/bypass-list"
+                "/interaction-limits/pulls/bypass-list",
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension InteractionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - users: A list of user logins to add or remove from the bypass list.
-    public static func interactionsRemovePullRequestBypassListForRepo(
+    static func interactionsRemovePullRequestBypassListForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -73,7 +73,7 @@ extension InteractionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/interaction-limits/pulls/bypass-list"
+                "/interaction-limits/pulls/bypass-list",
             ].joined(),
             config: config,
             body: requestBody,
@@ -91,7 +91,7 @@ struct InteractionsSetPullRequestBypassListForRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.users, forKey: SdkCodingKey("users"))
+        try keyedContainer.encode(users, forKey: SdkCodingKey("users"))
     }
 }
 
@@ -100,6 +100,6 @@ struct InteractionsRemovePullRequestBypassListForRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.users, forKey: SdkCodingKey("users"))
+        try keyedContainer.encode(users, forKey: SdkCodingKey("users"))
     }
 }

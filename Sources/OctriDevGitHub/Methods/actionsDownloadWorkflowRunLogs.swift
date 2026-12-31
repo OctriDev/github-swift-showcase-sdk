@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a redirect URL to download an archive of log files for a workflow run. This link expires after 1 minute.
     /// Look for `Location:` in the response header to find the URL for the download. Anyone with read access to the
     /// repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsDownloadWorkflowRunLogs(
+    static func actionsDownloadWorkflowRunLogs(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -54,7 +54,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsDeleteWorkflowRunLogs(
+    static func actionsDeleteWorkflowRunLogs(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -70,7 +70,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             decoder: .empty,

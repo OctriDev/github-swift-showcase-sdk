@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesGetExportDetailsForAuthenticatedUser")
         let actual = try await client.codespaces.getExportDetailsForAuthenticatedUser(
-                    codespaceName: "Example Name",
-                    exportId: "export-1"
-                )
+            codespaceName: "Example Name",
+            exportId: "export-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codespacesGetExportDetailsForAuthenticatedUser", "404")
         await example.expectError(404) {
-        try await client.codespaces.getExportDetailsForAuthenticatedUser(
-                    codespaceName: "Example Name",
-                    exportId: "export-1"
-                )
+            try await client.codespaces.getExportDetailsForAuthenticatedUser(
+                codespaceName: "Example Name",
+                exportId: "export-1"
+            )
         }
     }
 }

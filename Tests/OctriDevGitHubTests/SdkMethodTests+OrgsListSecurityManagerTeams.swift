@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListSecurityManagerTeams")
         let actual = try await client.orgs.listSecurityManagerTeams(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 }

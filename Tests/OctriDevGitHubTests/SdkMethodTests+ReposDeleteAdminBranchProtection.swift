@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testReposDeleteAdminBranchProtection() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteAdminBranchProtection(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "branch"
+        )
     }
 
     func testReposDeleteAdminBranchProtection404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposDeleteAdminBranchProtection", "404")
         await example.expectError(404) {
-        try await client.repos.deleteAdminBranchProtection(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            try await client.repos.deleteAdminBranchProtection(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch"
+            )
         }
     }
 }

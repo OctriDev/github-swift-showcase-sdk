@@ -9,11 +9,11 @@ extension SdkMethodTests {
     func testActionsSetAllowedActionsRepository() async throws {
         let client = try mockClient()
         _ = try await client.actions.setAllowedActionsRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    githubOwnedAllowed: true,
-                    verifiedAllowed: false,
-                    patternsAllowed: ["monalisa/octocat@*", "docker/*"]
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            githubOwnedAllowed: true,
+            verifiedAllowed: false,
+            patternsAllowed: ["monalisa/octocat@*", "docker/*"]
+        )
     }
 }

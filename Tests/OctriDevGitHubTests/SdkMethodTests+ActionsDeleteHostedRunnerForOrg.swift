@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsDeleteHostedRunnerForOrg")
         let actual = try await client.actions.deleteHostedRunnerForOrg(
-                    org: "org",
-                    hostedRunnerId: 1
-                )
+            org: "org",
+            hostedRunnerId: 1
+        )
         try example.expect(actual)
     }
 }

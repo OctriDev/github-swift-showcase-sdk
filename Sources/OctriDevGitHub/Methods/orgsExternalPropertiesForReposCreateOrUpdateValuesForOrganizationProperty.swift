@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Create new or update existing external custom property values for a single named property across repositories
     /// that belong to an organization. Up to 100 repository values can be updated in a single request. Repositories not
     /// included in the request are left unchanged. Using a value of `null` for a repository will remove or 'unset' the
@@ -20,7 +20,7 @@ extension OrgsMethods {
     ///   - propertyName: The name of the external custom property
     ///   - repositoryValues: The names of repositories and the values that the named
     ///     external custom property will be set to.
-    public static func orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
+    static func orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
         config: ClientConfig,
         org: String,
         propertyName: String,
@@ -29,7 +29,10 @@ extension OrgsMethods {
     ) async throws -> SdkEmptyResponse {
         try validateItems("repository_values", repositoryValues, min: 1, max: 100)
 
-        let requestBody = OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody(repositoryValues: repositoryValues)
+        let requestBody =
+            OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationPropertyRequestBody(
+                repositoryValues: repositoryValues
+            )
 
         let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
             "PATCH",
@@ -37,7 +40,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/properties/installations/values/",
-                sdkPathParameter("property_name", propertyName)
+                sdkPathParameter("property_name", propertyName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,7 +59,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - propertyName: The name of the external custom property
-    public static func orgsExternalPropertiesForReposDeleteOrganizationValues(
+    static func orgsExternalPropertiesForReposDeleteOrganizationValues(
         config: ClientConfig,
         org: String,
         propertyName: String,
@@ -68,7 +71,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/properties/installations/values/",
-                sdkPathParameter("property_name", propertyName)
+                sdkPathParameter("property_name", propertyName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -85,6 +88,6 @@ struct OrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.repositoryValues, forKey: SdkCodingKey("repository_values"))
+        try keyedContainer.encode(repositoryValues, forKey: SdkCodingKey("repository_values"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each
     /// entry contains key details and its access mode.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeployKeys(
+    static func reposListDeployKeys(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,8 @@ extension ReposMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListDeployKeys", options: requestOptions)
+            ], decoder: .json, operationId: "reposListDeployKeys", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

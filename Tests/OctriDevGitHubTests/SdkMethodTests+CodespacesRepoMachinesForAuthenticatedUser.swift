@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesRepoMachinesForAuthenticatedUser")
         let actual = try await client.codespaces.repoMachinesForAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    location: "WestUs2",
-                    clientIp: "client_ip",
-                    ref: "main"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            location: "WestUs2",
+            clientIp: "client_ip",
+            ref: "main"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesRepoMachinesForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.codespaces.repoMachinesForAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    location: "WestUs2",
-                    clientIp: "client_ip",
-                    ref: "main"
-                )
+            try await client.codespaces.repoMachinesForAuthenticatedUser(
+                owner: "octocat",
+                repo: "Hello-World",
+                location: "WestUs2",
+                clientIp: "client_ip",
+                ref: "main"
+            )
         }
     }
 }

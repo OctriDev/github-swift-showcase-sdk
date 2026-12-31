@@ -29,18 +29,18 @@ public struct SshSigningKey: Codable, SdkResource {
         self.id = id
         self.title = title
         self.createdAt = createdAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension SshSigningKey {
-    public init(from decoder: Decoder) throws {
+public extension SshSigningKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        key = try container.sdkDecodeRequired(.key)
+        id = try container.sdkDecodeRequired(.id)
+        title = try container.sdkDecodeRequired(.title)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -62,11 +62,11 @@ public struct GpgKeyEmailsItem: Codable {
     }
 }
 
-extension GpgKeyEmailsItem {
-    public init(from decoder: Decoder) throws {
+public extension GpgKeyEmailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.verified = try container.sdkDecodeIfPresent(.verified)
+        email = try container.sdkDecodeIfPresent(.email)
+        verified = try container.sdkDecodeIfPresent(.verified)
     }
 }
 
@@ -119,26 +119,26 @@ public struct Key: Codable, SdkResource {
         self.verified = verified
         self.readOnly = readOnly
         self.lastUsed = lastUsed
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.lastUsed {
             try sdkValidateDateTime("last_used", sdkWireString(value))
         }
     }
 }
 
-extension Key {
-    public init(from decoder: Decoder) throws {
+public extension Key {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.readOnly = try container.sdkDecodeRequired(.readOnly)
-        self.lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.lastUsed {
+        key = try container.sdkDecodeRequired(.key)
+        id = try container.sdkDecodeRequired(.id)
+        url = try container.sdkDecodeRequired(.url)
+        title = try container.sdkDecodeRequired(.title)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        verified = try container.sdkDecodeRequired(.verified)
+        readOnly = try container.sdkDecodeRequired(.readOnly)
+        lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = lastUsed {
             try sdkValidateDateTime("last_used", sdkWireString(value))
         }
     }
@@ -225,22 +225,22 @@ public struct GpgKeySubkeysItem: Codable {
     }
 }
 
-extension GpgKeySubkeysItem {
-    public init(from decoder: Decoder) throws {
+public extension GpgKeySubkeysItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.primaryKeyId = try container.sdkDecodeIfPresent(.primaryKeyId)
-        self.keyId = try container.sdkDecodeIfPresent(.keyId)
-        self.publicKey = try container.sdkDecodeIfPresent(.publicKey)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.subkeys = try container.sdkDecodeIfPresent(.subkeys)
-        self.canSign = try container.sdkDecodeIfPresent(.canSign)
-        self.canEncryptComms = try container.sdkDecodeIfPresent(.canEncryptComms)
-        self.canEncryptStorage = try container.sdkDecodeIfPresent(.canEncryptStorage)
-        self.canCertify = try container.sdkDecodeIfPresent(.canCertify)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.rawKey = try container.sdkDecodeIfPresent(.rawKey)
-        self.revoked = try container.sdkDecodeIfPresent(.revoked)
+        id = try container.sdkDecodeIfPresent(.id)
+        primaryKeyId = try container.sdkDecodeIfPresent(.primaryKeyId)
+        keyId = try container.sdkDecodeIfPresent(.keyId)
+        publicKey = try container.sdkDecodeIfPresent(.publicKey)
+        emails = try container.sdkDecodeIfPresent(.emails)
+        subkeys = try container.sdkDecodeIfPresent(.subkeys)
+        canSign = try container.sdkDecodeIfPresent(.canSign)
+        canEncryptComms = try container.sdkDecodeIfPresent(.canEncryptComms)
+        canEncryptStorage = try container.sdkDecodeIfPresent(.canEncryptStorage)
+        canCertify = try container.sdkDecodeIfPresent(.canCertify)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        rawKey = try container.sdkDecodeIfPresent(.rawKey)
+        revoked = try container.sdkDecodeIfPresent(.revoked)
     }
 }

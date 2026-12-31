@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersCreateGpgKeyForAuthenticatedUser")
         let actual = try await client.users.createGpgKeyForAuthenticatedUser(
-                    armoredPublicKey: example.argument("armoredPublicKey"),
-                    name: "Octocat's GPG Key"
-                )
+            armoredPublicKey: example.argument("armoredPublicKey"),
+            name: "Octocat's GPG Key"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersCreateGpgKeyForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.createGpgKeyForAuthenticatedUser(
-                    armoredPublicKey: example.argument("armoredPublicKey"),
-                    name: "Octocat's GPG Key"
-                )
+            try await client.users.createGpgKeyForAuthenticatedUser(
+                armoredPublicKey: example.argument("armoredPublicKey"),
+                name: "Octocat's GPG Key"
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
     /// the issue, and paginate the results with `page` and `per_page`.
     ///
@@ -23,7 +23,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListIssueFieldValuesForIssue(
+    static func issuesListIssueFieldValuesForIssue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/issue-field-values"
+                "/issue-field-values",
             ].joined(),
             config: config,
             query: [
@@ -51,7 +51,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListIssueFieldValuesForIssue",
             options: requestOptions,
-            errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self])
+            errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

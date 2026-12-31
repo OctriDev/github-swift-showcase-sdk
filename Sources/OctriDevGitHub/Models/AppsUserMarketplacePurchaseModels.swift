@@ -71,24 +71,24 @@ public struct UserMarketplacePurchase: Codable, SdkResource {
     }
 }
 
-extension UserMarketplacePurchase {
-    public init(from decoder: Decoder) throws {
+public extension UserMarketplacePurchase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billingCycle = try container.sdkDecodeRequired(.billingCycle)
-        self.nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
-        self.unitCount = try container.sdkDecodeIfPresent(.unitCount)
-        self.onFreeTrial = try container.sdkDecodeRequired(.onFreeTrial)
-        self.freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.account = try container.sdkDecodeRequired(.account)
-        self.plan = try container.sdkDecodeRequired(.plan)
-        if let value = self.nextBillingDate {
+        billingCycle = try container.sdkDecodeRequired(.billingCycle)
+        nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
+        unitCount = try container.sdkDecodeIfPresent(.unitCount)
+        onFreeTrial = try container.sdkDecodeRequired(.onFreeTrial)
+        freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        account = try container.sdkDecodeRequired(.account)
+        plan = try container.sdkDecodeRequired(.plan)
+        if let value = nextBillingDate {
             try sdkValidateDateTime("next_billing_date", sdkWireString(value))
         }
-        if let value = self.freeTrialEndsOn {
+        if let value = freeTrialEndsOn {
             try sdkValidateDateTime("free_trial_ends_on", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

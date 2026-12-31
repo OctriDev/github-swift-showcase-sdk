@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
+public extension SecurityAdvisoriesMethods {
     /// Get a repository security advisory using its GitHub Security Advisory (GHSA) identifier. Anyone can access any
     /// published security advisory on a public repository. The authenticated user can access an unpublished security
     /// advisory from a repository if they are a security manager or administrator of that repository, or if they are a
@@ -21,7 +21,7 @@ extension SecurityAdvisoriesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - ghsaId: The GHSA (GitHub Security Advisory) identifier of the advisory.
-    public static func securityAdvisoriesGetRepositoryAdvisory(
+    static func securityAdvisoriesGetRepositoryAdvisory(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension SecurityAdvisoriesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/security-advisories/",
-                sdkPathParameter("ghsa_id", ghsaId)
+                sdkPathParameter("ghsa_id", ghsaId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetHostedRunnersGithubOwnedImagesForOrg")
         await example.expectRefusal {
-        try await client.actions.getHostedRunnersGithubOwnedImagesForOrg(
-                    org: "org"
-                )
+            try await client.actions.getHostedRunnersGithubOwnedImagesForOrg(
+                org: "org"
+            )
         }
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
-    public struct CodeScanningListRecentAnalysesOptions: Codable {
+public extension CodeScanningMethods {
+    struct CodeScanningListRecentAnalysesOptions: Codable {
         public var owner: String
         public var repo: String
         public var toolName: CodeScanningAnalysisToolName?
@@ -81,7 +81,7 @@ extension CodeScanningMethods {
     ///   - sarifId: Filter analyses belonging to the same SARIF upload.
     ///   - direction: The direction to sort the results by.
     ///   - sort: The property by which to sort the results.
-    public static func codeScanningListRecentAnalyses(
+    static func codeScanningListRecentAnalyses(
         config: ClientConfig,
         options: CodeScanningListRecentAnalysesOptions,
         requestOptions: RequestOptions? = nil
@@ -93,7 +93,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/code-scanning/analyses"
+                "/code-scanning/analyses",
             ].joined(),
             config: config,
             query: [
@@ -110,7 +110,8 @@ extension CodeScanningMethods {
             decoder: .json,
             operationId: "codeScanningListRecentAnalyses",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

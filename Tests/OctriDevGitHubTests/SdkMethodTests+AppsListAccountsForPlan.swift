@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsListAccountsForPlan")
         let actual = try await client.apps.listAccountsForPlan(
-                    planId: 1,
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    perPage: 30,
-                    page: 1
-                )
+            planId: 1,
+            sort: example.argument("sort"),
+            direction: example.argument("direction"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("appsListAccountsForPlan", "401")
         await example.expectError(401) {
-        try await client.apps.listAccountsForPlan(
-                    planId: 1,
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.apps.listAccountsForPlan(
+                planId: 1,
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

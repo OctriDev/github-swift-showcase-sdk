@@ -7,18 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
-/// Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the pull
-/// request branch. Note: If making a request on behalf of a GitHub App you must also have permissions to write the
-/// contents of the head repository.
-    public func updateBranch(
+public extension PullsNamespace {
+    /// Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the
+    /// pull
+    /// request branch. Note: If making a request on behalf of a GitHub App you must also have permissions to write the
+    /// contents of the head repository.
+    func updateBranch(
         owner: String,
         repo: String,
         pullNumber: Int,
         expectedHeadSha: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullsUpdateBranchResponse {
-        return try await PullsMethods.pullsUpdateBranch(
+        try await PullsMethods.pullsUpdateBranch(
             config: config,
             owner: owner,
             repo: repo,

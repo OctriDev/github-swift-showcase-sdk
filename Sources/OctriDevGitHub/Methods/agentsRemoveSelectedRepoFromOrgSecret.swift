@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Removes a repository from an organization secret's selected repository list. Use this operation when the
     /// secret's `visibility` is set to `selected`; the authenticated user must have collaborator access to the
     /// repository. OAuth app tokens and personal access tokens (classic) require the `admin:org` scope, and private
@@ -22,7 +22,7 @@ extension AgentsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func agentsRemoveSelectedRepoFromOrgSecret(
+    static func agentsRemoveSelectedRepoFromOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -37,7 +37,7 @@ extension AgentsMethods {
                 "/agents/secrets/",
                 sdkPathParameter("secret_name", secretName),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -60,7 +60,7 @@ extension AgentsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func agentsListRepoSecrets(
+    static func agentsListRepoSecrets(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -75,13 +75,14 @@ extension AgentsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/agents/secrets"
+                "/agents/secrets",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "agentsListRepoSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "agentsListRepoSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

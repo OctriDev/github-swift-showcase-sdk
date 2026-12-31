@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
-    public struct ProjectsCreateViewForUserOptions: Codable {
+public extension ProjectsMethods {
+    struct ProjectsCreateViewForUserOptions: Codable {
         public var userId: String
         public var projectNumber: Int
         public var name: String
@@ -67,7 +67,7 @@ extension ProjectsMethods {
     ///     (vertical grouping). Supports a single field. The field must support
     ///     grouping; fields such as `Title`, `Reviewers`, `Linked pull requests`,
     ///     `Sub-issues progress`, `Tracked by`, and `Tracks` cannot be grouped on.
-    public static func projectsCreateViewForUser(
+    static func projectsCreateViewForUser(
         config: ClientConfig,
         options: ProjectsCreateViewForUserOptions,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,7 @@ extension ProjectsMethods {
                 sdkPathParameter("user_id", options.userId),
                 "/projectsV2/",
                 sdkPathParameter("project_number", options.projectNumber),
-                "/views"
+                "/views",
             ].joined(),
             config: config,
             body: requestBody,
@@ -101,7 +101,7 @@ extension ProjectsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "503": BasicError.self
+                "503": BasicError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -130,22 +130,22 @@ struct ProjectsCreateViewForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.layout, forKey: SdkCodingKey("layout"))
-        try keyedContainer.encodeIfPresent(self.filter, forKey: SdkCodingKey("filter"))
-        try keyedContainer.encodeIfPresent(self.visibleFields, forKey: SdkCodingKey("visible_fields"))
-        try keyedContainer.encodeIfPresent(self.sortBy, forKey: SdkCodingKey("sort_by"))
-        try keyedContainer.encodeIfPresent(self.groupBy, forKey: SdkCodingKey("group_by"))
-        try keyedContainer.encodeIfPresent(self.verticalGroupBy, forKey: SdkCodingKey("vertical_group_by"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(layout, forKey: SdkCodingKey("layout"))
+        try keyedContainer.encodeIfPresent(filter, forKey: SdkCodingKey("filter"))
+        try keyedContainer.encodeIfPresent(visibleFields, forKey: SdkCodingKey("visible_fields"))
+        try keyedContainer.encodeIfPresent(sortBy, forKey: SdkCodingKey("sort_by"))
+        try keyedContainer.encodeIfPresent(groupBy, forKey: SdkCodingKey("group_by"))
+        try keyedContainer.encodeIfPresent(verticalGroupBy, forKey: SdkCodingKey("vertical_group_by"))
     }
 
     init(options: ProjectsMethods.ProjectsCreateViewForUserOptions) {
-        self.name = options.name
-        self.layout = options.layout
-        self.filter = options.filter
-        self.visibleFields = options.visibleFields
-        self.sortBy = options.sortBy
-        self.groupBy = options.groupBy
-        self.verticalGroupBy = options.verticalGroupBy
+        name = options.name
+        layout = options.layout
+        filter = options.filter
+        visibleFields = options.visibleFields
+        sortBy = options.sortBy
+        groupBy = options.groupBy
+        verticalGroupBy = options.verticalGroupBy
     }
 }

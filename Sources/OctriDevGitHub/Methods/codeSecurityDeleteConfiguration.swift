@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Deletes the desired code security configuration from an organization. Repositories attached to the configuration
     /// will retain their settings but will no longer be associated with the configuration. The authenticated user must
     /// be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
@@ -16,7 +16,7 @@ extension CodeSecurityMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - configurationId: The unique identifier of the code security configuration.
-    public static func codeSecurityDeleteConfiguration(
+    static func codeSecurityDeleteConfiguration(
         config: ClientConfig,
         org: String,
         configurationId: Int,
@@ -28,7 +28,7 @@ extension CodeSecurityMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/code-security/configurations/",
-                sdkPathParameter("configuration_id", configurationId)
+                sdkPathParameter("configuration_id", configurationId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -60,7 +60,7 @@ extension CodeSecurityMethods {
     ///   - selectedRepositoryIds: An array of repository IDs to attach the
     ///     configuration to. You can only provide a list of repository ids when the
     ///     `scope` is set to `selected`.
-    public static func codeSecurityAttachConfiguration(
+    static func codeSecurityAttachConfiguration(
         config: ClientConfig,
         org: String,
         configurationId: Int,
@@ -80,7 +80,7 @@ extension CodeSecurityMethods {
                 sdkPathParameter("org", org),
                 "/code-security/configurations/",
                 sdkPathParameter("configuration_id", configurationId),
-                "/attach"
+                "/attach",
             ].joined(),
             config: config,
             body: requestBody,
@@ -92,7 +92,7 @@ extension CodeSecurityMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": ValidationErrorSimple.self
+                "422": ValidationErrorSimple.self,
             ]
         )
         return responseEnvelope.data
@@ -119,7 +119,7 @@ struct CodeSecurityAttachConfigurationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.scope, forKey: SdkCodingKey("scope"))
-        try keyedContainer.encodeIfPresent(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(scope, forKey: SdkCodingKey("scope"))
+        try keyedContainer.encodeIfPresent(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

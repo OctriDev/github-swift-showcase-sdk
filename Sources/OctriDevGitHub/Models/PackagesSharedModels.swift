@@ -78,31 +78,31 @@ public struct PackageVersion: Codable, SdkResource {
         self.description = description
         self.deletedAt = deletedAt
         self.metadata = metadata
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
     }
 }
 
-extension PackageVersion {
-    public init(from decoder: Decoder) throws {
+public extension PackageVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.packageHtmlUrl = try container.sdkDecodeRequired(.packageHtmlUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.deletedAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        packageHtmlUrl = try container.sdkDecodeRequired(.packageHtmlUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        license = try container.sdkDecodeIfPresent(.license)
+        description = try container.sdkDecodeIfPresent(.description)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
     }
@@ -130,17 +130,17 @@ public struct PackageVersionMetadata: Codable {
         docker: PackageVersionMetadataDocker? = nil
     ) {
         self.packageType = packageType
-        self.container = containerValue
+        container = containerValue
         self.docker = docker
     }
 }
 
-extension PackageVersionMetadata {
-    public init(from decoder: Decoder) throws {
+public extension PackageVersionMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.packageType = try container.sdkDecodeRequired(.packageType)
+        packageType = try container.sdkDecodeRequired(.packageType)
         self.container = try container.sdkDecodeIfPresent(.container)
-        self.docker = try container.sdkDecodeIfPresent(.docker)
+        docker = try container.sdkDecodeIfPresent(.docker)
     }
 }
 
@@ -158,10 +158,10 @@ public struct PackageVersionMetadataDocker: Codable {
     }
 }
 
-extension PackageVersionMetadataDocker {
-    public init(from decoder: Decoder) throws {
+public extension PackageVersionMetadataDocker {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
+        tag = try container.sdkDecodeIfPresent(.tag)
     }
 }
 
@@ -403,7 +403,7 @@ public struct NullableMinimalRepository: Codable {
         name: String,
         fullName: String,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -450,7 +450,7 @@ public struct NullableMinimalRepository: Codable {
         self.name = name
         self.fullName = fullName
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.htmlUrl = htmlUrl
         self.description = description
         self.fork = fork

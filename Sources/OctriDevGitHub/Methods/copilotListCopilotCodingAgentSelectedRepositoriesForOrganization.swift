@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Lists the selected repositories that
     /// are enabled for Copilot cloud agent in an organization. Organization owners can use this endpoint when the
     /// coding agent repository policy is set to `selected` to see which repositories have been enabled. OAuth app
@@ -19,7 +19,7 @@ extension CopilotMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
+    static func copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -28,23 +28,24 @@ extension CopilotMethods {
     ) async throws -> CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse {
         let responseEnvelope: SdkResponse<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse> =
             try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/copilot/coding-agent/permissions/repositories"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "copilotListCopilotCodingAgentSelectedRepositoriesForOrganization",
-            options: requestOptions,
-            errors: [
-                "401": BasicError.self,
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "409": BasicError.self,
-                "500": BasicError.self
-            ])
+                "GET",
+                ["/orgs/", sdkPathParameter("org", org), "/copilot/coding-agent/permissions/repositories"].joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("per_page", value: perPage),
+                    SdkQueryParameter("page", value: page),
+                ],
+                decoder: .json,
+                operationId: "copilotListCopilotCodingAgentSelectedRepositoriesForOrganization",
+                options: requestOptions,
+                errors: [
+                    "401": BasicError.self,
+                    "403": BasicError.self,
+                    "404": BasicError.self,
+                    "409": BasicError.self,
+                    "500": BasicError.self,
+                ]
+            )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension CopilotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - selectedRepositoryIds: List of repository IDs to enable for Copilot cloud
     ///     agent.
-    public static func copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
+    static func copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
         config: ClientConfig,
         org: String,
         selectedRepositoryIds: [Int],
@@ -81,7 +82,7 @@ extension CopilotMethods {
                 "404": BasicError.self,
                 "409": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data
@@ -93,6 +94,6 @@ struct CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequestBod
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

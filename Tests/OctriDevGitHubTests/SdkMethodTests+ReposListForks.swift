@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListForks")
         let actual = try await client.repos.listForks(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    sort: example.argument("sort"),
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            sort: example.argument("sort"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("reposListForks", "400")
         await example.expectError(400) {
-        try await client.repos.listForks(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    sort: example.argument("sort"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.repos.listForks(
+                owner: "octocat",
+                repo: "Hello-World",
+                sort: example.argument("sort"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

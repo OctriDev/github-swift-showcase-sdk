@@ -76,18 +76,18 @@ public struct CheckAnnotation: Codable, SdkResource {
     }
 }
 
-extension CheckAnnotation {
-    public init(from decoder: Decoder) throws {
+public extension CheckAnnotation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.startLine = try container.sdkDecodeRequired(.startLine)
-        self.endLine = try container.sdkDecodeRequired(.endLine)
-        self.startColumn = try container.sdkDecodeIfPresent(.startColumn)
-        self.endColumn = try container.sdkDecodeIfPresent(.endColumn)
-        self.annotationLevel = try container.sdkDecodeIfPresent(.annotationLevel)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.rawDetails = try container.sdkDecodeIfPresent(.rawDetails)
-        self.blobHref = try container.sdkDecodeRequired(.blobHref)
+        path = try container.sdkDecodeRequired(.path)
+        startLine = try container.sdkDecodeRequired(.startLine)
+        endLine = try container.sdkDecodeRequired(.endLine)
+        startColumn = try container.sdkDecodeIfPresent(.startColumn)
+        endColumn = try container.sdkDecodeIfPresent(.endColumn)
+        annotationLevel = try container.sdkDecodeIfPresent(.annotationLevel)
+        title = try container.sdkDecodeIfPresent(.title)
+        message = try container.sdkDecodeIfPresent(.message)
+        rawDetails = try container.sdkDecodeIfPresent(.rawDetails)
+        blobHref = try container.sdkDecodeRequired(.blobHref)
     }
 }

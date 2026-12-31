@@ -31,16 +31,16 @@ public struct RepositoryAdvisoryUpdateVulnerabilitiesItemPackage: Codable {
     }
 }
 
-extension RepositoryAdvisoryUpdateVulnerabilitiesItemPackage {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryUpdateVulnerabilitiesItemPackage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ecosystem = try container.sdkDecodeRequired(.ecosystem)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        ecosystem = try container.sdkDecodeRequired(.ecosystem)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
-extension RepositoryAdvisoryUpdateVulnerabilitiesItemPackage {
-    public func encode(to encoder: Encoder) throws {
+public extension RepositoryAdvisoryUpdateVulnerabilitiesItemPackage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(ecosystem, forKey: .ecosystem)
         try container.encodeIfPresent(name, forKey: .name)
@@ -66,11 +66,11 @@ public struct RepositoryAdvisoryUpdateCreditsItem: Codable {
     }
 }
 
-extension RepositoryAdvisoryUpdateCreditsItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryUpdateCreditsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.type = try container.sdkDecodeRequired(.type)
+        login = try container.sdkDecodeRequired(.login)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -162,31 +162,31 @@ public struct RepositoryAdvisoryUpdate: Codable {
     }
 }
 
-extension RepositoryAdvisoryUpdate {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.cveId = try container.sdkDecodeIfPresent(.cveId)
-        self.vulnerabilities = try container.sdkDecodeIfPresent(.vulnerabilities)
-        self.cweIds = try container.sdkDecodeIfPresent(.cweIds)
-        self.credits = try container.sdkDecodeIfPresent(.credits)
-        self.severity = try container.sdkDecodeIfPresent(.severity)
-        self.cvssVectorString = try container.sdkDecodeIfPresent(.cvssVectorString)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.collaboratingUsers = try container.sdkDecodeIfPresent(.collaboratingUsers)
-        self.collaboratingTeams = try container.sdkDecodeIfPresent(.collaboratingTeams)
-        if let value = self.summary {
+        summary = try container.sdkDecodeIfPresent(.summary)
+        description = try container.sdkDecodeIfPresent(.description)
+        cveId = try container.sdkDecodeIfPresent(.cveId)
+        vulnerabilities = try container.sdkDecodeIfPresent(.vulnerabilities)
+        cweIds = try container.sdkDecodeIfPresent(.cweIds)
+        credits = try container.sdkDecodeIfPresent(.credits)
+        severity = try container.sdkDecodeIfPresent(.severity)
+        cvssVectorString = try container.sdkDecodeIfPresent(.cvssVectorString)
+        state = try container.sdkDecodeIfPresent(.state)
+        collaboratingUsers = try container.sdkDecodeIfPresent(.collaboratingUsers)
+        collaboratingTeams = try container.sdkDecodeIfPresent(.collaboratingTeams)
+        if let value = summary {
             try validateLength("summary", value, min: nil, max: 1024)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 65535)
         }
     }
 }
 
-extension RepositoryAdvisoryUpdate {
-    public func encode(to encoder: Encoder) throws {
+public extension RepositoryAdvisoryUpdate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(summary, forKey: .summary)
         try container.encodeIfPresent(description, forKey: .description)
@@ -245,18 +245,18 @@ public struct RepositoryAdvisoryUpdateVulnerabilitiesItem: Codable {
     }
 }
 
-extension RepositoryAdvisoryUpdateVulnerabilitiesItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryUpdateVulnerabilitiesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.package = try container.sdkDecodeRequired(.package)
-        self.vulnerableVersionRange = try container.sdkDecodeIfPresent(.vulnerableVersionRange)
-        self.patchedVersions = try container.sdkDecodeIfPresent(.patchedVersions)
-        self.vulnerableFunctions = try container.sdkDecodeIfPresent(.vulnerableFunctions)
+        package = try container.sdkDecodeRequired(.package)
+        vulnerableVersionRange = try container.sdkDecodeIfPresent(.vulnerableVersionRange)
+        patchedVersions = try container.sdkDecodeIfPresent(.patchedVersions)
+        vulnerableFunctions = try container.sdkDecodeIfPresent(.vulnerableFunctions)
     }
 }
 
-extension RepositoryAdvisoryUpdateVulnerabilitiesItem {
-    public func encode(to encoder: Encoder) throws {
+public extension RepositoryAdvisoryUpdateVulnerabilitiesItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(package, forKey: .package)
         try container.encodeIfPresent(vulnerableVersionRange, forKey: .vulnerableVersionRange)

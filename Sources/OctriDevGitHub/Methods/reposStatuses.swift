@@ -55,7 +55,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/statuses/",
-                sdkPathParameter("sha", sha)
+                sdkPathParameter("sha", sha),
             ].joined(),
             config: config,
             body: requestBody,
@@ -79,10 +79,10 @@ extension ReposMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.state, forKey: SdkCodingKey("state"))
-            try keyedContainer.encodeIfPresent(self.targetUrl, forKey: SdkCodingKey("target_url"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.context, forKey: SdkCodingKey("context"))
+            try keyedContainer.encode(state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(targetUrl, forKey: SdkCodingKey("target_url"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(context, forKey: SdkCodingKey("context"))
         }
     }
 }

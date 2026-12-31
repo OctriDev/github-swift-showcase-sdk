@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Deletes a repository invitation from a repository. Use the repository owner, repository name, and invitation
     /// identifier to select the invitation to remove. A 204 response confirms the invitation was deleted and contains
     /// no response body.
@@ -18,7 +18,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - invitationId: The unique identifier of the invitation.
-    public static func reposDeleteInvitation(
+    static func reposDeleteInvitation(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/invitations/",
-                sdkPathParameter("invitation_id", invitationId)
+                sdkPathParameter("invitation_id", invitationId),
             ].joined(),
             config: config,
             decoder: .empty,

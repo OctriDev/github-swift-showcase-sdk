@@ -7,19 +7,22 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsNamespace {
-/// Team members will include the members of child teams. To get a user's membership with a team, the team must be
-/// visible to the authenticated user. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route
-/// `GET /organizations/{org_id}/team/{team_id}/memberships/{username}`. > [!NOTE] > The response contains the `state`
-/// of the membership and the member's `role`. The `role` for organization owners is set to `maintainer`. For more
-/// information about `maintainer` roles, see [Create a team](https://docs.github.com/rest/teams/teams#create-a-team).
-    public func getMembershipForUserInOrg(
+public extension TeamsNamespace {
+    /// Team members will include the members of child teams. To get a user's membership with a team, the team must be
+    /// visible to the authenticated user. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the
+    /// route
+    /// `GET /organizations/{org_id}/team/{team_id}/memberships/{username}`. > [!NOTE] > The response contains the
+    /// `state`
+    /// of the membership and the member's `role`. The `role` for organization owners is set to `maintainer`. For more
+    /// information about `maintainer` roles, see [Create a
+    /// team](https://docs.github.com/rest/teams/teams#create-a-team).
+    func getMembershipForUserInOrg(
         org: String,
         teamSlug: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMembership {
-        return try await TeamsMethods.teamsGetMembershipForUserInOrg(
+        try await TeamsMethods.teamsGetMembershipForUserInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -28,29 +31,38 @@ extension TeamsNamespace {
         )
     }
 
-/// Adds an organization member to a team. An authenticated organization owner or team maintainer can add organization
-/// members to a team. Team synchronization is available for organizations using GitHub Enterprise Cloud. For more
-/// information, see GitHub's products in the GitHub Help documentation. > [!NOTE] > When you have team synchronization
-/// set up for a team with your organization's identity provider (IdP), you will see an error if you attempt to use the
-/// API for making changes to the team's membership. If you have access to manage group membership in your IdP, you can
-/// manage GitHub team membership through your identity provider, which automatically adds and removes team members in
-/// an organization. For more information, see "Synchronizing teams between your identity provider and GitHub." An
-/// organization owner can add someone who is not part of the team's organization to a team. When an organization owner
-/// adds someone to a team who is not an organization member, this endpoint will send an invitation to the person via
-/// email. This newly-created membership will be in the "pending" state until the person accepts the invitation, at
-/// which point the membership will transition to the "active" state and the user will be added as a member of the team.
-/// If the user is already a member of the team, this endpoint will update the role of the team member's role. To update
-/// the membership of a team member, the authenticated user must be an organization owner or a team maintainer. >
-/// [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `PUT
-/// /organizations/{org_id}/team/{team_id}/memberships/{username}`.
-    public func addOrUpdateMembershipForUserInOrg(
+    /// Adds an organization member to a team. An authenticated organization owner or team maintainer can add
+    /// organization
+    /// members to a team. Team synchronization is available for organizations using GitHub Enterprise Cloud. For more
+    /// information, see GitHub's products in the GitHub Help documentation. > [!NOTE] > When you have team
+    /// synchronization
+    /// set up for a team with your organization's identity provider (IdP), you will see an error if you attempt to use
+    /// the
+    /// API for making changes to the team's membership. If you have access to manage group membership in your IdP, you
+    /// can
+    /// manage GitHub team membership through your identity provider, which automatically adds and removes team members
+    /// in
+    /// an organization. For more information, see "Synchronizing teams between your identity provider and GitHub." An
+    /// organization owner can add someone who is not part of the team's organization to a team. When an organization
+    /// owner
+    /// adds someone to a team who is not an organization member, this endpoint will send an invitation to the person
+    /// via
+    /// email. This newly-created membership will be in the "pending" state until the person accepts the invitation, at
+    /// which point the membership will transition to the "active" state and the user will be added as a member of the
+    /// team.
+    /// If the user is already a member of the team, this endpoint will update the role of the team member's role. To
+    /// update
+    /// the membership of a team member, the authenticated user must be an organization owner or a team maintainer. >
+    /// [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `PUT
+    /// /organizations/{org_id}/team/{team_id}/memberships/{username}`.
+    func addOrUpdateMembershipForUserInOrg(
         org: String,
         teamSlug: String,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMembership {
-        return try await TeamsMethods.teamsAddOrUpdateMembershipForUserInOrg(
+        try await TeamsMethods.teamsAddOrUpdateMembershipForUserInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -60,24 +72,29 @@ extension TeamsNamespace {
         )
     }
 
-/// To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the team
-/// or be an owner of the organization that the team is associated with. Removing team membership does not delete the
-/// user, it just removes their membership from the team. Team synchronization is available for organizations using
-/// GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. > [!NOTE] >
-/// When you have team synchronization set up for a team with your organization's identity provider (IdP), you will see
-/// an error if you attempt to use the API for making changes to the team's membership. If you have access to manage
-/// group membership in your IdP, you can manage GitHub team membership through your identity provider, which
-/// automatically adds and removes team members in an organization. For more information, see "Synchronizing teams
-/// between your identity provider and GitHub." > [!NOTE] > You can also specify a team by `org_id` and `team_id` using
-/// the route `DELETE /organizations/{org_id}/team/{team_id}/memberships/{username}`.
+    /// To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the
+    /// team
+    /// or be an owner of the organization that the team is associated with. Removing team membership does not delete
+    /// the
+    /// user, it just removes their membership from the team. Team synchronization is available for organizations using
+    /// GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. > [!NOTE]
+    /// >
+    /// When you have team synchronization set up for a team with your organization's identity provider (IdP), you will
+    /// see
+    /// an error if you attempt to use the API for making changes to the team's membership. If you have access to manage
+    /// group membership in your IdP, you can manage GitHub team membership through your identity provider, which
+    /// automatically adds and removes team members in an organization. For more information, see "Synchronizing teams
+    /// between your identity provider and GitHub." > [!NOTE] > You can also specify a team by `org_id` and `team_id`
+    /// using
+    /// the route `DELETE /organizations/{org_id}/team/{team_id}/memberships/{username}`.
     @discardableResult
-    public func removeMembershipForUserInOrg(
+    func removeMembershipForUserInOrg(
         org: String,
         teamSlug: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsRemoveMembershipForUserInOrg(
+        try await TeamsMethods.teamsRemoveMembershipForUserInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -86,20 +103,25 @@ extension TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new Get team membership for a user endpoint. Team
-/// members will include the members of child teams. To get a user's membership with a team, the team must be visible to
-/// the authenticated user. **Note:** The response contains the `state` of the membership and the member's `role`. The
-/// `role` for organization owners is set to `maintainer`. For more information about `maintainer` roles, see [Create a
-/// team](https://docs.github.com/rest/teams/teams#create-a-team).
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the
+    /// Teams API. We recommend migrating your existing code to use the new Get team membership for a user endpoint.
+    /// Team
+    /// members will include the members of child teams. To get a user's membership with a team, the team must be
+    /// visible to
+    /// the authenticated user. **Note:** The response contains the `state` of the membership and the member's `role`.
+    /// The
+    /// `role` for organization owners is set to `maintainer`. For more information about `maintainer` roles, see
+    /// [Create a
+    /// team](https://docs.github.com/rest/teams/teams#create-a-team).
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func getMembershipForUserLegacy(
+    func getMembershipForUserLegacy(
         teamId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMembership {
-        return try await TeamsMethods.teamsGetMembershipForUserLegacy(
+        try await TeamsMethods.teamsGetMembershipForUserLegacy(
             config: config,
             teamId: teamId,
             username: username,
@@ -107,31 +129,42 @@ extension TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new Add or update team membership for a user
-/// endpoint. Team synchronization is available for organizations using GitHub Enterprise Cloud. For more information,
-/// see GitHub's products in the GitHub Help documentation. If the user is already a member of the team's organization,
-/// this endpoint will add the user to the team. To add a membership between an organization member and a team, the
-/// authenticated user must be an organization owner or a team maintainer. > [!NOTE] > When you have team
-/// synchronization set up for a team with your organization's identity provider (IdP), you will see an error if you
-/// attempt to use the API for making changes to the team's membership. If you have access to manage group membership in
-/// your IdP, you can manage GitHub team membership through your identity provider, which automatically adds and removes
-/// team members in an organization. For more information, see "Synchronizing teams between your identity provider and
-/// GitHub." If the user is unaffiliated with the team's organization, this endpoint will send an invitation to the user
-/// via email. This newly-created membership will be in the "pending" state until the user accepts the invitation, at
-/// which point the membership will transition to the "active" state and the user will be added as a member of the team.
-/// To add a membership between an unaffiliated user and a team, the authenticated user must be an organization owner.
-/// If the user is already a member of the team, this endpoint will update the role of the team member's role. To update
-/// the membership of a team…
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the
+    /// Teams API. We recommend migrating your existing code to use the new Add or update team membership for a user
+    /// endpoint. Team synchronization is available for organizations using GitHub Enterprise Cloud. For more
+    /// information,
+    /// see GitHub's products in the GitHub Help documentation. If the user is already a member of the team's
+    /// organization,
+    /// this endpoint will add the user to the team. To add a membership between an organization member and a team, the
+    /// authenticated user must be an organization owner or a team maintainer. > [!NOTE] > When you have team
+    /// synchronization set up for a team with your organization's identity provider (IdP), you will see an error if you
+    /// attempt to use the API for making changes to the team's membership. If you have access to manage group
+    /// membership in
+    /// your IdP, you can manage GitHub team membership through your identity provider, which automatically adds and
+    /// removes
+    /// team members in an organization. For more information, see "Synchronizing teams between your identity provider
+    /// and
+    /// GitHub." If the user is unaffiliated with the team's organization, this endpoint will send an invitation to the
+    /// user
+    /// via email. This newly-created membership will be in the "pending" state until the user accepts the invitation,
+    /// at
+    /// which point the membership will transition to the "active" state and the user will be added as a member of the
+    /// team.
+    /// To add a membership between an unaffiliated user and a team, the authenticated user must be an organization
+    /// owner.
+    /// If the user is already a member of the team, this endpoint will update the role of the team member's role. To
+    /// update
+    /// the membership of a team…
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func addOrUpdateMembershipForUserLegacy(
+    func addOrUpdateMembershipForUserLegacy(
         teamId: Int,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMembership {
-        return try await TeamsMethods.teamsAddOrUpdateMembershipForUserLegacy(
+        try await TeamsMethods.teamsAddOrUpdateMembershipForUserLegacy(
             config: config,
             teamId: teamId,
             username: username,
@@ -140,26 +173,33 @@ extension TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new Remove team membership for a user endpoint. Team
-/// synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
-/// products in the GitHub Help documentation. To remove a membership between a user and a team, the authenticated user
-/// must have 'admin' permissions to the team or be an owner of the organization that the team is associated with.
-/// Removing team membership does not delete the user, it just removes their membership from the team. > [!NOTE] > When
-/// you have team synchronization set up for a team with your organization's identity provider (IdP), you will see an
-/// error if you attempt to use the API for making changes to the team's membership. If you have access to manage group
-/// membership in your IdP, you can manage GitHub team membership through your identity provider, which automatically
-/// adds and removes team members in an organization. For more information, see "Synchronizing teams between your
-/// identity provider and GitHub."
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the
+    /// Teams API. We recommend migrating your existing code to use the new Remove team membership for a user endpoint.
+    /// Team
+    /// synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
+    /// products in the GitHub Help documentation. To remove a membership between a user and a team, the authenticated
+    /// user
+    /// must have 'admin' permissions to the team or be an owner of the organization that the team is associated with.
+    /// Removing team membership does not delete the user, it just removes their membership from the team. > [!NOTE] >
+    /// When
+    /// you have team synchronization set up for a team with your organization's identity provider (IdP), you will see
+    /// an
+    /// error if you attempt to use the API for making changes to the team's membership. If you have access to manage
+    /// group
+    /// membership in your IdP, you can manage GitHub team membership through your identity provider, which
+    /// automatically
+    /// adds and removes team members in an organization. For more information, see "Synchronizing teams between your
+    /// identity provider and GitHub."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
-    public func removeMembershipForUserLegacy(
+    func removeMembershipForUserLegacy(
         teamId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsRemoveMembershipForUserLegacy(
+        try await TeamsMethods.teamsRemoveMembershipForUserLegacy(
             config: config,
             teamId: teamId,
             username: username,

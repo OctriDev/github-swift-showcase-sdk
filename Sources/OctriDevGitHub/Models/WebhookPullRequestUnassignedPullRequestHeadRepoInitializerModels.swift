@@ -5,9 +5,9 @@ import Foundation
 
 // WebhookPullRequestUnassigned domain models
 
-extension WebhookPullRequestUnassignedPullRequestHeadRepo {
+public extension WebhookPullRequestUnassignedPullRequestHeadRepo {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         archiveUrl: String,
         archived: Bool,
         assigneesUrl: String,
@@ -62,7 +62,7 @@ extension WebhookPullRequestUnassignedPullRequestHeadRepo {
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestUnassignedPullRequestHeadRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt?,
         releasesUrl: String,
@@ -99,7 +99,7 @@ extension WebhookPullRequestUnassignedPullRequestHeadRepo {
         mergeCommitTitle: WebhookPullRequestUnassignedPullRequestHeadRepoMergeCommitTitle? = nil,
         organization: String? = nil,
         permissions: WebhookPullRequestUnassignedPullRequestHeadRepoPermissions? = nil,
-        `public`: Bool? = nil,
+        public: Bool? = nil,
         roleName: String? = nil,
         squashMergeCommitMessage: WebhookPullRequestUnassignedPullRequestHeadRepoSquashMergeCommitMessage? = nil,
         squashMergeCommitTitle: WebhookPullRequestUnassignedPullRequestHeadRepoSquashMergeCommitTitle? = nil,
@@ -162,7 +162,7 @@ extension WebhookPullRequestUnassignedPullRequestHeadRepo {
             openIssues: openIssues,
             openIssuesCount: openIssuesCount,
             owner: owner,
-            `private`: `private`,
+            private: `private`,
             pullsUrl: pullsUrl,
             pushedAt: pushedAt,
             releasesUrl: releasesUrl,
@@ -200,7 +200,7 @@ extension WebhookPullRequestUnassignedPullRequestHeadRepo {
         self.mergeCommitTitle = mergeCommitTitle
         self.organization = organization
         self.permissions = permissions
-        self.`public` = `public`
+        self.public = `public`
         self.roleName = roleName
         self.squashMergeCommitMessage = squashMergeCommitMessage
         self.squashMergeCommitTitle = squashMergeCommitTitle
@@ -214,18 +214,18 @@ extension WebhookPullRequestUnassignedPullRequestHeadRepo {
 
 extension WebhookPullRequestUnassignedPullRequestHeadRepo {
     func sdkValidateConstraintsFromCloneUrl() throws {
-            try sdkValidateUri("clone_url", self.cloneUrl)
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("git_url", self.gitUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-        if let value = self.mirrorUrl {
+        try sdkValidateUri("clone_url", cloneUrl)
+        try sdkValidateUri("contributors_url", contributorsUrl)
+        try sdkValidateUri("deployments_url", deploymentsUrl)
+        try sdkValidateUri("downloads_url", downloadsUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("git_url", gitUrl)
+        try sdkValidateUri("hooks_url", hooksUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("languages_url", languagesUrl)
+        try sdkValidateUri("merges_url", mergesUrl)
+        if let value = mirrorUrl {
             try sdkValidateUri("mirror_url", value)
         }
     }
@@ -233,14 +233,14 @@ extension WebhookPullRequestUnassignedPullRequestHeadRepo {
 
 extension WebhookPullRequestUnassignedPullRequestHeadRepo {
     func sdkValidateConstraintsFromStargazersUrl() throws {
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
-            try sdkValidateUri("svn_url", self.svnUrl)
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("stargazers_url", stargazersUrl)
+        try sdkValidateUri("subscribers_url", subscribersUrl)
+        try sdkValidateUri("subscription_url", subscriptionUrl)
+        try sdkValidateUri("svn_url", svnUrl)
+        try sdkValidateUri("tags_url", tagsUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -258,10 +258,10 @@ public struct WebhookPullRequestUnassignedPullRequestLinksReviewComments: Codabl
     }
 }
 
-extension WebhookPullRequestUnassignedPullRequestLinksReviewComments {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestUnassignedPullRequestLinksReviewComments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -279,9 +279,9 @@ public struct WebhookPullRequestUnassignedPullRequestLinksHtml: Codable {
     }
 }
 
-extension WebhookPullRequestUnassignedPullRequestLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestUnassignedPullRequestLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }

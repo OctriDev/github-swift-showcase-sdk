@@ -57,17 +57,17 @@ public struct CodeQualitySetup: Codable, SdkResource {
     }
 }
 
-extension CodeQualitySetup {
-    public init(from decoder: Decoder) throws {
+public extension CodeQualitySetup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
-        self.runnerType = try container.sdkDecodeIfPresent(.runnerType)
-        self.runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.schedule = try container.sdkDecodeIfPresent(.schedule)
-        self.aiFindingsOption = try container.sdkDecodeIfPresent(.aiFindingsOption)
-        if let value = self.updatedAt {
+        state = try container.sdkDecodeIfPresent(.state)
+        languages = try container.sdkDecodeIfPresent(.languages)
+        runnerType = try container.sdkDecodeIfPresent(.runnerType)
+        runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        schedule = try container.sdkDecodeIfPresent(.schedule)
+        aiFindingsOption = try container.sdkDecodeIfPresent(.aiFindingsOption)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -92,11 +92,11 @@ public struct CodeQualitySetupUpdateResponse: Codable {
     }
 }
 
-extension CodeQualitySetupUpdateResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodeQualitySetupUpdateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runId = try container.sdkDecodeIfPresent(.runId)
-        self.runUrl = try container.sdkDecodeIfPresent(.runUrl)
+        runId = try container.sdkDecodeIfPresent(.runId)
+        runUrl = try container.sdkDecodeIfPresent(.runUrl)
     }
 }
 
@@ -146,19 +146,19 @@ public struct CodeQualitySetupUpdate: Codable {
     }
 }
 
-extension CodeQualitySetupUpdate {
-    public init(from decoder: Decoder) throws {
+public extension CodeQualitySetupUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.runnerType = try container.sdkDecodeIfPresent(.runnerType)
-        self.runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
-        self.aiFindingsOption = try container.sdkDecodeIfPresent(.aiFindingsOption)
+        state = try container.sdkDecodeIfPresent(.state)
+        runnerType = try container.sdkDecodeIfPresent(.runnerType)
+        runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
+        languages = try container.sdkDecodeIfPresent(.languages)
+        aiFindingsOption = try container.sdkDecodeIfPresent(.aiFindingsOption)
     }
 }
 
-extension CodeQualitySetupUpdate {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeQualitySetupUpdate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(state, forKey: .state)
         try container.encodeIfPresent(runnerType, forKey: .runnerType)
@@ -213,25 +213,25 @@ public struct CodeQualityFinding: Codable, SdkResource {
         self.location = location
         self.message = message
         self.createdAt = createdAt
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
 }
 
-extension CodeQualityFinding {
-    public init(from decoder: Decoder) throws {
+public extension CodeQualityFinding {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.rule = try container.sdkDecodeRequired(.rule)
-        self.location = try container.sdkDecodeRequired(.location)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-            try sdkValidateUri("url", self.url)
-        if let value = self.createdAt {
+        number = try container.sdkDecodeRequired(.number)
+        state = try container.sdkDecodeRequired(.state)
+        url = try container.sdkDecodeRequired(.url)
+        rule = try container.sdkDecodeRequired(.rule)
+        location = try container.sdkDecodeRequired(.location)
+        message = try container.sdkDecodeRequired(.message)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        try sdkValidateUri("url", url)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -273,14 +273,14 @@ public struct CodeQualityFindingLocation: Codable {
     }
 }
 
-extension CodeQualityFindingLocation {
-    public init(from decoder: Decoder) throws {
+public extension CodeQualityFindingLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.startLine = try container.sdkDecodeIfPresent(.startLine)
-        self.startColumn = try container.sdkDecodeIfPresent(.startColumn)
-        self.endLine = try container.sdkDecodeIfPresent(.endLine)
-        self.endColumn = try container.sdkDecodeIfPresent(.endColumn)
+        path = try container.sdkDecodeRequired(.path)
+        startLine = try container.sdkDecodeIfPresent(.startLine)
+        startColumn = try container.sdkDecodeIfPresent(.startColumn)
+        endLine = try container.sdkDecodeIfPresent(.endLine)
+        endColumn = try container.sdkDecodeIfPresent(.endColumn)
     }
 }
 
@@ -325,15 +325,15 @@ public struct CodeQualityFindingRule: Codable {
     }
 }
 
-extension CodeQualityFindingRule {
-    public init(from decoder: Decoder) throws {
+public extension CodeQualityFindingRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.severity = try container.sdkDecodeRequired(.severity)
-        self.category = try container.sdkDecodeRequired(.category)
-        self.help = try container.sdkDecodeIfPresent(.help)
+        id = try container.sdkDecodeRequired(.id)
+        title = try container.sdkDecodeRequired(.title)
+        description = try container.sdkDecodeRequired(.description)
+        severity = try container.sdkDecodeRequired(.severity)
+        category = try container.sdkDecodeRequired(.category)
+        help = try container.sdkDecodeIfPresent(.help)
     }
 }
 
@@ -355,11 +355,11 @@ public struct CodeQualityFindingMessage: Codable {
     }
 }
 
-extension CodeQualityFindingMessage {
-    public init(from decoder: Decoder) throws {
+public extension CodeQualityFindingMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.markdown = try container.sdkDecodeRequired(.markdown)
+        text = try container.sdkDecodeRequired(.text)
+        markdown = try container.sdkDecodeRequired(.markdown)
     }
 }
 

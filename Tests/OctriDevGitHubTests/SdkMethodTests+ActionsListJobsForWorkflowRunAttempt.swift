@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsListJobsForWorkflowRunAttempt")
         await example.expectRefusal {
-        try await client.actions.listJobsForWorkflowRunAttempt(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1,
-                    attemptNumber: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.actions.listJobsForWorkflowRunAttempt(
+                owner: "octocat",
+                repo: "Hello-World",
+                runId: 1,
+                attemptNumber: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -25,14 +25,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsListJobsForWorkflowRunAttempt", "404")
         await example.expectError(404) {
-        try await client.actions.listJobsForWorkflowRunAttempt(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1,
-                    attemptNumber: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.actions.listJobsForWorkflowRunAttempt(
+                owner: "octocat",
+                repo: "Hello-World",
+                runId: 1,
+                attemptNumber: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

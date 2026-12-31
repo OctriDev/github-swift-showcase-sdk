@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningBulkCreateOrgCustomPatterns")
         let actual = try await client.secretScanning.bulkCreateOrgCustomPatterns(
-                    org: "org",
-                    patterns: example.argument("patterns")
-                )
+            org: "org",
+            patterns: example.argument("patterns")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("secretScanningBulkCreateOrgCustomPatterns", "400")
         await example.expectError(400) {
-        try await client.secretScanning.bulkCreateOrgCustomPatterns(
-                    org: "org",
-                    patterns: example.argument("patterns")
-                )
+            try await client.secretScanning.bulkCreateOrgCustomPatterns(
+                org: "org",
+                patterns: example.argument("patterns")
+            )
         }
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningBulkCreateRepoCustomPatterns")
         let actual = try await client.secretScanning.bulkCreateRepoCustomPatterns(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    patterns: example.argument("patterns")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            patterns: example.argument("patterns")
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("secretScanningBulkCreateRepoCustomPatterns", "400")
         await example.expectError(400) {
-        try await client.secretScanning.bulkCreateRepoCustomPatterns(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    patterns: example.argument("patterns")
-                )
+            try await client.secretScanning.bulkCreateRepoCustomPatterns(
+                owner: "octocat",
+                repo: "Hello-World",
+                patterns: example.argument("patterns")
+            )
         }
     }
 
@@ -54,21 +54,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningBulkDeleteOrgCustomPatterns")
         _ = try await client.secretScanning.bulkDeleteOrgCustomPatterns(
-                    org: "org",
-                    patterns: example.argument("patterns"),
-                    postDeleteAction: example.argument("postDeleteAction")
-                )
+            org: "org",
+            patterns: example.argument("patterns"),
+            postDeleteAction: example.argument("postDeleteAction")
+        )
     }
 
     func testSecretScanningBulkDeleteOrgCustomPatterns400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("secretScanningBulkDeleteOrgCustomPatterns", "400")
         await example.expectError(400) {
-        try await client.secretScanning.bulkDeleteOrgCustomPatterns(
-                    org: "org",
-                    patterns: example.argument("patterns"),
-                    postDeleteAction: example.argument("postDeleteAction")
-                )
+            try await client.secretScanning.bulkDeleteOrgCustomPatterns(
+                org: "org",
+                patterns: example.argument("patterns"),
+                postDeleteAction: example.argument("postDeleteAction")
+            )
         }
     }
 
@@ -76,23 +76,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningBulkDeleteRepoCustomPatterns")
         _ = try await client.secretScanning.bulkDeleteRepoCustomPatterns(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    patterns: example.argument("patterns"),
-                    postDeleteAction: example.argument("postDeleteAction")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            patterns: example.argument("patterns"),
+            postDeleteAction: example.argument("postDeleteAction")
+        )
     }
 
     func testSecretScanningBulkDeleteRepoCustomPatterns400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("secretScanningBulkDeleteRepoCustomPatterns", "400")
         await example.expectError(400) {
-        try await client.secretScanning.bulkDeleteRepoCustomPatterns(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    patterns: example.argument("patterns"),
-                    postDeleteAction: example.argument("postDeleteAction")
-                )
+            try await client.secretScanning.bulkDeleteRepoCustomPatterns(
+                owner: "octocat",
+                repo: "Hello-World",
+                patterns: example.argument("patterns"),
+                postDeleteAction: example.argument("postDeleteAction")
+            )
         }
     }
 
@@ -100,11 +100,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningCreatePushProtectionBypass")
         let actual = try await client.secretScanning.createPushProtectionBypass(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    reason: example.argument("reason"),
-                    placeholderId: example.argument("placeholderId")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            reason: example.argument("reason"),
+            placeholderId: example.argument("placeholderId")
+        )
         try example.expect(actual)
     }
 
@@ -112,11 +112,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningGetAlert")
         let actual = try await client.secretScanning.getAlert(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    alertNumber: example.argument("alertNumber"),
-                    hideSecret: false
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            alertNumber: example.argument("alertNumber"),
+            hideSecret: false
+        )
         try example.expect(actual)
     }
 
@@ -124,9 +124,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningGetScanHistory")
         let actual = try await client.secretScanning.getScanHistory(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -134,30 +134,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningListAlertsForOrg")
         let actual = try await client.secretScanning.listAlertsForOrg(
-                    options: SecretScanningMethods.SecretScanningListAlertsForOrgOptions(
-                        org: "org",
-                        state: example.argument("state"),
-                        secretType: "secret_type",
-                        excludeSecretTypes: "exclude_secret_types",
-                        excludeProviders: "exclude_providers",
-                        providers: "providers",
-                        resolution: "resolution",
-                        assignee: "octocat",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        page: 1,
-                        perPage: 30,
-                        before: "before",
-                        after: "after",
-                        validity: "validity",
-                        isPubliclyLeaked: false,
-                        isMultiRepo: false,
-                        hideSecret: false,
-                        isBypassed: false,
-                        includedMetadata: "included_metadata",
-                        ownerEmailHash: "user@example.com"
-                    )
-                )
+            options: SecretScanningMethods.SecretScanningListAlertsForOrgOptions(
+                org: "org",
+                state: example.argument("state"),
+                secretType: "secret_type",
+                excludeSecretTypes: "exclude_secret_types",
+                excludeProviders: "exclude_providers",
+                providers: "providers",
+                resolution: "resolution",
+                assignee: "octocat",
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                page: 1,
+                perPage: 30,
+                before: "before",
+                after: "after",
+                validity: "validity",
+                isPubliclyLeaked: false,
+                isMultiRepo: false,
+                hideSecret: false,
+                isBypassed: false,
+                includedMetadata: "included_metadata",
+                ownerEmailHash: "user@example.com"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -165,31 +165,31 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("secretScanningListAlertsForOrg", "404")
         await example.expectError(404) {
-        try await client.secretScanning.listAlertsForOrg(
-                    options: SecretScanningMethods.SecretScanningListAlertsForOrgOptions(
-                        org: "org",
-                        state: example.argument("state"),
-                        secretType: "secret_type",
-                        excludeSecretTypes: "exclude_secret_types",
-                        excludeProviders: "exclude_providers",
-                        providers: "providers",
-                        resolution: "resolution",
-                        assignee: "octocat",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        page: 1,
-                        perPage: 30,
-                        before: "before",
-                        after: "after",
-                        validity: "validity",
-                        isPubliclyLeaked: false,
-                        isMultiRepo: false,
-                        hideSecret: false,
-                        isBypassed: false,
-                        includedMetadata: "included_metadata",
-                        ownerEmailHash: "user@example.com"
-                    )
+            try await client.secretScanning.listAlertsForOrg(
+                options: SecretScanningMethods.SecretScanningListAlertsForOrgOptions(
+                    org: "org",
+                    state: example.argument("state"),
+                    secretType: "secret_type",
+                    excludeSecretTypes: "exclude_secret_types",
+                    excludeProviders: "exclude_providers",
+                    providers: "providers",
+                    resolution: "resolution",
+                    assignee: "octocat",
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    page: 1,
+                    perPage: 30,
+                    before: "before",
+                    after: "after",
+                    validity: "validity",
+                    isPubliclyLeaked: false,
+                    isMultiRepo: false,
+                    hideSecret: false,
+                    isBypassed: false,
+                    includedMetadata: "included_metadata",
+                    ownerEmailHash: "user@example.com"
                 )
+            )
         }
     }
 
@@ -197,31 +197,31 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningListAlertsForRepo")
         let actual = try await client.secretScanning.listAlertsForRepo(
-                    options: SecretScanningMethods.SecretScanningListAlertsForRepoOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        state: example.argument("state"),
-                        secretType: "secret_type",
-                        excludeSecretTypes: "exclude_secret_types",
-                        excludeProviders: "exclude_providers",
-                        providers: "providers",
-                        resolution: "resolution",
-                        assignee: "octocat",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        page: 1,
-                        perPage: 30,
-                        before: "before",
-                        after: "after",
-                        validity: "validity",
-                        isPubliclyLeaked: false,
-                        isMultiRepo: false,
-                        hideSecret: false,
-                        isBypassed: false,
-                        includedMetadata: "included_metadata",
-                        ownerEmailHash: "user@example.com"
-                    )
-                )
+            options: SecretScanningMethods.SecretScanningListAlertsForRepoOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                state: example.argument("state"),
+                secretType: "secret_type",
+                excludeSecretTypes: "exclude_secret_types",
+                excludeProviders: "exclude_providers",
+                providers: "providers",
+                resolution: "resolution",
+                assignee: "octocat",
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                page: 1,
+                perPage: 30,
+                before: "before",
+                after: "after",
+                validity: "validity",
+                isPubliclyLeaked: false,
+                isMultiRepo: false,
+                hideSecret: false,
+                isBypassed: false,
+                includedMetadata: "included_metadata",
+                ownerEmailHash: "user@example.com"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -229,12 +229,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningListLocationsForAlert")
         let actual = try await client.secretScanning.listLocationsForAlert(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    alertNumber: example.argument("alertNumber"),
-                    page: 1,
-                    perPage: 30
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            alertNumber: example.argument("alertNumber"),
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -242,14 +242,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningListOrgCustomPatterns")
         let actual = try await client.secretScanning.listOrgCustomPatterns(
-                    org: "org",
-                    state: example.argument("state"),
-                    pushProtection: example.argument("pushProtection"),
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    before: "before",
-                    after: "after"
-                )
+            org: "org",
+            state: example.argument("state"),
+            pushProtection: example.argument("pushProtection"),
+            sort: example.argument("sort"),
+            direction: example.argument("direction"),
+            before: "before",
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -257,15 +257,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("secretScanningListOrgCustomPatterns", "403")
         await example.expectError(403) {
-        try await client.secretScanning.listOrgCustomPatterns(
-                    org: "org",
-                    state: example.argument("state"),
-                    pushProtection: example.argument("pushProtection"),
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    before: "before",
-                    after: "after"
-                )
+            try await client.secretScanning.listOrgCustomPatterns(
+                org: "org",
+                state: example.argument("state"),
+                pushProtection: example.argument("pushProtection"),
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                before: "before",
+                after: "after"
+            )
         }
     }
 
@@ -273,8 +273,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningListOrgPatternConfigs")
         let actual = try await client.secretScanning.listOrgPatternConfigs(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -282,9 +282,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("secretScanningListOrgPatternConfigs", "403")
         await example.expectError(403) {
-        try await client.secretScanning.listOrgPatternConfigs(
-                    org: "org"
-                )
+            try await client.secretScanning.listOrgPatternConfigs(
+                org: "org"
+            )
         }
     }
 
@@ -292,17 +292,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningListRepoCustomPatterns")
         let actual = try await client.secretScanning.listRepoCustomPatterns(
-                    options: SecretScanningMethods.SecretScanningListRepoCustomPatternsOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        state: example.argument("state"),
-                        pushProtection: example.argument("pushProtection"),
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after"
-                    )
-                )
+            options: SecretScanningMethods.SecretScanningListRepoCustomPatternsOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                state: example.argument("state"),
+                pushProtection: example.argument("pushProtection"),
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                before: "before",
+                after: "after"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -310,18 +310,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("secretScanningListRepoCustomPatterns", "403")
         await example.expectError(403) {
-        try await client.secretScanning.listRepoCustomPatterns(
-                    options: SecretScanningMethods.SecretScanningListRepoCustomPatternsOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        state: example.argument("state"),
-                        pushProtection: example.argument("pushProtection"),
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after"
-                    )
+            try await client.secretScanning.listRepoCustomPatterns(
+                options: SecretScanningMethods.SecretScanningListRepoCustomPatternsOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    state: example.argument("state"),
+                    pushProtection: example.argument("pushProtection"),
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    before: "before",
+                    after: "after"
                 )
+            )
         }
     }
 
@@ -329,17 +329,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningUpdateAlert")
         let actual = try await client.secretScanning.updateAlert(
-                    options: SecretScanningMethods.SecretScanningUpdateAlertOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        alertNumber: example.argument("alertNumber"),
-                        state: example.argument("state"),
-                        resolution: example.argument("resolution"),
-                        resolutionComment: example.argument("resolutionComment"),
-                        assignee: example.argument("resolutionComment"),
-                        validity: example.argument("resolutionComment")
-                    )
-                )
+            options: SecretScanningMethods.SecretScanningUpdateAlertOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                alertNumber: example.argument("alertNumber"),
+                state: example.argument("state"),
+                resolution: example.argument("resolution"),
+                resolutionComment: example.argument("resolutionComment"),
+                assignee: example.argument("resolutionComment"),
+                validity: example.argument("resolutionComment")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -347,17 +347,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningUpdateOrgCustomPattern")
         let actual = try await client.secretScanning.updateOrgCustomPattern(
-                    options: SecretScanningMethods.SecretScanningUpdateOrgCustomPatternOptions(
-                        org: "org",
-                        patternId: 1,
-                        customPatternVersion: example.argument("customPatternVersion"),
-                        pattern: "updated_secret_[0-9A-Z]{16}",
-                        startDelimiter: "[^0-9A-Za-z]",
-                        endDelimiter: "[^0-9A-Za-z]",
-                        mustMatch: ["updated_secret_[0-9]{2}*"],
-                        mustNotMatch: ["updated_secret_1234567890ABCDEF"]
-                    )
-                )
+            options: SecretScanningMethods.SecretScanningUpdateOrgCustomPatternOptions(
+                org: "org",
+                patternId: 1,
+                customPatternVersion: example.argument("customPatternVersion"),
+                pattern: "updated_secret_[0-9A-Z]{16}",
+                startDelimiter: "[^0-9A-Za-z]",
+                endDelimiter: "[^0-9A-Za-z]",
+                mustMatch: ["updated_secret_[0-9]{2}*"],
+                mustNotMatch: ["updated_secret_1234567890ABCDEF"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -365,18 +365,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("secretScanningUpdateOrgCustomPattern", "400")
         await example.expectError(400) {
-        try await client.secretScanning.updateOrgCustomPattern(
-                    options: SecretScanningMethods.SecretScanningUpdateOrgCustomPatternOptions(
-                        org: "org",
-                        patternId: 1,
-                        customPatternVersion: example.argument("customPatternVersion"),
-                        pattern: "updated_secret_[0-9A-Z]{16}",
-                        startDelimiter: "[^0-9A-Za-z]",
-                        endDelimiter: "[^0-9A-Za-z]",
-                        mustMatch: ["updated_secret_[0-9]{2}*"],
-                        mustNotMatch: ["updated_secret_1234567890ABCDEF"]
-                    )
+            try await client.secretScanning.updateOrgCustomPattern(
+                options: SecretScanningMethods.SecretScanningUpdateOrgCustomPatternOptions(
+                    org: "org",
+                    patternId: 1,
+                    customPatternVersion: example.argument("customPatternVersion"),
+                    pattern: "updated_secret_[0-9A-Z]{16}",
+                    startDelimiter: "[^0-9A-Za-z]",
+                    endDelimiter: "[^0-9A-Za-z]",
+                    mustMatch: ["updated_secret_[0-9]{2}*"],
+                    mustNotMatch: ["updated_secret_1234567890ABCDEF"]
                 )
+            )
         }
     }
 
@@ -384,11 +384,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningUpdateOrgPatternConfigs")
         let actual = try await client.secretScanning.updateOrgPatternConfigs(
-                    org: "org",
-                    patternConfigVersion: example.argument("patternConfigVersion"),
-                    providerPatternSettings: example.argument("providerPatternSettings"),
-                    customPatternSettings: example.argument("customPatternSettings")
-                )
+            org: "org",
+            patternConfigVersion: example.argument("patternConfigVersion"),
+            providerPatternSettings: example.argument("providerPatternSettings"),
+            customPatternSettings: example.argument("customPatternSettings")
+        )
         try example.expect(actual)
     }
 
@@ -396,12 +396,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("secretScanningUpdateOrgPatternConfigs", "400")
         await example.expectError(400) {
-        try await client.secretScanning.updateOrgPatternConfigs(
-                    org: "org",
-                    patternConfigVersion: example.argument("patternConfigVersion"),
-                    providerPatternSettings: example.argument("providerPatternSettings"),
-                    customPatternSettings: example.argument("customPatternSettings")
-                )
+            try await client.secretScanning.updateOrgPatternConfigs(
+                org: "org",
+                patternConfigVersion: example.argument("patternConfigVersion"),
+                providerPatternSettings: example.argument("providerPatternSettings"),
+                customPatternSettings: example.argument("customPatternSettings")
+            )
         }
     }
 
@@ -409,18 +409,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("secretScanningUpdateRepoCustomPattern")
         let actual = try await client.secretScanning.updateRepoCustomPattern(
-                    options: SecretScanningMethods.SecretScanningUpdateRepoCustomPatternOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        patternId: 1,
-                        customPatternVersion: example.argument("customPatternVersion"),
-                        pattern: "updated_secret_[0-9A-Z]{16}",
-                        startDelimiter: "[^0-9A-Za-z]",
-                        endDelimiter: "[^0-9A-Za-z]",
-                        mustMatch: ["updated_secret_[0-9]{2}*"],
-                        mustNotMatch: ["updated_secret_1234567890ABCDEF"]
-                    )
-                )
+            options: SecretScanningMethods.SecretScanningUpdateRepoCustomPatternOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                patternId: 1,
+                customPatternVersion: example.argument("customPatternVersion"),
+                pattern: "updated_secret_[0-9A-Z]{16}",
+                startDelimiter: "[^0-9A-Za-z]",
+                endDelimiter: "[^0-9A-Za-z]",
+                mustMatch: ["updated_secret_[0-9]{2}*"],
+                mustNotMatch: ["updated_secret_1234567890ABCDEF"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -428,19 +428,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("secretScanningUpdateRepoCustomPattern", "400")
         await example.expectError(400) {
-        try await client.secretScanning.updateRepoCustomPattern(
-                    options: SecretScanningMethods.SecretScanningUpdateRepoCustomPatternOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        patternId: 1,
-                        customPatternVersion: example.argument("customPatternVersion"),
-                        pattern: "updated_secret_[0-9A-Z]{16}",
-                        startDelimiter: "[^0-9A-Za-z]",
-                        endDelimiter: "[^0-9A-Za-z]",
-                        mustMatch: ["updated_secret_[0-9]{2}*"],
-                        mustNotMatch: ["updated_secret_1234567890ABCDEF"]
-                    )
+            try await client.secretScanning.updateRepoCustomPattern(
+                options: SecretScanningMethods.SecretScanningUpdateRepoCustomPatternOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    patternId: 1,
+                    customPatternVersion: example.argument("customPatternVersion"),
+                    pattern: "updated_secret_[0-9A-Z]{16}",
+                    startDelimiter: "[^0-9A-Za-z]",
+                    endDelimiter: "[^0-9A-Za-z]",
+                    mustMatch: ["updated_secret_[0-9]{2}*"],
+                    mustNotMatch: ["updated_secret_1234567890ABCDEF"]
                 )
+            )
         }
     }
 }

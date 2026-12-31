@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsSetGithubActionsDefaultWorkflowPermissionsRepository")
         _ = try await client.actions.setGithubActionsDefaultWorkflowPermissionsRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    defaultWorkflowPermissions: example.argument("defaultWorkflowPermissions"),
-                    canApprovePullRequestReviews: example.argument("canApprovePullRequestReviews")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            defaultWorkflowPermissions: example.argument("defaultWorkflowPermissions"),
+            canApprovePullRequestReviews: example.argument("canApprovePullRequestReviews")
+        )
     }
 }

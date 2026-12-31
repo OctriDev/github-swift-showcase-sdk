@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Gets all autolinks that are configured for a repository. Information about autolinks are only available to
-/// repository administrators.
-    public func listAutolinks(
+public extension ReposNamespace {
+    /// Gets all autolinks that are configured for a repository. Information about autolinks are only available to
+    /// repository administrators.
+    func listAutolinks(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Autolink] {
-        return try await ReposMethods.reposListAutolinks(
+        try await ReposMethods.reposListAutolinks(
             config: config,
             owner: owner,
             repo: repo,
@@ -23,8 +23,8 @@ extension ReposNamespace {
         )
     }
 
-/// Users with admin access to the repository can create an autolink.
-    public func createAutolink(
+    /// Users with admin access to the repository can create an autolink.
+    func createAutolink(
         owner: String,
         repo: String,
         keyPrefix: String,
@@ -32,7 +32,7 @@ extension ReposNamespace {
         isAlphanumeric: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Autolink {
-        return try await ReposMethods.reposCreateAutolink(
+        try await ReposMethods.reposCreateAutolink(
             config: config,
             owner: owner,
             repo: repo,
@@ -43,15 +43,15 @@ extension ReposNamespace {
         )
     }
 
-/// This returns a single autolink reference by ID that was configured for the given repository. Information about
-/// autolinks are only available to repository administrators.
-    public func getAutolink(
+    /// This returns a single autolink reference by ID that was configured for the given repository. Information about
+    /// autolinks are only available to repository administrators.
+    func getAutolink(
         owner: String,
         repo: String,
         autolinkId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Autolink {
-        return try await ReposMethods.reposGetAutolink(
+        try await ReposMethods.reposGetAutolink(
             config: config,
             owner: owner,
             repo: repo,
@@ -60,16 +60,16 @@ extension ReposNamespace {
         )
     }
 
-/// This deletes a single autolink reference by ID that was configured for the given repository. Information about
-/// autolinks are only available to repository administrators.
+    /// This deletes a single autolink reference by ID that was configured for the given repository. Information about
+    /// autolinks are only available to repository administrators.
     @discardableResult
-    public func deleteAutolink(
+    func deleteAutolink(
         owner: String,
         repo: String,
         autolinkId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteAutolink(
+        try await ReposMethods.reposDeleteAutolink(
             config: config,
             owner: owner,
             repo: repo,

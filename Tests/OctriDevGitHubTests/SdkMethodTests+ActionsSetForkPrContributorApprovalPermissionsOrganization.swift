@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsSetForkPrContributorApprovalPermissionsOrganization")
         _ = try await client.actions.setForkPrContributorApprovalPermissionsOrganization(
-                    org: "org",
-                    approvalPolicy: example.argument("approvalPolicy")
-                )
+            org: "org",
+            approvalPolicy: example.argument("approvalPolicy")
+        )
     }
 
     func testActionsSetForkPrContributorApprovalPermissionsOrganization404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsSetForkPrContributorApprovalPermissionsOrganization", "404")
         await example.expectError(404) {
-        try await client.actions.setForkPrContributorApprovalPermissionsOrganization(
-                    org: "org",
-                    approvalPolicy: example.argument("approvalPolicy")
-                )
+            try await client.actions.setForkPrContributorApprovalPermissionsOrganization(
+                org: "org",
+                approvalPolicy: example.argument("approvalPolicy")
+            )
         }
     }
 }

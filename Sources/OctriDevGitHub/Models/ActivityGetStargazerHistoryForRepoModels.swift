@@ -31,11 +31,11 @@ public struct StargazerHistory: Codable, SdkResource {
     }
 }
 
-extension StargazerHistory {
-    public init(from decoder: Decoder) throws {
+public extension StargazerHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.days = try container.sdkDecodeRequired(.days)
-        self.total = try container.sdkDecodeRequired(.total)
-        self.week = try container.sdkDecodeRequired(.week)
+        days = try container.sdkDecodeRequired(.days)
+        total = try container.sdkDecodeRequired(.total)
+        week = try container.sdkDecodeRequired(.week)
     }
 }

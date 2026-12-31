@@ -38,15 +38,15 @@ public struct WebhookTeamAddedToRepositoryRepositoryLicense: Codable {
     }
 }
 
-extension WebhookTeamAddedToRepositoryRepositoryLicense {
-    public init(from decoder: Decoder) throws {
+public extension WebhookTeamAddedToRepositoryRepositoryLicense {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.spdxId = try container.sdkDecodeRequired(.spdxId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        key = try container.sdkDecodeRequired(.key)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        spdxId = try container.sdkDecodeRequired(.spdxId)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -58,7 +58,6 @@ public indirect enum WebhookTeamAddedToRepositoryRepositoryCreatedAt {
 }
 
 extension WebhookTeamAddedToRepositoryRepositoryCreatedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -332,7 +331,7 @@ public struct WebhookTeamAddedToRepositoryRepository: Codable {
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookTeamAddedToRepositoryRepositoryOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookTeamAddedToRepositoryRepositoryPushedAt?,
         releasesUrl: String,
@@ -407,7 +406,7 @@ public struct WebhookTeamAddedToRepositoryRepository: Codable {
         self.openIssues = openIssues
         self.openIssuesCount = openIssuesCount
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.pushedAt = pushedAt
         self.releasesUrl = releasesUrl

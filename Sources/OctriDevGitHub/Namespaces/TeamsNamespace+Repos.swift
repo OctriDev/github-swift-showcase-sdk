@@ -7,18 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsNamespace {
-/// Lists a team's repositories visible to the authenticated user. OAuth app tokens and personal access tokens (classic)
-/// need the `read:org` or `repo` scope to use this endpoint. > [!NOTE] > You can also specify a team by `org_id` and
-/// `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/repos`.
-    public func listReposInOrg(
+public extension TeamsNamespace {
+    /// Lists a team's repositories visible to the authenticated user. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `read:org` or `repo` scope to use this endpoint. > [!NOTE] > You can also specify a team by `org_id`
+    /// and
+    /// `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/repos`.
+    func listReposInOrg(
         org: String,
         teamSlug: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await TeamsMethods.teamsListReposInOrg(
+        try await TeamsMethods.teamsListReposInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -28,22 +30,26 @@ extension TeamsNamespace {
         )
     }
 
-/// Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull` permission for a repository. Repositories
-/// inherited through a parent team will also be checked. You can also get information about the specified repository,
-/// including what permissions the team grants on it, by passing the following custom media type via the
-/// `application/vnd.github.v3.repository+json` accept header. If a team doesn't have permission for the repository, you
-/// will receive a `404 Not Found` response status. If the repository is private, you must have at least `read`
-/// permission for that repository, and your token must have the `repo` or `admin:org` scope. Otherwise, you will
-/// receive a `404 Not Found` response status. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using
-/// the route `GET /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
-    public func checkPermissionsForRepoInOrg(
+    /// Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull` permission for a repository.
+    /// Repositories
+    /// inherited through a parent team will also be checked. You can also get information about the specified
+    /// repository,
+    /// including what permissions the team grants on it, by passing the following custom media type via the
+    /// `application/vnd.github.v3.repository+json` accept header. If a team doesn't have permission for the repository,
+    /// you
+    /// will receive a `404 Not Found` response status. If the repository is private, you must have at least `read`
+    /// permission for that repository, and your token must have the `repo` or `admin:org` scope. Otherwise, you will
+    /// receive a `404 Not Found` response status. > [!NOTE] > You can also specify a team by `org_id` and `team_id`
+    /// using
+    /// the route `GET /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
+    func checkPermissionsForRepoInOrg(
         org: String,
         teamSlug: String,
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamRepository {
-        return try await TeamsMethods.teamsCheckPermissionsForRepoInOrg(
+        try await TeamsMethods.teamsCheckPermissionsForRepoInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -53,16 +59,21 @@ extension TeamsNamespace {
         )
     }
 
-/// To add a repository to a team or update the team's permission on a repository, the authenticated user must have
-/// admin access to the repository, and must be able to see the team. The repository must be owned by the organization,
-/// or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable Entity` status if you
-/// attempt to add a repository to a team that is not owned by the organization. Note that, if you choose not to pass
-/// any parameters, you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-/// see "HTTP method." > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `PUT
-/// /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`. For more information about the permission levels, see
-/// "Repository permission levels for an organization".
+    /// To add a repository to a team or update the team's permission on a repository, the authenticated user must have
+    /// admin access to the repository, and must be able to see the team. The repository must be owned by the
+    /// organization,
+    /// or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable Entity` status if
+    /// you
+    /// attempt to add a repository to a team that is not owned by the organization. Note that, if you choose not to
+    /// pass
+    /// any parameters, you'll need to set `Content-Length` to zero when calling out to this endpoint. For more
+    /// information,
+    /// see "HTTP method." > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `PUT
+    /// /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`. For more information about the permission levels,
+    /// see
+    /// "Repository permission levels for an organization".
     @discardableResult
-    public func addOrUpdateRepoPermissionsInOrg(
+    func addOrUpdateRepoPermissionsInOrg(
         org: String,
         teamSlug: String,
         owner: String,
@@ -70,7 +81,7 @@ extension TeamsNamespace {
         permission: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsAddOrUpdateRepoPermissionsInOrg(
+        try await TeamsMethods.teamsAddOrUpdateRepoPermissionsInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -81,20 +92,23 @@ extension TeamsNamespace {
         )
     }
 
-/// If the authenticated user is an organization owner or a team maintainer, they can remove any repositories from the
-/// team. To remove a repository from a team as an organization member, the authenticated user must have admin access to
-/// the repository and must be able to see the team. This does not delete the repository, it just removes it from the
-/// team. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `DELETE
-/// /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
+    /// If the authenticated user is an organization owner or a team maintainer, they can remove any repositories from
+    /// the
+    /// team. To remove a repository from a team as an organization member, the authenticated user must have admin
+    /// access to
+    /// the repository and must be able to see the team. This does not delete the repository, it just removes it from
+    /// the
+    /// team. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `DELETE
+    /// /organizations/{org_id}/team/{team_id}/repos/{owner}/{repo}`.
     @discardableResult
-    public func removeRepoInOrg(
+    func removeRepoInOrg(
         org: String,
         teamSlug: String,
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsRemoveRepoInOrg(
+        try await TeamsMethods.teamsRemoveRepoInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -104,18 +118,19 @@ extension TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new [List team
-/// repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the
+    /// Teams API. We recommend migrating your existing code to use the new [List team
+    /// repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func listReposLegacy(
+    func listReposLegacy(
         teamId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await TeamsMethods.teamsListReposLegacy(
+        try await TeamsMethods.teamsListReposLegacy(
             config: config,
             teamId: teamId,
             perPage: perPage,
@@ -124,20 +139,21 @@ extension TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new Check team permissions for a repository
-/// endpoint. > [!NOTE] > Repositories inherited through a parent team will also be checked. You can also get
-/// information about the specified repository, including what permissions the team grants on it, by passing the
-/// following custom media type via the `Accept` header:
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the
+    /// Teams API. We recommend migrating your existing code to use the new Check team permissions for a repository
+    /// endpoint. > [!NOTE] > Repositories inherited through a parent team will also be checked. You can also get
+    /// information about the specified repository, including what permissions the team grants on it, by passing the
+    /// following custom media type via the `Accept` header:
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func checkPermissionsForRepoLegacy(
+    func checkPermissionsForRepoLegacy(
         teamId: Int,
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamRepository {
-        return try await TeamsMethods.teamsCheckPermissionsForRepoLegacy(
+        try await TeamsMethods.teamsCheckPermissionsForRepoLegacy(
             config: config,
             teamId: teamId,
             owner: owner,
@@ -146,25 +162,30 @@ extension TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new "Add or update team repository permissions"
-/// endpoint. To add a repository to a team or update the team's permission on a repository, the authenticated user must
-/// have admin access to the repository, and must be able to see the team. The repository must be owned by the
-/// organization, or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable Entity`
-/// status if you attempt to add a repository to a team that is not owned by the organization. Note that, if you choose
-/// not to pass any parameters, you'll need to set `Content-Length` to zero when calling out to this endpoint. For more
-/// information, see "HTTP method."
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the
+    /// Teams API. We recommend migrating your existing code to use the new "Add or update team repository permissions"
+    /// endpoint. To add a repository to a team or update the team's permission on a repository, the authenticated user
+    /// must
+    /// have admin access to the repository, and must be able to see the team. The repository must be owned by the
+    /// organization, or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable
+    /// Entity`
+    /// status if you attempt to add a repository to a team that is not owned by the organization. Note that, if you
+    /// choose
+    /// not to pass any parameters, you'll need to set `Content-Length` to zero when calling out to this endpoint. For
+    /// more
+    /// information, see "HTTP method."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
-    public func addOrUpdateRepoPermissionsLegacy(
+    func addOrUpdateRepoPermissionsLegacy(
         teamId: Int,
         owner: String,
         repo: String,
         permission: TeamsAddOrUpdateRepoPermissionsLegacyRequestBodyPermission? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsAddOrUpdateRepoPermissionsLegacy(
+        try await TeamsMethods.teamsAddOrUpdateRepoPermissionsLegacy(
             config: config,
             teamId: teamId,
             owner: owner,
@@ -174,22 +195,26 @@ extension TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new Remove a repository from a team endpoint. If the
-/// authenticated user is an organization owner or a team maintainer, they can remove any repositories from the team. To
-/// remove a repository from a team as an organization member, the authenticated user must have admin access to the
-/// repository and must be able to see the team. NOTE: This does not delete the repository, it just removes it from the
-/// team.
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the
+    /// Teams API. We recommend migrating your existing code to use the new Remove a repository from a team endpoint. If
+    /// the
+    /// authenticated user is an organization owner or a team maintainer, they can remove any repositories from the
+    /// team. To
+    /// remove a repository from a team as an organization member, the authenticated user must have admin access to the
+    /// repository and must be able to see the team. NOTE: This does not delete the repository, it just removes it from
+    /// the
+    /// team.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
-    public func removeRepoLegacy(
+    func removeRepoLegacy(
         teamId: Int,
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsRemoveRepoLegacy(
+        try await TeamsMethods.teamsRemoveRepoLegacy(
             config: config,
             teamId: teamId,
             owner: owner,

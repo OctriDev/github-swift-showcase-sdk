@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsDeleteActionsCacheByKey")
         let actual = try await client.actions.deleteActionsCacheByKey(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    key: "key",
-                    ref: "ref"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            key: "key",
+            ref: "ref"
+        )
         try example.expect(actual)
     }
 }

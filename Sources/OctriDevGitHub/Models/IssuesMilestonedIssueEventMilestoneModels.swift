@@ -19,10 +19,10 @@ public struct MilestonedIssueEventMilestone: Codable {
     }
 }
 
-extension MilestonedIssueEventMilestone {
-    public init(from decoder: Decoder) throws {
+public extension MilestonedIssueEventMilestone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
+        title = try container.sdkDecodeRequired(.title)
     }
 }
 
@@ -64,22 +64,22 @@ public struct RemovedFromProjectIssueEventProjectCard: Codable {
         self.projectUrl = projectUrl
         self.columnName = columnName
         self.previousColumnName = previousColumnName
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("project_url", self.projectUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("project_url", self.projectUrl)
     }
 }
 
-extension RemovedFromProjectIssueEventProjectCard {
-    public init(from decoder: Decoder) throws {
+public extension RemovedFromProjectIssueEventProjectCard {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectUrl = try container.sdkDecodeRequired(.projectUrl)
-        self.columnName = try container.sdkDecodeRequired(.columnName)
-        self.previousColumnName = try container.sdkDecodeIfPresent(.previousColumnName)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("project_url", self.projectUrl)
+        id = try container.sdkDecodeRequired(.id)
+        url = try container.sdkDecodeRequired(.url)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectUrl = try container.sdkDecodeRequired(.projectUrl)
+        columnName = try container.sdkDecodeRequired(.columnName)
+        previousColumnName = try container.sdkDecodeIfPresent(.previousColumnName)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("project_url", projectUrl)
     }
 }
 

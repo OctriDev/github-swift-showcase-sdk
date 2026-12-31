@@ -56,16 +56,16 @@ public struct WebhookProjectColumnMoved: Codable {
     }
 }
 
-extension WebhookProjectColumnMoved {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectColumnMoved {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.projectColumn = try container.sdkDecodeRequired(.projectColumn)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        projectColumn = try container.sdkDecodeRequired(.projectColumn)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 

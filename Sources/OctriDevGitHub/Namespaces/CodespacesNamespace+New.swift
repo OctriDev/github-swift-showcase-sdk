@@ -7,17 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesNamespace {
-/// Gets the default attributes for codespaces created by the user with the repository. OAuth app tokens and personal
-/// access tokens (classic) need the `codespace` scope to use this endpoint.
-    public func preFlightWithRepoForAuthenticatedUser(
+public extension CodespacesNamespace {
+    /// Gets the default attributes for codespaces created by the user with the repository. OAuth app tokens and
+    /// personal
+    /// access tokens (classic) need the `codespace` scope to use this endpoint.
+    func preFlightWithRepoForAuthenticatedUser(
         owner: String,
         repo: String,
         ref: String? = nil,
         clientIp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesPreFlightWithRepoForAuthenticatedUserResponse {
-        return try await CodespacesMethods.codespacesPreFlightWithRepoForAuthenticatedUser(
+        try await CodespacesMethods.codespacesPreFlightWithRepoForAuthenticatedUser(
             config: config,
             owner: owner,
             repo: repo,

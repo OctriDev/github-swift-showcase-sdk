@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed as
     /// a result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the
@@ -27,7 +27,7 @@ extension CodeScanningMethods {
     ///     References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
     ///     the Git documentation.
     ///   - message: Commit message to be used.
-    public static func codeScanningCommitAutofix(
+    static func codeScanningCommitAutofix(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +47,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("repo", repo),
                 "/code-scanning/alerts/",
                 sdkPathParameter("alert_number", alertNumber),
-                "/autofix/commits"
+                "/autofix/commits",
             ].joined(),
             config: config,
             body: requestBody,
@@ -58,7 +58,7 @@ extension CodeScanningMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,7 +71,7 @@ struct CodeScanningCommitAutofixRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.targetRef, forKey: SdkCodingKey("target_ref"))
-        try keyedContainer.encodeIfPresent(self.message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encodeIfPresent(targetRef, forKey: SdkCodingKey("target_ref"))
+        try keyedContainer.encodeIfPresent(message, forKey: SdkCodingKey("message"))
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesListInOrganization")
         let actual = try await client.codespaces.listInOrganization(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesListInOrganization", "401")
         await example.expectError(401) {
-        try await client.codespaces.listInOrganization(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.codespaces.listInOrganization(
+                org: "org",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

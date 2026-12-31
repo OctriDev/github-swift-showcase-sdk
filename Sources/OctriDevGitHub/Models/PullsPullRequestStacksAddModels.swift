@@ -46,15 +46,15 @@ public struct PullRequestStacksAddUnprocessableEntityErrorErrorsItem: Codable {
     }
 }
 
-extension PullRequestStacksAddUnprocessableEntityErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksAddUnprocessableEntityErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        code = try container.sdkDecodeRequired(.code)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        field = try container.sdkDecodeIfPresent(.field)
+        message = try container.sdkDecodeIfPresent(.message)
+        index = try container.sdkDecodeIfPresent(.index)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -84,12 +84,12 @@ public struct PullRequestStacksAddUnprocessableEntityError: Codable {
     }
 }
 
-extension PullRequestStacksAddUnprocessableEntityError {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksAddUnprocessableEntityError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -99,7 +99,6 @@ public indirect enum PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue
 }
 
 extension PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -148,7 +147,6 @@ public indirect enum PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue
 }
 
 extension PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -171,7 +169,8 @@ extension PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue: Codable {
         switch self {
         case let .stringValue(value): try container.encode(value)
         case let .intValue(value): try container.encode(value)
-        case let .pullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemList(value): try container.encode(value)
+        case let .pullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemList(value): try container
+            .encode(value)
         }
     }
 }

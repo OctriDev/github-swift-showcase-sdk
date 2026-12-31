@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
     /// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
     /// permissions; authenticate with a GitHub App JWT to access this endpoint.
@@ -23,7 +23,7 @@ extension AppsMethods {
     ///   - since: Only show results that were last updated after the given time. This
     ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func appsListInstallations(
+    static func appsListInstallations(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -31,7 +31,7 @@ extension AppsMethods {
         outdated: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Installation] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -44,7 +44,8 @@ extension AppsMethods {
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("since", value: since),
                 SdkQueryParameter("outdated", value: outdated),
-            ], decoder: .json, operationId: "appsListInstallations", options: requestOptions)
+            ], decoder: .json, operationId: "appsListInstallations", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -53,7 +54,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
-    public static func appsGetInstallation(
+    static func appsGetInstallation(
         config: ClientConfig,
         installationId: Int,
         requestOptions: RequestOptions? = nil

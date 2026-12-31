@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testOrgsRevokeAllOrgRolesUser() async throws {
         let client = try mockClient()
         _ = try await client.orgs.revokeAllOrgRolesUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            org: "org",
+            username: "Example Name"
+        )
     }
 }

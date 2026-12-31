@@ -7,30 +7,34 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-/// Lists the organization roles available in this organization. For more information on organization roles, see "Using
-/// organization roles." To use this endpoint, the authenticated user must be one of: - An administrator for the
-/// organization. - An organization member (or a member of a team) assigned a custom organization role that includes the
-/// **View organization roles** (`read_organization_custom_org_role`) permission. For more information, see "Permissions
-/// for organization access." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
-/// this endpoint.
-    public func listOrgRoles(
+public extension OrgsNamespace {
+    /// Lists the organization roles available in this organization. For more information on organization roles, see
+    /// "Using
+    /// organization roles." To use this endpoint, the authenticated user must be one of: - An administrator for the
+    /// organization. - An organization member (or a member of a team) assigned a custom organization role that includes
+    /// the
+    /// **View organization roles** (`read_organization_custom_org_role`) permission. For more information, see
+    /// "Permissions
+    /// for organization access." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+    /// use
+    /// this endpoint.
+    func listOrgRoles(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsListOrgRolesResponse {
-        return try await OrgsMethods.orgsListOrgRoles(config: config, org: org, requestOptions: requestOptions)
+        try await OrgsMethods.orgsListOrgRoles(config: config, org: org, requestOptions: requestOptions)
     }
 
-/// Removes all assigned organization roles from a team. For more information on organization roles, see "Using
-/// organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
-/// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Removes all assigned organization roles from a team. For more information on organization roles, see "Using
+    /// organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func revokeAllOrgRolesTeam(
+    func revokeAllOrgRolesTeam(
         org: String,
         teamSlug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRevokeAllOrgRolesTeam(
+        try await OrgsMethods.orgsRevokeAllOrgRolesTeam(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -38,36 +42,18 @@ extension OrgsNamespace {
         )
     }
 
-/// Assigns an organization role to a team in an organization. For more information on organization roles, see "Using
-/// organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
-/// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Assigns an organization role to a team in an organization. For more information on organization roles, see
+    /// "Using
+    /// organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func assignTeamToOrgRole(
+    func assignTeamToOrgRole(
         org: String,
         teamSlug: String,
         roleId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsAssignTeamToOrgRole(
-            config: config,
-            org: org,
-            teamSlug: teamSlug,
-            roleId: roleId,
-            requestOptions: requestOptions
-        )
-    }
-
-/// Removes an organization role from a team. For more information on organization roles, see "Using organization
-/// roles." The authenticated user must be an administrator for the organization to use this endpoint. OAuth app tokens
-/// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    @discardableResult
-    public func revokeOrgRoleTeam(
-        org: String,
-        teamSlug: String,
-        roleId: Int,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRevokeOrgRoleTeam(
+        try await OrgsMethods.orgsAssignTeamToOrgRole(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -76,16 +62,36 @@ extension OrgsNamespace {
         )
     }
 
-/// Revokes all assigned organization roles from a user. For more information on organization roles, see "Using
-/// organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
-/// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Removes an organization role from a team. For more information on organization roles, see "Using organization
+    /// roles." The authenticated user must be an administrator for the organization to use this endpoint. OAuth app
+    /// tokens
+    /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func revokeAllOrgRolesUser(
+    func revokeOrgRoleTeam(
+        org: String,
+        teamSlug: String,
+        roleId: Int,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> SdkEmptyResponse {
+        try await OrgsMethods.orgsRevokeOrgRoleTeam(
+            config: config,
+            org: org,
+            teamSlug: teamSlug,
+            roleId: roleId,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Revokes all assigned organization roles from a user. For more information on organization roles, see "Using
+    /// organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    @discardableResult
+    func revokeAllOrgRolesUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRevokeAllOrgRolesUser(
+        try await OrgsMethods.orgsRevokeAllOrgRolesUser(
             config: config,
             org: org,
             username: username,
@@ -93,17 +99,18 @@ extension OrgsNamespace {
         )
     }
 
-/// Assigns an organization role to a member of an organization. For more information on organization roles, see "Using
-/// organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
-/// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Assigns an organization role to a member of an organization. For more information on organization roles, see
+    /// "Using
+    /// organization roles." The authenticated user must be an administrator for the organization to use this endpoint.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func assignUserToOrgRole(
+    func assignUserToOrgRole(
         org: String,
         username: String,
         roleId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsAssignUserToOrgRole(
+        try await OrgsMethods.orgsAssignUserToOrgRole(
             config: config,
             org: org,
             username: username,
@@ -112,17 +119,18 @@ extension OrgsNamespace {
         )
     }
 
-/// Remove an organization role from a user. For more information on organization roles, see "Using organization roles."
-/// The authenticated user must be an administrator for the organization to use this endpoint. OAuth app tokens and
-/// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Remove an organization role from a user. For more information on organization roles, see "Using organization
+    /// roles."
+    /// The authenticated user must be an administrator for the organization to use this endpoint. OAuth app tokens and
+    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func revokeOrgRoleUser(
+    func revokeOrgRoleUser(
         org: String,
         username: String,
         roleId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRevokeOrgRoleUser(
+        try await OrgsMethods.orgsRevokeOrgRoleUser(
             config: config,
             org: org,
             username: username,
@@ -131,18 +139,23 @@ extension OrgsNamespace {
         )
     }
 
-/// Gets an organization role that is available to this organization. For more information on organization roles, see
-/// "Using organization roles." To use this endpoint, the authenticated user must be one of: - An administrator for the
-/// organization. - An organization member (or a member of a team) assigned a custom organization role that includes the
-/// **View organization roles** (`read_organization_custom_org_role`) permission. For more information, see "Permissions
-/// for organization access." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
-/// this endpoint.
-    public func getOrgRole(
+    /// Gets an organization role that is available to this organization. For more information on organization roles,
+    /// see
+    /// "Using organization roles." To use this endpoint, the authenticated user must be one of: - An administrator for
+    /// the
+    /// organization. - An organization member (or a member of a team) assigned a custom organization role that includes
+    /// the
+    /// **View organization roles** (`read_organization_custom_org_role`) permission. For more information, see
+    /// "Permissions
+    /// for organization access." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+    /// use
+    /// this endpoint.
+    func getOrgRole(
         org: String,
         roleId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationRole {
-        return try await OrgsMethods.orgsGetOrgRole(
+        try await OrgsMethods.orgsGetOrgRole(
             config: config,
             org: org,
             roleId: roleId,
@@ -151,18 +164,20 @@ extension OrgsNamespace {
     }
 }
 
-extension OrgsNamespace {
-/// Lists the teams that are assigned to an organization role. For more information on organization roles, see "Using
-/// organization roles." To use this endpoint, you must be an administrator for the organization. OAuth app tokens and
-/// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listOrgRoleTeams(
+public extension OrgsNamespace {
+    /// Lists the teams that are assigned to an organization role. For more information on organization roles, see
+    /// "Using
+    /// organization roles." To use this endpoint, you must be an administrator for the organization. OAuth app tokens
+    /// and
+    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    func listOrgRoleTeams(
         org: String,
         roleId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [TeamRoleAssignment] {
-        return try await OrgsMethods.orgsListOrgRoleTeams(
+        try await OrgsMethods.orgsListOrgRoleTeams(
             config: config,
             org: org,
             roleId: roleId,
@@ -172,17 +187,19 @@ extension OrgsNamespace {
         )
     }
 
-/// Lists organization members that are assigned to an organization role. For more information on organization roles,
-/// see "Using organization roles." To use this endpoint, you must be an administrator for the organization. OAuth app
-/// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listOrgRoleUsers(
+    /// Lists organization members that are assigned to an organization role. For more information on organization
+    /// roles,
+    /// see "Using organization roles." To use this endpoint, you must be an administrator for the organization. OAuth
+    /// app
+    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    func listOrgRoleUsers(
         org: String,
         roleId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [UserRoleAssignment] {
-        return try await OrgsMethods.orgsListOrgRoleUsers(
+        try await OrgsMethods.orgsListOrgRoleUsers(
             config: config,
             org: org,
             roleId: roleId,

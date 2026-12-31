@@ -7,10 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-/// List all users who are members of an organization. If the authenticated user is also a member of this organization
-/// then both concealed and public members will be returned.
-    public func listMembers(
+public extension OrgsNamespace {
+    /// List all users who are members of an organization. If the authenticated user is also a member of this
+    /// organization
+    /// then both concealed and public members will be returned.
+    func listMembers(
         org: String,
         filter: OrgsListMembersFilter? = nil,
         role: OrgsListMembersRole? = nil,
@@ -18,7 +19,7 @@ extension OrgsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await OrgsMethods.orgsListMembers(
+        try await OrgsMethods.orgsListMembers(
             config: config,
             org: org,
             filter: filter,
@@ -29,14 +30,14 @@ extension OrgsNamespace {
         )
     }
 
-/// Check if a user is, publicly or privately, a member of the organization.
+    /// Check if a user is, publicly or privately, a member of the organization.
     @discardableResult
-    public func checkMembershipForUser(
+    func checkMembershipForUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsCheckMembershipForUser(
+        try await OrgsMethods.orgsCheckMembershipForUser(
             config: config,
             org: org,
             username: username,
@@ -44,17 +45,18 @@ extension OrgsNamespace {
         )
     }
 
-/// Removing a user from this list will remove them from all teams and they will no longer have any access to the
-/// organization's repositories. > [!NOTE] > If a user has both direct membership in the organization as well as
-/// indirect membership via an enterprise team, only their direct membership will be removed. Their indirect membership
-/// via an enterprise team remains until the user is removed from the enterprise team.
+    /// Removing a user from this list will remove them from all teams and they will no longer have any access to the
+    /// organization's repositories. > [!NOTE] > If a user has both direct membership in the organization as well as
+    /// indirect membership via an enterprise team, only their direct membership will be removed. Their indirect
+    /// membership
+    /// via an enterprise team remains until the user is removed from the enterprise team.
     @discardableResult
-    public func removeMember(
+    func removeMember(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRemoveMember(
+        try await OrgsMethods.orgsRemoveMember(
             config: config,
             org: org,
             username: username,

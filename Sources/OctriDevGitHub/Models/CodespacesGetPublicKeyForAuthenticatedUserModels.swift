@@ -26,10 +26,10 @@ public struct CodespacesUserPublicKey: Codable, SdkResource {
     }
 }
 
-extension CodespacesUserPublicKey {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesUserPublicKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keyId = try container.sdkDecodeRequired(.keyId)
-        self.key = try container.sdkDecodeRequired(.key)
+        keyId = try container.sdkDecodeRequired(.keyId)
+        key = try container.sdkDecodeRequired(.key)
     }
 }

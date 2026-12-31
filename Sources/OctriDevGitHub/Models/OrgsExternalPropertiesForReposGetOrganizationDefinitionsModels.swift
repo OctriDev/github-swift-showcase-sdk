@@ -20,9 +20,9 @@ public struct ExternalProperty: Codable, SdkResource {
     }
 }
 
-extension ExternalProperty {
-    public init(from decoder: Decoder) throws {
+public extension ExternalProperty {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.propertyName = try container.sdkDecodeRequired(.propertyName)
+        propertyName = try container.sdkDecodeRequired(.propertyName)
     }
 }

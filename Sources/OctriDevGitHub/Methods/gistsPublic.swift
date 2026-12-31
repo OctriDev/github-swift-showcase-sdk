@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// List public gists sorted by most recently updated to least recently updated. Note: With
     /// [pagination](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api), you can fetch up to 3000
     /// gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per page.
@@ -20,14 +20,14 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListPublic(
+    static func gistsListPublic(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [BaseGist] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -43,7 +43,8 @@ extension GistsMethods {
             decoder: .json,
             operationId: "gistsListPublic",
             options: requestOptions,
-            errors: ["403": BasicError.self, "422": ValidationError.self])
+            errors: ["403": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

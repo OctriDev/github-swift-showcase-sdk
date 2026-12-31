@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testCopilotSpacesDeleteResourceForUser() async throws {
         let client = try mockClient()
         _ = try await client.copilotSpaces.deleteResourceForUser(
-                    username: "Example Name",
-                    spaceNumber: 1,
-                    spaceResourceId: 1
-                )
+            username: "Example Name",
+            spaceNumber: 1,
+            spaceResourceId: 1
+        )
     }
 
     func testCopilotSpacesDeleteResourceForUser403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotSpacesDeleteResourceForUser", "403")
         await example.expectError(403) {
-        try await client.copilotSpaces.deleteResourceForUser(
-                    username: "Example Name",
-                    spaceNumber: 1,
-                    spaceResourceId: 1
-                )
+            try await client.copilotSpaces.deleteResourceForUser(
+                username: "Example Name",
+                spaceNumber: 1,
+                spaceResourceId: 1
+            )
         }
     }
 }

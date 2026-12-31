@@ -7,40 +7,46 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-/// Gets the registered GitHub App installations used to read and write external custom properties for an organization.
-/// A GitHub App installation token will only be able to see its own registration info, whereas an authenticated user
-/// will be able to see all registrations for the organization. To use this endpoint, the authenticated caller must have
-/// the `organization_external_properties_for_repos:admin` permission.
-    public func externalPropertiesForReposGetOrganizationAppInstallations(
+public extension OrgsNamespace {
+    /// Gets the registered GitHub App installations used to read and write external custom properties for an
+    /// organization.
+    /// A GitHub App installation token will only be able to see its own registration info, whereas an authenticated
+    /// user
+    /// will be able to see all registrations for the organization. To use this endpoint, the authenticated caller must
+    /// have
+    /// the `organization_external_properties_for_repos:admin` permission.
+    func externalPropertiesForReposGetOrganizationAppInstallations(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationExternalPropertyInstallation] {
-        return try await OrgsMethods.orgsExternalPropertiesForReposGetOrganizationAppInstallations(
+        try await OrgsMethods.orgsExternalPropertiesForReposGetOrganizationAppInstallations(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Registers a GitHub App installation so it can read and write external custom properties for an organization, and
-/// assigns it a display name. The display name must be 1 to 15 characters and contain only letters and numbers.
-/// Capitalization is preserved as entered. An app installation can only be registered once, and its display name can't
-/// be changed afterward. Calling with an app installation that has already been registered returns a `422` response
-/// with an `already_exists` error code for `installation_id`. If the display name is already in use by another app
-/// installation in the organization, the response is `422` with an `already_exists` error code for `display_name`. An
-/// invalid display name also returns `422`. The app installation being registered must have write or admin permission
-/// for organization external custom properties for repositories. If it doesn't, the response is `422`. This is the
-/// permission of the installation being registered, which isn't necessarily the caller. Uninstalling the GitHub App
-/// unregisters it, and removes the external custom properties it created. To use this endpoint, the authenticated
-/// caller must have the `organization_external_properties_for_repos:admin` permission.
-    public func externalPropertiesForReposRegisterOrganizationAppInstallation(
+    /// Registers a GitHub App installation so it can read and write external custom properties for an organization, and
+    /// assigns it a display name. The display name must be 1 to 15 characters and contain only letters and numbers.
+    /// Capitalization is preserved as entered. An app installation can only be registered once, and its display name
+    /// can't
+    /// be changed afterward. Calling with an app installation that has already been registered returns a `422` response
+    /// with an `already_exists` error code for `installation_id`. If the display name is already in use by another app
+    /// installation in the organization, the response is `422` with an `already_exists` error code for `display_name`.
+    /// An
+    /// invalid display name also returns `422`. The app installation being registered must have write or admin
+    /// permission
+    /// for organization external custom properties for repositories. If it doesn't, the response is `422`. This is the
+    /// permission of the installation being registered, which isn't necessarily the caller. Uninstalling the GitHub App
+    /// unregisters it, and removes the external custom properties it created. To use this endpoint, the authenticated
+    /// caller must have the `organization_external_properties_for_repos:admin` permission.
+    func externalPropertiesForReposRegisterOrganizationAppInstallation(
         org: String,
         displayName: String,
         installationId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationExternalPropertyInstallation {
-        return try await OrgsMethods.orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
+        try await OrgsMethods.orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
             config: config,
             org: org,
             displayName: displayName,
@@ -49,33 +55,36 @@ extension OrgsNamespace {
         )
     }
 
-/// Gets all external custom properties defined for the authenticated GitHub App installation on an organization. To use
-/// this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:read`
-/// permission.
-    public func externalPropertiesForReposGetOrganizationDefinitions(
+    /// Gets all external custom properties defined for the authenticated GitHub App installation on an organization. To
+    /// use
+    /// this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:read`
+    /// permission.
+    func externalPropertiesForReposGetOrganizationDefinitions(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ExternalProperty] {
-        return try await OrgsMethods.orgsExternalPropertiesForReposGetOrganizationDefinitions(
+        try await OrgsMethods.orgsExternalPropertiesForReposGetOrganizationDefinitions(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Create new or update existing external custom property values for repositories in a batch that belong to an
-/// organization. Each target repository will have its external custom property values updated to match the values
-/// provided in the request. A maximum of 30 repositories can be updated in a single request. Using a value of `null`
-/// for an external custom property will remove or 'unset' the property value from the repository. To use this endpoint,
-/// the authenticated GitHub App must have the `organization_external_properties_for_repos:write` permission.
+    /// Create new or update existing external custom property values for repositories in a batch that belong to an
+    /// organization. Each target repository will have its external custom property values updated to match the values
+    /// provided in the request. A maximum of 30 repositories can be updated in a single request. Using a value of
+    /// `null`
+    /// for an external custom property will remove or 'unset' the property value from the repository. To use this
+    /// endpoint,
+    /// the authenticated GitHub App must have the `organization_external_properties_for_repos:write` permission.
     @discardableResult
-    public func externalPropertiesForReposCreateOrUpdateOrganizationValues(
+    func externalPropertiesForReposCreateOrUpdateOrganizationValues(
         org: String,
         repositoryNames: [String],
         properties: [CustomPropertyValue],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
+        try await OrgsMethods.orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
             config: config,
             org: org,
             repositoryNames: repositoryNames,
@@ -84,20 +93,23 @@ extension OrgsNamespace {
         )
     }
 
-/// Create new or update existing external custom property values for a single named property across repositories that
-/// belong to an organization. Up to 100 repository values can be updated in a single request. Repositories not included
-/// in the request are left unchanged. Using a value of `null` for a repository will remove or 'unset' the property
-/// value for that repository. A request that only contains `null` values for a property that does not yet exist is a
-/// no-op. To use this endpoint, the authenticated GitHub App must have the
-/// `organization_external_properties_for_repos:write` permission.
+    /// Create new or update existing external custom property values for a single named property across repositories
+    /// that
+    /// belong to an organization. Up to 100 repository values can be updated in a single request. Repositories not
+    /// included
+    /// in the request are left unchanged. Using a value of `null` for a repository will remove or 'unset' the property
+    /// value for that repository. A request that only contains `null` values for a property that does not yet exist is
+    /// a
+    /// no-op. To use this endpoint, the authenticated GitHub App must have the
+    /// `organization_external_properties_for_repos:write` permission.
     @discardableResult
-    public func externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
+    func externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
         org: String,
         propertyName: String,
         repositoryValues: [RepositoryExternalPropertyPayload],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
+        try await OrgsMethods.orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
             config: config,
             org: org,
             propertyName: propertyName,
@@ -106,16 +118,17 @@ extension OrgsNamespace {
         )
     }
 
-/// Removes all external custom property values for a specified property name across all repositories that belong to an
-/// organization. To use this endpoint, the authenticated GitHub App must have the
-/// `organization_external_properties_for_repos:write` permission.
+    /// Removes all external custom property values for a specified property name across all repositories that belong to
+    /// an
+    /// organization. To use this endpoint, the authenticated GitHub App must have the
+    /// `organization_external_properties_for_repos:write` permission.
     @discardableResult
-    public func externalPropertiesForReposDeleteOrganizationValues(
+    func externalPropertiesForReposDeleteOrganizationValues(
         org: String,
         propertyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsExternalPropertiesForReposDeleteOrganizationValues(
+        try await OrgsMethods.orgsExternalPropertiesForReposDeleteOrganizationValues(
             config: config,
             org: org,
             propertyName: propertyName,
@@ -123,31 +136,35 @@ extension OrgsNamespace {
         )
     }
 
-/// Gets all custom properties defined for an organization. Organization members can read these properties.
-    public func customPropertiesForReposGetOrganizationDefinitions(
+    /// Gets all custom properties defined for an organization. Organization members can read these properties.
+    func customPropertiesForReposGetOrganizationDefinitions(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CustomProperty] {
-        return try await OrgsMethods.orgsCustomPropertiesForReposGetOrganizationDefinitions(
+        try await OrgsMethods.orgsCustomPropertiesForReposGetOrganizationDefinitions(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Creates new or updates existing custom properties defined for an organization in a batch. If the property already
-/// exists, the existing property will be replaced with the new values. Missing optional values will fall back to
-/// default values, previous values will be overwritten. E.g. if a property exists with `values_editable_by:
-/// org_and_repo_actors` and it's updated without specifying `values_editable_by`, it will be updated to default value
-/// `org_actors`. To use this endpoint, the authenticated user must be one of: - An administrator for the organization. -
-/// A user, or a user on a team, with the fine-grained permission of `custom_properties_org_definitions_manager` in the
-/// organization.
-    public func customPropertiesForReposCreateOrUpdateOrganizationDefinitions(
+    /// Creates new or updates existing custom properties defined for an organization in a batch. If the property
+    /// already
+    /// exists, the existing property will be replaced with the new values. Missing optional values will fall back to
+    /// default values, previous values will be overwritten. E.g. if a property exists with `values_editable_by:
+    /// org_and_repo_actors` and it's updated without specifying `values_editable_by`, it will be updated to default
+    /// value
+    /// `org_actors`. To use this endpoint, the authenticated user must be one of: - An administrator for the
+    /// organization. -
+    /// A user, or a user on a team, with the fine-grained permission of `custom_properties_org_definitions_manager` in
+    /// the
+    /// organization.
+    func customPropertiesForReposCreateOrUpdateOrganizationDefinitions(
         org: String,
         properties: [CustomProperty],
         requestOptions: RequestOptions? = nil
     ) async throws -> [CustomProperty] {
-        return try await OrgsMethods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
+        try await OrgsMethods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
             config: config,
             org: org,
             properties: properties,
@@ -156,14 +173,14 @@ extension OrgsNamespace {
     }
 }
 
-extension OrgsNamespace {
-/// Gets a custom property that is defined for an organization. Organization members can read these properties.
-    public func customPropertiesForReposGetOrganizationDefinition(
+public extension OrgsNamespace {
+    /// Gets a custom property that is defined for an organization. Organization members can read these properties.
+    func customPropertiesForReposGetOrganizationDefinition(
         org: String,
         customPropertyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomProperty {
-        return try await OrgsMethods.orgsCustomPropertiesForReposGetOrganizationDefinition(
+        try await OrgsMethods.orgsCustomPropertiesForReposGetOrganizationDefinition(
             config: config,
             org: org,
             customPropertyName: customPropertyName,
@@ -171,30 +188,34 @@ extension OrgsNamespace {
         )
     }
 
-/// Creates a new or updates an existing custom property that is defined for an organization. To use this endpoint, the
-/// authenticated user must be one of: - An administrator for the organization. - A user, or a user on a team, with the
-/// fine-grained permission of `custom_properties_org_definitions_manager` in the organization.
-    public func customPropertiesForReposCreateOrUpdateOrganizationDefinition(
+    /// Creates a new or updates an existing custom property that is defined for an organization. To use this endpoint,
+    /// the
+    /// authenticated user must be one of: - An administrator for the organization. - A user, or a user on a team, with
+    /// the
+    /// fine-grained permission of `custom_properties_org_definitions_manager` in the organization.
+    func customPropertiesForReposCreateOrUpdateOrganizationDefinition(
         options: OrgsMethods.OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomProperty {
-        return try await OrgsMethods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
+        try await OrgsMethods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Removes a custom property that is defined for an organization. To use this endpoint, the authenticated user must be
-/// one of: - An administrator for the organization. - A user, or a user on a team, with the fine-grained permission of
-/// `custom_properties_org_definitions_manager` in the organization.
+    /// Removes a custom property that is defined for an organization. To use this endpoint, the authenticated user must
+    /// be
+    /// one of: - An administrator for the organization. - A user, or a user on a team, with the fine-grained permission
+    /// of
+    /// `custom_properties_org_definitions_manager` in the organization.
     @discardableResult
-    public func customPropertiesForReposDeleteOrganizationDefinition(
+    func customPropertiesForReposDeleteOrganizationDefinition(
         org: String,
         customPropertyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsCustomPropertiesForReposDeleteOrganizationDefinition(
+        try await OrgsMethods.orgsCustomPropertiesForReposDeleteOrganizationDefinition(
             config: config,
             org: org,
             customPropertyName: customPropertyName,
@@ -202,16 +223,16 @@ extension OrgsNamespace {
         )
     }
 
-/// Lists organization repositories with all of their custom property values. Organization members can read these
-/// properties.
-    public func customPropertiesForReposGetOrganizationValues(
+    /// Lists organization repositories with all of their custom property values. Organization members can read these
+    /// properties.
+    func customPropertiesForReposGetOrganizationValues(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         repositoryQuery: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrgRepoCustomPropertyValues] {
-        return try await OrgsMethods.orgsCustomPropertiesForReposGetOrganizationValues(
+        try await OrgsMethods.orgsCustomPropertiesForReposGetOrganizationValues(
             config: config,
             org: org,
             perPage: perPage,
@@ -221,20 +242,23 @@ extension OrgsNamespace {
         )
     }
 
-/// Create new or update existing custom property values for repositories in a batch that belong to an organization.
-/// Each target repository will have its custom property values updated to match the values provided in the request. A
-/// maximum of 30 repositories can be updated in a single request. Using a value of `null` for a custom property will
-/// remove or 'unset' the property value from the repository. To use this endpoint, the authenticated user must be one
-/// of: - An administrator for the organization. - A user, or a user on a team, with the fine-grained permission of
-/// `custom_properties_org_values_editor` in the organization.
+    /// Create new or update existing custom property values for repositories in a batch that belong to an organization.
+    /// Each target repository will have its custom property values updated to match the values provided in the request.
+    /// A
+    /// maximum of 30 repositories can be updated in a single request. Using a value of `null` for a custom property
+    /// will
+    /// remove or 'unset' the property value from the repository. To use this endpoint, the authenticated user must be
+    /// one
+    /// of: - An administrator for the organization. - A user, or a user on a team, with the fine-grained permission of
+    /// `custom_properties_org_values_editor` in the organization.
     @discardableResult
-    public func customPropertiesForReposCreateOrUpdateOrganizationValues(
+    func customPropertiesForReposCreateOrUpdateOrganizationValues(
         org: String,
         repositoryNames: [String],
         properties: [CustomPropertyValue],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
+        try await OrgsMethods.orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
             config: config,
             org: org,
             repositoryNames: repositoryNames,

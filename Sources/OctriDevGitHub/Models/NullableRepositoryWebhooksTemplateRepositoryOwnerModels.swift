@@ -106,27 +106,27 @@ public struct NullableRepositoryWebhooksTemplateRepositoryOwner: Codable {
     }
 }
 
-extension NullableRepositoryWebhooksTemplateRepositoryOwner {
-    public init(from decoder: Decoder) throws {
+public extension NullableRepositoryWebhooksTemplateRepositoryOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        login = try container.sdkDecodeIfPresent(.login)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
     }
 }
 
@@ -160,14 +160,14 @@ public struct NullableRepositoryWebhooksTemplateRepositoryPermissions: Codable {
     }
 }
 
-extension NullableRepositoryWebhooksTemplateRepositoryPermissions {
-    public init(from decoder: Decoder) throws {
+public extension NullableRepositoryWebhooksTemplateRepositoryPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeIfPresent(.admin)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
-        self.push = try container.sdkDecodeIfPresent(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.pull = try container.sdkDecodeIfPresent(.pull)
+        admin = try container.sdkDecodeIfPresent(.admin)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
+        push = try container.sdkDecodeIfPresent(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        pull = try container.sdkDecodeIfPresent(.pull)
     }
 }
 
@@ -201,13 +201,13 @@ public struct NullableRepositoryWebhooksPermissions: Codable {
     }
 }
 
-extension NullableRepositoryWebhooksPermissions {
-    public init(from decoder: Decoder) throws {
+public extension NullableRepositoryWebhooksPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
+        admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        push = try container.sdkDecodeRequired(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
     }
 }

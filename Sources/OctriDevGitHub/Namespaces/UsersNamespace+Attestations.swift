@@ -7,17 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
-/// List a collection of artifact attestations associated with any entry in a list of subject digests owned by a user.
-/// The collection of attestations returned by this endpoint is filtered according to the authenticated user's
-/// permissions; if the authenticated user cannot read a repository, the attestations associated with that repository
-/// will not be included in the response. In addition, when using a fine-grained access token the `attestations:read`
-/// permission is required. **Please note:** in order to offer meaningful security benefits, an attestation's signature
-/// and timestamps **must** be cryptographically verified, and the identity of the attestation signer **must** be
-/// validated. Attestations can be verified using the [GitHub CLI `attestation verify`
-/// command](https://cli.github.com/manual/gh_attestation_verify). For more information, see our guide on how to use
-/// artifact attestations to establish a build's provenance.
-    public func listAttestationsBulk(
+public extension UsersNamespace {
+    /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by a
+    /// user.
+    /// The collection of attestations returned by this endpoint is filtered according to the authenticated user's
+    /// permissions; if the authenticated user cannot read a repository, the attestations associated with that
+    /// repository
+    /// will not be included in the response. In addition, when using a fine-grained access token the
+    /// `attestations:read`
+    /// permission is required. **Please note:** in order to offer meaningful security benefits, an attestation's
+    /// signature
+    /// and timestamps **must** be cryptographically verified, and the identity of the attestation signer **must** be
+    /// validated. Attestations can be verified using the [GitHub CLI `attestation verify`
+    /// command](https://cli.github.com/manual/gh_attestation_verify). For more information, see our guide on how to use
+    /// artifact attestations to establish a build's provenance.
+    func listAttestationsBulk(
         username: String,
         subjectDigests: [String],
         perPage: Int? = nil,
@@ -26,7 +30,7 @@ extension UsersNamespace {
         predicateType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsersListAttestationsBulkResponse {
-        return try await UsersMethods.usersListAttestationsBulk(
+        try await UsersMethods.usersListAttestationsBulk(
             config: config,
             username: username,
             subjectDigests: subjectDigests,
@@ -38,18 +42,19 @@ extension UsersNamespace {
         )
     }
 
-/// Deletes artifact attestations for a user in bulk, identifying them by subject digest or unique attestation ID.
-/// Provide either `subject_digests` or `attestation_ids`, but not both; the selected list must contain between 1 and
-/// 1,024 entries.
+    /// Deletes artifact attestations for a user in bulk, identifying them by subject digest or unique attestation ID.
+    /// Provide either `subject_digests` or `attestation_ids`, but not both; the selected list must contain between 1
+    /// and
+    /// 1,024 entries.
     ///
     /// Delete artifact attestations in bulk by either subject digests or unique ID.
     @discardableResult
-    public func deleteAttestationsBulk(
+    func deleteAttestationsBulk(
         username: String,
         body: [String: JSONValue],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteAttestationsBulk(
+        try await UsersMethods.usersDeleteAttestationsBulk(
             config: config,
             username: username,
             body: body,
@@ -57,17 +62,18 @@ extension UsersNamespace {
         )
     }
 
-/// Deletes artifact attestations associated with a subject digest for a GitHub user account. Use `username` and
-/// `subject_digest` to identify the account and the attestation subject; a successful response confirms the deletion.
+    /// Deletes artifact attestations associated with a subject digest for a GitHub user account. Use `username` and
+    /// `subject_digest` to identify the account and the attestation subject; a successful response confirms the
+    /// deletion.
     ///
     /// Delete an artifact attestation by subject digest.
     @discardableResult
-    public func deleteAttestationsBySubjectDigest(
+    func deleteAttestationsBySubjectDigest(
         username: String,
         subjectDigest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteAttestationsBySubjectDigest(
+        try await UsersMethods.usersDeleteAttestationsBySubjectDigest(
             config: config,
             username: username,
             subjectDigest: subjectDigest,
@@ -75,14 +81,14 @@ extension UsersNamespace {
         )
     }
 
-/// Delete an artifact attestation by unique ID that is associated with a repository owned by a user.
+    /// Delete an artifact attestation by unique ID that is associated with a repository owned by a user.
     @discardableResult
-    public func deleteAttestationsById(
+    func deleteAttestationsById(
         username: String,
         attestationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteAttestationsById(
+        try await UsersMethods.usersDeleteAttestationsById(
             config: config,
             username: username,
             attestationId: attestationId,
@@ -90,16 +96,18 @@ extension UsersNamespace {
         )
     }
 
-/// List a collection of artifact attestations with a given subject digest that are associated with repositories owned
-/// by a user. The collection of attestations returned by this endpoint is filtered according to the authenticated
-/// user's permissions; if the authenticated user cannot read a repository, the attestations associated with that
-/// repository will not be included in the response. In addition, when using a fine-grained access token the
-/// `attestations:read` permission is required. **Please note:** in order to offer meaningful security benefits, an
-/// attestation's signature and timestamps **must** be cryptographically verified, and the identity of the attestation
-/// signer **must** be validated. Attestations can be verified using the [GitHub CLI `attestation verify`
-/// command](https://cli.github.com/manual/gh_attestation_verify). For more information, see our guide on how to use
-/// artifact attestations to establish a build's provenance.
-    public func listAttestations(
+    /// List a collection of artifact attestations with a given subject digest that are associated with repositories
+    /// owned
+    /// by a user. The collection of attestations returned by this endpoint is filtered according to the authenticated
+    /// user's permissions; if the authenticated user cannot read a repository, the attestations associated with that
+    /// repository will not be included in the response. In addition, when using a fine-grained access token the
+    /// `attestations:read` permission is required. **Please note:** in order to offer meaningful security benefits, an
+    /// attestation's signature and timestamps **must** be cryptographically verified, and the identity of the
+    /// attestation
+    /// signer **must** be validated. Attestations can be verified using the [GitHub CLI `attestation verify`
+    /// command](https://cli.github.com/manual/gh_attestation_verify). For more information, see our guide on how to use
+    /// artifact attestations to establish a build's provenance.
+    func listAttestations(
         username: String,
         subjectDigest: String,
         perPage: Int? = nil,
@@ -108,7 +116,7 @@ extension UsersNamespace {
         predicateType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsersListAttestationsResponse {
-        return try await UsersMethods.usersListAttestations(
+        try await UsersMethods.usersListAttestations(
             config: config,
             username: username,
             subjectDigest: subjectDigest,

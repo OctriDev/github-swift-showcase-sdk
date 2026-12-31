@@ -61,17 +61,17 @@ public struct WebhookMemberAdded: Codable {
     }
 }
 
-extension WebhookMemberAdded {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMemberAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.member = try container.sdkDecodeIfPresent(.member)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        member = try container.sdkDecodeIfPresent(.member)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        changes = try container.sdkDecodeIfPresent(.changes)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -91,10 +91,10 @@ public struct WebhookMemberAddedChangesPermission: Codable {
     }
 }
 
-extension WebhookMemberAddedChangesPermission {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMemberAddedChangesPermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeRequired(.to)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 
@@ -112,10 +112,10 @@ public struct WebhookMemberAddedChangesRoleName: Codable {
     }
 }
 
-extension WebhookMemberAddedChangesRoleName {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMemberAddedChangesRoleName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeRequired(.to)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 
@@ -142,11 +142,11 @@ public struct WebhookMemberAddedChanges: Codable {
     }
 }
 
-extension WebhookMemberAddedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMemberAddedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.permission = try container.sdkDecodeIfPresent(.permission)
-        self.roleName = try container.sdkDecodeIfPresent(.roleName)
+        permission = try container.sdkDecodeIfPresent(.permission)
+        roleName = try container.sdkDecodeIfPresent(.roleName)
     }
 }
 

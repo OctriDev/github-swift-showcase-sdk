@@ -13,8 +13,8 @@ public class ClassroomNamespace {
         self.config = config
     }
 
-/// Retrieves a classroom assignment by its unique identifier. This operation is closing down and will be removed on
-/// August 28, 2026. Use the `assignment_id` path parameter to identify the classroom assignment.
+    /// Retrieves a classroom assignment by its unique identifier. This operation is closing down and will be removed on
+    /// August 28, 2026. Use the `assignment_id` path parameter to identify the classroom assignment.
     ///
     /// > [!WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
     /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
@@ -25,16 +25,17 @@ public class ClassroomNamespace {
         assignmentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomGetAnAssignment(
+        try await ClassroomMethods.classroomGetAnAssignment(
             config: config,
             assignmentId: assignmentId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists accepted assignments for a classroom assignment. This operation is closing down and will be removed on August
-/// 28, 2026. Use the `assignment_id` path parameter to select the assignment whose accepted assignments you want to
-/// retrieve.
+    /// Lists accepted assignments for a classroom assignment. This operation is closing down and will be removed on
+    /// August
+    /// 28, 2026. Use the `assignment_id` path parameter to select the assignment whose accepted assignments you want to
+    /// retrieve.
     ///
     /// > [!WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
     /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
@@ -45,15 +46,16 @@ public class ClassroomNamespace {
         assignmentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomListAcceptedAssignmentsForAnAssignment(
+        try await ClassroomMethods.classroomListAcceptedAssignmentsForAnAssignment(
             config: config,
             assignmentId: assignmentId,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves grades for a classroom assignment. Supply the `assignment_id` to identify the assignment whose grades you
-/// need. This operation is no longer available as of August 28, 2026.
+    /// Retrieves grades for a classroom assignment. Supply the `assignment_id` to identify the assignment whose grades
+    /// you
+    /// need. This operation is no longer available as of August 28, 2026.
     ///
     /// > [!WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
     /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
@@ -64,14 +66,14 @@ public class ClassroomNamespace {
         assignmentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomGetAssignmentGrades(
+        try await ClassroomMethods.classroomGetAssignmentGrades(
             config: config,
             assignmentId: assignmentId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists classrooms. This operation is no longer available as of August 28, 2026.
+    /// Lists classrooms. This operation is no longer available as of August 28, 2026.
     ///
     /// > [!WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
     /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
@@ -79,11 +81,11 @@ public class ClassroomNamespace {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
     public func listClassrooms(requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomListClassrooms(config: config, requestOptions: requestOptions)
+        try await ClassroomMethods.classroomListClassrooms(config: config, requestOptions: requestOptions)
     }
 
-/// Retrieves a classroom by its unique identifier. Supply `classroom_id` to identify the classroom you want to
-/// retrieve. This operation is no longer available as of August 28, 2026.
+    /// Retrieves a classroom by its unique identifier. Supply `classroom_id` to identify the classroom you want to
+    /// retrieve. This operation is no longer available as of August 28, 2026.
     ///
     /// > [!WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
     /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
@@ -94,15 +96,15 @@ public class ClassroomNamespace {
         classroomId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomGetAClassroom(
+        try await ClassroomMethods.classroomGetAClassroom(
             config: config,
             classroomId: classroomId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists assignments for a classroom. Supply `classroom_id` to identify the classroom whose assignments you want to
-/// retrieve. This operation is no longer available as of August 28, 2026.
+    /// Lists assignments for a classroom. Supply `classroom_id` to identify the classroom whose assignments you want to
+    /// retrieve. This operation is no longer available as of August 28, 2026.
     ///
     /// > [!WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
     /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
@@ -113,7 +115,7 @@ public class ClassroomNamespace {
         classroomId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomListAssignmentsForAClassroom(
+        try await ClassroomMethods.classroomListAssignmentsForAClassroom(
             config: config,
             classroomId: classroomId,
             requestOptions: requestOptions

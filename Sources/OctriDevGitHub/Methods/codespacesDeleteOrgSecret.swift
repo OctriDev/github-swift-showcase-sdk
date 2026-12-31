@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Deletes an organization development environment secret using the secret name. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func codespacesDeleteOrgSecret(
+    static func codespacesDeleteOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -26,7 +26,7 @@ extension CodespacesMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/codespaces/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -48,7 +48,7 @@ extension CodespacesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func codespacesListSelectedReposForOrgSecret(
+    static func codespacesListSelectedReposForOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -63,7 +63,7 @@ extension CodespacesMethods {
                 sdkPathParameter("org", org),
                 "/codespaces/secrets/",
                 sdkPathParameter("secret_name", secretName),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
@@ -73,7 +73,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesListSelectedReposForOrgSecret",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

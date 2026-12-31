@@ -7,12 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
-/// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page` and
-/// `per_page` to paginate the results.
+public extension IssuesNamespace {
+    /// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page`
+    /// and
+    /// `per_page` to paginate the results.
     ///
     /// List all timeline events for an issue.
-    public func listEventsForTimeline(
+    func listEventsForTimeline(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -21,7 +22,7 @@ extension IssuesNamespace {
         exclude: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [TimelineIssueEvents] {
-        return try await IssuesMethods.issuesListEventsForTimeline(
+        try await IssuesMethods.issuesListEventsForTimeline(
             config: config,
             owner: owner,
             repo: repo,

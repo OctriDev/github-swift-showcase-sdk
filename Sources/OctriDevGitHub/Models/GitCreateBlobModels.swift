@@ -11,14 +11,11 @@ public indirect enum GitCreateBlobUnprocessableEntityError {
 }
 
 extension GitCreateBlobUnprocessableEntityError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,7 +47,9 @@ extension GitCreateBlobUnprocessableEntityError {
 
 extension GitCreateBlobUnprocessableEntityError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ValidationError.self) { return .validationError(value) }
+        if let value = try? container.decode(ValidationError.self) {
+            return .validationError(value)
+        }
         if let value = try? container.decode(RepositoryRuleViolationError.self) {
             return .repositoryRuleViolationError(value)
         }
@@ -77,10 +76,10 @@ public struct ShortBlob: Codable, SdkResource {
     }
 }
 
-extension ShortBlob {
-    public init(from decoder: Decoder) throws {
+public extension ShortBlob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        sha = try container.sdkDecodeRequired(.sha)
     }
 }

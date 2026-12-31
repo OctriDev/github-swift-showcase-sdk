@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List all users who are outside collaborators of an organization.
     ///
     /// - Parameters:
@@ -21,7 +21,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListOutsideCollaborators(
+    static func orgsListOutsideCollaborators(
         config: ClientConfig,
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = nil,
@@ -37,7 +37,8 @@ extension OrgsMethods {
                 SdkQueryParameter("filter", value: filter),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListOutsideCollaborators", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListOutsideCollaborators", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -52,7 +53,7 @@ extension OrgsMethods {
     ///   - username: The handle for the GitHub user account.
     ///   - async: When set to `true`, the request will be performed asynchronously.
     ///     Returns a 202 status code when the job is successfully queued.
-    public static func orgsConvertMemberToOutsideCollaborator(
+    static func orgsConvertMemberToOutsideCollaborator(
         config: ClientConfig,
         org: String,
         username: String,
@@ -67,7 +68,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/outside_collaborators/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             body: requestBody,
@@ -85,6 +86,6 @@ struct OrgsConvertMemberToOutsideCollaboratorRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.async, forKey: SdkCodingKey("async"))
+        try keyedContainer.encodeIfPresent(async, forKey: SdkCodingKey("async"))
     }
 }

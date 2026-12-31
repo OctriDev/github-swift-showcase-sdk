@@ -19,10 +19,10 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestLinksStatuses: Codabl
     }
 }
 
-extension WebhookPullRequestAutoMergeEnabledPullRequestLinksStatuses {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestAutoMergeEnabledPullRequestLinksStatuses {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -62,14 +62,14 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestBase: Codable {
     }
 }
 
-extension WebhookPullRequestAutoMergeEnabledPullRequestBase {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestAutoMergeEnabledPullRequestBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        label = try container.sdkDecodeRequired(.label)
+        ref = try container.sdkDecodeRequired(.ref)
+        repo = try container.sdkDecodeRequired(.repo)
+        sha = try container.sdkDecodeRequired(.sha)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -337,7 +337,7 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestBaseRepo: Codable {
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoPushedAt?,
         releasesUrl: String,
@@ -413,7 +413,7 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestBaseRepo: Codable {
         self.openIssues = openIssues
         self.openIssuesCount = openIssuesCount
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.pushedAt = pushedAt
         self.releasesUrl = releasesUrl

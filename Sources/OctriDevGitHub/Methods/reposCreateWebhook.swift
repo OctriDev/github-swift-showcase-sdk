@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Repositories can have multiple webhooks installed. Each webhook should have a unique `config`. Multiple webhooks
     /// can share the same `config` as long as those webhooks do not have any `events` that overlap.
     ///
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///     triggered for.
     ///   - active: Determines if notifications are sent when the webhook is
     ///     triggered. Set to `true` to send notifications.
-    public static func reposCreateWebhook(
+    static func reposCreateWebhook(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -58,9 +58,9 @@ struct ReposCreateWebhookRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.events, forKey: SdkCodingKey("events"))
-        try keyedContainer.encodeIfPresent(self.active, forKey: SdkCodingKey("active"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encodeIfPresent(active, forKey: SdkCodingKey("active"))
     }
 }

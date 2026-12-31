@@ -25,11 +25,11 @@ public struct BillingUpdateBudgetOrgRequestBodyBudgetAlerting: Codable {
     }
 }
 
-extension BillingUpdateBudgetOrgRequestBodyBudgetAlerting {
-    public init(from decoder: Decoder) throws {
+public extension BillingUpdateBudgetOrgRequestBodyBudgetAlerting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.willAlert = try container.sdkDecodeIfPresent(.willAlert)
-        self.alertRecipients = try container.sdkDecodeIfPresent(.alertRecipients)
+        willAlert = try container.sdkDecodeIfPresent(.willAlert)
+        alertRecipients = try container.sdkDecodeIfPresent(.alertRecipients)
     }
 }
 
@@ -39,7 +39,6 @@ public indirect enum BillingUpdateBudgetOrgRequestBodyExpiresAt {
 }
 
 extension BillingUpdateBudgetOrgRequestBodyExpiresAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -97,10 +96,10 @@ public struct BillingCreateOrganizationBudgetRequestBodyBudgetAlerting: Codable 
     }
 }
 
-extension BillingCreateOrganizationBudgetRequestBodyBudgetAlerting {
-    public init(from decoder: Decoder) throws {
+public extension BillingCreateOrganizationBudgetRequestBodyBudgetAlerting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.willAlert = try container.sdkDecodeIfPresent(.willAlert)
-        self.alertRecipients = try container.sdkDecodeIfPresent(.alertRecipients)
+        willAlert = try container.sdkDecodeIfPresent(.willAlert)
+        alertRecipients = try container.sdkDecodeIfPresent(.alertRecipients)
     }
 }

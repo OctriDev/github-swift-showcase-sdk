@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
-    public struct CodeScanningUpdateDefaultSetupOptions: Codable {
+public extension CodeScanningMethods {
+    struct CodeScanningUpdateDefaultSetupOptions: Codable {
         public var owner: String
         public var repo: String
         public var state: CodeScanningDefaultSetupUpdateState?
@@ -57,7 +57,7 @@ extension CodeScanningMethods {
     ///     local sources like filesystem access, command-line arguments, database
     ///     reads, environment variable and standard input.
     ///   - languages: CodeQL languages to be analyzed.
-    public static func codeScanningUpdateDefaultSetup(
+    static func codeScanningUpdateDefaultSetup(
         config: ClientConfig,
         options: CodeScanningUpdateDefaultSetupOptions,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/code-scanning/default-setup"
+                "/code-scanning/default-setup",
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,7 +83,7 @@ extension CodeScanningMethods {
                 "404": BasicError.self,
                 "409": BasicError.self,
                 "422": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.data
@@ -103,21 +103,21 @@ extension CodeScanningMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-            try keyedContainer.encodeIfPresent(self.runnerType, forKey: SdkCodingKey("runner_type"))
-            try keyedContainer.encodeIfPresent(self.runnerLabel, forKey: SdkCodingKey("runner_label"))
-            try keyedContainer.encodeIfPresent(self.querySuite, forKey: SdkCodingKey("query_suite"))
-            try keyedContainer.encodeIfPresent(self.threatModel, forKey: SdkCodingKey("threat_model"))
-            try keyedContainer.encodeIfPresent(self.languages, forKey: SdkCodingKey("languages"))
+            try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(runnerType, forKey: SdkCodingKey("runner_type"))
+            try keyedContainer.encodeIfPresent(runnerLabel, forKey: SdkCodingKey("runner_label"))
+            try keyedContainer.encodeIfPresent(querySuite, forKey: SdkCodingKey("query_suite"))
+            try keyedContainer.encodeIfPresent(threatModel, forKey: SdkCodingKey("threat_model"))
+            try keyedContainer.encodeIfPresent(languages, forKey: SdkCodingKey("languages"))
         }
 
         init(options: CodeScanningUpdateDefaultSetupOptions) {
-            self.state = options.state
-            self.runnerType = options.runnerType
-            self.runnerLabel = options.runnerLabel
-            self.querySuite = options.querySuite
-            self.threatModel = options.threatModel
-            self.languages = options.languages
+            state = options.state
+            runnerType = options.runnerType
+            runnerLabel = options.runnerLabel
+            querySuite = options.querySuite
+            threatModel = options.threatModel
+            languages = options.languages
         }
     }
 }

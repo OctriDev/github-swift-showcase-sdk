@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline
     /// event), transitions the suggestion to `approved`, and dismisses any competing pending suggestions for the same
     /// change. Requires triage access to the repository. Approving a suggestion also requires permission to perform the
@@ -22,7 +22,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - suggestionId: The unique identifier of the suggestion.
-    public static func issuesApproveSuggestion(
+    static func issuesApproveSuggestion(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension IssuesMethods {
                 sdkPathParameter("issue_number", issueNumber),
                 "/suggestions/",
                 sdkPathParameter("suggestion_id", suggestionId),
-                "/approve"
+                "/approve",
             ].joined(),
             config: config,
             decoder: .json,

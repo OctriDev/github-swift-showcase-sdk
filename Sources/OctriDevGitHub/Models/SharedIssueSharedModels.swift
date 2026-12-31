@@ -11,7 +11,6 @@ public indirect enum IssueLabelsItem {
 }
 
 extension IssueLabelsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -63,12 +62,12 @@ public struct IssueFieldValueSingleSelectOption: Codable {
     }
 }
 
-extension IssueFieldValueSingleSelectOption {
-    public init(from decoder: Decoder) throws {
+public extension IssueFieldValueSingleSelectOption {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeRequired(.color)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeRequired(.color)
     }
 }
 
@@ -109,7 +108,7 @@ public struct IssueLabelsItemObject: Codable {
         name: String? = nil,
         description: String? = nil,
         color: String? = nil,
-        `default`: Bool? = nil,
+        default: Bool? = nil,
         archivedBy: SimpleUser? = nil
     ) throws {
         self.id = id
@@ -118,7 +117,7 @@ public struct IssueLabelsItemObject: Codable {
         self.name = name
         self.description = description
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.archivedBy = archivedBy
         if let value = self.url {
             try sdkValidateUri("url", value)
@@ -126,18 +125,18 @@ public struct IssueLabelsItemObject: Codable {
     }
 }
 
-extension IssueLabelsItemObject {
-    public init(from decoder: Decoder) throws {
+public extension IssueLabelsItemObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
-        if let value = self.url {
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        url = try container.sdkDecodeIfPresent(.url)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        color = try container.sdkDecodeIfPresent(.color)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -168,12 +167,12 @@ public struct IssueFieldValueMultiSelectOptionsItem: Codable {
     }
 }
 
-extension IssueFieldValueMultiSelectOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension IssueFieldValueMultiSelectOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeRequired(.color)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeRequired(.color)
     }
 }
 
@@ -234,21 +233,21 @@ public struct IssueType: Codable {
     }
 }
 
-extension IssueType {
-    public init(from decoder: Decoder) throws {
+public extension IssueType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.isEnabled = try container.sdkDecodeIfPresent(.isEnabled)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        color = try container.sdkDecodeIfPresent(.color)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        isEnabled = try container.sdkDecodeIfPresent(.isEnabled)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -299,27 +298,27 @@ public struct IssuePullRequest: Codable {
     }
 }
 
-extension IssuePullRequest {
-    public init(from decoder: Decoder) throws {
+public extension IssuePullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.diffUrl = try container.sdkDecodeIfPresent(.diffUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.patchUrl = try container.sdkDecodeIfPresent(.patchUrl)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
-        if let value = self.diffUrl {
+        diffUrl = try container.sdkDecodeIfPresent(.diffUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        patchUrl = try container.sdkDecodeIfPresent(.patchUrl)
+        url = try container.sdkDecodeIfPresent(.url)
+        mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
+        if let value = diffUrl {
             try sdkValidateUri("diff_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.patchUrl {
+        if let value = patchUrl {
             try sdkValidateUri("patch_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
-        if let value = self.mergedAt {
+        if let value = mergedAt {
             try sdkValidateDateTime("merged_at", sdkWireString(value))
         }
     }
@@ -376,16 +375,16 @@ public struct IssueFieldValue: Codable, SdkResource {
     }
 }
 
-extension IssueFieldValue {
-    public init(from decoder: Decoder) throws {
+public extension IssueFieldValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issueFieldId = try container.sdkDecodeRequired(.issueFieldId)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.issueFieldName = try container.sdkDecodeIfPresent(.issueFieldName)
-        self.singleSelectOption = try container.sdkDecodeIfPresent(.singleSelectOption)
-        self.multiSelectOptions = try container.sdkDecodeIfPresent(.multiSelectOptions)
+        issueFieldId = try container.sdkDecodeRequired(.issueFieldId)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        value = try container.sdkDecodeIfPresent(.value)
+        issueFieldName = try container.sdkDecodeIfPresent(.issueFieldName)
+        singleSelectOption = try container.sdkDecodeIfPresent(.singleSelectOption)
+        multiSelectOptions = try container.sdkDecodeIfPresent(.multiSelectOptions)
     }
 }
 
@@ -415,13 +414,13 @@ public struct IssueDependenciesSummary: Codable {
     }
 }
 
-extension IssueDependenciesSummary {
-    public init(from decoder: Decoder) throws {
+public extension IssueDependenciesSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blockedBy = try container.sdkDecodeRequired(.blockedBy)
-        self.blocking = try container.sdkDecodeRequired(.blocking)
-        self.totalBlockedBy = try container.sdkDecodeRequired(.totalBlockedBy)
-        self.totalBlocking = try container.sdkDecodeRequired(.totalBlocking)
+        blockedBy = try container.sdkDecodeRequired(.blockedBy)
+        blocking = try container.sdkDecodeRequired(.blocking)
+        totalBlockedBy = try container.sdkDecodeRequired(.totalBlockedBy)
+        totalBlocking = try container.sdkDecodeRequired(.totalBlocking)
     }
 }
 
@@ -432,7 +431,6 @@ public indirect enum IssueFieldValueValue {
 }
 
 extension IssueFieldValueValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -575,37 +573,37 @@ public struct IssueComment: Codable, SdkResource {
         self.reactions = reactions
         self.pin = pin
         self.minimized = minimized
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("issue_url", self.issueUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("issue_url", self.issueUrl)
     }
 }
 
-extension IssueComment {
-    public init(from decoder: Decoder) throws {
+public extension IssueComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.issueUrl = try container.sdkDecodeRequired(.issueUrl)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.bodyText = try container.sdkDecodeIfPresent(.bodyText)
-        self.bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
-        self.authorAssociation = try container.sdkDecodeIfPresent(.authorAssociation)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
-        self.pin = try container.sdkDecodeIfPresent(.pin)
-        self.minimized = try container.sdkDecodeIfPresent(.minimized)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("issue_url", self.issueUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        user = try container.sdkDecodeIfPresent(.user)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        issueUrl = try container.sdkDecodeRequired(.issueUrl)
+        body = try container.sdkDecodeIfPresent(.body)
+        bodyText = try container.sdkDecodeIfPresent(.bodyText)
+        bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
+        authorAssociation = try container.sdkDecodeIfPresent(.authorAssociation)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
+        pin = try container.sdkDecodeIfPresent(.pin)
+        minimized = try container.sdkDecodeIfPresent(.minimized)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("issue_url", issueUrl)
     }
 }

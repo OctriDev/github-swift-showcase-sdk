@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposCreateInOrgOptions: Codable {
+public extension ReposMethods {
+    struct ReposCreateInOrgOptions: Codable {
         public var org: String
         public var name: String
         public var description: String?
@@ -68,7 +68,7 @@ extension ReposMethods {
             self.name = name
             self.description = description
             self.homepage = homepage
-            self.`private` = `private`
+            self.private = `private`
             self.visibility = visibility
             self.hasIssues = hasIssues
             self.hasProjects = hasProjects
@@ -160,7 +160,7 @@ extension ReposMethods {
     ///   - customProperties: The custom properties for the new repository. The keys
     ///     are the custom property names, and the values are the corresponding custom
     ///     property values.
-    public static func reposCreateInOrg(
+    static func reposCreateInOrg(
         config: ClientConfig,
         options: ReposCreateInOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -268,67 +268,67 @@ struct ReposCreateInOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.homepage, forKey: SdkCodingKey("homepage"))
-        try keyedContainer.encodeIfPresent(self.`private`, forKey: SdkCodingKey("private"))
-        try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
-        try keyedContainer.encodeIfPresent(self.hasIssues, forKey: SdkCodingKey("has_issues"))
-        try keyedContainer.encodeIfPresent(self.hasProjects, forKey: SdkCodingKey("has_projects"))
-        try keyedContainer.encodeIfPresent(self.hasWiki, forKey: SdkCodingKey("has_wiki"))
-        try keyedContainer.encodeIfPresent(self.hasDownloads, forKey: SdkCodingKey("has_downloads"))
-        try keyedContainer.encodeIfPresent(self.isTemplate, forKey: SdkCodingKey("is_template"))
-        try keyedContainer.encodeIfPresent(self.teamId, forKey: SdkCodingKey("team_id"))
-        try keyedContainer.encodeIfPresent(self.autoInit, forKey: SdkCodingKey("auto_init"))
-        try keyedContainer.encodeIfPresent(self.gitignoreTemplate, forKey: SdkCodingKey("gitignore_template"))
-        try keyedContainer.encodeIfPresent(self.licenseTemplate, forKey: SdkCodingKey("license_template"))
-        try keyedContainer.encodeIfPresent(self.allowSquashMerge, forKey: SdkCodingKey("allow_squash_merge"))
-        try keyedContainer.encodeIfPresent(self.allowMergeCommit, forKey: SdkCodingKey("allow_merge_commit"))
-        try keyedContainer.encodeIfPresent(self.allowRebaseMerge, forKey: SdkCodingKey("allow_rebase_merge"))
-        try keyedContainer.encodeIfPresent(self.allowAutoMerge, forKey: SdkCodingKey("allow_auto_merge"))
-        try keyedContainer.encodeIfPresent(self.deleteBranchOnMerge, forKey: SdkCodingKey("delete_branch_on_merge"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(homepage, forKey: SdkCodingKey("homepage"))
+        try keyedContainer.encodeIfPresent(self.private, forKey: SdkCodingKey("private"))
+        try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encodeIfPresent(hasIssues, forKey: SdkCodingKey("has_issues"))
+        try keyedContainer.encodeIfPresent(hasProjects, forKey: SdkCodingKey("has_projects"))
+        try keyedContainer.encodeIfPresent(hasWiki, forKey: SdkCodingKey("has_wiki"))
+        try keyedContainer.encodeIfPresent(hasDownloads, forKey: SdkCodingKey("has_downloads"))
+        try keyedContainer.encodeIfPresent(isTemplate, forKey: SdkCodingKey("is_template"))
+        try keyedContainer.encodeIfPresent(teamId, forKey: SdkCodingKey("team_id"))
+        try keyedContainer.encodeIfPresent(autoInit, forKey: SdkCodingKey("auto_init"))
+        try keyedContainer.encodeIfPresent(gitignoreTemplate, forKey: SdkCodingKey("gitignore_template"))
+        try keyedContainer.encodeIfPresent(licenseTemplate, forKey: SdkCodingKey("license_template"))
+        try keyedContainer.encodeIfPresent(allowSquashMerge, forKey: SdkCodingKey("allow_squash_merge"))
+        try keyedContainer.encodeIfPresent(allowMergeCommit, forKey: SdkCodingKey("allow_merge_commit"))
+        try keyedContainer.encodeIfPresent(allowRebaseMerge, forKey: SdkCodingKey("allow_rebase_merge"))
+        try keyedContainer.encodeIfPresent(allowAutoMerge, forKey: SdkCodingKey("allow_auto_merge"))
+        try keyedContainer.encodeIfPresent(deleteBranchOnMerge, forKey: SdkCodingKey("delete_branch_on_merge"))
         try keyedContainer.encodeIfPresent(
-            self.useSquashPrTitleAsDefault,
+            useSquashPrTitleAsDefault,
             forKey: SdkCodingKey("use_squash_pr_title_as_default")
         )
         try keyedContainer.encodeIfPresent(
-            self.squashMergeCommitTitle,
+            squashMergeCommitTitle,
             forKey: SdkCodingKey("squash_merge_commit_title")
         )
         try keyedContainer.encodeIfPresent(
-            self.squashMergeCommitMessage,
+            squashMergeCommitMessage,
             forKey: SdkCodingKey("squash_merge_commit_message")
         )
-        try keyedContainer.encodeIfPresent(self.mergeCommitTitle, forKey: SdkCodingKey("merge_commit_title"))
-        try keyedContainer.encodeIfPresent(self.mergeCommitMessage, forKey: SdkCodingKey("merge_commit_message"))
-        try keyedContainer.encodeIfPresent(self.customProperties, forKey: SdkCodingKey("custom_properties"))
+        try keyedContainer.encodeIfPresent(mergeCommitTitle, forKey: SdkCodingKey("merge_commit_title"))
+        try keyedContainer.encodeIfPresent(mergeCommitMessage, forKey: SdkCodingKey("merge_commit_message"))
+        try keyedContainer.encodeIfPresent(customProperties, forKey: SdkCodingKey("custom_properties"))
     }
 
     init(options: ReposMethods.ReposCreateInOrgOptions) {
-        self.name = options.name
-        self.description = options.description
-        self.homepage = options.homepage
-        self.`private` = options.`private`
-        self.visibility = options.visibility
-        self.hasIssues = options.hasIssues
-        self.hasProjects = options.hasProjects
-        self.hasWiki = options.hasWiki
-        self.hasDownloads = options.hasDownloads
-        self.isTemplate = options.isTemplate
-        self.teamId = options.teamId
-        self.autoInit = options.autoInit
-        self.gitignoreTemplate = options.gitignoreTemplate
-        self.licenseTemplate = options.licenseTemplate
-        self.allowSquashMerge = options.allowSquashMerge
-        self.allowMergeCommit = options.allowMergeCommit
-        self.allowRebaseMerge = options.allowRebaseMerge
-        self.allowAutoMerge = options.allowAutoMerge
-        self.deleteBranchOnMerge = options.deleteBranchOnMerge
-        self.useSquashPrTitleAsDefault = options.useSquashPrTitleAsDefault
-        self.squashMergeCommitTitle = options.squashMergeCommitTitle
-        self.squashMergeCommitMessage = options.squashMergeCommitMessage
-        self.mergeCommitTitle = options.mergeCommitTitle
-        self.mergeCommitMessage = options.mergeCommitMessage
-        self.customProperties = options.customProperties
+        name = options.name
+        description = options.description
+        homepage = options.homepage
+        self.private = options.private
+        visibility = options.visibility
+        hasIssues = options.hasIssues
+        hasProjects = options.hasProjects
+        hasWiki = options.hasWiki
+        hasDownloads = options.hasDownloads
+        isTemplate = options.isTemplate
+        teamId = options.teamId
+        autoInit = options.autoInit
+        gitignoreTemplate = options.gitignoreTemplate
+        licenseTemplate = options.licenseTemplate
+        allowSquashMerge = options.allowSquashMerge
+        allowMergeCommit = options.allowMergeCommit
+        allowRebaseMerge = options.allowRebaseMerge
+        allowAutoMerge = options.allowAutoMerge
+        deleteBranchOnMerge = options.deleteBranchOnMerge
+        useSquashPrTitleAsDefault = options.useSquashPrTitleAsDefault
+        squashMergeCommitTitle = options.squashMergeCommitTitle
+        squashMergeCommitMessage = options.squashMergeCommitMessage
+        mergeCommitTitle = options.mergeCommitTitle
+        mergeCommitMessage = options.mergeCommitMessage
+        customProperties = options.customProperties
     }
 }

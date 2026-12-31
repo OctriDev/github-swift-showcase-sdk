@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testIssuesRemoveAllLabels() async throws {
         let client = try mockClient()
         _ = try await client.issues.removeAllLabels(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1
+        )
     }
 
     func testIssuesRemoveAllLabels301() async throws {
         let client = try mockClient(answering: 301)
         let example = try MethodExample("issuesRemoveAllLabels", "301")
         await example.expectError(301) {
-        try await client.issues.removeAllLabels(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1
-                )
+            try await client.issues.removeAllLabels(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1
+            )
         }
     }
 }

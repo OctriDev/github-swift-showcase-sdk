@@ -7,18 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesNamespace {
-/// Publishes an unpublished codespace, creating a new repository and assigning it to the codespace. The codespace's
-/// token is granted write permissions to the repository, allowing the user to push their changes. This will fail for a
-/// codespace that is already published, meaning it has an associated repository. OAuth app tokens and personal access
-/// tokens (classic) need the `codespace` scope to use this endpoint.
-    public func publishForAuthenticatedUser(
+public extension CodespacesNamespace {
+    /// Publishes an unpublished codespace, creating a new repository and assigning it to the codespace. The codespace's
+    /// token is granted write permissions to the repository, allowing the user to push their changes. This will fail
+    /// for a
+    /// codespace that is already published, meaning it has an associated repository. OAuth app tokens and personal
+    /// access
+    /// tokens (classic) need the `codespace` scope to use this endpoint.
+    func publishForAuthenticatedUser(
         codespaceName: String,
         name: String? = nil,
         private: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespaceWithFullRepository {
-        return try await CodespacesMethods.codespacesPublishForAuthenticatedUser(
+        try await CodespacesMethods.codespacesPublishForAuthenticatedUser(
             config: config,
             codespaceName: codespaceName,
             name: name,

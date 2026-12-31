@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Re-runs your workflow run using its `id`. OAuth app tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint.
     ///
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
     ///   - enableDebugLogging: Whether to enable debug logging for the re-run.
-    public static func actionsReRunWorkflow(
+    static func actionsReRunWorkflow(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/rerun"
+                "/rerun",
             ].joined(),
             config: config,
             body: requestBody,
@@ -58,7 +58,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
     ///   - enableDebugLogging: Whether to enable debug logging for the re-run.
-    public static func actionsReRunWorkflowFailedJobs(
+    static func actionsReRunWorkflowFailedJobs(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -77,7 +77,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/rerun-failed-jobs"
+                "/rerun-failed-jobs",
             ].joined(),
             config: config,
             body: requestBody,
@@ -94,7 +94,7 @@ struct ActionsReRunWorkflowRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enableDebugLogging, forKey: SdkCodingKey("enable_debug_logging"))
+        try keyedContainer.encodeIfPresent(enableDebugLogging, forKey: SdkCodingKey("enable_debug_logging"))
     }
 }
 
@@ -103,6 +103,6 @@ struct ActionsReRunWorkflowFailedJobsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enableDebugLogging, forKey: SdkCodingKey("enable_debug_logging"))
+        try keyedContainer.encodeIfPresent(enableDebugLogging, forKey: SdkCodingKey("enable_debug_logging"))
     }
 }

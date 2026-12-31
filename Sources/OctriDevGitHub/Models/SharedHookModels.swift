@@ -85,30 +85,30 @@ public struct HookDeliveryItem: Codable, SdkResource {
         self.installationId = installationId
         self.repositoryId = repositoryId
         self.throttledAt = throttledAt
-            try sdkValidateDateTime("delivered_at", sdkWireString(self.deliveredAt))
+        try sdkValidateDateTime("delivered_at", sdkWireString(self.deliveredAt))
         if let value = self.throttledAt {
             try sdkValidateDateTime("throttled_at", sdkWireString(value))
         }
     }
 }
 
-extension HookDeliveryItem {
-    public init(from decoder: Decoder) throws {
+public extension HookDeliveryItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.guid = try container.sdkDecodeRequired(.guid)
-        self.deliveredAt = try container.sdkDecodeRequired(.deliveredAt)
-        self.redelivery = try container.sdkDecodeRequired(.redelivery)
-        self.duration = try container.sdkDecodeRequired(.duration)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.statusCode = try container.sdkDecodeRequired(.statusCode)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.installationId = try container.sdkDecodeIfPresent(.installationId)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.throttledAt = try container.sdkDecodeIfPresent(.throttledAt)
-            try sdkValidateDateTime("delivered_at", sdkWireString(self.deliveredAt))
-        if let value = self.throttledAt {
+        id = try container.sdkDecodeRequired(.id)
+        guid = try container.sdkDecodeRequired(.guid)
+        deliveredAt = try container.sdkDecodeRequired(.deliveredAt)
+        redelivery = try container.sdkDecodeRequired(.redelivery)
+        duration = try container.sdkDecodeRequired(.duration)
+        status = try container.sdkDecodeRequired(.status)
+        statusCode = try container.sdkDecodeRequired(.statusCode)
+        event = try container.sdkDecodeRequired(.event)
+        action = try container.sdkDecodeIfPresent(.action)
+        installationId = try container.sdkDecodeIfPresent(.installationId)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        throttledAt = try container.sdkDecodeIfPresent(.throttledAt)
+        try sdkValidateDateTime("delivered_at", sdkWireString(deliveredAt))
+        if let value = throttledAt {
             try sdkValidateDateTime("throttled_at", sdkWireString(value))
         }
     }
@@ -132,11 +132,11 @@ public struct HookDeliveryRequest: Codable {
     }
 }
 
-extension HookDeliveryRequest {
-    public init(from decoder: Decoder) throws {
+public extension HookDeliveryRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        payload = try container.sdkDecodeIfPresent(.payload)
     }
 }
 
@@ -236,33 +236,33 @@ public struct HookDelivery: Codable, SdkResource {
         self.response = response
         self.throttledAt = throttledAt
         self.url = url
-            try sdkValidateDateTime("delivered_at", sdkWireString(self.deliveredAt))
+        try sdkValidateDateTime("delivered_at", sdkWireString(self.deliveredAt))
         if let value = self.throttledAt {
             try sdkValidateDateTime("throttled_at", sdkWireString(value))
         }
     }
 }
 
-extension HookDelivery {
-    public init(from decoder: Decoder) throws {
+public extension HookDelivery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.guid = try container.sdkDecodeRequired(.guid)
-        self.deliveredAt = try container.sdkDecodeRequired(.deliveredAt)
-        self.redelivery = try container.sdkDecodeRequired(.redelivery)
-        self.duration = try container.sdkDecodeRequired(.duration)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.statusCode = try container.sdkDecodeRequired(.statusCode)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.installationId = try container.sdkDecodeIfPresent(.installationId)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.request = try container.sdkDecodeRequired(.request)
-        self.response = try container.sdkDecodeRequired(.response)
-        self.throttledAt = try container.sdkDecodeIfPresent(.throttledAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-            try sdkValidateDateTime("delivered_at", sdkWireString(self.deliveredAt))
-        if let value = self.throttledAt {
+        id = try container.sdkDecodeRequired(.id)
+        guid = try container.sdkDecodeRequired(.guid)
+        deliveredAt = try container.sdkDecodeRequired(.deliveredAt)
+        redelivery = try container.sdkDecodeRequired(.redelivery)
+        duration = try container.sdkDecodeRequired(.duration)
+        status = try container.sdkDecodeRequired(.status)
+        statusCode = try container.sdkDecodeRequired(.statusCode)
+        event = try container.sdkDecodeRequired(.event)
+        action = try container.sdkDecodeIfPresent(.action)
+        installationId = try container.sdkDecodeIfPresent(.installationId)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        request = try container.sdkDecodeRequired(.request)
+        response = try container.sdkDecodeRequired(.response)
+        throttledAt = try container.sdkDecodeIfPresent(.throttledAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        try sdkValidateDateTime("delivered_at", sdkWireString(deliveredAt))
+        if let value = throttledAt {
             try sdkValidateDateTime("throttled_at", sdkWireString(value))
         }
     }
@@ -286,10 +286,10 @@ public struct HookDeliveryResponse: Codable {
     }
 }
 
-extension HookDeliveryResponse {
-    public init(from decoder: Decoder) throws {
+public extension HookDeliveryResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        payload = try container.sdkDecodeIfPresent(.payload)
     }
 }

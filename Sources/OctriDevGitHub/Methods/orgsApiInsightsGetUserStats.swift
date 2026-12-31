@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct ApiInsightsGetUserStatsOptions: Codable {
+public extension OrgsMethods {
+    struct ApiInsightsGetUserStatsOptions: Codable {
         public var org: String
         public var userId: String
         public var minTimestamp: String
@@ -64,7 +64,7 @@ extension OrgsMethods {
     ///   - sort: The property to sort the results by.
     ///   - actorNameSubstring: Providing a substring will filter results where the
     ///     actor name contains the substring. This is a case-insensitive search.
-    public static func apiInsightsGetUserStats(
+    static func apiInsightsGetUserStats(
         config: ClientConfig,
         options: ApiInsightsGetUserStatsOptions,
         requestOptions: RequestOptions? = nil
@@ -75,7 +75,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", options.org),
                 "/insights/api/user-stats/",
-                sdkPathParameter("user_id", options.userId)
+                sdkPathParameter("user_id", options.userId),
             ].joined(),
             config: config,
             query: [
@@ -86,7 +86,8 @@ extension OrgsMethods {
                 SdkQueryParameter("direction", value: options.direction),
                 SdkQueryParameter("sort", values: options.sort, style: "form", explode: true),
                 SdkQueryParameter("actor_name_substring", value: options.actorNameSubstring),
-            ], decoder: .json, operationId: "apiInsightsGetUserStats", options: requestOptions)
+            ], decoder: .json, operationId: "apiInsightsGetUserStats", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

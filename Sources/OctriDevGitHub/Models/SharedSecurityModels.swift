@@ -19,10 +19,10 @@ public struct SecurityAndAnalysisSecretScanningNonProviderPatterns: Codable {
     }
 }
 
-extension SecurityAndAnalysisSecretScanningNonProviderPatterns {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisSecretScanningNonProviderPatterns {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -52,12 +52,12 @@ public struct SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersIt
     }
 }
 
-extension SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewerId = try container.sdkDecodeRequired(.reviewerId)
-        self.reviewerType = try container.sdkDecodeRequired(.reviewerType)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
+        reviewerId = try container.sdkDecodeRequired(.reviewerId)
+        reviewerType = try container.sdkDecodeRequired(.reviewerType)
+        mode = try container.sdkDecodeIfPresent(.mode)
     }
 }
 
@@ -75,10 +75,10 @@ public struct SecurityAndAnalysisSecretScanningDelegatedBypass: Codable {
     }
 }
 
-extension SecurityAndAnalysisSecretScanningDelegatedBypass {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisSecretScanningDelegatedBypass {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -96,10 +96,10 @@ public struct SecurityAndAnalysisCodeSecurity: Codable {
     }
 }
 
-extension SecurityAndAnalysisCodeSecurity {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisCodeSecurity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -165,20 +165,20 @@ public struct SecurityAndAnalysis: Codable {
     }
 }
 
-extension SecurityAndAnalysis {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysis {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.advancedSecurity = try container.sdkDecodeIfPresent(.advancedSecurity)
-        self.codeSecurity = try container.sdkDecodeIfPresent(.codeSecurity)
-        self.dependabotSecurityUpdates = try container.sdkDecodeIfPresent(.dependabotSecurityUpdates)
-        self.secretScanning = try container.sdkDecodeIfPresent(.secretScanning)
-        self.secretScanningPushProtection = try container.sdkDecodeIfPresent(.secretScanningPushProtection)
-        self.secretScanningNonProviderPatterns = try container.sdkDecodeIfPresent(.secretScanningNonProviderPatterns)
-        self.secretScanningAiDetection = try container.sdkDecodeIfPresent(.secretScanningAiDetection)
-        self.secretScanningDelegatedAlertDismissal =
+        advancedSecurity = try container.sdkDecodeIfPresent(.advancedSecurity)
+        codeSecurity = try container.sdkDecodeIfPresent(.codeSecurity)
+        dependabotSecurityUpdates = try container.sdkDecodeIfPresent(.dependabotSecurityUpdates)
+        secretScanning = try container.sdkDecodeIfPresent(.secretScanning)
+        secretScanningPushProtection = try container.sdkDecodeIfPresent(.secretScanningPushProtection)
+        secretScanningNonProviderPatterns = try container.sdkDecodeIfPresent(.secretScanningNonProviderPatterns)
+        secretScanningAiDetection = try container.sdkDecodeIfPresent(.secretScanningAiDetection)
+        secretScanningDelegatedAlertDismissal =
             try container.sdkDecodeIfPresent(.secretScanningDelegatedAlertDismissal)
-        self.secretScanningDelegatedBypass = try container.sdkDecodeIfPresent(.secretScanningDelegatedBypass)
-        self.secretScanningDelegatedBypassOptions =
+        secretScanningDelegatedBypass = try container.sdkDecodeIfPresent(.secretScanningDelegatedBypass)
+        secretScanningDelegatedBypassOptions =
             try container.sdkDecodeIfPresent(.secretScanningDelegatedBypassOptions)
     }
 }
@@ -197,10 +197,10 @@ public struct SecurityAndAnalysisSecretScanningPushProtection: Codable {
     }
 }
 
-extension SecurityAndAnalysisSecretScanningPushProtection {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisSecretScanningPushProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -218,10 +218,10 @@ public struct SecurityAndAnalysisSecretScanningDelegatedAlertDismissal: Codable 
     }
 }
 
-extension SecurityAndAnalysisSecretScanningDelegatedAlertDismissal {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisSecretScanningDelegatedAlertDismissal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -240,10 +240,10 @@ public struct SecurityAndAnalysisAdvancedSecurity: Codable {
     }
 }
 
-extension SecurityAndAnalysisAdvancedSecurity {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisAdvancedSecurity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -265,10 +265,10 @@ public struct SecurityAndAnalysisSecretScanningDelegatedBypassOptions: Codable {
     }
 }
 
-extension SecurityAndAnalysisSecretScanningDelegatedBypassOptions {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisSecretScanningDelegatedBypassOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewers = try container.sdkDecodeIfPresent(.reviewers)
+        reviewers = try container.sdkDecodeIfPresent(.reviewers)
     }
 }
 
@@ -286,10 +286,10 @@ public struct SecurityAndAnalysisSecretScanning: Codable {
     }
 }
 
-extension SecurityAndAnalysisSecretScanning {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisSecretScanning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -333,12 +333,12 @@ public struct SecurityAdvisoryEpss: Codable {
     }
 }
 
-extension SecurityAdvisoryEpss {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAdvisoryEpss {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.percentage = try container.sdkDecodeIfPresent(.percentage)
-        self.percentile = try container.sdkDecodeIfPresent(.percentile)
-        if let value = self.percentage {
+        percentage = try container.sdkDecodeIfPresent(.percentage)
+        percentile = try container.sdkDecodeIfPresent(.percentile)
+        if let value = percentage {
             try validateRange(
                 "percentage",
                 Double(value),
@@ -349,7 +349,7 @@ extension SecurityAdvisoryEpss {
                 multipleOf: nil
             )
         }
-        if let value = self.percentile {
+        if let value = percentile {
             try validateRange(
                 "percentile",
                 Double(value),
@@ -377,10 +377,10 @@ public struct SecurityAndAnalysisDependabotSecurityUpdates: Codable {
     }
 }
 
-extension SecurityAndAnalysisDependabotSecurityUpdates {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisDependabotSecurityUpdates {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -398,10 +398,10 @@ public struct SecurityAndAnalysisSecretScanningAiDetection: Codable {
     }
 }
 
-extension SecurityAndAnalysisSecretScanningAiDetection {
-    public init(from decoder: Decoder) throws {
+public extension SecurityAndAnalysisSecretScanningAiDetection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 

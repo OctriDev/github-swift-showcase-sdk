@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and `issue_number` to identify
     /// the repository and issue; the response may also represent a pull request. Transferred issues return a 301
     /// redirect, while deleted issues return 404 or 410 depending on the authenticated user's read access.
@@ -35,7 +35,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
-    public static func issuesGet(
+    static func issuesGet(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -50,7 +50,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/issues/",
-                sdkPathParameter("issue_number", issueNumber)
+                sdkPathParameter("issue_number", issueNumber),
             ].joined(),
             config: config,
             decoder: .json,

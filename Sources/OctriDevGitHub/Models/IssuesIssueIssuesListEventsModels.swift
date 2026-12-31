@@ -35,7 +35,6 @@ public indirect enum IssueEventForIssue {
 }
 
 extension IssueEventForIssue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -72,9 +71,15 @@ extension IssueEventForIssue: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromLabeledIssueEvent(to: encoder) { return }
-        if try encodeBranchesFromMovedColumnInProjectIssueEvent(to: encoder) { return }
-        if try encodeBranchesFromBlockingAddedIssueEvent(to: encoder) { return }
+        if try encodeBranchesFromLabeledIssueEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromMovedColumnInProjectIssueEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBlockingAddedIssueEvent(to: encoder) {
+            return
+        }
     }
 }
 
@@ -194,13 +199,27 @@ extension IssueEventForIssue {
 
 extension IssueEventForIssue {
     static func decodeBranchesFromLabeledIssueEvent(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(LabeledIssueEvent.self) { return .labeledIssueEvent(value) }
-        if let value = try? container.decode(UnlabeledIssueEvent.self) { return .unlabeledIssueEvent(value) }
-        if let value = try? container.decode(AssignedIssueEvent.self) { return .assignedIssueEvent(value) }
-        if let value = try? container.decode(UnassignedIssueEvent.self) { return .unassignedIssueEvent(value) }
-        if let value = try? container.decode(MilestonedIssueEvent.self) { return .milestonedIssueEvent(value) }
-        if let value = try? container.decode(DemilestonedIssueEvent.self) { return .demilestonedIssueEvent(value) }
-        if let value = try? container.decode(RenamedIssueEvent.self) { return .renamedIssueEvent(value) }
+        if let value = try? container.decode(LabeledIssueEvent.self) {
+            return .labeledIssueEvent(value)
+        }
+        if let value = try? container.decode(UnlabeledIssueEvent.self) {
+            return .unlabeledIssueEvent(value)
+        }
+        if let value = try? container.decode(AssignedIssueEvent.self) {
+            return .assignedIssueEvent(value)
+        }
+        if let value = try? container.decode(UnassignedIssueEvent.self) {
+            return .unassignedIssueEvent(value)
+        }
+        if let value = try? container.decode(MilestonedIssueEvent.self) {
+            return .milestonedIssueEvent(value)
+        }
+        if let value = try? container.decode(DemilestonedIssueEvent.self) {
+            return .demilestonedIssueEvent(value)
+        }
+        if let value = try? container.decode(RenamedIssueEvent.self) {
+            return .renamedIssueEvent(value)
+        }
         if let value = try? container.decode(ReviewRequestedIssueEvent.self) {
             return .reviewRequestedIssueEvent(value)
         }
@@ -210,8 +229,12 @@ extension IssueEventForIssue {
         if let value = try? container.decode(ReviewDismissedIssueEvent.self) {
             return .reviewDismissedIssueEvent(value)
         }
-        if let value = try? container.decode(LockedIssueEvent.self) { return .lockedIssueEvent(value) }
-        if let value = try? container.decode(AddedToProjectIssueEvent.self) { return .addedToProjectIssueEvent(value) }
+        if let value = try? container.decode(LockedIssueEvent.self) {
+            return .lockedIssueEvent(value)
+        }
+        if let value = try? container.decode(AddedToProjectIssueEvent.self) {
+            return .addedToProjectIssueEvent(value)
+        }
         return nil
     }
 }
@@ -229,14 +252,18 @@ extension IssueEventForIssue {
         if let value = try? container.decode(ConvertedNoteToIssueIssueEvent.self) {
             return .convertedNoteToIssueIssueEvent(value)
         }
-        if let value = try? container.decode(IssueTypeAddedIssueEvent.self) { return .issueTypeAddedIssueEvent(value) }
+        if let value = try? container.decode(IssueTypeAddedIssueEvent.self) {
+            return .issueTypeAddedIssueEvent(value)
+        }
         if let value = try? container.decode(IssueTypeRemovedIssueEvent.self) {
             return .issueTypeRemovedIssueEvent(value)
         }
         if let value = try? container.decode(IssueTypeChangedIssueEvent.self) {
             return .issueTypeChangedIssueEvent(value)
         }
-        if let value = try? container.decode(SubIssueAddedIssueEvent.self) { return .subIssueAddedIssueEvent(value) }
+        if let value = try? container.decode(SubIssueAddedIssueEvent.self) {
+            return .subIssueAddedIssueEvent(value)
+        }
         if let value = try? container.decode(SubIssueRemovedIssueEvent.self) {
             return .subIssueRemovedIssueEvent(value)
         }
@@ -246,7 +273,9 @@ extension IssueEventForIssue {
         if let value = try? container.decode(ParentIssueRemovedIssueEvent.self) {
             return .parentIssueRemovedIssueEvent(value)
         }
-        if let value = try? container.decode(BlockedByAddedIssueEvent.self) { return .blockedByAddedIssueEvent(value) }
+        if let value = try? container.decode(BlockedByAddedIssueEvent.self) {
+            return .blockedByAddedIssueEvent(value)
+        }
         if let value = try? container.decode(BlockedByRemovedIssueEvent.self) {
             return .blockedByRemovedIssueEvent(value)
         }
@@ -256,7 +285,9 @@ extension IssueEventForIssue {
 
 extension IssueEventForIssue {
     static func decodeBranchesFromBlockingAddedIssueEvent(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BlockingAddedIssueEvent.self) { return .blockingAddedIssueEvent(value) }
+        if let value = try? container.decode(BlockingAddedIssueEvent.self) {
+            return .blockingAddedIssueEvent(value)
+        }
         if let value = try? container.decode(BlockingRemovedIssueEvent.self) {
             return .blockingRemovedIssueEvent(value)
         }

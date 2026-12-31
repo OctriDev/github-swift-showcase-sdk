@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
     /// /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to an [issue
     /// comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
@@ -19,7 +19,7 @@ extension ReactionsMethods {
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
     ///   - reactionId: The unique identifier of the reaction.
-    public static func reactionsDeleteForIssueComment(
+    static func reactionsDeleteForIssueComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension ReactionsMethods {
                 "/issues/comments/",
                 sdkPathParameter("comment_id", commentId),
                 "/reactions/",
-                sdkPathParameter("reaction_id", reactionId)
+                sdkPathParameter("reaction_id", reactionId),
             ].joined(),
             config: config,
             decoder: .empty,

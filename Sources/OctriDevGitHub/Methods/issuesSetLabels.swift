@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Replaces all labels on an issue with the labels in your request. Supply the label names in a `labels` array or
     /// as a direct array; unlike adding labels, this operation removes labels that are not included in the request.
     ///
@@ -19,7 +19,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
-    public static func issuesSetLabels(
+    static func issuesSetLabels(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,10 +36,10 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "issuesSetLabels",
             options: requestOptions,
@@ -47,7 +47,7 @@ extension IssuesMethods {
                 "301": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResources()

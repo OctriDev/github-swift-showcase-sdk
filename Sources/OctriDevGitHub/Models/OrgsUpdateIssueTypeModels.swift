@@ -46,18 +46,18 @@ public struct OrganizationUpdateIssueType: Codable {
     }
 }
 
-extension OrganizationUpdateIssueType {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationUpdateIssueType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.isEnabled = try container.sdkDecodeRequired(.isEnabled)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.color = try container.sdkDecodeIfPresent(.color)
+        name = try container.sdkDecodeRequired(.name)
+        isEnabled = try container.sdkDecodeRequired(.isEnabled)
+        description = try container.sdkDecodeIfPresent(.description)
+        color = try container.sdkDecodeIfPresent(.color)
     }
 }
 
-extension OrganizationUpdateIssueType {
-    public func encode(to encoder: Encoder) throws {
+public extension OrganizationUpdateIssueType {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(isEnabled, forKey: .isEnabled)

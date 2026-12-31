@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Updates the delivery settings for a webhook configured in a repository. Supply the configuration fields you want
     /// to change; use the repository webhook update endpoint to change its active state or subscribed events. OAuth app
     /// tokens and personal access tokens (classic) need the `write:repo_hook` or `repo` scope.
@@ -29,7 +29,7 @@ extension ReposMethods {
     ///   - secret: If provided, the `secret` will be used as the `key` to generate
     ///     the HMAC hex digest value for [delivery signature
     ///     headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
-    public static func reposUpdateWebhookConfigForRepo(
+    static func reposUpdateWebhookConfigForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension ReposMethods {
         insecureSsl: WebhookConfigInsecureSsl? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
-        if let url = url {
+        if let url {
             try sdkValidateUri("url", url)
         }
 
@@ -60,7 +60,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
-                "/config"
+                "/config",
             ].joined(),
             config: config,
             body: requestBody,
@@ -80,9 +80,9 @@ struct ReposUpdateWebhookConfigForRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.url, forKey: SdkCodingKey("url"))
-        try keyedContainer.encodeIfPresent(self.contentType, forKey: SdkCodingKey("content_type"))
-        try keyedContainer.encodeIfPresent(self.secret, forKey: SdkCodingKey("secret"))
-        try keyedContainer.encodeIfPresent(self.insecureSsl, forKey: SdkCodingKey("insecure_ssl"))
+        try keyedContainer.encodeIfPresent(url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encodeIfPresent(contentType, forKey: SdkCodingKey("content_type"))
+        try keyedContainer.encodeIfPresent(secret, forKey: SdkCodingKey("secret"))
+        try keyedContainer.encodeIfPresent(insecureSsl, forKey: SdkCodingKey("insecure_ssl"))
     }
 }

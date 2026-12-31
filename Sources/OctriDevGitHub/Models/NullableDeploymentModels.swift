@@ -11,7 +11,6 @@ public indirect enum NullableDeploymentPayload {
 }
 
 extension NullableDeploymentPayload: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -153,39 +152,39 @@ public struct NullableDeployment: Codable {
         self.transientEnvironment = transientEnvironment
         self.productionEnvironment = productionEnvironment
         self.performedViaGithubApp = performedViaGithubApp
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("statuses_url", self.statusesUrl)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("statuses_url", self.statusesUrl)
+        try sdkValidateUri("repository_url", self.repositoryUrl)
     }
 }
 
-extension NullableDeployment {
-    public init(from decoder: Decoder) throws {
+public extension NullableDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.task = try container.sdkDecodeRequired(.task)
-        self.payload = try container.sdkDecodeRequired(.payload)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.statusesUrl = try container.sdkDecodeRequired(.statusesUrl)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-        self.originalEnvironment = try container.sdkDecodeIfPresent(.originalEnvironment)
-        self.transientEnvironment = try container.sdkDecodeIfPresent(.transientEnvironment)
-        self.productionEnvironment = try container.sdkDecodeIfPresent(.productionEnvironment)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("statuses_url", self.statusesUrl)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        url = try container.sdkDecodeRequired(.url)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        sha = try container.sdkDecodeRequired(.sha)
+        ref = try container.sdkDecodeRequired(.ref)
+        task = try container.sdkDecodeRequired(.task)
+        payload = try container.sdkDecodeRequired(.payload)
+        environment = try container.sdkDecodeRequired(.environment)
+        description = try container.sdkDecodeIfPresent(.description)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        statusesUrl = try container.sdkDecodeRequired(.statusesUrl)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        originalEnvironment = try container.sdkDecodeIfPresent(.originalEnvironment)
+        transientEnvironment = try container.sdkDecodeIfPresent(.transientEnvironment)
+        productionEnvironment = try container.sdkDecodeIfPresent(.productionEnvironment)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("statuses_url", statusesUrl)
+        try sdkValidateUri("repository_url", repositoryUrl)
     }
 }

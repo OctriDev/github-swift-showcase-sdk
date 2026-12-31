@@ -128,45 +128,45 @@ public struct WebhookWorkflowJobWaitingWorkflowJob: Codable {
         self.status = status
         self.steps = steps
         self.url = url
-            try sdkValidateUri("check_run_url", self.checkRunUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("run_url", self.runUrl)
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("check_run_url", self.checkRunUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("run_url", self.runUrl)
+        try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookWorkflowJobWaitingWorkflowJob {
-    public init(from decoder: Decoder) throws {
+public extension WebhookWorkflowJobWaitingWorkflowJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkRunUrl = try container.sdkDecodeRequired(.checkRunUrl)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.headSha = try container.sdkDecodeRequired(.headSha)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.runAttempt = try container.sdkDecodeRequired(.runAttempt)
-        self.runId = try container.sdkDecodeRequired(.runId)
-        self.runUrl = try container.sdkDecodeRequired(.runUrl)
-        self.runnerGroupId = try container.sdkDecodeIfPresent(.runnerGroupId)
-        self.runnerGroupName = try container.sdkDecodeIfPresent(.runnerGroupName)
-        self.runnerId = try container.sdkDecodeIfPresent(.runnerId)
-        self.runnerName = try container.sdkDecodeIfPresent(.runnerName)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.headBranch = try container.sdkDecodeIfPresent(.headBranch)
-        self.workflowName = try container.sdkDecodeIfPresent(.workflowName)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.steps = try container.sdkDecodeRequired(.steps)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("check_run_url", self.checkRunUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("run_url", self.runUrl)
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
-            try sdkValidateUri("url", self.url)
+        checkRunUrl = try container.sdkDecodeRequired(.checkRunUrl)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        headSha = try container.sdkDecodeRequired(.headSha)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        labels = try container.sdkDecodeRequired(.labels)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        runAttempt = try container.sdkDecodeRequired(.runAttempt)
+        runId = try container.sdkDecodeRequired(.runId)
+        runUrl = try container.sdkDecodeRequired(.runUrl)
+        runnerGroupId = try container.sdkDecodeIfPresent(.runnerGroupId)
+        runnerGroupName = try container.sdkDecodeIfPresent(.runnerGroupName)
+        runnerId = try container.sdkDecodeIfPresent(.runnerId)
+        runnerName = try container.sdkDecodeIfPresent(.runnerName)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        headBranch = try container.sdkDecodeIfPresent(.headBranch)
+        workflowName = try container.sdkDecodeIfPresent(.workflowName)
+        status = try container.sdkDecodeRequired(.status)
+        steps = try container.sdkDecodeRequired(.steps)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("check_run_url", checkRunUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("run_url", runUrl)
+        try sdkValidateDateTime("started_at", sdkWireString(startedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -226,17 +226,17 @@ public struct WebhookWorkflowJobWaiting: Codable {
     }
 }
 
-extension WebhookWorkflowJobWaiting {
-    public init(from decoder: Decoder) throws {
+public extension WebhookWorkflowJobWaiting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.workflowJob = try container.sdkDecodeRequired(.workflowJob)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
+        action = try container.sdkDecodeRequired(.action)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        workflowJob = try container.sdkDecodeRequired(.workflowJob)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
     }
 }
 
@@ -281,15 +281,15 @@ public struct WebhookWorkflowJobWaitingWorkflowJobStepsItem: Codable {
     }
 }
 
-extension WebhookWorkflowJobWaitingWorkflowJobStepsItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookWorkflowJobWaitingWorkflowJobStepsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeRequired(.status)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        name = try container.sdkDecodeRequired(.name)
+        number = try container.sdkDecodeRequired(.number)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 

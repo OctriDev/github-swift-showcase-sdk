@@ -68,19 +68,19 @@ public struct AddedToProjectIssueEvent: Codable {
     }
 }
 
-extension AddedToProjectIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension AddedToProjectIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.projectCard = try container.sdkDecodeIfPresent(.projectCard)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        projectCard = try container.sdkDecodeIfPresent(.projectCard)
     }
 }
 
@@ -147,19 +147,19 @@ public struct MilestonedIssueEvent: Codable {
     }
 }
 
-extension MilestonedIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension MilestonedIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.milestone = try container.sdkDecodeRequired(.milestone)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        milestone = try container.sdkDecodeRequired(.milestone)
     }
 }
 
@@ -181,11 +181,11 @@ public struct LabeledIssueEventLabel: Codable {
     }
 }
 
-extension LabeledIssueEventLabel {
-    public init(from decoder: Decoder) throws {
+public extension LabeledIssueEventLabel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeRequired(.color)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeRequired(.color)
     }
 }
 
@@ -253,19 +253,19 @@ public struct LockedIssueEvent: Codable {
     }
 }
 
-extension LockedIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension LockedIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.lockReason = try container.sdkDecodeIfPresent(.lockReason)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        lockReason = try container.sdkDecodeIfPresent(.lockReason)
     }
 }
 
@@ -283,10 +283,10 @@ public struct DemilestonedIssueEventMilestone: Codable {
     }
 }
 
-extension DemilestonedIssueEventMilestone {
-    public init(from decoder: Decoder) throws {
+public extension DemilestonedIssueEventMilestone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
+        title = try container.sdkDecodeRequired(.title)
     }
 }
 
@@ -308,11 +308,11 @@ public struct RenamedIssueEventRename: Codable {
     }
 }
 
-extension RenamedIssueEventRename {
-    public init(from decoder: Decoder) throws {
+public extension RenamedIssueEventRename {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 
@@ -379,19 +379,19 @@ public struct RemovedFromProjectIssueEvent: Codable {
     }
 }
 
-extension RemovedFromProjectIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension RemovedFromProjectIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.projectCard = try container.sdkDecodeIfPresent(.projectCard)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        projectCard = try container.sdkDecodeIfPresent(.projectCard)
     }
 }
 
@@ -466,20 +466,20 @@ public struct UnlabeledIssueEvent: Codable {
     }
 }
 
-extension UnlabeledIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension UnlabeledIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.intent = try container.sdkDecodeIfPresent(.intent)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        label = try container.sdkDecodeRequired(.label)
+        intent = try container.sdkDecodeIfPresent(.intent)
     }
 }
 
@@ -546,19 +546,19 @@ public struct MovedColumnInProjectIssueEvent: Codable {
     }
 }
 
-extension MovedColumnInProjectIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension MovedColumnInProjectIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.projectCard = try container.sdkDecodeIfPresent(.projectCard)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        projectCard = try container.sdkDecodeIfPresent(.projectCard)
     }
 }
 
@@ -600,21 +600,21 @@ public struct ConvertedNoteToIssueIssueEventProjectCard: Codable {
         self.projectUrl = projectUrl
         self.columnName = columnName
         self.previousColumnName = previousColumnName
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("project_url", self.projectUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("project_url", self.projectUrl)
     }
 }
 
-extension ConvertedNoteToIssueIssueEventProjectCard {
-    public init(from decoder: Decoder) throws {
+public extension ConvertedNoteToIssueIssueEventProjectCard {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectUrl = try container.sdkDecodeRequired(.projectUrl)
-        self.columnName = try container.sdkDecodeRequired(.columnName)
-        self.previousColumnName = try container.sdkDecodeIfPresent(.previousColumnName)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("project_url", self.projectUrl)
+        id = try container.sdkDecodeRequired(.id)
+        url = try container.sdkDecodeRequired(.url)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectUrl = try container.sdkDecodeRequired(.projectUrl)
+        columnName = try container.sdkDecodeRequired(.columnName)
+        previousColumnName = try container.sdkDecodeIfPresent(.previousColumnName)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("project_url", projectUrl)
     }
 }

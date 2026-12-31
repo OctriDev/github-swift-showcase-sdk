@@ -37,14 +37,14 @@ public struct MinimalRepositoryPermissions: Codable {
     }
 }
 
-extension MinimalRepositoryPermissions {
-    public init(from decoder: Decoder) throws {
+public extension MinimalRepositoryPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeIfPresent(.admin)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
-        self.push = try container.sdkDecodeIfPresent(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.pull = try container.sdkDecodeIfPresent(.pull)
+        admin = try container.sdkDecodeIfPresent(.admin)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
+        push = try container.sdkDecodeIfPresent(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        pull = try container.sdkDecodeIfPresent(.pull)
     }
 }
 
@@ -77,12 +77,12 @@ public struct CvssSeveritiesCvssV3: Codable {
     }
 }
 
-extension CvssSeveritiesCvssV3 {
-    public init(from decoder: Decoder) throws {
+public extension CvssSeveritiesCvssV3 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorString = try container.sdkDecodeIfPresent(.vectorString)
-        self.score = try container.sdkDecodeIfPresent(.score)
-        if let value = self.score {
+        vectorString = try container.sdkDecodeIfPresent(.vectorString)
+        score = try container.sdkDecodeIfPresent(.score)
+        if let value = score {
             try validateRange(
                 "score",
                 Double(value),
@@ -161,42 +161,42 @@ public struct Enterprise: Codable {
         self.avatarUrl = avatarUrl
         self.description = description
         self.websiteUrl = websiteUrl
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
         if let value = self.createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
         if let value = self.updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-            try sdkValidateUri("avatar_url", self.avatarUrl)
+        try sdkValidateUri("avatar_url", self.avatarUrl)
         if let value = self.websiteUrl {
             try sdkValidateUri("website_url", value)
         }
     }
 }
 
-extension Enterprise {
-    public init(from decoder: Decoder) throws {
+public extension Enterprise {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.websiteUrl = try container.sdkDecodeIfPresent(.websiteUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-        if let value = self.createdAt {
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        websiteUrl = try container.sdkDecodeIfPresent(.websiteUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-            try sdkValidateUri("avatar_url", self.avatarUrl)
-        if let value = self.websiteUrl {
+        try sdkValidateUri("avatar_url", avatarUrl)
+        if let value = websiteUrl {
             try sdkValidateUri("website_url", value)
         }
     }
@@ -220,11 +220,11 @@ public struct CvssSeverities: Codable {
     }
 }
 
-extension CvssSeverities {
-    public init(from decoder: Decoder) throws {
+public extension CvssSeverities {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cvssV3 = try container.sdkDecodeIfPresent(.cvssV3)
-        self.cvssV4 = try container.sdkDecodeIfPresent(.cvssV4)
+        cvssV3 = try container.sdkDecodeIfPresent(.cvssV3)
+        cvssV4 = try container.sdkDecodeIfPresent(.cvssV4)
     }
 }
 
@@ -258,13 +258,13 @@ public struct FullRepositoryPermissions: Codable {
     }
 }
 
-extension FullRepositoryPermissions {
-    public init(from decoder: Decoder) throws {
+public extension FullRepositoryPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
+        admin = try container.sdkDecodeRequired(.admin)
+        push = try container.sdkDecodeRequired(.push)
+        pull = try container.sdkDecodeRequired(.pull)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
+        triage = try container.sdkDecodeIfPresent(.triage)
     }
 }

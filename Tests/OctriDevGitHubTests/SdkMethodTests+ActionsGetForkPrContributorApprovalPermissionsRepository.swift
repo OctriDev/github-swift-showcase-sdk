@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetForkPrContributorApprovalPermissionsRepository")
         let actual = try await client.actions.getForkPrContributorApprovalPermissionsRepository(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsGetForkPrContributorApprovalPermissionsRepository", "404")
         await example.expectError(404) {
-        try await client.actions.getForkPrContributorApprovalPermissionsRepository(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.actions.getForkPrContributorApprovalPermissionsRepository(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 }

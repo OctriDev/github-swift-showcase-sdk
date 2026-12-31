@@ -9,7 +9,7 @@ import Foundation
 
 public enum CodeScanningMethods {}
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Gets the AI Scan setting stored on an organization. The response reports the value stored on the organization.
     /// Organization respects enterprise policy. The authenticated user must be an owner or security manager for the
     /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`,
@@ -18,7 +18,7 @@ extension CodeScanningMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func codeScanningGetAiScanEnablementForOrg(
+    static func codeScanningGetAiScanEnablementForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -46,7 +46,7 @@ extension CodeScanningMethods {
     ///     respects enterprise policy. Disabled organizations prevent repositories from
     ///     enabling AI Scan. Enabled organizations enable AI Scan for their
     ///     repositories, but individual repositories can opt out.
-    public static func codeScanningUpdateAiScanEnablementForOrg(
+    static func codeScanningUpdateAiScanEnablementForOrg(
         config: ClientConfig,
         org: String,
         prScan: CodeScanningAiScanOrgEnablementUpdatePrScan? = nil,
@@ -73,6 +73,6 @@ struct CodeScanningUpdateAiScanEnablementForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.prScan, forKey: SdkCodingKey("pr_scan"))
+        try keyedContainer.encodeIfPresent(prScan, forKey: SdkCodingKey("pr_scan"))
     }
 }

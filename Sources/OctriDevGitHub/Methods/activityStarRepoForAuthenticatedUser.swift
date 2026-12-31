@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
     /// see "HTTP method."
     ///
@@ -16,7 +16,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityStarRepoForAuthenticatedUser(
+    static func activityStarRepoForAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityUnstarRepoForAuthenticatedUser(
+    static func activityUnstarRepoForAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,

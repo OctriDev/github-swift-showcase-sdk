@@ -19,10 +19,10 @@ public struct WebhookMemberEditedChangesOldPermission: Codable {
     }
 }
 
-extension WebhookMemberEditedChangesOldPermission {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMemberEditedChangesOldPermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -47,11 +47,11 @@ public struct WebhookMemberEditedChanges: Codable {
     }
 }
 
-extension WebhookMemberEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMemberEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.oldPermission = try container.sdkDecodeIfPresent(.oldPermission)
-        self.permission = try container.sdkDecodeIfPresent(.permission)
+        oldPermission = try container.sdkDecodeIfPresent(.oldPermission)
+        permission = try container.sdkDecodeIfPresent(.permission)
     }
 }
 
@@ -111,17 +111,17 @@ public struct WebhookMemberEdited: Codable {
     }
 }
 
-extension WebhookMemberEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMemberEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.member = try container.sdkDecodeIfPresent(.member)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        member = try container.sdkDecodeIfPresent(.member)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -143,11 +143,11 @@ public struct WebhookMemberEditedChangesPermission: Codable {
     }
 }
 
-extension WebhookMemberEditedChangesPermission {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMemberEditedChangesPermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 

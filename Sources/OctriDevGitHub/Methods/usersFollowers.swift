@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the people following the specified user. If the specified user has a private profile, this endpoint
     /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
     /// user returns the list even if the token has no OAuth scopes.
@@ -18,7 +18,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListFollowersForUser(
+    static func usersListFollowersForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension UsersMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "usersListFollowersForUser", options: requestOptions)
+            ], decoder: .json, operationId: "usersListFollowersForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

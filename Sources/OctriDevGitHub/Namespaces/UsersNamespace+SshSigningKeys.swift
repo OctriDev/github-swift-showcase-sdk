@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
-/// Lists the SSH signing keys for a user. This operation is accessible by anyone.
-    public func listSshSigningKeysForUser(
+public extension UsersNamespace {
+    /// Lists the SSH signing keys for a user. This operation is accessible by anyone.
+    func listSshSigningKeysForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SshSigningKey] {
-        return try await UsersMethods.usersListSshSigningKeysForUser(
+        try await UsersMethods.usersListSshSigningKeysForUser(
             config: config,
             username: username,
             perPage: perPage,

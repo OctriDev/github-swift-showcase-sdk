@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListPublic")
         let actual = try await client.repos.listPublic(
-                    since: 1
-                )
+            since: 1
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposListPublic", "422")
         await example.expectError(422) {
-        try await client.repos.listPublic(
-                    since: 1
-                )
+            try await client.repos.listPublic(
+                since: 1
+            )
         }
     }
 }

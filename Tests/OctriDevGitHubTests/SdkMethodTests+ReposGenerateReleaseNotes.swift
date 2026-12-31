@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGenerateReleaseNotes")
         let actual = try await client.repos.generateReleaseNotes(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    tagName: "v1.0.0",
-                    targetCommitish: "main",
-                    previousTagName: "v0.9.2",
-                    configurationFilePath: ".github/custom_release_config.yml"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            tagName: "v1.0.0",
+            targetCommitish: "main",
+            previousTagName: "v0.9.2",
+            configurationFilePath: ".github/custom_release_config.yml"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGenerateReleaseNotes", "404")
         await example.expectError(404) {
-        try await client.repos.generateReleaseNotes(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    tagName: "v1.0.0",
-                    targetCommitish: "main",
-                    previousTagName: "v0.9.2",
-                    configurationFilePath: ".github/custom_release_config.yml"
-                )
+            try await client.repos.generateReleaseNotes(
+                owner: "octocat",
+                repo: "Hello-World",
+                tagName: "v1.0.0",
+                targetCommitish: "main",
+                previousTagName: "v0.9.2",
+                configurationFilePath: ".github/custom_release_config.yml"
+            )
         }
     }
 }

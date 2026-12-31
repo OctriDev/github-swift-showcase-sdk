@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Removing a user from this list will remove them from all the organization's repositories.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsRemoveOutsideCollaborator(
+    static func orgsRemoveOutsideCollaborator(
         config: ClientConfig,
         org: String,
         username: String,
@@ -25,7 +25,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/outside_collaborators/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

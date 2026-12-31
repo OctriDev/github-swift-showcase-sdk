@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// > [!NOTE] > We recommend using the asynchronous merge API instead. This endpoint does not support stacked pull
     /// requests or merging with a merge queue. Merges a pull request into the base branch. This endpoint triggers
     /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
@@ -23,7 +23,7 @@ extension PullsMethods {
     ///   - commitMessage: Extra detail to append to automatic commit message.
     ///   - sha: SHA that pull request head must match to allow merge.
     ///   - mergeMethod: The merge method to use.
-    public static func pullsMerge(
+    static func pullsMerge(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -50,7 +50,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/merge"
+                "/merge",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,7 +62,7 @@ extension PullsMethods {
                 "404": BasicError.self,
                 "405": PullsMergeStatus405Error.self,
                 "409": PullsMergeConflictError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -88,9 +88,9 @@ struct PullsMergeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.commitTitle, forKey: SdkCodingKey("commit_title"))
-        try keyedContainer.encodeIfPresent(self.commitMessage, forKey: SdkCodingKey("commit_message"))
-        try keyedContainer.encodeIfPresent(self.sha, forKey: SdkCodingKey("sha"))
-        try keyedContainer.encodeIfPresent(self.mergeMethod, forKey: SdkCodingKey("merge_method"))
+        try keyedContainer.encodeIfPresent(commitTitle, forKey: SdkCodingKey("commit_title"))
+        try keyedContainer.encodeIfPresent(commitMessage, forKey: SdkCodingKey("commit_message"))
+        try keyedContainer.encodeIfPresent(sha, forKey: SdkCodingKey("sha"))
+        try keyedContainer.encodeIfPresent(mergeMethod, forKey: SdkCodingKey("merge_method"))
     }
 }

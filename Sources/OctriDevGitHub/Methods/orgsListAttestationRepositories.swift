@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List repositories owned by the provided organization that have created at least one attested artifact Results
     /// will be sorted in ascending order by repository ID
     ///
@@ -24,7 +24,7 @@ extension OrgsMethods {
     ///   - predicateType: Optional filter for fetching attestations with a given
     ///     predicate type. This option accepts `provenance`, `sbom`, `release`, or
     ///     freeform text for custom predicate types.
-    public static func orgsListAttestationRepositories(
+    static func orgsListAttestationRepositories(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -42,7 +42,8 @@ extension OrgsMethods {
                 SdkQueryParameter("before", value: before),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("predicate_type", value: predicateType),
-            ], decoder: .json, operationId: "orgsListAttestationRepositories", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListAttestationRepositories", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -51,7 +52,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - attestationId: Attestation ID
-    public static func orgsDeleteAttestationsById(
+    static func orgsDeleteAttestationsById(
         config: ClientConfig,
         org: String,
         attestationId: Int,
@@ -63,7 +64,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/attestations/",
-                sdkPathParameter("attestation_id", attestationId)
+                sdkPathParameter("attestation_id", attestationId),
             ].joined(),
             config: config,
             decoder: .empty,

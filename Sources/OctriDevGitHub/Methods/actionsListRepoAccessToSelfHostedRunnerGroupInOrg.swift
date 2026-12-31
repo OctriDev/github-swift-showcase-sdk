@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens
     /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
+    static func actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -28,22 +28,23 @@ extension ActionsMethods {
     ) async throws -> ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse {
         let responseEnvelope: SdkResponse<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse> =
             try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/actions/runner-groups/",
-                sdkPathParameter("runner_group_id", runnerGroupId),
-                "/repositories"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("page", value: page),
-                SdkQueryParameter("per_page", value: perPage),
-            ],
-            decoder: .json,
-            operationId: "actionsListRepoAccessToSelfHostedRunnerGroupInOrg",
-            options: requestOptions)
+                "GET",
+                [
+                    "/orgs/",
+                    sdkPathParameter("org", org),
+                    "/actions/runner-groups/",
+                    sdkPathParameter("runner_group_id", runnerGroupId),
+                    "/repositories",
+                ].joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("page", value: page),
+                    SdkQueryParameter("per_page", value: perPage),
+                ],
+                decoder: .json,
+                operationId: "actionsListRepoAccessToSelfHostedRunnerGroupInOrg",
+                options: requestOptions
+            )
         return responseEnvelope.data
     }
 
@@ -55,7 +56,7 @@ extension ActionsMethods {
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
     ///   - selectedRepositoryIds: List of repository IDs that can access the runner
     ///     group.
-    public static func actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
+    static func actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -73,7 +74,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             body: requestBody,
@@ -90,6 +91,6 @@ struct ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

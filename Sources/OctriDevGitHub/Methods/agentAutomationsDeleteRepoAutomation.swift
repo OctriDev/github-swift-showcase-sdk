@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentAutomationsMethods {
+public extension AgentAutomationsMethods {
     /// Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation for a
     /// repository"** This endpoint works with the following fine-grained token types: * GitHub App user access tokens *
     /// Fine-grained personal access tokens The fine-grained token must have one of the following permission sets for
@@ -20,7 +20,7 @@ extension AgentAutomationsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository. The name is not case sensitive.
     ///   - automationId: The unique identifier of the automation.
-    public static func agentAutomationsDeleteRepoAutomation(
+    static func agentAutomationsDeleteRepoAutomation(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension AgentAutomationsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/automations/",
-                sdkPathParameter("automation_id", automationId)
+                sdkPathParameter("automation_id", automationId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -44,7 +44,7 @@ extension AgentAutomationsMethods {
             errors: [
                 "400": AgentAutomationsDeleteRepoAutomationBadRequestError.self,
                 "401": AgentAutomationsDeleteRepoAutomationUnauthorizedError.self,
-                "404": AgentAutomationsDeleteRepoAutomationNotFoundError.self
+                "404": AgentAutomationsDeleteRepoAutomationNotFoundError.self,
             ]
         )
         return responseEnvelope.data

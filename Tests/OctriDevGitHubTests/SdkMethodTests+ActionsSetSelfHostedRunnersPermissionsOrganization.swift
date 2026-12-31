@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsSetSelfHostedRunnersPermissionsOrganization")
         _ = try await client.actions.setSelfHostedRunnersPermissionsOrganization(
-                    org: "org",
-                    enabledRepositories: example.argument("enabledRepositories")
-                )
+            org: "org",
+            enabledRepositories: example.argument("enabledRepositories")
+        )
     }
 
     func testActionsSetSelfHostedRunnersPermissionsOrganization403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsSetSelfHostedRunnersPermissionsOrganization", "403")
         await example.expectError(403) {
-        try await client.actions.setSelfHostedRunnersPermissionsOrganization(
-                    org: "org",
-                    enabledRepositories: example.argument("enabledRepositories")
-                )
+            try await client.actions.setSelfHostedRunnersPermissionsOrganization(
+                org: "org",
+                enabledRepositories: example.argument("enabledRepositories")
+            )
         }
     }
 }

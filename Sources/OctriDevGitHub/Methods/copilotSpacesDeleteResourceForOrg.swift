@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Deletes a resource from a specific Copilot Space owned by an organization. The authenticated user must have
     /// write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:org` scope
     /// to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to the
@@ -18,7 +18,7 @@ extension CopilotSpacesMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
     ///   - spaceResourceId: The unique identifier of the resource.
-    public static func copilotSpacesDeleteResourceForOrg(
+    static func copilotSpacesDeleteResourceForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -33,7 +33,7 @@ extension CopilotSpacesMethods {
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
                 "/resources/",
-                sdkPathParameter("space_resource_id", spaceResourceId)
+                sdkPathParameter("space_resource_id", spaceResourceId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -51,7 +51,7 @@ extension CopilotSpacesMethods {
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
-    public static func copilotSpacesListResourcesForUser(
+    static func copilotSpacesListResourcesForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -64,7 +64,7 @@ extension CopilotSpacesMethods {
                 sdkPathParameter("username", username),
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
-                "/resources"
+                "/resources",
             ].joined(),
             config: config,
             decoder: .json,

@@ -9,23 +9,23 @@ extension SdkMethodTests {
     func testIssuesDeleteIssueFieldValue() async throws {
         let client = try mockClient()
         _ = try await client.issues.deleteIssueFieldValue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    issueFieldId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            issueFieldId: 1
+        )
     }
 
     func testIssuesDeleteIssueFieldValue403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("issuesDeleteIssueFieldValue", "403")
         await example.expectError(403) {
-        try await client.issues.deleteIssueFieldValue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    issueFieldId: 1
-                )
+            try await client.issues.deleteIssueFieldValue(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                issueFieldId: 1
+            )
         }
     }
 }

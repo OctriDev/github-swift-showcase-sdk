@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// > [!WARNING] > This endpoint is in the process of closing down. Refer to "Actions Get workflow usage and Get
     /// workflow run usage endpoints closing down" for more information. Gets the number of billable minutes and total
     /// run time for a specific workflow run. Billable minutes only apply to workflows in private repositories that use
@@ -23,7 +23,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsGetWorkflowRunUsage(
+    static func actionsGetWorkflowRunUsage(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/timing"
+                "/timing",
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Updates a label in a repository using its current name. Supply any fields you want to change; all body fields
     /// are optional, and `description` can contain at most 100 characters. Set `archived` to archive or unarchive the
     /// label.
@@ -32,7 +32,7 @@ extension IssuesMethods {
     ///   - archived: Whether to archive or unarchive the label. Archived labels
     ///     cannot be added to issues or pull requests. For more information, see
     ///     "Archiving labels."
-    public static func issuesUpdateLabel(
+    static func issuesUpdateLabel(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -58,7 +58,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/labels/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             body: requestBody,
@@ -78,9 +78,9 @@ struct IssuesUpdateLabelRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.newName, forKey: SdkCodingKey("new_name"))
-        try keyedContainer.encodeIfPresent(self.color, forKey: SdkCodingKey("color"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.archived, forKey: SdkCodingKey("archived"))
+        try keyedContainer.encodeIfPresent(newName, forKey: SdkCodingKey("new_name"))
+        try keyedContainer.encodeIfPresent(color, forKey: SdkCodingKey("color"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(archived, forKey: SdkCodingKey("archived"))
     }
 }

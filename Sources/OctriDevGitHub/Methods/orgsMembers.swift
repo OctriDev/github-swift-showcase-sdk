@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List all users who are members of an organization. If the authenticated user is also a member of this
     /// organization then both concealed and public members will be returned.
     ///
@@ -24,7 +24,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListMembers(
+    static func orgsListMembers(
         config: ClientConfig,
         org: String,
         filter: OrgsListMembersFilter? = nil,
@@ -46,7 +46,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListMembers",
             options: requestOptions,
-            errors: ["422": ValidationError.self])
+            errors: ["422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -55,7 +56,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckMembershipForUser(
+    static func orgsCheckMembershipForUser(
         config: ClientConfig,
         org: String,
         username: String,

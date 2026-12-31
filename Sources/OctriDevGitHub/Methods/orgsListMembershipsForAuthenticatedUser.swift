@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists all of the authenticated user's organization memberships.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListMembershipsForAuthenticatedUser(
+    static func orgsListMembershipsForAuthenticatedUser(
         config: ClientConfig,
         state: OrgsListMembershipsForAuthenticatedUserState? = nil,
         perPage: Int? = nil,
@@ -36,7 +36,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListMembershipsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -46,7 +47,7 @@ extension OrgsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsGetMembershipForAuthenticatedUser(
+    static func orgsGetMembershipForAuthenticatedUser(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

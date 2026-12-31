@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUploadReleaseAsset")
         let actual = try await client.repos.uploadReleaseAsset(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    releaseId: 1,
-                    name: "Example Name",
-                    label: "label",
-                    body: Data(base64Encoded: "ZXhhbXBsZQ==")!
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            releaseId: 1,
+            name: "Example Name",
+            label: "label",
+            body: XCTUnwrap(Data(base64Encoded: "ZXhhbXBsZQ=="))
+        )
         try example.expect(actual)
     }
 }

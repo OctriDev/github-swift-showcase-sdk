@@ -41,14 +41,14 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestHead: Codable {
     }
 }
 
-extension WebhookPullRequestReviewCommentEditedPullRequestHead {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewCommentEditedPullRequestHead {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        label = try container.sdkDecodeRequired(.label)
+        ref = try container.sdkDecodeRequired(.ref)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        sha = try container.sdkDecodeRequired(.sha)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -58,7 +58,6 @@ public indirect enum WebhookPullRequestReviewCommentEditedPullRequestHeadRepoPus
 }
 
 extension WebhookPullRequestReviewCommentEditedPullRequestHeadRepoPushedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -108,10 +107,10 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestLinksCommits: Coda
     }
 }
 
-extension WebhookPullRequestReviewCommentEditedPullRequestLinksCommits {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewCommentEditedPullRequestLinksCommits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -379,7 +378,7 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestHeadRepo: Codable 
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestReviewCommentEditedPullRequestHeadRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestReviewCommentEditedPullRequestHeadRepoPushedAt?,
         releasesUrl: String,
@@ -455,7 +454,7 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestHeadRepo: Codable 
         self.openIssues = openIssues
         self.openIssuesCount = openIssuesCount
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.pushedAt = pushedAt
         self.releasesUrl = releasesUrl

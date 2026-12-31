@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists issue events for a repository, including event details and associated issue information. Use `page` and
     /// `per_page` to paginate the results.
     ///
@@ -22,7 +22,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListEventsForRepo(
+    static func issuesListEventsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension IssuesMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/issues/events"
+                "/issues/events",
             ].joined(),
             config: config,
             query: [
@@ -47,7 +47,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListEventsForRepo",
             options: requestOptions,
-            errors: ["422": ValidationError.self])
+            errors: ["422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

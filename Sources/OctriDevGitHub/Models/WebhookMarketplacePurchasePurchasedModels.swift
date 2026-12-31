@@ -66,18 +66,18 @@ public struct WebhookMarketplacePurchasePurchased: Codable {
     }
 }
 
-extension WebhookMarketplacePurchasePurchased {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMarketplacePurchasePurchased {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.effectiveDate = try container.sdkDecodeRequired(.effectiveDate)
-        self.marketplacePurchase = try container.sdkDecodeRequired(.marketplacePurchase)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.previousMarketplacePurchase = try container.sdkDecodeIfPresent(.previousMarketplacePurchase)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        effectiveDate = try container.sdkDecodeRequired(.effectiveDate)
+        marketplacePurchase = try container.sdkDecodeRequired(.marketplacePurchase)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        previousMarketplacePurchase = try container.sdkDecodeIfPresent(.previousMarketplacePurchase)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 

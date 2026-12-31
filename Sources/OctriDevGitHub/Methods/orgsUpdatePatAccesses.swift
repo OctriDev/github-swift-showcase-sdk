@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Updates the access organization members have to organization resources via fine-grained personal access tokens.
     /// Limited to revoking a token's existing access. Only GitHub Apps can use this endpoint.
     ///
@@ -15,7 +15,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - action: Action to apply to the fine-grained personal access token.
     ///   - patIds: The IDs of the fine-grained personal access tokens.
-    public static func orgsUpdatePatAccesses(
+    static func orgsUpdatePatAccesses(
         config: ClientConfig,
         org: String,
         action: OrgsUpdatePatAccessesRequestBodyAction,
@@ -38,7 +38,7 @@ extension OrgsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data
@@ -52,7 +52,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - patId: The unique identifier of the fine-grained personal access token.
     ///   - action: Action to apply to the fine-grained personal access token.
-    public static func orgsUpdatePatAccess(
+    static func orgsUpdatePatAccess(
         config: ClientConfig,
         org: String,
         patId: Int,
@@ -67,7 +67,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/personal-access-tokens/",
-                sdkPathParameter("pat_id", patId)
+                sdkPathParameter("pat_id", patId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -78,7 +78,7 @@ extension OrgsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data
@@ -100,8 +100,8 @@ struct OrgsUpdatePatAccessesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
-        try keyedContainer.encode(self.patIds, forKey: SdkCodingKey("pat_ids"))
+        try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
+        try keyedContainer.encode(patIds, forKey: SdkCodingKey("pat_ids"))
     }
 }
 
@@ -119,6 +119,6 @@ struct OrgsUpdatePatAccessRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
+        try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
     }
 }

@@ -7,20 +7,24 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesNamespace {
-/// Lists all collaborators for a specific Copilot Space owned by an organization. The authenticated user must have
-/// appropriate permissions to view collaborators. Each collaborator entry specifies which user or team has access to
-/// the space and at what level (reader, writer, or admin). The space owner (organization) is excluded from this list.
-/// **Note:** Team collaborators listed here are teams that are defined in the organization. OAuth app tokens and
-/// personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App
-/// user access tokens must have been granted access to the organization that owns the space. They must also have been
-/// granted access to every repository referenced by resources in the space.
-    public func listCollaboratorsForOrg(
+public extension CopilotSpacesNamespace {
+    /// Lists all collaborators for a specific Copilot Space owned by an organization. The authenticated user must have
+    /// appropriate permissions to view collaborators. Each collaborator entry specifies which user or team has access
+    /// to
+    /// the space and at what level (reader, writer, or admin). The space owner (organization) is excluded from this
+    /// list.
+    /// **Note:** Team collaborators listed here are teams that are defined in the organization. OAuth app tokens and
+    /// personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained tokens and GitHub
+    /// App
+    /// user access tokens must have been granted access to the organization that owns the space. They must also have
+    /// been
+    /// granted access to every repository referenced by resources in the space.
+    func listCollaboratorsForOrg(
         org: String,
         spaceNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpacesListCollaboratorsForOrgResponse {
-        return try await CopilotSpacesMethods.copilotSpacesListCollaboratorsForOrg(
+        try await CopilotSpacesMethods.copilotSpacesListCollaboratorsForOrg(
             config: config,
             org: org,
             spaceNumber: spaceNumber,
@@ -28,13 +32,16 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The authenticated user must
-/// have appropriate permissions to manage collaborators. **Note:** When adding users as collaborators, they must
-/// already be members of the organization. When adding teams as collaborators, they must be defined in the
-/// organization. OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this endpoint.
-/// Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-/// the space. They must also have been granted access to every repository referenced by resources in the space.
-    public func addCollaboratorForOrg(
+    /// Adds a collaborator (user or team) to a specific Copilot Space owned by an organization. The authenticated user
+    /// must
+    /// have appropriate permissions to manage collaborators. **Note:** When adding users as collaborators, they must
+    /// already be members of the organization. When adding teams as collaborators, they must be defined in the
+    /// organization. OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use this
+    /// endpoint.
+    /// Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that
+    /// owns
+    /// the space. They must also have been granted access to every repository referenced by resources in the space.
+    func addCollaboratorForOrg(
         org: String,
         spaceNumber: Int,
         actorType: CopilotSpacesAddCollaboratorForOrgRequestBodyActorType,
@@ -42,7 +49,7 @@ extension CopilotSpacesNamespace {
         role: CopilotSpacesAddCollaboratorForOrgRequestBodyRole,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpaceCollaborator {
-        return try await CopilotSpacesMethods.copilotSpacesAddCollaboratorForOrg(
+        try await CopilotSpacesMethods.copilotSpacesAddCollaboratorForOrg(
             config: config,
             org: org,
             spaceNumber: spaceNumber,
@@ -53,12 +60,12 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Updates the role of a collaborator for a specific Copilot Space owned by an organization. The authenticated user
-/// must have appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic)
-/// need the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have
-/// been granted access to the organization that owns the space. They must also have been granted access to every
-/// repository referenced by resources in the space.
-    public func updateCollaboratorForOrg(
+    /// Updates the role of a collaborator for a specific Copilot Space owned by an organization. The authenticated user
+    /// must have appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic)
+    /// need the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have
+    /// been granted access to the organization that owns the space. They must also have been granted access to every
+    /// repository referenced by resources in the space.
+    func updateCollaboratorForOrg(
         org: String,
         spaceNumber: Int,
         actorType: CopilotSpacesUpdateCollaboratorForOrgActorType,
@@ -66,7 +73,7 @@ extension CopilotSpacesNamespace {
         role: CopilotSpacesUpdateCollaboratorForOrgRequestBodyRole,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpaceCollaborator {
-        return try await CopilotSpacesMethods.copilotSpacesUpdateCollaboratorForOrg(
+        try await CopilotSpacesMethods.copilotSpacesUpdateCollaboratorForOrg(
             config: config,
             org: org,
             spaceNumber: spaceNumber,
@@ -77,20 +84,21 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Removes a collaborator from a specific Copilot Space owned by an organization. The authenticated user must have
-/// appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic) need the
-/// `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted
-/// access to the organization that owns the space. They must also have been granted access to every repository
-/// referenced by resources in the space.
+    /// Removes a collaborator from a specific Copilot Space owned by an organization. The authenticated user must have
+    /// appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic) need the
+    /// `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
+    /// granted
+    /// access to the organization that owns the space. They must also have been granted access to every repository
+    /// referenced by resources in the space.
     @discardableResult
-    public func removeCollaboratorForOrg(
+    func removeCollaboratorForOrg(
         org: String,
         spaceNumber: Int,
         actorType: CopilotSpacesRemoveCollaboratorForOrgActorType,
         actorIdentifier: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotSpacesMethods.copilotSpacesRemoveCollaboratorForOrg(
+        try await CopilotSpacesMethods.copilotSpacesRemoveCollaboratorForOrg(
             config: config,
             org: org,
             spaceNumber: spaceNumber,
@@ -100,17 +108,21 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user must be the owner of
-/// the space or have admin access to the space. Each collaborator entry specifies which user has access to the space
-/// and at what level (reader, writer, or admin). The space owner is excluded from this list. Team collaborators are not
-/// supported for user-owned Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the `user` scope
-/// to use this endpoint.
-    public func listCollaboratorsForUser(
+    /// Lists all collaborators for a specific Copilot Space owned by a user. The authenticated user must be the owner
+    /// of
+    /// the space or have admin access to the space. Each collaborator entry specifies which user has access to the
+    /// space
+    /// and at what level (reader, writer, or admin). The space owner is excluded from this list. Team collaborators are
+    /// not
+    /// supported for user-owned Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the `user`
+    /// scope
+    /// to use this endpoint.
+    func listCollaboratorsForUser(
         username: String,
         spaceNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpacesListCollaboratorsForUserResponse {
-        return try await CopilotSpacesMethods.copilotSpacesListCollaboratorsForUser(
+        try await CopilotSpacesMethods.copilotSpacesListCollaboratorsForUser(
             config: config,
             username: username,
             spaceNumber: spaceNumber,
@@ -118,10 +130,11 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must be the owner of the
-/// space or have admin access to the space. Team collaborators are not supported for user-owned Copilot Spaces. OAuth
-/// app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
-    public func addCollaboratorForUser(
+    /// Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must be the owner of the
+    /// space or have admin access to the space. Team collaborators are not supported for user-owned Copilot Spaces.
+    /// OAuth
+    /// app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+    func addCollaboratorForUser(
         username: String,
         spaceNumber: Int,
         actorType: CopilotSpacesAddCollaboratorForUserRequestBodyActorType,
@@ -129,7 +142,7 @@ extension CopilotSpacesNamespace {
         role: CopilotSpacesAddCollaboratorForUserRequestBodyRole,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpaceCollaborator {
-        return try await CopilotSpacesMethods.copilotSpacesAddCollaboratorForUser(
+        try await CopilotSpacesMethods.copilotSpacesAddCollaboratorForUser(
             config: config,
             username: username,
             spaceNumber: spaceNumber,
@@ -140,10 +153,12 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Updates the role of a collaborator for a specific Copilot Space owned by a user. The authenticated user must be the
-/// owner of the space or have admin access to the space. OAuth app tokens and personal access tokens (classic) need the
-/// `user` scope to use this endpoint.
-    public func updateCollaboratorForUser(
+    /// Updates the role of a collaborator for a specific Copilot Space owned by a user. The authenticated user must be
+    /// the
+    /// owner of the space or have admin access to the space. OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `user` scope to use this endpoint.
+    func updateCollaboratorForUser(
         username: String,
         spaceNumber: Int,
         actorType: CopilotSpacesUpdateCollaboratorForUserActorType,
@@ -151,7 +166,7 @@ extension CopilotSpacesNamespace {
         role: CopilotSpacesUpdateCollaboratorForUserRequestBodyRole,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpaceCollaborator {
-        return try await CopilotSpacesMethods.copilotSpacesUpdateCollaboratorForUser(
+        try await CopilotSpacesMethods.copilotSpacesUpdateCollaboratorForUser(
             config: config,
             username: username,
             spaceNumber: spaceNumber,
@@ -162,18 +177,20 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user must be the owner of
-/// the space or have admin access to the space. OAuth app tokens and personal access tokens (classic) need the `user`
-/// scope to use this endpoint.
+    /// Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user must be the owner
+    /// of
+    /// the space or have admin access to the space. OAuth app tokens and personal access tokens (classic) need the
+    /// `user`
+    /// scope to use this endpoint.
     @discardableResult
-    public func removeCollaboratorForUser(
+    func removeCollaboratorForUser(
         username: String,
         spaceNumber: Int,
         actorType: CopilotSpacesRemoveCollaboratorForUserActorType,
         actorIdentifier: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotSpacesMethods.copilotSpacesRemoveCollaboratorForUser(
+        try await CopilotSpacesMethods.copilotSpacesRemoveCollaboratorForUser(
             config: config,
             username: username,
             spaceNumber: spaceNumber,

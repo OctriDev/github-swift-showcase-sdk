@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// List all items for a specific organization-owned project accessible by the authenticated user.
     ///
     /// - Parameters:
@@ -26,7 +26,7 @@ extension ProjectsMethods {
     ///     pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func projectsListItemsForOrg(
+    static func projectsListItemsForOrg(
         config: ClientConfig,
         projectNumber: Int,
         org: String,
@@ -44,7 +44,7 @@ extension ProjectsMethods {
                 sdkPathParameter("org", org),
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
-                "/items"
+                "/items",
             ].joined(),
             config: config,
             query: [
@@ -57,7 +57,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projectsListItemsForOrg",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

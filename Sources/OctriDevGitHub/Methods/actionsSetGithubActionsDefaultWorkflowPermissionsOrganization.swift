@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in an organization,
     /// and sets if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
     /// permissions of the GITHUB_TOKEN for your organization." OAuth app tokens and personal access tokens (classic)
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     the GITHUB_TOKEN when running workflows.
     ///   - canApprovePullRequestReviews: Whether GitHub Actions can approve pull
     ///     requests. Enabling this can be a security risk.
-    public static func actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
+    static func actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
         config: ClientConfig,
         org: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = nil,
@@ -52,7 +52,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetGithubActionsPermissionsRepository(
+    static func actionsGetGithubActionsPermissionsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -65,7 +65,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions"
+                "/actions/permissions",
             ].joined(),
             config: config,
             decoder: .json,
@@ -83,11 +83,11 @@ struct ActionsSetGithubActionsDefaultWorkflowPermissionsOrganizationRequestBody:
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.defaultWorkflowPermissions,
+            defaultWorkflowPermissions,
             forKey: SdkCodingKey("default_workflow_permissions")
         )
         try keyedContainer.encodeIfPresent(
-            self.canApprovePullRequestReviews,
+            canApprovePullRequestReviews,
             forKey: SdkCodingKey("can_approve_pull_request_reviews")
         )
     }

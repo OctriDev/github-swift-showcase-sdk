@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
-    public struct PullsUpdateOptions: Codable {
+public extension PullsMethods {
+    struct PullsUpdateOptions: Codable {
         public var owner: String
         public var repo: String
         public var pullNumber: Int
@@ -66,7 +66,7 @@ extension PullsMethods {
     ///     the base branch on a pull request to point to another repository.
     ///   - maintainerCanModify: Indicates whether maintainers can modify the pull
     ///     request.
-    public static func pullsUpdate(
+    static func pullsUpdate(
         config: ClientConfig,
         options: PullsUpdateOptions,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,7 @@ extension PullsMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/pulls/",
-                sdkPathParameter("pull_number", options.pullNumber)
+                sdkPathParameter("pull_number", options.pullNumber),
             ].joined(),
             config: config,
             body: requestBody,
@@ -113,18 +113,18 @@ struct PullsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.base, forKey: SdkCodingKey("base"))
-        try keyedContainer.encodeIfPresent(self.maintainerCanModify, forKey: SdkCodingKey("maintainer_can_modify"))
+        try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(base, forKey: SdkCodingKey("base"))
+        try keyedContainer.encodeIfPresent(maintainerCanModify, forKey: SdkCodingKey("maintainer_can_modify"))
     }
 
     init(options: PullsMethods.PullsUpdateOptions) {
-        self.title = options.title
-        self.body = options.body
-        self.state = options.state
-        self.base = options.base
-        self.maintainerCanModify = options.maintainerCanModify
+        title = options.title
+        body = options.body
+        state = options.state
+        base = options.base
+        maintainerCanModify = options.maintainerCanModify
     }
 }

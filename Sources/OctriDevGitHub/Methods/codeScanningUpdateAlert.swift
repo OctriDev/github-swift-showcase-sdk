@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
-    public struct CodeScanningUpdateAlertOptions: Codable {
+public extension CodeScanningMethods {
+    struct CodeScanningUpdateAlertOptions: Codable {
         public var owner: String
         public var repo: String
         public var alertNumber: AlertNumber
@@ -61,7 +61,7 @@ extension CodeScanningMethods {
     ///   - createRequest: If `true`, attempt to create an alert dismissal request.
     ///   - assignees: The list of users to assign to the code scanning alert. An
     ///     empty array unassigns all previous assignees from the alert.
-    public static func codeScanningUpdateAlert(
+    static func codeScanningUpdateAlert(
         config: ClientConfig,
         options: CodeScanningUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
@@ -80,7 +80,7 @@ extension CodeScanningMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/code-scanning/alerts/",
-                sdkPathParameter("alert_number", options.alertNumber)
+                sdkPathParameter("alert_number", options.alertNumber),
             ].joined(),
             config: config,
             body: requestBody,
@@ -91,7 +91,7 @@ extension CodeScanningMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -111,19 +111,19 @@ extension CodeScanningMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-            try keyedContainer.encodeIfPresent(self.dismissedReason, forKey: SdkCodingKey("dismissed_reason"))
-            try keyedContainer.encodeIfPresent(self.dismissedComment, forKey: SdkCodingKey("dismissed_comment"))
-            try keyedContainer.encodeIfPresent(self.createRequest, forKey: SdkCodingKey("create_request"))
-            try keyedContainer.encodeIfPresent(self.assignees, forKey: SdkCodingKey("assignees"))
+            try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(dismissedReason, forKey: SdkCodingKey("dismissed_reason"))
+            try keyedContainer.encodeIfPresent(dismissedComment, forKey: SdkCodingKey("dismissed_comment"))
+            try keyedContainer.encodeIfPresent(createRequest, forKey: SdkCodingKey("create_request"))
+            try keyedContainer.encodeIfPresent(assignees, forKey: SdkCodingKey("assignees"))
         }
 
         init(options: CodeScanningUpdateAlertOptions) {
-            self.state = options.state
-            self.dismissedReason = options.dismissedReason
-            self.dismissedComment = options.dismissedComment
-            self.createRequest = options.createRequest
-            self.assignees = options.assignees
+            state = options.state
+            dismissedReason = options.dismissedReason
+            dismissedComment = options.dismissedComment
+            createRequest = options.createRequest
+            assignees = options.assignees
         }
     }
 }

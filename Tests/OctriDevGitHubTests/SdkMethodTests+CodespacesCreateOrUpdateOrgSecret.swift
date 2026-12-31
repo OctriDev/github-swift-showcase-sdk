@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesCreateOrUpdateOrgSecret")
         let actual = try await client.codespaces.createOrUpdateOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    visibility: example.argument("visibility"),
-                    encryptedValue: "c2VjcmV0",
-                    keyId: "012345678912345678",
-                    selectedRepositoryIds: [1296269, 1296280]
-                )
+            org: "org",
+            secretName: "Example Name",
+            visibility: example.argument("visibility"),
+            encryptedValue: "c2VjcmV0",
+            keyId: "012345678912345678",
+            selectedRepositoryIds: [1_296_269, 1_296_280]
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codespacesCreateOrUpdateOrgSecret", "404")
         await example.expectError(404) {
-        try await client.codespaces.createOrUpdateOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    visibility: example.argument("visibility"),
-                    encryptedValue: "c2VjcmV0",
-                    keyId: "012345678912345678",
-                    selectedRepositoryIds: [1296269, 1296280]
-                )
+            try await client.codespaces.createOrUpdateOrgSecret(
+                org: "org",
+                secretName: "Example Name",
+                visibility: example.argument("visibility"),
+                encryptedValue: "c2VjcmV0",
+                keyId: "012345678912345678",
+                selectedRepositoryIds: [1_296_269, 1_296_280]
+            )
         }
     }
 }

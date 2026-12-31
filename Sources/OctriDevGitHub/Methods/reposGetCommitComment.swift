@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets a specified commit comment. This endpoint supports the following custom media types. For more information,
     /// see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body.
     /// Response will include `body`. This is the default if you do not pass any specific media type. -
@@ -23,7 +23,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
-    public static func reposGetCommitComment(
+    static func reposGetCommitComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -65,7 +65,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
     ///   - body: The contents of the comment
-    public static func reposUpdateCommitComment(
+    static func reposUpdateCommitComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -83,7 +83,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -101,6 +101,6 @@ struct ReposUpdateCommitCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
     }
 }

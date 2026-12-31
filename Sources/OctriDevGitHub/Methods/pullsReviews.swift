@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This
     /// endpoint supports the following custom media types. For more information, see "Media types." -
     /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
@@ -28,7 +28,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListReviews(
+    static func pullsListReviews(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,13 +46,14 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/reviews"
+                "/reviews",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "pullsListReviews", options: requestOptions)
+            ], decoder: .json, operationId: "pullsListReviews", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

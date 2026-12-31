@@ -44,14 +44,14 @@ public struct WebhookPingHookConfig: Codable {
     }
 }
 
-extension WebhookPingHookConfig {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPingHookConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.insecureSsl = try container.sdkDecodeIfPresent(.insecureSsl)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        insecureSsl = try container.sdkDecodeIfPresent(.insecureSsl)
+        secret = try container.sdkDecodeIfPresent(.secret)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", sdkWireString(value))
         }
     }
@@ -100,15 +100,15 @@ public struct WebhookPing: Codable {
     }
 }
 
-extension WebhookPing {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hook = try container.sdkDecodeIfPresent(.hook)
-        self.hookId = try container.sdkDecodeIfPresent(.hookId)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
-        self.zen = try container.sdkDecodeIfPresent(.zen)
+        hook = try container.sdkDecodeIfPresent(.hook)
+        hookId = try container.sdkDecodeIfPresent(.hookId)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sender = try container.sdkDecodeIfPresent(.sender)
+        zen = try container.sdkDecodeIfPresent(.zen)
     }
 }
 
@@ -192,8 +192,8 @@ public struct WebhookPingHook: Codable {
         self.pingUrl = pingUrl
         self.testUrl = testUrl
         self.url = url
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.deliveriesUrl {
             try sdkValidateUri("deliveries_url", value)
         }
@@ -209,35 +209,35 @@ public struct WebhookPingHook: Codable {
     }
 }
 
-extension WebhookPingHook {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPingHook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.deliveriesUrl = try container.sdkDecodeIfPresent(.deliveriesUrl)
-        self.lastResponse = try container.sdkDecodeIfPresent(.lastResponse)
-        self.pingUrl = try container.sdkDecodeIfPresent(.pingUrl)
-        self.testUrl = try container.sdkDecodeIfPresent(.testUrl)
-        self.url = try container.sdkDecodeIfPresent(.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.deliveriesUrl {
+        active = try container.sdkDecodeRequired(.active)
+        config = try container.sdkDecodeRequired(.config)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        events = try container.sdkDecodeRequired(.events)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        appId = try container.sdkDecodeIfPresent(.appId)
+        deliveriesUrl = try container.sdkDecodeIfPresent(.deliveriesUrl)
+        lastResponse = try container.sdkDecodeIfPresent(.lastResponse)
+        pingUrl = try container.sdkDecodeIfPresent(.pingUrl)
+        testUrl = try container.sdkDecodeIfPresent(.testUrl)
+        url = try container.sdkDecodeIfPresent(.url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = deliveriesUrl {
             try sdkValidateUri("deliveries_url", value)
         }
-        if let value = self.pingUrl {
+        if let value = pingUrl {
             try sdkValidateUri("ping_url", value)
         }
-        if let value = self.testUrl {
+        if let value = testUrl {
             try sdkValidateUri("test_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }

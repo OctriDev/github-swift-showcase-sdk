@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesDismissSuggestion")
         let actual = try await client.issues.dismissSuggestion(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    suggestionId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            suggestionId: 1
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("issuesDismissSuggestion", "403")
         await example.expectError(403) {
-        try await client.issues.dismissSuggestion(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    suggestionId: 1
-                )
+            try await client.issues.dismissSuggestion(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                suggestionId: 1
+            )
         }
     }
 }

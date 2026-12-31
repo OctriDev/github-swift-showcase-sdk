@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// If you would like to watch a repository, set `subscribed` to `true`. If you would like to ignore notifications
     /// made within a repository, set `ignored` to `true`. If you would like to stop watching a repository, delete the
     /// repository's subscription completely.
@@ -21,7 +21,7 @@ extension ActivityMethods {
     ///     repository.
     ///   - ignored: Determines if all notifications should be blocked from this
     ///     repository.
-    public static func activitySetRepoSubscription(
+    static func activitySetRepoSubscription(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/subscription"
+                "/subscription",
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityDeleteRepoSubscription(
+    static func activityDeleteRepoSubscription(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -70,7 +70,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/subscription"
+                "/subscription",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -87,7 +87,7 @@ struct ActivitySetRepoSubscriptionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.subscribed, forKey: SdkCodingKey("subscribed"))
-        try keyedContainer.encodeIfPresent(self.ignored, forKey: SdkCodingKey("ignored"))
+        try keyedContainer.encodeIfPresent(subscribed, forKey: SdkCodingKey("subscribed"))
+        try keyedContainer.encodeIfPresent(ignored, forKey: SdkCodingKey("ignored"))
     }
 }

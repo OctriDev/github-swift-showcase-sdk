@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
-    public struct SecretScanningListAlertsForRepoOptions: Codable {
+public extension SecretScanningMethods {
+    struct SecretScanningListAlertsForRepoOptions: Codable {
         public var owner: String
         public var repo: String
         public var state: SecretScanningListAlertsForOrgState?
@@ -156,7 +156,7 @@ extension SecretScanningMethods {
     ///     hex-encoded SHA-256 hash of the email address to match (for example, the
     ///     SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
     ///     metadata value whose SHA-256 hash equals this parameter are returned.
-    public static func secretScanningListAlertsForRepo(
+    static func secretScanningListAlertsForRepo(
         config: ClientConfig,
         options: SecretScanningListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -168,7 +168,7 @@ extension SecretScanningMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/secret-scanning/alerts"
+                "/secret-scanning/alerts",
             ].joined(),
             config: config,
             query: [
@@ -196,7 +196,8 @@ extension SecretScanningMethods {
             decoder: .json,
             operationId: "secretScanningListAlertsForRepo",
             options: requestOptions,
-            errors: ["503": ServiceUnavailable.self])
+            errors: ["503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

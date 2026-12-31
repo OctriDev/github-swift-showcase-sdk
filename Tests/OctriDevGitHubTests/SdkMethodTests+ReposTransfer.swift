@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposTransfer")
         let actual = try await client.repos.transfer(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    newOwner: "github",
-                    newName: "octorepo",
-                    teamIds: [12, 345]
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            newOwner: "github",
+            newName: "octorepo",
+            teamIds: [12, 345]
+        )
         try example.expect(actual)
     }
 }

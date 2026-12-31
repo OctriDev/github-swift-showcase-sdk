@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and personal access
     /// tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -15,7 +15,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsAddSelfHostedRunnerToGroupForOrg(
+    static func actionsAddSelfHostedRunnerToGroupForOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -30,7 +30,7 @@ extension ActionsMethods {
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
                 "/runners/",
-                sdkPathParameter("runner_id", runnerId)
+                sdkPathParameter("runner_id", runnerId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -48,7 +48,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsRemoveSelfHostedRunnerFromGroupForOrg(
+    static func actionsRemoveSelfHostedRunnerFromGroupForOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -63,7 +63,7 @@ extension ActionsMethods {
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
                 "/runners/",
-                sdkPathParameter("runner_id", runnerId)
+                sdkPathParameter("runner_id", runnerId),
             ].joined(),
             config: config,
             decoder: .empty,

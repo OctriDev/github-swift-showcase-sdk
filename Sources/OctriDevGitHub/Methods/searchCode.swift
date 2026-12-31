@@ -9,7 +9,7 @@ import Foundation
 
 public enum SearchMethods {}
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Searches for query terms inside of a file. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for code, you can
     /// get text match metadata for the file **content** and file **path** fields when you pass the `text-match` media
@@ -42,7 +42,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchCode(
+    static func searchCode(
         config: ClientConfig,
         q: String,
         sort: SearchCodeSort? = nil,
@@ -65,7 +65,8 @@ extension SearchMethods {
             decoder: .json,
             operationId: "searchCode",
             options: requestOptions,
-            errors: ["403": BasicError.self, "422": ValidationError.self, "503": ServiceUnavailable.self])
+            errors: ["403": BasicError.self, "422": ValidationError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.data
     }
 }

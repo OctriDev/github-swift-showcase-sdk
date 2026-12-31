@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist; a 204 response
     /// indicates that it is starred.
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsCheckIsStarred(
+    static func gistsCheckIsStarred(
         config: ClientConfig,
         gistId: String,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension GistsMethods {
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsStar(
+    static func gistsStar(
         config: ClientConfig,
         gistId: String,
         requestOptions: RequestOptions? = nil
@@ -57,7 +57,7 @@ extension GistsMethods {
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsUnstar(
+    static func gistsUnstar(
         config: ClientConfig,
         gistId: String,
         requestOptions: RequestOptions? = nil

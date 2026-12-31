@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsGetWebhook")
         let actual = try await client.orgs.getWebhook(
-                    org: "org",
-                    hookId: 1
-                )
+            org: "org",
+            hookId: 1
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsGetWebhook", "404")
         await example.expectError(404) {
-        try await client.orgs.getWebhook(
-                    org: "org",
-                    hookId: 1
-                )
+            try await client.orgs.getWebhook(
+                org: "org",
+                hookId: 1
+            )
         }
     }
 }

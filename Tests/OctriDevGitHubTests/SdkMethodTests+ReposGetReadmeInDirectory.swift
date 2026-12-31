@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetReadmeInDirectory")
         let actual = try await client.repos.getReadmeInDirectory(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    dir: "dir",
-                    ref: "ref"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            dir: "dir",
+            ref: "ref"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetReadmeInDirectory", "404")
         await example.expectError(404) {
-        try await client.repos.getReadmeInDirectory(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    dir: "dir",
-                    ref: "ref"
-                )
+            try await client.repos.getReadmeInDirectory(
+                owner: "octocat",
+                repo: "Hello-World",
+                dir: "dir",
+                ref: "ref"
+            )
         }
     }
 }

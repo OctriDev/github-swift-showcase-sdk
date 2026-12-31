@@ -13,23 +13,29 @@ public class AgentAutomationsNamespace {
         self.config = config
     }
 
-/// Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can read.
-/// This includes both user-owned and repository-owned automations created by the caller but excludes repository-owned
-/// automations created by someone else even if the caller has write access to the repository. Use the repository-scoped
-/// list operation for those automations. The `owner_type` filter only narrows this creator-scoped collection.
-/// **Fine-grained access tokens for "List automations for user"** This endpoint works with the following fine-grained
-/// token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained token must have
-/// one of the following permission sets for each repository accessed by this request: * "Agent tasks" repository
-/// permissions (read) * "Contents" repository permissions (read) The required permission set depends on each
-/// repository's Automation permission configuration. GitHub App installation access tokens are not supported for this
-/// endpoint.
+    /// Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can
+    /// read.
+    /// This includes both user-owned and repository-owned automations created by the caller but excludes
+    /// repository-owned
+    /// automations created by someone else even if the caller has write access to the repository. Use the
+    /// repository-scoped
+    /// list operation for those automations. The `owner_type` filter only narrows this creator-scoped collection.
+    /// **Fine-grained access tokens for "List automations for user"** This endpoint works with the following
+    /// fine-grained
+    /// token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained token must
+    /// have
+    /// one of the following permission sets for each repository accessed by this request: * "Agent tasks" repository
+    /// permissions (read) * "Contents" repository permissions (read) The required permission set depends on each
+    /// repository's Automation permission configuration. GitHub App installation access tokens are not supported for
+    /// this
+    /// endpoint.
     public func listAutomations(
         page: Int? = nil,
         perPage: Int? = nil,
         ownerType: AgentAutomationsListAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AgentAutomationsListAutomationsResponseItem] {
-        return try await AgentAutomationsMethods.agentAutomationsListAutomations(
+        try await AgentAutomationsMethods.agentAutomationsListAutomations(
             config: config,
             page: page,
             perPage: perPage,
@@ -38,63 +44,73 @@ public class AgentAutomationsNamespace {
         )
     }
 
-/// Returns the tools available to the authenticated caller for use when creating or updating an automation.
-/// **Fine-grained access tokens for "List available automation tools"** This endpoint works with the following
-/// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens This endpoint does
-/// not require repository permissions. GitHub App installation access tokens are not supported for this endpoint.
+    /// Returns the tools available to the authenticated caller for use when creating or updating an automation.
+    /// **Fine-grained access tokens for "List available automation tools"** This endpoint works with the following
+    /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens This endpoint
+    /// does
+    /// not require repository permissions. GitHub App installation access tokens are not supported for this endpoint.
     public func listAvailableAutomationTools(requestOptions: RequestOptions? = nil) async throws -> [
         AgentAutomationsListAvailableAutomationToolsResponseItem
     ] {
-        return try await AgentAutomationsMethods.agentAutomationsListAvailableAutomationTools(
+        try await AgentAutomationsMethods.agentAutomationsListAvailableAutomationTools(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Returns the triggers available to the authenticated caller, including machine-readable schemas for their
-/// configurable fields. **Fine-grained access tokens for "List available automation triggers"** This endpoint works
-/// with the following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens
-/// This endpoint does not require repository permissions. GitHub App installation access tokens are not supported for
-/// this endpoint.
+    /// Returns the triggers available to the authenticated caller, including machine-readable schemas for their
+    /// configurable fields. **Fine-grained access tokens for "List available automation triggers"** This endpoint works
+    /// with the following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access
+    /// tokens
+    /// This endpoint does not require repository permissions. GitHub App installation access tokens are not supported
+    /// for
+    /// this endpoint.
     public func listAvailableAutomationTriggers(requestOptions: RequestOptions? = nil) async throws -> [
         AgentAutomationsListAvailableAutomationTriggersResponseItem
     ] {
-        return try await AgentAutomationsMethods.agentAutomationsListAvailableAutomationTriggers(
+        try await AgentAutomationsMethods.agentAutomationsListAvailableAutomationTriggers(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Returns an automation by ID without requiring repository context when its `created_by` user is the authenticated
-/// caller and the caller can read its repository. This includes both user-owned and repository-owned automations
-/// created by the caller but excludes repository-owned automations created by someone else even if the caller has write
-/// access to the repository. Use the repository-scoped get operation for those automations. The response includes
-/// repository identity so clients can link back to the repository. **Fine-grained access tokens for "Get an automation
-/// by ID"** This endpoint works with the following fine-grained token types: * GitHub App user access tokens *
-/// Fine-grained personal access tokens The fine-grained token must have one of the following permission sets for each
-/// repository accessed by this request: * "Agent tasks" repository permissions (read) * "Contents" repository
-/// permissions (read) The required permission set depends on each repository's Automation permission configuration.
-/// GitHub App installation access tokens are not supported for this endpoint.
+    /// Returns an automation by ID without requiring repository context when its `created_by` user is the authenticated
+    /// caller and the caller can read its repository. This includes both user-owned and repository-owned automations
+    /// created by the caller but excludes repository-owned automations created by someone else even if the caller has
+    /// write
+    /// access to the repository. Use the repository-scoped get operation for those automations. The response includes
+    /// repository identity so clients can link back to the repository. **Fine-grained access tokens for "Get an
+    /// automation
+    /// by ID"** This endpoint works with the following fine-grained token types: * GitHub App user access tokens *
+    /// Fine-grained personal access tokens The fine-grained token must have one of the following permission sets for
+    /// each
+    /// repository accessed by this request: * "Agent tasks" repository permissions (read) * "Contents" repository
+    /// permissions (read) The required permission set depends on each repository's Automation permission configuration.
+    /// GitHub App installation access tokens are not supported for this endpoint.
     public func getAutomation(
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsGetAutomationResponse {
-        return try await AgentAutomationsMethods.agentAutomationsGetAutomation(
+        try await AgentAutomationsMethods.agentAutomationsGetAutomation(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
         )
     }
 
-/// Returns a list of tasks triggered by the specified automation. User-owned automation history is available only to
-/// its creator, while repository-owned automation history is available to anyone with read access to the repository.
-/// Deleted and unlisted tasks are excluded. Tasks produced by private-session agents are excluded unless the caller
-/// created the task, is a task collaborator, or the task is shared. **Fine-grained access tokens for "List tasks for an
-/// automation"** This endpoint works with the following fine-grained token types: * GitHub App user access tokens *
-/// Fine-grained personal access tokens The fine-grained token must have one of the following permission sets for each
-/// repository accessed by this request: * "Agent tasks" repository permissions (read) * "Contents" repository
-/// permissions (read) The required permission set depends on each repository's Automation permission configuration.
-/// GitHub App installation access tokens are not supported for this endpoint.
+    /// Returns a list of tasks triggered by the specified automation. User-owned automation history is available only
+    /// to
+    /// its creator, while repository-owned automation history is available to anyone with read access to the
+    /// repository.
+    /// Deleted and unlisted tasks are excluded. Tasks produced by private-session agents are excluded unless the caller
+    /// created the task, is a task collaborator, or the task is shared. **Fine-grained access tokens for "List tasks
+    /// for an
+    /// automation"** This endpoint works with the following fine-grained token types: * GitHub App user access tokens *
+    /// Fine-grained personal access tokens The fine-grained token must have one of the following permission sets for
+    /// each
+    /// repository accessed by this request: * "Agent tasks" repository permissions (read) * "Contents" repository
+    /// permissions (read) The required permission set depends on each repository's Automation permission configuration.
+    /// GitHub App installation access tokens are not supported for this endpoint.
     public func listAutomationTasks(
         automationId: String,
         perPage: Int? = nil,
@@ -105,7 +121,7 @@ public class AgentAutomationsNamespace {
         isArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsListAutomationTasksResponse {
-        return try await AgentAutomationsMethods.agentAutomationsListAutomationTasks(
+        try await AgentAutomationsMethods.agentAutomationsListAutomationTasks(
             config: config,
             automationId: automationId,
             perPage: perPage,
@@ -118,16 +134,22 @@ public class AgentAutomationsNamespace {
         )
     }
 
-/// Returns a paginated list of the authenticated user's automations for a repository, together with every
-/// repository-owned automation in it. `total_count` is the number of caller-visible automations matching the supplied
-/// filters across all pages. Repository-owned automations are visible to anyone with read access to the repository, so
-/// the results are not limited to automations the caller created. Use the `owner_type` field on each automation to tell
-/// the two apart. **Fine-grained access tokens for "List automations for a repository"** This endpoint works with the
-/// following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The
-/// fine-grained token must have one of the following permission sets for each repository accessed by this request: *
-/// "Agent tasks" repository permissions (read) * "Contents" repository permissions (read) The required permission set
-/// depends on each repository's Automation permission configuration. GitHub App installation access tokens are not
-/// supported for this endpoint.
+    /// Returns a paginated list of the authenticated user's automations for a repository, together with every
+    /// repository-owned automation in it. `total_count` is the number of caller-visible automations matching the
+    /// supplied
+    /// filters across all pages. Repository-owned automations are visible to anyone with read access to the repository,
+    /// so
+    /// the results are not limited to automations the caller created. Use the `owner_type` field on each automation to
+    /// tell
+    /// the two apart. **Fine-grained access tokens for "List automations for a repository"** This endpoint works with
+    /// the
+    /// following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The
+    /// fine-grained token must have one of the following permission sets for each repository accessed by this request:
+    /// *
+    /// "Agent tasks" repository permissions (read) * "Contents" repository permissions (read) The required permission
+    /// set
+    /// depends on each repository's Automation permission configuration. GitHub App installation access tokens are not
+    /// supported for this endpoint.
     public func listRepoAutomations(
         owner: String,
         repo: String,
@@ -136,7 +158,7 @@ public class AgentAutomationsNamespace {
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsListRepoAutomationsResponse {
-        return try await AgentAutomationsMethods.agentAutomationsListRepoAutomations(
+        try await AgentAutomationsMethods.agentAutomationsListRepoAutomations(
             config: config,
             owner: owner,
             repo: repo,
@@ -147,40 +169,49 @@ public class AgentAutomationsNamespace {
         )
     }
 
-/// Creates a new automation in a repository. User-owned automations remain private to their creator. Repository-owned
-/// automations are visible to anyone with read access to the repository and manageable by anyone with write access to
-/// the repository. **Fine-grained access tokens for "Create an automation for a repository"** This endpoint works with
-/// the following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The
-/// fine-grained token must have one of the following permission sets for each repository accessed by this request: *
-/// "Agent tasks" repository permissions (read and write) * "Contents" repository permissions (read and write) The
-/// required permission set depends on each repository's Automation permission configuration. GitHub App installation
-/// access tokens are not supported for this endpoint.
+    /// Creates a new automation in a repository. User-owned automations remain private to their creator.
+    /// Repository-owned
+    /// automations are visible to anyone with read access to the repository and manageable by anyone with write access
+    /// to
+    /// the repository. **Fine-grained access tokens for "Create an automation for a repository"** This endpoint works
+    /// with
+    /// the following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens
+    /// The
+    /// fine-grained token must have one of the following permission sets for each repository accessed by this request:
+    /// *
+    /// "Agent tasks" repository permissions (read and write) * "Contents" repository permissions (read and write) The
+    /// required permission set depends on each repository's Automation permission configuration. GitHub App
+    /// installation
+    /// access tokens are not supported for this endpoint.
     public func createRepoAutomation(
         options: AgentAutomationsMethods.AgentAutomationsCreateRepoAutomationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsCreateRepoAutomationResponse {
-        return try await AgentAutomationsMethods.agentAutomationsCreateRepoAutomation(
+        try await AgentAutomationsMethods.agentAutomationsCreateRepoAutomation(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Returns an automation by ID in a repository. User-owned automations are visible only to their creator.
-/// Repository-owned automations are visible to anyone with read access to the repository. The `created_by` field
-/// identifies the creator and is distinct from the automation's `owner_type`. **Fine-grained access tokens for "Get an
-/// automation for a repository"** This endpoint works with the following fine-grained token types: * GitHub App user
-/// access tokens * Fine-grained personal access tokens The fine-grained token must have one of the following permission
-/// sets for each repository accessed by this request: * "Agent tasks" repository permissions (read) * "Contents"
-/// repository permissions (read) The required permission set depends on each repository's Automation permission
-/// configuration. GitHub App installation access tokens are not supported for this endpoint.
+    /// Returns an automation by ID in a repository. User-owned automations are visible only to their creator.
+    /// Repository-owned automations are visible to anyone with read access to the repository. The `created_by` field
+    /// identifies the creator and is distinct from the automation's `owner_type`. **Fine-grained access tokens for "Get
+    /// an
+    /// automation for a repository"** This endpoint works with the following fine-grained token types: * GitHub App
+    /// user
+    /// access tokens * Fine-grained personal access tokens The fine-grained token must have one of the following
+    /// permission
+    /// sets for each repository accessed by this request: * "Agent tasks" repository permissions (read) * "Contents"
+    /// repository permissions (read) The required permission set depends on each repository's Automation permission
+    /// configuration. GitHub App installation access tokens are not supported for this endpoint.
     public func getRepoAutomation(
         owner: String,
         repo: String,
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsGetRepoAutomationResponse {
-        return try await AgentAutomationsMethods.agentAutomationsGetRepoAutomation(
+        try await AgentAutomationsMethods.agentAutomationsGetRepoAutomation(
             config: config,
             owner: owner,
             repo: repo,
@@ -190,39 +221,43 @@ public class AgentAutomationsNamespace {
     }
 }
 
-extension AgentAutomationsNamespace {
-/// Edits specified fields on an existing automation in a repository. Omitted fields are left unchanged. The
-/// automation's `owner_type` is immutable and cannot be changed by this operation. **Fine-grained access tokens for
-/// "Edit an automation for a repository"** This endpoint works with the following fine-grained token types: * GitHub
-/// App user access tokens * Fine-grained personal access tokens The fine-grained token must have one of the following
-/// permission sets for each repository accessed by this request: * "Agent tasks" repository permissions (read and
-/// write) * "Contents" repository permissions (read and write) The required permission set depends on each repository's
-/// Automation permission configuration. GitHub App installation access tokens are not supported for this endpoint.
-    public func editRepoAutomation(
+public extension AgentAutomationsNamespace {
+    /// Edits specified fields on an existing automation in a repository. Omitted fields are left unchanged. The
+    /// automation's `owner_type` is immutable and cannot be changed by this operation. **Fine-grained access tokens for
+    /// "Edit an automation for a repository"** This endpoint works with the following fine-grained token types: *
+    /// GitHub
+    /// App user access tokens * Fine-grained personal access tokens The fine-grained token must have one of the
+    /// following
+    /// permission sets for each repository accessed by this request: * "Agent tasks" repository permissions (read and
+    /// write) * "Contents" repository permissions (read and write) The required permission set depends on each
+    /// repository's
+    /// Automation permission configuration. GitHub App installation access tokens are not supported for this endpoint.
+    func editRepoAutomation(
         options: AgentAutomationsMethods.AgentAutomationsEditRepoAutomationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsEditRepoAutomationResponse {
-        return try await AgentAutomationsMethods.agentAutomationsEditRepoAutomation(
+        try await AgentAutomationsMethods.agentAutomationsEditRepoAutomation(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation for a repository"**
-/// This endpoint works with the following fine-grained token types: * GitHub App user access tokens * Fine-grained
-/// personal access tokens The fine-grained token must have one of the following permission sets for each repository
-/// accessed by this request: * "Agent tasks" repository permissions (read and write) * "Contents" repository
-/// permissions (read and write) The required permission set depends on each repository's Automation permission
-/// configuration. GitHub App installation access tokens are not supported for this endpoint.
+    /// Deletes an automation in a repository. **Fine-grained access tokens for "Delete an automation for a
+    /// repository"**
+    /// This endpoint works with the following fine-grained token types: * GitHub App user access tokens * Fine-grained
+    /// personal access tokens The fine-grained token must have one of the following permission sets for each repository
+    /// accessed by this request: * "Agent tasks" repository permissions (read and write) * "Contents" repository
+    /// permissions (read and write) The required permission set depends on each repository's Automation permission
+    /// configuration. GitHub App installation access tokens are not supported for this endpoint.
     @discardableResult
-    public func deleteRepoAutomation(
+    func deleteRepoAutomation(
         owner: String,
         repo: String,
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentAutomationsMethods.agentAutomationsDeleteRepoAutomation(
+        try await AgentAutomationsMethods.agentAutomationsDeleteRepoAutomation(
             config: config,
             owner: owner,
             repo: repo,

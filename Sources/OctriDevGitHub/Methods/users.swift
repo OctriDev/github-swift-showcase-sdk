@@ -9,7 +9,7 @@ import Foundation
 
 public enum UsersMethods {}
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
     /// organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the Link header to
     /// get the URL for the next page of users.
@@ -18,7 +18,7 @@ extension UsersMethods {
     ///   - since: A user ID. Only return users with an ID greater than this ID.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func usersList(
+    static func usersList(
         config: ClientConfig,
         since: Int? = nil,
         perPage: Int? = nil,
@@ -49,7 +49,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersGetByUsername(
+    static func usersGetByUsername(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil

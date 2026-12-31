@@ -11,7 +11,6 @@ public indirect enum ActionsGetWorkflowWorkflowId {
 }
 
 extension ActionsGetWorkflowWorkflowId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -73,11 +72,11 @@ public struct ActionsGetDefaultWorkflowPermissions: Codable, SdkResource {
     }
 }
 
-extension ActionsGetDefaultWorkflowPermissions {
-    public init(from decoder: Decoder) throws {
+public extension ActionsGetDefaultWorkflowPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultWorkflowPermissions = try container.sdkDecodeRequired(.defaultWorkflowPermissions)
-        self.canApprovePullRequestReviews = try container.sdkDecodeRequired(.canApprovePullRequestReviews)
+        defaultWorkflowPermissions = try container.sdkDecodeRequired(.defaultWorkflowPermissions)
+        canApprovePullRequestReviews = try container.sdkDecodeRequired(.canApprovePullRequestReviews)
     }
 }
 

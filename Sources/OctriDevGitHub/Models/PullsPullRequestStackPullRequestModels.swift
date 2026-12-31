@@ -70,29 +70,29 @@ public struct PullRequestStackPullRequest: Codable {
         if let value = self.mergedAt {
             try sdkValidateDateTime("merged_at", sdkWireString(value))
         }
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
     }
 }
 
-extension PullRequestStackPullRequest {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStackPullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.head = try container.sdkDecodeRequired(.head)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
-        self.draft = try container.sdkDecodeRequired(.draft)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        if let value = self.mergedAt {
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        url = try container.sdkDecodeRequired(.url)
+        head = try container.sdkDecodeRequired(.head)
+        base = try container.sdkDecodeRequired(.base)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        title = try container.sdkDecodeRequired(.title)
+        state = try container.sdkDecodeRequired(.state)
+        mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
+        draft = try container.sdkDecodeRequired(.draft)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        user = try container.sdkDecodeIfPresent(.user)
+        if let value = mergedAt {
             try sdkValidateDateTime("merged_at", sdkWireString(value))
         }
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("html_url", htmlUrl)
     }
 }
 
@@ -179,33 +179,33 @@ public struct PullRequestReview: Codable, SdkResource {
         self.submittedAt = submittedAt
         self.bodyHtml = bodyHtml
         self.bodyText = bodyText
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("pull_request_url", self.pullRequestUrl)
         if let value = self.submittedAt {
             try sdkValidateDateTime("submitted_at", sdkWireString(value))
         }
     }
 }
 
-extension PullRequestReview {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-        self.submittedAt = try container.sdkDecodeIfPresent(.submittedAt)
-        self.bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
-        self.bodyText = try container.sdkDecodeIfPresent(.bodyText)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
-        if let value = self.submittedAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        user = try container.sdkDecodeIfPresent(.user)
+        body = try container.sdkDecodeRequired(.body)
+        state = try container.sdkDecodeRequired(.state)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
+        links = try container.sdkDecodeRequired(.links)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        submittedAt = try container.sdkDecodeIfPresent(.submittedAt)
+        bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
+        bodyText = try container.sdkDecodeIfPresent(.bodyText)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("pull_request_url", pullRequestUrl)
+        if let value = submittedAt {
             try sdkValidateDateTime("submitted_at", sdkWireString(value))
         }
     }
@@ -225,10 +225,10 @@ public struct PullRequestReviewLinksHtml: Codable {
     }
 }
 
-extension PullRequestReviewLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -246,10 +246,10 @@ public struct PullRequestMergeAsyncResultDetailsWithOnlyMessage: Codable {
     }
 }
 
-extension PullRequestMergeAsyncResultDetailsWithOnlyMessage {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestMergeAsyncResultDetailsWithOnlyMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 

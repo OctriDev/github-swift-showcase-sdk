@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Deletes a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
     ///   - branchPolicyId: The unique identifier of the branch policy.
-    public static func reposDeleteDeploymentBranchPolicy(
+    static func reposDeleteDeploymentBranchPolicy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension ReposMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/deployment-branch-policies/",
-                sdkPathParameter("branch_policy_id", branchPolicyId)
+                sdkPathParameter("branch_policy_id", branchPolicyId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -61,7 +61,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - owner: The account owner of the repository. The name is not case
     ///     sensitive.
-    public static func reposGetAllDeploymentProtectionRules(
+    static func reposGetAllDeploymentProtectionRules(
         config: ClientConfig,
         environmentName: String,
         repo: String,
@@ -77,7 +77,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
-                "/deployment_protection_rules"
+                "/deployment_protection_rules",
             ].joined(),
             config: config,
             decoder: .json,

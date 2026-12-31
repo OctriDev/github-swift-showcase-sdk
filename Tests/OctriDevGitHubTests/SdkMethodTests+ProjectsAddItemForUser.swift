@@ -10,15 +10,15 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projectsAddItemForUser")
         await example.expectRefusal {
-        try await client.projects.addItemForUser(
-                    username: "Example Name",
-                    projectNumber: 1,
-                    type: example.argument("type"),
-                    id: 3,
-                    owner: example.argument("owner"),
-                    repo: example.argument("owner"),
-                    number: example.argument("owner")
-                )
+            try await client.projects.addItemForUser(
+                username: "Example Name",
+                projectNumber: 1,
+                type: example.argument("type"),
+                id: 3,
+                owner: example.argument("owner"),
+                repo: example.argument("owner"),
+                number: example.argument("owner")
+            )
         }
     }
 
@@ -26,15 +26,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projectsAddItemForUser", "401")
         await example.expectError(401) {
-        try await client.projects.addItemForUser(
-                    username: "Example Name",
-                    projectNumber: 1,
-                    type: example.argument("type"),
-                    id: 3,
-                    owner: example.argument("owner"),
-                    repo: example.argument("owner"),
-                    number: example.argument("owner")
-                )
+            try await client.projects.addItemForUser(
+                username: "Example Name",
+                projectNumber: 1,
+                type: example.argument("type"),
+                id: 3,
+                owner: example.argument("owner"),
+                repo: example.argument("owner"),
+                number: example.argument("owner")
+            )
         }
     }
 }

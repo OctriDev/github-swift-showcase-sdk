@@ -45,15 +45,15 @@ public struct ApiInsightsSubjectStatsItem: Codable {
     }
 }
 
-extension ApiInsightsSubjectStatsItem {
-    public init(from decoder: Decoder) throws {
+public extension ApiInsightsSubjectStatsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subjectType = try container.sdkDecodeIfPresent(.subjectType)
-        self.subjectName = try container.sdkDecodeIfPresent(.subjectName)
-        self.subjectId = try container.sdkDecodeIfPresent(.subjectId)
-        self.totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
-        self.rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
-        self.lastRateLimitedTimestamp = try container.sdkDecodeIfPresent(.lastRateLimitedTimestamp)
-        self.lastRequestTimestamp = try container.sdkDecodeIfPresent(.lastRequestTimestamp)
+        subjectType = try container.sdkDecodeIfPresent(.subjectType)
+        subjectName = try container.sdkDecodeIfPresent(.subjectName)
+        subjectId = try container.sdkDecodeIfPresent(.subjectId)
+        totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
+        rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
+        lastRateLimitedTimestamp = try container.sdkDecodeIfPresent(.lastRateLimitedTimestamp)
+        lastRequestTimestamp = try container.sdkDecodeIfPresent(.lastRequestTimestamp)
     }
 }

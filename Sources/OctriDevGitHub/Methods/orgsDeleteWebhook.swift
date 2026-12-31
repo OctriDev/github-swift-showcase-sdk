@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Delete a webhook for an organization. The authenticated user must be an organization owner to use this endpoint.
     /// OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
     /// or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func orgsDeleteWebhook(
+    static func orgsDeleteWebhook(
         config: ClientConfig,
         org: String,
         hookId: Int,
@@ -45,7 +45,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func orgsGetWebhookConfigForOrg(
+    static func orgsGetWebhookConfigForOrg(
         config: ClientConfig,
         org: String,
         hookId: Int,
@@ -58,7 +58,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
-                "/config"
+                "/config",
             ].joined(),
             config: config,
             decoder: .json,

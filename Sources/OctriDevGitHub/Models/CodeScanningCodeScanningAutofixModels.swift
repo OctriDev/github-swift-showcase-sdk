@@ -29,11 +29,11 @@ public struct CodeScanningAutofixCommitsResponse: Codable, SdkResource {
     }
 }
 
-extension CodeScanningAutofixCommitsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAutofixCommitsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targetRef = try container.sdkDecodeIfPresent(.targetRef)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
+        targetRef = try container.sdkDecodeIfPresent(.targetRef)
+        sha = try container.sdkDecodeIfPresent(.sha)
     }
 }
 
@@ -61,17 +61,17 @@ public struct CodeScanningAutofix: Codable, SdkResource {
         self.status = status
         self.description = description
         self.startedAt = startedAt
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
     }
 }
 
-extension CodeScanningAutofix {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAutofix {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        status = try container.sdkDecodeRequired(.status)
+        description = try container.sdkDecodeIfPresent(.description)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        try sdkValidateDateTime("started_at", sdkWireString(startedAt))
     }
 }
 
@@ -94,11 +94,11 @@ public struct CodeScanningAutofixCommits: Codable {
     }
 }
 
-extension CodeScanningAutofixCommits {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAutofixCommits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targetRef = try container.sdkDecodeIfPresent(.targetRef)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        targetRef = try container.sdkDecodeIfPresent(.targetRef)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 

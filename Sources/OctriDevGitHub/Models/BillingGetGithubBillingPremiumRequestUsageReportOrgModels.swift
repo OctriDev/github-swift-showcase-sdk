@@ -47,15 +47,15 @@ public struct BillingPremiumRequestUsageReportOrg: Codable, SdkResource {
     }
 }
 
-extension BillingPremiumRequestUsageReportOrg {
-    public init(from decoder: Decoder) throws {
+public extension BillingPremiumRequestUsageReportOrg {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timePeriod = try container.sdkDecodeRequired(.timePeriod)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.usageItems = try container.sdkDecodeRequired(.usageItems)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.model = try container.sdkDecodeIfPresent(.model)
+        timePeriod = try container.sdkDecodeRequired(.timePeriod)
+        organization = try container.sdkDecodeRequired(.organization)
+        usageItems = try container.sdkDecodeRequired(.usageItems)
+        user = try container.sdkDecodeIfPresent(.user)
+        product = try container.sdkDecodeIfPresent(.product)
+        model = try container.sdkDecodeIfPresent(.model)
     }
 }
 
@@ -125,20 +125,20 @@ public struct BillingPremiumRequestUsageReportOrgUsageItemsItem: Codable {
     }
 }
 
-extension BillingPremiumRequestUsageReportOrgUsageItemsItem {
-    public init(from decoder: Decoder) throws {
+public extension BillingPremiumRequestUsageReportOrgUsageItemsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.product = try container.sdkDecodeRequired(.product)
-        self.sku = try container.sdkDecodeRequired(.sku)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.unitType = try container.sdkDecodeRequired(.unitType)
-        self.pricePerUnit = try container.sdkDecodeRequired(.pricePerUnit)
-        self.grossQuantity = try container.sdkDecodeRequired(.grossQuantity)
-        self.grossAmount = try container.sdkDecodeRequired(.grossAmount)
-        self.discountQuantity = try container.sdkDecodeRequired(.discountQuantity)
-        self.discountAmount = try container.sdkDecodeRequired(.discountAmount)
-        self.netQuantity = try container.sdkDecodeRequired(.netQuantity)
-        self.netAmount = try container.sdkDecodeRequired(.netAmount)
+        product = try container.sdkDecodeRequired(.product)
+        sku = try container.sdkDecodeRequired(.sku)
+        model = try container.sdkDecodeRequired(.model)
+        unitType = try container.sdkDecodeRequired(.unitType)
+        pricePerUnit = try container.sdkDecodeRequired(.pricePerUnit)
+        grossQuantity = try container.sdkDecodeRequired(.grossQuantity)
+        grossAmount = try container.sdkDecodeRequired(.grossAmount)
+        discountQuantity = try container.sdkDecodeRequired(.discountQuantity)
+        discountAmount = try container.sdkDecodeRequired(.discountAmount)
+        netQuantity = try container.sdkDecodeRequired(.netQuantity)
+        netAmount = try container.sdkDecodeRequired(.netAmount)
     }
 }
 
@@ -164,11 +164,11 @@ public struct BillingPremiumRequestUsageReportOrgTimePeriod: Codable {
     }
 }
 
-extension BillingPremiumRequestUsageReportOrgTimePeriod {
-    public init(from decoder: Decoder) throws {
+public extension BillingPremiumRequestUsageReportOrgTimePeriod {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.year = try container.sdkDecodeRequired(.year)
-        self.month = try container.sdkDecodeIfPresent(.month)
-        self.day = try container.sdkDecodeIfPresent(.day)
+        year = try container.sdkDecodeRequired(.year)
+        month = try container.sdkDecodeIfPresent(.month)
+        day = try container.sdkDecodeIfPresent(.day)
     }
 }

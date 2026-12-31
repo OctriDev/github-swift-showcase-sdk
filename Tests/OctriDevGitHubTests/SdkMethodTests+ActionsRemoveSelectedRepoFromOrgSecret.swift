@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testActionsRemoveSelectedRepoFromOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.actions.removeSelectedRepoFromOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    repositoryId: 1
-                )
+            org: "org",
+            secretName: "Example Name",
+            repositoryId: 1
+        )
     }
 }

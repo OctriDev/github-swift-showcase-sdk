@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// The "Add team member" endpoint (described below) is closing down. We recommend using the Add or update team
     /// membership for a user endpoint instead. It allows you to invite new organization members to your teams. Team
     /// synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
@@ -25,7 +25,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsAddMemberLegacy(
+    static func teamsAddMemberLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -37,7 +37,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -64,7 +64,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsRemoveMemberLegacy(
+    static func teamsRemoveMemberLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -76,7 +76,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

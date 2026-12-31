@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListBranchesForHeadCommit")
         let actual = try await client.repos.listBranchesForHeadCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commitSha: "commit_sha"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("reposListBranchesForHeadCommit", "409")
         await example.expectError(409) {
-        try await client.repos.listBranchesForHeadCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha"
-                )
+            try await client.repos.listBranchesForHeadCommit(
+                owner: "octocat",
+                repo: "Hello-World",
+                commitSha: "commit_sha"
+            )
         }
     }
 }

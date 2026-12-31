@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Retrieves a pull request review by its ID. This endpoint supports the following custom media types. For more
     /// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
     /// body. Response will include `body`. This is the default if you do not pass any specific media type. -
@@ -24,7 +24,7 @@ extension PullsMethods {
     ///     not case sensitive.
     ///   - pullNumber: The number that identifies the pull request.
     ///   - reviewId: The unique identifier of the review.
-    public static func pullsGetReview(
+    static func pullsGetReview(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension PullsMethods {
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
                 "/reviews/",
-                sdkPathParameter("review_id", reviewId)
+                sdkPathParameter("review_id", reviewId),
             ].joined(),
             config: config,
             decoder: .json,

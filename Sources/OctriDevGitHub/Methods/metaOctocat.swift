@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MetaMethods {
+public extension MetaMethods {
     /// Returns Octocat as ASCII art. Supply the optional `s` query parameter to set the words in Octocat's speech
     /// bubble.
     ///
@@ -15,7 +15,7 @@ extension MetaMethods {
     ///
     /// - Parameters:
     ///   - s: The words to show in Octocat's speech bubble
-    public static func metaGetOctocat(
+    static func metaGetOctocat(
         config: ClientConfig,
         s: String? = nil,
         requestOptions: RequestOptions? = nil

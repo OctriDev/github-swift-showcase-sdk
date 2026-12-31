@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testCodespacesSetRepositoriesForSecretForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.codespaces.setRepositoriesForSecretForAuthenticatedUser(
-                    secretName: "Example Name",
-                    selectedRepositoryIds: [1, 1]
-                )
+            secretName: "Example Name",
+            selectedRepositoryIds: [1, 1]
+        )
     }
 
     func testCodespacesSetRepositoriesForSecretForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesSetRepositoriesForSecretForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.codespaces.setRepositoriesForSecretForAuthenticatedUser(
-                    secretName: "Example Name",
-                    selectedRepositoryIds: [1, 1]
-                )
+            try await client.codespaces.setRepositoriesForSecretForAuthenticatedUser(
+                secretName: "Example Name",
+                selectedRepositoryIds: [1, 1]
+            )
         }
     }
 }

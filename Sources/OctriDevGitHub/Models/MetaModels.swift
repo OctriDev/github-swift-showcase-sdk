@@ -123,27 +123,27 @@ public struct ApiOverview: Codable, SdkResource {
     }
 }
 
-extension ApiOverview {
-    public init(from decoder: Decoder) throws {
+public extension ApiOverview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verifiablePasswordAuthentication = try container.sdkDecodeRequired(.verifiablePasswordAuthentication)
-        self.sshKeyFingerprints = try container.sdkDecodeIfPresent(.sshKeyFingerprints)
-        self.sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
-        self.hooks = try container.sdkDecodeIfPresent(.hooks)
-        self.githubEnterpriseImporter = try container.sdkDecodeIfPresent(.githubEnterpriseImporter)
-        self.web = try container.sdkDecodeIfPresent(.web)
-        self.api = try container.sdkDecodeIfPresent(.api)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.importer = try container.sdkDecodeIfPresent(.importer)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.actionsMacos = try container.sdkDecodeIfPresent(.actionsMacos)
-        self.codespaces = try container.sdkDecodeIfPresent(.codespaces)
-        self.dependabot = try container.sdkDecodeIfPresent(.dependabot)
-        self.copilot = try container.sdkDecodeIfPresent(.copilot)
-        self.commitSigningKeys = try container.sdkDecodeIfPresent(.commitSigningKeys)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
+        verifiablePasswordAuthentication = try container.sdkDecodeRequired(.verifiablePasswordAuthentication)
+        sshKeyFingerprints = try container.sdkDecodeIfPresent(.sshKeyFingerprints)
+        sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
+        hooks = try container.sdkDecodeIfPresent(.hooks)
+        githubEnterpriseImporter = try container.sdkDecodeIfPresent(.githubEnterpriseImporter)
+        web = try container.sdkDecodeIfPresent(.web)
+        api = try container.sdkDecodeIfPresent(.api)
+        git = try container.sdkDecodeIfPresent(.git)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        importer = try container.sdkDecodeIfPresent(.importer)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        actionsMacos = try container.sdkDecodeIfPresent(.actionsMacos)
+        codespaces = try container.sdkDecodeIfPresent(.codespaces)
+        dependabot = try container.sdkDecodeIfPresent(.dependabot)
+        copilot = try container.sdkDecodeIfPresent(.copilot)
+        commitSigningKeys = try container.sdkDecodeIfPresent(.commitSigningKeys)
+        domains = try container.sdkDecodeIfPresent(.domains)
     }
 }
 
@@ -178,13 +178,13 @@ public struct ApiOverviewSshKeyFingerprints: Codable {
     }
 }
 
-extension ApiOverviewSshKeyFingerprints {
-    public init(from decoder: Decoder) throws {
+public extension ApiOverviewSshKeyFingerprints {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha256Rsa = try container.sdkDecodeIfPresent(.sha256Rsa)
-        self.sha256Dsa = try container.sdkDecodeIfPresent(.sha256Dsa)
-        self.sha256Ecdsa = try container.sdkDecodeIfPresent(.sha256Ecdsa)
-        self.sha256Ed25519 = try container.sdkDecodeIfPresent(.sha256Ed25519)
+        sha256Rsa = try container.sdkDecodeIfPresent(.sha256Rsa)
+        sha256Dsa = try container.sdkDecodeIfPresent(.sha256Dsa)
+        sha256Ecdsa = try container.sdkDecodeIfPresent(.sha256Ecdsa)
+        sha256Ed25519 = try container.sdkDecodeIfPresent(.sha256Ed25519)
     }
 }
 
@@ -239,17 +239,17 @@ public struct ApiOverviewDomains: Codable {
     }
 }
 
-extension ApiOverviewDomains {
-    public init(from decoder: Decoder) throws {
+public extension ApiOverviewDomains {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.website = try container.sdkDecodeIfPresent(.website)
-        self.codespaces = try container.sdkDecodeIfPresent(.codespaces)
-        self.copilot = try container.sdkDecodeIfPresent(.copilot)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.storage = try container.sdkDecodeIfPresent(.storage)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.actionsInbound = try container.sdkDecodeIfPresent(.actionsInbound)
-        self.artifactAttestations = try container.sdkDecodeIfPresent(.artifactAttestations)
+        website = try container.sdkDecodeIfPresent(.website)
+        codespaces = try container.sdkDecodeIfPresent(.codespaces)
+        copilot = try container.sdkDecodeIfPresent(.copilot)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        storage = try container.sdkDecodeIfPresent(.storage)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        actionsInbound = try container.sdkDecodeIfPresent(.actionsInbound)
+        artifactAttestations = try container.sdkDecodeIfPresent(.artifactAttestations)
     }
 }
 
@@ -271,11 +271,11 @@ public struct ApiOverviewDomainsActionsInbound: Codable {
     }
 }
 
-extension ApiOverviewDomainsActionsInbound {
-    public init(from decoder: Decoder) throws {
+public extension ApiOverviewDomainsActionsInbound {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fullDomains = try container.sdkDecodeIfPresent(.fullDomains)
-        self.wildcardDomains = try container.sdkDecodeIfPresent(.wildcardDomains)
+        fullDomains = try container.sdkDecodeIfPresent(.fullDomains)
+        wildcardDomains = try container.sdkDecodeIfPresent(.wildcardDomains)
     }
 }
 
@@ -298,11 +298,11 @@ public struct ApiOverviewDomainsArtifactAttestations: Codable {
     }
 }
 
-extension ApiOverviewDomainsArtifactAttestations {
-    public init(from decoder: Decoder) throws {
+public extension ApiOverviewDomainsArtifactAttestations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.trustDomain = try container.sdkDecodeIfPresent(.trustDomain)
-        self.services = try container.sdkDecodeIfPresent(.services)
+        trustDomain = try container.sdkDecodeIfPresent(.trustDomain)
+        services = try container.sdkDecodeIfPresent(.services)
     }
 }
 
@@ -483,41 +483,41 @@ public struct Root: Codable, SdkResource {
     }
 }
 
-extension Root {
-    public init(from decoder: Decoder) throws {
+public extension Root {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.currentUserUrl = try container.sdkDecodeRequired(.currentUserUrl)
-        self.currentUserAuthorizationsHtmlUrl = try container.sdkDecodeRequired(.currentUserAuthorizationsHtmlUrl)
-        self.authorizationsUrl = try container.sdkDecodeRequired(.authorizationsUrl)
-        self.codeSearchUrl = try container.sdkDecodeRequired(.codeSearchUrl)
-        self.commitSearchUrl = try container.sdkDecodeRequired(.commitSearchUrl)
-        self.emailsUrl = try container.sdkDecodeRequired(.emailsUrl)
-        self.emojisUrl = try container.sdkDecodeRequired(.emojisUrl)
-        self.eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
-        self.feedsUrl = try container.sdkDecodeRequired(.feedsUrl)
-        self.followersUrl = try container.sdkDecodeRequired(.followersUrl)
-        self.followingUrl = try container.sdkDecodeRequired(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
-        self.issueSearchUrl = try container.sdkDecodeRequired(.issueSearchUrl)
-        self.issuesUrl = try container.sdkDecodeRequired(.issuesUrl)
-        self.keysUrl = try container.sdkDecodeRequired(.keysUrl)
-        self.labelSearchUrl = try container.sdkDecodeRequired(.labelSearchUrl)
-        self.notificationsUrl = try container.sdkDecodeRequired(.notificationsUrl)
-        self.organizationUrl = try container.sdkDecodeRequired(.organizationUrl)
-        self.organizationRepositoriesUrl = try container.sdkDecodeRequired(.organizationRepositoriesUrl)
-        self.organizationTeamsUrl = try container.sdkDecodeRequired(.organizationTeamsUrl)
-        self.publicGistsUrl = try container.sdkDecodeRequired(.publicGistsUrl)
-        self.rateLimitUrl = try container.sdkDecodeRequired(.rateLimitUrl)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-        self.repositorySearchUrl = try container.sdkDecodeRequired(.repositorySearchUrl)
-        self.currentUserRepositoriesUrl = try container.sdkDecodeRequired(.currentUserRepositoriesUrl)
-        self.starredUrl = try container.sdkDecodeRequired(.starredUrl)
-        self.starredGistsUrl = try container.sdkDecodeRequired(.starredGistsUrl)
-        self.userUrl = try container.sdkDecodeRequired(.userUrl)
-        self.userOrganizationsUrl = try container.sdkDecodeRequired(.userOrganizationsUrl)
-        self.userRepositoriesUrl = try container.sdkDecodeRequired(.userRepositoriesUrl)
-        self.userSearchUrl = try container.sdkDecodeRequired(.userSearchUrl)
-        self.hubUrl = try container.sdkDecodeIfPresent(.hubUrl)
-        self.topicSearchUrl = try container.sdkDecodeIfPresent(.topicSearchUrl)
+        currentUserUrl = try container.sdkDecodeRequired(.currentUserUrl)
+        currentUserAuthorizationsHtmlUrl = try container.sdkDecodeRequired(.currentUserAuthorizationsHtmlUrl)
+        authorizationsUrl = try container.sdkDecodeRequired(.authorizationsUrl)
+        codeSearchUrl = try container.sdkDecodeRequired(.codeSearchUrl)
+        commitSearchUrl = try container.sdkDecodeRequired(.commitSearchUrl)
+        emailsUrl = try container.sdkDecodeRequired(.emailsUrl)
+        emojisUrl = try container.sdkDecodeRequired(.emojisUrl)
+        eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
+        feedsUrl = try container.sdkDecodeRequired(.feedsUrl)
+        followersUrl = try container.sdkDecodeRequired(.followersUrl)
+        followingUrl = try container.sdkDecodeRequired(.followingUrl)
+        gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
+        issueSearchUrl = try container.sdkDecodeRequired(.issueSearchUrl)
+        issuesUrl = try container.sdkDecodeRequired(.issuesUrl)
+        keysUrl = try container.sdkDecodeRequired(.keysUrl)
+        labelSearchUrl = try container.sdkDecodeRequired(.labelSearchUrl)
+        notificationsUrl = try container.sdkDecodeRequired(.notificationsUrl)
+        organizationUrl = try container.sdkDecodeRequired(.organizationUrl)
+        organizationRepositoriesUrl = try container.sdkDecodeRequired(.organizationRepositoriesUrl)
+        organizationTeamsUrl = try container.sdkDecodeRequired(.organizationTeamsUrl)
+        publicGistsUrl = try container.sdkDecodeRequired(.publicGistsUrl)
+        rateLimitUrl = try container.sdkDecodeRequired(.rateLimitUrl)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        repositorySearchUrl = try container.sdkDecodeRequired(.repositorySearchUrl)
+        currentUserRepositoriesUrl = try container.sdkDecodeRequired(.currentUserRepositoriesUrl)
+        starredUrl = try container.sdkDecodeRequired(.starredUrl)
+        starredGistsUrl = try container.sdkDecodeRequired(.starredGistsUrl)
+        userUrl = try container.sdkDecodeRequired(.userUrl)
+        userOrganizationsUrl = try container.sdkDecodeRequired(.userOrganizationsUrl)
+        userRepositoriesUrl = try container.sdkDecodeRequired(.userRepositoriesUrl)
+        userSearchUrl = try container.sdkDecodeRequired(.userSearchUrl)
+        hubUrl = try container.sdkDecodeIfPresent(.hubUrl)
+        topicSearchUrl = try container.sdkDecodeIfPresent(.topicSearchUrl)
     }
 }

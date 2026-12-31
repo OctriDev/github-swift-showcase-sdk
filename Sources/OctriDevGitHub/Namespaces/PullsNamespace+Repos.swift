@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
-/// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-/// request, and use `page` and `per_page` to paginate the results.
+public extension PullsNamespace {
+    /// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
+    /// request, and use `page` and `per_page` to paginate the results.
     ///
     /// Lists pull request stacks in a repository.
-    public func requestStacksList(
+    func requestStacksList(
         owner: String,
         repo: String,
         pullRequest: Int? = nil,
@@ -20,7 +20,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PullRequestStackMinimal] {
-        return try await PullsMethods.pullRequestStacksList(
+        try await PullsMethods.pullRequestStacksList(
             config: config,
             owner: owner,
             repo: repo,
@@ -31,15 +31,16 @@ extension PullsNamespace {
         )
     }
 
-/// Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom of
-/// the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
-    public func requestStacksCreate(
+    /// Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom
+    /// of
+    /// the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
+    func requestStacksCreate(
         owner: String,
         repo: String,
         pullRequests: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestStacksCreateResponse {
-        return try await PullsMethods.pullRequestStacksCreate(
+        try await PullsMethods.pullRequestStacksCreate(
             config: config,
             owner: owner,
             repo: repo,
@@ -48,14 +49,14 @@ extension PullsNamespace {
         )
     }
 
-/// Gets a pull request stack by providing its stack number.
-    public func requestStacksGet(
+    /// Gets a pull request stack by providing its stack number.
+    func requestStacksGet(
         owner: String,
         repo: String,
         stackNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestStacksGetResponse {
-        return try await PullsMethods.pullRequestStacksGet(
+        try await PullsMethods.pullRequestStacksGet(
             config: config,
             owner: owner,
             repo: repo,
@@ -64,17 +65,18 @@ extension PullsNamespace {
         )
     }
 
-/// Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull requests
-/// you want to add, from the current top of the stack upward. The first new pull request's base ref must match the
-/// current top pull request's head ref.
-    public func requestStacksAdd(
+    /// Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull
+    /// requests
+    /// you want to add, from the current top of the stack upward. The first new pull request's base ref must match the
+    /// current top pull request's head ref.
+    func requestStacksAdd(
         owner: String,
         repo: String,
         stackNumber: Int,
         pullRequests: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestStacksAddResponse {
-        return try await PullsMethods.pullRequestStacksAdd(
+        try await PullsMethods.pullRequestStacksAdd(
             config: config,
             owner: owner,
             repo: repo,
@@ -84,16 +86,18 @@ extension PullsNamespace {
         )
     }
 
-/// Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those that are
-/// queued for merge) are left in place. When pull requests remain in the stack, the updated stack is returned with a
-/// `200`. When no pull requests remain, the stack is dissolved and a `204` is returned.
-    public func requestStacksUnstack(
+    /// Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those that
+    /// are
+    /// queued for merge) are left in place. When pull requests remain in the stack, the updated stack is returned with
+    /// a
+    /// `200`. When no pull requests remain, the stack is dissolved and a `204` is returned.
+    func requestStacksUnstack(
         owner: String,
         repo: String,
         stackNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestStacksUnstackResponse {
-        return try await PullsMethods.pullRequestStacksUnstack(
+        try await PullsMethods.pullRequestStacksUnstack(
             config: config,
             owner: owner,
             repo: repo,

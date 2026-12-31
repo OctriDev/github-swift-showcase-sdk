@@ -7,11 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesNamespace {
-/// Lists package versions for a package owned by an organization. OAuth app tokens and personal access tokens (classic)
-/// need the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
-/// Packages."
-    public func getAllPackageVersionsForPackageOwnedByOrg(
+public extension PackagesNamespace {
+    /// Lists package versions for a package owned by an organization. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
+    /// Packages."
+    func getAllPackageVersionsForPackageOwnedByOrg(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
@@ -20,7 +21,7 @@ extension PackagesNamespace {
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PackageVersion] {
-        return try await PackagesMethods.packagesGetAllPackageVersionsForPackageOwnedByOrg(
+        try await PackagesMethods.packagesGetAllPackageVersionsForPackageOwnedByOrg(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -32,16 +33,17 @@ extension PackagesNamespace {
         )
     }
 
-/// Gets a specific package version in an organization. OAuth app tokens and personal access tokens (classic) need the
-/// `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub Packages."
-    public func getPackageVersionForOrganization(
+    /// Gets a specific package version in an organization. OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub Packages."
+    func getPackageVersionForOrganization(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
         packageVersionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PackageVersion {
-        return try await PackagesMethods.packagesGetPackageVersionForOrganization(
+        try await PackagesMethods.packagesGetPackageVersionForOrganization(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -51,22 +53,24 @@ extension PackagesNamespace {
         )
     }
 
-/// Deletes a specific package version in an organization. If the package is public and the package version has more
-/// than 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
-/// assistance. The authenticated user must have admin permissions in the organization to use this endpoint. If the
-/// `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user must
-/// also have admin permissions to the package. For the list of these registries, see "About permissions for GitHub
-/// Packages." OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages`
-/// scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
+    /// Deletes a specific package version in an organization. If the package is public and the package version has more
+    /// than 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for
+    /// further
+    /// assistance. The authenticated user must have admin permissions in the organization to use this endpoint. If the
+    /// `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated user
+    /// must
+    /// also have admin permissions to the package. For the list of these registries, see "About permissions for GitHub
+    /// Packages." OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages`
+    /// scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
     @discardableResult
-    public func deletePackageVersionForOrg(
+    func deletePackageVersionForOrg(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
         packageVersionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesDeletePackageVersionForOrg(
+        try await PackagesMethods.packagesDeletePackageVersionForOrg(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -76,24 +80,29 @@ extension PackagesNamespace {
         )
     }
 
-/// Restores a specific package version in an organization. You can restore a deleted package under the following
-/// conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
-/// available and not reused for a new package. If the same package namespace is not available, you will not be able to
-/// restore your package. In this scenario, to restore the deleted package, you must delete the new package that uses
-/// the deleted package's namespace first. The authenticated user must have admin permissions in the organization to use
-/// this endpoint. If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the
-/// authenticated user must also have admin permissions to the package. For the list of these registries, see "About
-/// permissions for GitHub Packages." OAuth app tokens and personal access tokens (classic) need the `read:packages` and
-/// `write:packages` scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
+    /// Restores a specific package version in an organization. You can restore a deleted package under the following
+    /// conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
+    /// available and not reused for a new package. If the same package namespace is not available, you will not be able
+    /// to
+    /// restore your package. In this scenario, to restore the deleted package, you must delete the new package that
+    /// uses
+    /// the deleted package's namespace first. The authenticated user must have admin permissions in the organization to
+    /// use
+    /// this endpoint. If the `package_type` belongs to a GitHub Packages registry that supports granular permissions,
+    /// the
+    /// authenticated user must also have admin permissions to the package. For the list of these registries, see "About
+    /// permissions for GitHub Packages." OAuth app tokens and personal access tokens (classic) need the `read:packages`
+    /// and
+    /// `write:packages` scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
     @discardableResult
-    public func restorePackageVersionForOrg(
+    func restorePackageVersionForOrg(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         org: String,
         packageVersionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesRestorePackageVersionForOrg(
+        try await PackagesMethods.packagesRestorePackageVersionForOrg(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -103,10 +112,11 @@ extension PackagesNamespace {
         )
     }
 
-/// Lists package versions for a package owned by the authenticated user. OAuth app tokens and personal access tokens
-/// (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
-/// GitHub Packages."
-    public func getAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+    /// Lists package versions for a package owned by the authenticated user. OAuth app tokens and personal access
+    /// tokens
+    /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
+    /// GitHub Packages."
+    func getAllPackageVersionsForPackageOwnedByAuthenticatedUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         page: Int? = nil,
@@ -114,7 +124,7 @@ extension PackagesNamespace {
         state: PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUserState? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PackageVersion] {
-        return try await PackagesMethods.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+        try await PackagesMethods.packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -125,16 +135,18 @@ extension PackagesNamespace {
         )
     }
 
-/// Gets a specific package version for a package owned by the authenticated user. OAuth app tokens and personal access
-/// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions
-/// for GitHub Packages."
-    public func getPackageVersionForAuthenticatedUser(
+    /// Gets a specific package version for a package owned by the authenticated user. OAuth app tokens and personal
+    /// access
+    /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions
+    /// for GitHub Packages."
+    func getPackageVersionForAuthenticatedUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PackageVersion {
-        return try await PackagesMethods.packagesGetPackageVersionForAuthenticatedUser(
+        try await PackagesMethods.packagesGetPackageVersionForAuthenticatedUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -143,19 +155,22 @@ extension PackagesNamespace {
         )
     }
 
-/// Deletes a specific package version for a package owned by the authenticated user. If the package is public and the
-/// package version has more than 5,000 downloads, you cannot delete the package version. In this scenario, contact
-/// GitHub support for further assistance. The authenticated user must have admin permissions in the organization to use
-/// this endpoint. OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages`
-/// scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
+    /// Deletes a specific package version for a package owned by the authenticated user. If the package is public and
+    /// the
+    /// package version has more than 5,000 downloads, you cannot delete the package version. In this scenario, contact
+    /// GitHub support for further assistance. The authenticated user must have admin permissions in the organization to
+    /// use
+    /// this endpoint. OAuth app tokens and personal access tokens (classic) need the `read:packages` and
+    /// `delete:packages`
+    /// scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
     @discardableResult
-    public func deletePackageVersionForAuthenticatedUser(
+    func deletePackageVersionForAuthenticatedUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesDeletePackageVersionForAuthenticatedUser(
+        try await PackagesMethods.packagesDeletePackageVersionForAuthenticatedUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -164,21 +179,25 @@ extension PackagesNamespace {
         )
     }
 
-/// Restores a package version owned by the authenticated user. You can restore a deleted package version under the
-/// following conditions: - The package was deleted within the last 30 days. - The same package namespace and version is
-/// still available and not reused for a new package. If the same package namespace is not available, you will not be
-/// able to restore your package. In this scenario, to restore the deleted package, you must delete the new package that
-/// uses the deleted package's namespace first. OAuth app tokens and personal access tokens (classic) need the
-/// `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About permissions for
-/// GitHub Packages."
+    /// Restores a package version owned by the authenticated user. You can restore a deleted package version under the
+    /// following conditions: - The package was deleted within the last 30 days. - The same package namespace and
+    /// version is
+    /// still available and not reused for a new package. If the same package namespace is not available, you will not
+    /// be
+    /// able to restore your package. In this scenario, to restore the deleted package, you must delete the new package
+    /// that
+    /// uses the deleted package's namespace first. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About permissions
+    /// for
+    /// GitHub Packages."
     @discardableResult
-    public func restorePackageVersionForAuthenticatedUser(
+    func restorePackageVersionForAuthenticatedUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesRestorePackageVersionForAuthenticatedUser(
+        try await PackagesMethods.packagesRestorePackageVersionForAuthenticatedUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -188,17 +207,18 @@ extension PackagesNamespace {
     }
 }
 
-extension PackagesNamespace {
-/// Lists package versions for a public package owned by a specified user. OAuth app tokens and personal access tokens
-/// (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
-/// GitHub Packages."
-    public func getAllPackageVersionsForPackageOwnedByUser(
+public extension PackagesNamespace {
+    /// Lists package versions for a public package owned by a specified user. OAuth app tokens and personal access
+    /// tokens
+    /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
+    /// GitHub Packages."
+    func getAllPackageVersionsForPackageOwnedByUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PackageVersion] {
-        return try await PackagesMethods.packagesGetAllPackageVersionsForPackageOwnedByUser(
+        try await PackagesMethods.packagesGetAllPackageVersionsForPackageOwnedByUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -207,17 +227,19 @@ extension PackagesNamespace {
         )
     }
 
-/// Gets a specific package version for a public package owned by a specified user. OAuth app tokens and personal access
-/// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions
-/// for GitHub Packages."
-    public func getPackageVersionForUser(
+    /// Gets a specific package version for a public package owned by a specified user. OAuth app tokens and personal
+    /// access
+    /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions
+    /// for GitHub Packages."
+    func getPackageVersionForUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         packageVersionId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PackageVersion {
-        return try await PackagesMethods.packagesGetPackageVersionForUser(
+        try await PackagesMethods.packagesGetPackageVersionForUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -227,21 +249,25 @@ extension PackagesNamespace {
         )
     }
 
-/// Deletes a specific package version for a user. If the package is public and the package version has more than 5,000
-/// downloads, you cannot delete the package version. In this scenario, contact GitHub support for further assistance.
-/// If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the authenticated
-/// user must have admin permissions to the package. For the list of these registries, see "About permissions for GitHub
-/// Packages." OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages`
-/// scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
+    /// Deletes a specific package version for a user. If the package is public and the package version has more than
+    /// 5,000
+    /// downloads, you cannot delete the package version. In this scenario, contact GitHub support for further
+    /// assistance.
+    /// If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the
+    /// authenticated
+    /// user must have admin permissions to the package. For the list of these registries, see "About permissions for
+    /// GitHub
+    /// Packages." OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages`
+    /// scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
     @discardableResult
-    public func deletePackageVersionForUser(
+    func deletePackageVersionForUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
         packageVersionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesDeletePackageVersionForUser(
+        try await PackagesMethods.packagesDeletePackageVersionForUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -251,24 +277,28 @@ extension PackagesNamespace {
         )
     }
 
-/// Restores a specific package version for a user. You can restore a deleted package under the following conditions: -
-/// The package was deleted within the last 30 days. - The same package namespace and version is still available and not
-/// reused for a new package. If the same package namespace is not available, you will not be able to restore your
-/// package. In this scenario, to restore the deleted package, you must delete the new package that uses the deleted
-/// package's namespace first. If the `package_type` belongs to a GitHub Packages registry that supports granular
-/// permissions, the authenticated user must have admin permissions to the package. For the list of these registries,
-/// see "About permissions for GitHub Packages." OAuth app tokens and personal access tokens (classic) need the
-/// `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About permissions for
-/// GitHub Packages."
+    /// Restores a specific package version for a user. You can restore a deleted package under the following
+    /// conditions: -
+    /// The package was deleted within the last 30 days. - The same package namespace and version is still available and
+    /// not
+    /// reused for a new package. If the same package namespace is not available, you will not be able to restore your
+    /// package. In this scenario, to restore the deleted package, you must delete the new package that uses the deleted
+    /// package's namespace first. If the `package_type` belongs to a GitHub Packages registry that supports granular
+    /// permissions, the authenticated user must have admin permissions to the package. For the list of these
+    /// registries,
+    /// see "About permissions for GitHub Packages." OAuth app tokens and personal access tokens (classic) need the
+    /// `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About permissions
+    /// for
+    /// GitHub Packages."
     @discardableResult
-    public func restorePackageVersionForUser(
+    func restorePackageVersionForUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
         packageVersionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesRestorePackageVersionForUser(
+        try await PackagesMethods.packagesRestorePackageVersionForUser(
             config: config,
             packageType: packageType,
             packageName: packageName,

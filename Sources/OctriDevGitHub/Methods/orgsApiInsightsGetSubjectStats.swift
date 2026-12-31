@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct ApiInsightsGetSubjectStatsOptions: Codable {
+public extension OrgsMethods {
+    struct ApiInsightsGetSubjectStatsOptions: Codable {
         public var org: String
         public var minTimestamp: String
         public var maxTimestamp: String?
@@ -60,7 +60,7 @@ extension OrgsMethods {
     ///   - sort: The property to sort the results by.
     ///   - subjectNameSubstring: Providing a substring will filter results where the
     ///     subject name contains the substring. This is a case-insensitive search.
-    public static func apiInsightsGetSubjectStats(
+    static func apiInsightsGetSubjectStats(
         config: ClientConfig,
         options: ApiInsightsGetSubjectStatsOptions,
         requestOptions: RequestOptions? = nil
@@ -77,7 +77,8 @@ extension OrgsMethods {
                 SdkQueryParameter("direction", value: options.direction),
                 SdkQueryParameter("sort", values: options.sort, style: "form", explode: true),
                 SdkQueryParameter("subject_name_substring", value: options.subjectNameSubstring),
-            ], decoder: .json, operationId: "apiInsightsGetSubjectStats", options: requestOptions)
+            ], decoder: .json, operationId: "apiInsightsGetSubjectStats", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

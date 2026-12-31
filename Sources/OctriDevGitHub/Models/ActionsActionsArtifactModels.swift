@@ -24,11 +24,11 @@ public struct ActionsArtifactAndLogRetentionResponse: Codable, SdkResource {
     }
 }
 
-extension ActionsArtifactAndLogRetentionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsArtifactAndLogRetentionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.days = try container.sdkDecodeRequired(.days)
-        self.maximumAllowedDays = try container.sdkDecodeRequired(.maximumAllowedDays)
+        days = try container.sdkDecodeRequired(.days)
+        maximumAllowedDays = try container.sdkDecodeRequired(.maximumAllowedDays)
     }
 }
 
@@ -46,9 +46,9 @@ public struct ActionsArtifactAndLogRetention: Codable {
     }
 }
 
-extension ActionsArtifactAndLogRetention {
-    public init(from decoder: Decoder) throws {
+public extension ActionsArtifactAndLogRetention {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.days = try container.sdkDecodeRequired(.days)
+        days = try container.sdkDecodeRequired(.days)
     }
 }

@@ -61,17 +61,17 @@ public struct WebhookCheckRunRequestedAction: Codable {
     }
 }
 
-extension WebhookCheckRunRequestedAction {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckRunRequestedAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.checkRun = try container.sdkDecodeRequired(.checkRun)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.requestedAction = try container.sdkDecodeIfPresent(.requestedAction)
+        action = try container.sdkDecodeRequired(.action)
+        checkRun = try container.sdkDecodeRequired(.checkRun)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        requestedAction = try container.sdkDecodeIfPresent(.requestedAction)
     }
 }
 
@@ -89,10 +89,10 @@ public struct WebhookCheckRunRequestedActionRequestedAction: Codable {
     }
 }
 
-extension WebhookCheckRunRequestedActionRequestedAction {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckRunRequestedActionRequestedAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.identifier = try container.sdkDecodeIfPresent(.identifier)
+        identifier = try container.sdkDecodeIfPresent(.identifier)
     }
 }
 

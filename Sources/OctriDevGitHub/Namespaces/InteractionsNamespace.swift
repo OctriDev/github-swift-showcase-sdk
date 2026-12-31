@@ -13,30 +13,31 @@ public class InteractionsNamespace {
         self.config = config
     }
 
-/// Shows which type of GitHub user can interact with this organization and when the restriction expires. If there is no
-/// restrictions, you will see an empty response.
+    /// Shows which type of GitHub user can interact with this organization and when the restriction expires. If there
+    /// is no
+    /// restrictions, you will see an empty response.
     public func getRestrictionsForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsGetRestrictionsForOrgResponse {
-        return try await InteractionsMethods.interactionsGetRestrictionsForOrg(
+        try await InteractionsMethods.interactionsGetRestrictionsForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Temporarily restricts interactions to a certain type of GitHub user in any public repository in the given
-/// organization. You must be an organization owner to set these restrictions. Setting the interaction limit at the
-/// organization level will overwrite any interaction limits that are set for individual repositories owned by the
-/// organization.
+    /// Temporarily restricts interactions to a certain type of GitHub user in any public repository in the given
+    /// organization. You must be an organization owner to set these restrictions. Setting the interaction limit at the
+    /// organization level will overwrite any interaction limits that are set for individual repositories owned by the
+    /// organization.
     public func setRestrictionsForOrg(
         org: String,
         limit: InteractionGroup,
         expiry: InteractionExpiry? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionLimitResponse {
-        return try await InteractionsMethods.interactionsSetRestrictionsForOrg(
+        try await InteractionsMethods.interactionsSetRestrictionsForOrg(
             config: config,
             org: org,
             limit: limit,
@@ -45,37 +46,41 @@ public class InteractionsNamespace {
         )
     }
 
-/// Removes all interaction restrictions from public repositories in the given organization. You must be an organization
-/// owner to remove restrictions.
+    /// Removes all interaction restrictions from public repositories in the given organization. You must be an
+    /// organization
+    /// owner to remove restrictions.
     @discardableResult
     public func removeRestrictionsForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await InteractionsMethods.interactionsRemoveRestrictionsForOrg(
+        try await InteractionsMethods.interactionsRemoveRestrictionsForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Gets the pull request creation cap configuration for an organization. The cap limits the total number of open pull
-/// requests a user can have across all public repositories in the organization at one time. Only users with admin
-/// access to the organization can view the cap configuration.
+    /// Gets the pull request creation cap configuration for an organization. The cap limits the total number of open
+    /// pull
+    /// requests a user can have across all public repositories in the organization at one time. Only users with admin
+    /// access to the organization can view the cap configuration.
     public func getPullRequestCreationCapForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsGetPullRequestCreationCapForOrgResponse {
-        return try await InteractionsMethods.interactionsGetPullRequestCreationCapForOrg(
+        try await InteractionsMethods.interactionsGetPullRequestCreationCapForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the pull request creation cap for an organization. The cap limits the total number of open pull requests a
-/// user can have across all public repositories in the organization at one time. Only users with admin access to the
-/// organization can configure the cap.
+    /// Updates the pull request creation cap for an organization. The cap limits the total number of open pull requests
+    /// a
+    /// user can have across all public repositories in the organization at one time. Only users with admin access to
+    /// the
+    /// organization can configure the cap.
     public func updatePullRequestCreationCapForOrg(
         org: String,
         enabled: Bool,
@@ -83,7 +88,7 @@ public class InteractionsNamespace {
         includeDrafts: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsUpdatePullRequestCreationCapForOrgResponse {
-        return try await InteractionsMethods.interactionsUpdatePullRequestCreationCapForOrg(
+        try await InteractionsMethods.interactionsUpdatePullRequestCreationCapForOrg(
             config: config,
             org: org,
             enabled: enabled,
@@ -93,14 +98,15 @@ public class InteractionsNamespace {
         )
     }
 
-/// Shows which type of GitHub user can interact with this repository and when the restriction expires. If there are no
-/// restrictions, you will see an empty response.
+    /// Shows which type of GitHub user can interact with this repository and when the restriction expires. If there are
+    /// no
+    /// restrictions, you will see an empty response.
     public func getRestrictionsForRepo(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsGetRestrictionsForRepoResponse {
-        return try await InteractionsMethods.interactionsGetRestrictionsForRepo(
+        try await InteractionsMethods.interactionsGetRestrictionsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -108,10 +114,12 @@ public class InteractionsNamespace {
         )
     }
 
-/// Temporarily restricts interactions to a certain type of GitHub user within the given repository. You must have owner
-/// or admin access to set these restrictions. If an interaction limit is set for the user or organization that owns
-/// this repository, you will receive a `409 Conflict` response and will not be able to use this endpoint to change the
-/// interaction limit for a single repository.
+    /// Temporarily restricts interactions to a certain type of GitHub user within the given repository. You must have
+    /// owner
+    /// or admin access to set these restrictions. If an interaction limit is set for the user or organization that owns
+    /// this repository, you will receive a `409 Conflict` response and will not be able to use this endpoint to change
+    /// the
+    /// interaction limit for a single repository.
     public func setRestrictionsForRepo(
         owner: String,
         repo: String,
@@ -119,7 +127,7 @@ public class InteractionsNamespace {
         expiry: InteractionExpiry? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionLimitResponse {
-        return try await InteractionsMethods.interactionsSetRestrictionsForRepo(
+        try await InteractionsMethods.interactionsSetRestrictionsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -129,17 +137,18 @@ public class InteractionsNamespace {
         )
     }
 
-/// Removes all interaction restrictions from the given repository. You must have owner or admin access to remove
-/// restrictions. If the interaction limit is set for the user or organization that owns this repository, you will
-/// receive a `409 Conflict` response and will not be able to use this endpoint to change the interaction limit for a
-/// single repository.
+    /// Removes all interaction restrictions from the given repository. You must have owner or admin access to remove
+    /// restrictions. If the interaction limit is set for the user or organization that owns this repository, you will
+    /// receive a `409 Conflict` response and will not be able to use this endpoint to change the interaction limit for
+    /// a
+    /// single repository.
     @discardableResult
     public func removeRestrictionsForRepo(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await InteractionsMethods.interactionsRemoveRestrictionsForRepo(
+        try await InteractionsMethods.interactionsRemoveRestrictionsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -148,16 +157,17 @@ public class InteractionsNamespace {
     }
 }
 
-extension InteractionsNamespace {
-/// Lists the users that are on the pull request creation cap bypass list for a repository. Users on this list can
-/// create pull requests regardless of any configured pull request creation cap. Only users with maintainer permissions
-/// can view the bypass list.
-    public func getPullRequestBypassListForRepo(
+public extension InteractionsNamespace {
+    /// Lists the users that are on the pull request creation cap bypass list for a repository. Users on this list can
+    /// create pull requests regardless of any configured pull request creation cap. Only users with maintainer
+    /// permissions
+    /// can view the bypass list.
+    func getPullRequestBypassListForRepo(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await InteractionsMethods.interactionsGetPullRequestBypassListForRepo(
+        try await InteractionsMethods.interactionsGetPullRequestBypassListForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -165,18 +175,19 @@ extension InteractionsNamespace {
         )
     }
 
-/// Adds users to the pull request creation cap bypass list for a repository. Users on this list can create pull
-/// requests regardless of any configured pull request creation cap. Only users with maintainer permissions can modify
-/// the bypass list. You can add a maximum of 100 users per request. The bypass list can only hold a maximum of 100
-/// users.
+    /// Adds users to the pull request creation cap bypass list for a repository. Users on this list can create pull
+    /// requests regardless of any configured pull request creation cap. Only users with maintainer permissions can
+    /// modify
+    /// the bypass list. You can add a maximum of 100 users per request. The bypass list can only hold a maximum of 100
+    /// users.
     @discardableResult
-    public func setPullRequestBypassListForRepo(
+    func setPullRequestBypassListForRepo(
         owner: String,
         repo: String,
         users: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await InteractionsMethods.interactionsSetPullRequestBypassListForRepo(
+        try await InteractionsMethods.interactionsSetPullRequestBypassListForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -185,17 +196,18 @@ extension InteractionsNamespace {
         )
     }
 
-/// Removes users from the pull request creation cap bypass list for a repository. Removed users will be subject to any
-/// configured pull request creation cap. Only users with maintainer permissions can modify the bypass list. You can
-/// remove a maximum of 100 users per request.
+    /// Removes users from the pull request creation cap bypass list for a repository. Removed users will be subject to
+    /// any
+    /// configured pull request creation cap. Only users with maintainer permissions can modify the bypass list. You can
+    /// remove a maximum of 100 users per request.
     @discardableResult
-    public func removePullRequestBypassListForRepo(
+    func removePullRequestBypassListForRepo(
         owner: String,
         repo: String,
         users: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await InteractionsMethods.interactionsRemovePullRequestBypassListForRepo(
+        try await InteractionsMethods.interactionsRemovePullRequestBypassListForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -204,14 +216,15 @@ extension InteractionsNamespace {
         )
     }
 
-/// Gets the pull request creation cap configuration for a repository. The cap limits the number of open pull requests a
-/// user can have at one time. Only users with admin access to the repository can view the cap configuration.
-    public func getPullRequestCreationCapForRepo(
+    /// Gets the pull request creation cap configuration for a repository. The cap limits the number of open pull
+    /// requests a
+    /// user can have at one time. Only users with admin access to the repository can view the cap configuration.
+    func getPullRequestCreationCapForRepo(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsGetPullRequestCreationCapForRepoResponse {
-        return try await InteractionsMethods.interactionsGetPullRequestCreationCapForRepo(
+        try await InteractionsMethods.interactionsGetPullRequestCreationCapForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -219,9 +232,10 @@ extension InteractionsNamespace {
         )
     }
 
-/// Updates the pull request creation cap for a repository. The cap limits the number of open pull requests a user can
-/// have at one time. Only users with admin access to the repository can configure the cap.
-    public func updatePullRequestCreationCapForRepo(
+    /// Updates the pull request creation cap for a repository. The cap limits the number of open pull requests a user
+    /// can
+    /// have at one time. Only users with admin access to the repository can configure the cap.
+    func updatePullRequestCreationCapForRepo(
         owner: String,
         repo: String,
         enabled: Bool,
@@ -229,7 +243,7 @@ extension InteractionsNamespace {
         includeDrafts: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsUpdatePullRequestCreationCapForRepoResponse {
-        return try await InteractionsMethods.interactionsUpdatePullRequestCreationCapForRepo(
+        try await InteractionsMethods.interactionsUpdatePullRequestCreationCapForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -240,24 +254,26 @@ extension InteractionsNamespace {
         )
     }
 
-/// Shows which type of GitHub user can interact with your public repositories and when the restriction expires.
-    public func getRestrictionsForAuthenticatedUser(requestOptions: RequestOptions? = nil) async
+    /// Shows which type of GitHub user can interact with your public repositories and when the restriction expires.
+    func getRestrictionsForAuthenticatedUser(requestOptions: RequestOptions? = nil) async
         throws -> InteractionsGetRestrictionsForAuthenticatedUserResponse {
-        return try await InteractionsMethods.interactionsGetRestrictionsForAuthenticatedUser(
+        try await InteractionsMethods.interactionsGetRestrictionsForAuthenticatedUser(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Temporarily restricts which type of GitHub user can interact with your public repositories. Setting the interaction
-/// limit at the user level will overwrite any interaction limits that are set for individual repositories owned by the
-/// user.
-    public func setRestrictionsForAuthenticatedUser(
+    /// Temporarily restricts which type of GitHub user can interact with your public repositories. Setting the
+    /// interaction
+    /// limit at the user level will overwrite any interaction limits that are set for individual repositories owned by
+    /// the
+    /// user.
+    func setRestrictionsForAuthenticatedUser(
         limit: InteractionGroup,
         expiry: InteractionExpiry? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionLimitResponse {
-        return try await InteractionsMethods.interactionsSetRestrictionsForAuthenticatedUser(
+        try await InteractionsMethods.interactionsSetRestrictionsForAuthenticatedUser(
             config: config,
             limit: limit,
             expiry: expiry,
@@ -265,11 +281,11 @@ extension InteractionsNamespace {
         )
     }
 
-/// Removes any interaction restrictions from your public repositories.
+    /// Removes any interaction restrictions from your public repositories.
     @discardableResult
-    public func removeRestrictionsForAuthenticatedUser(requestOptions: RequestOptions? = nil) async
+    func removeRestrictionsForAuthenticatedUser(requestOptions: RequestOptions? = nil) async
         throws -> SdkEmptyResponse {
-        return try await InteractionsMethods.interactionsRemoveRestrictionsForAuthenticatedUser(
+        try await InteractionsMethods.interactionsRemoveRestrictionsForAuthenticatedUser(
             config: config,
             requestOptions: requestOptions
         )

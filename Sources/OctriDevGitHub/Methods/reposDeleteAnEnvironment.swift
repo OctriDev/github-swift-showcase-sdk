@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
-    public static func reposDeleteAnEnvironment(
+    static func reposDeleteAnEnvironment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/environments/",
-                sdkPathParameter("environment_name", environmentName)
+                sdkPathParameter("environment_name", environmentName),
             ].joined(),
             config: config,
             decoder: .empty,

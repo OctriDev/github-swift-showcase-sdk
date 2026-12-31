@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets a health check of the DNS settings for the `CNAME` record configured for a repository's GitHub Pages. The
     /// first request to this endpoint returns a `202 Accepted` status and starts an asynchronous background task to get
     /// the results for the domain. After the background task completes, subsequent requests to this endpoint return a
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetPagesHealthCheck(
+    static func reposGetPagesHealthCheck(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/pages/health"
+                "/pages/health",
             ].joined(),
             config: config,
             decoder: .json,

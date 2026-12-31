@@ -7,19 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
-/// Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at higher
-/// levels that apply to the organization, and use `page` and `per_page` to paginate the results.
+public extension ActionsNamespace {
+    /// Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at
+    /// higher
+    /// levels that apply to the organization, and use `page` and `per_page` to paginate the results.
     ///
     /// List all Actions policies for an organization.
-    public func getOrgActionsPolicies(
+    func getOrgActionsPolicies(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         hasParents: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetOrgActionsPoliciesResponse {
-        return try await ActionsMethods.actionsGetOrgActionsPolicies(
+        try await ActionsMethods.actionsGetOrgActionsPolicies(
             config: config,
             org: org,
             perPage: perPage,
@@ -29,9 +30,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows without storing an
-/// explicit condition.
-    public func createOrgActionsPolicy(
+    /// Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows without storing an
+    /// explicit condition.
+    func createOrgActionsPolicy(
         org: String,
         name: String,
         enforcement: RepositoryRuleEnforcement,
@@ -39,7 +40,7 @@ extension ActionsNamespace {
         rules: [ActionsRule]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsPolicy {
-        return try await ActionsMethods.actionsCreateOrgActionsPolicy(
+        try await ActionsMethods.actionsCreateOrgActionsPolicy(
             config: config,
             org: org,
             name: name,
@@ -50,13 +51,13 @@ extension ActionsNamespace {
         )
     }
 
-/// Get a specific Actions policy for an organization.
-    public func getOrgActionsPolicy(
+    /// Get a specific Actions policy for an organization.
+    func getOrgActionsPolicy(
         org: String,
         policyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsPolicy {
-        return try await ActionsMethods.actionsGetOrgActionsPolicy(
+        try await ActionsMethods.actionsGetOrgActionsPolicy(
             config: config,
             org: org,
             policyId: policyId,
@@ -64,9 +65,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Update an Actions policy for an organization. Omitting `workflow_path` preserves the policy's existing workflow
-/// targeting.
-    public func updateOrgActionsPolicy(
+    /// Update an Actions policy for an organization. Omitting `workflow_path` preserves the policy's existing workflow
+    /// targeting.
+    func updateOrgActionsPolicy(
         org: String,
         policyId: Int,
         name: String? = nil,
@@ -75,7 +76,7 @@ extension ActionsNamespace {
         rules: [ActionsRule]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsPolicy {
-        return try await ActionsMethods.actionsUpdateOrgActionsPolicy(
+        try await ActionsMethods.actionsUpdateOrgActionsPolicy(
             config: config,
             org: org,
             policyId: policyId,
@@ -87,17 +88,18 @@ extension ActionsNamespace {
         )
     }
 
-/// Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the organization and policy to
-/// remove; the policy must belong to that organization.
+    /// Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the organization and policy
+    /// to
+    /// remove; the policy must belong to that organization.
     ///
     /// Delete an Actions policy for an organization.
     @discardableResult
-    public func deleteOrgActionsPolicy(
+    func deleteOrgActionsPolicy(
         org: String,
         policyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteOrgActionsPolicy(
+        try await ActionsMethods.actionsDeleteOrgActionsPolicy(
             config: config,
             org: org,
             policyId: policyId,
@@ -105,11 +107,11 @@ extension ActionsNamespace {
         )
     }
 
-/// Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
-/// levels, and `page` and `per_page` to paginate the results.
+    /// Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
+    /// levels, and `page` and `per_page` to paginate the results.
     ///
     /// List all Actions policies for a repository.
-    public func getRepoActionsPolicies(
+    func getRepoActionsPolicies(
         owner: String,
         repo: String,
         perPage: Int? = nil,
@@ -117,7 +119,7 @@ extension ActionsNamespace {
         hasParents: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetRepoActionsPoliciesResponse {
-        return try await ActionsMethods.actionsGetRepoActionsPolicies(
+        try await ActionsMethods.actionsGetRepoActionsPolicies(
             config: config,
             owner: owner,
             repo: repo,
@@ -128,9 +130,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows without storing an
-/// explicit condition.
-    public func createRepoActionsPolicy(
+    /// Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows without storing an
+    /// explicit condition.
+    func createRepoActionsPolicy(
         owner: String,
         repo: String,
         name: String,
@@ -139,7 +141,7 @@ extension ActionsNamespace {
         rules: [ActionsRule]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsPolicy {
-        return try await ActionsMethods.actionsCreateRepoActionsPolicy(
+        try await ActionsMethods.actionsCreateRepoActionsPolicy(
             config: config,
             owner: owner,
             repo: repo,
@@ -151,17 +153,18 @@ extension ActionsNamespace {
         )
     }
 
-/// Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy and inspect its target,
-/// source, enforcement level, and rules.
+    /// Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy and inspect its
+    /// target,
+    /// source, enforcement level, and rules.
     ///
     /// Get a specific Actions policy for a repository.
-    public func getRepoActionsPolicy(
+    func getRepoActionsPolicy(
         owner: String,
         repo: String,
         policyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsPolicy {
-        return try await ActionsMethods.actionsGetRepoActionsPolicy(
+        try await ActionsMethods.actionsGetRepoActionsPolicy(
             config: config,
             owner: owner,
             repo: repo,
@@ -171,10 +174,10 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
-/// Update an Actions policy for a repository. Omitting `workflow_path` preserves the policy's existing workflow
-/// targeting.
-    public func updateRepoActionsPolicy(
+public extension ActionsNamespace {
+    /// Update an Actions policy for a repository. Omitting `workflow_path` preserves the policy's existing workflow
+    /// targeting.
+    func updateRepoActionsPolicy(
         owner: String,
         repo: String,
         policyId: Int,
@@ -184,7 +187,7 @@ extension ActionsNamespace {
         rules: [ActionsRule]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsPolicy {
-        return try await ActionsMethods.actionsUpdateRepoActionsPolicy(
+        try await ActionsMethods.actionsUpdateRepoActionsPolicy(
             config: config,
             owner: owner,
             repo: repo,
@@ -197,18 +200,18 @@ extension ActionsNamespace {
         )
     }
 
-/// Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want to remove; this
-/// operation does not return a response body when successful.
+    /// Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want to remove; this
+    /// operation does not return a response body when successful.
     ///
     /// Delete an Actions policy for a repository.
     @discardableResult
-    public func deleteRepoActionsPolicy(
+    func deleteRepoActionsPolicy(
         owner: String,
         repo: String,
         policyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteRepoActionsPolicy(
+        try await ActionsMethods.actionsDeleteRepoActionsPolicy(
             config: config,
             owner: owner,
             repo: repo,

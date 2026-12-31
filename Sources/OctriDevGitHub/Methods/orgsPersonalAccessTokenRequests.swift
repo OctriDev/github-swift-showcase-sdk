@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct OrgsListPatGrantRequestsOptions: Codable {
+public extension OrgsMethods {
+    struct OrgsListPatGrantRequestsOptions: Codable {
         public var org: String
         public var perPage: Int?
         public var page: Int?
@@ -71,7 +71,7 @@ extension OrgsMethods {
     ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
     ///   - tokenId: The ID of the token
-    public static func orgsListPatGrantRequests(
+    static func orgsListPatGrantRequests(
         config: ClientConfig,
         options: OrgsListPatGrantRequestsOptions,
         requestOptions: RequestOptions? = nil
@@ -115,8 +115,9 @@ extension OrgsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
-            ])
+                "500": BasicError.self,
+            ]
+        )
         return responseEnvelope.sdkResources()
     }
 }

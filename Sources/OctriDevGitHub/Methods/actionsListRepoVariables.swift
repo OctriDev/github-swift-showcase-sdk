@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
     /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListRepoVariables(
+    static func actionsListRepoVariables(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,13 +36,14 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/variables"
+                "/actions/variables",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListRepoVariables", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListRepoVariables", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

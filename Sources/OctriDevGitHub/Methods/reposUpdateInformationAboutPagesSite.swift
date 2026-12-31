@@ -75,10 +75,10 @@ extension ReposMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.cname, forKey: SdkCodingKey("cname"))
-            try keyedContainer.encodeIfPresent(self.httpsEnforced, forKey: SdkCodingKey("https_enforced"))
-            try keyedContainer.encodeIfPresent(self.buildType, forKey: SdkCodingKey("build_type"))
-            try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
+            try keyedContainer.encodeIfPresent(cname, forKey: SdkCodingKey("cname"))
+            try keyedContainer.encodeIfPresent(httpsEnforced, forKey: SdkCodingKey("https_enforced"))
+            try keyedContainer.encodeIfPresent(buildType, forKey: SdkCodingKey("build_type"))
+            try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func reposGetAllTopics(
+    static func reposGetAllTopics(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetAllTopics",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

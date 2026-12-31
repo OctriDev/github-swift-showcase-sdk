@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesAddLabels")
         let actual = try await client.issues.addLabels(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    body: example.argument("body")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 301)
         let example = try MethodExample("issuesAddLabels", "301")
         await example.expectError(301) {
-        try await client.issues.addLabels(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    body: example.argument("body")
-                )
+            try await client.issues.addLabels(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                body: example.argument("body")
+            )
         }
     }
 }

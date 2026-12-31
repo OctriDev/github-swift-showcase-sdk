@@ -22,11 +22,11 @@ public struct DependabotListSelectedReposForOrgSecretResponse: Codable {
     }
 }
 
-extension DependabotListSelectedReposForOrgSecretResponse {
-    public init(from decoder: Decoder) throws {
+public extension DependabotListSelectedReposForOrgSecretResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -45,11 +45,11 @@ public struct DependabotListOrgSecretsResponse: Codable {
     }
 }
 
-extension DependabotListOrgSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension DependabotListOrgSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -59,7 +59,6 @@ public indirect enum DependabotCreateOrUpdateOrgSecretRequestBodySelectedReposit
 }
 
 extension DependabotCreateOrUpdateOrgSecretRequestBodySelectedRepositoryIdsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -122,12 +121,12 @@ public struct DependabotUpdateAlertRequestBodyAgentAssignment: Codable {
     }
 }
 
-extension DependabotUpdateAlertRequestBodyAgentAssignment {
-    public init(from decoder: Decoder) throws {
+public extension DependabotUpdateAlertRequestBodyAgentAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customInstructions = try container.sdkDecodeIfPresent(.customInstructions)
-        self.customAgent = try container.sdkDecodeIfPresent(.customAgent)
-        self.model = try container.sdkDecodeIfPresent(.model)
+        customInstructions = try container.sdkDecodeIfPresent(.customInstructions)
+        customAgent = try container.sdkDecodeIfPresent(.customAgent)
+        model = try container.sdkDecodeIfPresent(.model)
     }
 }
 
@@ -146,10 +145,10 @@ public struct DependabotListRepoSecretsResponse: Codable {
     }
 }
 
-extension DependabotListRepoSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension DependabotListRepoSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }

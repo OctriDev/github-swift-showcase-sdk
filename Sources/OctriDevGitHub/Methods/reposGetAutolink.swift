@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// This returns a single autolink reference by ID that was configured for the given repository. Information about
     /// autolinks are only available to repository administrators.
     ///
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - autolinkId: The unique identifier of the autolink.
-    public static func reposGetAutolink(
+    static func reposGetAutolink(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/autolinks/",
-                sdkPathParameter("autolink_id", autolinkId)
+                sdkPathParameter("autolink_id", autolinkId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - autolinkId: The unique identifier of the autolink.
-    public static func reposDeleteAutolink(
+    static func reposDeleteAutolink(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -67,7 +67,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/autolinks/",
-                sdkPathParameter("autolink_id", autolinkId)
+                sdkPathParameter("autolink_id", autolinkId),
             ].joined(),
             config: config,
             decoder: .empty,

@@ -35,13 +35,13 @@ public struct ActionsHostedRunnerMachineSpec: Codable {
     }
 }
 
-extension ActionsHostedRunnerMachineSpec {
-    public init(from decoder: Decoder) throws {
+public extension ActionsHostedRunnerMachineSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.cpuCores = try container.sdkDecodeRequired(.cpuCores)
-        self.memoryGb = try container.sdkDecodeRequired(.memoryGb)
-        self.storageGb = try container.sdkDecodeRequired(.storageGb)
+        id = try container.sdkDecodeRequired(.id)
+        cpuCores = try container.sdkDecodeRequired(.cpuCores)
+        memoryGb = try container.sdkDecodeRequired(.memoryGb)
+        storageGb = try container.sdkDecodeRequired(.storageGb)
     }
 }
 
@@ -85,14 +85,14 @@ public struct ActionsHostedRunnerCuratedImage: Codable {
     }
 }
 
-extension ActionsHostedRunnerCuratedImage {
-    public init(from decoder: Decoder) throws {
+public extension ActionsHostedRunnerCuratedImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.platform = try container.sdkDecodeRequired(.platform)
-        self.sizeGb = try container.sdkDecodeRequired(.sizeGb)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.source = try container.sdkDecodeRequired(.source)
+        id = try container.sdkDecodeRequired(.id)
+        platform = try container.sdkDecodeRequired(.platform)
+        sizeGb = try container.sdkDecodeRequired(.sizeGb)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        source = try container.sdkDecodeRequired(.source)
     }
 }
 
@@ -180,22 +180,22 @@ public struct ActionsHostedRunner: Codable, SdkResource {
     }
 }
 
-extension ActionsHostedRunner {
-    public init(from decoder: Decoder) throws {
+public extension ActionsHostedRunner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.imageDetails = try container.sdkDecodeIfPresent(.imageDetails)
-        self.machineSizeDetails = try container.sdkDecodeRequired(.machineSizeDetails)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.platform = try container.sdkDecodeRequired(.platform)
-        self.publicIpEnabled = try container.sdkDecodeRequired(.publicIpEnabled)
-        self.runnerGroupId = try container.sdkDecodeIfPresent(.runnerGroupId)
-        self.maximumRunners = try container.sdkDecodeIfPresent(.maximumRunners)
-        self.publicIps = try container.sdkDecodeIfPresent(.publicIps)
-        self.lastActiveOn = try container.sdkDecodeIfPresent(.lastActiveOn)
-        self.imageGen = try container.sdkDecodeIfPresent(.imageGen)
-        if let value = self.lastActiveOn {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        imageDetails = try container.sdkDecodeIfPresent(.imageDetails)
+        machineSizeDetails = try container.sdkDecodeRequired(.machineSizeDetails)
+        status = try container.sdkDecodeRequired(.status)
+        platform = try container.sdkDecodeRequired(.platform)
+        publicIpEnabled = try container.sdkDecodeRequired(.publicIpEnabled)
+        runnerGroupId = try container.sdkDecodeIfPresent(.runnerGroupId)
+        maximumRunners = try container.sdkDecodeIfPresent(.maximumRunners)
+        publicIps = try container.sdkDecodeIfPresent(.publicIps)
+        lastActiveOn = try container.sdkDecodeIfPresent(.lastActiveOn)
+        imageGen = try container.sdkDecodeIfPresent(.imageGen)
+        if let value = lastActiveOn {
             try sdkValidateDateTime("last_active_on", sdkWireString(value))
         }
     }
@@ -237,14 +237,14 @@ public struct ActionsHostedRunnerCustomImageVersion: Codable, SdkResource {
     }
 }
 
-extension ActionsHostedRunnerCustomImageVersion {
-    public init(from decoder: Decoder) throws {
+public extension ActionsHostedRunnerCustomImageVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.sizeGb = try container.sdkDecodeRequired(.sizeGb)
-        self.createdOn = try container.sdkDecodeRequired(.createdOn)
-        self.stateDetails = try container.sdkDecodeRequired(.stateDetails)
+        version = try container.sdkDecodeRequired(.version)
+        state = try container.sdkDecodeRequired(.state)
+        sizeGb = try container.sdkDecodeRequired(.sizeGb)
+        createdOn = try container.sdkDecodeRequired(.createdOn)
+        stateDetails = try container.sdkDecodeRequired(.stateDetails)
     }
 }
 
@@ -263,10 +263,10 @@ public struct ActionsHostedRunnerLimits: Codable, SdkResource {
     }
 }
 
-extension ActionsHostedRunnerLimits {
-    public init(from decoder: Decoder) throws {
+public extension ActionsHostedRunnerLimits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.publicIps = try container.sdkDecodeRequired(.publicIps)
+        publicIps = try container.sdkDecodeRequired(.publicIps)
     }
 }
 
@@ -330,17 +330,17 @@ public struct ActionsHostedRunnerCustomImage: Codable, SdkResource {
     }
 }
 
-extension ActionsHostedRunnerCustomImage {
-    public init(from decoder: Decoder) throws {
+public extension ActionsHostedRunnerCustomImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.platform = try container.sdkDecodeRequired(.platform)
-        self.totalVersionsSize = try container.sdkDecodeRequired(.totalVersionsSize)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.versionsCount = try container.sdkDecodeRequired(.versionsCount)
-        self.latestVersion = try container.sdkDecodeRequired(.latestVersion)
-        self.state = try container.sdkDecodeRequired(.state)
+        id = try container.sdkDecodeRequired(.id)
+        platform = try container.sdkDecodeRequired(.platform)
+        totalVersionsSize = try container.sdkDecodeRequired(.totalVersionsSize)
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeRequired(.source)
+        versionsCount = try container.sdkDecodeRequired(.versionsCount)
+        latestVersion = try container.sdkDecodeRequired(.latestVersion)
+        state = try container.sdkDecodeRequired(.state)
     }
 }
 
@@ -364,11 +364,11 @@ public struct ActionsHostedRunnerLimitsPublicIps: Codable {
     }
 }
 
-extension ActionsHostedRunnerLimitsPublicIps {
-    public init(from decoder: Decoder) throws {
+public extension ActionsHostedRunnerLimitsPublicIps {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maximum = try container.sdkDecodeRequired(.maximum)
-        self.currentUsage = try container.sdkDecodeRequired(.currentUsage)
+        maximum = try container.sdkDecodeRequired(.maximum)
+        currentUsage = try container.sdkDecodeRequired(.currentUsage)
     }
 }
 

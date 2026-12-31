@@ -46,15 +46,15 @@ public struct GollumEventPagesItem: Codable {
     }
 }
 
-extension GollumEventPagesItem {
-    public init(from decoder: Decoder) throws {
+public extension GollumEventPagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pageName = try container.sdkDecodeIfPresent(.pageName)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        pageName = try container.sdkDecodeIfPresent(.pageName)
+        title = try container.sdkDecodeIfPresent(.title)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        action = try container.sdkDecodeIfPresent(.action)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
     }
 }
 
@@ -101,24 +101,24 @@ public struct RepositorySubscription: Codable, SdkResource {
         self.createdAt = createdAt
         self.url = url
         self.repositoryUrl = repositoryUrl
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("repository_url", self.repositoryUrl)
     }
 }
 
-extension RepositorySubscription {
-    public init(from decoder: Decoder) throws {
+public extension RepositorySubscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subscribed = try container.sdkDecodeRequired(.subscribed)
-        self.ignored = try container.sdkDecodeRequired(.ignored)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        subscribed = try container.sdkDecodeRequired(.subscribed)
+        ignored = try container.sdkDecodeRequired(.ignored)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        url = try container.sdkDecodeRequired(.url)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("repository_url", repositoryUrl)
     }
 }
 
@@ -148,13 +148,13 @@ public struct DeleteEvent: Codable {
     }
 }
 
-extension DeleteEvent {
-    public init(from decoder: Decoder) throws {
+public extension DeleteEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.refType = try container.sdkDecodeRequired(.refType)
-        self.fullRef = try container.sdkDecodeRequired(.fullRef)
-        self.pusherType = try container.sdkDecodeRequired(.pusherType)
+        ref = try container.sdkDecodeRequired(.ref)
+        refType = try container.sdkDecodeRequired(.refType)
+        fullRef = try container.sdkDecodeRequired(.fullRef)
+        pusherType = try container.sdkDecodeRequired(.pusherType)
     }
 }
 
@@ -230,24 +230,24 @@ public struct PullRequestReviewEventReview: Codable {
     }
 }
 
-extension PullRequestReviewEventReview {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewEventReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.submittedAt = try container.sdkDecodeIfPresent(.submittedAt)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.pullRequestUrl = try container.sdkDecodeIfPresent(.pullRequestUrl)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.htmlUrl {
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        user = try container.sdkDecodeIfPresent(.user)
+        body = try container.sdkDecodeIfPresent(.body)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        submittedAt = try container.sdkDecodeIfPresent(.submittedAt)
+        state = try container.sdkDecodeIfPresent(.state)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        pullRequestUrl = try container.sdkDecodeIfPresent(.pullRequestUrl)
+        links = try container.sdkDecodeIfPresent(.links)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.pullRequestUrl {
+        if let value = pullRequestUrl {
             try sdkValidateUri("pull_request_url", value)
         }
     }
@@ -305,7 +305,7 @@ public struct ThreadSubscription: Codable, SdkResource {
         if let value = self.createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.threadUrl {
             try sdkValidateUri("thread_url", value)
         }
@@ -315,24 +315,24 @@ public struct ThreadSubscription: Codable, SdkResource {
     }
 }
 
-extension ThreadSubscription {
-    public init(from decoder: Decoder) throws {
+public extension ThreadSubscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subscribed = try container.sdkDecodeRequired(.subscribed)
-        self.ignored = try container.sdkDecodeRequired(.ignored)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.threadUrl = try container.sdkDecodeIfPresent(.threadUrl)
-        self.repositoryUrl = try container.sdkDecodeIfPresent(.repositoryUrl)
-        if let value = self.createdAt {
+        subscribed = try container.sdkDecodeRequired(.subscribed)
+        ignored = try container.sdkDecodeRequired(.ignored)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        url = try container.sdkDecodeRequired(.url)
+        threadUrl = try container.sdkDecodeIfPresent(.threadUrl)
+        repositoryUrl = try container.sdkDecodeIfPresent(.repositoryUrl)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-            try sdkValidateUri("url", self.url)
-        if let value = self.threadUrl {
+        try sdkValidateUri("url", url)
+        if let value = threadUrl {
             try sdkValidateUri("thread_url", value)
         }
-        if let value = self.repositoryUrl {
+        if let value = repositoryUrl {
             try sdkValidateUri("repository_url", value)
         }
     }
@@ -352,10 +352,10 @@ public struct GollumEvent: Codable {
     }
 }
 
-extension GollumEvent {
-    public init(from decoder: Decoder) throws {
+public extension GollumEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pages = try container.sdkDecodeRequired(.pages)
+        pages = try container.sdkDecodeRequired(.pages)
     }
 }
 
@@ -377,11 +377,11 @@ public struct ReleaseEvent: Codable {
     }
 }
 
-extension ReleaseEvent {
-    public init(from decoder: Decoder) throws {
+public extension ReleaseEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.release = try container.sdkDecodeRequired(.release)
+        action = try container.sdkDecodeRequired(.action)
+        release = try container.sdkDecodeRequired(.release)
     }
 }
 
@@ -403,11 +403,11 @@ public struct ForkEvent: Codable {
     }
 }
 
-extension ForkEvent {
-    public init(from decoder: Decoder) throws {
+public extension ForkEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.forkee = try container.sdkDecodeRequired(.forkee)
+        action = try container.sdkDecodeRequired(.action)
+        forkee = try container.sdkDecodeRequired(.forkee)
     }
 }
 
@@ -425,10 +425,10 @@ public struct PullRequestReviewCommentEventCommentLinksHtml: Codable {
     }
 }
 
-extension PullRequestReviewCommentEventCommentLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewCommentEventCommentLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -557,38 +557,38 @@ public struct Discussion: Codable {
         self.reactions = reactions
         self.timelineUrl = timelineUrl
         self.labels = labels
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension Discussion {
-    public init(from decoder: Decoder) throws {
+public extension Discussion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
-        self.answerChosenAt = try container.sdkDecodeIfPresent(.answerChosenAt)
-        self.answerChosenBy = try container.sdkDecodeIfPresent(.answerChosenBy)
-        self.answerHtmlUrl = try container.sdkDecodeIfPresent(.answerHtmlUrl)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.category = try container.sdkDecodeRequired(.category)
-        self.comments = try container.sdkDecodeRequired(.comments)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.locked = try container.sdkDecodeRequired(.locked)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.stateReason = try container.sdkDecodeIfPresent(.stateReason)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.authorAssociation = try container.sdkDecodeIfPresent(.authorAssociation)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
-        self.timelineUrl = try container.sdkDecodeIfPresent(.timelineUrl)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
+        answerChosenAt = try container.sdkDecodeIfPresent(.answerChosenAt)
+        answerChosenBy = try container.sdkDecodeIfPresent(.answerChosenBy)
+        answerHtmlUrl = try container.sdkDecodeIfPresent(.answerHtmlUrl)
+        body = try container.sdkDecodeRequired(.body)
+        category = try container.sdkDecodeRequired(.category)
+        comments = try container.sdkDecodeRequired(.comments)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        locked = try container.sdkDecodeRequired(.locked)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        number = try container.sdkDecodeRequired(.number)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        state = try container.sdkDecodeRequired(.state)
+        stateReason = try container.sdkDecodeIfPresent(.stateReason)
+        title = try container.sdkDecodeRequired(.title)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        user = try container.sdkDecodeIfPresent(.user)
+        authorAssociation = try container.sdkDecodeIfPresent(.authorAssociation)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
+        timelineUrl = try container.sdkDecodeIfPresent(.timelineUrl)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Removes an organization role from a team. For more information on organization roles, see "Using organization
     /// roles." The authenticated user must be an administrator for the organization to use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -16,7 +16,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - teamSlug: The slug of the team name.
     ///   - roleId: The unique identifier of the role.
-    public static func orgsRevokeOrgRoleTeam(
+    static func orgsRevokeOrgRoleTeam(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -31,7 +31,7 @@ extension OrgsMethods {
                 "/organization-roles/teams/",
                 sdkPathParameter("team_slug", teamSlug),
                 "/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -48,7 +48,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsRevokeAllOrgRolesUser(
+    static func orgsRevokeAllOrgRolesUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -60,7 +60,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/organization-roles/users/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

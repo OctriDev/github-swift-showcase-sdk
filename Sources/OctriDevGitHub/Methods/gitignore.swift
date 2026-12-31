@@ -23,6 +23,7 @@ public enum GitignoreMethods {
         )
         return responseEnvelope.data
     }
+
     /// Retrieves the content of a gitignore template by name. The `application/vnd.github.raw+json` media type returns
     /// the raw `.gitignore` contents; the response object includes the template name and source.
     ///

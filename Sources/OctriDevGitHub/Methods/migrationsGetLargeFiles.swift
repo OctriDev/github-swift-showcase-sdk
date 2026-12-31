@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// List files larger than 100MB found during the import > [!WARNING] > **Endpoint closing down notice:** Due to
     /// very low levels of usage and available alternatives, this endpoint is closing down and will no longer be
     /// available from 00:00 UTC on April 12, 2024. For more details and alternatives, see the
@@ -20,7 +20,7 @@ extension MigrationsMethods {
     ///     not case sensitive.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func migrationsGetLargeFiles(
+    static func migrationsGetLargeFiles(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension MigrationsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/import/large_files"
+                "/import/large_files",
             ].joined(),
             config: config,
             decoder: .json,

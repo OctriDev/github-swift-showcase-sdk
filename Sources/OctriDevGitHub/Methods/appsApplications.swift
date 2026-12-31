@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must
     /// provide a valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted.
     /// Deleting an application's grant will also delete all OAuth tokens associated with the application for the user.
@@ -18,7 +18,7 @@ extension AppsMethods {
     ///   - clientId: The client ID of the GitHub app.
     ///   - accessToken: The OAuth access token used to authenticate to the GitHub
     ///     API.
-    public static func appsDeleteAuthorization(
+    static func appsDeleteAuthorization(
         config: ClientConfig,
         clientId: String,
         accessToken: String,
@@ -46,7 +46,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - clientId: The client ID of the GitHub app.
     ///   - accessToken: The access_token of the OAuth or GitHub application.
-    public static func appsCheckToken(
+    static func appsCheckToken(
         config: ClientConfig,
         clientId: String,
         accessToken: String,
@@ -74,7 +74,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - clientId: The client ID of the GitHub app.
     ///   - accessToken: The access_token of the OAuth or GitHub application.
-    public static func appsResetToken(
+    static func appsResetToken(
         config: ClientConfig,
         clientId: String,
         accessToken: String,
@@ -101,7 +101,7 @@ struct AppsDeleteAuthorizationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.accessToken, forKey: SdkCodingKey("access_token"))
+        try keyedContainer.encode(accessToken, forKey: SdkCodingKey("access_token"))
     }
 }
 
@@ -110,7 +110,7 @@ struct AppsCheckTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.accessToken, forKey: SdkCodingKey("access_token"))
+        try keyedContainer.encode(accessToken, forKey: SdkCodingKey("access_token"))
     }
 }
 
@@ -119,6 +119,6 @@ struct AppsResetTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.accessToken, forKey: SdkCodingKey("access_token"))
+        try keyedContainer.encode(accessToken, forKey: SdkCodingKey("access_token"))
     }
 }

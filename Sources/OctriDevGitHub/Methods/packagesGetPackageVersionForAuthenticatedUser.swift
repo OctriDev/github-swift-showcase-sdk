@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Gets a specific package version for a package owned by the authenticated user. OAuth app tokens and personal
     /// access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
     /// permissions for GitHub Packages."
@@ -21,7 +21,7 @@ extension PackagesMethods {
     ///     Container registry.
     ///   - packageName: The name of the package.
     ///   - packageVersionId: Unique identifier of the package version.
-    public static func packagesGetPackageVersionForAuthenticatedUser(
+    static func packagesGetPackageVersionForAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -36,7 +36,7 @@ extension PackagesMethods {
                 "/",
                 sdkPathParameter("package_name", packageName),
                 "/versions/",
-                sdkPathParameter("package_version_id", packageVersionId)
+                sdkPathParameter("package_version_id", packageVersionId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ClassroomMethods {
+public extension ClassroomMethods {
     /// Lists classrooms. This operation is no longer available as of August 28, 2026.
     ///
     /// > [!WARNING] > **Closed notice:** This operation is no longer available as of August 28, 2026. > For more
     /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func classroomListClassrooms(
+    static func classroomListClassrooms(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
@@ -40,7 +40,7 @@ extension ClassroomMethods {
     ///   - classroomId: The unique identifier of the classroom.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func classroomGetAClassroom(
+    static func classroomGetAClassroom(
         config: ClientConfig,
         classroomId: Int,
         requestOptions: RequestOptions? = nil

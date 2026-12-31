@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testActionsDeleteWorkflowRunLogs() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteWorkflowRunLogs(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runId: 1
+        )
     }
 
     func testActionsDeleteWorkflowRunLogs403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsDeleteWorkflowRunLogs", "403")
         await example.expectError(403) {
-        try await client.actions.deleteWorkflowRunLogs(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1
-                )
+            try await client.actions.deleteWorkflowRunLogs(
+                owner: "octocat",
+                repo: "Hello-World",
+                runId: 1
+            )
         }
     }
 }

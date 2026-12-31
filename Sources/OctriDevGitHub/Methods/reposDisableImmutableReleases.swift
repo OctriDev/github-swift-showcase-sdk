@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Disables immutable releases for a repository. The authenticated user must have admin access to the repository.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposDisableImmutableReleases(
+    static func reposDisableImmutableReleases(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -28,7 +28,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/immutable-releases"
+                "/immutable-releases",
             ].joined(),
             config: config,
             decoder: .empty,

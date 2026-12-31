@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testCodespacesSetSelectedReposForOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.codespaces.setSelectedReposForOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    selectedRepositoryIds: [64780797]
-                )
+            org: "org",
+            secretName: "Example Name",
+            selectedRepositoryIds: [64_780_797]
+        )
     }
 
     func testCodespacesSetSelectedReposForOrgSecret404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codespacesSetSelectedReposForOrgSecret", "404")
         await example.expectError(404) {
-        try await client.codespaces.setSelectedReposForOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    selectedRepositoryIds: [64780797]
-                )
+            try await client.codespaces.setSelectedReposForOrgSecret(
+                org: "org",
+                secretName: "Example Name",
+                selectedRepositoryIds: [64_780_797]
+            )
         }
     }
 }

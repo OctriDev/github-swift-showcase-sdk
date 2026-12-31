@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
     /// repository, or you can compare refs and commit SHAs that exist in different repositories within the same
     /// repository network, including fork branches. For more information about how to view a repository's network, see
@@ -40,7 +40,7 @@ extension ReposMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func reposCompareCommits(
+    static func reposCompareCommits(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -57,7 +57,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/compare/",
-                sdkPathParameter("basehead", basehead)
+                sdkPathParameter("basehead", basehead),
             ].joined(),
             config: config,
             query: [
@@ -71,8 +71,9 @@ extension ReposMethods {
                 "404": BasicError.self,
                 "422": ValidationError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -27,18 +27,18 @@ public struct WorkflowDispatchResponse: Codable, SdkResource {
         self.workflowRunId = workflowRunId
         self.runUrl = runUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("run_url", self.runUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("run_url", self.runUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
     }
 }
 
-extension WorkflowDispatchResponse {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowDispatchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflowRunId = try container.sdkDecodeRequired(.workflowRunId)
-        self.runUrl = try container.sdkDecodeRequired(.runUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-            try sdkValidateUri("run_url", self.runUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        workflowRunId = try container.sdkDecodeRequired(.workflowRunId)
+        runUrl = try container.sdkDecodeRequired(.runUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        try sdkValidateUri("run_url", runUrl)
+        try sdkValidateUri("html_url", htmlUrl)
     }
 }

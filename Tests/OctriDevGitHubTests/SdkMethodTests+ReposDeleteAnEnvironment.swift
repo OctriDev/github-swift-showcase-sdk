@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testReposDeleteAnEnvironment() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteAnEnvironment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    environmentName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            environmentName: "Example Name"
+        )
     }
 }

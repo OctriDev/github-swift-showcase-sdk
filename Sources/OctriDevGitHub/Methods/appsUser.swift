@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`,
     /// or `:admin`) to access. The authenticated user has explicit permission to access repositories they own,
     /// repositories where they are a collaborator, and repositories that they can access through an organization
@@ -18,7 +18,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListInstallationsForAuthenticatedUser(
+    static func appsListInstallationsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -35,7 +35,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListInstallationsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListInstallationReposForAuthenticatedUser(
+    static func appsListInstallationReposForAuthenticatedUser(
         config: ClientConfig,
         installationId: Int,
         perPage: Int? = nil,
@@ -68,7 +69,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListInstallationReposForAuthenticatedUser",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

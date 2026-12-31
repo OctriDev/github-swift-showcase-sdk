@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
     /// midnight of the beginning of the day or week. Week begins on Monday.
     ///
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - per: The time frame to display results for.
-    public static func reposGetClones(
+    static func reposGetClones(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,12 +31,13 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/traffic/clones"
+                "/traffic/clones",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per", value: per),
-            ], decoder: .json, operationId: "reposGetClones", options: requestOptions, errors: ["403": BasicError.self])
+            ], decoder: .json, operationId: "reposGetClones", options: requestOptions, errors: ["403": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -47,7 +48,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetTopPaths(
+    static func reposGetTopPaths(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -60,7 +61,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/traffic/popular/paths"
+                "/traffic/popular/paths",
             ].joined(),
             config: config,
             decoder: .json,

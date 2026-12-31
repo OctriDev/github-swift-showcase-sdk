@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List webhooks for an organization. The authenticated user must be an organization owner to use this endpoint.
     /// OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
     /// or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
@@ -19,7 +19,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListWebhooks(
+    static func orgsListWebhooks(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -37,7 +37,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListWebhooks",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -55,7 +56,7 @@ extension OrgsMethods {
     ///     triggered for. Set to `["*"]` to receive all possible events.
     ///   - active: Determines if notifications are sent when the webhook is
     ///     triggered. Set to `true` to send notifications.
-    public static func orgsCreateWebhook(
+    static func orgsCreateWebhook(
         config: ClientConfig,
         org: String,
         name: String,
@@ -88,9 +89,9 @@ struct OrgsCreateWebhookRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.events, forKey: SdkCodingKey("events"))
-        try keyedContainer.encodeIfPresent(self.active, forKey: SdkCodingKey("active"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encodeIfPresent(active, forKey: SdkCodingKey("active"))
     }
 }

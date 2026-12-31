@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// In order to get a user's membership with an organization, the authenticated user must be an organization member.
     /// The `state` parameter in the response can be used to identify the user's membership status.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsGetMembershipForUser(
+    static func orgsGetMembershipForUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -48,7 +48,7 @@ extension OrgsMethods {
     ///   - role: The role to give the user in the organization. Can be one of: *
     ///     `admin` - The user will become an owner of the organization. * `member` -
     ///     The user will become a non-owner member of the organization.
-    public static func orgsSetMembershipForUser(
+    static func orgsSetMembershipForUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -87,6 +87,6 @@ struct OrgsSetMembershipForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(role, forKey: SdkCodingKey("role"))
     }
 }

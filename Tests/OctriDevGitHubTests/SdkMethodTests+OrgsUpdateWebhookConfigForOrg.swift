@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsUpdateWebhookConfigForOrg")
         let actual = try await client.orgs.updateWebhookConfigForOrg(
-                    org: "org",
-                    hookId: 1,
-                    url: example.argument("url"),
-                    contentType: example.argument("contentType"),
-                    secret: example.argument("secret"),
-                    insecureSsl: example.argument("insecureSsl")
-                )
+            org: "org",
+            hookId: 1,
+            url: example.argument("url"),
+            contentType: example.argument("contentType"),
+            secret: example.argument("secret"),
+            insecureSsl: example.argument("insecureSsl")
+        )
         try example.expect(actual)
     }
 }

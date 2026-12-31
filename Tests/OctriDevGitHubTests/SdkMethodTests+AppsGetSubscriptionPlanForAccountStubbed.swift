@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsGetSubscriptionPlanForAccountStubbed")
         let actual = try await client.apps.getSubscriptionPlanForAccountStubbed(
-                    accountId: 1
-                )
+            accountId: 1
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("appsGetSubscriptionPlanForAccountStubbed", "401")
         await example.expectError(401) {
-        try await client.apps.getSubscriptionPlanForAccountStubbed(
-                    accountId: 1
-                )
+            try await client.apps.getSubscriptionPlanForAccountStubbed(
+                accountId: 1
+            )
         }
     }
 }

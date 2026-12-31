@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -17,7 +17,7 @@ extension DependabotMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func dependabotListOrgSecrets(
+    static func dependabotListOrgSecrets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -31,7 +31,8 @@ extension DependabotMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "dependabotListOrgSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "dependabotListOrgSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -41,7 +42,7 @@ extension DependabotMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func dependabotGetOrgPublicKey(
+    static func dependabotGetOrgPublicKey(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -63,7 +64,7 @@ extension DependabotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func dependabotGetOrgSecret(
+    static func dependabotGetOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -75,7 +76,7 @@ extension DependabotMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/dependabot/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

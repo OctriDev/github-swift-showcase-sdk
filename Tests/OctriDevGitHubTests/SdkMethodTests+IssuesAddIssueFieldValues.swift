@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesAddIssueFieldValues")
         let actual = try await client.issues.addIssueFieldValues(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    issueFieldValues: example.argument("issueFieldValues")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            issueFieldValues: example.argument("issueFieldValues")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("issuesAddIssueFieldValues", "400")
         await example.expectError(400) {
-        try await client.issues.addIssueFieldValues(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    issueFieldValues: example.argument("issueFieldValues")
-                )
+            try await client.issues.addIssueFieldValues(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                issueFieldValues: example.argument("issueFieldValues")
+            )
         }
     }
 }

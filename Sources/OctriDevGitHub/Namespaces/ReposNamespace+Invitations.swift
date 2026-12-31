@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
-/// repository invitations.
-    public func listInvitations(
+public extension ReposNamespace {
+    /// When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
+    /// repository invitations.
+    func listInvitations(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RepositoryInvitation] {
-        return try await ReposMethods.reposListInvitations(
+        try await ReposMethods.reposListInvitations(
             config: config,
             owner: owner,
             repo: repo,
@@ -27,17 +27,19 @@ extension ReposNamespace {
         )
     }
 
-/// Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's access level; accepted
-/// values are read, write, maintain, triage, and admin. A 200 response returns the updated invitation, including its
-/// repository, invitee, inviter, and permissions.
-    public func updateInvitation(
+    /// Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's access level;
+    /// accepted
+    /// values are read, write, maintain, triage, and admin. A 200 response returns the updated invitation, including
+    /// its
+    /// repository, invitee, inviter, and permissions.
+    func updateInvitation(
         owner: String,
         repo: String,
         invitationId: Int,
         permissions: ReposUpdateInvitationRequestBodyPermissions? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryInvitation {
-        return try await ReposMethods.reposUpdateInvitation(
+        try await ReposMethods.reposUpdateInvitation(
             config: config,
             owner: owner,
             repo: repo,
@@ -47,17 +49,18 @@ extension ReposNamespace {
         )
     }
 
-/// Deletes a repository invitation from a repository. Use the repository owner, repository name, and invitation
-/// identifier to select the invitation to remove. A 204 response confirms the invitation was deleted and contains no
-/// response body.
+    /// Deletes a repository invitation from a repository. Use the repository owner, repository name, and invitation
+    /// identifier to select the invitation to remove. A 204 response confirms the invitation was deleted and contains
+    /// no
+    /// response body.
     @discardableResult
-    public func deleteInvitation(
+    func deleteInvitation(
         owner: String,
         repo: String,
         invitationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteInvitation(
+        try await ReposMethods.reposDeleteInvitation(
             config: config,
             owner: owner,
             repo: repo,

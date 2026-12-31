@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Creates a bypass for a previously push protected secret. The authenticated user must be the original author of
     /// the committed secret. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
@@ -20,7 +20,7 @@ extension SecretScanningMethods {
     ///   - reason: The reason for bypassing push protection.
     ///   - placeholderId: The ID of the push protection bypass placeholder. This
     ///     value is returned on any push protected routes.
-    public static func secretScanningCreatePushProtectionBypass(
+    static func secretScanningCreatePushProtectionBypass(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension SecretScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/secret-scanning/push-protection-bypasses"
+                "/secret-scanning/push-protection-bypasses",
             ].joined(),
             config: config,
             body: requestBody,
@@ -59,7 +59,7 @@ struct SecretScanningCreatePushProtectionBypassRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.reason, forKey: SdkCodingKey("reason"))
-        try keyedContainer.encode(self.placeholderId, forKey: SdkCodingKey("placeholder_id"))
+        try keyedContainer.encode(reason, forKey: SdkCodingKey("reason"))
+        try keyedContainer.encode(placeholderId, forKey: SdkCodingKey("placeholder_id"))
     }
 }

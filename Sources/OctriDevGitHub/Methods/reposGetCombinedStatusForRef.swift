@@ -7,9 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref
-    /// can be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
+    /// can be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of:
+    /// *
     /// **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
     /// context is `pending` * **success** if the latest status for all contexts is `success`
     ///
@@ -27,7 +28,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetCombinedStatusForRef(
+    static func reposGetCombinedStatusForRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +46,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/commits/",
                 sdkPathParameter("ref", ref),
-                "/status"
+                "/status",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +56,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetCombinedStatusForRef",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

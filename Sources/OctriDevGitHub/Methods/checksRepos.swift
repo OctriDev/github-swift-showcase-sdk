@@ -9,8 +9,8 @@ import Foundation
 
 public enum ChecksMethods {}
 
-extension ChecksMethods {
-    public struct ChecksCreateOptions: Codable {
+public extension ChecksMethods {
+    struct ChecksCreateOptions: Codable {
         public var owner: String
         public var repo: String
         public var name: String
@@ -96,7 +96,7 @@ extension ChecksMethods {
     ///     app. Each action includes a `label`, `identifier` and `description`. A
     ///     maximum of three actions are accepted. To learn more about check runs and
     ///     requested actions, see "Check runs and requested actions."
-    public static func checksCreate(
+    static func checksCreate(
         config: ClientConfig,
         options: ChecksCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -122,7 +122,7 @@ extension ChecksMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/check-runs"
+                "/check-runs",
             ].joined(),
             config: config,
             body: requestBody,
@@ -181,28 +181,28 @@ struct ChecksCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.headSha, forKey: SdkCodingKey("head_sha"))
-        try keyedContainer.encodeIfPresent(self.detailsUrl, forKey: SdkCodingKey("details_url"))
-        try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("external_id"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.startedAt, forKey: SdkCodingKey("started_at"))
-        try keyedContainer.encodeIfPresent(self.conclusion, forKey: SdkCodingKey("conclusion"))
-        try keyedContainer.encodeIfPresent(self.completedAt, forKey: SdkCodingKey("completed_at"))
-        try keyedContainer.encodeIfPresent(self.output, forKey: SdkCodingKey("output"))
-        try keyedContainer.encodeIfPresent(self.actions, forKey: SdkCodingKey("actions"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(headSha, forKey: SdkCodingKey("head_sha"))
+        try keyedContainer.encodeIfPresent(detailsUrl, forKey: SdkCodingKey("details_url"))
+        try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("external_id"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(startedAt, forKey: SdkCodingKey("started_at"))
+        try keyedContainer.encodeIfPresent(conclusion, forKey: SdkCodingKey("conclusion"))
+        try keyedContainer.encodeIfPresent(completedAt, forKey: SdkCodingKey("completed_at"))
+        try keyedContainer.encodeIfPresent(output, forKey: SdkCodingKey("output"))
+        try keyedContainer.encodeIfPresent(actions, forKey: SdkCodingKey("actions"))
     }
 
     init(options: ChecksMethods.ChecksCreateOptions) {
-        self.name = options.name
-        self.headSha = options.headSha
-        self.detailsUrl = options.detailsUrl
-        self.externalId = options.externalId
-        self.status = options.status
-        self.startedAt = options.startedAt
-        self.conclusion = options.conclusion
-        self.completedAt = options.completedAt
-        self.output = options.output
-        self.actions = options.actions
+        name = options.name
+        headSha = options.headSha
+        detailsUrl = options.detailsUrl
+        externalId = options.externalId
+        status = options.status
+        startedAt = options.startedAt
+        conclusion = options.conclusion
+        completedAt = options.completedAt
+        output = options.output
+        actions = options.actions
     }
 }

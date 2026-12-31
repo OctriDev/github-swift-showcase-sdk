@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// List custom images for an organization. OAuth tokens and personal access tokens (classic) need the
     /// `manage_runners:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsListCustomImagesForOrg(
+    static func actionsListCustomImagesForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - imageDefinitionId: Image definition ID of custom image
-    public static func actionsGetCustomImageForOrg(
+    static func actionsGetCustomImageForOrg(
         config: ClientConfig,
         org: String,
         imageDefinitionId: Int,
@@ -47,7 +47,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/hosted-runners/images/custom/",
-                sdkPathParameter("image_definition_id", imageDefinitionId)
+                sdkPathParameter("image_definition_id", imageDefinitionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -63,7 +63,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - imageDefinitionId: Image definition ID of custom image
-    public static func actionsDeleteCustomImageFromOrg(
+    static func actionsDeleteCustomImageFromOrg(
         config: ClientConfig,
         org: String,
         imageDefinitionId: Int,
@@ -75,7 +75,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/hosted-runners/images/custom/",
-                sdkPathParameter("image_definition_id", imageDefinitionId)
+                sdkPathParameter("image_definition_id", imageDefinitionId),
             ].joined(),
             config: config,
             decoder: .empty,

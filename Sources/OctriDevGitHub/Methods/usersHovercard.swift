@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Provides hovercard information. You can find out more about someone in relation to their pull requests, issues,
     /// repositories, and organizations. The `subject_type` and `subject_id` parameters provide context for the person's
     /// hovercard, which returns more information than without the parameters. For example, if you wanted to find out
@@ -22,7 +22,7 @@ extension UsersMethods {
     ///     `pull_request`. **Required** when using `subject_id`.
     ///   - subjectId: Uses the ID for the `subject_type` you specified. **Required**
     ///     when using `subject_type`.
-    public static func usersGetContextForUser(
+    static func usersGetContextForUser(
         config: ClientConfig,
         username: String,
         subjectType: UsersGetContextForUserSubjectType? = nil,
@@ -40,7 +40,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersGetContextForUser",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

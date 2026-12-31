@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Renames a branch in a repository. > [!NOTE] > Although the API responds immediately, the branch rename process
     /// might take some extra time to complete in the background. You won't be able to push to the old branch name while
     /// the rename process is in progress. For more information, see "Renaming a branch". The authenticated user must
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///     wildcard characters in branch names, use [the GraphQL
     ///     API](https://docs.github.com/graphql).
     ///   - newName: The new name of the branch.
-    public static func reposRenameBranch(
+    static func reposRenameBranch(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -43,7 +43,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/branches/",
                 sdkPathParameter("branch", branch),
-                "/rename"
+                "/rename",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,6 +61,6 @@ struct ReposRenameBranchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.newName, forKey: SdkCodingKey("new_name"))
+        try keyedContainer.encode(newName, forKey: SdkCodingKey("new_name"))
     }
 }

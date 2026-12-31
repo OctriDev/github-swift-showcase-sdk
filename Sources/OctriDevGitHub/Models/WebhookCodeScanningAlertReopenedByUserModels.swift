@@ -68,18 +68,18 @@ public struct WebhookCodeScanningAlertReopenedByUser: Codable {
     }
 }
 
-extension WebhookCodeScanningAlertReopenedByUser {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCodeScanningAlertReopenedByUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.alert = try container.sdkDecodeRequired(.alert)
-        self.commitOid = try container.sdkDecodeRequired(.commitOid)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        alert = try container.sdkDecodeRequired(.alert)
+        commitOid = try container.sdkDecodeRequired(.commitOid)
+        ref = try container.sdkDecodeRequired(.ref)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -119,14 +119,14 @@ public struct WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceLocat
     }
 }
 
-extension WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceLocation {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endColumn = try container.sdkDecodeIfPresent(.endColumn)
-        self.endLine = try container.sdkDecodeIfPresent(.endLine)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.startColumn = try container.sdkDecodeIfPresent(.startColumn)
-        self.startLine = try container.sdkDecodeIfPresent(.startLine)
+        endColumn = try container.sdkDecodeIfPresent(.endColumn)
+        endLine = try container.sdkDecodeIfPresent(.endLine)
+        path = try container.sdkDecodeIfPresent(.path)
+        startColumn = try container.sdkDecodeIfPresent(.startColumn)
+        startLine = try container.sdkDecodeIfPresent(.startLine)
     }
 }
 
@@ -152,12 +152,12 @@ public struct WebhookCodeScanningAlertReopenedByUserAlertRule: Codable {
     }
 }
 
-extension WebhookCodeScanningAlertReopenedByUserAlertRule {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCodeScanningAlertReopenedByUserAlertRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.severity = try container.sdkDecodeIfPresent(.severity)
+        description = try container.sdkDecodeRequired(.description)
+        id = try container.sdkDecodeRequired(.id)
+        severity = try container.sdkDecodeIfPresent(.severity)
     }
 }
 
@@ -175,10 +175,10 @@ public struct WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceMessa
     }
 }
 
-extension WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceMessage {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstanceMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -200,11 +200,11 @@ public struct WebhookCodeScanningAlertReopenedByUserAlertTool: Codable {
     }
 }
 
-extension WebhookCodeScanningAlertReopenedByUserAlertTool {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCodeScanningAlertReopenedByUserAlertTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        name = try container.sdkDecodeRequired(.name)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -266,18 +266,18 @@ public struct WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstance: Cod
     }
 }
 
-extension WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstance {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCodeScanningAlertReopenedByUserAlertMostRecentInstance {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.analysisKey = try container.sdkDecodeRequired(.analysisKey)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.classifications = try container.sdkDecodeIfPresent(.classifications)
-        self.commitSha = try container.sdkDecodeIfPresent(.commitSha)
-        self.location = try container.sdkDecodeIfPresent(.location)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        analysisKey = try container.sdkDecodeRequired(.analysisKey)
+        environment = try container.sdkDecodeRequired(.environment)
+        ref = try container.sdkDecodeRequired(.ref)
+        state = try container.sdkDecodeRequired(.state)
+        category = try container.sdkDecodeIfPresent(.category)
+        classifications = try container.sdkDecodeIfPresent(.classifications)
+        commitSha = try container.sdkDecodeIfPresent(.commitSha)
+        location = try container.sdkDecodeIfPresent(.location)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -361,36 +361,36 @@ public struct WebhookCodeScanningAlertReopenedByUserAlert: Codable {
         self.dismissedComment = dismissedComment
         self.fixedAt = fixedAt
         self.mostRecentInstance = mostRecentInstance
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("url", self.url)
         if let value = self.dismissedComment {
             try validateLength("dismissed_comment", sdkWireString(value), min: nil, max: 280)
         }
     }
 }
 
-extension WebhookCodeScanningAlertReopenedByUserAlert {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCodeScanningAlertReopenedByUserAlert {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.dismissedAt = try container.sdkDecodeIfPresent(.dismissedAt)
-        self.dismissedBy = try container.sdkDecodeIfPresent(.dismissedBy)
-        self.dismissedReason = try container.sdkDecodeIfPresent(.dismissedReason)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.rule = try container.sdkDecodeRequired(.rule)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.tool = try container.sdkDecodeRequired(.tool)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.dismissedComment = try container.sdkDecodeIfPresent(.dismissedComment)
-        self.fixedAt = try container.sdkDecodeIfPresent(.fixedAt)
-        self.mostRecentInstance = try container.sdkDecodeIfPresent(.mostRecentInstance)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
-        if let value = self.dismissedComment {
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        dismissedAt = try container.sdkDecodeIfPresent(.dismissedAt)
+        dismissedBy = try container.sdkDecodeIfPresent(.dismissedBy)
+        dismissedReason = try container.sdkDecodeIfPresent(.dismissedReason)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        number = try container.sdkDecodeRequired(.number)
+        rule = try container.sdkDecodeRequired(.rule)
+        state = try container.sdkDecodeIfPresent(.state)
+        tool = try container.sdkDecodeRequired(.tool)
+        url = try container.sdkDecodeRequired(.url)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        dismissedComment = try container.sdkDecodeIfPresent(.dismissedComment)
+        fixedAt = try container.sdkDecodeIfPresent(.fixedAt)
+        mostRecentInstance = try container.sdkDecodeIfPresent(.mostRecentInstance)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("url", url)
+        if let value = dismissedComment {
             try validateLength("dismissed_comment", sdkWireString(value), min: nil, max: 280)
         }
     }

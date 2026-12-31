@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersUpdateAuthenticated")
         let actual = try await client.users.updateAuthenticated(
-                    options: UsersMethods.UsersUpdateAuthenticatedOptions(
-                        name: "monalisa octocat",
-                        email: example.argument("email"),
-                        blog: "https://github.com/blog",
-                        twitterUsername: example.argument("email"),
-                        company: example.argument("email"),
-                        location: example.argument("email"),
-                        hireable: example.argument("email"),
-                        bio: example.argument("email")
-                    )
-                )
+            options: UsersMethods.UsersUpdateAuthenticatedOptions(
+                name: "monalisa octocat",
+                email: example.argument("email"),
+                blog: "https://github.com/blog",
+                twitterUsername: example.argument("email"),
+                company: example.argument("email"),
+                location: example.argument("email"),
+                hireable: example.argument("email"),
+                bio: example.argument("email")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersUpdateAuthenticated", "401")
         await example.expectError(401) {
-        try await client.users.updateAuthenticated(
-                    options: UsersMethods.UsersUpdateAuthenticatedOptions(
-                        name: "monalisa octocat",
-                        email: example.argument("email"),
-                        blog: "https://github.com/blog",
-                        twitterUsername: example.argument("email"),
-                        company: example.argument("email"),
-                        location: example.argument("email"),
-                        hireable: example.argument("email"),
-                        bio: example.argument("email")
-                    )
+            try await client.users.updateAuthenticated(
+                options: UsersMethods.UsersUpdateAuthenticatedOptions(
+                    name: "monalisa octocat",
+                    email: example.argument("email"),
+                    blog: "https://github.com/blog",
+                    twitterUsername: example.argument("email"),
+                    company: example.argument("email"),
+                    location: example.argument("email"),
+                    hireable: example.argument("email"),
+                    bio: example.argument("email")
                 )
+            )
         }
     }
 }

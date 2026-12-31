@@ -7,17 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
-/// Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app tokens
-/// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listSelfHostedRunnerGroupsForOrg(
+public extension ActionsNamespace {
+    /// Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
+    /// tokens
+    /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    func listSelfHostedRunnerGroupsForOrg(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         visibleToRepository: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListSelfHostedRunnerGroupsForOrgResponse {
-        return try await ActionsMethods.actionsListSelfHostedRunnerGroupsForOrg(
+        try await ActionsMethods.actionsListSelfHostedRunnerGroupsForOrg(
             config: config,
             org: org,
             perPage: perPage,
@@ -27,27 +28,29 @@ extension ActionsNamespace {
         )
     }
 
-/// Creates a new self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic) need
-/// the `admin:org` scope to use this endpoint.
-    public func createSelfHostedRunnerGroupForOrg(
+    /// Creates a new self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic)
+    /// need
+    /// the `admin:org` scope to use this endpoint.
+    func createSelfHostedRunnerGroupForOrg(
         options: ActionsMethods.ActionsCreateSelfHostedRunnerGroupForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunnerGroupsOrg {
-        return try await ActionsMethods.actionsCreateSelfHostedRunnerGroupForOrg(
+        try await ActionsMethods.actionsCreateSelfHostedRunnerGroupForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Gets a specific self-hosted runner group for an organization. OAuth app tokens and personal access tokens (classic)
-/// need the `admin:org` scope to use this endpoint.
-    public func getSelfHostedRunnerGroupForOrg(
+    /// Gets a specific self-hosted runner group for an organization. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `admin:org` scope to use this endpoint.
+    func getSelfHostedRunnerGroupForOrg(
         org: String,
         runnerGroupId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunnerGroupsOrg {
-        return try await ActionsMethods.actionsGetSelfHostedRunnerGroupForOrg(
+        try await ActionsMethods.actionsGetSelfHostedRunnerGroupForOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -55,28 +58,30 @@ extension ActionsNamespace {
         )
     }
 
-/// Updates the `name` and `visibility` of a self-hosted runner group in an organization. OAuth app tokens and personal
-/// access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func updateSelfHostedRunnerGroupForOrg(
+    /// Updates the `name` and `visibility` of a self-hosted runner group in an organization. OAuth app tokens and
+    /// personal
+    /// access tokens (classic) need the `admin:org` scope to use this endpoint.
+    func updateSelfHostedRunnerGroupForOrg(
         options: ActionsMethods.ActionsUpdateSelfHostedRunnerGroupForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunnerGroupsOrg {
-        return try await ActionsMethods.actionsUpdateSelfHostedRunnerGroupForOrg(
+        try await ActionsMethods.actionsUpdateSelfHostedRunnerGroupForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic) need the
-/// `admin:org` scope to use this endpoint.
+    /// Deletes a self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic) need
+    /// the
+    /// `admin:org` scope to use this endpoint.
     @discardableResult
-    public func deleteSelfHostedRunnerGroupFromOrg(
+    func deleteSelfHostedRunnerGroupFromOrg(
         org: String,
         runnerGroupId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteSelfHostedRunnerGroupFromOrg(
+        try await ActionsMethods.actionsDeleteSelfHostedRunnerGroupFromOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -84,16 +89,17 @@ extension ActionsNamespace {
         )
     }
 
-/// Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic) need
-/// the `admin:org` scope to use this endpoint.
-    public func listGithubHostedRunnersInGroupForOrg(
+    /// Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic)
+    /// need
+    /// the `admin:org` scope to use this endpoint.
+    func listGithubHostedRunnersInGroupForOrg(
         org: String,
         runnerGroupId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListGithubHostedRunnersInGroupForOrgResponse {
-        return try await ActionsMethods.actionsListGithubHostedRunnersInGroupForOrg(
+        try await ActionsMethods.actionsListGithubHostedRunnersInGroupForOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -103,16 +109,17 @@ extension ActionsNamespace {
         )
     }
 
-/// Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens and
-/// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listRepoAccessToSelfHostedRunnerGroupInOrg(
+    /// Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens
+    /// and
+    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    func listRepoAccessToSelfHostedRunnerGroupInOrg(
         org: String,
         runnerGroupId: Int,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse {
-        return try await ActionsMethods.actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
+        try await ActionsMethods.actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -122,16 +129,16 @@ extension ActionsNamespace {
         )
     }
 
-/// Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
-/// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setRepoAccessToSelfHostedRunnerGroupInOrg(
+    func setRepoAccessToSelfHostedRunnerGroupInOrg(
         org: String,
         runnerGroupId: Int,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
+        try await ActionsMethods.actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -141,18 +148,20 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
-/// Adds a repository to the list of repositories that can access a self-hosted runner group. The runner group must have
-/// `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for an organization."
-/// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+public extension ActionsNamespace {
+    /// Adds a repository to the list of repositories that can access a self-hosted runner group. The runner group must
+    /// have
+    /// `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for an
+    /// organization."
+    /// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func addRepoAccessToSelfHostedRunnerGroupInOrg(
+    func addRepoAccessToSelfHostedRunnerGroupInOrg(
         org: String,
         runnerGroupId: Int,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsAddRepoAccessToSelfHostedRunnerGroupInOrg(
+        try await ActionsMethods.actionsAddRepoAccessToSelfHostedRunnerGroupInOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -161,18 +170,20 @@ extension ActionsNamespace {
         )
     }
 
-/// Removes a repository from the list of selected repositories that can access a self-hosted runner group. The runner
-/// group must have `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for an
-/// organization." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-/// endpoint.
+    /// Removes a repository from the list of selected repositories that can access a self-hosted runner group. The
+    /// runner
+    /// group must have `visibility` set to `selected`. For more information, see "Create a self-hosted runner group for
+    /// an
+    /// organization." OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+    /// endpoint.
     @discardableResult
-    public func removeRepoAccessToSelfHostedRunnerGroupInOrg(
+    func removeRepoAccessToSelfHostedRunnerGroupInOrg(
         org: String,
         runnerGroupId: Int,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg(
+        try await ActionsMethods.actionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -181,16 +192,16 @@ extension ActionsNamespace {
         )
     }
 
-/// Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:org` scope to use this endpoint.
-    public func listSelfHostedRunnersInGroupForOrg(
+    /// Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
+    func listSelfHostedRunnersInGroupForOrg(
         org: String,
         runnerGroupId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListSelfHostedRunnersInGroupForOrgResponse {
-        return try await ActionsMethods.actionsListSelfHostedRunnersInGroupForOrg(
+        try await ActionsMethods.actionsListSelfHostedRunnersInGroupForOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -200,16 +211,16 @@ extension ActionsNamespace {
         )
     }
 
-/// Replaces the list of self-hosted runners that are part of an organization runner group. OAuth app tokens and
-/// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Replaces the list of self-hosted runners that are part of an organization runner group. OAuth app tokens and
+    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setSelfHostedRunnersInGroupForOrg(
+    func setSelfHostedRunnersInGroupForOrg(
         org: String,
         runnerGroupId: Int,
         runners: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetSelfHostedRunnersInGroupForOrg(
+        try await ActionsMethods.actionsSetSelfHostedRunnersInGroupForOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -218,16 +229,17 @@ extension ActionsNamespace {
         )
     }
 
-/// Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and personal access tokens
-/// (classic) need the `admin:org` scope to use this endpoint.
+    /// Adds a self-hosted runner to a runner group configured in an organization. OAuth tokens and personal access
+    /// tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func addSelfHostedRunnerToGroupForOrg(
+    func addSelfHostedRunnerToGroupForOrg(
         org: String,
         runnerGroupId: Int,
         runnerId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsAddSelfHostedRunnerToGroupForOrg(
+        try await ActionsMethods.actionsAddSelfHostedRunnerToGroupForOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,
@@ -236,16 +248,17 @@ extension ActionsNamespace {
         )
     }
 
-/// Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the default
-/// group. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Removes a self-hosted runner from a group configured in an organization. The runner is then returned to the
+    /// default
+    /// group. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func removeSelfHostedRunnerFromGroupForOrg(
+    func removeSelfHostedRunnerFromGroupForOrg(
         org: String,
         runnerGroupId: Int,
         runnerId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsRemoveSelfHostedRunnerFromGroupForOrg(
+        try await ActionsMethods.actionsRemoveSelfHostedRunnerFromGroupForOrg(
             config: config,
             org: org,
             runnerGroupId: runnerGroupId,

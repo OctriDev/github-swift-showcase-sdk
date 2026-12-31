@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Gets a development environment secret available to a user's codespaces without revealing its encrypted value.
     /// The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access
     /// tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - secretName: The name of the secret.
-    public static func codespacesGetSecretForAuthenticatedUser(
+    static func codespacesGetSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         requestOptions: RequestOptions? = nil
@@ -47,16 +47,17 @@ extension CodespacesMethods {
     ///     secret. You can manage the list of selected repositories using the List
     ///     selected repositories for a user secret, Set selected repositories for a
     ///     user secret, and Remove a selected repository from a user secret endpoints.
-    public static func codespacesCreateOrUpdateSecretForAuthenticatedUser(
+    static func codespacesCreateOrUpdateSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         keyId: String,
         encryptedValue: String? = nil,
-        selectedRepositoryIds:
-            [CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem]? = nil,
+        selectedRepositoryIds: [
+            CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem
+        ]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        if let encryptedValue = encryptedValue {
+        if let encryptedValue {
             try sdkValidatePattern(
                 "encrypted_value",
                 encryptedValue,
@@ -91,8 +92,8 @@ struct CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody: Encodable 
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.keyId, forKey: SdkCodingKey("key_id"))
-        try keyedContainer.encodeIfPresent(self.encryptedValue, forKey: SdkCodingKey("encrypted_value"))
-        try keyedContainer.encodeIfPresent(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(keyId, forKey: SdkCodingKey("key_id"))
+        try keyedContainer.encodeIfPresent(encryptedValue, forKey: SdkCodingKey("encrypted_value"))
+        try keyedContainer.encodeIfPresent(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull
     /// requests you want to add, from the current top of the stack upward. The first new pull request's base ref must
     /// match the current top pull request's head ref.
@@ -20,7 +20,7 @@ extension PullsMethods {
     ///   - stackNumber: The number that identifies the pull request stack.
     ///   - pullRequests: An ordered list of pull request numbers to append to the
     ///     stack, from the current top upward.
-    public static func pullRequestStacksAdd(
+    static func pullRequestStacksAdd(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/stacks/",
                 sdkPathParameter("stack_number", stackNumber),
-                "/add"
+                "/add",
             ].joined(),
             config: config,
             body: requestBody,
@@ -51,7 +51,7 @@ extension PullsMethods {
             errors: [
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": PullRequestStacksAddUnprocessableEntityError.self
+                "422": PullRequestStacksAddUnprocessableEntityError.self,
             ]
         )
         return responseEnvelope.data
@@ -67,7 +67,7 @@ extension PullsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - stackNumber: The number that identifies the pull request stack.
-    public static func pullRequestStacksUnstack(
+    static func pullRequestStacksUnstack(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -83,7 +83,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/stacks/",
                 sdkPathParameter("stack_number", stackNumber),
-                "/unstack"
+                "/unstack",
             ].joined(),
             config: config,
             decoder: .json,
@@ -100,6 +100,6 @@ struct PullRequestStacksAddRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.pullRequests, forKey: SdkCodingKey("pull_requests"))
+        try keyedContainer.encode(pullRequests, forKey: SdkCodingKey("pull_requests"))
     }
 }

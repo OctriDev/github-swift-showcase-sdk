@@ -10,22 +10,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsCreateArtifactDeploymentRecord")
         let actual = try await client.orgs.createArtifactDeploymentRecord(
-                    options: OrgsMethods.OrgsCreateArtifactDeploymentRecordOptions(
-                        org: "org",
-                        name: "awesome-image",
-                        digest: example.argument("digest"),
-                        status: example.argument("status"),
-                        logicalEnvironment: "prod",
-                        deploymentName: "deployment-pod",
-                        version: example.argument("version"),
-                        physicalEnvironment: "pacific-east",
-                        cluster: "moda-1",
-                        tags: example.argument("tags"),
-                        runtimeRisks: example.argument("version"),
-                        githubRepository: example.argument("version"),
-                        returnRecords: example.argument("version")
-                    )
-                )
+            options: OrgsMethods.OrgsCreateArtifactDeploymentRecordOptions(
+                org: "org",
+                name: "awesome-image",
+                digest: example.argument("digest"),
+                status: example.argument("status"),
+                logicalEnvironment: "prod",
+                deploymentName: "deployment-pod",
+                version: example.argument("version"),
+                physicalEnvironment: "pacific-east",
+                cluster: "moda-1",
+                tags: example.argument("tags"),
+                runtimeRisks: example.argument("version"),
+                githubRepository: example.argument("version"),
+                returnRecords: example.argument("version")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -33,23 +33,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsCreateArtifactDeploymentRecord", "403")
         await example.expectError(403) {
-        try await client.orgs.createArtifactDeploymentRecord(
-                    options: OrgsMethods.OrgsCreateArtifactDeploymentRecordOptions(
-                        org: "org",
-                        name: "awesome-image",
-                        digest: example.argument("digest"),
-                        status: example.argument("status"),
-                        logicalEnvironment: "prod",
-                        deploymentName: "deployment-pod",
-                        version: example.argument("version"),
-                        physicalEnvironment: "pacific-east",
-                        cluster: "moda-1",
-                        tags: example.argument("tags"),
-                        runtimeRisks: example.argument("version"),
-                        githubRepository: example.argument("version"),
-                        returnRecords: example.argument("version")
-                    )
+            try await client.orgs.createArtifactDeploymentRecord(
+                options: OrgsMethods.OrgsCreateArtifactDeploymentRecordOptions(
+                    org: "org",
+                    name: "awesome-image",
+                    digest: example.argument("digest"),
+                    status: example.argument("status"),
+                    logicalEnvironment: "prod",
+                    deploymentName: "deployment-pod",
+                    version: example.argument("version"),
+                    physicalEnvironment: "pacific-east",
+                    cluster: "moda-1",
+                    tags: example.argument("tags"),
+                    runtimeRisks: example.argument("version"),
+                    githubRepository: example.argument("version"),
+                    returnRecords: example.argument("version")
                 )
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new "Add or update team repository
     /// permissions" endpoint. To add a repository to a team or update the team's permission on a repository, the
@@ -28,7 +28,7 @@ extension TeamsMethods {
     ///     determine what permission to grant the team on this repository.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsAddOrUpdateRepoPermissionsLegacy(
+    static func teamsAddOrUpdateRepoPermissionsLegacy(
         config: ClientConfig,
         teamId: Int,
         owner: String,
@@ -46,7 +46,7 @@ extension TeamsMethods {
                 "/repos/",
                 sdkPathParameter("owner", owner),
                 "/",
-                sdkPathParameter("repo", repo)
+                sdkPathParameter("repo", repo),
             ].joined(),
             config: config,
             body: requestBody,
@@ -76,6 +76,6 @@ struct TeamsAddOrUpdateRepoPermissionsLegacyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.permission, forKey: SdkCodingKey("permission"))
+        try keyedContainer.encodeIfPresent(permission, forKey: SdkCodingKey("permission"))
     }
 }

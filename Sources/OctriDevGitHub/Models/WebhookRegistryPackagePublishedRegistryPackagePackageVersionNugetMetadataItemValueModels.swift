@@ -15,7 +15,6 @@ public indirect enum WebhookRegistryPackagePublishedRegistryPackagePackageVersio
 }
 
 extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Bool.self) {
@@ -94,12 +93,12 @@ public struct WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetM
     }
 }
 
-extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValueObject {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.branch = try container.sdkDecodeIfPresent(.branch)
-        self.commit = try container.sdkDecodeIfPresent(.commit)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        branch = try container.sdkDecodeIfPresent(.branch)
+        commit = try container.sdkDecodeIfPresent(.commit)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }

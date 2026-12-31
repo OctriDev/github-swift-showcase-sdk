@@ -13,7 +13,6 @@ public indirect enum ActionsRule {
 }
 
 extension ActionsRule: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,13 +40,13 @@ extension ActionsRule: Codable {
 extension ActionsRule {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "restrict_actions_actors": return .actionsRuleRestrictActionsActors(
-            try ActionsRuleRestrictActionsActors(from: decoder)
-        )
-        case "restrict_action_events": return .actionsRuleRestrictActionEvents(
-            try ActionsRuleRestrictActionEvents(from: decoder)
-        )
-        default: return nil
+        case "restrict_actions_actors": try .actionsRuleRestrictActionsActors(
+                ActionsRuleRestrictActionsActors(from: decoder)
+            )
+        case "restrict_action_events": try .actionsRuleRestrictActionEvents(
+                ActionsRuleRestrictActionEvents(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -70,16 +69,16 @@ public struct ActionsRuleRestrictActionEvents: Codable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, ActionsRuleRestrictActionEventsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ActionsRuleRestrictActionEventsType.allCases.map(\.rawValue))
     }
 }
 
-extension ActionsRuleRestrictActionEvents {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRuleRestrictActionEvents {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, ActionsRuleRestrictActionEventsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, ActionsRuleRestrictActionEventsType.allCases.map(\.rawValue))
     }
 }
 
@@ -97,10 +96,10 @@ public struct ActionsRuleRestrictActionEventsParameters: Codable {
     }
 }
 
-extension ActionsRuleRestrictActionEventsParameters {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRuleRestrictActionEventsParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedEvents = try container.sdkDecodeRequired(.allowedEvents)
+        allowedEvents = try container.sdkDecodeRequired(.allowedEvents)
     }
 }
 
@@ -118,10 +117,10 @@ public struct ActionsRuleRestrictActionsActorsParameters: Codable {
     }
 }
 
-extension ActionsRuleRestrictActionsActorsParameters {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRuleRestrictActionsActorsParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedActors = try container.sdkDecodeRequired(.allowedActors)
+        allowedActors = try container.sdkDecodeRequired(.allowedActors)
     }
 }
 
@@ -143,16 +142,16 @@ public struct ActionsRuleRestrictActionsActors: Codable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, ActionsRuleRestrictActionsActorsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ActionsRuleRestrictActionsActorsType.allCases.map(\.rawValue))
     }
 }
 
-extension ActionsRuleRestrictActionsActors {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRuleRestrictActionsActors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, ActionsRuleRestrictActionsActorsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, ActionsRuleRestrictActionsActorsType.allCases.map(\.rawValue))
     }
 }
 
@@ -174,11 +173,11 @@ public struct ActionsRuleParamsActor: Codable {
     }
 }
 
-extension ActionsRuleParamsActor {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRuleParamsActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

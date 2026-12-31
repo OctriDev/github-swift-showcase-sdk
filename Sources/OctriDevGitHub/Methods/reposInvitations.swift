@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
     /// repository invitations.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListInvitations(
+    static func reposListInvitations(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,8 @@ extension ReposMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListInvitations", options: requestOptions)
+            ], decoder: .json, operationId: "reposListInvitations", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

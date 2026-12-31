@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition")
         let actual = try await client.orgs.customPropertiesForReposCreateOrUpdateOrganizationDefinition(
-                    options: OrgsMethods.OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions(
-                        org: "org",
-                        customPropertyName: "Example Name",
-                        valueType: example.argument("valueType"),
-                        required: true,
-                        defaultValue: example.argument("defaultValue"),
-                        description: "Prod or dev environment",
-                        allowedValues: ["production", "development"],
-                        valuesEditableBy: example.argument("valuesEditableBy"),
-                        requireExplicitValues: example.argument("valuesEditableBy")
-                    )
-                )
+            options: OrgsMethods.OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions(
+                org: "org",
+                customPropertyName: "Example Name",
+                valueType: example.argument("valueType"),
+                required: true,
+                defaultValue: example.argument("defaultValue"),
+                description: "Prod or dev environment",
+                allowedValues: ["production", "development"],
+                valuesEditableBy: example.argument("valuesEditableBy"),
+                requireExplicitValues: example.argument("valuesEditableBy")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition", "403")
         await example.expectError(403) {
-        try await client.orgs.customPropertiesForReposCreateOrUpdateOrganizationDefinition(
-                    options: OrgsMethods.OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions(
-                        org: "org",
-                        customPropertyName: "Example Name",
-                        valueType: example.argument("valueType"),
-                        required: true,
-                        defaultValue: example.argument("defaultValue"),
-                        description: "Prod or dev environment",
-                        allowedValues: ["production", "development"],
-                        valuesEditableBy: example.argument("valuesEditableBy"),
-                        requireExplicitValues: example.argument("valuesEditableBy")
-                    )
+            try await client.orgs.customPropertiesForReposCreateOrUpdateOrganizationDefinition(
+                options: OrgsMethods.OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions(
+                    org: "org",
+                    customPropertyName: "Example Name",
+                    valueType: example.argument("valueType"),
+                    required: true,
+                    defaultValue: example.argument("defaultValue"),
+                    description: "Prod or dev environment",
+                    allowedValues: ["production", "development"],
+                    valuesEditableBy: example.argument("valuesEditableBy"),
+                    requireExplicitValues: example.argument("valuesEditableBy")
                 )
+            )
         }
     }
 }

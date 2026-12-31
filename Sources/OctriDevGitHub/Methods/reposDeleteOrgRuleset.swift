@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to identify the
     /// organization ruleset to remove. A 204 response confirms deletion and has no response body.
     ///
@@ -16,7 +16,7 @@ extension ReposMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - rulesetId: The ID of the ruleset.
-    public static func reposDeleteOrgRuleset(
+    static func reposDeleteOrgRuleset(
         config: ClientConfig,
         org: String,
         rulesetId: Int,

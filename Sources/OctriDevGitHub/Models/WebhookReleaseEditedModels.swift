@@ -19,10 +19,10 @@ public struct WebhookReleaseEditedChangesMakeLatest: Codable {
     }
 }
 
-extension WebhookReleaseEditedChangesMakeLatest {
-    public init(from decoder: Decoder) throws {
+public extension WebhookReleaseEditedChangesMakeLatest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeRequired(.to)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 
@@ -82,17 +82,17 @@ public struct WebhookReleaseEdited: Codable {
     }
 }
 
-extension WebhookReleaseEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookReleaseEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.release = try container.sdkDecodeRequired(.release)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        release = try container.sdkDecodeRequired(.release)
+        repository = try container.sdkDecodeRequired(.repository)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 
@@ -127,13 +127,13 @@ public struct WebhookReleaseEditedChanges: Codable {
     }
 }
 
-extension WebhookReleaseEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookReleaseEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.tagName = try container.sdkDecodeIfPresent(.tagName)
-        self.makeLatest = try container.sdkDecodeIfPresent(.makeLatest)
+        body = try container.sdkDecodeIfPresent(.body)
+        name = try container.sdkDecodeIfPresent(.name)
+        tagName = try container.sdkDecodeIfPresent(.tagName)
+        makeLatest = try container.sdkDecodeIfPresent(.makeLatest)
     }
 }
 
@@ -151,10 +151,10 @@ public struct WebhookReleaseEditedChangesName: Codable {
     }
 }
 
-extension WebhookReleaseEditedChangesName {
-    public init(from decoder: Decoder) throws {
+public extension WebhookReleaseEditedChangesName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -172,10 +172,10 @@ public struct WebhookReleaseEditedChangesBody: Codable {
     }
 }
 
-extension WebhookReleaseEditedChangesBody {
-    public init(from decoder: Decoder) throws {
+public extension WebhookReleaseEditedChangesBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -193,10 +193,10 @@ public struct WebhookReleaseEditedChangesTagName: Codable {
     }
 }
 
-extension WebhookReleaseEditedChangesTagName {
-    public init(from decoder: Decoder) throws {
+public extension WebhookReleaseEditedChangesTagName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 

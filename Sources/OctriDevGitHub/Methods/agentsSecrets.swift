@@ -9,7 +9,7 @@ import Foundation
 
 public enum AgentsMethods {}
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists all secrets available in an organization without revealing their encrypted values. Authenticated users
     /// must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
@@ -21,7 +21,7 @@ extension AgentsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func agentsListOrgSecrets(
+    static func agentsListOrgSecrets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -35,7 +35,8 @@ extension AgentsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "agentsListOrgSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "agentsListOrgSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension AgentsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func agentsGetOrgPublicKey(
+    static func agentsGetOrgPublicKey(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -70,7 +71,7 @@ extension AgentsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func agentsGetOrgSecret(
+    static func agentsGetOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -82,7 +83,7 @@ extension AgentsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/agents/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

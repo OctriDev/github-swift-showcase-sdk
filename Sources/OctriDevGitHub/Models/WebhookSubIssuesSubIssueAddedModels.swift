@@ -69,19 +69,19 @@ public struct WebhookSubIssuesSubIssueAdded: Codable {
     }
 }
 
-extension WebhookSubIssuesSubIssueAdded {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSubIssuesSubIssueAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.parentIssueId = try container.sdkDecodeRequired(.parentIssueId)
-        self.parentIssue = try container.sdkDecodeRequired(.parentIssue)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.subIssueId = try container.sdkDecodeIfPresent(.subIssueId)
-        self.subIssue = try container.sdkDecodeIfPresent(.subIssue)
-        self.subIssueRepo = try container.sdkDecodeIfPresent(.subIssueRepo)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        parentIssueId = try container.sdkDecodeRequired(.parentIssueId)
+        parentIssue = try container.sdkDecodeRequired(.parentIssue)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        subIssueId = try container.sdkDecodeIfPresent(.subIssueId)
+        subIssue = try container.sdkDecodeIfPresent(.subIssue)
+        subIssueRepo = try container.sdkDecodeIfPresent(.subIssueRepo)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the settings for whether workflows from fork pull requests can run on private repositories in an
     /// organization.
     ///
@@ -22,7 +22,7 @@ extension ActionsMethods {
     ///     to workflows triggered by pull requests from forks.
     ///   - requireApprovalForForkPrWorkflows: Whether workflows triggered by pull
     ///     requests from forks require approval from a repository administrator to run.
-    public static func actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
+    static func actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
         config: ClientConfig,
         org: String,
         runWorkflowsFromForkPullRequests: Bool,
@@ -61,19 +61,19 @@ struct ActionsSetPrivateRepoForkPrWorkflowsSettingsOrganizationRequestBody: Enco
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encode(
-            self.runWorkflowsFromForkPullRequests,
+            runWorkflowsFromForkPullRequests,
             forKey: SdkCodingKey("run_workflows_from_fork_pull_requests")
         )
         try keyedContainer.encodeIfPresent(
-            self.sendWriteTokensToWorkflows,
+            sendWriteTokensToWorkflows,
             forKey: SdkCodingKey("send_write_tokens_to_workflows")
         )
         try keyedContainer.encodeIfPresent(
-            self.sendSecretsAndVariables,
+            sendSecretsAndVariables,
             forKey: SdkCodingKey("send_secrets_and_variables")
         )
         try keyedContainer.encodeIfPresent(
-            self.requireApprovalForForkPrWorkflows,
+            requireApprovalForForkPrWorkflows,
             forKey: SdkCodingKey("require_approval_for_fork_pr_workflows")
         )
     }

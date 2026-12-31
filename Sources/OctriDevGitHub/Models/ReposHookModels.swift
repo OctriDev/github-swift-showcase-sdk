@@ -89,39 +89,39 @@ public struct Hook: Codable, SdkResource {
         self.pingUrl = pingUrl
         self.lastResponse = lastResponse
         self.deliveriesUrl = deliveriesUrl
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("test_url", self.testUrl)
-            try sdkValidateUri("ping_url", self.pingUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("test_url", self.testUrl)
+        try sdkValidateUri("ping_url", self.pingUrl)
         if let value = self.deliveriesUrl {
             try sdkValidateUri("deliveries_url", value)
         }
     }
 }
 
-extension Hook {
-    public init(from decoder: Decoder) throws {
+public extension Hook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.testUrl = try container.sdkDecodeRequired(.testUrl)
-        self.pingUrl = try container.sdkDecodeRequired(.pingUrl)
-        self.lastResponse = try container.sdkDecodeRequired(.lastResponse)
-        self.deliveriesUrl = try container.sdkDecodeIfPresent(.deliveriesUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("test_url", self.testUrl)
-            try sdkValidateUri("ping_url", self.pingUrl)
-        if let value = self.deliveriesUrl {
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        active = try container.sdkDecodeRequired(.active)
+        events = try container.sdkDecodeRequired(.events)
+        config = try container.sdkDecodeRequired(.config)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        url = try container.sdkDecodeRequired(.url)
+        testUrl = try container.sdkDecodeRequired(.testUrl)
+        pingUrl = try container.sdkDecodeRequired(.pingUrl)
+        lastResponse = try container.sdkDecodeRequired(.lastResponse)
+        deliveriesUrl = try container.sdkDecodeIfPresent(.deliveriesUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("test_url", testUrl)
+        try sdkValidateUri("ping_url", pingUrl)
+        if let value = deliveriesUrl {
             try sdkValidateUri("deliveries_url", value)
         }
     }
@@ -149,11 +149,11 @@ public struct HookResponse: Codable {
     }
 }
 
-extension HookResponse {
-    public init(from decoder: Decoder) throws {
+public extension HookResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeIfPresent(.code)
+        status = try container.sdkDecodeIfPresent(.status)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }

@@ -50,7 +50,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/issue-fields/",
-                sdkPathParameter("issue_field_id", issueFieldId)
+                sdkPathParameter("issue_field_id", issueFieldId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -74,10 +74,10 @@ extension OrgsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
-            try keyedContainer.encodeIfPresent(self.options, forKey: SdkCodingKey("options"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
+            try keyedContainer.encodeIfPresent(options, forKey: SdkCodingKey("options"))
         }
     }
 }

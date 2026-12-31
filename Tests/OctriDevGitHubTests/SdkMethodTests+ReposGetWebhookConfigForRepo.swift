@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetWebhookConfigForRepo")
         let actual = try await client.repos.getWebhookConfigForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    hookId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            hookId: 1
+        )
         try example.expect(actual)
     }
 }

@@ -111,28 +111,28 @@ public struct WebhookRegistryPackagePublishedRegistryPackageOwner: Codable {
     }
 }
 
-extension WebhookRegistryPackagePublishedRegistryPackageOwner {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackagePublishedRegistryPackageOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeRequired(.followersUrl)
-        self.followingUrl = try container.sdkDecodeRequired(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeRequired(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeRequired(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeRequired(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeRequired(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeRequired(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeRequired(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeRequired(.subscriptionsUrl)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
+        followersUrl = try container.sdkDecodeRequired(.followersUrl)
+        followingUrl = try container.sdkDecodeRequired(.followingUrl)
+        gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
+        gravatarId = try container.sdkDecodeRequired(.gravatarId)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        organizationsUrl = try container.sdkDecodeRequired(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeRequired(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeRequired(.reposUrl)
+        siteAdmin = try container.sdkDecodeRequired(.siteAdmin)
+        starredUrl = try container.sdkDecodeRequired(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeRequired(.subscriptionsUrl)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
     }
 }
 

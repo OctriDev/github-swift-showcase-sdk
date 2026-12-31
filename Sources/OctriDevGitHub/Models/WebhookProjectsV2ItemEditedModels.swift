@@ -50,15 +50,15 @@ public struct WebhookProjectsV2ItemEdited: Codable {
     }
 }
 
-extension WebhookProjectsV2ItemEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.projectsV2Item = try container.sdkDecodeRequired(.projectsV2Item)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        organization = try container.sdkDecodeRequired(.organization)
+        projectsV2Item = try container.sdkDecodeRequired(.projectsV2Item)
+        sender = try container.sdkDecodeRequired(.sender)
+        changes = try container.sdkDecodeIfPresent(.changes)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 

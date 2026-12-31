@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposReplaceAllTopics")
         let actual = try await client.repos.replaceAllTopics(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    names: ["octocat", "atom", "electron", "api"]
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            names: ["octocat", "atom", "electron", "api"]
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposReplaceAllTopics", "404")
         await example.expectError(404) {
-        try await client.repos.replaceAllTopics(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    names: ["octocat", "atom", "electron", "api"]
-                )
+            try await client.repos.replaceAllTopics(
+                owner: "octocat",
+                repo: "Hello-World",
+                names: ["octocat", "atom", "electron", "api"]
+            )
         }
     }
 }

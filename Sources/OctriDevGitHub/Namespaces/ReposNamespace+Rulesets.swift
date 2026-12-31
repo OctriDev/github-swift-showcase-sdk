@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
-/// `targets` to filter by a comma-separated list of rule targets.
+public extension ReposNamespace {
+    /// Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
+    /// `targets` to filter by a comma-separated list of rule targets.
     ///
     /// Get all the rulesets for a repository.
-    public func getRepoRulesets(
+    func getRepoRulesets(
         owner: String,
         repo: String,
         perPage: Int? = nil,
@@ -21,7 +21,7 @@ extension ReposNamespace {
         targets: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RepositoryRuleset] {
-        return try await ReposMethods.reposGetRepoRulesets(
+        try await ReposMethods.reposGetRepoRulesets(
             config: config,
             owner: owner,
             repo: repo,
@@ -33,45 +33,46 @@ extension ReposNamespace {
         )
     }
 
-/// Creates a ruleset for a repository to apply rules when its specified conditions are met. Supply a `name` and
-/// `enforcement` level, and use `target`, `conditions`, and `rules` to configure where the ruleset applies and which
-/// rules it enforces. You can also configure actors that can bypass the ruleset with `bypass_actors`.
+    /// Creates a ruleset for a repository to apply rules when its specified conditions are met. Supply a `name` and
+    /// `enforcement` level, and use `target`, `conditions`, and `rules` to configure where the ruleset applies and
+    /// which
+    /// rules it enforces. You can also configure actors that can bypass the ruleset with `bypass_actors`.
     ///
     /// Create a ruleset for a repository.
-    public func createRepoRuleset(
+    func createRepoRuleset(
         options: ReposMethods.ReposCreateRepoRulesetOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposCreateRepoRuleset(
+        try await ReposMethods.reposCreateRepoRuleset(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
-/// repository."
-    public func getRepoRuleSuites(
+    /// Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
+    /// repository."
+    func getRepoRuleSuites(
         options: ReposMethods.ReposGetRepoRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RuleSuites {
-        return try await ReposMethods.reposGetRepoRuleSuites(
+        try await ReposMethods.reposGetRepoRuleSuites(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Gets information about a suite of rule evaluations from within a repository. For more information, see "Managing
-/// rulesets for a repository."
-    public func getRepoRuleSuite(
+    /// Gets information about a suite of rule evaluations from within a repository. For more information, see "Managing
+    /// rulesets for a repository."
+    func getRepoRuleSuite(
         owner: String,
         repo: String,
         ruleSuiteId: Int,
         includeMetadata: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RuleSuite {
-        return try await ReposMethods.reposGetRepoRuleSuite(
+        try await ReposMethods.reposGetRepoRuleSuite(
             config: config,
             owner: owner,
             repo: repo,
@@ -81,16 +82,17 @@ extension ReposNamespace {
         )
     }
 
-/// Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors` property is
-/// only returned if the user making the API request has write access to the ruleset.
-    public func getRepoRuleset(
+    /// Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors` property
+    /// is
+    /// only returned if the user making the API request has write access to the ruleset.
+    func getRepoRuleset(
         owner: String,
         repo: String,
         rulesetId: Int,
         includesParents: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposGetRepoRuleset(
+        try await ReposMethods.reposGetRepoRuleset(
             config: config,
             owner: owner,
             repo: repo,
@@ -100,34 +102,36 @@ extension ReposNamespace {
         )
     }
 
-/// Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties you want to set,
-/// including its target, enforcement level, bypass actors, conditions, or rules. Use `evaluate` to test rules before
-/// enforcement; this option is available only with GitHub Enterprise.
+    /// Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties you want to set,
+    /// including its target, enforcement level, bypass actors, conditions, or rules. Use `evaluate` to test rules
+    /// before
+    /// enforcement; this option is available only with GitHub Enterprise.
     ///
     /// Update a ruleset for a repository.
-    public func updateRepoRuleset(
+    func updateRepoRuleset(
         options: ReposMethods.ReposUpdateRepoRulesetOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposUpdateRepoRuleset(
+        try await ReposMethods.reposUpdateRepoRuleset(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and specify the ruleset with
-/// `ruleset_id`. The operation returns no content when the ruleset is deleted.
+    /// Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and specify the ruleset
+    /// with
+    /// `ruleset_id`. The operation returns no content when the ruleset is deleted.
     ///
     /// Delete a ruleset for a repository.
     @discardableResult
-    public func deleteRepoRuleset(
+    func deleteRepoRuleset(
         owner: String,
         repo: String,
         rulesetId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteRepoRuleset(
+        try await ReposMethods.reposDeleteRepoRuleset(
             config: config,
             owner: owner,
             repo: repo,
@@ -136,11 +140,12 @@ extension ReposNamespace {
         )
     }
 
-/// Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and `per_page`
-/// to navigate its history. Each result identifies the version, the actor who updated it, and the update time.
+    /// Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
+    /// `per_page`
+    /// to navigate its history. Each result identifies the version, the actor who updated it, and the update time.
     ///
     /// Get the history of a repository ruleset.
-    public func getRepoRulesetHistory(
+    func getRepoRulesetHistory(
         owner: String,
         repo: String,
         rulesetId: Int,
@@ -148,7 +153,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RulesetVersion] {
-        return try await ReposMethods.reposGetRepoRulesetHistory(
+        try await ReposMethods.reposGetRepoRulesetHistory(
             config: config,
             owner: owner,
             repo: repo,
@@ -160,20 +165,22 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
-/// Retrieves a specific historical version of a repository ruleset. Identify the repository and ruleset with `owner`,
-/// `repo`, and `ruleset_id`, then specify the version with `version_id`. The response includes the version details and
-/// the ruleset state for that version.
+public extension ReposNamespace {
+    /// Retrieves a specific historical version of a repository ruleset. Identify the repository and ruleset with
+    /// `owner`,
+    /// `repo`, and `ruleset_id`, then specify the version with `version_id`. The response includes the version details
+    /// and
+    /// the ruleset state for that version.
     ///
     /// Get a version of a repository ruleset.
-    public func getRepoRulesetVersion(
+    func getRepoRulesetVersion(
         owner: String,
         repo: String,
         rulesetId: Int,
         versionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> RulesetVersionWithState {
-        return try await ReposMethods.reposGetRepoRulesetVersion(
+        try await ReposMethods.reposGetRepoRulesetVersion(
             config: config,
             owner: owner,
             repo: repo,

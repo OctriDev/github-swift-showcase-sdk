@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsCreateReview")
         let actual = try await client.pulls.createReview(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    commitId: "ecdd80bb57125d7ba9641ffaa4d7d2c19d3f3091",
-                    body: "This is close to perfect! Please address the suggested inline change.",
-                    event: example.argument("event"),
-                    comments: example.argument("comments")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            pullNumber: 1,
+            commitId: "ecdd80bb57125d7ba9641ffaa4d7d2c19d3f3091",
+            body: "This is close to perfect! Please address the suggested inline change.",
+            event: example.argument("event"),
+            comments: example.argument("comments")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("pullsCreateReview", "403")
         await example.expectError(403) {
-        try await client.pulls.createReview(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    commitId: "ecdd80bb57125d7ba9641ffaa4d7d2c19d3f3091",
-                    body: "This is close to perfect! Please address the suggested inline change.",
-                    event: example.argument("event"),
-                    comments: example.argument("comments")
-                )
+            try await client.pulls.createReview(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                commitId: "ecdd80bb57125d7ba9641ffaa4d7d2c19d3f3091",
+                body: "This is close to perfect! Please address the suggested inline change.",
+                event: example.argument("event"),
+                comments: example.argument("comments")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// List all the repositories for this organization migration.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension MigrationsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func migrationsListReposForOrg(
+    static func migrationsListReposForOrg(
         config: ClientConfig,
         org: String,
         migrationId: Int,
@@ -32,7 +32,7 @@ extension MigrationsMethods {
                 sdkPathParameter("org", org),
                 "/migrations/",
                 sdkPathParameter("migration_id", migrationId),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
@@ -42,7 +42,8 @@ extension MigrationsMethods {
             decoder: .json,
             operationId: "migrationsListReposForOrg",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -54,7 +55,7 @@ extension MigrationsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func migrationsListReposForAuthenticatedUser(
+    static func migrationsListReposForAuthenticatedUser(
         config: ClientConfig,
         migrationId: Int,
         perPage: Int? = nil,
@@ -72,7 +73,8 @@ extension MigrationsMethods {
             decoder: .json,
             operationId: "migrationsListReposForAuthenticatedUser",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

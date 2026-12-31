@@ -7,33 +7,39 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
-/// Gets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
-/// enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-/// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission
-/// is not available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
-    public func getActionsCacheRetentionLimitForEnterprise(
+public extension ActionsNamespace {
+    /// Gets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
+    /// enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need
+    /// the
+    /// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained
+    /// permission
+    /// is not available to callers. To use this API, you must use an OAuth app token or a personal access token
+    /// (classic).
+    func getActionsCacheRetentionLimitForEnterprise(
         enterprise: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsCacheRetentionLimitForEnterprise {
-        return try await ActionsMethods.actionsGetActionsCacheRetentionLimitForEnterprise(
+        try await ActionsMethods.actionsGetActionsCacheRetentionLimitForEnterprise(
             config: config,
             enterprise: enterprise,
             requestOptions: requestOptions
         )
     }
 
-/// Sets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
-/// enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the
-/// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission
-/// is not available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
+    /// Sets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
+    /// enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need
+    /// the
+    /// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained
+    /// permission
+    /// is not available to callers. To use this API, you must use an OAuth app token or a personal access token
+    /// (classic).
     @discardableResult
-    public func setActionsCacheRetentionLimitForEnterprise(
+    func setActionsCacheRetentionLimitForEnterprise(
         enterprise: String,
         maxCacheRetentionDays: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetActionsCacheRetentionLimitForEnterprise(
+        try await ActionsMethods.actionsSetActionsCacheRetentionLimitForEnterprise(
             config: config,
             enterprise: enterprise,
             maxCacheRetentionDays: maxCacheRetentionDays,
@@ -41,32 +47,38 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this enterprise
-/// may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-/// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission
-/// is not available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
-    public func getActionsCacheStorageLimitForEnterprise(
+    /// Gets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
+    /// enterprise
+    /// may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
+    /// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained
+    /// permission
+    /// is not available to callers. To use this API, you must use an OAuth app token or a personal access token
+    /// (classic).
+    func getActionsCacheStorageLimitForEnterprise(
         enterprise: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsCacheStorageLimitForEnterprise {
-        return try await ActionsMethods.actionsGetActionsCacheStorageLimitForEnterprise(
+        try await ActionsMethods.actionsGetActionsCacheStorageLimitForEnterprise(
             config: config,
             enterprise: enterprise,
             requestOptions: requestOptions
         )
     }
 
-/// Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this enterprise
-/// may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-/// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission
-/// is not available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
+    /// Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
+    /// enterprise
+    /// may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
+    /// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained
+    /// permission
+    /// is not available to callers. To use this API, you must use an OAuth app token or a personal access token
+    /// (classic).
     @discardableResult
-    public func setActionsCacheStorageLimitForEnterprise(
+    func setActionsCacheStorageLimitForEnterprise(
         enterprise: String,
         maxCacheSizeGb: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetActionsCacheStorageLimitForEnterprise(
+        try await ActionsMethods.actionsSetActionsCacheStorageLimitForEnterprise(
             config: config,
             enterprise: enterprise,
             maxCacheSizeGb: maxCacheSizeGb,
@@ -74,30 +86,32 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets GitHub Actions cache retention limit for an organization. All repositories under this organization may not set
-/// a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
-/// scope to use this endpoint.
-    public func getActionsCacheRetentionLimitForOrganization(
+    /// Gets GitHub Actions cache retention limit for an organization. All repositories under this organization may not
+    /// set
+    /// a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
+    /// scope to use this endpoint.
+    func getActionsCacheRetentionLimitForOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsCacheRetentionLimitForOrganization {
-        return try await ActionsMethods.actionsGetActionsCacheRetentionLimitForOrganization(
+        try await ActionsMethods.actionsGetActionsCacheRetentionLimitForOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Sets GitHub Actions cache retention limit for an organization. All repositories under this organization may not set
-/// a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
-/// scope to use this endpoint.
+    /// Sets GitHub Actions cache retention limit for an organization. All repositories under this organization may not
+    /// set
+    /// a higher cache retention limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
+    /// scope to use this endpoint.
     @discardableResult
-    public func setActionsCacheRetentionLimitForOrganization(
+    func setActionsCacheRetentionLimitForOrganization(
         org: String,
         maxCacheRetentionDays: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetActionsCacheRetentionLimitForOrganization(
+        try await ActionsMethods.actionsSetActionsCacheRetentionLimitForOrganization(
             config: config,
             org: org,
             maxCacheRetentionDays: maxCacheRetentionDays,
@@ -105,30 +119,33 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets GitHub Actions cache storage limit for an organization. All repositories under this organization may not set a
-/// higher cache storage limit. OAuth tokens and personal access tokens (classic) need the `admin:organization` scope to
-/// use this endpoint.
-    public func getActionsCacheStorageLimitForOrganization(
+    /// Gets GitHub Actions cache storage limit for an organization. All repositories under this organization may not
+    /// set a
+    /// higher cache storage limit. OAuth tokens and personal access tokens (classic) need the `admin:organization`
+    /// scope to
+    /// use this endpoint.
+    func getActionsCacheStorageLimitForOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsCacheStorageLimitForOrganization {
-        return try await ActionsMethods.actionsGetActionsCacheStorageLimitForOrganization(
+        try await ActionsMethods.actionsGetActionsCacheStorageLimitForOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Sets GitHub Actions cache storage limit for an organization. All organizations and repositories under this
-/// organization may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
-/// `admin:organization` scope to use this endpoint.
+    /// Sets GitHub Actions cache storage limit for an organization. All organizations and repositories under this
+    /// organization may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need
+    /// the
+    /// `admin:organization` scope to use this endpoint.
     @discardableResult
-    public func setActionsCacheStorageLimitForOrganization(
+    func setActionsCacheStorageLimitForOrganization(
         org: String,
         maxCacheSizeGb: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetActionsCacheStorageLimitForOrganization(
+        try await ActionsMethods.actionsSetActionsCacheStorageLimitForOrganization(
             config: config,
             org: org,
             maxCacheSizeGb: maxCacheSizeGb,
@@ -137,31 +154,32 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
-/// Gets the total GitHub Actions cache usage for an organization. The data fetched using this API is refreshed
-/// approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated.
-/// OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-    public func getActionsCacheUsageForOrg(
+public extension ActionsNamespace {
+    /// Gets the total GitHub Actions cache usage for an organization. The data fetched using this API is refreshed
+    /// approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated.
+    /// OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+    func getActionsCacheUsageForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsCacheUsageOrgEnterprise {
-        return try await ActionsMethods.actionsGetActionsCacheUsageForOrg(
+        try await ActionsMethods.actionsGetActionsCacheUsageForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
-/// refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get
-/// updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-    public func getActionsCacheUsageByRepoForOrg(
+    /// Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
+    /// refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to
+    /// get
+    /// updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+    func getActionsCacheUsageByRepoForOrg(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetActionsCacheUsageByRepoForOrgResponse {
-        return try await ActionsMethods.actionsGetActionsCacheUsageByRepoForOrg(
+        try await ActionsMethods.actionsGetActionsCacheUsageByRepoForOrg(
             config: config,
             org: org,
             perPage: perPage,
@@ -170,15 +188,17 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for, if
-/// not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic) need the
-/// `admin:repository` scope to use this endpoint.
-    public func getActionsCacheRetentionLimitForRepository(
+    /// Gets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained
+    /// for, if
+    /// not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic) need
+    /// the
+    /// `admin:repository` scope to use this endpoint.
+    func getActionsCacheRetentionLimitForRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsCacheRetentionLimitForRepository {
-        return try await ActionsMethods.actionsGetActionsCacheRetentionLimitForRepository(
+        try await ActionsMethods.actionsGetActionsCacheRetentionLimitForRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -186,17 +206,19 @@ extension ActionsNamespace {
         )
     }
 
-/// Sets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained for, if
-/// not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic) need the
-/// `admin:repository` scope to use this endpoint.
+    /// Sets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained
+    /// for, if
+    /// not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens (classic) need
+    /// the
+    /// `admin:repository` scope to use this endpoint.
     @discardableResult
-    public func setActionsCacheRetentionLimitForRepository(
+    func setActionsCacheRetentionLimitForRepository(
         owner: String,
         repo: String,
         maxCacheRetentionDays: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetActionsCacheRetentionLimitForRepository(
+        try await ActionsMethods.actionsSetActionsCacheRetentionLimitForRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -205,15 +227,16 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
-/// stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository` scope
-/// to use this endpoint.
-    public func getActionsCacheStorageLimitForRepository(
+    /// Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
+    /// stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository`
+    /// scope
+    /// to use this endpoint.
+    func getActionsCacheStorageLimitForRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsCacheStorageLimitForRepository {
-        return try await ActionsMethods.actionsGetActionsCacheStorageLimitForRepository(
+        try await ActionsMethods.actionsGetActionsCacheStorageLimitForRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -221,17 +244,18 @@ extension ActionsNamespace {
         )
     }
 
-/// Sets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
-/// stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository` scope
-/// to use this endpoint.
+    /// Sets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
+    /// stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository`
+    /// scope
+    /// to use this endpoint.
     @discardableResult
-    public func setActionsCacheStorageLimitForRepository(
+    func setActionsCacheStorageLimitForRepository(
         owner: String,
         repo: String,
         maxCacheSizeGb: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetActionsCacheStorageLimitForRepository(
+        try await ActionsMethods.actionsSetActionsCacheStorageLimitForRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -240,16 +264,18 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets GitHub Actions cache usage for a repository. The data fetched using this API is refreshed approximately every 5
-/// minutes, so values returned from this endpoint may take at least 5 minutes to get updated. Anyone with read access
-/// to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-/// (classic) need the `repo` scope to use this endpoint.
-    public func getActionsCacheUsage(
+    /// Gets GitHub Actions cache usage for a repository. The data fetched using this API is refreshed approximately
+    /// every 5
+    /// minutes, so values returned from this endpoint may take at least 5 minutes to get updated. Anyone with read
+    /// access
+    /// to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens
+    /// (classic) need the `repo` scope to use this endpoint.
+    func getActionsCacheUsage(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsCacheUsageByRepository {
-        return try await ActionsMethods.actionsGetActionsCacheUsage(
+        try await ActionsMethods.actionsGetActionsCacheUsage(
             config: config,
             owner: owner,
             repo: repo,

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposCreateOrUpdateFileContentsOptions: Codable {
+public extension ReposMethods {
+    struct ReposCreateOrUpdateFileContentsOptions: Codable {
         public var owner: String
         public var repo: String
         public var path: String
@@ -63,7 +63,7 @@ extension ReposMethods {
     ///     user.
     ///   - author: The author of the file. Default: The `committer` or the
     ///     authenticated user if you omit `committer`.
-    public static func reposCreateOrUpdateFileContents(
+    static func reposCreateOrUpdateFileContents(
         config: ClientConfig,
         options: ReposCreateOrUpdateFileContentsOptions,
         requestOptions: RequestOptions? = nil
@@ -78,7 +78,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/contents/",
-                sdkPathParameter("path", options.path)
+                sdkPathParameter("path", options.path),
             ].joined(),
             config: config,
             body: requestBody,
@@ -88,7 +88,7 @@ extension ReposMethods {
             errors: [
                 "404": BasicError.self,
                 "409": ReposCreateOrUpdateFileContentsConflictError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -105,20 +105,20 @@ struct ReposCreateOrUpdateFileContentsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encode(self.content, forKey: SdkCodingKey("content"))
-        try keyedContainer.encodeIfPresent(self.sha, forKey: SdkCodingKey("sha"))
-        try keyedContainer.encodeIfPresent(self.branch, forKey: SdkCodingKey("branch"))
-        try keyedContainer.encodeIfPresent(self.committer, forKey: SdkCodingKey("committer"))
-        try keyedContainer.encodeIfPresent(self.author, forKey: SdkCodingKey("author"))
+        try keyedContainer.encode(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encode(content, forKey: SdkCodingKey("content"))
+        try keyedContainer.encodeIfPresent(sha, forKey: SdkCodingKey("sha"))
+        try keyedContainer.encodeIfPresent(branch, forKey: SdkCodingKey("branch"))
+        try keyedContainer.encodeIfPresent(committer, forKey: SdkCodingKey("committer"))
+        try keyedContainer.encodeIfPresent(author, forKey: SdkCodingKey("author"))
     }
 
     init(options: ReposMethods.ReposCreateOrUpdateFileContentsOptions) {
-        self.message = options.message
-        self.content = options.content
-        self.sha = options.sha
-        self.branch = options.branch
-        self.committer = options.committer
-        self.author = options.author
+        message = options.message
+        content = options.content
+        sha = options.sha
+        branch = options.branch
+        committer = options.committer
+        author = options.author
     }
 }

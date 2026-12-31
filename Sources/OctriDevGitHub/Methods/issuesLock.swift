@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
     /// identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock
     /// conversations; if you omit the request body, send a `Content-Length` header with a value of zero.
@@ -25,7 +25,7 @@ extension IssuesMethods {
     ///   - lockReason: The reason for locking the issue or pull request conversation.
     ///     Lock will fail if you don't use one of these reasons: * `off-topic` * `too
     ///     heated` * `resolved` * `spam`
-    public static func issuesLock(
+    static func issuesLock(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/lock"
+                "/lock",
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,7 +55,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -80,6 +80,6 @@ struct IssuesLockRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.lockReason, forKey: SdkCodingKey("lock_reason"))
+        try keyedContainer.encodeIfPresent(lockReason, forKey: SdkCodingKey("lock_reason"))
     }
 }

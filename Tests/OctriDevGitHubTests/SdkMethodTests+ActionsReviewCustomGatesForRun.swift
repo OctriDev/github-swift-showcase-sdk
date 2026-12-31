@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsReviewCustomGatesForRun")
         _ = try await client.actions.reviewCustomGatesForRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1,
-                    body: example.argument("body")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runId: 1,
+            body: example.argument("body")
+        )
     }
 }

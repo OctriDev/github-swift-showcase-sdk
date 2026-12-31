@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsSetClusterDeploymentRecords")
         let actual = try await client.orgs.setClusterDeploymentRecords(
-                    org: "org",
-                    cluster: "a",
-                    logicalEnvironment: "prod",
-                    deployments: example.argument("deployments"),
-                    physicalEnvironment: "pacific-east",
-                    partialSuccess: example.argument("partialSuccess"),
-                    returnRecords: example.argument("partialSuccess")
-                )
+            org: "org",
+            cluster: "a",
+            logicalEnvironment: "prod",
+            deployments: example.argument("deployments"),
+            physicalEnvironment: "pacific-east",
+            partialSuccess: example.argument("partialSuccess"),
+            returnRecords: example.argument("partialSuccess")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsSetClusterDeploymentRecords", "403")
         await example.expectError(403) {
-        try await client.orgs.setClusterDeploymentRecords(
-                    org: "org",
-                    cluster: "a",
-                    logicalEnvironment: "prod",
-                    deployments: example.argument("deployments"),
-                    physicalEnvironment: "pacific-east",
-                    partialSuccess: example.argument("partialSuccess"),
-                    returnRecords: example.argument("partialSuccess")
-                )
+            try await client.orgs.setClusterDeploymentRecords(
+                org: "org",
+                cluster: "a",
+                logicalEnvironment: "prod",
+                deployments: example.argument("deployments"),
+                physicalEnvironment: "pacific-east",
+                partialSuccess: example.argument("partialSuccess"),
+                returnRecords: example.argument("partialSuccess")
+            )
         }
     }
 }

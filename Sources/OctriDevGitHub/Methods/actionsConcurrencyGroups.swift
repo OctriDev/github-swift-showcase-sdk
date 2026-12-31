@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists the active concurrency groups for a repository. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint with a private repository.
     ///
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor. For more information, see "Using
     ///     pagination in the REST API."
-    public static func actionsListConcurrencyGroupsForRepository(
+    static func actionsListConcurrencyGroupsForRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/concurrency_groups"
+                "/actions/concurrency_groups",
             ].joined(),
             config: config,
             query: [
@@ -46,7 +46,8 @@ extension ActionsMethods {
             decoder: .json,
             operationId: "actionsListConcurrencyGroupsForRepository",
             options: requestOptions,
-            errors: ["422": ValidationError.self])
+            errors: ["422": ValidationError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

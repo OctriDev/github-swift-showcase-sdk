@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testCopilotSpacesDeleteForUser() async throws {
         let client = try mockClient()
         _ = try await client.copilotSpaces.deleteForUser(
-                    username: "Example Name",
-                    spaceNumber: 1
-                )
+            username: "Example Name",
+            spaceNumber: 1
+        )
     }
 
     func testCopilotSpacesDeleteForUser404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("copilotSpacesDeleteForUser", "404")
         await example.expectError(404) {
-        try await client.copilotSpaces.deleteForUser(
-                    username: "Example Name",
-                    spaceNumber: 1
-                )
+            try await client.copilotSpaces.deleteForUser(
+                username: "Example Name",
+                spaceNumber: 1
+            )
         }
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
-    public struct IssuesCreateOptions: Codable {
+public extension IssuesMethods {
+    struct IssuesCreateOptions: Codable {
         public var owner: String
         public var repo: String
         public var title: IssuesCreateRequestBodyTitle
@@ -90,7 +90,7 @@ extension IssuesMethods {
     ///   - parentIssueId: The id of the parent issue to add this issue to as a
     ///     sub-issue. _NOTE: Only users with triage access to both the parent issue's
     ///     repository and this repository can set the parent issue._
-    public static func issuesCreate(
+    static func issuesCreate(
         config: ClientConfig,
         options: IssuesCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -104,7 +104,7 @@ extension IssuesMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/issues"
+                "/issues",
             ].joined(),
             config: config,
             body: requestBody,
@@ -117,7 +117,7 @@ extension IssuesMethods {
                 "404": BasicError.self,
                 "410": BasicError.self,
                 "422": ValidationError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -142,27 +142,27 @@ extension IssuesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-            try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-            try keyedContainer.encodeIfPresent(self.assignee, forKey: SdkCodingKey("assignee"))
-            try keyedContainer.encodeIfPresent(self.milestone, forKey: SdkCodingKey("milestone"))
-            try keyedContainer.encodeIfPresent(self.labels, forKey: SdkCodingKey("labels"))
-            try keyedContainer.encodeIfPresent(self.assignees, forKey: SdkCodingKey("assignees"))
-            try keyedContainer.encodeIfPresent(self.issueFieldValues, forKey: SdkCodingKey("issue_field_values"))
-            try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
-            try keyedContainer.encodeIfPresent(self.parentIssueId, forKey: SdkCodingKey("parent_issue_id"))
+            try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+            try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+            try keyedContainer.encodeIfPresent(assignee, forKey: SdkCodingKey("assignee"))
+            try keyedContainer.encodeIfPresent(milestone, forKey: SdkCodingKey("milestone"))
+            try keyedContainer.encodeIfPresent(labels, forKey: SdkCodingKey("labels"))
+            try keyedContainer.encodeIfPresent(assignees, forKey: SdkCodingKey("assignees"))
+            try keyedContainer.encodeIfPresent(issueFieldValues, forKey: SdkCodingKey("issue_field_values"))
+            try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
+            try keyedContainer.encodeIfPresent(parentIssueId, forKey: SdkCodingKey("parent_issue_id"))
         }
 
         init(options: IssuesCreateOptions) {
-            self.title = options.title
-            self.body = options.body
-            self.assignee = options.assignee
-            self.milestone = options.milestone
-            self.labels = options.labels
-            self.assignees = options.assignees
-            self.issueFieldValues = options.issueFieldValues
-            self.type = options.type
-            self.parentIssueId = options.parentIssueId
+            title = options.title
+            body = options.body
+            assignee = options.assignee
+            milestone = options.milestone
+            labels = options.labels
+            assignees = options.assignees
+            issueFieldValues = options.issueFieldValues
+            type = options.type
+            parentIssueId = options.parentIssueId
         }
     }
 }

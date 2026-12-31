@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetAccessRestrictions")
         await example.expectRefusal {
-        try await client.repos.getAccessRestrictions(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            try await client.repos.getAccessRestrictions(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch"
+            )
         }
     }
 
@@ -22,11 +22,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetAccessRestrictions", "404")
         await example.expectError(404) {
-        try await client.repos.getAccessRestrictions(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            try await client.repos.getAccessRestrictions(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch"
+            )
         }
     }
 }

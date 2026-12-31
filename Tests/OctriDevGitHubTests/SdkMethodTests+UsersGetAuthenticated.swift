@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersGetAuthenticated", "401")
         await example.expectError(401) {
-        try await client.users.getAuthenticated()
+            try await client.users.getAuthenticated()
         }
     }
 }

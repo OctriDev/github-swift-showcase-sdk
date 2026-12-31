@@ -41,25 +41,25 @@ public struct CodespacesOrgSecret: Codable, SdkResource {
         self.updatedAt = updatedAt
         self.visibility = visibility
         self.selectedRepositoriesUrl = selectedRepositoriesUrl
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.selectedRepositoriesUrl {
             try sdkValidateUri("selected_repositories_url", value)
         }
     }
 }
 
-extension CodespacesOrgSecret {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesOrgSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.visibility = try container.sdkDecodeRequired(.visibility)
-        self.selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.selectedRepositoriesUrl {
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        visibility = try container.sdkDecodeRequired(.visibility)
+        selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = selectedRepositoriesUrl {
             try sdkValidateUri("selected_repositories_url", value)
         }
     }
@@ -102,14 +102,14 @@ public struct CodespaceGitStatus: Codable {
     }
 }
 
-extension CodespaceGitStatus {
-    public init(from decoder: Decoder) throws {
+public extension CodespaceGitStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ahead = try container.sdkDecodeIfPresent(.ahead)
-        self.behind = try container.sdkDecodeIfPresent(.behind)
-        self.hasUnpushedChanges = try container.sdkDecodeIfPresent(.hasUnpushedChanges)
-        self.hasUncommittedChanges = try container.sdkDecodeIfPresent(.hasUncommittedChanges)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
+        ahead = try container.sdkDecodeIfPresent(.ahead)
+        behind = try container.sdkDecodeIfPresent(.behind)
+        hasUnpushedChanges = try container.sdkDecodeIfPresent(.hasUnpushedChanges)
+        hasUncommittedChanges = try container.sdkDecodeIfPresent(.hasUncommittedChanges)
+        ref = try container.sdkDecodeIfPresent(.ref)
     }
 }
 
@@ -127,10 +127,10 @@ public struct CodespaceRuntimeConstraints: Codable {
     }
 }
 
-extension CodespaceRuntimeConstraints {
-    public init(from decoder: Decoder) throws {
+public extension CodespaceRuntimeConstraints {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedPortPrivacySettings = try container.sdkDecodeIfPresent(.allowedPortPrivacySettings)
+        allowedPortPrivacySettings = try container.sdkDecodeIfPresent(.allowedPortPrivacySettings)
     }
 }
 
@@ -190,16 +190,16 @@ public struct CodespaceMachine: Codable {
     }
 }
 
-extension CodespaceMachine {
-    public init(from decoder: Decoder) throws {
+public extension CodespaceMachine {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.operatingSystem = try container.sdkDecodeRequired(.operatingSystem)
-        self.storageInBytes = try container.sdkDecodeRequired(.storageInBytes)
-        self.memoryInBytes = try container.sdkDecodeRequired(.memoryInBytes)
-        self.cpus = try container.sdkDecodeRequired(.cpus)
-        self.prebuildAvailability = try container.sdkDecodeIfPresent(.prebuildAvailability)
+        name = try container.sdkDecodeRequired(.name)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        operatingSystem = try container.sdkDecodeRequired(.operatingSystem)
+        storageInBytes = try container.sdkDecodeRequired(.storageInBytes)
+        memoryInBytes = try container.sdkDecodeRequired(.memoryInBytes)
+        cpus = try container.sdkDecodeRequired(.cpus)
+        prebuildAvailability = try container.sdkDecodeIfPresent(.prebuildAvailability)
     }
 }
 
@@ -251,15 +251,15 @@ public struct CodespacesPublicKey: Codable, SdkResource {
     }
 }
 
-extension CodespacesPublicKey {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesPublicKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keyId = try container.sdkDecodeRequired(.keyId)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        keyId = try container.sdkDecodeRequired(.keyId)
+        key = try container.sdkDecodeRequired(.key)
+        id = try container.sdkDecodeIfPresent(.id)
+        url = try container.sdkDecodeIfPresent(.url)
+        title = try container.sdkDecodeIfPresent(.title)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -452,62 +452,62 @@ public struct Codespace: Codable, SdkResource {
     }
 }
 
-extension Codespace {
-    public init(from decoder: Decoder) throws {
+public extension Codespace {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.environmentId = try container.sdkDecodeIfPresent(.environmentId)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.billableOwner = try container.sdkDecodeRequired(.billableOwner)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.machine = try container.sdkDecodeIfPresent(.machine)
-        self.prebuild = try container.sdkDecodeIfPresent(.prebuild)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.gitStatus = try container.sdkDecodeRequired(.gitStatus)
-        self.location = try container.sdkDecodeRequired(.location)
-        self.idleTimeoutMinutes = try container.sdkDecodeIfPresent(.idleTimeoutMinutes)
-        self.webUrl = try container.sdkDecodeRequired(.webUrl)
-        self.machinesUrl = try container.sdkDecodeRequired(.machinesUrl)
-        self.startUrl = try container.sdkDecodeRequired(.startUrl)
-        self.stopUrl = try container.sdkDecodeRequired(.stopUrl)
-        self.pullsUrl = try container.sdkDecodeIfPresent(.pullsUrl)
-        self.recentFolders = try container.sdkDecodeRequired(.recentFolders)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
-        self.publishUrl = try container.sdkDecodeIfPresent(.publishUrl)
-        self.runtimeConstraints = try container.sdkDecodeIfPresent(.runtimeConstraints)
-        self.pendingOperation = try container.sdkDecodeIfPresent(.pendingOperation)
-        self.pendingOperationDisabledReason = try container.sdkDecodeIfPresent(.pendingOperationDisabledReason)
-        self.idleTimeoutNotice = try container.sdkDecodeIfPresent(.idleTimeoutNotice)
-        self.retentionPeriodMinutes = try container.sdkDecodeIfPresent(.retentionPeriodMinutes)
-        self.retentionExpiresAt = try container.sdkDecodeIfPresent(.retentionExpiresAt)
-        self.lastKnownStopNotice = try container.sdkDecodeIfPresent(.lastKnownStopNotice)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        environmentId = try container.sdkDecodeIfPresent(.environmentId)
+        owner = try container.sdkDecodeRequired(.owner)
+        billableOwner = try container.sdkDecodeRequired(.billableOwner)
+        repository = try container.sdkDecodeRequired(.repository)
+        machine = try container.sdkDecodeIfPresent(.machine)
+        prebuild = try container.sdkDecodeIfPresent(.prebuild)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
+        state = try container.sdkDecodeRequired(.state)
+        url = try container.sdkDecodeRequired(.url)
+        gitStatus = try container.sdkDecodeRequired(.gitStatus)
+        location = try container.sdkDecodeRequired(.location)
+        idleTimeoutMinutes = try container.sdkDecodeIfPresent(.idleTimeoutMinutes)
+        webUrl = try container.sdkDecodeRequired(.webUrl)
+        machinesUrl = try container.sdkDecodeRequired(.machinesUrl)
+        startUrl = try container.sdkDecodeRequired(.startUrl)
+        stopUrl = try container.sdkDecodeRequired(.stopUrl)
+        pullsUrl = try container.sdkDecodeIfPresent(.pullsUrl)
+        recentFolders = try container.sdkDecodeRequired(.recentFolders)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
+        publishUrl = try container.sdkDecodeIfPresent(.publishUrl)
+        runtimeConstraints = try container.sdkDecodeIfPresent(.runtimeConstraints)
+        pendingOperation = try container.sdkDecodeIfPresent(.pendingOperation)
+        pendingOperationDisabledReason = try container.sdkDecodeIfPresent(.pendingOperationDisabledReason)
+        idleTimeoutNotice = try container.sdkDecodeIfPresent(.idleTimeoutNotice)
+        retentionPeriodMinutes = try container.sdkDecodeIfPresent(.retentionPeriodMinutes)
+        retentionExpiresAt = try container.sdkDecodeIfPresent(.retentionExpiresAt)
+        lastKnownStopNotice = try container.sdkDecodeIfPresent(.lastKnownStopNotice)
         try sdkValidateConstraints()
     }
 }
 
 extension Codespace {
     func sdkValidateConstraints() throws {
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("last_used_at", sdkWireString(self.lastUsedAt))
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("web_url", self.webUrl)
-            try sdkValidateUri("machines_url", self.machinesUrl)
-            try sdkValidateUri("start_url", self.startUrl)
-            try sdkValidateUri("stop_url", self.stopUrl)
-        if let value = self.pullsUrl {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateDateTime("last_used_at", sdkWireString(lastUsedAt))
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("web_url", webUrl)
+        try sdkValidateUri("machines_url", machinesUrl)
+        try sdkValidateUri("start_url", startUrl)
+        try sdkValidateUri("stop_url", stopUrl)
+        if let value = pullsUrl {
             try sdkValidateUri("pulls_url", value)
         }
-        if let value = self.publishUrl {
+        if let value = publishUrl {
             try sdkValidateUri("publish_url", value)
         }
-        if let value = self.retentionExpiresAt {
+        if let value = retentionExpiresAt {
             try sdkValidateDateTime("retention_expires_at", sdkWireString(value))
         }
     }
@@ -534,19 +534,19 @@ public struct RepoCodespacesSecret: Codable, SdkResource {
         self.name = name
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension RepoCodespacesSecret {
-    public init(from decoder: Decoder) throws {
+public extension RepoCodespacesSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -586,22 +586,22 @@ public struct CodespacesSecret: Codable, SdkResource {
         self.updatedAt = updatedAt
         self.visibility = visibility
         self.selectedRepositoriesUrl = selectedRepositoriesUrl
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("selected_repositories_url", self.selectedRepositoriesUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("selected_repositories_url", self.selectedRepositoriesUrl)
     }
 }
 
-extension CodespacesSecret {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.visibility = try container.sdkDecodeRequired(.visibility)
-        self.selectedRepositoriesUrl = try container.sdkDecodeRequired(.selectedRepositoriesUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("selected_repositories_url", self.selectedRepositoriesUrl)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        visibility = try container.sdkDecodeRequired(.visibility)
+        selectedRepositoriesUrl = try container.sdkDecodeRequired(.selectedRepositoriesUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("selected_repositories_url", selectedRepositoriesUrl)
     }
 }

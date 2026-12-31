@@ -5,9 +5,9 @@ import Foundation
 
 // WebhookPullRequestSynchronize domain models
 
-extension WebhookPullRequestSynchronizePullRequestHeadRepo {
+public extension WebhookPullRequestSynchronizePullRequestHeadRepo {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         archiveUrl: String,
         archived: Bool,
         assigneesUrl: String,
@@ -62,7 +62,7 @@ extension WebhookPullRequestSynchronizePullRequestHeadRepo {
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestSynchronizePullRequestHeadRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestSynchronizePullRequestHeadRepoPushedAt?,
         releasesUrl: String,
@@ -99,7 +99,7 @@ extension WebhookPullRequestSynchronizePullRequestHeadRepo {
         mergeCommitTitle: WebhookPullRequestSynchronizePullRequestHeadRepoMergeCommitTitle? = nil,
         organization: String? = nil,
         permissions: WebhookPullRequestSynchronizePullRequestHeadRepoPermissions? = nil,
-        `public`: Bool? = nil,
+        public: Bool? = nil,
         roleName: String? = nil,
         squashMergeCommitMessage: WebhookPullRequestSynchronizePullRequestHeadRepoSquashMergeCommitMessage? = nil,
         squashMergeCommitTitle: WebhookPullRequestSynchronizePullRequestHeadRepoSquashMergeCommitTitle? = nil,
@@ -162,7 +162,7 @@ extension WebhookPullRequestSynchronizePullRequestHeadRepo {
             openIssues: openIssues,
             openIssuesCount: openIssuesCount,
             owner: owner,
-            `private`: `private`,
+            private: `private`,
             pullsUrl: pullsUrl,
             pushedAt: pushedAt,
             releasesUrl: releasesUrl,
@@ -200,7 +200,7 @@ extension WebhookPullRequestSynchronizePullRequestHeadRepo {
         self.mergeCommitTitle = mergeCommitTitle
         self.organization = organization
         self.permissions = permissions
-        self.`public` = `public`
+        self.public = `public`
         self.roleName = roleName
         self.squashMergeCommitMessage = squashMergeCommitMessage
         self.squashMergeCommitTitle = squashMergeCommitTitle
@@ -214,18 +214,18 @@ extension WebhookPullRequestSynchronizePullRequestHeadRepo {
 
 extension WebhookPullRequestSynchronizePullRequestHeadRepo {
     func sdkValidateConstraintsFromCloneUrl() throws {
-            try sdkValidateUri("clone_url", self.cloneUrl)
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("git_url", self.gitUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-        if let value = self.mirrorUrl {
+        try sdkValidateUri("clone_url", cloneUrl)
+        try sdkValidateUri("contributors_url", contributorsUrl)
+        try sdkValidateUri("deployments_url", deploymentsUrl)
+        try sdkValidateUri("downloads_url", downloadsUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("git_url", gitUrl)
+        try sdkValidateUri("hooks_url", hooksUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("languages_url", languagesUrl)
+        try sdkValidateUri("merges_url", mergesUrl)
+        if let value = mirrorUrl {
             try sdkValidateUri("mirror_url", value)
         }
     }
@@ -233,14 +233,14 @@ extension WebhookPullRequestSynchronizePullRequestHeadRepo {
 
 extension WebhookPullRequestSynchronizePullRequestHeadRepo {
     func sdkValidateConstraintsFromStargazersUrl() throws {
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
-            try sdkValidateUri("svn_url", self.svnUrl)
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("stargazers_url", stargazersUrl)
+        try sdkValidateUri("subscribers_url", subscribersUrl)
+        try sdkValidateUri("subscription_url", subscriptionUrl)
+        try sdkValidateUri("svn_url", svnUrl)
+        try sdkValidateUri("tags_url", tagsUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -258,10 +258,10 @@ public struct WebhookPullRequestSynchronizePullRequestLinksCommits: Codable {
     }
 }
 
-extension WebhookPullRequestSynchronizePullRequestLinksCommits {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestSynchronizePullRequestLinksCommits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -302,7 +302,7 @@ public struct WebhookPullRequestSynchronizePullRequestLinks: Codable {
         issue: WebhookPullRequestSynchronizePullRequestLinksIssue,
         reviewComment: WebhookPullRequestSynchronizePullRequestLinksReviewComment,
         reviewComments: WebhookPullRequestSynchronizePullRequestLinksReviewComments,
-        `self` selfValue: WebhookPullRequestSynchronizePullRequestLinksSelf,
+        self selfValue: WebhookPullRequestSynchronizePullRequestLinksSelf,
         statuses: WebhookPullRequestSynchronizePullRequestLinksStatuses
     ) {
         self.comments = comments
@@ -316,17 +316,17 @@ public struct WebhookPullRequestSynchronizePullRequestLinks: Codable {
     }
 }
 
-extension WebhookPullRequestSynchronizePullRequestLinks {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestSynchronizePullRequestLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.comments = try container.sdkDecodeRequired(.comments)
-        self.commits = try container.sdkDecodeRequired(.commits)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.issue = try container.sdkDecodeRequired(.issue)
-        self.reviewComment = try container.sdkDecodeRequired(.reviewComment)
-        self.reviewComments = try container.sdkDecodeRequired(.reviewComments)
+        comments = try container.sdkDecodeRequired(.comments)
+        commits = try container.sdkDecodeRequired(.commits)
+        html = try container.sdkDecodeRequired(.html)
+        issue = try container.sdkDecodeRequired(.issue)
+        reviewComment = try container.sdkDecodeRequired(.reviewComment)
+        reviewComments = try container.sdkDecodeRequired(.reviewComments)
         self.`self` = try container.sdkDecodeRequired(.`self`)
-        self.statuses = try container.sdkDecodeRequired(.statuses)
+        statuses = try container.sdkDecodeRequired(.statuses)
     }
 }
 
@@ -396,19 +396,19 @@ public struct WebhookPullRequestSynchronize: Codable {
     }
 }
 
-extension WebhookPullRequestSynchronize {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestSynchronize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.after = try container.sdkDecodeRequired(.after)
-        self.before = try container.sdkDecodeRequired(.before)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        after = try container.sdkDecodeRequired(.after)
+        before = try container.sdkDecodeRequired(.before)
+        number = try container.sdkDecodeRequired(.number)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -475,29 +475,29 @@ public struct WebhookPullRequestSynchronizePullRequestRequestedTeamsItemParent: 
         self.repositoriesUrl = repositoriesUrl
         self.slug = slug
         self.url = url
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookPullRequestSynchronizePullRequestRequestedTeamsItemParent {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestSynchronizePullRequestRequestedTeamsItemParent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.membersUrl = try container.sdkDecodeRequired(.membersUrl)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.permission = try container.sdkDecodeRequired(.permission)
-        self.privacy = try container.sdkDecodeRequired(.privacy)
-        self.repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
-            try sdkValidateUri("url", self.url)
+        description = try container.sdkDecodeIfPresent(.description)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        membersUrl = try container.sdkDecodeRequired(.membersUrl)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        permission = try container.sdkDecodeRequired(.permission)
+        privacy = try container.sdkDecodeRequired(.privacy)
+        repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
+        slug = try container.sdkDecodeRequired(.slug)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("repositories_url", repositoriesUrl)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -507,7 +507,6 @@ public indirect enum WebhookPullRequestSynchronizePullRequestBaseRepoPushedAt {
 }
 
 extension WebhookPullRequestSynchronizePullRequestBaseRepoPushedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -573,14 +572,14 @@ public struct WebhookPullRequestSynchronizePullRequestHeadRepoPermissions: Codab
     }
 }
 
-extension WebhookPullRequestSynchronizePullRequestHeadRepoPermissions {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestSynchronizePullRequestHeadRepoPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
+        admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        push = try container.sdkDecodeRequired(.push)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
+        triage = try container.sdkDecodeIfPresent(.triage)
     }
 }
 
@@ -598,9 +597,9 @@ public struct WebhookPullRequestSynchronizePullRequestLinksHtml: Codable {
     }
 }
 
-extension WebhookPullRequestSynchronizePullRequestLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestSynchronizePullRequestLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }

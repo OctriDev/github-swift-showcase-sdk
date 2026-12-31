@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchCode")
         let actual = try await client.search.code(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            q: "q",
+            sort: example.argument("sort"),
+            order: example.argument("order"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("searchCode", "403")
         await example.expectError(403) {
-        try await client.search.code(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.search.code(
+                q: "q",
+                sort: example.argument("sort"),
+                order: example.argument("order"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -37,12 +37,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchCommits")
         let actual = try await client.search.commits(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            q: "q",
+            sort: example.argument("sort"),
+            order: example.argument("order"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -50,14 +50,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchIssuesAndPullRequests")
         let actual = try await client.search.issuesAndPullRequests(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1,
-                    advancedSearch: "advanced_search",
-                    searchType: example.argument("searchType")
-                )
+            q: "q",
+            sort: example.argument("sort"),
+            order: example.argument("order"),
+            perPage: 30,
+            page: 1,
+            advancedSearch: "advanced_search",
+            searchType: example.argument("searchType")
+        )
         try example.expect(actual)
     }
 
@@ -65,15 +65,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("searchIssuesAndPullRequests", "401")
         await example.expectError(401) {
-        try await client.search.issuesAndPullRequests(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1,
-                    advancedSearch: "advanced_search",
-                    searchType: example.argument("searchType")
-                )
+            try await client.search.issuesAndPullRequests(
+                q: "q",
+                sort: example.argument("sort"),
+                order: example.argument("order"),
+                perPage: 30,
+                page: 1,
+                advancedSearch: "advanced_search",
+                searchType: example.argument("searchType")
+            )
         }
     }
 
@@ -81,13 +81,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchLabels")
         let actual = try await client.search.labels(
-                    repositoryId: 1,
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            repositoryId: 1,
+            q: "q",
+            sort: example.argument("sort"),
+            order: example.argument("order"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -95,14 +95,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("searchLabels", "403")
         await example.expectError(403) {
-        try await client.search.labels(
-                    repositoryId: 1,
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.search.labels(
+                repositoryId: 1,
+                q: "q",
+                sort: example.argument("sort"),
+                order: example.argument("order"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -110,12 +110,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchRepos")
         let actual = try await client.search.repos(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            q: "q",
+            sort: example.argument("sort"),
+            order: example.argument("order"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -123,13 +123,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("searchRepos", "422")
         await example.expectError(422) {
-        try await client.search.repos(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.search.repos(
+                q: "q",
+                sort: example.argument("sort"),
+                order: example.argument("order"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -137,10 +137,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchTopics")
         let actual = try await client.search.topics(
-                    q: "q",
-                    perPage: 30,
-                    page: 1
-                )
+            q: "q",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -148,12 +148,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchUsers")
         let actual = try await client.search.users(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            q: "q",
+            sort: example.argument("sort"),
+            order: example.argument("order"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -161,13 +161,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("searchUsers", "422")
         await example.expectError(422) {
-        try await client.search.users(
-                    q: "q",
-                    sort: example.argument("sort"),
-                    order: example.argument("order"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.search.users(
+                q: "q",
+                sort: example.argument("sort"),
+                order: example.argument("order"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

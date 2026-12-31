@@ -17,14 +17,11 @@ public indirect enum OrgsDeleteAttestationsBulkRequestBody {
 }
 
 extension OrgsDeleteAttestationsBulkRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -61,12 +58,12 @@ extension OrgsDeleteAttestationsBulkRequestBody {
         if let value = try? container.decode(
             OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests.self
         ) {
-            return             .orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests(value)
+            return .orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests(value)
         }
         if let value = try? container.decode(
             OrgsDeleteAttestationsBulkRequestBodyWithAttestationIds.self
         ) {
-            return             .orgsDeleteAttestationsBulkRequestBodyWithAttestationIds(value)
+            return .orgsDeleteAttestationsBulkRequestBodyWithAttestationIds(value)
         }
         return nil
     }
@@ -87,10 +84,10 @@ public struct OrgsListAppInstallationsResponse: Codable {
     }
 }
 
-extension OrgsListAppInstallationsResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrgsListAppInstallationsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.installations = try container.sdkDecodeRequired(.installations)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        installations = try container.sdkDecodeRequired(.installations)
     }
 }

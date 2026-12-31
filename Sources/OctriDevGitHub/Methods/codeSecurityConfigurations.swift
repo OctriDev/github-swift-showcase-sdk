@@ -9,7 +9,7 @@ import Foundation
 
 public enum CodeSecurityMethods {}
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Lists all code security configurations available in an enterprise. The authenticated user must be an
     /// administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `read:enterprise` scope to use this endpoint.
@@ -24,7 +24,7 @@ extension CodeSecurityMethods {
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor. For more information, see "Using
     ///     pagination in the REST API."
-    public static func codeSecurityGetConfigurationsForEnterprise(
+    static func codeSecurityGetConfigurationsForEnterprise(
         config: ClientConfig,
         enterprise: String,
         perPage: Int? = nil,
@@ -44,7 +44,8 @@ extension CodeSecurityMethods {
             decoder: .json,
             operationId: "codeSecurityGetConfigurationsForEnterprise",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset,
     /// and use `page` and `per_page` to paginate the results.
     ///
@@ -20,7 +20,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsGetOrgRulesetHistory(
+    static func orgsGetOrgRulesetHistory(
         config: ClientConfig,
         org: String,
         rulesetId: Int,
@@ -35,7 +35,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/rulesets/",
                 sdkPathParameter("ruleset_id", rulesetId),
-                "/history"
+                "/history",
             ].joined(),
             config: config,
             query: [
@@ -45,7 +45,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsGetOrgRulesetHistory",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// Unlocks a repository that was locked for migration. You should unlock each migrated repository and [delete
     /// them](https://docs.github.com/rest/repos/repos#delete-a-repository) when the migration is complete and you no
     /// longer need the source data.
@@ -16,7 +16,7 @@ extension MigrationsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - migrationId: The unique identifier of the migration.
     ///   - repoName: repo_name parameter
-    public static func migrationsUnlockRepoForOrg(
+    static func migrationsUnlockRepoForOrg(
         config: ClientConfig,
         org: String,
         migrationId: Int,
@@ -32,7 +32,7 @@ extension MigrationsMethods {
                 sdkPathParameter("migration_id", migrationId),
                 "/repos/",
                 sdkPathParameter("repo_name", repoName),
-                "/lock"
+                "/lock",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -69,7 +69,7 @@ extension MigrationsMethods {
     ///     not case sensitive.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func migrationsGetImportStatus(
+    static func migrationsGetImportStatus(
         config: ClientConfig,
         owner: String,
         repo: String,

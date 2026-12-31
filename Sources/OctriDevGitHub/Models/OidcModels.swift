@@ -25,11 +25,11 @@ public struct OidcCustomPropertyInclusion: Codable, SdkResource {
     }
 }
 
-extension OidcCustomPropertyInclusion {
-    public init(from decoder: Decoder) throws {
+public extension OidcCustomPropertyInclusion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customPropertyName = try container.sdkDecodeRequired(.customPropertyName)
-        self.inclusionSource = try container.sdkDecodeRequired(.inclusionSource)
+        customPropertyName = try container.sdkDecodeRequired(.customPropertyName)
+        inclusionSource = try container.sdkDecodeRequired(.inclusionSource)
     }
 }
 
@@ -47,10 +47,10 @@ public struct OidcCustomPropertyInclusionInput: Codable {
     }
 }
 
-extension OidcCustomPropertyInclusionInput {
-    public init(from decoder: Decoder) throws {
+public extension OidcCustomPropertyInclusionInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customPropertyName = try container.sdkDecodeRequired(.customPropertyName)
+        customPropertyName = try container.sdkDecodeRequired(.customPropertyName)
     }
 }
 
@@ -74,11 +74,11 @@ public struct OidcCustomSub: Codable, SdkResource {
     }
 }
 
-extension OidcCustomSub {
-    public init(from decoder: Decoder) throws {
+public extension OidcCustomSub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.includeClaimKeys = try container.sdkDecodeRequired(.includeClaimKeys)
-        self.useImmutableSubject = try container.sdkDecodeIfPresent(.useImmutableSubject)
+        includeClaimKeys = try container.sdkDecodeRequired(.includeClaimKeys)
+        useImmutableSubject = try container.sdkDecodeIfPresent(.useImmutableSubject)
     }
 }
 

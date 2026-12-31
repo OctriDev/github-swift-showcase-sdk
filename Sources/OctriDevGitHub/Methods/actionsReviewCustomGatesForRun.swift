@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Submits an approval or rejection for a custom deployment protection rule on a workflow run. Use this endpoint
     /// when your GitHub App owns the rule; to review a deployment waiting on a person or team, use POST
     /// /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments instead. OAuth app tokens and personal access
@@ -26,7 +26,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsReviewCustomGatesForRun(
+    static func actionsReviewCustomGatesForRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -43,10 +43,10 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/deployment_protection_rule"
+                "/deployment_protection_rule",
             ].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .empty,
             operationId: "actionsReviewCustomGatesForRun",
             options: requestOptions
@@ -65,7 +65,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsForceCancelWorkflowRun(
+    static func actionsForceCancelWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -81,7 +81,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/force-cancel"
+                "/force-cancel",
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Retrieves a Dependabot alert from a repository by its alert number. Use the `alert_number` value returned by the
     /// repository's Dependabot alerts listing, and provide a token with the required scope for the repository's
     /// visibility.
@@ -24,7 +24,7 @@ extension DependabotMethods {
     ///     repository. You can find this at the end of the URL for a Dependabot alert
     ///     within GitHub, or in `number` fields in the response from the `GET
     ///     /repos/{owner}/{repo}/dependabot/alerts` operation.
-    public static func dependabotGetAlert(
+    static func dependabotGetAlert(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension DependabotMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/dependabot/alerts/",
-                sdkPathParameter("alert_number", alertNumber)
+                sdkPathParameter("alert_number", alertNumber),
             ].joined(),
             config: config,
             decoder: .json,

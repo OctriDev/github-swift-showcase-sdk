@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsCreateRepoActionsPolicy")
         let actual = try await client.actions.createRepoActionsPolicy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Require approved actors",
-                    enforcement: example.argument("enforcement"),
-                    conditions: example.argument("conditions"),
-                    rules: example.argument("rules")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Require approved actors",
+            enforcement: example.argument("enforcement"),
+            conditions: example.argument("conditions"),
+            rules: example.argument("rules")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsCreateRepoActionsPolicy", "404")
         await example.expectError(404) {
-        try await client.actions.createRepoActionsPolicy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Require approved actors",
-                    enforcement: example.argument("enforcement"),
-                    conditions: example.argument("conditions"),
-                    rules: example.argument("rules")
-                )
+            try await client.actions.createRepoActionsPolicy(
+                owner: "octocat",
+                repo: "Hello-World",
+                name: "Require approved actors",
+                enforcement: example.argument("enforcement"),
+                conditions: example.argument("conditions"),
+                rules: example.argument("rules")
+            )
         }
     }
 }

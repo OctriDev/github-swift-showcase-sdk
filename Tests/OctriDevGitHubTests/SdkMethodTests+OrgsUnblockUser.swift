@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testOrgsUnblockUser() async throws {
         let client = try mockClient()
         _ = try await client.orgs.unblockUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            org: "org",
+            username: "Example Name"
+        )
     }
 }

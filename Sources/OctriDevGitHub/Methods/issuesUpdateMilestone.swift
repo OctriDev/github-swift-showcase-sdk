@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Updates an existing milestone in a repository. Identify it with `milestone_number` and provide only the
     /// milestone properties you want to change; `state` can be `open` or `closed`.
     ///
@@ -23,7 +23,7 @@ extension IssuesMethods {
     ///   - dueOn: The milestone due date. This is a timestamp in [ISO
     ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func issuesUpdateMilestone(
+    static func issuesUpdateMilestone(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension IssuesMethods {
         dueOn: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Milestone {
-        if let dueOn = dueOn {
+        if let dueOn {
             try sdkValidateDateTime("due_on", dueOn)
         }
 
@@ -53,7 +53,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/milestones/",
-                sdkPathParameter("milestone_number", milestoneNumber)
+                sdkPathParameter("milestone_number", milestoneNumber),
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,9 +83,9 @@ struct IssuesUpdateMilestoneRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.dueOn, forKey: SdkCodingKey("due_on"))
+        try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(dueOn, forKey: SdkCodingKey("due_on"))
     }
 }

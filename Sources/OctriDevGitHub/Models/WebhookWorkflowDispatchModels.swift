@@ -61,16 +61,16 @@ public struct WebhookWorkflowDispatch: Codable {
     }
 }
 
-extension WebhookWorkflowDispatch {
-    public init(from decoder: Decoder) throws {
+public extension WebhookWorkflowDispatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputs = try container.sdkDecodeIfPresent(.inputs)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.workflow = try container.sdkDecodeRequired(.workflow)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        inputs = try container.sdkDecodeIfPresent(.inputs)
+        ref = try container.sdkDecodeRequired(.ref)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        workflow = try container.sdkDecodeRequired(.workflow)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }

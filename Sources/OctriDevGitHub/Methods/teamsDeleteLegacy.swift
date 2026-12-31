@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new [Delete a
     /// team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint. To delete a team, the authenticated user
@@ -18,7 +18,7 @@ extension TeamsMethods {
     ///   - teamId: The unique identifier of the team.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsDeleteLegacy(
+    static func teamsDeleteLegacy(
         config: ClientConfig,
         teamId: Int,
         requestOptions: RequestOptions? = nil
@@ -47,7 +47,7 @@ extension TeamsMethods {
     ///     "Using pagination in the REST API."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsListChildLegacy(
+    static func teamsListChildLegacy(
         config: ClientConfig,
         teamId: Int,
         perPage: Int? = nil,
@@ -65,7 +65,8 @@ extension TeamsMethods {
             decoder: .json,
             operationId: "teamsListChildLegacy",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

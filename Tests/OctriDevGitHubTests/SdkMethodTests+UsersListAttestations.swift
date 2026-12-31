@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersListAttestations")
         let actual = try await client.users.listAttestations(
-                    username: "Example Name",
-                    subjectDigest: "subject_digest",
-                    perPage: 30,
-                    before: "before",
-                    after: "after",
-                    predicateType: "predicate_type"
-                )
+            username: "Example Name",
+            subjectDigest: "subject_digest",
+            perPage: 30,
+            before: "before",
+            after: "after",
+            predicateType: "predicate_type"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("usersListAttestations", "404")
         await example.expectError(404) {
-        try await client.users.listAttestations(
-                    username: "Example Name",
-                    subjectDigest: "subject_digest",
-                    perPage: 30,
-                    before: "before",
-                    after: "after",
-                    predicateType: "predicate_type"
-                )
+            try await client.users.listAttestations(
+                username: "Example Name",
+                subjectDigest: "subject_digest",
+                perPage: 30,
+                before: "before",
+                after: "after",
+                predicateType: "predicate_type"
+            )
         }
     }
 }

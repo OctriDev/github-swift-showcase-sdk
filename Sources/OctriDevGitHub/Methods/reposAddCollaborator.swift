@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Add a user to a repository with a specified level of access. If the repository is owned by an organization, this
     /// API does not add the user to the organization - a user that has repository access without being an organization
     /// member is called an "outside collaborator" (if they are not an Enterprise Managed User) or a "repository
@@ -31,7 +31,7 @@ extension ReposMethods {
     ///     set: `pull`, `triage`, `triage_plus`, `push`, `maintain`, `admin` and you
     ///     can also specify a custom repository role name, if the owning organization
     ///     has defined any.
-    public static func reposAddCollaborator(
+    static func reposAddCollaborator(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -49,7 +49,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/collaborators/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             body: requestBody,
@@ -67,6 +67,6 @@ struct ReposAddCollaboratorRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.permission, forKey: SdkCodingKey("permission"))
+        try keyedContainer.encodeIfPresent(permission, forKey: SdkCodingKey("permission"))
     }
 }

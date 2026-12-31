@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
-/// Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
-    public func listPublicKeysForUser(
+public extension UsersNamespace {
+    /// Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
+    func listPublicKeysForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [KeySimple] {
-        return try await UsersMethods.usersListPublicKeysForUser(
+        try await UsersMethods.usersListPublicKeysForUser(
             config: config,
             username: username,
             perPage: perPage,

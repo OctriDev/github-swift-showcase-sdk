@@ -23,11 +23,11 @@ public struct HovercardContextsItem: Codable {
     }
 }
 
-extension HovercardContextsItem {
-    public init(from decoder: Decoder) throws {
+public extension HovercardContextsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.octicon = try container.sdkDecodeRequired(.octicon)
+        message = try container.sdkDecodeRequired(.message)
+        octicon = try container.sdkDecodeRequired(.octicon)
     }
 }
 
@@ -46,10 +46,10 @@ public struct Hovercard: Codable, SdkResource {
     }
 }
 
-extension Hovercard {
-    public init(from decoder: Decoder) throws {
+public extension Hovercard {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contexts = try container.sdkDecodeRequired(.contexts)
+        contexts = try container.sdkDecodeRequired(.contexts)
     }
 }
 

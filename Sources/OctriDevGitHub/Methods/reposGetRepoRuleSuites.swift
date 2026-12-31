@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposGetRepoRuleSuitesOptions: Codable {
+public extension ReposMethods {
+    struct ReposGetRepoRuleSuitesOptions: Codable {
         public var owner: String
         public var repo: String
         public var ref: String?
@@ -71,7 +71,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetRepoRuleSuites(
+    static func reposGetRepoRuleSuites(
         config: ClientConfig,
         options: ReposGetRepoRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/rulesets/rule-suites"
+                "/rulesets/rule-suites",
             ].joined(),
             config: config,
             query: [
@@ -98,7 +98,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetRepoRuleSuites",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
-    public struct CodeScanningUploadSarifOptions: Codable {
+public extension CodeScanningMethods {
+    struct CodeScanningUploadSarifOptions: Codable {
         public var owner: String
         public var repo: String
         public var commitSha: CodeScanningAnalysisCommitSha
@@ -56,7 +56,8 @@ extension CodeScanningMethods {
     /// important entries whenever applicable. To get the most out of your analysis when it includes data above the
     /// supported limits, try to optimize the analysis configuration. For example, for the CodeQL tool, identify and
     /// remove the most noisy queries. For more information, see "SARIF results exceed one or more limits." | **SARIF
-    /// data** | **Maximum values** | **Additional limits** | |----------------------------------|:------------------:|----------------------------------------------------------------------------------| |
+    /// data** | **Maximum values** | **Additional limits** | |----------------------------------|:------------------:|----------------------------------------------------------------------------------|
+    /// |
     /// Runs per file | 20 | | | Results per run | 25,000 | Only the top 5,000 results will be included, prioritized by…
     ///
     /// - Parameters:
@@ -89,7 +90,7 @@ extension CodeScanningMethods {
     ///     scanning specifications. This parameter is intended to help integrators
     ///     ensure that the uploaded SARIF files are correctly rendered by code
     ///     scanning.
-    public static func codeScanningUploadSarif(
+    static func codeScanningUploadSarif(
         config: ClientConfig,
         options: CodeScanningUploadSarifOptions,
         requestOptions: RequestOptions? = nil
@@ -116,7 +117,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/code-scanning/sarifs"
+                "/code-scanning/sarifs",
             ].joined(),
             config: config,
             body: requestBody,
@@ -140,22 +141,22 @@ struct CodeScanningUploadSarifRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.commitSha, forKey: SdkCodingKey("commit_sha"))
-        try keyedContainer.encode(self.ref, forKey: SdkCodingKey("ref"))
-        try keyedContainer.encode(self.sarif, forKey: SdkCodingKey("sarif"))
-        try keyedContainer.encodeIfPresent(self.checkoutUri, forKey: SdkCodingKey("checkout_uri"))
-        try keyedContainer.encodeIfPresent(self.startedAt, forKey: SdkCodingKey("started_at"))
-        try keyedContainer.encodeIfPresent(self.toolName, forKey: SdkCodingKey("tool_name"))
-        try keyedContainer.encodeIfPresent(self.validate, forKey: SdkCodingKey("validate"))
+        try keyedContainer.encode(commitSha, forKey: SdkCodingKey("commit_sha"))
+        try keyedContainer.encode(ref, forKey: SdkCodingKey("ref"))
+        try keyedContainer.encode(sarif, forKey: SdkCodingKey("sarif"))
+        try keyedContainer.encodeIfPresent(checkoutUri, forKey: SdkCodingKey("checkout_uri"))
+        try keyedContainer.encodeIfPresent(startedAt, forKey: SdkCodingKey("started_at"))
+        try keyedContainer.encodeIfPresent(toolName, forKey: SdkCodingKey("tool_name"))
+        try keyedContainer.encodeIfPresent(validate, forKey: SdkCodingKey("validate"))
     }
 
     init(options: CodeScanningMethods.CodeScanningUploadSarifOptions) {
-        self.commitSha = options.commitSha
-        self.ref = options.ref
-        self.sarif = options.sarif
-        self.checkoutUri = options.checkoutUri
-        self.startedAt = options.startedAt
-        self.toolName = options.toolName
-        self.validate = options.validate
+        commitSha = options.commitSha
+        ref = options.ref
+        sarif = options.sarif
+        checkoutUri = options.checkoutUri
+        startedAt = options.startedAt
+        toolName = options.toolName
+        validate = options.validate
     }
 }

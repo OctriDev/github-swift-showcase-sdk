@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesListDependenciesBlockedBy")
         let actual = try await client.issues.listDependenciesBlockedBy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 301)
         let example = try MethodExample("issuesListDependenciesBlockedBy", "301")
         await example.expectError(301) {
-        try await client.issues.listDependenciesBlockedBy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.issues.listDependenciesBlockedBy(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

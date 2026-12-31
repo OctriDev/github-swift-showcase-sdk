@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
     /// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a
     /// GitHub member, the `login` field in the return hash will be `null`.
@@ -20,7 +20,7 @@ extension OrgsMethods {
     ///     "Using pagination in the REST API."
     ///   - role: Filter invitations by their member role.
     ///   - invitationSource: Filter invitations by their invitation source.
-    public static func orgsListPendingInvitations(
+    static func orgsListPendingInvitations(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -42,7 +42,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListPendingInvitations",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

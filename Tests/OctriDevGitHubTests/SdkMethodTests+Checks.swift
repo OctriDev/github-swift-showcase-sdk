@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksCreate")
         let actual = try await client.checks.create(
-                    options: ChecksMethods.ChecksCreateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        name: "mighty_readme",
-                        headSha: "ce587453ced02b1526dfb4cb910479d431683101",
-                        detailsUrl: example.argument("detailsUrl"),
-                        externalId: "42",
-                        status: example.argument("status"),
-                        startedAt: example.argument("startedAt"),
-                        conclusion: example.argument("detailsUrl"),
-                        completedAt: example.argument("detailsUrl"),
-                        output: example.argument("output"),
-                        actions: example.argument("detailsUrl")
-                    )
-                )
+            options: ChecksMethods.ChecksCreateOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                name: "mighty_readme",
+                headSha: "ce587453ced02b1526dfb4cb910479d431683101",
+                detailsUrl: example.argument("detailsUrl"),
+                externalId: "42",
+                status: example.argument("status"),
+                startedAt: example.argument("startedAt"),
+                conclusion: example.argument("detailsUrl"),
+                completedAt: example.argument("detailsUrl"),
+                output: example.argument("output"),
+                actions: example.argument("detailsUrl")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -32,10 +32,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksCreateSuite")
         let actual = try await client.checks.createSuite(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    headSha: "d6fde92930d4715a2b49857d24b940956b26d2d3"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            headSha: "d6fde92930d4715a2b49857d24b940956b26d2d3"
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksGet")
         let actual = try await client.checks.get(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    checkRunId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            checkRunId: 1
+        )
         try example.expect(actual)
     }
 
@@ -54,10 +54,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksGetSuite")
         let actual = try await client.checks.getSuite(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    checkSuiteId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            checkSuiteId: 1
+        )
         try example.expect(actual)
     }
 
@@ -65,12 +65,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksListAnnotations")
         let actual = try await client.checks.listAnnotations(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    checkRunId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            checkRunId: 1,
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -78,18 +78,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksListForRef")
         let actual = try await client.checks.listForRef(
-                    options: ChecksMethods.ChecksListForRefOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        ref: "ref",
-                        checkName: "Example Name",
-                        status: example.argument("status"),
-                        filter: example.argument("filter"),
-                        perPage: 30,
-                        page: 1,
-                        appId: 1
-                    )
-                )
+            options: ChecksMethods.ChecksListForRefOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "ref",
+                checkName: "Example Name",
+                status: example.argument("status"),
+                filter: example.argument("filter"),
+                perPage: 30,
+                page: 1,
+                appId: 1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -97,17 +97,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksListForSuite")
         let actual = try await client.checks.listForSuite(
-                    options: ChecksMethods.ChecksListForSuiteOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        checkSuiteId: 1,
-                        checkName: "Example Name",
-                        status: example.argument("status"),
-                        filter: example.argument("filter"),
-                        perPage: 30,
-                        page: 1
-                    )
-                )
+            options: ChecksMethods.ChecksListForSuiteOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                checkSuiteId: 1,
+                checkName: "Example Name",
+                status: example.argument("status"),
+                filter: example.argument("filter"),
+                perPage: 30,
+                page: 1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -115,14 +115,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksListSuitesForRef")
         let actual = try await client.checks.listSuitesForRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "ref",
-                    appId: 1,
-                    checkName: "Example Name",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "ref",
+            appId: 1,
+            checkName: "Example Name",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -130,10 +130,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksRerequestRun")
         let actual = try await client.checks.rerequestRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    checkRunId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            checkRunId: 1
+        )
         try example.expect(actual)
     }
 
@@ -141,11 +141,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("checksRerequestRun", "403")
         await example.expectError(403) {
-        try await client.checks.rerequestRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    checkRunId: 1
-                )
+            try await client.checks.rerequestRun(
+                owner: "octocat",
+                repo: "Hello-World",
+                checkRunId: 1
+            )
         }
     }
 
@@ -153,10 +153,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksRerequestSuite")
         let actual = try await client.checks.rerequestSuite(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    checkSuiteId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            checkSuiteId: 1
+        )
         try example.expect(actual)
     }
 
@@ -164,10 +164,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksSetSuitesPreferences")
         let actual = try await client.checks.setSuitesPreferences(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    autoTriggerChecks: example.argument("autoTriggerChecks")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            autoTriggerChecks: example.argument("autoTriggerChecks")
+        )
         try example.expect(actual)
     }
 
@@ -175,11 +175,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("checksUpdate")
         let actual = try await client.checks.update(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    checkRunId: 1,
-                    body: example.argument("body")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            checkRunId: 1,
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 }

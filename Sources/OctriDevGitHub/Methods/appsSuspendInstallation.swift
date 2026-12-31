@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the
     /// account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is
     /// blocked for that account. You must use a JWT to access this endpoint.
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
-    public static func appsSuspendInstallation(
+    static func appsSuspendInstallation(
         config: ClientConfig,
         installationId: Int,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
-    public static func appsUnsuspendInstallation(
+    static func appsUnsuspendInstallation(
         config: ClientConfig,
         installationId: Int,
         requestOptions: RequestOptions? = nil

@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testUsersCheckPersonIsFollowedByAuthenticated() async throws {
         let client = try mockClient()
         _ = try await client.users.checkPersonIsFollowedByAuthenticated(
-                    username: "Example Name"
-                )
+            username: "Example Name"
+        )
     }
 
     func testUsersCheckPersonIsFollowedByAuthenticated401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersCheckPersonIsFollowedByAuthenticated", "401")
         await example.expectError(401) {
-        try await client.users.checkPersonIsFollowedByAuthenticated(
-                    username: "Example Name"
-                )
+            try await client.users.checkPersonIsFollowedByAuthenticated(
+                username: "Example Name"
+            )
         }
     }
 }

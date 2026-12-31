@@ -7,43 +7,56 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// **Signature verification object** The response will include a `verification` object that describes the result of
-/// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
-/// Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
-/// signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible values
-/// and their meanings are enumerated in table below. | | `signature` | `string` | The signature that was extracted from
-/// the commit. | | `payload` | `string` | The value that was signed. | | `verified_at` | `string` | The date the
-/// signature was verified by GitHub. | These are the possible values for `reason` in the `verification` object: | Value |
-/// Description | | ----- | ----------- | | `expired_key` | The key that made the signature is expired. | |
-/// `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key that made the signature. | |
-/// `gpgverify_error` | There was an error communicating with the signature verification service. | |
-/// `gpgverify_unavailable` | The signature verification service is currently unavailable. | | `unsigned` | The object
-/// does not include a signature. | | `unknown_signature_type` | A non-PGP signature was found in the commit. | |
-/// `no_user` | No user was associated with the `committer` email address in the commit. | | `unverified_email` | The
-/// `committer` email address in the commit was associated with a user, but the email address is not verified on their
-/// account. | | `bad_email` | The `committer` email address in the commit is not included in the identities of the PGP
-/// key that made the signature. | | `unknown_key` | The key that made the signature has not been registered with any
-/// user's account. | | `malformed_signature` | There was an error parsing the signature. | | `invalid` | The signature
-/// could not be cryptographically verified using the key whose key-id was found in the…
-    public func listCommits(
+public extension ReposNamespace {
+    /// **Signature verification object** The response will include a `verification` object that describes the result of
+    /// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type
+    /// |
+    /// Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
+    /// signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible
+    /// values
+    /// and their meanings are enumerated in table below. | | `signature` | `string` | The signature that was extracted
+    /// from
+    /// the commit. | | `payload` | `string` | The value that was signed. | | `verified_at` | `string` | The date the
+    /// signature was verified by GitHub. | These are the possible values for `reason` in the `verification` object: |
+    /// Value |
+    /// Description | | ----- | ----------- | | `expired_key` | The key that made the signature is expired. | |
+    /// `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key that made the signature. | |
+    /// `gpgverify_error` | There was an error communicating with the signature verification service. | |
+    /// `gpgverify_unavailable` | The signature verification service is currently unavailable. | | `unsigned` | The
+    /// object
+    /// does not include a signature. | | `unknown_signature_type` | A non-PGP signature was found in the commit. | |
+    /// `no_user` | No user was associated with the `committer` email address in the commit. | | `unverified_email` |
+    /// The
+    /// `committer` email address in the commit was associated with a user, but the email address is not verified on
+    /// their
+    /// account. | | `bad_email` | The `committer` email address in the commit is not included in the identities of the
+    /// PGP
+    /// key that made the signature. | | `unknown_key` | The key that made the signature has not been registered with
+    /// any
+    /// user's account. | | `malformed_signature` | There was an error parsing the signature. | | `invalid` | The
+    /// signature
+    /// could not be cryptographically verified using the key whose key-id was found in the…
+    func listCommits(
         options: ReposMethods.ReposListCommitsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Commit] {
-        return try await ReposMethods.reposListCommits(config: config, options: options, requestOptions: requestOptions)
+        try await ReposMethods.reposListCommits(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Returns all branches where the given
-/// commit SHA is the HEAD, or latest commit for the branch.
-    public func listBranchesForHeadCommit(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Returns all branches where the
+    /// given
+    /// commit SHA is the HEAD, or latest commit for the branch.
+    func listBranchesForHeadCommit(
         owner: String,
         repo: String,
         commitSha: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [BranchShort] {
-        return try await ReposMethods.reposListBranchesForHeadCommit(
+        try await ReposMethods.reposListBranchesForHeadCommit(
             config: config,
             owner: owner,
             repo: repo,
@@ -52,14 +65,15 @@ extension ReposNamespace {
         )
     }
 
-/// Lists the comments for a specified commit. This endpoint supports the following custom media types. For more
-/// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
-/// body. Response will include `body`. This is the default if you do not pass any specific media type. -
-/// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
-/// from the body's markdown. Response will include `body_html`. - **`application/vnd.github-commitcomment.full+json`**:
-/// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listCommentsForCommit(
+    /// Lists the comments for a specified commit. This endpoint supports the following custom media types. For more
+    /// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
+    /// body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**:
+    /// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    func listCommentsForCommit(
         owner: String,
         repo: String,
         commitSha: String,
@@ -67,7 +81,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CommitComment] {
-        return try await ReposMethods.reposListCommentsForCommit(
+        try await ReposMethods.reposListCommentsForCommit(
             config: config,
             owner: owner,
             repo: repo,
@@ -78,18 +92,22 @@ extension ReposNamespace {
         )
     }
 
-/// Create a comment for a commit using its `:commit_sha`. Access to commit comments can be controlled by organization
-/// owners. For more information, see "Managing commit comments for your organization". This endpoint triggers
-/// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-/// information, see "Rate limits for the API" and "Best practices for using the REST API." This endpoint supports the
-/// following custom media types. For more information, see "Media types." -
-/// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-/// This is the default if you do not pass any specific media type. -
-/// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
-/// from the body's markdown. Response will include `body_html`. - **`application/vnd.github-commitcomment.full+json`**:
-/// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func createCommitComment(
+    /// Create a comment for a commit using its `:commit_sha`. Access to commit comments can be controlled by
+    /// organization
+    /// owners. For more information, see "Managing commit comments for your organization". This endpoint triggers
+    /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
+    /// information, see "Rate limits for the API" and "Best practices for using the REST API." This endpoint supports
+    /// the
+    /// following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
+    /// `body`.
+    /// This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**:
+    /// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    func createCommitComment(
         owner: String,
         repo: String,
         commitSha: String,
@@ -99,7 +117,7 @@ extension ReposNamespace {
         line: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommitComment {
-        return try await ReposMethods.reposCreateCommitComment(
+        try await ReposMethods.reposCreateCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -112,10 +130,11 @@ extension ReposNamespace {
         )
     }
 
-/// Lists the merged pull request that introduced the commit to the repository. If the commit is not present in the
-/// default branch, it will return merged and open pull requests associated with the commit. To list the open or merged
-/// pull requests associated with a branch, you can set the `commit_sha` parameter to the branch name.
-    public func listPullRequestsAssociatedWithCommit(
+    /// Lists the merged pull request that introduced the commit to the repository. If the commit is not present in the
+    /// default branch, it will return merged and open pull requests associated with the commit. To list the open or
+    /// merged
+    /// pull requests associated with a branch, you can set the `commit_sha` parameter to the branch name.
+    func listPullRequestsAssociatedWithCommit(
         owner: String,
         repo: String,
         commitSha: String,
@@ -123,7 +142,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PullRequestSimple] {
-        return try await ReposMethods.reposListPullRequestsAssociatedWithCommit(
+        try await ReposMethods.reposListPullRequestsAssociatedWithCommit(
             config: config,
             owner: owner,
             repo: repo,
@@ -134,24 +153,29 @@ extension ReposNamespace {
         )
     }
 
-/// Returns the contents of a single commit reference. You must have `read` access for the repository to use this
-/// endpoint. > [!NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is
-/// requested, the response will include pagination link headers for the remaining files, up to a limit of 3000 files.
-/// Each page contains the static commit information, and the only changes are to the file listing. This endpoint
-/// supports the following custom media types. For more information, see "Media types." Pagination query parameters are
-/// not supported for these media types. - **`application/vnd.github.diff`**: Returns the diff of the commit. Larger
-/// diffs may time out and return a 5xx status code. - **`application/vnd.github.patch`**: Returns the patch of the
-/// commit. Diffs with binary data will have no `patch` property. Larger diffs may time out and return a 5xx status
-/// code. - **`application/vnd.github.sha`**: Returns the commit's SHA-1 hash. You can use this endpoint to check if a
-/// remote reference's SHA-1 hash is the same as your local reference's SHA-1 hash by providing the local SHA-1
-/// reference as the ETag. **Signature verification object** The response will include a `verification` object that
-/// describes the result of verifying the commit's signature. The following fields are included in the `verification`
-/// object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether
-/// GitHub considers the signature in this commit to be verified. | | `reason` | `string` | The reason for verified
-/// value. Possible values and their meanings are enumerated in table below. | | `signature` | `string` | The signature
-/// that was extracted from the commit. | | `payload` | `string` | The value that was signed. | | `verified_at` |
-/// `string` | The date the signature was verified by GitHub. | These are the possible values for `reason` in…
-    public func getCommit(
+    /// Returns the contents of a single commit reference. You must have `read` access for the repository to use this
+    /// endpoint. > [!NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is
+    /// requested, the response will include pagination link headers for the remaining files, up to a limit of 3000
+    /// files.
+    /// Each page contains the static commit information, and the only changes are to the file listing. This endpoint
+    /// supports the following custom media types. For more information, see "Media types." Pagination query parameters
+    /// are
+    /// not supported for these media types. - **`application/vnd.github.diff`**: Returns the diff of the commit. Larger
+    /// diffs may time out and return a 5xx status code. - **`application/vnd.github.patch`**: Returns the patch of the
+    /// commit. Diffs with binary data will have no `patch` property. Larger diffs may time out and return a 5xx status
+    /// code. - **`application/vnd.github.sha`**: Returns the commit's SHA-1 hash. You can use this endpoint to check if
+    /// a
+    /// remote reference's SHA-1 hash is the same as your local reference's SHA-1 hash by providing the local SHA-1
+    /// reference as the ETag. **Signature verification object** The response will include a `verification` object that
+    /// describes the result of verifying the commit's signature. The following fields are included in the
+    /// `verification`
+    /// object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether
+    /// GitHub considers the signature in this commit to be verified. | | `reason` | `string` | The reason for verified
+    /// value. Possible values and their meanings are enumerated in table below. | | `signature` | `string` | The
+    /// signature
+    /// that was extracted from the commit. | | `payload` | `string` | The value that was signed. | | `verified_at` |
+    /// `string` | The date the signature was verified by GitHub. | These are the possible values for `reason` in…
+    func getCommit(
         owner: String,
         repo: String,
         ref: String,
@@ -159,7 +183,7 @@ extension ReposNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Commit {
-        return try await ReposMethods.reposGetCommit(
+        try await ReposMethods.reposGetCommit(
             config: config,
             owner: owner,
             repo: repo,
@@ -170,11 +194,12 @@ extension ReposNamespace {
         )
     }
 
-/// Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref can be
-/// a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
-/// **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
-/// context is `pending` * **success** if the latest status for all contexts is `success`
-    public func getCombinedStatusForRef(
+    /// Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref
+    /// can be
+    /// a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
+    /// **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
+    /// context is `pending` * **success** if the latest status for all contexts is `success`
+    func getCombinedStatusForRef(
         owner: String,
         repo: String,
         ref: String,
@@ -182,7 +207,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CombinedCommitStatus {
-        return try await ReposMethods.reposGetCombinedStatusForRef(
+        try await ReposMethods.reposGetCombinedStatusForRef(
             config: config,
             owner: owner,
             repo: repo,
@@ -193,10 +218,11 @@ extension ReposNamespace {
         )
     }
 
-/// Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch
-/// name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be the
-/// latest one. This resource is also available via a legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
-    public func listCommitStatusesForRef(
+    /// Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch
+    /// name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be
+    /// the
+    /// latest one. This resource is also available via a legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
+    func listCommitStatusesForRef(
         owner: String,
         repo: String,
         ref: String,
@@ -204,7 +230,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Status] {
-        return try await ReposMethods.reposListCommitStatusesForRef(
+        try await ReposMethods.reposListCommitStatusesForRef(
             config: config,
             owner: owner,
             repo: repo,

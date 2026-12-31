@@ -66,19 +66,19 @@ public struct CopilotSpaceResourcesAttributesItemMetadata: Codable {
     }
 }
 
-extension CopilotSpaceResourcesAttributesItemMetadata {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpaceResourcesAttributesItemMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.filePath = try container.sdkDecodeIfPresent(.filePath)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.number = try container.sdkDecodeIfPresent(.number)
-        self.copilotChatAttachmentId = try container.sdkDecodeIfPresent(.copilotChatAttachmentId)
-        self.mediaType = try container.sdkDecodeIfPresent(.mediaType)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.height = try container.sdkDecodeIfPresent(.height)
-        self.width = try container.sdkDecodeIfPresent(.width)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        filePath = try container.sdkDecodeIfPresent(.filePath)
+        text = try container.sdkDecodeIfPresent(.text)
+        name = try container.sdkDecodeIfPresent(.name)
+        number = try container.sdkDecodeIfPresent(.number)
+        copilotChatAttachmentId = try container.sdkDecodeIfPresent(.copilotChatAttachmentId)
+        mediaType = try container.sdkDecodeIfPresent(.mediaType)
+        url = try container.sdkDecodeIfPresent(.url)
+        height = try container.sdkDecodeIfPresent(.height)
+        width = try container.sdkDecodeIfPresent(.width)
     }
 }
 
@@ -168,37 +168,37 @@ public struct CopilotSpace: Codable, SdkResource {
         self.description = description
         self.generalInstructions = generalInstructions
         self.resourcesAttributes = resourcesAttributes
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("api_url", self.apiUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("api_url", self.apiUrl)
         if let value = self.generalInstructions {
             try validateLength("general_instructions", value, min: nil, max: 4000)
         }
     }
 }
 
-extension CopilotSpace {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpace {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.baseRole = try container.sdkDecodeRequired(.baseRole)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.creator = try container.sdkDecodeRequired(.creator)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.apiUrl = try container.sdkDecodeRequired(.apiUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.generalInstructions = try container.sdkDecodeIfPresent(.generalInstructions)
-        self.resourcesAttributes = try container.sdkDecodeIfPresent(.resourcesAttributes)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("api_url", self.apiUrl)
-        if let value = self.generalInstructions {
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        name = try container.sdkDecodeRequired(.name)
+        baseRole = try container.sdkDecodeRequired(.baseRole)
+        owner = try container.sdkDecodeRequired(.owner)
+        creator = try container.sdkDecodeRequired(.creator)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        apiUrl = try container.sdkDecodeRequired(.apiUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        generalInstructions = try container.sdkDecodeIfPresent(.generalInstructions)
+        resourcesAttributes = try container.sdkDecodeIfPresent(.resourcesAttributes)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("api_url", apiUrl)
+        if let value = generalInstructions {
             try validateLength("general_instructions", value, min: nil, max: 4000)
         }
     }

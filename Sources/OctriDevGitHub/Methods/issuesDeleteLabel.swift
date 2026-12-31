@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Deletes a label from a repository using its name. Identify the repository with `owner` and `repo`, and specify
     /// the label to remove with `name`.
     ///
@@ -18,7 +18,7 @@ extension IssuesMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func issuesDeleteLabel(
+    static func issuesDeleteLabel(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/labels/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             decoder: .empty,

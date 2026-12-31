@@ -9,8 +9,8 @@ import Foundation
 
 public enum PullsMethods {}
 
-extension PullsMethods {
-    public struct PullsListOptions: Codable {
+public extension PullsMethods {
+    struct PullsListOptions: Codable {
         public var owner: String
         public var repo: String
         public var state: PullsListState?
@@ -75,7 +75,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsList(
+    static func pullsList(
         config: ClientConfig,
         options: PullsListOptions,
         requestOptions: RequestOptions? = nil
@@ -87,7 +87,7 @@ extension PullsMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/pulls"
+                "/pulls",
             ].joined(),
             config: config,
             query: [
@@ -98,7 +98,8 @@ extension PullsMethods {
                 SdkQueryParameter("direction", value: options.direction),
                 SdkQueryParameter("per_page", value: options.perPage),
                 SdkQueryParameter("page", value: options.page),
-            ], decoder: .json, operationId: "pullsList", options: requestOptions, errors: ["422": ValidationError.self])
+            ], decoder: .json, operationId: "pullsList", options: requestOptions, errors: ["422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

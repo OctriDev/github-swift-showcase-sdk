@@ -36,13 +36,13 @@ public struct WebhookPullRequestReviewDismissedPullRequestAutoMerge: Codable {
     }
 }
 
-extension WebhookPullRequestReviewDismissedPullRequestAutoMerge {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewDismissedPullRequestAutoMerge {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.commitMessage = try container.sdkDecodeIfPresent(.commitMessage)
-        self.commitTitle = try container.sdkDecodeIfPresent(.commitTitle)
-        self.enabledBy = try container.sdkDecodeIfPresent(.enabledBy)
-        self.mergeMethod = try container.sdkDecodeRequired(.mergeMethod)
+        commitMessage = try container.sdkDecodeIfPresent(.commitMessage)
+        commitTitle = try container.sdkDecodeIfPresent(.commitTitle)
+        enabledBy = try container.sdkDecodeIfPresent(.enabledBy)
+        mergeMethod = try container.sdkDecodeRequired(.mergeMethod)
     }
 }
 
@@ -60,10 +60,10 @@ public struct WebhookPullRequestReviewDismissedPullRequestLinksStatuses: Codable
     }
 }
 
-extension WebhookPullRequestReviewDismissedPullRequestLinksStatuses {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewDismissedPullRequestLinksStatuses {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -97,14 +97,14 @@ public struct WebhookPullRequestReviewDismissedPullRequestBaseRepoPermissions: C
     }
 }
 
-extension WebhookPullRequestReviewDismissedPullRequestBaseRepoPermissions {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewDismissedPullRequestBaseRepoPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
+        admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        push = try container.sdkDecodeRequired(.push)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
+        triage = try container.sdkDecodeIfPresent(.triage)
     }
 }
 
@@ -372,7 +372,7 @@ public struct WebhookPullRequestReviewDismissedPullRequestHeadRepo: Codable {
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestReviewDismissedPullRequestHeadRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestReviewDismissedPullRequestHeadRepoPushedAt?,
         releasesUrl: String,
@@ -448,7 +448,7 @@ public struct WebhookPullRequestReviewDismissedPullRequestHeadRepo: Codable {
         self.openIssues = openIssues
         self.openIssuesCount = openIssuesCount
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.pushedAt = pushedAt
         self.releasesUrl = releasesUrl

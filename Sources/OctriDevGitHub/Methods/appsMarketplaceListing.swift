@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
     /// App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
     /// also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - accountId: account_id parameter
-    public static func appsGetSubscriptionPlanForAccount(
+    static func appsGetSubscriptionPlanForAccount(
         config: ClientConfig,
         accountId: Int,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListPlans(
+    static func appsListPlans(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -58,7 +58,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListPlans",
             options: requestOptions,
-            errors: ["401": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

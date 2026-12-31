@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a specific concurrency group for a repository, including all instances in the group's queue. Returns 404 if
     /// the group is inactive or does not exist. Optionally, pass `ahead_of_run` or `ahead_of_job` to filter the results
     /// to only the items ahead of the specified workflow run or job in the queue, plus the specified item itself
@@ -31,7 +31,7 @@ extension ActionsMethods {
     ///   - aheadOfJob: Filter to items ahead of this job ID in the queue, plus the
     ///     job itself. Matches job-level concurrency and reusable-workflow leases on
     ///     the job's ancestor paths. Mutually exclusive with `ahead_of_run`.
-    public static func actionsGetConcurrencyGroupForRepository(
+    static func actionsGetConcurrencyGroupForRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,11 +40,11 @@ extension ActionsMethods {
         aheadOfJob: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConcurrencyGroup {
-        if let aheadOfRun = aheadOfRun {
+        if let aheadOfRun {
             try validateRange("ahead_of_run", Double(aheadOfRun), min: 1)
         }
 
-        if let aheadOfJob = aheadOfJob {
+        if let aheadOfJob {
             try validateRange("ahead_of_job", Double(aheadOfJob), min: 1)
         }
 
@@ -56,7 +56,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/concurrency_groups/",
-                sdkPathParameter("concurrency_group_name", concurrencyGroupName)
+                sdkPathParameter("concurrency_group_name", concurrencyGroupName),
             ].joined(),
             config: config,
             query: [
@@ -66,7 +66,8 @@ extension ActionsMethods {
             decoder: .json,
             operationId: "actionsGetConcurrencyGroupForRepository",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

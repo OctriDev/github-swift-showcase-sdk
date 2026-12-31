@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
-    public struct ActivityListRepoNotificationsForAuthenticatedUserOptions: Codable {
+public extension ActivityMethods {
+    struct ActivityListRepoNotificationsForAuthenticatedUserOptions: Codable {
         public var owner: String
         public var repo: String
         public var all: Bool?
@@ -59,7 +59,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListRepoNotificationsForAuthenticatedUser(
+    static func activityListRepoNotificationsForAuthenticatedUser(
         config: ClientConfig,
         options: ActivityListRepoNotificationsForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/notifications"
+                "/notifications",
             ].joined(),
             config: config,
             query: [
@@ -92,7 +92,8 @@ extension ActivityMethods {
             ],
             decoder: .json,
             operationId: "activityListRepoNotificationsForAuthenticatedUser",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

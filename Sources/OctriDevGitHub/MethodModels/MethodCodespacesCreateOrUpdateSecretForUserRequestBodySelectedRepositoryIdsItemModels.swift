@@ -13,7 +13,6 @@ public indirect enum CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBo
 }
 
 extension CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -71,11 +70,11 @@ public struct CodespacesListDevcontainersInRepositoryForAuthenticatedUserRespons
     }
 }
 
-extension CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
+        path = try container.sdkDecodeRequired(.path)
+        name = try container.sdkDecodeIfPresent(.name)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
     }
 }

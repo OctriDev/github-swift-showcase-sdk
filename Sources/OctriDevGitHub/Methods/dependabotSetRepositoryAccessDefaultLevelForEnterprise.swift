@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Sets the default level of repository access Dependabot will have while performing an update across organizations
     /// in the enterprise. Available values are: - 'public' - Dependabot will only have access to public repositories,
     /// unless access is explicitly granted to non-public repositories. - 'internal' - Dependabot will only have access
@@ -19,7 +19,7 @@ extension DependabotMethods {
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
     ///   - defaultLevel: The default repository access level for Dependabot updates.
-    public static func dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+    static func dependabotSetRepositoryAccessDefaultLevelForEnterprise(
         config: ClientConfig,
         enterprise: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel,
@@ -32,7 +32,7 @@ extension DependabotMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/dependabot/repository-access/default-level"
+                "/dependabot/repository-access/default-level",
             ].joined(),
             config: config,
             body: requestBody,
@@ -52,18 +52,18 @@ extension DependabotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - page: The page number of results to fetch.
     ///   - perPage: Number of results per page.
-    public static func dependabotRepositoryAccessForOrg(
+    static func dependabotRepositoryAccessForOrg(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotRepositoryAccessDetails {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -78,7 +78,8 @@ extension DependabotMethods {
             decoder: .json,
             operationId: "dependabotRepositoryAccessForOrg",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -98,6 +99,6 @@ struct DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBody: Encoda
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.defaultLevel, forKey: SdkCodingKey("default_level"))
+        try keyedContainer.encode(defaultLevel, forKey: SdkCodingKey("default_level"))
     }
 }

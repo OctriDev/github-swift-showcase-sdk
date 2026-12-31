@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// This returns a list of releases, which does not include regular Git tags that have not been associated with a
     /// release. To get a list of Git tags, use the [Repository Tags
     /// API](https://docs.github.com/rest/repos/repos#list-repository-tags). Information about published releases are
@@ -22,7 +22,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListReleases(
+    static func reposListReleases(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListReleases",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

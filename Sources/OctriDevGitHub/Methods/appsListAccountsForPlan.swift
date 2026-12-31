@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
     /// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased.
     /// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also
@@ -23,7 +23,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListAccountsForPlan(
+    static func appsListAccountsForPlan(
         config: ClientConfig,
         planId: Int,
         sort: AppsListAccountsForPlanSort? = nil,
@@ -45,7 +45,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListAccountsForPlan",
             options: requestOptions,
-            errors: ["401": BasicError.self, "404": BasicError.self, "422": ValidationError.self])
+            errors: ["401": BasicError.self, "404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -56,7 +57,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - accountId: account_id parameter
-    public static func appsGetSubscriptionPlanForAccountStubbed(
+    static func appsGetSubscriptionPlanForAccountStubbed(
         config: ClientConfig,
         accountId: Int,
         requestOptions: RequestOptions? = nil

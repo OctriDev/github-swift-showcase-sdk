@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesAddSubIssue")
         let actual = try await client.issues.addSubIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    subIssueId: 1,
-                    replaceParent: example.argument("replaceParent")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            subIssueId: 1,
+            replaceParent: example.argument("replaceParent")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("issuesAddSubIssue", "403")
         await example.expectError(403) {
-        try await client.issues.addSubIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    subIssueId: 1,
-                    replaceParent: example.argument("replaceParent")
-                )
+            try await client.issues.addSubIssue(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                subIssueId: 1,
+                replaceParent: example.argument("replaceParent")
+            )
         }
     }
 }

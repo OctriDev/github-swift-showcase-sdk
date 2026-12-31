@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// > [!WARNING] > This endpoint is in the process of closing down. Refer to "Actions Get workflow usage and Get
     /// workflow run usage endpoints closing down" for more information. Gets the number of billable minutes used by a
     /// specific workflow during the current billing cycle. Billable minutes only apply to workflows in private
@@ -25,7 +25,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - workflowId: The ID of the workflow. You can also pass the workflow file
     ///     name as a string.
-    public static func actionsGetWorkflowUsage(
+    static func actionsGetWorkflowUsage(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/workflows/",
                 sdkPathParameter("workflow_id", workflowId),
-                "/timing"
+                "/timing",
             ].joined(),
             config: config,
             decoder: .json,

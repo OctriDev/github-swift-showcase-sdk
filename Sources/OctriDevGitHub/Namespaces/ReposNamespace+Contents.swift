@@ -7,10 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Retrieves a file or directory from a repository at the specified `path`. Use `ref` to select a commit, branch, or
-/// tag; it defaults to the repository's default branch when omitted. Directory responses are limited to 1,000 items,
-/// and files larger than 100 MB are not supported.
+public extension ReposNamespace {
+    /// Retrieves a file or directory from a repository at the specified `path`. Use `ref` to select a commit, branch,
+    /// or
+    /// tag; it defaults to the repository's default branch when omitted. Directory responses are limited to 1,000
+    /// items,
+    /// and files larger than 100 MB are not supported.
     ///
     /// Gets the contents of a file or directory in a repository. Specify the file path or directory with the `path`
     /// parameter. If you omit the `path` parameter, you will receive the contents of the repository's root directory.
@@ -30,14 +32,14 @@ extension ReposNamespace {
     /// location of the submodule repository, and the `sha` identifies a specific commit within the submodule
     /// repository. Git uses the given URL when cloning the submodule repository, and checks out the submodule at that
     /// specific commit. If the submodule repository is not hosted on github.com, the Git URLs…
-    public func getContent(
+    func getContent(
         owner: String,
         repo: String,
         path: String,
         ref: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentTree {
-        return try await ReposMethods.reposGetContent(
+        try await ReposMethods.reposGetContent(
             config: config,
             owner: owner,
             repo: repo,
@@ -47,34 +49,41 @@ extension ReposNamespace {
         )
     }
 
-/// Creates a new file or replaces an existing file in a repository. > [!NOTE] > If you use this endpoint and the
-/// "[Delete a file](https://docs.github.com/rest/repos/contents/#delete-a-file)" endpoint in parallel, the concurrent
-/// requests will conflict and you will receive errors. You must use these endpoints serially instead. OAuth app tokens
-/// and personal access tokens (classic) need the `repo` scope to use this endpoint. The `workflow` scope is also
-/// required in order to modify files in the `.github/workflows` directory.
-    public func createOrUpdateFileContents(
+    /// Creates a new file or replaces an existing file in a repository. > [!NOTE] > If you use this endpoint and the
+    /// "[Delete a file](https://docs.github.com/rest/repos/contents/#delete-a-file)" endpoint in parallel, the
+    /// concurrent
+    /// requests will conflict and you will receive errors. You must use these endpoints serially instead. OAuth app
+    /// tokens
+    /// and personal access tokens (classic) need the `repo` scope to use this endpoint. The `workflow` scope is also
+    /// required in order to modify files in the `.github/workflows` directory.
+    func createOrUpdateFileContents(
         options: ReposMethods.ReposCreateOrUpdateFileContentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileCommit {
-        return try await ReposMethods.reposCreateOrUpdateFileContents(
+        try await ReposMethods.reposCreateOrUpdateFileContents(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a file in a repository. You can provide an additional `committer` parameter, which is an object containing
-/// information about the committer. Or, you can provide an `author` parameter, which is an object containing
-/// information about the author. The `author` section is optional and is filled in with the `committer` information if
-/// omitted. If the `committer` information is omitted, the authenticated user's information is used. You must provide
-/// values for both `name` and `email`, whether you choose to use `author` or `committer`. Otherwise, you'll receive a
-/// `422` status code. > [!NOTE] > If you use this endpoint and the "Create or update file contents" endpoint in
-/// parallel, the concurrent requests will conflict and you will receive errors. You must use these endpoints serially
-/// instead.
-    public func deleteFile(
+    /// Deletes a file in a repository. You can provide an additional `committer` parameter, which is an object
+    /// containing
+    /// information about the committer. Or, you can provide an `author` parameter, which is an object containing
+    /// information about the author. The `author` section is optional and is filled in with the `committer` information
+    /// if
+    /// omitted. If the `committer` information is omitted, the authenticated user's information is used. You must
+    /// provide
+    /// values for both `name` and `email`, whether you choose to use `author` or `committer`. Otherwise, you'll receive
+    /// a
+    /// `422` status code. > [!NOTE] > If you use this endpoint and the "Create or update file contents" endpoint in
+    /// parallel, the concurrent requests will conflict and you will receive errors. You must use these endpoints
+    /// serially
+    /// instead.
+    func deleteFile(
         options: ReposMethods.ReposDeleteFileOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileCommit {
-        return try await ReposMethods.reposDeleteFile(config: config, options: options, requestOptions: requestOptions)
+        try await ReposMethods.reposDeleteFile(config: config, options: options, requestOptions: requestOptions)
     }
 }

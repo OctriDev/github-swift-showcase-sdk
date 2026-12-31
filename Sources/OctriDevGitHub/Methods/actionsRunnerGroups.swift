@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
     /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - visibleToRepository: Only return runner groups that are allowed to be used
     ///     by this repository.
-    public static func actionsListSelfHostedRunnerGroupsForOrg(
+    static func actionsListSelfHostedRunnerGroupsForOrg(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -35,7 +35,8 @@ extension ActionsMethods {
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("visible_to_repository", value: visibleToRepository),
-            ], decoder: .json, operationId: "actionsListSelfHostedRunnerGroupsForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListSelfHostedRunnerGroupsForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

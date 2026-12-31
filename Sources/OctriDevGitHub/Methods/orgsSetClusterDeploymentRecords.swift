@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Set deployment records for a given cluster. If proposed records in the 'deployments' field have identical
     /// 'cluster', 'logical_environment', 'physical_environment', and 'deployment_name' values as existing records, the
     /// existing records will be updated. If no existing records match, new records will be created. Note: Artifacts are
@@ -30,7 +30,7 @@ extension OrgsMethods {
     ///     lacks write access, or no matching attestation can be found.
     ///   - returnRecords: If true, the endpoint will return the set records in the
     ///     response body
-    public static func orgsSetClusterDeploymentRecords(
+    static func orgsSetClusterDeploymentRecords(
         config: ClientConfig,
         org: String,
         cluster: String,
@@ -48,7 +48,7 @@ extension OrgsMethods {
 
         try validateItems("deployments", deployments, max: 1000)
 
-        if let physicalEnvironment = physicalEnvironment {
+        if let physicalEnvironment {
             try validateLength("physical_environment", physicalEnvironment, max: 128)
         }
 
@@ -66,7 +66,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/artifacts/metadata/deployment-record/cluster/",
-                sdkPathParameter("cluster", cluster)
+                sdkPathParameter("cluster", cluster),
             ].joined(),
             config: config,
             body: requestBody,
@@ -88,10 +88,10 @@ struct OrgsSetClusterDeploymentRecordsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.logicalEnvironment, forKey: SdkCodingKey("logical_environment"))
-        try keyedContainer.encode(self.deployments, forKey: SdkCodingKey("deployments"))
-        try keyedContainer.encodeIfPresent(self.physicalEnvironment, forKey: SdkCodingKey("physical_environment"))
-        try keyedContainer.encodeIfPresent(self.partialSuccess, forKey: SdkCodingKey("partial_success"))
-        try keyedContainer.encodeIfPresent(self.returnRecords, forKey: SdkCodingKey("return_records"))
+        try keyedContainer.encode(logicalEnvironment, forKey: SdkCodingKey("logical_environment"))
+        try keyedContainer.encode(deployments, forKey: SdkCodingKey("deployments"))
+        try keyedContainer.encodeIfPresent(physicalEnvironment, forKey: SdkCodingKey("physical_environment"))
+        try keyedContainer.encodeIfPresent(partialSuccess, forKey: SdkCodingKey("partial_success"))
+        try keyedContainer.encodeIfPresent(returnRecords, forKey: SdkCodingKey("return_records"))
     }
 }

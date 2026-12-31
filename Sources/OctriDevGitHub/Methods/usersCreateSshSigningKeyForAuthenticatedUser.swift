@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Creates an SSH signing key for the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `write:ssh_signing_key` scope to use this endpoint.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///   - key: The public SSH key to add to your GitHub account. For more
     ///     information, see "Checking for existing SSH keys."
     ///   - title: A descriptive name for the new key.
-    public static func usersCreateSshSigningKeyForAuthenticatedUser(
+    static func usersCreateSshSigningKeyForAuthenticatedUser(
         config: ClientConfig,
         key: String,
         title: String? = nil,
@@ -25,7 +25,8 @@ extension UsersMethods {
             "key",
             key,
             #"^ssh-(rsa|dss|ed25519) |^ecdsa-sha2-nistp(256|384|521) |^(sk-ssh-ed25519|sk-ecds"#
-            + #"a-sha2-nistp256)@openssh.com "#)
+                + #"a-sha2-nistp256)@openssh.com "#
+        )
 
         let requestBody = UsersCreateSshSigningKeyForAuthenticatedUserRequestBody(key: key, title: title)
 
@@ -41,7 +42,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +53,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - sshSigningKeyId: The unique identifier of the SSH signing key.
-    public static func usersGetSshSigningKeyForAuthenticatedUser(
+    static func usersGetSshSigningKeyForAuthenticatedUser(
         config: ClientConfig,
         sshSigningKeyId: Int,
         requestOptions: RequestOptions? = nil
@@ -74,7 +75,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - sshSigningKeyId: The unique identifier of the SSH signing key.
-    public static func usersDeleteSshSigningKeyForAuthenticatedUser(
+    static func usersDeleteSshSigningKeyForAuthenticatedUser(
         config: ClientConfig,
         sshSigningKeyId: Int,
         requestOptions: RequestOptions? = nil
@@ -98,7 +99,7 @@ struct UsersCreateSshSigningKeyForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.key, forKey: SdkCodingKey("key"))
-        try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encode(key, forKey: SdkCodingKey("key"))
+        try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
     }
 }

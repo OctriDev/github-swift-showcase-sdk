@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
-    public struct CodeScanningListAlertsForOrgOptions: Codable {
+public extension CodeScanningMethods {
+    struct CodeScanningListAlertsForOrgOptions: Codable {
         public var org: String
         public var toolName: CodeScanningAnalysisToolName?
         public var toolGuid: CodeScanningAnalysisToolGuid?
@@ -86,7 +86,7 @@ extension CodeScanningMethods {
     ///   - assignees: Filter alerts by assignees. Provide a comma-separated list of
     ///     user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts
     ///     with at least one assignee or `none` to list alerts with no assignees.
-    public static func codeScanningListAlertsForOrg(
+    static func codeScanningListAlertsForOrg(
         config: ClientConfig,
         options: CodeScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -111,7 +111,8 @@ extension CodeScanningMethods {
             decoder: .json,
             operationId: "codeScanningListAlertsForOrg",
             options: requestOptions,
-            errors: ["404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

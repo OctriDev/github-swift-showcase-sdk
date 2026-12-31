@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSpacesListForUser")
         await example.expectRefusal {
-        try await client.copilotSpaces.listForUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    before: "before",
-                    after: "after"
-                )
+            try await client.copilotSpaces.listForUser(
+                username: "Example Name",
+                perPage: 30,
+                before: "before",
+                after: "after"
+            )
         }
     }
 
@@ -23,12 +23,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotSpacesListForUser", "403")
         await example.expectError(403) {
-        try await client.copilotSpaces.listForUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    before: "before",
-                    after: "after"
-                )
+            try await client.copilotSpaces.listForUser(
+                username: "Example Name",
+                perPage: 30,
+                before: "before",
+                after: "after"
+            )
         }
     }
 }

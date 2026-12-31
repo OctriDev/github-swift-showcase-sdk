@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentTasksCreateTaskInRepo")
         let actual = try await client.agentTasks.createTaskInRepo(
-                    options: AgentTasksMethods.AgentTasksCreateTaskInRepoOptions(
-                        owner: "owner",
-                        repo: "repo",
-                        prompt: "Fix the login button on the homepage",
-                        model: example.argument("model"),
-                        customAgent: example.argument("model"),
-                        createPullRequest: example.argument("model"),
-                        baseRef: "main",
-                        headRef: example.argument("model")
-                    )
-                )
+            options: AgentTasksMethods.AgentTasksCreateTaskInRepoOptions(
+                owner: "owner",
+                repo: "repo",
+                prompt: "Fix the login button on the homepage",
+                model: example.argument("model"),
+                customAgent: example.argument("model"),
+                createPullRequest: example.argument("model"),
+                baseRef: "main",
+                headRef: example.argument("model")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentTasksCreateTaskInRepo", "400")
         await example.expectError(400) {
-        try await client.agentTasks.createTaskInRepo(
-                    options: AgentTasksMethods.AgentTasksCreateTaskInRepoOptions(
-                        owner: "owner",
-                        repo: "repo",
-                        prompt: "Fix the login button on the homepage",
-                        model: example.argument("model"),
-                        customAgent: example.argument("model"),
-                        createPullRequest: example.argument("model"),
-                        baseRef: "main",
-                        headRef: example.argument("model")
-                    )
+            try await client.agentTasks.createTaskInRepo(
+                options: AgentTasksMethods.AgentTasksCreateTaskInRepoOptions(
+                    owner: "owner",
+                    repo: "repo",
+                    prompt: "Fix the login button on the homepage",
+                    model: example.argument("model"),
+                    customAgent: example.argument("model"),
+                    createPullRequest: example.argument("model"),
+                    baseRef: "main",
+                    headRef: example.argument("model")
                 )
+            )
         }
     }
 
@@ -47,8 +47,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentTasksGetTaskById")
         let actual = try await client.agentTasks.getTaskById(
-                    taskId: "task-1"
-                )
+            taskId: "task-1"
+        )
         try example.expect(actual)
     }
 
@@ -56,9 +56,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentTasksGetTaskById", "400")
         await example.expectError(400) {
-        try await client.agentTasks.getTaskById(
-                    taskId: "task-1"
-                )
+            try await client.agentTasks.getTaskById(
+                taskId: "task-1"
+            )
         }
     }
 
@@ -66,10 +66,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentTasksGetTaskByRepoAndId")
         let actual = try await client.agentTasks.getTaskByRepoAndId(
-                    owner: "owner",
-                    repo: "repo",
-                    taskId: "task-1"
-                )
+            owner: "owner",
+            repo: "repo",
+            taskId: "task-1"
+        )
         try example.expect(actual)
     }
 
@@ -77,11 +77,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentTasksGetTaskByRepoAndId", "400")
         await example.expectError(400) {
-        try await client.agentTasks.getTaskByRepoAndId(
-                    owner: "owner",
-                    repo: "repo",
-                    taskId: "task-1"
-                )
+            try await client.agentTasks.getTaskByRepoAndId(
+                owner: "owner",
+                repo: "repo",
+                taskId: "task-1"
+            )
         }
     }
 
@@ -89,14 +89,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentTasksListTasks")
         let actual = try await client.agentTasks.listTasks(
-                    perPage: 30,
-                    page: 1,
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    state: "state",
-                    isArchived: false,
-                    since: example.argument("since")
-                )
+            perPage: 30,
+            page: 1,
+            sort: example.argument("sort"),
+            direction: example.argument("direction"),
+            state: "state",
+            isArchived: false,
+            since: example.argument("since")
+        )
         try example.expect(actual)
     }
 
@@ -104,15 +104,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentTasksListTasks", "400")
         await example.expectError(400) {
-        try await client.agentTasks.listTasks(
-                    perPage: 30,
-                    page: 1,
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    state: "state",
-                    isArchived: false,
-                    since: example.argument("since")
-                )
+            try await client.agentTasks.listTasks(
+                perPage: 30,
+                page: 1,
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                state: "state",
+                isArchived: false,
+                since: example.argument("since")
+            )
         }
     }
 
@@ -120,19 +120,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentTasksListTasksForRepo")
         let actual = try await client.agentTasks.listTasksForRepo(
-                    options: AgentTasksMethods.AgentTasksListTasksForRepoOptions(
-                        owner: "owner",
-                        repo: "repo",
-                        perPage: 30,
-                        page: 1,
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        state: "state",
-                        isArchived: false,
-                        since: example.argument("since"),
-                        creatorId: [1]
-                    )
-                )
+            options: AgentTasksMethods.AgentTasksListTasksForRepoOptions(
+                owner: "owner",
+                repo: "repo",
+                perPage: 30,
+                page: 1,
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                state: "state",
+                isArchived: false,
+                since: example.argument("since"),
+                creatorId: [1]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -140,20 +140,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentTasksListTasksForRepo", "400")
         await example.expectError(400) {
-        try await client.agentTasks.listTasksForRepo(
-                    options: AgentTasksMethods.AgentTasksListTasksForRepoOptions(
-                        owner: "owner",
-                        repo: "repo",
-                        perPage: 30,
-                        page: 1,
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        state: "state",
-                        isArchived: false,
-                        since: example.argument("since"),
-                        creatorId: [1]
-                    )
+            try await client.agentTasks.listTasksForRepo(
+                options: AgentTasksMethods.AgentTasksListTasksForRepoOptions(
+                    owner: "owner",
+                    repo: "repo",
+                    perPage: 30,
+                    page: 1,
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    state: "state",
+                    isArchived: false,
+                    since: example.argument("since"),
+                    creatorId: [1]
                 )
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Deletes a Copilot Space owned by an organization. The authenticated user must have permissions to delete spaces
     /// in the organization. **Warning:** This action is permanent and cannot be undone. Deleting a Copilot Space will
     /// remove all associated resources and configurations. Organization members with appropriate permissions can delete
@@ -19,7 +19,7 @@ extension CopilotSpacesMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
-    public static func copilotSpacesDeleteForOrg(
+    static func copilotSpacesDeleteForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -31,7 +31,7 @@ extension CopilotSpacesMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/copilot-spaces/",
-                sdkPathParameter("space_number", spaceNumber)
+                sdkPathParameter("space_number", spaceNumber),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -54,7 +54,7 @@ extension CopilotSpacesMethods {
     ///     only searches for results before this cursor.
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor.
-    public static func copilotSpacesListForUser(
+    static func copilotSpacesListForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -62,7 +62,7 @@ extension CopilotSpacesMethods {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpacesListForUserResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -78,7 +78,8 @@ extension CopilotSpacesMethods {
             decoder: .json,
             operationId: "copilotSpacesListForUser",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

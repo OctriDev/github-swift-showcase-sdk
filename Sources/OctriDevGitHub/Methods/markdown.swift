@@ -38,6 +38,7 @@ public enum MarkdownMethods {
         )
         return responseEnvelope.data
     }
+
     /// Renders Markdown submitted as plain text into HTML. Send the Markdown in the request body with a `Content-Type`
     /// of `text/plain` or `text/x-markdown`; raw mode does not support GitHub Flavored Markdown, and the content must
     /// be 400 KB or less.
@@ -49,7 +50,7 @@ public enum MarkdownMethods {
     public static func markdownRenderRaw(
         config: ClientConfig,
         body: String? = nil,
-        contentType: String? = nil,
+        contentType _: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> String {
         let responseEnvelope: SdkResponse<String> = try await sdkRequest(
@@ -83,8 +84,8 @@ struct MarkdownRenderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.text, forKey: SdkCodingKey("text"))
-        try keyedContainer.encodeIfPresent(self.mode, forKey: SdkCodingKey("mode"))
-        try keyedContainer.encodeIfPresent(self.context, forKey: SdkCodingKey("context"))
+        try keyedContainer.encode(text, forKey: SdkCodingKey("text"))
+        try keyedContainer.encodeIfPresent(mode, forKey: SdkCodingKey("mode"))
+        try keyedContainer.encodeIfPresent(context, forKey: SdkCodingKey("context"))
     }
 }

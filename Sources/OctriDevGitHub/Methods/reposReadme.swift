@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets the preferred README for a repository. This endpoint supports the following custom media types. For more
     /// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
     /// the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - ref: The name of the commit/branch/tag. Default: the repository’s default
     ///     branch.
-    public static func reposGetReadme(
+    static func reposGetReadme(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetReadme",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

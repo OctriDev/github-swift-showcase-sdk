@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetEnvironmentSecret")
         let actual = try await client.actions.getEnvironmentSecret(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    environmentName: "Example Name",
-                    secretName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            environmentName: "Example Name",
+            secretName: "Example Name"
+        )
         try example.expect(actual)
     }
 }

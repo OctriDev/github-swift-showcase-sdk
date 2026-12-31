@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
-    public struct PullsListReviewCommentsOptions: Codable {
+public extension PullsMethods {
+    struct PullsListReviewCommentsOptions: Codable {
         public var owner: String
         public var repo: String
         public var pullNumber: Int
@@ -65,7 +65,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListReviewComments(
+    static func pullsListReviewComments(
         config: ClientConfig,
         options: PullsListReviewCommentsOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", options.repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", options.pullNumber),
-                "/comments"
+                "/comments",
             ].joined(),
             config: config,
             query: [
@@ -92,7 +92,8 @@ extension PullsMethods {
                 SdkQueryParameter("since", value: options.since),
                 SdkQueryParameter("per_page", value: options.perPage),
                 SdkQueryParameter("page", value: options.page),
-            ], decoder: .json, operationId: "pullsListReviewComments", options: requestOptions)
+            ], decoder: .json, operationId: "pullsListReviewComments", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

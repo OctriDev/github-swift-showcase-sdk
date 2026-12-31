@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesPublishForAuthenticatedUser")
         await example.expectRefusal {
-        try await client.codespaces.publishForAuthenticatedUser(
-                    codespaceName: "Example Name",
-                    name: example.argument("name"),
-                    private: false
-                )
+            try await client.codespaces.publishForAuthenticatedUser(
+                codespaceName: "Example Name",
+                name: example.argument("name"),
+                private: false
+            )
         }
     }
 
@@ -22,11 +22,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesPublishForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.codespaces.publishForAuthenticatedUser(
-                    codespaceName: "Example Name",
-                    name: example.argument("name"),
-                    private: false
-                )
+            try await client.codespaces.publishForAuthenticatedUser(
+                codespaceName: "Example Name",
+                name: example.argument("name"),
+                private: false
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns a redirect to a tar archive for a repository. Use `ref` to select a branch, tag, or commit; if you omit
     /// it, the repository's default branch is used. Follow the redirect or use its `Location` header to make a second
     /// GET request; download links for private repositories expire after five minutes.
@@ -22,7 +22,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposDownloadTarballArchive(
+    static func reposDownloadTarballArchive(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/tarball/",
-                sdkPathParameter("ref", ref)
+                sdkPathParameter("ref", ref),
             ].joined(),
             config: config,
             decoder: .empty,

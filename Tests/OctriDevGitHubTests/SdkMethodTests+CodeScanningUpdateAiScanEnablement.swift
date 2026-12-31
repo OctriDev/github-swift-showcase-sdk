@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningUpdateAiScanEnablement")
         let actual = try await client.codeScanning.updateAiScanEnablement(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    prScan: example.argument("prScan")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            prScan: example.argument("prScan")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningUpdateAiScanEnablement", "403")
         await example.expectError(403) {
-        try await client.codeScanning.updateAiScanEnablement(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    prScan: example.argument("prScan")
-                )
+            try await client.codeScanning.updateAiScanEnablement(
+                owner: "octocat",
+                repo: "Hello-World",
+                prScan: example.argument("prScan")
+            )
         }
     }
 }

@@ -9,8 +9,8 @@ import Foundation
 
 public enum SecretScanningMethods {}
 
-extension SecretScanningMethods {
-    public struct SecretScanningListAlertsForOrgOptions: Codable {
+public extension SecretScanningMethods {
+    struct SecretScanningListAlertsForOrgOptions: Codable {
         public var org: String
         public var state: SecretScanningListAlertsForOrgState?
         public var secretType: String?
@@ -152,7 +152,7 @@ extension SecretScanningMethods {
     ///     hex-encoded SHA-256 hash of the email address to match (for example, the
     ///     SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
     ///     metadata value whose SHA-256 hash equals this parameter are returned.
-    public static func secretScanningListAlertsForOrg(
+    static func secretScanningListAlertsForOrg(
         config: ClientConfig,
         options: SecretScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -186,7 +186,8 @@ extension SecretScanningMethods {
             decoder: .json,
             operationId: "secretScanningListAlertsForOrg",
             options: requestOptions,
-            errors: ["404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

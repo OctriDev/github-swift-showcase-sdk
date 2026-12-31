@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Lists the people watching the specified repository.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListWatchersForRepo(
+    static func activityListWatchersForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListWatchersForRepo", options: requestOptions)
+            ], decoder: .json, operationId: "activityListWatchersForRepo", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -45,7 +46,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityGetRepoSubscription(
+    static func activityGetRepoSubscription(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -58,7 +59,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/subscription"
+                "/subscription",
             ].joined(),
             config: config,
             decoder: .json,

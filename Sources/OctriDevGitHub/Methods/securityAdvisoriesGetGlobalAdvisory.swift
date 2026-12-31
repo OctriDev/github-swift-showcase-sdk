@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
+public extension SecurityAdvisoriesMethods {
     /// Gets a global security advisory using its GitHub Security Advisory (GHSA) identifier.
     ///
     /// - Parameters:
     ///   - ghsaId: The GHSA (GitHub Security Advisory) identifier of the advisory.
-    public static func securityAdvisoriesGetGlobalAdvisory(
+    static func securityAdvisoriesGetGlobalAdvisory(
         config: ClientConfig,
         ghsaId: String,
         requestOptions: RequestOptions? = nil

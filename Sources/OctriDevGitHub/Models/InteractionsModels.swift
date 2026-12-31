@@ -20,10 +20,10 @@ public struct InteractionLimitPullRequestBypassList: Codable {
     }
 }
 
-extension InteractionLimitPullRequestBypassList {
-    public init(from decoder: Decoder) throws {
+public extension InteractionLimitPullRequestBypassList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.users = try container.sdkDecodeRequired(.users)
+        users = try container.sdkDecodeRequired(.users)
     }
 }
 
@@ -51,17 +51,17 @@ public struct InteractionLimitResponse: Codable, SdkResource {
         self.limit = limit
         self.origin = origin
         self.expiresAt = expiresAt
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
     }
 }
 
-extension InteractionLimitResponse {
-    public init(from decoder: Decoder) throws {
+public extension InteractionLimitResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeRequired(.limit)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        limit = try container.sdkDecodeRequired(.limit)
+        origin = try container.sdkDecodeRequired(.origin)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        try sdkValidateDateTime("expires_at", sdkWireString(expiresAt))
     }
 }
 
@@ -86,11 +86,11 @@ public struct InteractionLimit: Codable {
     }
 }
 
-extension InteractionLimit {
-    public init(from decoder: Decoder) throws {
+public extension InteractionLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeRequired(.limit)
-        self.expiry = try container.sdkDecodeIfPresent(.expiry)
+        limit = try container.sdkDecodeRequired(.limit)
+        expiry = try container.sdkDecodeIfPresent(.expiry)
     }
 }
 

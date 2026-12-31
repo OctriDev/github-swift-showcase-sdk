@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// List all items for a specific user-owned project accessible by the authenticated user.
     ///
     /// - Parameters:
@@ -26,7 +26,7 @@ extension ProjectsMethods {
     ///   - fields: Limit results to specific fields, by their IDs. If not specified,
     ///     the title field will be returned. Example:
     ///     `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
-    public static func projectsListItemsForUser(
+    static func projectsListItemsForUser(
         config: ClientConfig,
         projectNumber: Int,
         username: String,
@@ -44,7 +44,7 @@ extension ProjectsMethods {
                 sdkPathParameter("username", username),
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
-                "/items"
+                "/items",
             ].joined(),
             config: config,
             query: [
@@ -57,7 +57,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projectsListItemsForUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

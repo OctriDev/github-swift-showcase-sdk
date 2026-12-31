@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Forces the removal of a self-hosted runner from an organization. You can use this endpoint to completely remove
     /// the runner when the machine you were using no longer exists. Authenticated users must have admin access to the
     /// organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org` scope
@@ -17,7 +17,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsDeleteSelfHostedRunnerFromOrg(
+    static func actionsDeleteSelfHostedRunnerFromOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -29,7 +29,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/runners/",
-                sdkPathParameter("runner_id", runnerId)
+                sdkPathParameter("runner_id", runnerId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -47,7 +47,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsListLabelsForSelfHostedRunnerForOrg(
+    static func actionsListLabelsForSelfHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -60,7 +60,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             decoder: .json,

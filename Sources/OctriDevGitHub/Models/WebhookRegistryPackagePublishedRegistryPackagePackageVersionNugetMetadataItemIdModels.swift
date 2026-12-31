@@ -12,7 +12,6 @@ public indirect enum WebhookRegistryPackagePublishedRegistryPackagePackageVersio
 }
 
 extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataItemId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

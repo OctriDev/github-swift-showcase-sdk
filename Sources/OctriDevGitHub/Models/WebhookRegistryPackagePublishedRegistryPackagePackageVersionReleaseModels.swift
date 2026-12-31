@@ -71,20 +71,20 @@ public struct WebhookRegistryPackagePublishedRegistryPackagePackageVersionReleas
     }
 }
 
-extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionRelease {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.draft = try container.sdkDecodeIfPresent(.draft)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.prerelease = try container.sdkDecodeIfPresent(.prerelease)
-        self.publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
-        self.tagName = try container.sdkDecodeIfPresent(.tagName)
-        self.targetCommitish = try container.sdkDecodeIfPresent(.targetCommitish)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        author = try container.sdkDecodeIfPresent(.author)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        draft = try container.sdkDecodeIfPresent(.draft)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        prerelease = try container.sdkDecodeIfPresent(.prerelease)
+        publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
+        tagName = try container.sdkDecodeIfPresent(.tagName)
+        targetCommitish = try container.sdkDecodeIfPresent(.targetCommitish)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -114,12 +114,12 @@ public struct WebhookRegistryPackagePublishedRegistryPackagePackageVersionContai
     }
 }
 
-extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionContainerMetadata {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionContainerMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.manifest = try container.sdkDecodeIfPresent(.manifest)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        manifest = try container.sdkDecodeIfPresent(.manifest)
+        tag = try container.sdkDecodeIfPresent(.tag)
     }
 }
 
@@ -281,36 +281,36 @@ public struct WebhookRegistryPackagePublishedRegistryPackagePackageVersion: Coda
     }
 }
 
-extension WebhookRegistryPackagePublishedRegistryPackagePackageVersion {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackagePublishedRegistryPackagePackageVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.installationCommand = try container.sdkDecodeRequired(.installationCommand)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.packageFiles = try container.sdkDecodeRequired(.packageFiles)
-        self.packageUrl = try container.sdkDecodeRequired(.packageUrl)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
-        self.containerMetadata = try container.sdkDecodeIfPresent(.containerMetadata)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.dockerMetadata = try container.sdkDecodeIfPresent(.dockerMetadata)
-        self.draft = try container.sdkDecodeIfPresent(.draft)
-        self.manifest = try container.sdkDecodeIfPresent(.manifest)
-        self.npmMetadata = try container.sdkDecodeIfPresent(.npmMetadata)
-        self.nugetMetadata = try container.sdkDecodeIfPresent(.nugetMetadata)
-        self.prerelease = try container.sdkDecodeIfPresent(.prerelease)
-        self.release = try container.sdkDecodeIfPresent(.release)
-        self.rubygemsMetadata = try container.sdkDecodeIfPresent(.rubygemsMetadata)
-        self.tagName = try container.sdkDecodeIfPresent(.tagName)
-        self.targetCommitish = try container.sdkDecodeIfPresent(.targetCommitish)
-        self.targetOid = try container.sdkDecodeIfPresent(.targetOid)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        description = try container.sdkDecodeRequired(.description)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        installationCommand = try container.sdkDecodeRequired(.installationCommand)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        name = try container.sdkDecodeRequired(.name)
+        packageFiles = try container.sdkDecodeRequired(.packageFiles)
+        packageUrl = try container.sdkDecodeRequired(.packageUrl)
+        summary = try container.sdkDecodeRequired(.summary)
+        version = try container.sdkDecodeRequired(.version)
+        author = try container.sdkDecodeIfPresent(.author)
+        body = try container.sdkDecodeIfPresent(.body)
+        bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
+        containerMetadata = try container.sdkDecodeIfPresent(.containerMetadata)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        dockerMetadata = try container.sdkDecodeIfPresent(.dockerMetadata)
+        draft = try container.sdkDecodeIfPresent(.draft)
+        manifest = try container.sdkDecodeIfPresent(.manifest)
+        npmMetadata = try container.sdkDecodeIfPresent(.npmMetadata)
+        nugetMetadata = try container.sdkDecodeIfPresent(.nugetMetadata)
+        prerelease = try container.sdkDecodeIfPresent(.prerelease)
+        release = try container.sdkDecodeIfPresent(.release)
+        rubygemsMetadata = try container.sdkDecodeIfPresent(.rubygemsMetadata)
+        tagName = try container.sdkDecodeIfPresent(.tagName)
+        targetCommitish = try container.sdkDecodeIfPresent(.targetCommitish)
+        targetOid = try container.sdkDecodeIfPresent(.targetOid)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -365,16 +365,16 @@ public struct WebhookRegistryPackagePublished: Codable {
     }
 }
 
-extension WebhookRegistryPackagePublished {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackagePublished {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.registryPackage = try container.sdkDecodeRequired(.registryPackage)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        registryPackage = try container.sdkDecodeRequired(.registryPackage)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 
@@ -574,45 +574,45 @@ public struct WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMet
     }
 }
 
-extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.npmUser = try container.sdkDecodeIfPresent(.npmUser)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.bugs = try container.sdkDecodeIfPresent(.bugs)
-        self.dependencies = try container.sdkDecodeIfPresent(.dependencies)
-        self.devDependencies = try container.sdkDecodeIfPresent(.devDependencies)
-        self.peerDependencies = try container.sdkDecodeIfPresent(.peerDependencies)
-        self.optionalDependencies = try container.sdkDecodeIfPresent(.optionalDependencies)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.dist = try container.sdkDecodeIfPresent(.dist)
-        self.gitHead = try container.sdkDecodeIfPresent(.gitHead)
-        self.homepage = try container.sdkDecodeIfPresent(.homepage)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.main = try container.sdkDecodeIfPresent(.main)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.scripts = try container.sdkDecodeIfPresent(.scripts)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
-        self.npmVersion = try container.sdkDecodeIfPresent(.npmVersion)
-        self.hasShrinkwrap = try container.sdkDecodeIfPresent(.hasShrinkwrap)
-        self.maintainers = try container.sdkDecodeIfPresent(.maintainers)
-        self.contributors = try container.sdkDecodeIfPresent(.contributors)
-        self.engines = try container.sdkDecodeIfPresent(.engines)
-        self.keywords = try container.sdkDecodeIfPresent(.keywords)
-        self.files = try container.sdkDecodeIfPresent(.files)
-        self.bin = try container.sdkDecodeIfPresent(.bin)
-        self.man = try container.sdkDecodeIfPresent(.man)
-        self.directories = try container.sdkDecodeIfPresent(.directories)
-        self.os = try container.sdkDecodeIfPresent(.os)
-        self.cpu = try container.sdkDecodeIfPresent(.cpu)
-        self.readme = try container.sdkDecodeIfPresent(.readme)
-        self.installationCommand = try container.sdkDecodeIfPresent(.installationCommand)
-        self.releaseId = try container.sdkDecodeIfPresent(.releaseId)
-        self.commitOid = try container.sdkDecodeIfPresent(.commitOid)
-        self.publishedViaActions = try container.sdkDecodeIfPresent(.publishedViaActions)
-        self.deletedById = try container.sdkDecodeIfPresent(.deletedById)
+        name = try container.sdkDecodeIfPresent(.name)
+        version = try container.sdkDecodeIfPresent(.version)
+        npmUser = try container.sdkDecodeIfPresent(.npmUser)
+        author = try container.sdkDecodeIfPresent(.author)
+        bugs = try container.sdkDecodeIfPresent(.bugs)
+        dependencies = try container.sdkDecodeIfPresent(.dependencies)
+        devDependencies = try container.sdkDecodeIfPresent(.devDependencies)
+        peerDependencies = try container.sdkDecodeIfPresent(.peerDependencies)
+        optionalDependencies = try container.sdkDecodeIfPresent(.optionalDependencies)
+        description = try container.sdkDecodeIfPresent(.description)
+        dist = try container.sdkDecodeIfPresent(.dist)
+        gitHead = try container.sdkDecodeIfPresent(.gitHead)
+        homepage = try container.sdkDecodeIfPresent(.homepage)
+        license = try container.sdkDecodeIfPresent(.license)
+        main = try container.sdkDecodeIfPresent(.main)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        scripts = try container.sdkDecodeIfPresent(.scripts)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        npmVersion = try container.sdkDecodeIfPresent(.npmVersion)
+        hasShrinkwrap = try container.sdkDecodeIfPresent(.hasShrinkwrap)
+        maintainers = try container.sdkDecodeIfPresent(.maintainers)
+        contributors = try container.sdkDecodeIfPresent(.contributors)
+        engines = try container.sdkDecodeIfPresent(.engines)
+        keywords = try container.sdkDecodeIfPresent(.keywords)
+        files = try container.sdkDecodeIfPresent(.files)
+        bin = try container.sdkDecodeIfPresent(.bin)
+        man = try container.sdkDecodeIfPresent(.man)
+        directories = try container.sdkDecodeIfPresent(.directories)
+        os = try container.sdkDecodeIfPresent(.os)
+        cpu = try container.sdkDecodeIfPresent(.cpu)
+        readme = try container.sdkDecodeIfPresent(.readme)
+        installationCommand = try container.sdkDecodeIfPresent(.installationCommand)
+        releaseId = try container.sdkDecodeIfPresent(.releaseId)
+        commitOid = try container.sdkDecodeIfPresent(.commitOid)
+        publishedViaActions = try container.sdkDecodeIfPresent(.publishedViaActions)
+        deletedById = try container.sdkDecodeIfPresent(.deletedById)
     }
 }

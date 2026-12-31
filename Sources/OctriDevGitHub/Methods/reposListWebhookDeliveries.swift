@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns a list of webhook deliveries for a webhook configured in a repository.
     ///
     /// - Parameters:
@@ -27,7 +27,7 @@ extension ReposMethods {
     ///     deliveries with a `status_code` in the 200-399 range (inclusive). A `status`
     ///     of `failure` returns deliveries with a `status_code` in the 400-599 range
     ///     (inclusive).
-    public static func reposListWebhookDeliveries(
+    static func reposListWebhookDeliveries(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,7 +46,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
-                "/deliveries"
+                "/deliveries",
             ].joined(),
             config: config,
             query: [
@@ -57,7 +57,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListWebhookDeliveries",
             options: requestOptions,
-            errors: ["400": BasicError.self, "422": ValidationError.self])
+            errors: ["400": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

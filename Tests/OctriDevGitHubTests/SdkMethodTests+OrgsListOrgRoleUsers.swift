@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListOrgRoleUsers")
         let actual = try await client.orgs.listOrgRoleUsers(
-                    org: "org",
-                    roleId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            roleId: 1,
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 }

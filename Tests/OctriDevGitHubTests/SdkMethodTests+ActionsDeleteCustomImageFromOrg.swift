@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testActionsDeleteCustomImageFromOrg() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteCustomImageFromOrg(
-                    org: "org",
-                    imageDefinitionId: 30
-                )
+            org: "org",
+            imageDefinitionId: 30
+        )
     }
 }

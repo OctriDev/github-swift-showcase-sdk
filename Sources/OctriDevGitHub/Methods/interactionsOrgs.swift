@@ -9,13 +9,13 @@ import Foundation
 
 public enum InteractionsMethods {}
 
-extension InteractionsMethods {
+public extension InteractionsMethods {
     /// Shows which type of GitHub user can interact with this organization and when the restriction expires. If there
     /// is no restrictions, you will see an empty response.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func interactionsGetRestrictionsForOrg(
+    static func interactionsGetRestrictionsForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension InteractionsMethods {
     ///   - limit: The type of GitHub user that can comment, open issues, or create
     ///     pull requests while the interaction limit is in effect.
     ///   - expiry: The duration of the interaction restriction. Default: `one_day`.
-    public static func interactionsSetRestrictionsForOrg(
+    static func interactionsSetRestrictionsForOrg(
         config: ClientConfig,
         org: String,
         limit: InteractionGroup,
@@ -68,7 +68,7 @@ extension InteractionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func interactionsRemoveRestrictionsForOrg(
+    static func interactionsRemoveRestrictionsForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -91,7 +91,7 @@ struct InteractionsSetRestrictionsForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.limit, forKey: SdkCodingKey("limit"))
-        try keyedContainer.encodeIfPresent(self.expiry, forKey: SdkCodingKey("expiry"))
+        try keyedContainer.encode(limit, forKey: SdkCodingKey("limit"))
+        try keyedContainer.encodeIfPresent(expiry, forKey: SdkCodingKey("expiry"))
     }
 }

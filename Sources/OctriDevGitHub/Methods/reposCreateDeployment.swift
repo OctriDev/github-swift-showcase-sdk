@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposCreateDeploymentOptions: Codable {
+public extension ReposMethods {
+    struct ReposCreateDeploymentOptions: Codable {
         public var owner: String
         public var repo: String
         public var ref: String
@@ -98,7 +98,7 @@ extension ReposMethods {
     ///   - productionEnvironment: Specifies if the given environment is one that
     ///     end-users directly interact with. Default: `true` when `environment` is
     ///     `production` and `false` otherwise.
-    public static func reposCreateDeployment(
+    static func reposCreateDeployment(
         config: ClientConfig,
         options: ReposCreateDeploymentOptions,
         requestOptions: RequestOptions? = nil
@@ -112,7 +112,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/deployments"
+                "/deployments",
             ].joined(),
             config: config,
             body: requestBody,
@@ -141,30 +141,30 @@ extension ReposMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.ref, forKey: SdkCodingKey("ref"))
-            try keyedContainer.encodeIfPresent(self.task, forKey: SdkCodingKey("task"))
-            try keyedContainer.encodeIfPresent(self.autoMerge, forKey: SdkCodingKey("auto_merge"))
-            try keyedContainer.encodeIfPresent(self.requiredContexts, forKey: SdkCodingKey("required_contexts"))
-            try keyedContainer.encodeIfPresent(self.payload, forKey: SdkCodingKey("payload"))
-            try keyedContainer.encodeIfPresent(self.environment, forKey: SdkCodingKey("environment"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.transientEnvironment, forKey: SdkCodingKey("transient_environment"))
+            try keyedContainer.encode(ref, forKey: SdkCodingKey("ref"))
+            try keyedContainer.encodeIfPresent(task, forKey: SdkCodingKey("task"))
+            try keyedContainer.encodeIfPresent(autoMerge, forKey: SdkCodingKey("auto_merge"))
+            try keyedContainer.encodeIfPresent(requiredContexts, forKey: SdkCodingKey("required_contexts"))
+            try keyedContainer.encodeIfPresent(payload, forKey: SdkCodingKey("payload"))
+            try keyedContainer.encodeIfPresent(environment, forKey: SdkCodingKey("environment"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(transientEnvironment, forKey: SdkCodingKey("transient_environment"))
             try keyedContainer.encodeIfPresent(
-                self.productionEnvironment,
+                productionEnvironment,
                 forKey: SdkCodingKey("production_environment")
             )
         }
 
         init(options: ReposCreateDeploymentOptions) {
-            self.ref = options.ref
-            self.task = options.task
-            self.autoMerge = options.autoMerge
-            self.requiredContexts = options.requiredContexts
-            self.payload = options.payload
-            self.environment = options.environment
-            self.description = options.description
-            self.transientEnvironment = options.transientEnvironment
-            self.productionEnvironment = options.productionEnvironment
+            ref = options.ref
+            task = options.task
+            autoMerge = options.autoMerge
+            requiredContexts = options.requiredContexts
+            payload = options.payload
+            environment = options.environment
+            description = options.description
+            transientEnvironment = options.transientEnvironment
+            productionEnvironment = options.productionEnvironment
         }
     }
 }

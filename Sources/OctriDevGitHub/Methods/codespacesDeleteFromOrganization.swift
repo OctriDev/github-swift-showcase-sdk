@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
     /// use this endpoint.
     ///
@@ -15,7 +15,7 @@ extension CodespacesMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesDeleteFromOrganization(
+    static func codespacesDeleteFromOrganization(
         config: ClientConfig,
         org: String,
         username: String,
@@ -30,7 +30,7 @@ extension CodespacesMethods {
                 "/members/",
                 sdkPathParameter("username", username),
                 "/codespaces/",
-                sdkPathParameter("codespace_name", codespaceName)
+                sdkPathParameter("codespace_name", codespaceName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,7 +53,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListInRepositoryForAuthenticatedUser(
+    static func codespacesListInRepositoryForAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -63,17 +63,24 @@ extension CodespacesMethods {
     ) async throws -> CodespacesListInRepositoryForAuthenticatedUserResponse {
         let responseEnvelope: SdkResponse<CodespacesListInRepositoryForAuthenticatedUserResponse> =
             try await sdkRequest(
-            "GET",
-            ["/repos/", sdkPathParameter("owner", owner), "/", sdkPathParameter("repo", repo), "/codespaces"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "codespacesListInRepositoryForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+                "GET",
+                ["/repos/", sdkPathParameter("owner", owner), "/", sdkPathParameter("repo", repo), "/codespaces"]
+                    .joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("per_page", value: perPage),
+                    SdkQueryParameter("page", value: page),
+                ],
+                decoder: .json,
+                operationId: "codespacesListInRepositoryForAuthenticatedUser",
+                options: requestOptions,
+                errors: [
+                    "401": BasicError.self,
+                    "403": BasicError.self,
+                    "404": BasicError.self,
+                    "500": BasicError.self,
+                ]
+            )
         return responseEnvelope.data
     }
 }

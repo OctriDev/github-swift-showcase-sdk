@@ -13,7 +13,7 @@ public class ReactionsNamespace {
         self.config = config
     }
 
-/// List the reactions to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
+    /// List the reactions to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
     public func listForCommitComment(
         owner: String,
         repo: String,
@@ -23,7 +23,7 @@ public class ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForCommitComment(
+        try await ReactionsMethods.reactionsListForCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -35,8 +35,8 @@ public class ReactionsNamespace {
         )
     }
 
-/// Create a reaction to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment). A
-/// response with an HTTP `200` status means that you already added the reaction type to this commit comment.
+    /// Create a reaction to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment). A
+    /// response with an HTTP `200` status means that you already added the reaction type to this commit comment.
     public func createForCommitComment(
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ public class ReactionsNamespace {
         content: ReactionsCreateForCommitCommentRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForCommitComment(
+        try await ReactionsMethods.reactionsCreateForCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -54,9 +54,9 @@ public class ReactionsNamespace {
         )
     }
 
-/// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-/// /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to a [commit
-/// comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
+    /// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+    /// /repositories/:repository_id/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to a [commit
+    /// comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
     @discardableResult
     public func deleteForCommitComment(
         owner: String,
@@ -65,7 +65,7 @@ public class ReactionsNamespace {
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForCommitComment(
+        try await ReactionsMethods.reactionsDeleteForCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -75,7 +75,7 @@ public class ReactionsNamespace {
         )
     }
 
-/// List the reactions to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+    /// List the reactions to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
     public func listForIssueComment(
         owner: String,
         repo: String,
@@ -85,7 +85,7 @@ public class ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForIssueComment(
+        try await ReactionsMethods.reactionsListForIssueComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -97,8 +97,8 @@ public class ReactionsNamespace {
         )
     }
 
-/// Create a reaction to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment). A
-/// response with an HTTP `200` status means that you already added the reaction type to this issue comment.
+    /// Create a reaction to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment). A
+    /// response with an HTTP `200` status means that you already added the reaction type to this issue comment.
     public func createForIssueComment(
         owner: String,
         repo: String,
@@ -106,7 +106,7 @@ public class ReactionsNamespace {
         content: ReactionsCreateForIssueCommentRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForIssueComment(
+        try await ReactionsMethods.reactionsCreateForIssueComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -116,9 +116,9 @@ public class ReactionsNamespace {
         )
     }
 
-/// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
-/// /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to an [issue
-/// comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+    /// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
+    /// /repositories/:repository_id/issues/comments/:comment_id/reactions/:reaction_id`. Delete a reaction to an [issue
+    /// comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
     @discardableResult
     public func deleteForIssueComment(
         owner: String,
@@ -127,7 +127,7 @@ public class ReactionsNamespace {
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForIssueComment(
+        try await ReactionsMethods.reactionsDeleteForIssueComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -137,8 +137,9 @@ public class ReactionsNamespace {
         )
     }
 
-/// Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit it to
-/// list all reactions; use `page` and `per_page` to paginate the results.
+    /// Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit
+    /// it to
+    /// list all reactions; use `page` and `per_page` to paginate the results.
     ///
     /// List the reactions to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
     public func listForIssue(
@@ -150,7 +151,7 @@ public class ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForIssue(
+        try await ReactionsMethods.reactionsListForIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -162,8 +163,9 @@ public class ReactionsNamespace {
         )
     }
 
-/// Create a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue). A response with an HTTP
-/// `200` status means that you already added the reaction type to this issue.
+    /// Create a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue). A response with an
+    /// HTTP
+    /// `200` status means that you already added the reaction type to this issue.
     public func createForIssue(
         owner: String,
         repo: String,
@@ -171,7 +173,7 @@ public class ReactionsNamespace {
         content: ReactionsCreateForIssueRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForIssue(
+        try await ReactionsMethods.reactionsCreateForIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -182,19 +184,19 @@ public class ReactionsNamespace {
     }
 }
 
-extension ReactionsNamespace {
-/// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-/// /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a reaction to an
-/// [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
+public extension ReactionsNamespace {
+    /// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+    /// /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a reaction to an
+    /// [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
     @discardableResult
-    public func deleteForIssue(
+    func deleteForIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForIssue(
+        try await ReactionsMethods.reactionsDeleteForIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -204,8 +206,8 @@ extension ReactionsNamespace {
         )
     }
 
-/// List the reactions to a pull request review comment.
-    public func listForPullRequestReviewComment(
+    /// List the reactions to a pull request review comment.
+    func listForPullRequestReviewComment(
         owner: String,
         repo: String,
         commentId: Int,
@@ -214,7 +216,7 @@ extension ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForPullRequestReviewComment(
+        try await ReactionsMethods.reactionsListForPullRequestReviewComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -226,16 +228,16 @@ extension ReactionsNamespace {
         )
     }
 
-/// Create a reaction to a pull request review comment. A response with an HTTP `200` status means that you already
-/// added the reaction type to this pull request review comment.
-    public func createForPullRequestReviewComment(
+    /// Create a reaction to a pull request review comment. A response with an HTTP `200` status means that you already
+    /// added the reaction type to this pull request review comment.
+    func createForPullRequestReviewComment(
         owner: String,
         repo: String,
         commentId: Int,
         content: ReactionsCreateForPullRequestReviewCommentRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForPullRequestReviewComment(
+        try await ReactionsMethods.reactionsCreateForPullRequestReviewComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -245,18 +247,19 @@ extension ReactionsNamespace {
         )
     }
 
-/// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
-/// /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a reaction to a pull request
-/// review comment.
+    /// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE
+    /// /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a reaction to a pull
+    /// request
+    /// review comment.
     @discardableResult
-    public func deleteForPullRequestComment(
+    func deleteForPullRequestComment(
         owner: String,
         repo: String,
         commentId: Int,
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForPullRequestComment(
+        try await ReactionsMethods.reactionsDeleteForPullRequestComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -266,8 +269,8 @@ extension ReactionsNamespace {
         )
     }
 
-/// List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
-    public func listForRelease(
+    /// List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
+    func listForRelease(
         owner: String,
         repo: String,
         releaseId: Int,
@@ -276,7 +279,7 @@ extension ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForRelease(
+        try await ReactionsMethods.reactionsListForRelease(
             config: config,
             owner: owner,
             repo: repo,
@@ -288,16 +291,17 @@ extension ReactionsNamespace {
         )
     }
 
-/// Create a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with a
-/// `Status: 200 OK` means that you already added the reaction type to this release.
-    public func createForRelease(
+    /// Create a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with
+    /// a
+    /// `Status: 200 OK` means that you already added the reaction type to this release.
+    func createForRelease(
         owner: String,
         repo: String,
         releaseId: Int,
         content: ReactionsCreateForReleaseRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForRelease(
+        try await ReactionsMethods.reactionsCreateForRelease(
             config: config,
             owner: owner,
             repo: repo,
@@ -307,18 +311,18 @@ extension ReactionsNamespace {
         )
     }
 
-/// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
-/// /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a reaction to a
-/// [release](https://docs.github.com/rest/releases/releases#get-a-release).
+    /// > [!NOTE] > You can also specify a repository by `repository_id` using the route `DELETE delete
+    /// /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a reaction to a
+    /// [release](https://docs.github.com/rest/releases/releases#get-a-release).
     @discardableResult
-    public func deleteForRelease(
+    func deleteForRelease(
         owner: String,
         repo: String,
         releaseId: Int,
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForRelease(
+        try await ReactionsMethods.reactionsDeleteForRelease(
             config: config,
             owner: owner,
             repo: repo,

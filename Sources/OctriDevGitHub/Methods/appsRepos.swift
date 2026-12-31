@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Enables an authenticated GitHub App to find the repository's installation information. The installation's
     /// account type will be either an organization or a user account, depending which account the repository belongs
     /// to. You must use a JWT to access this endpoint.
@@ -17,7 +17,7 @@ extension AppsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func appsGetRepoInstallation(
+    static func appsGetRepoInstallation(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension AppsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/installation"
+                "/installation",
             ].joined(),
             config: config,
             decoder: .json,

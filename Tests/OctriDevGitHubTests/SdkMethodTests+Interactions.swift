@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsGetPullRequestBypassListForRepo")
         let actual = try await client.interactions.getPullRequestBypassListForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("interactionsGetPullRequestBypassListForRepo", "403")
         await example.expectError(403) {
-        try await client.interactions.getPullRequestBypassListForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.interactions.getPullRequestBypassListForRepo(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsGetPullRequestCreationCapForOrg")
         let actual = try await client.interactions.getPullRequestCreationCapForOrg(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("interactionsGetPullRequestCreationCapForOrg", "403")
         await example.expectError(403) {
-        try await client.interactions.getPullRequestCreationCapForOrg(
-                    org: "org"
-                )
+            try await client.interactions.getPullRequestCreationCapForOrg(
+                org: "org"
+            )
         }
     }
 
@@ -50,9 +50,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsGetPullRequestCreationCapForRepo")
         let actual = try await client.interactions.getPullRequestCreationCapForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -60,10 +60,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("interactionsGetPullRequestCreationCapForRepo", "403")
         await example.expectError(403) {
-        try await client.interactions.getPullRequestCreationCapForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.interactions.getPullRequestCreationCapForRepo(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
@@ -78,8 +78,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsGetRestrictionsForOrg")
         let actual = try await client.interactions.getRestrictionsForOrg(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -87,30 +87,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsGetRestrictionsForRepo")
         let actual = try await client.interactions.getRestrictionsForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
     func testInteractionsRemovePullRequestBypassListForRepo() async throws {
         let client = try mockClient()
         _ = try await client.interactions.removePullRequestBypassListForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    users: ["octocat"]
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            users: ["octocat"]
+        )
     }
 
     func testInteractionsRemovePullRequestBypassListForRepo403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("interactionsRemovePullRequestBypassListForRepo", "403")
         await example.expectError(403) {
-        try await client.interactions.removePullRequestBypassListForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    users: ["octocat"]
-                )
+            try await client.interactions.removePullRequestBypassListForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                users: ["octocat"]
+            )
         }
     }
 
@@ -122,36 +122,36 @@ extension SdkMethodTests {
     func testInteractionsRemoveRestrictionsForOrg() async throws {
         let client = try mockClient()
         _ = try await client.interactions.removeRestrictionsForOrg(
-                    org: "org"
-                )
+            org: "org"
+        )
     }
 
     func testInteractionsRemoveRestrictionsForRepo() async throws {
         let client = try mockClient()
         _ = try await client.interactions.removeRestrictionsForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
     }
 
     func testInteractionsSetPullRequestBypassListForRepo() async throws {
         let client = try mockClient()
         _ = try await client.interactions.setPullRequestBypassListForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    users: ["octocat", "monalisa"]
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            users: ["octocat", "monalisa"]
+        )
     }
 
     func testInteractionsSetPullRequestBypassListForRepo403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("interactionsSetPullRequestBypassListForRepo", "403")
         await example.expectError(403) {
-        try await client.interactions.setPullRequestBypassListForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    users: ["octocat", "monalisa"]
-                )
+            try await client.interactions.setPullRequestBypassListForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                users: ["octocat", "monalisa"]
+            )
         }
     }
 
@@ -159,9 +159,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsSetRestrictionsForAuthenticatedUser")
         let actual = try await client.interactions.setRestrictionsForAuthenticatedUser(
-                    limit: example.argument("limit"),
-                    expiry: example.argument("expiry")
-                )
+            limit: example.argument("limit"),
+            expiry: example.argument("expiry")
+        )
         try example.expect(actual)
     }
 
@@ -169,10 +169,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("interactionsSetRestrictionsForAuthenticatedUser", "422")
         await example.expectError(422) {
-        try await client.interactions.setRestrictionsForAuthenticatedUser(
-                    limit: example.argument("limit"),
-                    expiry: example.argument("expiry")
-                )
+            try await client.interactions.setRestrictionsForAuthenticatedUser(
+                limit: example.argument("limit"),
+                expiry: example.argument("expiry")
+            )
         }
     }
 
@@ -180,10 +180,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsSetRestrictionsForOrg")
         let actual = try await client.interactions.setRestrictionsForOrg(
-                    org: "org",
-                    limit: example.argument("limit"),
-                    expiry: example.argument("expiry")
-                )
+            org: "org",
+            limit: example.argument("limit"),
+            expiry: example.argument("expiry")
+        )
         try example.expect(actual)
     }
 
@@ -191,11 +191,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("interactionsSetRestrictionsForOrg", "422")
         await example.expectError(422) {
-        try await client.interactions.setRestrictionsForOrg(
-                    org: "org",
-                    limit: example.argument("limit"),
-                    expiry: example.argument("expiry")
-                )
+            try await client.interactions.setRestrictionsForOrg(
+                org: "org",
+                limit: example.argument("limit"),
+                expiry: example.argument("expiry")
+            )
         }
     }
 
@@ -203,11 +203,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsSetRestrictionsForRepo")
         let actual = try await client.interactions.setRestrictionsForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    limit: example.argument("limit"),
-                    expiry: example.argument("expiry")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            limit: example.argument("limit"),
+            expiry: example.argument("expiry")
+        )
         try example.expect(actual)
     }
 
@@ -215,11 +215,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsUpdatePullRequestCreationCapForOrg")
         let actual = try await client.interactions.updatePullRequestCreationCapForOrg(
-                    org: "org",
-                    enabled: true,
-                    maxOpenPullRequests: 1,
-                    includeDrafts: true
-                )
+            org: "org",
+            enabled: true,
+            maxOpenPullRequests: 1,
+            includeDrafts: true
+        )
         try example.expect(actual)
     }
 
@@ -227,12 +227,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("interactionsUpdatePullRequestCreationCapForOrg", "403")
         await example.expectError(403) {
-        try await client.interactions.updatePullRequestCreationCapForOrg(
-                    org: "org",
-                    enabled: true,
-                    maxOpenPullRequests: 1,
-                    includeDrafts: true
-                )
+            try await client.interactions.updatePullRequestCreationCapForOrg(
+                org: "org",
+                enabled: true,
+                maxOpenPullRequests: 1,
+                includeDrafts: true
+            )
         }
     }
 
@@ -240,12 +240,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("interactionsUpdatePullRequestCreationCapForRepo")
         let actual = try await client.interactions.updatePullRequestCreationCapForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    enabled: true,
-                    maxOpenPullRequests: 1,
-                    includeDrafts: true
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            enabled: true,
+            maxOpenPullRequests: 1,
+            includeDrafts: true
+        )
         try example.expect(actual)
     }
 
@@ -253,13 +253,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("interactionsUpdatePullRequestCreationCapForRepo", "403")
         await example.expectError(403) {
-        try await client.interactions.updatePullRequestCreationCapForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    enabled: true,
-                    maxOpenPullRequests: 1,
-                    includeDrafts: true
-                )
+            try await client.interactions.updatePullRequestCreationCapForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                enabled: true,
+                maxOpenPullRequests: 1,
+                includeDrafts: true
+            )
         }
     }
 }

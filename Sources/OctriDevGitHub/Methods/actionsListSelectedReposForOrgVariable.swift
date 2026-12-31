@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all repositories that can access an organization variable that is available to selected repositories.
     /// Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth
     /// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
@@ -20,7 +20,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func actionsListSelectedReposForOrgVariable(
+    static func actionsListSelectedReposForOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -35,13 +35,14 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/variables/",
                 sdkPathParameter("name", name),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "actionsListSelectedReposForOrgVariable", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListSelectedReposForOrgVariable", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -56,7 +57,7 @@ extension ActionsMethods {
     ///   - name: The name of the variable.
     ///   - selectedRepositoryIds: The IDs of the repositories that can access the
     ///     organization variable.
-    public static func actionsSetSelectedReposForOrgVariable(
+    static func actionsSetSelectedReposForOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -72,7 +73,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/variables/",
                 sdkPathParameter("name", name),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             body: requestBody,
@@ -89,6 +90,6 @@ struct ActionsSetSelectedReposForOrgVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

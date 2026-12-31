@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Get the number of API requests and rate-limited requests made within an organization by a specific actor within
     /// a specified time period. Under normal conditions, you can expect API data to appear within 4–6 hours after
     /// making a request. During incidents or periods of unusually high volume, it may take longer to show up.
@@ -25,7 +25,7 @@ extension OrgsMethods {
     ///     time 30 days ago. This is a timestamp in [ISO
     ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func apiInsightsGetTimeStatsByActor(
+    static func apiInsightsGetTimeStatsByActor(
         config: ClientConfig,
         org: String,
         actorType: ApiInsightsGetRouteStatsByActorActorType,
@@ -43,14 +43,15 @@ extension OrgsMethods {
                 "/insights/api/time-stats/",
                 sdkPathParameter("actor_type", actorType),
                 "/",
-                sdkPathParameter("actor_id", actorId)
+                sdkPathParameter("actor_id", actorId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("min_timestamp", value: minTimestamp),
                 SdkQueryParameter("timestamp_increment", value: timestampIncrement),
                 SdkQueryParameter("max_timestamp", value: maxTimestamp),
-            ], decoder: .json, operationId: "apiInsightsGetTimeStatsByActor", options: requestOptions)
+            ], decoder: .json, operationId: "apiInsightsGetTimeStatsByActor", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

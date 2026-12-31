@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersCreatePublicSshKeyForAuthenticatedUser")
         let actual = try await client.users.createPublicSshKeyForAuthenticatedUser(
-                    key: "ssh-rsa ",
-                    title: "ssh-rsa AAAAB3NzaC1yc2EAAA"
-                )
+            key: "ssh-rsa ",
+            title: "ssh-rsa AAAAB3NzaC1yc2EAAA"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersCreatePublicSshKeyForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.createPublicSshKeyForAuthenticatedUser(
-                    key: "ssh-rsa ",
-                    title: "ssh-rsa AAAAB3NzaC1yc2EAAA"
-                )
+            try await client.users.createPublicSshKeyForAuthenticatedUser(
+                key: "ssh-rsa ",
+                title: "ssh-rsa AAAAB3NzaC1yc2EAAA"
+            )
         }
     }
 }

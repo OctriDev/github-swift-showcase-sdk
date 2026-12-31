@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// For organization-owned repositories, the list of collaborators includes outside collaborators, organization
     /// members that are direct collaborators, organization members with access through team memberships, organization
     /// members with access through default organization permissions, and organization owners. Team members will include
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func reposCheckCollaborator(
+    static func reposCheckCollaborator(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/collaborators/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

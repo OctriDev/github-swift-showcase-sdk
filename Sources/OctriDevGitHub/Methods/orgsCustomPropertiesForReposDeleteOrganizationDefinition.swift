@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Removes a custom property that is defined for an organization. To use this endpoint, the authenticated user must
     /// be one of: - An administrator for the organization. - A user, or a user on a team, with the fine-grained
     /// permission of `custom_properties_org_definitions_manager` in the organization.
@@ -15,7 +15,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - customPropertyName: The custom property name
-    public static func orgsCustomPropertiesForReposDeleteOrganizationDefinition(
+    static func orgsCustomPropertiesForReposDeleteOrganizationDefinition(
         config: ClientConfig,
         org: String,
         customPropertyName: String,
@@ -27,7 +27,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/properties/schema/",
-                sdkPathParameter("custom_property_name", customPropertyName)
+                sdkPathParameter("custom_property_name", customPropertyName),
             ].joined(),
             config: config,
             decoder: .empty,

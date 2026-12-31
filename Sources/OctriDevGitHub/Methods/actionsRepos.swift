@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
     /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
@@ -23,7 +23,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListEnvironmentSecrets(
+    static func actionsListEnvironmentSecrets(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,13 +41,14 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
-                "/secrets"
+                "/secrets",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListEnvironmentSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListEnvironmentSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

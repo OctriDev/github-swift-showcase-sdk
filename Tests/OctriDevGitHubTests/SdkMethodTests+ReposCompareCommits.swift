@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCompareCommits")
         let actual = try await client.repos.compareCommits(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    basehead: "basehead",
-                    page: 1,
-                    perPage: 30
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            basehead: "basehead",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposCompareCommits", "404")
         await example.expectError(404) {
-        try await client.repos.compareCommits(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    basehead: "basehead",
-                    page: 1,
-                    perPage: 30
-                )
+            try await client.repos.compareCommits(
+                owner: "octocat",
+                repo: "Hello-World",
+                basehead: "basehead",
+                page: 1,
+                perPage: 30
+            )
         }
     }
 }

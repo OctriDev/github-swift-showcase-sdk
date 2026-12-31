@@ -66,19 +66,19 @@ public struct BillingUsageReportUserUsageItemsItem: Codable {
     }
 }
 
-extension BillingUsageReportUserUsageItemsItem {
-    public init(from decoder: Decoder) throws {
+public extension BillingUsageReportUserUsageItemsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.product = try container.sdkDecodeRequired(.product)
-        self.sku = try container.sdkDecodeRequired(.sku)
-        self.quantity = try container.sdkDecodeRequired(.quantity)
-        self.unitType = try container.sdkDecodeRequired(.unitType)
-        self.pricePerUnit = try container.sdkDecodeRequired(.pricePerUnit)
-        self.grossAmount = try container.sdkDecodeRequired(.grossAmount)
-        self.discountAmount = try container.sdkDecodeRequired(.discountAmount)
-        self.netAmount = try container.sdkDecodeRequired(.netAmount)
-        self.repositoryName = try container.sdkDecodeIfPresent(.repositoryName)
+        date = try container.sdkDecodeRequired(.date)
+        product = try container.sdkDecodeRequired(.product)
+        sku = try container.sdkDecodeRequired(.sku)
+        quantity = try container.sdkDecodeRequired(.quantity)
+        unitType = try container.sdkDecodeRequired(.unitType)
+        pricePerUnit = try container.sdkDecodeRequired(.pricePerUnit)
+        grossAmount = try container.sdkDecodeRequired(.grossAmount)
+        discountAmount = try container.sdkDecodeRequired(.discountAmount)
+        netAmount = try container.sdkDecodeRequired(.netAmount)
+        repositoryName = try container.sdkDecodeIfPresent(.repositoryName)
     }
 }
 
@@ -97,9 +97,9 @@ public struct BillingUsageReportUser: Codable, SdkResource {
     }
 }
 
-extension BillingUsageReportUser {
-    public init(from decoder: Decoder) throws {
+public extension BillingUsageReportUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.usageItems = try container.sdkDecodeIfPresent(.usageItems)
+        usageItems = try container.sdkDecodeIfPresent(.usageItems)
     }
 }

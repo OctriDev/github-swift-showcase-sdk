@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesDeleteFromOrganization")
         let actual = try await client.codespaces.deleteFromOrganization(
-                    org: "org",
-                    username: "Example Name",
-                    codespaceName: "Example Name"
-                )
+            org: "org",
+            username: "Example Name",
+            codespaceName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesDeleteFromOrganization", "401")
         await example.expectError(401) {
-        try await client.codespaces.deleteFromOrganization(
-                    org: "org",
-                    username: "Example Name",
-                    codespaceName: "Example Name"
-                )
+            try await client.codespaces.deleteFromOrganization(
+                org: "org",
+                username: "Example Name",
+                codespaceName: "Example Name"
+            )
         }
     }
 }

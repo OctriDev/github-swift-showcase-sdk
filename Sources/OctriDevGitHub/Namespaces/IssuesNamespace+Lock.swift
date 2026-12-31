@@ -7,23 +7,24 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
-/// Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
-/// identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock conversations;
-/// if you omit the request body, send a `Content-Length` header with a value of zero.
+public extension IssuesNamespace {
+    /// Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
+    /// identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock
+    /// conversations;
+    /// if you omit the request body, send a `Content-Length` header with a value of zero.
     ///
     /// Users with push access can lock an issue or pull request's conversation. Note that, if you choose not to pass
     /// any parameters, you'll need to set `Content-Length` to zero when calling out to this endpoint. For more
     /// information, see "HTTP method."
     @discardableResult
-    public func lock(
+    func lock(
         owner: String,
         repo: String,
         issueNumber: Int,
         lockReason: IssuesLockRequestBodyLockReason? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IssuesMethods.issuesLock(
+        try await IssuesMethods.issuesLock(
             config: config,
             owner: owner,
             repo: repo,
@@ -33,15 +34,15 @@ extension IssuesNamespace {
         )
     }
 
-/// Users with push access can unlock an issue's conversation.
+    /// Users with push access can unlock an issue's conversation.
     @discardableResult
-    public func unlock(
+    func unlock(
         owner: String,
         repo: String,
         issueNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IssuesMethods.issuesUnlock(
+        try await IssuesMethods.issuesUnlock(
             config: config,
             owner: owner,
             repo: repo,

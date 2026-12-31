@@ -56,17 +56,17 @@ public struct WebhookCodeScanningAlertFixedAlertRule: Codable {
     }
 }
 
-extension WebhookCodeScanningAlertFixedAlertRule {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCodeScanningAlertFixedAlertRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.severity = try container.sdkDecodeIfPresent(.severity)
-        self.fullDescription = try container.sdkDecodeIfPresent(.fullDescription)
-        self.help = try container.sdkDecodeIfPresent(.help)
-        self.helpUri = try container.sdkDecodeIfPresent(.helpUri)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        description = try container.sdkDecodeRequired(.description)
+        id = try container.sdkDecodeRequired(.id)
+        severity = try container.sdkDecodeIfPresent(.severity)
+        fullDescription = try container.sdkDecodeIfPresent(.fullDescription)
+        help = try container.sdkDecodeIfPresent(.help)
+        helpUri = try container.sdkDecodeIfPresent(.helpUri)
+        name = try container.sdkDecodeIfPresent(.name)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 

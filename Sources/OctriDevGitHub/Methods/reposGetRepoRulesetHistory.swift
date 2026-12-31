@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
     /// `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
     /// time.
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetRepoRulesetHistory(
+    static func reposGetRepoRulesetHistory(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/rulesets/",
                 sdkPathParameter("ruleset_id", rulesetId),
-                "/history"
+                "/history",
             ].joined(),
             config: config,
             query: [
@@ -52,7 +52,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetRepoRulesetHistory",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

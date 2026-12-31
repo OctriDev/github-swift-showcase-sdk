@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists all issue types for an organization. OAuth app tokens and personal access tokens (classic) need the
     /// read:org scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsListIssueTypes(
+    static func orgsListIssueTypes(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension OrgsMethods {
     ///     level.
     ///   - description: Description of the issue type.
     ///   - color: Color for the issue type.
-    public static func orgsCreateIssueType(
+    static func orgsCreateIssueType(
         config: ClientConfig,
         org: String,
         name: String,
@@ -83,10 +83,10 @@ extension OrgsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.isEnabled, forKey: SdkCodingKey("is_enabled"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.color, forKey: SdkCodingKey("color"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(isEnabled, forKey: SdkCodingKey("is_enabled"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(color, forKey: SdkCodingKey("color"))
         }
     }
 }

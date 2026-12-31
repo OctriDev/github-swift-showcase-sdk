@@ -13,8 +13,9 @@ public class DependencyGraphNamespace {
         self.config = config
     }
 
-/// Gets the diff of the dependency changes between two commits of a repository, based on the changes to the dependency
-/// manifests made in those commits.
+    /// Gets the diff of the dependency changes between two commits of a repository, based on the changes to the
+    /// dependency
+    /// manifests made in those commits.
     public func diffRange(
         owner: String,
         repo: String,
@@ -22,7 +23,7 @@ public class DependencyGraphNamespace {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependencyGraphDiff {
-        return try await DependencyGraphMethods.dependencyGraphDiffRange(
+        try await DependencyGraphMethods.dependencyGraphDiffRange(
             config: config,
             owner: owner,
             repo: repo,
@@ -32,11 +33,14 @@ public class DependencyGraphNamespace {
         )
     }
 
-/// > [!WARNING] > **Closing down notice:** This operation is closing down and will not be accessible after November 13, 2026.
-/// Please migrate to the asynchronous flow. Use "Request generation of a software bill of materials (SBOM) for a
-/// repository" to trigger the report, then "Fetch a software bill of materials (SBOM) for a repository" to retrieve it.
-/// For more information, see the changelog. Exports the software bill of materials (SBOM) for a repository in SPDX JSON
-/// format.
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will not be accessible after November
+    /// 13, 2026.
+    /// Please migrate to the asynchronous flow. Use "Request generation of a software bill of materials (SBOM) for a
+    /// repository" to trigger the report, then "Fetch a software bill of materials (SBOM) for a repository" to retrieve
+    /// it.
+    /// For more information, see the changelog. Exports the software bill of materials (SBOM) for a repository in SPDX
+    /// JSON
+    /// format.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func exportSbom(
@@ -44,7 +48,7 @@ public class DependencyGraphNamespace {
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependencyGraphSpdxSbom {
-        return try await DependencyGraphMethods.dependencyGraphExportSbom(
+        try await DependencyGraphMethods.dependencyGraphExportSbom(
             config: config,
             owner: owner,
             repo: repo,
@@ -52,10 +56,12 @@ public class DependencyGraphNamespace {
         )
     }
 
-/// Fetches a previously generated software bill of materials (SBOM) for a repository. When the SBOM is ready, the
-/// response is a 302 redirect to a temporary download URL for the SBOM in SPDX JSON format. The generated SBOM report
-/// may be retained for up to one week from the original request. The temporary download URL returned by this endpoint
-/// expires separately, and its expiry is set when the fetch request is made.
+    /// Fetches a previously generated software bill of materials (SBOM) for a repository. When the SBOM is ready, the
+    /// response is a 302 redirect to a temporary download URL for the SBOM in SPDX JSON format. The generated SBOM
+    /// report
+    /// may be retained for up to one week from the original request. The temporary download URL returned by this
+    /// endpoint
+    /// expires separately, and its expiry is set when the fetch request is made.
     @discardableResult
     public func fetchSbomReport(
         owner: String,
@@ -63,7 +69,7 @@ public class DependencyGraphNamespace {
         sbomUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependencyGraphMethods.dependencyGraphFetchSbomReport(
+        try await DependencyGraphMethods.dependencyGraphFetchSbomReport(
             config: config,
             owner: owner,
             repo: repo,
@@ -72,13 +78,13 @@ public class DependencyGraphNamespace {
         )
     }
 
-/// Triggers a job to generate a software bill of materials (SBOM) for a repository in SPDX JSON format.
+    /// Triggers a job to generate a software bill of materials (SBOM) for a repository in SPDX JSON format.
     public func generateSbomReport(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependencyGraphGenerateSbomReportResponse {
-        return try await DependencyGraphMethods.dependencyGraphGenerateSbomReport(
+        try await DependencyGraphMethods.dependencyGraphGenerateSbomReport(
             config: config,
             owner: owner,
             repo: repo,
@@ -86,10 +92,13 @@ public class DependencyGraphNamespace {
         )
     }
 
-/// Creates a dependency snapshot for a repository, recording the dependencies detected at a specific commit and ref.
-/// Supply the required `detector`, `version`, `ref`, `sha`, `job`, and `scanned` fields; `ref` must begin with `refs/`,
-/// and `sha` must be 40–64 characters. Add `manifests` and up to eight scalar-valued `metadata` entries when you need
-/// to include dependency details or domain-specific information.
+    /// Creates a dependency snapshot for a repository, recording the dependencies detected at a specific commit and
+    /// ref.
+    /// Supply the required `detector`, `version`, `ref`, `sha`, `job`, and `scanned` fields; `ref` must begin with
+    /// `refs/`,
+    /// and `sha` must be 40–64 characters. Add `manifests` and up to eight scalar-valued `metadata` entries when you
+    /// need
+    /// to include dependency details or domain-specific information.
     ///
     /// Create a new snapshot of a repository's dependencies. The authenticated user must have access to the repository.
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -97,7 +106,7 @@ public class DependencyGraphNamespace {
         options: DependencyGraphMethods.DependencyGraphCreateRepositorySnapshotOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependencyGraphCreateRepositorySnapshotResponse {
-        return try await DependencyGraphMethods.dependencyGraphCreateRepositorySnapshot(
+        try await DependencyGraphMethods.dependencyGraphCreateRepositorySnapshot(
             config: config,
             options: options,
             requestOptions: requestOptions

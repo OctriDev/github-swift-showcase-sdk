@@ -50,7 +50,7 @@ extension BillingMethods {
                 "/organizations/",
                 sdkPathParameter("org", org),
                 "/settings/billing/budgets/",
-                sdkPathParameter("budget_id", budgetId)
+                sdkPathParameter("budget_id", budgetId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -63,7 +63,7 @@ extension BillingMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -81,10 +81,10 @@ extension BillingMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.budgetAmount, forKey: SdkCodingKey("budget_amount"))
-            try keyedContainer.encodeIfPresent(self.preventFurtherUsage, forKey: SdkCodingKey("prevent_further_usage"))
-            try keyedContainer.encodeIfPresent(self.budgetAlerting, forKey: SdkCodingKey("budget_alerting"))
-            try keyedContainer.encodeIfPresent(self.expiresAt, forKey: SdkCodingKey("expires_at"))
+            try keyedContainer.encodeIfPresent(budgetAmount, forKey: SdkCodingKey("budget_amount"))
+            try keyedContainer.encodeIfPresent(preventFurtherUsage, forKey: SdkCodingKey("prevent_further_usage"))
+            try keyedContainer.encodeIfPresent(budgetAlerting, forKey: SdkCodingKey("budget_alerting"))
+            try keyedContainer.encodeIfPresent(expiresAt, forKey: SdkCodingKey("expires_at"))
         }
     }
 }

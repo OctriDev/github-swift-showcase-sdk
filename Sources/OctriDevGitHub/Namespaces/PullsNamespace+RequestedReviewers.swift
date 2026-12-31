@@ -7,17 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
-/// Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review,
-/// they are no longer considered a requested reviewer. Their review will instead be returned by the List reviews for a
-/// pull request operation.
-    public func listRequestedReviewers(
+public extension PullsNamespace {
+    /// Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a
+    /// review,
+    /// they are no longer considered a requested reviewer. Their review will instead be returned by the List reviews
+    /// for a
+    /// pull request operation.
+    func listRequestedReviewers(
         owner: String,
         repo: String,
         pullNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReviewRequest {
-        return try await PullsMethods.pullsListRequestedReviewers(
+        try await PullsMethods.pullsListRequestedReviewers(
             config: config,
             owner: owner,
             repo: repo,
@@ -26,10 +28,12 @@ extension PullsNamespace {
         )
     }
 
-/// Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers notifications.
-/// Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-/// "Rate limits for the API" and "Best practices for using the REST API."
-    public func requestReviewers(
+    /// Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
+    /// notifications.
+    /// Creating content too quickly using this endpoint may result in secondary rate limiting. For more information,
+    /// see
+    /// "Rate limits for the API" and "Best practices for using the REST API."
+    func requestReviewers(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -37,7 +41,7 @@ extension PullsNamespace {
         teamReviewers: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestSimple {
-        return try await PullsMethods.pullsRequestReviewers(
+        try await PullsMethods.pullsRequestReviewers(
             config: config,
             owner: owner,
             repo: repo,
@@ -48,8 +52,8 @@ extension PullsNamespace {
         )
     }
 
-/// Removes review requests from a pull request for a given set of users and/or teams.
-    public func removeRequestedReviewers(
+    /// Removes review requests from a pull request for a given set of users and/or teams.
+    func removeRequestedReviewers(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -57,7 +61,7 @@ extension PullsNamespace {
         teamReviewers: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestSimple {
-        return try await PullsMethods.pullsRemoveRequestedReviewers(
+        try await PullsMethods.pullsRemoveRequestedReviewers(
             config: config,
             owner: owner,
             repo: repo,
@@ -68,10 +72,12 @@ extension PullsNamespace {
         )
     }
 
-/// Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers notifications.
-/// Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-/// "Rate limits for the API" and "Best practices for using the REST API."
-    public func rerequestReviewers(
+    /// Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
+    /// notifications.
+    /// Creating content too quickly using this endpoint may result in secondary rate limiting. For more information,
+    /// see
+    /// "Rate limits for the API" and "Best practices for using the REST API."
+    func rerequestReviewers(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -79,7 +85,7 @@ extension PullsNamespace {
         teamReviewers: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestSimple {
-        return try await PullsMethods.pullsRerequestReviewers(
+        try await PullsMethods.pullsRerequestReviewers(
             config: config,
             owner: owner,
             repo: repo,

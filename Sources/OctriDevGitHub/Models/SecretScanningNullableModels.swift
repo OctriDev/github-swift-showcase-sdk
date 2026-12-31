@@ -24,7 +24,6 @@ public indirect enum NullableSecretScanningFirstDetectedLocation {
 }
 
 extension NullableSecretScanningFirstDetectedLocation: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -49,8 +48,12 @@ extension NullableSecretScanningFirstDetectedLocation: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromSecretScanningLocationCommit(to: encoder) { return }
-        if try encodeBranchesFromSecretScanningLocationPullRequestReviewComment(to: encoder) { return }
+        if try encodeBranchesFromSecretScanningLocationCommit(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromSecretScanningLocationPullRequestReviewComment(to: encoder) {
+            return
+        }
     }
 }
 
@@ -72,19 +75,19 @@ extension NullableSecretScanningFirstDetectedLocation {
             return .secretScanningLocationIssueBody(value)
         }
         if let value = try? container.decode(SecretScanningLocationIssueComment.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationIssueComment(value)
         }
         if let value = try? container.decode(SecretScanningLocationDiscussionTitle.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationDiscussionTitle(value)
         }
         if let value = try? container.decode(SecretScanningLocationDiscussionBody.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationDiscussionBody(value)
         }
         if let value = try? container.decode(SecretScanningLocationDiscussionComment.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationDiscussionComment(value)
         }
         return nil
@@ -97,23 +100,23 @@ extension NullableSecretScanningFirstDetectedLocation {
         _ raw: JSONValue
     ) -> Self? {
         if let value = try? container.decode(SecretScanningLocationPullRequestTitle.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationPullRequestTitle(value)
         }
         if let value = try? container.decode(SecretScanningLocationPullRequestBody.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationPullRequestBody(value)
         }
         if let value = try? container.decode(SecretScanningLocationPullRequestComment.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationPullRequestComment(value)
         }
         if let value = try? container.decode(SecretScanningLocationPullRequestReview.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationPullRequestReview(value)
         }
         if let value = try? container.decode(SecretScanningLocationPullRequestReviewComment.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .secretScanningLocationPullRequestReviewComment(value)
         }
         return nil
@@ -140,37 +143,37 @@ extension NullableSecretScanningFirstDetectedLocation {
         if let value = try? container.decode(
             SecretScanningLocationDiscussionTitle.self
         ) {
-            return             .secretScanningLocationDiscussionTitle(value)
+            return .secretScanningLocationDiscussionTitle(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationDiscussionBody.self
         ) {
-            return             .secretScanningLocationDiscussionBody(value)
+            return .secretScanningLocationDiscussionBody(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationDiscussionComment.self
         ) {
-            return             .secretScanningLocationDiscussionComment(value)
+            return .secretScanningLocationDiscussionComment(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationPullRequestTitle.self
         ) {
-            return             .secretScanningLocationPullRequestTitle(value)
+            return .secretScanningLocationPullRequestTitle(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationPullRequestBody.self
         ) {
-            return             .secretScanningLocationPullRequestBody(value)
+            return .secretScanningLocationPullRequestBody(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationPullRequestComment.self
         ) {
-            return             .secretScanningLocationPullRequestComment(value)
+            return .secretScanningLocationPullRequestComment(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationPullRequestReview.self
         ) {
-            return             .secretScanningLocationPullRequestReview(value)
+            return .secretScanningLocationPullRequestReview(value)
         }
         return nil
     }
@@ -183,7 +186,7 @@ extension NullableSecretScanningFirstDetectedLocation {
         if let value = try? container.decode(
             SecretScanningLocationPullRequestReviewComment.self
         ) {
-            return             .secretScanningLocationPullRequestReviewComment(value)
+            return .secretScanningLocationPullRequestReviewComment(value)
         }
         return nil
     }

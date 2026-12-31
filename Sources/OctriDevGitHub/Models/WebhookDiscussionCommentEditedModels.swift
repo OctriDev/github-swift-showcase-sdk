@@ -19,10 +19,10 @@ public struct WebhookDiscussionCommentEditedChangesBody: Codable {
     }
 }
 
-extension WebhookDiscussionCommentEditedChangesBody {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionCommentEditedChangesBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -87,18 +87,18 @@ public struct WebhookDiscussionCommentEdited: Codable {
     }
 }
 
-extension WebhookDiscussionCommentEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionCommentEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.comment = try container.sdkDecodeRequired(.comment)
-        self.discussion = try container.sdkDecodeRequired(.discussion)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        comment = try container.sdkDecodeRequired(.comment)
+        discussion = try container.sdkDecodeRequired(.discussion)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -116,10 +116,10 @@ public struct WebhookDiscussionCommentEditedChanges: Codable {
     }
 }
 
-extension WebhookDiscussionCommentEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionCommentEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.body = try container.sdkDecodeRequired(.body)
+        body = try container.sdkDecodeRequired(.body)
     }
 }
 

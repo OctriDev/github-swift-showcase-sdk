@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Removes a collaborator from a specific Copilot Space owned by an organization. The authenticated user must have
     /// appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic) need the
     /// `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
@@ -20,7 +20,7 @@ extension CopilotSpacesMethods {
     ///   - actorType: The type of actor (user or team).
     ///   - actorIdentifier: The username (for users) or team slug (for teams). The
     ///     numeric ID of a user or team is also accepted.
-    public static func copilotSpacesRemoveCollaboratorForOrg(
+    static func copilotSpacesRemoveCollaboratorForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -38,7 +38,7 @@ extension CopilotSpacesMethods {
                 "/collaborators/",
                 sdkPathParameter("actor_type", actorType),
                 "/",
-                sdkPathParameter("actor_identifier", actorIdentifier)
+                sdkPathParameter("actor_identifier", actorIdentifier),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -58,7 +58,7 @@ extension CopilotSpacesMethods {
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
-    public static func copilotSpacesListCollaboratorsForUser(
+    static func copilotSpacesListCollaboratorsForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -71,7 +71,7 @@ extension CopilotSpacesMethods {
                 sdkPathParameter("username", username),
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
-                "/collaborators"
+                "/collaborators",
             ].joined(),
             config: config,
             decoder: .json,

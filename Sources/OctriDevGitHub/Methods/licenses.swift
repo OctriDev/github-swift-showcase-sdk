@@ -9,7 +9,7 @@ import Foundation
 
 public enum LicensesMethods {}
 
-extension LicensesMethods {
+public extension LicensesMethods {
     /// Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses, and
     /// use `page` and `per_page` to paginate the results.
     ///
@@ -20,7 +20,7 @@ extension LicensesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func licensesGetAllCommonlyUsed(
+    static func licensesGetAllCommonlyUsed(
         config: ClientConfig,
         featured: Bool? = nil,
         perPage: Int? = nil,
@@ -35,7 +35,8 @@ extension LicensesMethods {
                 SdkQueryParameter("featured", value: featured),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "licensesGetAllCommonlyUsed", options: requestOptions)
+            ], decoder: .json, operationId: "licensesGetAllCommonlyUsed", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -43,7 +44,7 @@ extension LicensesMethods {
     /// including its permissions, conditions, limitations, and license text.
     ///
     /// Gets information about a specific license. For more information, see "Licensing a repository ."
-    public static func licensesGet(
+    static func licensesGet(
         config: ClientConfig,
         license: String,
         requestOptions: RequestOptions? = nil

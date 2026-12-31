@@ -30,23 +30,23 @@ public struct WebhooksRepositoriesItem: Codable {
         case `private`
     }
 
-    public init(fullName: String, id: Int, name: String, nodeId: String, `private`: Bool) {
+    public init(fullName: String, id: Int, name: String, nodeId: String, private: Bool) {
         self.fullName = fullName
         self.id = id
         self.name = name
         self.nodeId = nodeId
-        self.`private` = `private`
+        self.private = `private`
     }
 }
 
-extension WebhooksRepositoriesItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksRepositoriesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fullName = try container.sdkDecodeRequired(.fullName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.`private` = try container.sdkDecodeRequired(.`private`)
+        fullName = try container.sdkDecodeRequired(.fullName)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        self.private = try container.sdkDecodeRequired(.private)
     }
 }
 
@@ -71,22 +71,22 @@ public struct WebhooksRepositoriesAddedItem: Codable {
         case `private`
     }
 
-    public init(fullName: String, id: Int, name: String, nodeId: String, `private`: Bool) {
+    public init(fullName: String, id: Int, name: String, nodeId: String, private: Bool) {
         self.fullName = fullName
         self.id = id
         self.name = name
         self.nodeId = nodeId
-        self.`private` = `private`
+        self.private = `private`
     }
 }
 
-extension WebhooksRepositoriesAddedItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksRepositoriesAddedItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fullName = try container.sdkDecodeRequired(.fullName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.`private` = try container.sdkDecodeRequired(.`private`)
+        fullName = try container.sdkDecodeRequired(.fullName)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        self.private = try container.sdkDecodeRequired(.private)
     }
 }

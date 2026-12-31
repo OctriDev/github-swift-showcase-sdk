@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
     ///
@@ -20,7 +20,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListPublicEventsForRepoNetwork(
+    static func activityListPublicEventsForRepoNetwork(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,8 @@ extension ActivityMethods {
             decoder: .json,
             operationId: "activityListPublicEventsForRepoNetwork",
             options: requestOptions,
-            errors: ["301": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["301": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

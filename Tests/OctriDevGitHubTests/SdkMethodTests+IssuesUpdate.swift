@@ -10,23 +10,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesUpdate")
         let actual = try await client.issues.update(
-                    options: IssuesMethods.IssuesUpdateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        issueNumber: 1,
-                        title: example.argument("title"),
-                        body: "I'm having a problem with this.",
-                        assignee: example.argument("assignee"),
-                        state: example.argument("state"),
-                        stateReason: example.argument("assignee"),
-                        duplicateIssueId: example.argument("assignee"),
-                        milestone: example.argument("issueNumber"),
-                        labels: example.argument("labels"),
-                        assignees: example.argument("assignees"),
-                        issueFieldValues: example.argument("assignee"),
-                        type: example.argument("assignee")
-                    )
-                )
+            options: IssuesMethods.IssuesUpdateOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                title: example.argument("title"),
+                body: "I'm having a problem with this.",
+                assignee: example.argument("assignee"),
+                state: example.argument("state"),
+                stateReason: example.argument("assignee"),
+                duplicateIssueId: example.argument("assignee"),
+                milestone: example.argument("issueNumber"),
+                labels: example.argument("labels"),
+                assignees: example.argument("assignees"),
+                issueFieldValues: example.argument("assignee"),
+                type: example.argument("assignee")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -34,24 +34,24 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 301)
         let example = try MethodExample("issuesUpdate", "301")
         await example.expectError(301) {
-        try await client.issues.update(
-                    options: IssuesMethods.IssuesUpdateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        issueNumber: 1,
-                        title: example.argument("title"),
-                        body: "I'm having a problem with this.",
-                        assignee: example.argument("assignee"),
-                        state: example.argument("state"),
-                        stateReason: example.argument("assignee"),
-                        duplicateIssueId: example.argument("assignee"),
-                        milestone: example.argument("issueNumber"),
-                        labels: example.argument("labels"),
-                        assignees: example.argument("assignees"),
-                        issueFieldValues: example.argument("assignee"),
-                        type: example.argument("assignee")
-                    )
+            try await client.issues.update(
+                options: IssuesMethods.IssuesUpdateOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    issueNumber: 1,
+                    title: example.argument("title"),
+                    body: "I'm having a problem with this.",
+                    assignee: example.argument("assignee"),
+                    state: example.argument("state"),
+                    stateReason: example.argument("assignee"),
+                    duplicateIssueId: example.argument("assignee"),
+                    milestone: example.argument("issueNumber"),
+                    labels: example.argument("labels"),
+                    assignees: example.argument("assignees"),
+                    issueFieldValues: example.argument("assignee"),
+                    type: example.argument("assignee")
                 )
+            )
         }
     }
 }

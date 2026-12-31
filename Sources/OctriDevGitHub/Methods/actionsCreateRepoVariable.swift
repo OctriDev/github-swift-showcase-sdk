@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
     /// collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint.
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - name: The name of the variable.
     ///   - value: The value of the variable.
-    public static func actionsCreateRepoVariable(
+    static func actionsCreateRepoVariable(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/variables"
+                "/actions/variables",
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - name: The name of the variable.
-    public static func actionsGetRepoVariable(
+    static func actionsGetRepoVariable(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -72,7 +72,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/variables/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             decoder: .json,
@@ -89,7 +89,7 @@ struct ActionsCreateRepoVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.value, forKey: SdkCodingKey("value"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(value, forKey: SdkCodingKey("value"))
     }
 }

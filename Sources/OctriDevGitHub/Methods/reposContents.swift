@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves a file or directory from a repository at the specified `path`. Use `ref` to select a commit, branch,
     /// or tag; it defaults to the repository's default branch when omitted. Directory responses are limited to 1,000
     /// items, and files larger than 100 MB are not supported.
@@ -39,7 +39,7 @@ extension ReposMethods {
     ///   - path: path parameter
     ///   - ref: The name of the commit/branch/tag. Default: the repository’s default
     ///     branch.
-    public static func reposGetContent(
+    static func reposGetContent(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -55,7 +55,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/contents/",
-                sdkPathParameter("path", path)
+                sdkPathParameter("path", path),
             ].joined(),
             config: config,
             query: [
@@ -64,7 +64,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetContent",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateAutolink")
         let actual = try await client.repos.createAutolink(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    keyPrefix: "TICKET-",
-                    urlTemplate: "https://example.com/TICKET?query=<num>",
-                    isAlphanumeric: true
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            keyPrefix: "TICKET-",
+            urlTemplate: "https://example.com/TICKET?query=<num>",
+            isAlphanumeric: true
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposCreateAutolink", "422")
         await example.expectError(422) {
-        try await client.repos.createAutolink(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    keyPrefix: "TICKET-",
-                    urlTemplate: "https://example.com/TICKET?query=<num>",
-                    isAlphanumeric: true
-                )
+            try await client.repos.createAutolink(
+                owner: "octocat",
+                repo: "Hello-World",
+                keyPrefix: "TICKET-",
+                urlTemplate: "https://example.com/TICKET?query=<num>",
+                isAlphanumeric: true
+            )
         }
     }
 }

@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsUpdateOrgActionsPolicy")
         let actual = try await client.actions.updateOrgActionsPolicy(
-                    org: "org",
-                    policyId: 1,
-                    name: "Updated policy name",
-                    enforcement: example.argument("enforcement"),
-                    conditions: example.argument("conditions"),
-                    rules: example.argument("conditions")
-                )
+            org: "org",
+            policyId: 1,
+            name: "Updated policy name",
+            enforcement: example.argument("enforcement"),
+            conditions: example.argument("conditions"),
+            rules: example.argument("conditions")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsUpdateOrgActionsPolicy", "404")
         await example.expectError(404) {
-        try await client.actions.updateOrgActionsPolicy(
-                    org: "org",
-                    policyId: 1,
-                    name: "Updated policy name",
-                    enforcement: example.argument("enforcement"),
-                    conditions: example.argument("conditions"),
-                    rules: example.argument("conditions")
-                )
+            try await client.actions.updateOrgActionsPolicy(
+                org: "org",
+                policyId: 1,
+                name: "Updated policy name",
+                enforcement: example.argument("enforcement"),
+                conditions: example.argument("conditions"),
+                rules: example.argument("conditions")
+            )
         }
     }
 }

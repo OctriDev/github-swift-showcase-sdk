@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted. This endpoint
     /// supports the following custom media types. For more information, see "Media types." -
     /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
@@ -25,7 +25,7 @@ extension PullsMethods {
     ///     not case sensitive.
     ///   - pullNumber: The number that identifies the pull request.
     ///   - reviewId: The unique identifier of the review.
-    public static func pullsDeletePendingReview(
+    static func pullsDeletePendingReview(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -43,7 +43,7 @@ extension PullsMethods {
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
                 "/reviews/",
-                sdkPathParameter("review_id", reviewId)
+                sdkPathParameter("review_id", reviewId),
             ].joined(),
             config: config,
             decoder: .json,

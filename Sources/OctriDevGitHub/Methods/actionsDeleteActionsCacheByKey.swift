@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By default, all caches
     /// that match the provided key are deleted, but you can optionally provide a Git ref to restrict deletions to
     /// caches that match both the provided key and the Git ref. OAuth tokens and personal access tokens (classic) need
@@ -22,7 +22,7 @@ extension ActionsMethods {
     ///   - ref: The full Git reference for narrowing down the cache. The `ref` for a
     ///     branch should be formatted as `refs/heads/<branch name>`. To reference a
     ///     pull request use `refs/pull/<number>/merge`.
-    public static func actionsDeleteActionsCacheByKey(
+    static func actionsDeleteActionsCacheByKey(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,13 +37,14 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/caches"
+                "/actions/caches",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("key", value: key),
                 SdkQueryParameter("ref", value: ref),
-            ], decoder: .json, operationId: "actionsDeleteActionsCacheByKey", options: requestOptions)
+            ], decoder: .json, operationId: "actionsDeleteActionsCacheByKey", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -56,7 +57,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - cacheId: The unique identifier of the GitHub Actions cache.
-    public static func actionsDeleteActionsCacheById(
+    static func actionsDeleteActionsCacheById(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,7 +72,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/caches/",
-                sdkPathParameter("cache_id", cacheId)
+                sdkPathParameter("cache_id", cacheId),
             ].joined(),
             config: config,
             decoder: .empty,

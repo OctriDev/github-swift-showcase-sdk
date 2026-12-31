@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsListInstallations")
         let actual = try await client.apps.listInstallations(
-                    perPage: 30,
-                    page: 1,
-                    since: example.argument("since"),
-                    outdated: "2024-01-01T00:00:00Z"
-                )
+            perPage: 30,
+            page: 1,
+            since: example.argument("since"),
+            outdated: "2024-01-01T00:00:00Z"
+        )
         try example.expect(actual)
     }
 }

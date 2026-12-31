@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `manage_runner:org` scope to use this endpoint.
     ///
@@ -17,7 +17,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListHostedRunnersForOrg(
+    static func actionsListHostedRunnersForOrg(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -31,7 +31,8 @@ extension ActionsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListHostedRunnersForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListHostedRunnersForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// To download the asset's binary content: - If within a browser, fetch the location specified in the
     /// `browser_download_url` key provided in the response. - Alternatively, set the `Accept` header of the request to
     /// `application/octet-stream`. The API will either redirect the client to the location, or stream it directly if
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - assetId: The unique identifier of the asset.
-    public static func reposGetReleaseAsset(
+    static func reposGetReleaseAsset(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/releases/assets/",
-                sdkPathParameter("asset_id", assetId)
+                sdkPathParameter("asset_id", assetId),
             ].joined(),
             config: config,
             decoder: .json,

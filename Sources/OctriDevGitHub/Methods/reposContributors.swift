@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists contributors to the specified repository and sorts them by the number of commits per contributor in
     /// descending order. This endpoint may return information that is a few hours old because the GitHub REST API
     /// caches contributor data to improve performance. GitHub identifies contributors by author email address. This
@@ -25,7 +25,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListContributors(
+    static func reposListContributors(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/contributors"
+                "/contributors",
             ].joined(),
             config: config,
             query: [
@@ -52,7 +52,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListContributors",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

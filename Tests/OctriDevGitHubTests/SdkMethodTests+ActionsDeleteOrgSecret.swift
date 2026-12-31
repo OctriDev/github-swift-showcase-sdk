@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testActionsDeleteOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteOrgSecret(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            org: "org",
+            secretName: "Example Name"
+        )
     }
 }

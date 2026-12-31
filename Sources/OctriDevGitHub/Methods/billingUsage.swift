@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Gets a report of the total usage for an organization. To use this endpoint, you must be an administrator of an
     /// organization within an enterprise or an organization account. **Note:** This endpoint is only available to
     /// organizations with access to the enhanced billing platform. For more information, see "[About the enhanced
@@ -24,7 +24,7 @@ extension BillingMethods {
     ///   - day: If specified, only return results for a single day. The value of
     ///     `day` is an integer between `1` and `31`. If no `year` or `month` is
     ///     specified, the default `year` and `month` are used.
-    public static func billingGetGithubBillingUsageReportOrg(
+    static func billingGetGithubBillingUsageReportOrg(
         config: ClientConfig,
         org: String,
         year: Int? = nil,
@@ -48,8 +48,9 @@ extension BillingMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

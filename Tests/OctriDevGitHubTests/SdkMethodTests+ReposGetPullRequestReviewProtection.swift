@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetPullRequestReviewProtection")
         await example.expectRefusal {
-        try await client.repos.getPullRequestReviewProtection(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            try await client.repos.getPullRequestReviewProtection(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch"
+            )
         }
     }
 }

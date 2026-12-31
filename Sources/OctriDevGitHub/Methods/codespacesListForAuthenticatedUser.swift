@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` scope to use this endpoint.
     ///
@@ -17,7 +17,7 @@ extension CodespacesMethods {
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
     ///   - repositoryId: ID of the Repository to filter on
-    public static func codespacesListForAuthenticatedUser(
+    static func codespacesListForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -36,7 +36,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -47,7 +48,7 @@ extension CodespacesMethods {
     /// Creates a new codespace, owned by the authenticated user. This endpoint requires either a `repository_id` OR a
     /// `pull_request` but not both. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
     /// use this endpoint.
-    public static func codespacesCreateForAuthenticatedUser(
+    static func codespacesCreateForAuthenticatedUser(
         config: ClientConfig,
         body: CodespacesCreateForAuthenticatedUserRequestBody,
         requestOptions: RequestOptions? = nil
@@ -56,7 +57,7 @@ extension CodespacesMethods {
             "POST",
             "/user/codespaces",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "codespacesCreateForAuthenticatedUser",
             options: requestOptions,
@@ -64,7 +65,7 @@ extension CodespacesMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -75,7 +76,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesGetForAuthenticatedUser(
+    static func codespacesGetForAuthenticatedUser(
         config: ClientConfig,
         codespaceName: String,
         requestOptions: RequestOptions? = nil

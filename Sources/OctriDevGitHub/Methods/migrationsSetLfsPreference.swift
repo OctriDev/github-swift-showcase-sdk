@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// You can import repositories from Subversion, Mercurial, and TFS that include files larger than 100MB. This
     /// ability is powered by [Git LFS](https://git-lfs.com). You can learn more about our LFS feature and working with
     /// large files on our help site. > [!WARNING] > **Endpoint closing down notice:** Due to very low levels of usage
@@ -25,7 +25,7 @@ extension MigrationsMethods {
     ///     be removed during the import.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func migrationsSetLfsPreference(
+    static func migrationsSetLfsPreference(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -56,7 +56,7 @@ extension MigrationsMethods {
     /// - Parameters:
     ///   - migrationId: The unique identifier of the migration.
     ///   - repoName: repo_name parameter
-    public static func migrationsUnlockRepoForAuthenticatedUser(
+    static func migrationsUnlockRepoForAuthenticatedUser(
         config: ClientConfig,
         migrationId: Int,
         repoName: String,
@@ -69,7 +69,7 @@ extension MigrationsMethods {
                 sdkPathParameter("migration_id", migrationId),
                 "/repos/",
                 sdkPathParameter("repo_name", repoName),
-                "/lock"
+                "/lock",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -97,6 +97,6 @@ struct MigrationsSetLfsPreferenceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.useLfs, forKey: SdkCodingKey("use_lfs"))
+        try keyedContainer.encode(useLfs, forKey: SdkCodingKey("use_lfs"))
     }
 }

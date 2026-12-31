@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// Start a source import to a GitHub repository using GitHub Importer. Importing into a GitHub repository with
     /// GitHub Actions enabled is not supported and will return a status `422 Unprocessable Entity` response. >
     /// [!WARNING] > **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this
@@ -31,7 +31,7 @@ extension MigrationsMethods {
     ///     imported.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func migrationsStartImport(
+    static func migrationsStartImport(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -86,10 +86,10 @@ struct MigrationsStartImportRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.vcsUrl, forKey: SdkCodingKey("vcs_url"))
-        try keyedContainer.encodeIfPresent(self.vcs, forKey: SdkCodingKey("vcs"))
-        try keyedContainer.encodeIfPresent(self.vcsUsername, forKey: SdkCodingKey("vcs_username"))
-        try keyedContainer.encodeIfPresent(self.vcsPassword, forKey: SdkCodingKey("vcs_password"))
-        try keyedContainer.encodeIfPresent(self.tfvcProject, forKey: SdkCodingKey("tfvc_project"))
+        try keyedContainer.encode(vcsUrl, forKey: SdkCodingKey("vcs_url"))
+        try keyedContainer.encodeIfPresent(vcs, forKey: SdkCodingKey("vcs"))
+        try keyedContainer.encodeIfPresent(vcsUsername, forKey: SdkCodingKey("vcs_username"))
+        try keyedContainer.encodeIfPresent(vcsPassword, forKey: SdkCodingKey("vcs_password"))
+        try keyedContainer.encodeIfPresent(tfvcProject, forKey: SdkCodingKey("tfvc_project"))
     }
 }

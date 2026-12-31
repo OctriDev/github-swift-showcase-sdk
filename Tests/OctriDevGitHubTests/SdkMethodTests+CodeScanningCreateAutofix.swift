@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningCreateAutofix")
         let actual = try await client.codeScanning.createAutofix(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    alertNumber: example.argument("alertNumber")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            alertNumber: example.argument("alertNumber")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeScanningCreateAutofix", "400")
         await example.expectError(400) {
-        try await client.codeScanning.createAutofix(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    alertNumber: example.argument("alertNumber")
-                )
+            try await client.codeScanning.createAutofix(
+                owner: "octocat",
+                repo: "Hello-World",
+                alertNumber: example.argument("alertNumber")
+            )
         }
     }
 }

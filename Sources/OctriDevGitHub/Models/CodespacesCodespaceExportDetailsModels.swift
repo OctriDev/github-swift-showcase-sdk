@@ -62,17 +62,17 @@ public struct CodespaceExportDetails: Codable, SdkResource {
     }
 }
 
-extension CodespaceExportDetails {
-    public init(from decoder: Decoder) throws {
+public extension CodespaceExportDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.branch = try container.sdkDecodeIfPresent(.branch)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.exportUrl = try container.sdkDecodeIfPresent(.exportUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        if let value = self.completedAt {
+        state = try container.sdkDecodeIfPresent(.state)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        branch = try container.sdkDecodeIfPresent(.branch)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        id = try container.sdkDecodeIfPresent(.id)
+        exportUrl = try container.sdkDecodeIfPresent(.exportUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -134,16 +134,16 @@ public struct NullableCodespaceMachine: Codable {
     }
 }
 
-extension NullableCodespaceMachine {
-    public init(from decoder: Decoder) throws {
+public extension NullableCodespaceMachine {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.operatingSystem = try container.sdkDecodeRequired(.operatingSystem)
-        self.storageInBytes = try container.sdkDecodeRequired(.storageInBytes)
-        self.memoryInBytes = try container.sdkDecodeRequired(.memoryInBytes)
-        self.cpus = try container.sdkDecodeRequired(.cpus)
-        self.prebuildAvailability = try container.sdkDecodeIfPresent(.prebuildAvailability)
+        name = try container.sdkDecodeRequired(.name)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        operatingSystem = try container.sdkDecodeRequired(.operatingSystem)
+        storageInBytes = try container.sdkDecodeRequired(.storageInBytes)
+        memoryInBytes = try container.sdkDecodeRequired(.memoryInBytes)
+        cpus = try container.sdkDecodeRequired(.cpus)
+        prebuildAvailability = try container.sdkDecodeIfPresent(.prebuildAvailability)
     }
 }
 

@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testOrgsCheckBlockedUser() async throws {
         let client = try mockClient()
         _ = try await client.orgs.checkBlockedUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            org: "org",
+            username: "Example Name"
+        )
     }
 
     func testOrgsCheckBlockedUser404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsCheckBlockedUser", "404")
         await example.expectError(404) {
-        try await client.orgs.checkBlockedUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            try await client.orgs.checkBlockedUser(
+                org: "org",
+                username: "Example Name"
+            )
         }
     }
 }

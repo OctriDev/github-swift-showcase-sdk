@@ -7,23 +7,25 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Simple filtering of deployments is available via query parameters:
-    public func listDeployments(
+public extension ReposNamespace {
+    /// Simple filtering of deployments is available via query parameters:
+    func listDeployments(
         options: ReposMethods.ReposListDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Deployment] {
-        return try await ReposMethods.reposListDeployments(
+        try await ReposMethods.reposListDeployments(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a deployment for a repository ref, such as a branch, tag, or commit SHA. Supply `ref` and configure the
-/// target `environment`, commit status checks, or deployment `payload` as needed; omitted settings use the documented
-/// defaults. A 202 response indicates that the default branch was merged into the requested ref instead of creating a
-/// deployment.
+    /// Creates a deployment for a repository ref, such as a branch, tag, or commit SHA. Supply `ref` and configure the
+    /// target `environment`, commit status checks, or deployment `payload` as needed; omitted settings use the
+    /// documented
+    /// defaults. A 202 response indicates that the default branch was merged into the requested ref instead of creating
+    /// a
+    /// deployment.
     ///
     /// Deployments offer a few configurable parameters with certain defaults. The `ref` parameter can be any named
     /// branch, tag, or SHA. At GitHub we often deploy branches and verify them before we merge a pull request. The
@@ -44,26 +46,27 @@ extension ReposNamespace {
     /// changes on the system. In the compiled world this could be a flag to compile an application with debugging
     /// enabled. Merged branch response: You will see this response when GitHub automatically merges the base branch
     /// into the topic branch instead of creating a deployment. This…
-    public func createDeployment(
+    func createDeployment(
         options: ReposMethods.ReposCreateDeploymentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Deployment {
-        return try await ReposMethods.reposCreateDeployment(
+        try await ReposMethods.reposCreateDeployment(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a deployment from a repository by its deployment ID. Use this operation to inspect the deployment's ref,
-/// environment, task, and current record details.
-    public func getDeployment(
+    /// Retrieves a deployment from a repository by its deployment ID. Use this operation to inspect the deployment's
+    /// ref,
+    /// environment, task, and current record details.
+    func getDeployment(
         owner: String,
         repo: String,
         deploymentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Deployment {
-        return try await ReposMethods.reposGetDeployment(
+        try await ReposMethods.reposGetDeployment(
             config: config,
             owner: owner,
             repo: repo,
@@ -72,21 +75,25 @@ extension ReposNamespace {
         )
     }
 
-/// If the repository only has one deployment, you can delete the deployment regardless of its status. If the repository
-/// has more than one deployment, you can only delete inactive deployments. This ensures that repositories with multiple
-/// deployments will always have an active deployment. To set a deployment as inactive, you must: * Create a new
-/// deployment that is active so that the system has a record of the current state, then delete the previously active
-/// deployment. * Mark the active deployment as inactive by adding any non-successful deployment status. For more
-/// information, see "Create a deployment" and "Create a deployment status." OAuth app tokens and personal access tokens
-/// (classic) need the `repo` or `repo_deployment` scope to use this endpoint.
+    /// If the repository only has one deployment, you can delete the deployment regardless of its status. If the
+    /// repository
+    /// has more than one deployment, you can only delete inactive deployments. This ensures that repositories with
+    /// multiple
+    /// deployments will always have an active deployment. To set a deployment as inactive, you must: * Create a new
+    /// deployment that is active so that the system has a record of the current state, then delete the previously
+    /// active
+    /// deployment. * Mark the active deployment as inactive by adding any non-successful deployment status. For more
+    /// information, see "Create a deployment" and "Create a deployment status." OAuth app tokens and personal access
+    /// tokens
+    /// (classic) need the `repo` or `repo_deployment` scope to use this endpoint.
     @discardableResult
-    public func deleteDeployment(
+    func deleteDeployment(
         owner: String,
         repo: String,
         deploymentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteDeployment(
+        try await ReposMethods.reposDeleteDeployment(
             config: config,
             owner: owner,
             repo: repo,
@@ -95,8 +102,8 @@ extension ReposNamespace {
         )
     }
 
-/// Users with pull access can view deployment statuses for a deployment:
-    public func listDeploymentStatuses(
+    /// Users with pull access can view deployment statuses for a deployment:
+    func listDeploymentStatuses(
         owner: String,
         repo: String,
         deploymentId: Int,
@@ -104,7 +111,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DeploymentStatus] {
-        return try await ReposMethods.reposListDeploymentStatuses(
+        try await ReposMethods.reposListDeploymentStatuses(
             config: config,
             owner: owner,
             repo: repo,
@@ -115,31 +122,33 @@ extension ReposNamespace {
         )
     }
 
-/// Users with `push` access can create deployment statuses for a given deployment. OAuth app tokens and personal access
-/// tokens (classic) need the `repo_deployment` scope to use this endpoint.
-    public func createDeploymentStatus(
+    /// Users with `push` access can create deployment statuses for a given deployment. OAuth app tokens and personal
+    /// access
+    /// tokens (classic) need the `repo_deployment` scope to use this endpoint.
+    func createDeploymentStatus(
         options: ReposMethods.ReposCreateDeploymentStatusOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentStatus {
-        return try await ReposMethods.reposCreateDeploymentStatus(
+        try await ReposMethods.reposCreateDeploymentStatus(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a status record for a deployment in a repository. You must have pull access to the repository to view the
-/// deployment status.
+    /// Retrieves a status record for a deployment in a repository. You must have pull access to the repository to view
+    /// the
+    /// deployment status.
     ///
     /// Users with pull access can view a deployment status for a deployment:
-    public func getDeploymentStatus(
+    func getDeploymentStatus(
         owner: String,
         repo: String,
         deploymentId: Int,
         statusId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentStatus {
-        return try await ReposMethods.reposGetDeploymentStatus(
+        try await ReposMethods.reposGetDeploymentStatus(
             config: config,
             owner: owner,
             repo: repo,

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetWorkflowUsage")
         let actual = try await client.actions.getWorkflowUsage(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    workflowId: example.argument("workflowId")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            workflowId: example.argument("workflowId")
+        )
         try example.expect(actual)
     }
 }

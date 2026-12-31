@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsListInstallationReposForAuthenticatedUser")
         let actual = try await client.apps.listInstallationReposForAuthenticatedUser(
-                    installationId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            installationId: 1,
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("appsListInstallationReposForAuthenticatedUser", "403")
         await example.expectError(403) {
-        try await client.apps.listInstallationReposForAuthenticatedUser(
-                    installationId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.apps.listInstallationReposForAuthenticatedUser(
+                installationId: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

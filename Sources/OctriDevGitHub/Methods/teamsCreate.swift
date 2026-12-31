@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
-    public struct TeamsCreateOptions: Codable {
+public extension TeamsMethods {
+    struct TeamsCreateOptions: Codable {
         public var org: String
         public var name: String
         public var description: String?
@@ -74,7 +74,7 @@ extension TeamsMethods {
     ///   - parentTeamId: The ID of a team to set as the parent team.
     ///   - parentTeamSlug: The slug of a team to set as the parent team. Ignored when
     ///     `parent_team_id` is also provided.
-    public static func teamsCreate(
+    static func teamsCreate(
         config: ClientConfig,
         options: TeamsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -144,26 +144,26 @@ struct TeamsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.maintainers, forKey: SdkCodingKey("maintainers"))
-        try keyedContainer.encodeIfPresent(self.repoNames, forKey: SdkCodingKey("repo_names"))
-        try keyedContainer.encodeIfPresent(self.privacy, forKey: SdkCodingKey("privacy"))
-        try keyedContainer.encodeIfPresent(self.notificationSetting, forKey: SdkCodingKey("notification_setting"))
-        try keyedContainer.encodeIfPresent(self.permission, forKey: SdkCodingKey("permission"))
-        try keyedContainer.encodeIfPresent(self.parentTeamId, forKey: SdkCodingKey("parent_team_id"))
-        try keyedContainer.encodeIfPresent(self.parentTeamSlug, forKey: SdkCodingKey("parent_team_slug"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(maintainers, forKey: SdkCodingKey("maintainers"))
+        try keyedContainer.encodeIfPresent(repoNames, forKey: SdkCodingKey("repo_names"))
+        try keyedContainer.encodeIfPresent(privacy, forKey: SdkCodingKey("privacy"))
+        try keyedContainer.encodeIfPresent(notificationSetting, forKey: SdkCodingKey("notification_setting"))
+        try keyedContainer.encodeIfPresent(permission, forKey: SdkCodingKey("permission"))
+        try keyedContainer.encodeIfPresent(parentTeamId, forKey: SdkCodingKey("parent_team_id"))
+        try keyedContainer.encodeIfPresent(parentTeamSlug, forKey: SdkCodingKey("parent_team_slug"))
     }
 
     init(options: TeamsMethods.TeamsCreateOptions) {
-        self.name = options.name
-        self.description = options.description
-        self.maintainers = options.maintainers
-        self.repoNames = options.repoNames
-        self.privacy = options.privacy
-        self.notificationSetting = options.notificationSetting
-        self.permission = options.permission
-        self.parentTeamId = options.parentTeamId
-        self.parentTeamSlug = options.parentTeamSlug
+        name = options.name
+        description = options.description
+        maintainers = options.maintainers
+        repoNames = options.repoNames
+        privacy = options.privacy
+        notificationSetting = options.notificationSetting
+        permission = options.permission
+        parentTeamId = options.parentTeamId
+        parentTeamSlug = options.parentTeamSlug
     }
 }

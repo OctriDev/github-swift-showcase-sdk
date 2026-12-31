@@ -49,15 +49,15 @@ public struct WebhookMergeGroupChecksRequested: Codable {
     }
 }
 
-extension WebhookMergeGroupChecksRequested {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMergeGroupChecksRequested {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.mergeGroup = try container.sdkDecodeRequired(.mergeGroup)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        mergeGroup = try container.sdkDecodeRequired(.mergeGroup)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 

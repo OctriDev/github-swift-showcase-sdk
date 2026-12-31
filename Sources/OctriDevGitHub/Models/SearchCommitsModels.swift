@@ -24,17 +24,17 @@ public struct CommitSearchResultItemCommitAuthor: Codable {
         self.name = name
         self.email = email
         self.date = date
-            try sdkValidateDateTime("date", sdkWireString(self.date))
+        try sdkValidateDateTime("date", sdkWireString(self.date))
     }
 }
 
-extension CommitSearchResultItemCommitAuthor {
-    public init(from decoder: Decoder) throws {
+public extension CommitSearchResultItemCommitAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.date = try container.sdkDecodeRequired(.date)
-            try sdkValidateDateTime("date", sdkWireString(self.date))
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        date = try container.sdkDecodeRequired(.date)
+        try sdkValidateDateTime("date", sdkWireString(date))
     }
 }
 
@@ -106,30 +106,30 @@ public struct CommitSearchResultItem: Codable {
         self.score = score
         self.nodeId = nodeId
         self.textMatches = textMatches
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("comments_url", self.commentsUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("comments_url", self.commentsUrl)
     }
 }
 
-extension CommitSearchResultItem {
-    public init(from decoder: Decoder) throws {
+public extension CommitSearchResultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
-        self.commit = try container.sdkDecodeRequired(.commit)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.committer = try container.sdkDecodeIfPresent(.committer)
-        self.parents = try container.sdkDecodeRequired(.parents)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.score = try container.sdkDecodeRequired(.score)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.textMatches = try container.sdkDecodeIfPresent(.textMatches)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("comments_url", self.commentsUrl)
+        url = try container.sdkDecodeRequired(.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
+        commit = try container.sdkDecodeRequired(.commit)
+        author = try container.sdkDecodeIfPresent(.author)
+        committer = try container.sdkDecodeIfPresent(.committer)
+        parents = try container.sdkDecodeRequired(.parents)
+        repository = try container.sdkDecodeRequired(.repository)
+        score = try container.sdkDecodeRequired(.score)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        textMatches = try container.sdkDecodeIfPresent(.textMatches)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("comments_url", commentsUrl)
     }
 }
 
@@ -148,16 +148,16 @@ public struct CommitSearchResultItemCommitTree: Codable {
     public init(sha: String, url: String) throws {
         self.sha = sha
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension CommitSearchResultItemCommitTree {
-    public init(from decoder: Decoder) throws {
+public extension CommitSearchResultItemCommitTree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -204,21 +204,21 @@ public struct CommitSearchResultItemCommit: Codable {
         self.tree = tree
         self.url = url
         self.verification = verification
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension CommitSearchResultItemCommit {
-    public init(from decoder: Decoder) throws {
+public extension CommitSearchResultItemCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.committer = try container.sdkDecodeIfPresent(.committer)
-        self.commentCount = try container.sdkDecodeRequired(.commentCount)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.tree = try container.sdkDecodeRequired(.tree)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-            try sdkValidateUri("url", self.url)
+        author = try container.sdkDecodeRequired(.author)
+        committer = try container.sdkDecodeIfPresent(.committer)
+        commentCount = try container.sdkDecodeRequired(.commentCount)
+        message = try container.sdkDecodeRequired(.message)
+        tree = try container.sdkDecodeRequired(.tree)
+        url = try container.sdkDecodeRequired(.url)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -244,12 +244,12 @@ public struct CommitSearchResultItemParentsItem: Codable {
     }
 }
 
-extension CommitSearchResultItemParentsItem {
-    public init(from decoder: Decoder) throws {
+public extension CommitSearchResultItemParentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        sha = try container.sdkDecodeIfPresent(.sha)
     }
 }
 

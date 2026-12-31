@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningListAlertInstances")
         let actual = try await client.codeScanning.listAlertInstances(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    alertNumber: example.argument("alertNumber"),
-                    page: 1,
-                    perPage: 30,
-                    ref: example.argument("ref"),
-                    pr: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            alertNumber: example.argument("alertNumber"),
+            page: 1,
+            perPage: 30,
+            ref: example.argument("ref"),
+            pr: 1
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningListAlertInstances", "403")
         await example.expectError(403) {
-        try await client.codeScanning.listAlertInstances(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    alertNumber: example.argument("alertNumber"),
-                    page: 1,
-                    perPage: 30,
-                    ref: example.argument("ref"),
-                    pr: 1
-                )
+            try await client.codeScanning.listAlertInstances(
+                owner: "octocat",
+                repo: "Hello-World",
+                alertNumber: example.argument("alertNumber"),
+                page: 1,
+                perPage: 30,
+                ref: example.argument("ref"),
+                pr: 1
+            )
         }
     }
 }

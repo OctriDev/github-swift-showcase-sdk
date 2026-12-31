@@ -57,17 +57,17 @@ public struct WebhookMetaDeletedHook: Codable {
     }
 }
 
-extension WebhookMetaDeletedHook {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMetaDeletedHook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        active = try container.sdkDecodeRequired(.active)
+        config = try container.sdkDecodeRequired(.config)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        events = try container.sdkDecodeRequired(.events)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -99,18 +99,18 @@ public struct WebhookMetaDeletedHookConfig: Codable {
         self.insecureSsl = insecureSsl
         self.url = url
         self.secret = secret
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookMetaDeletedHookConfig {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMetaDeletedHookConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contentType = try container.sdkDecodeRequired(.contentType)
-        self.insecureSsl = try container.sdkDecodeRequired(.insecureSsl)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-            try sdkValidateUri("url", self.url)
+        contentType = try container.sdkDecodeRequired(.contentType)
+        insecureSsl = try container.sdkDecodeRequired(.insecureSsl)
+        url = try container.sdkDecodeRequired(.url)
+        secret = try container.sdkDecodeIfPresent(.secret)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -171,17 +171,17 @@ public struct WebhookMetaDeleted: Codable {
     }
 }
 
-extension WebhookMetaDeleted {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMetaDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.hook = try container.sdkDecodeRequired(.hook)
-        self.hookId = try container.sdkDecodeRequired(.hookId)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        hook = try container.sdkDecodeRequired(.hook)
+        hookId = try container.sdkDecodeRequired(.hookId)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// A transfer request will need to be accepted by the new owner when transferring a personal repository to another
-/// user. The response will contain the original `owner`, and the transfer will continue asynchronously. For more
-/// details on the requirements to transfer personal and organization-owned repositories, see [about repository
-/// transfers](https://docs.github.com/articles/about-repository-transfers/).
-    public func transfer(
+public extension ReposNamespace {
+    /// A transfer request will need to be accepted by the new owner when transferring a personal repository to another
+    /// user. The response will contain the original `owner`, and the transfer will continue asynchronously. For more
+    /// details on the requirements to transfer personal and organization-owned repositories, see [about repository
+    /// transfers](https://docs.github.com/articles/about-repository-transfers/).
+    func transfer(
         owner: String,
         repo: String,
         newOwner: String,
@@ -20,7 +20,7 @@ extension ReposNamespace {
         teamIds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MinimalRepository {
-        return try await ReposMethods.reposTransfer(
+        try await ReposMethods.reposTransfer(
             config: config,
             owner: owner,
             repo: repo,

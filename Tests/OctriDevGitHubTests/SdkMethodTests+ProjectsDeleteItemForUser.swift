@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testProjectsDeleteItemForUser() async throws {
         let client = try mockClient()
         _ = try await client.projects.deleteItemForUser(
-                    projectNumber: 1,
-                    username: "Example Name",
-                    itemId: 1
-                )
+            projectNumber: 1,
+            username: "Example Name",
+            itemId: 1
+        )
     }
 
     func testProjectsDeleteItemForUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projectsDeleteItemForUser", "401")
         await example.expectError(401) {
-        try await client.projects.deleteItemForUser(
-                    projectNumber: 1,
-                    username: "Example Name",
-                    itemId: 1
-                )
+            try await client.projects.deleteItemForUser(
+                projectNumber: 1,
+                username: "Example Name",
+                itemId: 1
+            )
         }
     }
 }

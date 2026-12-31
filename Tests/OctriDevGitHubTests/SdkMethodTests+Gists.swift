@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testGistsCheckIsStarred() async throws {
         let client = try mockClient()
         _ = try await client.gists.checkIsStarred(
-                    gistId: "gist-1"
-                )
+            gistId: "gist-1"
+        )
     }
 
     func testGistsCheckIsStarred403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsCheckIsStarred", "403")
         await example.expectError(403) {
-        try await client.gists.checkIsStarred(
-                    gistId: "gist-1"
-                )
+            try await client.gists.checkIsStarred(
+                gistId: "gist-1"
+            )
         }
     }
 
@@ -27,10 +27,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsCreate")
         let actual = try await client.gists.create(
-                    files: example.argument("files"),
-                    description: "Example of a gist",
-                    public: example.argument("`public`")
-                )
+            files: example.argument("files"),
+            description: "Example of a gist",
+            public: example.argument("`public`")
+        )
         try example.expect(actual)
     }
 
@@ -38,11 +38,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsCreate", "403")
         await example.expectError(403) {
-        try await client.gists.create(
-                    files: example.argument("files"),
-                    description: "Example of a gist",
-                    public: example.argument("`public`")
-                )
+            try await client.gists.create(
+                files: example.argument("files"),
+                description: "Example of a gist",
+                public: example.argument("`public`")
+            )
         }
     }
 
@@ -50,9 +50,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsCreateComment")
         let actual = try await client.gists.createComment(
-                    gistId: "gist-1",
-                    body: "This is a comment to a gist"
-                )
+            gistId: "gist-1",
+            body: "This is a comment to a gist"
+        )
         try example.expect(actual)
     }
 
@@ -60,46 +60,46 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsCreateComment", "403")
         await example.expectError(403) {
-        try await client.gists.createComment(
-                    gistId: "gist-1",
-                    body: "This is a comment to a gist"
-                )
+            try await client.gists.createComment(
+                gistId: "gist-1",
+                body: "This is a comment to a gist"
+            )
         }
     }
 
     func testGistsDelete() async throws {
         let client = try mockClient()
         _ = try await client.gists.delete(
-                    gistId: "gist-1"
-                )
+            gistId: "gist-1"
+        )
     }
 
     func testGistsDelete403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsDelete", "403")
         await example.expectError(403) {
-        try await client.gists.delete(
-                    gistId: "gist-1"
-                )
+            try await client.gists.delete(
+                gistId: "gist-1"
+            )
         }
     }
 
     func testGistsDeleteComment() async throws {
         let client = try mockClient()
         _ = try await client.gists.deleteComment(
-                    gistId: "gist-1",
-                    commentId: 1
-                )
+            gistId: "gist-1",
+            commentId: 1
+        )
     }
 
     func testGistsDeleteComment403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsDeleteComment", "403")
         await example.expectError(403) {
-        try await client.gists.deleteComment(
-                    gistId: "gist-1",
-                    commentId: 1
-                )
+            try await client.gists.deleteComment(
+                gistId: "gist-1",
+                commentId: 1
+            )
         }
     }
 
@@ -107,8 +107,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsFork")
         let actual = try await client.gists.fork(
-                    gistId: "gist-1"
-                )
+            gistId: "gist-1"
+        )
         try example.expect(actual)
     }
 
@@ -116,9 +116,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsFork", "403")
         await example.expectError(403) {
-        try await client.gists.fork(
-                    gistId: "gist-1"
-                )
+            try await client.gists.fork(
+                gistId: "gist-1"
+            )
         }
     }
 
@@ -126,8 +126,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsGet")
         let actual = try await client.gists.get(
-                    gistId: "gist-1"
-                )
+            gistId: "gist-1"
+        )
         try example.expect(actual)
     }
 
@@ -135,9 +135,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsGet", "403")
         await example.expectError(403) {
-        try await client.gists.get(
-                    gistId: "gist-1"
-                )
+            try await client.gists.get(
+                gistId: "gist-1"
+            )
         }
     }
 
@@ -145,9 +145,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsGetComment")
         let actual = try await client.gists.getComment(
-                    gistId: "gist-1",
-                    commentId: 1
-                )
+            gistId: "gist-1",
+            commentId: 1
+        )
         try example.expect(actual)
     }
 
@@ -155,10 +155,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsGetComment", "403")
         await example.expectError(403) {
-        try await client.gists.getComment(
-                    gistId: "gist-1",
-                    commentId: 1
-                )
+            try await client.gists.getComment(
+                gistId: "gist-1",
+                commentId: 1
+            )
         }
     }
 
@@ -166,9 +166,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsGetRevision")
         let actual = try await client.gists.getRevision(
-                    gistId: "gist-1",
-                    sha: "sha"
-                )
+            gistId: "gist-1",
+            sha: "sha"
+        )
         try example.expect(actual)
     }
 
@@ -176,10 +176,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsGetRevision", "403")
         await example.expectError(403) {
-        try await client.gists.getRevision(
-                    gistId: "gist-1",
-                    sha: "sha"
-                )
+            try await client.gists.getRevision(
+                gistId: "gist-1",
+                sha: "sha"
+            )
         }
     }
 
@@ -187,10 +187,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsList")
         let actual = try await client.gists.list(
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            since: example.argument("since"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -198,11 +198,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsList", "403")
         await example.expectError(403) {
-        try await client.gists.list(
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.gists.list(
+                since: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -210,10 +210,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsListComments")
         let actual = try await client.gists.listComments(
-                    gistId: "gist-1",
-                    perPage: 30,
-                    page: 1
-                )
+            gistId: "gist-1",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -221,11 +221,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsListComments", "403")
         await example.expectError(403) {
-        try await client.gists.listComments(
-                    gistId: "gist-1",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.gists.listComments(
+                gistId: "gist-1",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -233,10 +233,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsListCommits")
         let actual = try await client.gists.listCommits(
-                    gistId: "gist-1",
-                    perPage: 30,
-                    page: 1
-                )
+            gistId: "gist-1",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -244,11 +244,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsListCommits", "403")
         await example.expectError(403) {
-        try await client.gists.listCommits(
-                    gistId: "gist-1",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.gists.listCommits(
+                gistId: "gist-1",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -256,10 +256,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsListForks")
         let actual = try await client.gists.listForks(
-                    gistId: "gist-1",
-                    perPage: 30,
-                    page: 1
-                )
+            gistId: "gist-1",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -267,11 +267,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsListForks", "403")
         await example.expectError(403) {
-        try await client.gists.listForks(
-                    gistId: "gist-1",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.gists.listForks(
+                gistId: "gist-1",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -279,11 +279,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsListForUser")
         let actual = try await client.gists.listForUser(
-                    username: "Example Name",
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            since: example.argument("since"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -291,12 +291,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("gistsListForUser", "422")
         await example.expectError(422) {
-        try await client.gists.listForUser(
-                    username: "Example Name",
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.gists.listForUser(
+                username: "Example Name",
+                since: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -304,10 +304,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsListPublic")
         let actual = try await client.gists.listPublic(
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            since: example.argument("since"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -315,11 +315,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsListPublic", "403")
         await example.expectError(403) {
-        try await client.gists.listPublic(
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.gists.listPublic(
+                since: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -327,10 +327,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsListStarred")
         let actual = try await client.gists.listStarred(
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            since: example.argument("since"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -338,45 +338,45 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("gistsListStarred", "401")
         await example.expectError(401) {
-        try await client.gists.listStarred(
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.gists.listStarred(
+                since: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
     func testGistsStar() async throws {
         let client = try mockClient()
         _ = try await client.gists.star(
-                    gistId: "gist-1"
-                )
+            gistId: "gist-1"
+        )
     }
 
     func testGistsStar403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsStar", "403")
         await example.expectError(403) {
-        try await client.gists.star(
-                    gistId: "gist-1"
-                )
+            try await client.gists.star(
+                gistId: "gist-1"
+            )
         }
     }
 
     func testGistsUnstar() async throws {
         let client = try mockClient()
         _ = try await client.gists.unstar(
-                    gistId: "gist-1"
-                )
+            gistId: "gist-1"
+        )
     }
 
     func testGistsUnstar403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gistsUnstar", "403")
         await example.expectError(403) {
-        try await client.gists.unstar(
-                    gistId: "gist-1"
-                )
+            try await client.gists.unstar(
+                gistId: "gist-1"
+            )
         }
     }
 
@@ -384,10 +384,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsUpdate")
         let actual = try await client.gists.update(
-                    gistId: "gist-1",
-                    description: "An updated gist description",
-                    files: example.argument("files")
-                )
+            gistId: "gist-1",
+            description: "An updated gist description",
+            files: example.argument("files")
+        )
         try example.expect(actual)
     }
 
@@ -395,11 +395,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("gistsUpdate", "404")
         await example.expectError(404) {
-        try await client.gists.update(
-                    gistId: "gist-1",
-                    description: "An updated gist description",
-                    files: example.argument("files")
-                )
+            try await client.gists.update(
+                gistId: "gist-1",
+                description: "An updated gist description",
+                files: example.argument("files")
+            )
         }
     }
 
@@ -407,10 +407,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gistsUpdateComment")
         let actual = try await client.gists.updateComment(
-                    gistId: "gist-1",
-                    commentId: 1,
-                    body: "This is an update to a comment in a gist"
-                )
+            gistId: "gist-1",
+            commentId: 1,
+            body: "This is an update to a comment in a gist"
+        )
         try example.expect(actual)
     }
 
@@ -418,11 +418,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("gistsUpdateComment", "404")
         await example.expectError(404) {
-        try await client.gists.updateComment(
-                    gistId: "gist-1",
-                    commentId: 1,
-                    body: "This is an update to a comment in a gist"
-                )
+            try await client.gists.updateComment(
+                gistId: "gist-1",
+                commentId: 1,
+                body: "This is an update to a comment in a gist"
+            )
         }
     }
 }

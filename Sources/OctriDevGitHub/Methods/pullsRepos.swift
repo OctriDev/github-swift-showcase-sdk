@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
     /// request, and use `page` and `per_page` to paginate the results.
     ///
@@ -24,7 +24,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullRequestStacksList(
+    static func pullRequestStacksList(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,8 @@ extension PullsMethods {
             decoder: .json,
             operationId: "pullRequestStacksList",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

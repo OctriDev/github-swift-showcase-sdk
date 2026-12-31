@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
     /// following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
     /// is not a GitHub member, the `login` field in the return hash will be `null`. > [!NOTE] > You can also specify a
@@ -20,7 +20,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListPendingInvitationsInOrg(
+    static func teamsListPendingInvitationsInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -35,13 +35,14 @@ extension TeamsMethods {
                 sdkPathParameter("org", org),
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
-                "/invitations"
+                "/invitations",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListPendingInvitationsInOrg", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListPendingInvitationsInOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -59,7 +60,7 @@ extension TeamsMethods {
     ///     "Using pagination in the REST API."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsListPendingInvitationsLegacy(
+    static func teamsListPendingInvitationsLegacy(
         config: ClientConfig,
         teamId: Int,
         perPage: Int? = nil,
@@ -73,7 +74,8 @@ extension TeamsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListPendingInvitationsLegacy", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListPendingInvitationsLegacy", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesListForOrg")
         let actual = try await client.issues.listForOrg(
-                    options: IssuesMethods.IssuesListForOrgOptions(
-                        org: "org",
-                        filter: example.argument("filter"),
-                        state: example.argument("state"),
-                        labels: "labels",
-                        type: "type",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        since: example.argument("since"),
-                        perPage: 30,
-                        page: 1
-                    )
-                )
+            options: IssuesMethods.IssuesListForOrgOptions(
+                org: "org",
+                filter: example.argument("filter"),
+                state: example.argument("state"),
+                labels: "labels",
+                type: "type",
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                since: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("issuesListForOrg", "404")
         await example.expectError(404) {
-        try await client.issues.listForOrg(
-                    options: IssuesMethods.IssuesListForOrgOptions(
-                        org: "org",
-                        filter: example.argument("filter"),
-                        state: example.argument("state"),
-                        labels: "labels",
-                        type: "type",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        since: example.argument("since"),
-                        perPage: 30,
-                        page: 1
-                    )
+            try await client.issues.listForOrg(
+                options: IssuesMethods.IssuesListForOrgOptions(
+                    org: "org",
+                    filter: example.argument("filter"),
+                    state: example.argument("state"),
+                    labels: "labels",
+                    type: "type",
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    since: example.argument("since"),
+                    perPage: 30,
+                    page: 1
                 )
+            )
         }
     }
 }

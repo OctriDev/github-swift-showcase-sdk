@@ -41,14 +41,14 @@ public struct RuleSuitePullRequestPullRequest: Codable {
     }
 }
 
-extension RuleSuitePullRequestPullRequest {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuitePullRequestPullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.number = try container.sdkDecodeIfPresent(.number)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.reviews = try container.sdkDecodeIfPresent(.reviews)
-        self.proofOfPresence = try container.sdkDecodeIfPresent(.proofOfPresence)
+        id = try container.sdkDecodeIfPresent(.id)
+        number = try container.sdkDecodeIfPresent(.number)
+        user = try container.sdkDecodeIfPresent(.user)
+        reviews = try container.sdkDecodeIfPresent(.reviews)
+        proofOfPresence = try container.sdkDecodeIfPresent(.proofOfPresence)
     }
 }
 
@@ -104,17 +104,17 @@ public struct RuleSuitePullRequestPullRequestProofOfPresence: Codable {
     }
 }
 
-extension RuleSuitePullRequestPullRequestProofOfPresence {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuitePullRequestPullRequestProofOfPresence {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.baseSha = try container.sdkDecodeIfPresent(.baseSha)
-        self.headSha = try container.sdkDecodeIfPresent(.headSha)
-        self.requiredLevel = try container.sdkDecodeIfPresent(.requiredLevel)
-        self.verifiedLevel = try container.sdkDecodeIfPresent(.verifiedLevel)
-        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
-        self.verifier = try container.sdkDecodeIfPresent(.verifier)
+        state = try container.sdkDecodeIfPresent(.state)
+        code = try container.sdkDecodeIfPresent(.code)
+        baseSha = try container.sdkDecodeIfPresent(.baseSha)
+        headSha = try container.sdkDecodeIfPresent(.headSha)
+        requiredLevel = try container.sdkDecodeIfPresent(.requiredLevel)
+        verifiedLevel = try container.sdkDecodeIfPresent(.verifiedLevel)
+        verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+        verifier = try container.sdkDecodeIfPresent(.verifier)
     }
 }
 
@@ -140,12 +140,12 @@ public struct RuleSuitePullRequestPullRequestUser: Codable {
     }
 }
 
-extension RuleSuitePullRequestPullRequestUser {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuitePullRequestPullRequestUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        login = try container.sdkDecodeIfPresent(.login)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 

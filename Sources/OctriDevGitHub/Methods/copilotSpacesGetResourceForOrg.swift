@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Gets a specific resource attached to a Copilot Space owned by an organization. The authenticated user must have
     /// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
     /// `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
@@ -18,7 +18,7 @@ extension CopilotSpacesMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
     ///   - spaceResourceId: The unique identifier of the resource.
-    public static func copilotSpacesGetResourceForOrg(
+    static func copilotSpacesGetResourceForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -33,7 +33,7 @@ extension CopilotSpacesMethods {
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
                 "/resources/",
-                sdkPathParameter("space_resource_id", spaceResourceId)
+                sdkPathParameter("space_resource_id", spaceResourceId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -55,7 +55,7 @@ extension CopilotSpacesMethods {
     ///   - spaceNumber: The unique identifier of the Copilot Space.
     ///   - spaceResourceId: The unique identifier of the resource.
     ///   - metadata: Updated resource-specific metadata.
-    public static func copilotSpacesUpdateResourceForOrg(
+    static func copilotSpacesUpdateResourceForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -73,7 +73,7 @@ extension CopilotSpacesMethods {
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
                 "/resources/",
-                sdkPathParameter("space_resource_id", spaceResourceId)
+                sdkPathParameter("space_resource_id", spaceResourceId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -91,6 +91,6 @@ struct CopilotSpacesUpdateResourceForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

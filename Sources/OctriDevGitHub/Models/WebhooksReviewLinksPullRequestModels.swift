@@ -19,10 +19,10 @@ public struct WebhooksReviewLinksPullRequest: Codable {
     }
 }
 
-extension WebhooksReviewLinksPullRequest {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksReviewLinksPullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -84,24 +84,24 @@ public struct WebhooksReviewCommentReactions: Codable {
         self.rocket = rocket
         self.totalCount = totalCount
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhooksReviewCommentReactions {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksReviewCommentReactions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.plus1 = try container.sdkDecodeRequired(.plus1)
-        self.minus1 = try container.sdkDecodeRequired(.minus1)
-        self.confused = try container.sdkDecodeRequired(.confused)
-        self.eyes = try container.sdkDecodeRequired(.eyes)
-        self.heart = try container.sdkDecodeRequired(.heart)
-        self.hooray = try container.sdkDecodeRequired(.hooray)
-        self.laugh = try container.sdkDecodeRequired(.laugh)
-        self.rocket = try container.sdkDecodeRequired(.rocket)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        plus1 = try container.sdkDecodeRequired(.plus1)
+        minus1 = try container.sdkDecodeRequired(.minus1)
+        confused = try container.sdkDecodeRequired(.confused)
+        eyes = try container.sdkDecodeRequired(.eyes)
+        heart = try container.sdkDecodeRequired(.heart)
+        hooray = try container.sdkDecodeRequired(.hooray)
+        laugh = try container.sdkDecodeRequired(.laugh)
+        rocket = try container.sdkDecodeRequired(.rocket)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -173,8 +173,8 @@ public struct WebhooksReview: Codable {
         self.submittedAt = submittedAt
         self.user = user
         self.updatedAt = updatedAt
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("pull_request_url", self.pullRequestUrl)
         if let value = self.submittedAt {
             try sdkValidateDateTime("submitted_at", sdkWireString(value))
         }
@@ -184,27 +184,27 @@ public struct WebhooksReview: Codable {
     }
 }
 
-extension WebhooksReview {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.commitId = try container.sdkDecodeRequired(.commitId)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.submittedAt = try container.sdkDecodeIfPresent(.submittedAt)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
-        if let value = self.submittedAt {
+        links = try container.sdkDecodeRequired(.links)
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        body = try container.sdkDecodeIfPresent(.body)
+        commitId = try container.sdkDecodeRequired(.commitId)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
+        state = try container.sdkDecodeRequired(.state)
+        submittedAt = try container.sdkDecodeIfPresent(.submittedAt)
+        user = try container.sdkDecodeIfPresent(.user)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("pull_request_url", pullRequestUrl)
+        if let value = submittedAt {
             try sdkValidateDateTime("submitted_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -224,10 +224,10 @@ public struct WebhooksReviewCommentLinksHtml: Codable {
     }
 }
 
-extension WebhooksReviewCommentLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksReviewCommentLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -245,10 +245,10 @@ public struct WebhooksReviewLinksHtml: Codable {
     }
 }
 
-extension WebhooksReviewLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksReviewLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -266,10 +266,10 @@ public struct WebhooksReviewCommentLinksSelf: Codable {
     }
 }
 
-extension WebhooksReviewCommentLinksSelf {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksReviewCommentLinksSelf {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -291,11 +291,11 @@ public struct WebhooksReviewLinks: Codable {
     }
 }
 
-extension WebhooksReviewLinks {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksReviewLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        html = try container.sdkDecodeRequired(.html)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
     }
 }
 

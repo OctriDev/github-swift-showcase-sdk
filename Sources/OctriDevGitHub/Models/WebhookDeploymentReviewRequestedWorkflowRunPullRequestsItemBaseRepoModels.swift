@@ -24,17 +24,17 @@ public struct WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemBaseRep
         self.id = id
         self.name = name
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemBaseRepo {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemBaseRepo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 

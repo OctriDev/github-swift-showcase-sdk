@@ -57,16 +57,16 @@ public struct WebhookDependabotAlertWithdrawn: Codable {
     }
 }
 
-extension WebhookDependabotAlertWithdrawn {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDependabotAlertWithdrawn {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.alert = try container.sdkDecodeRequired(.alert)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        action = try container.sdkDecodeRequired(.action)
+        alert = try container.sdkDecodeRequired(.alert)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
     }
 }
 

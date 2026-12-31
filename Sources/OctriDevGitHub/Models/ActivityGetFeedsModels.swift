@@ -23,11 +23,11 @@ public struct LinkWithType: Codable {
     }
 }
 
-extension LinkWithType {
-    public init(from decoder: Decoder) throws {
+public extension LinkWithType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
-        self.type = try container.sdkDecodeRequired(.type)
+        href = try container.sdkDecodeRequired(.href)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -108,20 +108,20 @@ public struct Feed: Codable, SdkResource {
     }
 }
 
-extension Feed {
-    public init(from decoder: Decoder) throws {
+public extension Feed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timelineUrl = try container.sdkDecodeRequired(.timelineUrl)
-        self.userUrl = try container.sdkDecodeRequired(.userUrl)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.currentUserPublicUrl = try container.sdkDecodeIfPresent(.currentUserPublicUrl)
-        self.currentUserUrl = try container.sdkDecodeIfPresent(.currentUserUrl)
-        self.currentUserActorUrl = try container.sdkDecodeIfPresent(.currentUserActorUrl)
-        self.currentUserOrganizationUrl = try container.sdkDecodeIfPresent(.currentUserOrganizationUrl)
-        self.currentUserOrganizationUrls = try container.sdkDecodeIfPresent(.currentUserOrganizationUrls)
-        self.securityAdvisoriesUrl = try container.sdkDecodeIfPresent(.securityAdvisoriesUrl)
-        self.repositoryDiscussionsUrl = try container.sdkDecodeIfPresent(.repositoryDiscussionsUrl)
-        self.repositoryDiscussionsCategoryUrl = try container.sdkDecodeIfPresent(.repositoryDiscussionsCategoryUrl)
+        timelineUrl = try container.sdkDecodeRequired(.timelineUrl)
+        userUrl = try container.sdkDecodeRequired(.userUrl)
+        links = try container.sdkDecodeRequired(.links)
+        currentUserPublicUrl = try container.sdkDecodeIfPresent(.currentUserPublicUrl)
+        currentUserUrl = try container.sdkDecodeIfPresent(.currentUserUrl)
+        currentUserActorUrl = try container.sdkDecodeIfPresent(.currentUserActorUrl)
+        currentUserOrganizationUrl = try container.sdkDecodeIfPresent(.currentUserOrganizationUrl)
+        currentUserOrganizationUrls = try container.sdkDecodeIfPresent(.currentUserOrganizationUrls)
+        securityAdvisoriesUrl = try container.sdkDecodeIfPresent(.securityAdvisoriesUrl)
+        repositoryDiscussionsUrl = try container.sdkDecodeIfPresent(.repositoryDiscussionsUrl)
+        repositoryDiscussionsCategoryUrl = try container.sdkDecodeIfPresent(.repositoryDiscussionsCategoryUrl)
     }
 }
 
@@ -186,18 +186,18 @@ public struct FeedLinks: Codable {
     }
 }
 
-extension FeedLinks {
-    public init(from decoder: Decoder) throws {
+public extension FeedLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timeline = try container.sdkDecodeRequired(.timeline)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.securityAdvisories = try container.sdkDecodeIfPresent(.securityAdvisories)
-        self.currentUser = try container.sdkDecodeIfPresent(.currentUser)
-        self.currentUserPublic = try container.sdkDecodeIfPresent(.currentUserPublic)
-        self.currentUserActor = try container.sdkDecodeIfPresent(.currentUserActor)
-        self.currentUserOrganization = try container.sdkDecodeIfPresent(.currentUserOrganization)
-        self.currentUserOrganizations = try container.sdkDecodeIfPresent(.currentUserOrganizations)
-        self.repositoryDiscussions = try container.sdkDecodeIfPresent(.repositoryDiscussions)
-        self.repositoryDiscussionsCategory = try container.sdkDecodeIfPresent(.repositoryDiscussionsCategory)
+        timeline = try container.sdkDecodeRequired(.timeline)
+        user = try container.sdkDecodeRequired(.user)
+        securityAdvisories = try container.sdkDecodeIfPresent(.securityAdvisories)
+        currentUser = try container.sdkDecodeIfPresent(.currentUser)
+        currentUserPublic = try container.sdkDecodeIfPresent(.currentUserPublic)
+        currentUserActor = try container.sdkDecodeIfPresent(.currentUserActor)
+        currentUserOrganization = try container.sdkDecodeIfPresent(.currentUserOrganization)
+        currentUserOrganizations = try container.sdkDecodeIfPresent(.currentUserOrganizations)
+        repositoryDiscussions = try container.sdkDecodeIfPresent(.repositoryDiscussions)
+        repositoryDiscussionsCategory = try container.sdkDecodeIfPresent(.repositoryDiscussionsCategory)
     }
 }

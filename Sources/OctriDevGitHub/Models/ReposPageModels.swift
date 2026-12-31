@@ -33,24 +33,24 @@ public struct PageDeployment: Codable, SdkResource {
         self.statusUrl = statusUrl
         self.pageUrl = pageUrl
         self.previewUrl = previewUrl
-            try sdkValidateUri("status_url", self.statusUrl)
-            try sdkValidateUri("page_url", self.pageUrl)
+        try sdkValidateUri("status_url", self.statusUrl)
+        try sdkValidateUri("page_url", self.pageUrl)
         if let value = self.previewUrl {
             try sdkValidateUri("preview_url", value)
         }
     }
 }
 
-extension PageDeployment {
-    public init(from decoder: Decoder) throws {
+public extension PageDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.statusUrl = try container.sdkDecodeRequired(.statusUrl)
-        self.pageUrl = try container.sdkDecodeRequired(.pageUrl)
-        self.previewUrl = try container.sdkDecodeIfPresent(.previewUrl)
-            try sdkValidateUri("status_url", self.statusUrl)
-            try sdkValidateUri("page_url", self.pageUrl)
-        if let value = self.previewUrl {
+        id = try container.sdkDecodeRequired(.id)
+        statusUrl = try container.sdkDecodeRequired(.statusUrl)
+        pageUrl = try container.sdkDecodeRequired(.pageUrl)
+        previewUrl = try container.sdkDecodeIfPresent(.previewUrl)
+        try sdkValidateUri("status_url", statusUrl)
+        try sdkValidateUri("page_url", pageUrl)
+        if let value = previewUrl {
             try sdkValidateUri("preview_url", value)
         }
     }
@@ -62,7 +62,6 @@ public indirect enum PageDeploymentId {
 }
 
 extension PageDeploymentId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -160,7 +159,7 @@ public struct Page: Codable, SdkResource {
         status: PageStatus?,
         cname: String?,
         custom404: Bool,
-        `public`: Bool,
+        public: Bool,
         protectedDomainState: PageProtectedDomainState? = nil,
         pendingDomainUnverifiedAt: Date? = nil,
         htmlUrl: String? = nil,
@@ -173,7 +172,7 @@ public struct Page: Codable, SdkResource {
         self.status = status
         self.cname = cname
         self.custom404 = custom404
-        self.`public` = `public`
+        self.public = `public`
         self.protectedDomainState = protectedDomainState
         self.pendingDomainUnverifiedAt = pendingDomainUnverifiedAt
         self.htmlUrl = htmlUrl
@@ -181,7 +180,7 @@ public struct Page: Codable, SdkResource {
         self.source = source
         self.httpsCertificate = httpsCertificate
         self.httpsEnforced = httpsEnforced
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.pendingDomainUnverifiedAt {
             try sdkValidateDateTime("pending_domain_unverified_at", sdkWireString(value))
         }
@@ -191,26 +190,26 @@ public struct Page: Codable, SdkResource {
     }
 }
 
-extension Page {
-    public init(from decoder: Decoder) throws {
+public extension Page {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.cname = try container.sdkDecodeIfPresent(.cname)
-        self.custom404 = try container.sdkDecodeRequired(.custom404)
-        self.`public` = try container.sdkDecodeRequired(.`public`)
-        self.protectedDomainState = try container.sdkDecodeIfPresent(.protectedDomainState)
-        self.pendingDomainUnverifiedAt = try container.sdkDecodeIfPresent(.pendingDomainUnverifiedAt)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.buildType = try container.sdkDecodeIfPresent(.buildType)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.httpsCertificate = try container.sdkDecodeIfPresent(.httpsCertificate)
-        self.httpsEnforced = try container.sdkDecodeIfPresent(.httpsEnforced)
-            try sdkValidateUri("url", self.url)
-        if let value = self.pendingDomainUnverifiedAt {
+        url = try container.sdkDecodeRequired(.url)
+        status = try container.sdkDecodeIfPresent(.status)
+        cname = try container.sdkDecodeIfPresent(.cname)
+        custom404 = try container.sdkDecodeRequired(.custom404)
+        self.public = try container.sdkDecodeRequired(.public)
+        protectedDomainState = try container.sdkDecodeIfPresent(.protectedDomainState)
+        pendingDomainUnverifiedAt = try container.sdkDecodeIfPresent(.pendingDomainUnverifiedAt)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        buildType = try container.sdkDecodeIfPresent(.buildType)
+        source = try container.sdkDecodeIfPresent(.source)
+        httpsCertificate = try container.sdkDecodeIfPresent(.httpsCertificate)
+        httpsEnforced = try container.sdkDecodeIfPresent(.httpsEnforced)
+        try sdkValidateUri("url", url)
+        if let value = pendingDomainUnverifiedAt {
             try sdkValidateDateTime("pending_domain_unverified_at", sdkWireString(value))
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -234,16 +233,16 @@ public struct PageBuildStatus: Codable, SdkResource {
     public init(url: String, status: String) throws {
         self.url = url
         self.status = status
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension PageBuildStatus {
-    public init(from decoder: Decoder) throws {
+public extension PageBuildStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.status = try container.sdkDecodeRequired(.status)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        status = try container.sdkDecodeRequired(.status)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -261,10 +260,10 @@ public struct PageBuildError: Codable {
     }
 }
 
-extension PageBuildError {
-    public init(from decoder: Decoder) throws {
+public extension PageBuildError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -317,26 +316,26 @@ public struct PageBuild: Codable, SdkResource {
         self.duration = duration
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension PageBuild {
-    public init(from decoder: Decoder) throws {
+public extension PageBuild {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.status = try container.sdkDecodeRequired(.status)
+        url = try container.sdkDecodeRequired(.url)
+        status = try container.sdkDecodeRequired(.status)
         self.error = try container.sdkDecodeRequired(.error)
-        self.pusher = try container.sdkDecodeIfPresent(.pusher)
-        self.commit = try container.sdkDecodeRequired(.commit)
-        self.duration = try container.sdkDecodeRequired(.duration)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        pusher = try container.sdkDecodeIfPresent(.pusher)
+        commit = try container.sdkDecodeRequired(.commit)
+        duration = try container.sdkDecodeRequired(.duration)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

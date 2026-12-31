@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningUploadSarif")
         let actual = try await client.codeScanning.uploadSarif(
-                    options: CodeScanningMethods.CodeScanningUploadSarifOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        commitSha: example.argument("commitSha"),
-                        ref: example.argument("ref"),
-                        sarif: example.argument("sarif"),
-                        checkoutUri: example.argument("checkoutUri"),
-                        startedAt: example.argument("checkoutUri"),
-                        toolName: example.argument("checkoutUri"),
-                        validate: example.argument("checkoutUri")
-                    )
-                )
+            options: CodeScanningMethods.CodeScanningUploadSarifOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                commitSha: example.argument("commitSha"),
+                ref: example.argument("ref"),
+                sarif: example.argument("sarif"),
+                checkoutUri: example.argument("checkoutUri"),
+                startedAt: example.argument("checkoutUri"),
+                toolName: example.argument("checkoutUri"),
+                validate: example.argument("checkoutUri")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningUploadSarif", "403")
         await example.expectError(403) {
-        try await client.codeScanning.uploadSarif(
-                    options: CodeScanningMethods.CodeScanningUploadSarifOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        commitSha: example.argument("commitSha"),
-                        ref: example.argument("ref"),
-                        sarif: example.argument("sarif"),
-                        checkoutUri: example.argument("checkoutUri"),
-                        startedAt: example.argument("checkoutUri"),
-                        toolName: example.argument("checkoutUri"),
-                        validate: example.argument("checkoutUri")
-                    )
+            try await client.codeScanning.uploadSarif(
+                options: CodeScanningMethods.CodeScanningUploadSarifOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    commitSha: example.argument("commitSha"),
+                    ref: example.argument("ref"),
+                    sarif: example.argument("sarif"),
+                    checkoutUri: example.argument("checkoutUri"),
+                    startedAt: example.argument("checkoutUri"),
+                    toolName: example.argument("checkoutUri"),
+                    validate: example.argument("checkoutUri")
                 )
+            )
         }
     }
 }

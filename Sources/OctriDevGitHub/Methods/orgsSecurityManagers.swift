@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+public extension OrgsMethods {
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1,
+    /// 2026.
     /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func orgsListSecurityManagerTeams(
+    static func orgsListSecurityManagerTeams(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +32,8 @@ extension OrgsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1,
+    /// 2026.
     /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Parameters:
@@ -39,7 +41,7 @@ extension OrgsMethods {
     ///   - teamSlug: The slug of the team name.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func orgsAddSecurityManagerTeam(
+    static func orgsAddSecurityManagerTeam(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -51,7 +53,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/security-managers/teams/",
-                sdkPathParameter("team_slug", teamSlug)
+                sdkPathParameter("team_slug", teamSlug),
             ].joined(),
             config: config,
             decoder: .empty,

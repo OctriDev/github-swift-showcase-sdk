@@ -19,10 +19,10 @@ public struct PullRequestReviewCommentEventCommentLinksSelf: Codable {
     }
 }
 
-extension PullRequestReviewCommentEventCommentLinksSelf {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewCommentEventCommentLinksSelf {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -40,10 +40,10 @@ public struct PullRequestReviewCommentEventCommentLinksPullRequest: Codable {
     }
 }
 
-extension PullRequestReviewCommentEventCommentLinksPullRequest {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewCommentEventCommentLinksPullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -84,7 +84,7 @@ public struct Event: Codable, SdkResource {
         actor: Actor,
         repo: EventRepo,
         payload: EventPayload,
-        `public`: Bool,
+        public: Bool,
         createdAt: Date?,
         org: Actor? = nil
     ) throws {
@@ -93,7 +93,7 @@ public struct Event: Codable, SdkResource {
         self.actor = actor
         self.repo = repo
         self.payload = payload
-        self.`public` = `public`
+        self.public = `public`
         self.createdAt = createdAt
         self.org = org
         if let value = self.createdAt {
@@ -102,18 +102,18 @@ public struct Event: Codable, SdkResource {
     }
 }
 
-extension Event {
-    public init(from decoder: Decoder) throws {
+public extension Event {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.payload = try container.sdkDecodeRequired(.payload)
-        self.`public` = try container.sdkDecodeRequired(.`public`)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.org = try container.sdkDecodeIfPresent(.org)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        actor = try container.sdkDecodeRequired(.actor)
+        repo = try container.sdkDecodeRequired(.repo)
+        payload = try container.sdkDecodeRequired(.payload)
+        self.public = try container.sdkDecodeRequired(.public)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        org = try container.sdkDecodeIfPresent(.org)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -241,59 +241,59 @@ public struct PullRequestReviewCommentEventCommentUser: Codable {
     }
 }
 
-extension PullRequestReviewCommentEventCommentUser {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewCommentEventCommentUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        login = try container.sdkDecodeIfPresent(.login)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension PullRequestReviewCommentEventCommentUser {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -313,10 +313,10 @@ public struct PullRequestReviewEventReviewLinksHtml: Codable {
     }
 }
 
-extension PullRequestReviewEventReviewLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewEventReviewLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -338,7 +338,7 @@ public struct PullRequestReviewCommentEventCommentLinks: Codable {
     public init(
         html: PullRequestReviewCommentEventCommentLinksHtml,
         pullRequest: PullRequestReviewCommentEventCommentLinksPullRequest,
-        `self` selfValue: PullRequestReviewCommentEventCommentLinksSelf
+        self selfValue: PullRequestReviewCommentEventCommentLinksSelf
     ) {
         self.html = html
         self.pullRequest = pullRequest
@@ -346,11 +346,11 @@ public struct PullRequestReviewCommentEventCommentLinks: Codable {
     }
 }
 
-extension PullRequestReviewCommentEventCommentLinks {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewCommentEventCommentLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        html = try container.sdkDecodeRequired(.html)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
         self.`self` = try container.sdkDecodeRequired(.`self`)
     }
 }
@@ -413,24 +413,24 @@ public struct DiscussionCategory: Codable {
         self.slug = slug
         self.updatedAt = updatedAt
         self.nodeId = nodeId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension DiscussionCategory {
-    public init(from decoder: Decoder) throws {
+public extension DiscussionCategory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.emoji = try container.sdkDecodeRequired(.emoji)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.isAnswerable = try container.sdkDecodeRequired(.isAnswerable)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeRequired(.description)
+        emoji = try container.sdkDecodeRequired(.emoji)
+        id = try container.sdkDecodeRequired(.id)
+        isAnswerable = try container.sdkDecodeRequired(.isAnswerable)
+        name = try container.sdkDecodeRequired(.name)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        slug = try container.sdkDecodeRequired(.slug)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -449,16 +449,16 @@ public struct StarredRepository: Codable {
     public init(starredAt: Date, repo: Repository) throws {
         self.starredAt = starredAt
         self.repo = repo
-            try sdkValidateDateTime("starred_at", sdkWireString(self.starredAt))
+        try sdkValidateDateTime("starred_at", sdkWireString(self.starredAt))
     }
 }
 
-extension StarredRepository {
-    public init(from decoder: Decoder) throws {
+public extension StarredRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.starredAt = try container.sdkDecodeRequired(.starredAt)
-        self.repo = try container.sdkDecodeRequired(.repo)
-            try sdkValidateDateTime("starred_at", sdkWireString(self.starredAt))
+        starredAt = try container.sdkDecodeRequired(.starredAt)
+        repo = try container.sdkDecodeRequired(.repo)
+        try sdkValidateDateTime("starred_at", sdkWireString(starredAt))
     }
 }
 
@@ -483,11 +483,11 @@ public struct PullRequestReviewEventReviewLinks: Codable {
     }
 }
 
-extension PullRequestReviewEventReviewLinks {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewEventReviewLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        html = try container.sdkDecodeRequired(.html)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
     }
 }
 
@@ -549,23 +549,23 @@ public struct DiscussionReactions: Codable {
         self.rocket = rocket
         self.totalCount = totalCount
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension DiscussionReactions {
-    public init(from decoder: Decoder) throws {
+public extension DiscussionReactions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.plus1 = try container.sdkDecodeRequired(.plus1)
-        self.minus1 = try container.sdkDecodeRequired(.minus1)
-        self.confused = try container.sdkDecodeRequired(.confused)
-        self.eyes = try container.sdkDecodeRequired(.eyes)
-        self.heart = try container.sdkDecodeRequired(.heart)
-        self.hooray = try container.sdkDecodeRequired(.hooray)
-        self.laugh = try container.sdkDecodeRequired(.laugh)
-        self.rocket = try container.sdkDecodeRequired(.rocket)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        plus1 = try container.sdkDecodeRequired(.plus1)
+        minus1 = try container.sdkDecodeRequired(.minus1)
+        confused = try container.sdkDecodeRequired(.confused)
+        eyes = try container.sdkDecodeRequired(.eyes)
+        heart = try container.sdkDecodeRequired(.heart)
+        hooray = try container.sdkDecodeRequired(.hooray)
+        laugh = try container.sdkDecodeRequired(.laugh)
+        rocket = try container.sdkDecodeRequired(.rocket)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }

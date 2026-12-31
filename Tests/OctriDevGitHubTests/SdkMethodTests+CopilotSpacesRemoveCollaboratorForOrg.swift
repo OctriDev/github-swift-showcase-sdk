@@ -10,23 +10,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSpacesRemoveCollaboratorForOrg")
         _ = try await client.copilotSpaces.removeCollaboratorForOrg(
-                    org: "org",
-                    spaceNumber: 1,
-                    actorType: example.argument("actorType"),
-                    actorIdentifier: "actor_identifier"
-                )
+            org: "org",
+            spaceNumber: 1,
+            actorType: example.argument("actorType"),
+            actorIdentifier: "actor_identifier"
+        )
     }
 
     func testCopilotSpacesRemoveCollaboratorForOrg403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotSpacesRemoveCollaboratorForOrg", "403")
         await example.expectError(403) {
-        try await client.copilotSpaces.removeCollaboratorForOrg(
-                    org: "org",
-                    spaceNumber: 1,
-                    actorType: example.argument("actorType"),
-                    actorIdentifier: "actor_identifier"
-                )
+            try await client.copilotSpaces.removeCollaboratorForOrg(
+                org: "org",
+                spaceNumber: 1,
+                actorType: example.argument("actorType"),
+                actorIdentifier: "actor_identifier"
+            )
         }
     }
 }

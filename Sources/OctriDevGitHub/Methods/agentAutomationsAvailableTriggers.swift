@@ -7,26 +7,26 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentAutomationsMethods {
+public extension AgentAutomationsMethods {
     /// Returns the triggers available to the authenticated caller, including machine-readable schemas for their
     /// configurable fields. **Fine-grained access tokens for "List available automation triggers"** This endpoint works
     /// with the following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access
     /// tokens This endpoint does not require repository permissions. GitHub App installation access tokens are not
     /// supported for this endpoint.
-    public static func agentAutomationsListAvailableAutomationTriggers(
+    static func agentAutomationsListAvailableAutomationTriggers(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AgentAutomationsListAvailableAutomationTriggersResponseItem] {
         let responseEnvelope: SdkResponse<[AgentAutomationsListAvailableAutomationTriggersResponseItem]> =
             try await sdkRequest(
-            "GET",
-            "/agents/automations/available-triggers",
-            config: config,
-            decoder: .json,
-            operationId: "agentAutomationsListAvailableAutomationTriggers",
-            options: requestOptions,
-            errors: ["401": AgentAutomationsListAvailableAutomationTriggersUnauthorizedError.self]
-        )
+                "GET",
+                "/agents/automations/available-triggers",
+                config: config,
+                decoder: .json,
+                operationId: "agentAutomationsListAvailableAutomationTriggers",
+                options: requestOptions,
+                errors: ["401": AgentAutomationsListAvailableAutomationTriggersUnauthorizedError.self]
+            )
         return responseEnvelope.data
     }
 }

@@ -10,34 +10,34 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("privateRegistriesCreateOrgPrivateRegistry")
         let actual = try await client.privateRegistries.createOrgPrivateRegistry(
-                    options: PrivateRegistriesMethods.PrivateRegistriesCreateOrgPrivateRegistryOptions(
-                        org: "org",
-                        registryType: example.argument("registryType"),
-                        url: "https://maven.pkg.github.com/organization/",
-                        visibility: example.argument("visibility"),
-                        username: "monalisa",
-                        replacesBase: true,
-                        encryptedValue: "c2VjcmV0",
-                        keyId: "012345678912345678",
-                        selectedRepositoryIds: example.argument("selectedRepositoryIds"),
-                        authType: example.argument("selectedRepositoryIds"),
-                        tenantId: example.argument("selectedRepositoryIds"),
-                        clientId: example.argument("selectedRepositoryIds"),
-                        awsRegion: example.argument("selectedRepositoryIds"),
-                        accountId: example.argument("selectedRepositoryIds"),
-                        roleName: example.argument("selectedRepositoryIds"),
-                        domain: example.argument("selectedRepositoryIds"),
-                        domainOwner: example.argument("selectedRepositoryIds"),
-                        jfrogOidcProviderName: example.argument("selectedRepositoryIds"),
-                        audience: example.argument("selectedRepositoryIds"),
-                        identityMappingName: example.argument("selectedRepositoryIds"),
-                        namespace: example.argument("selectedRepositoryIds"),
-                        serviceSlug: example.argument("selectedRepositoryIds"),
-                        apiHost: example.argument("selectedRepositoryIds"),
-                        workloadIdentityProvider: example.argument("selectedRepositoryIds"),
-                        serviceAccount: example.argument("selectedRepositoryIds")
-                    )
-                )
+            options: PrivateRegistriesMethods.PrivateRegistriesCreateOrgPrivateRegistryOptions(
+                org: "org",
+                registryType: example.argument("registryType"),
+                url: "https://maven.pkg.github.com/organization/",
+                visibility: example.argument("visibility"),
+                username: "monalisa",
+                replacesBase: true,
+                encryptedValue: "c2VjcmV0",
+                keyId: "012345678912345678",
+                selectedRepositoryIds: example.argument("selectedRepositoryIds"),
+                authType: example.argument("selectedRepositoryIds"),
+                tenantId: example.argument("selectedRepositoryIds"),
+                clientId: example.argument("selectedRepositoryIds"),
+                awsRegion: example.argument("selectedRepositoryIds"),
+                accountId: example.argument("selectedRepositoryIds"),
+                roleName: example.argument("selectedRepositoryIds"),
+                domain: example.argument("selectedRepositoryIds"),
+                domainOwner: example.argument("selectedRepositoryIds"),
+                jfrogOidcProviderName: example.argument("selectedRepositoryIds"),
+                audience: example.argument("selectedRepositoryIds"),
+                identityMappingName: example.argument("selectedRepositoryIds"),
+                namespace: example.argument("selectedRepositoryIds"),
+                serviceSlug: example.argument("selectedRepositoryIds"),
+                apiHost: example.argument("selectedRepositoryIds"),
+                workloadIdentityProvider: example.argument("selectedRepositoryIds"),
+                serviceAccount: example.argument("selectedRepositoryIds")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -45,54 +45,54 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("privateRegistriesCreateOrgPrivateRegistry", "404")
         await example.expectError(404) {
-        try await client.privateRegistries.createOrgPrivateRegistry(
-                    options: PrivateRegistriesMethods.PrivateRegistriesCreateOrgPrivateRegistryOptions(
-                        org: "org",
-                        registryType: example.argument("registryType"),
-                        url: "https://maven.pkg.github.com/organization/",
-                        visibility: example.argument("visibility"),
-                        username: "monalisa",
-                        replacesBase: true,
-                        encryptedValue: "c2VjcmV0",
-                        keyId: "012345678912345678",
-                        selectedRepositoryIds: example.argument("selectedRepositoryIds"),
-                        authType: example.argument("selectedRepositoryIds"),
-                        tenantId: example.argument("selectedRepositoryIds"),
-                        clientId: example.argument("selectedRepositoryIds"),
-                        awsRegion: example.argument("selectedRepositoryIds"),
-                        accountId: example.argument("selectedRepositoryIds"),
-                        roleName: example.argument("selectedRepositoryIds"),
-                        domain: example.argument("selectedRepositoryIds"),
-                        domainOwner: example.argument("selectedRepositoryIds"),
-                        jfrogOidcProviderName: example.argument("selectedRepositoryIds"),
-                        audience: example.argument("selectedRepositoryIds"),
-                        identityMappingName: example.argument("selectedRepositoryIds"),
-                        namespace: example.argument("selectedRepositoryIds"),
-                        serviceSlug: example.argument("selectedRepositoryIds"),
-                        apiHost: example.argument("selectedRepositoryIds"),
-                        workloadIdentityProvider: example.argument("selectedRepositoryIds"),
-                        serviceAccount: example.argument("selectedRepositoryIds")
-                    )
+            try await client.privateRegistries.createOrgPrivateRegistry(
+                options: PrivateRegistriesMethods.PrivateRegistriesCreateOrgPrivateRegistryOptions(
+                    org: "org",
+                    registryType: example.argument("registryType"),
+                    url: "https://maven.pkg.github.com/organization/",
+                    visibility: example.argument("visibility"),
+                    username: "monalisa",
+                    replacesBase: true,
+                    encryptedValue: "c2VjcmV0",
+                    keyId: "012345678912345678",
+                    selectedRepositoryIds: example.argument("selectedRepositoryIds"),
+                    authType: example.argument("selectedRepositoryIds"),
+                    tenantId: example.argument("selectedRepositoryIds"),
+                    clientId: example.argument("selectedRepositoryIds"),
+                    awsRegion: example.argument("selectedRepositoryIds"),
+                    accountId: example.argument("selectedRepositoryIds"),
+                    roleName: example.argument("selectedRepositoryIds"),
+                    domain: example.argument("selectedRepositoryIds"),
+                    domainOwner: example.argument("selectedRepositoryIds"),
+                    jfrogOidcProviderName: example.argument("selectedRepositoryIds"),
+                    audience: example.argument("selectedRepositoryIds"),
+                    identityMappingName: example.argument("selectedRepositoryIds"),
+                    namespace: example.argument("selectedRepositoryIds"),
+                    serviceSlug: example.argument("selectedRepositoryIds"),
+                    apiHost: example.argument("selectedRepositoryIds"),
+                    workloadIdentityProvider: example.argument("selectedRepositoryIds"),
+                    serviceAccount: example.argument("selectedRepositoryIds")
                 )
+            )
         }
     }
 
     func testPrivateRegistriesDeleteOrgPrivateRegistry() async throws {
         let client = try mockClient()
         _ = try await client.privateRegistries.deleteOrgPrivateRegistry(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            org: "org",
+            secretName: "Example Name"
+        )
     }
 
     func testPrivateRegistriesDeleteOrgPrivateRegistry400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("privateRegistriesDeleteOrgPrivateRegistry", "400")
         await example.expectError(400) {
-        try await client.privateRegistries.deleteOrgPrivateRegistry(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            try await client.privateRegistries.deleteOrgPrivateRegistry(
+                org: "org",
+                secretName: "Example Name"
+            )
         }
     }
 
@@ -100,9 +100,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("privateRegistriesGetOrgPrivateRegistry")
         let actual = try await client.privateRegistries.getOrgPrivateRegistry(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            org: "org",
+            secretName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -110,10 +110,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("privateRegistriesGetOrgPrivateRegistry", "404")
         await example.expectError(404) {
-        try await client.privateRegistries.getOrgPrivateRegistry(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            try await client.privateRegistries.getOrgPrivateRegistry(
+                org: "org",
+                secretName: "Example Name"
+            )
         }
     }
 
@@ -121,8 +121,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("privateRegistriesGetOrgPublicKey")
         let actual = try await client.privateRegistries.getOrgPublicKey(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -130,9 +130,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("privateRegistriesGetOrgPublicKey", "404")
         await example.expectError(404) {
-        try await client.privateRegistries.getOrgPublicKey(
-                    org: "org"
-                )
+            try await client.privateRegistries.getOrgPublicKey(
+                org: "org"
+            )
         }
     }
 
@@ -140,10 +140,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("privateRegistriesListOrgPrivateRegistries")
         let actual = try await client.privateRegistries.listOrgPrivateRegistries(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -151,11 +151,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("privateRegistriesListOrgPrivateRegistries", "400")
         await example.expectError(400) {
-        try await client.privateRegistries.listOrgPrivateRegistries(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.privateRegistries.listOrgPrivateRegistries(
+                org: "org",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -163,71 +163,71 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("privateRegistriesUpdateOrgPrivateRegistry")
         _ = try await client.privateRegistries.updateOrgPrivateRegistry(
-                    options: PrivateRegistriesMethods.PrivateRegistriesUpdateOrgPrivateRegistryOptions(
-                        org: "org",
-                        secretName: "Example Name",
-                        registryType: example.argument("registryType"),
-                        url: example.argument("registryType"),
-                        username: "monalisa",
-                        replacesBase: example.argument("registryType"),
-                        encryptedValue: "c2VjcmV0",
-                        keyId: "012345678912345678",
-                        visibility: example.argument("registryType"),
-                        selectedRepositoryIds: example.argument("registryType"),
-                        authType: example.argument("registryType"),
-                        tenantId: example.argument("registryType"),
-                        clientId: example.argument("registryType"),
-                        awsRegion: example.argument("registryType"),
-                        accountId: example.argument("registryType"),
-                        roleName: example.argument("registryType"),
-                        domain: example.argument("registryType"),
-                        domainOwner: example.argument("registryType"),
-                        jfrogOidcProviderName: example.argument("registryType"),
-                        audience: example.argument("registryType"),
-                        identityMappingName: example.argument("registryType"),
-                        namespace: example.argument("registryType"),
-                        serviceSlug: example.argument("registryType"),
-                        apiHost: example.argument("registryType"),
-                        workloadIdentityProvider: example.argument("registryType"),
-                        serviceAccount: example.argument("registryType")
-                    )
-                )
+            options: PrivateRegistriesMethods.PrivateRegistriesUpdateOrgPrivateRegistryOptions(
+                org: "org",
+                secretName: "Example Name",
+                registryType: example.argument("registryType"),
+                url: example.argument("registryType"),
+                username: "monalisa",
+                replacesBase: example.argument("registryType"),
+                encryptedValue: "c2VjcmV0",
+                keyId: "012345678912345678",
+                visibility: example.argument("registryType"),
+                selectedRepositoryIds: example.argument("registryType"),
+                authType: example.argument("registryType"),
+                tenantId: example.argument("registryType"),
+                clientId: example.argument("registryType"),
+                awsRegion: example.argument("registryType"),
+                accountId: example.argument("registryType"),
+                roleName: example.argument("registryType"),
+                domain: example.argument("registryType"),
+                domainOwner: example.argument("registryType"),
+                jfrogOidcProviderName: example.argument("registryType"),
+                audience: example.argument("registryType"),
+                identityMappingName: example.argument("registryType"),
+                namespace: example.argument("registryType"),
+                serviceSlug: example.argument("registryType"),
+                apiHost: example.argument("registryType"),
+                workloadIdentityProvider: example.argument("registryType"),
+                serviceAccount: example.argument("registryType")
+            )
+        )
     }
 
     func testPrivateRegistriesUpdateOrgPrivateRegistry404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("privateRegistriesUpdateOrgPrivateRegistry", "404")
         await example.expectError(404) {
-        try await client.privateRegistries.updateOrgPrivateRegistry(
-                    options: PrivateRegistriesMethods.PrivateRegistriesUpdateOrgPrivateRegistryOptions(
-                        org: "org",
-                        secretName: "Example Name",
-                        registryType: example.argument("registryType"),
-                        url: example.argument("registryType"),
-                        username: "monalisa",
-                        replacesBase: example.argument("registryType"),
-                        encryptedValue: "c2VjcmV0",
-                        keyId: "012345678912345678",
-                        visibility: example.argument("registryType"),
-                        selectedRepositoryIds: example.argument("registryType"),
-                        authType: example.argument("registryType"),
-                        tenantId: example.argument("registryType"),
-                        clientId: example.argument("registryType"),
-                        awsRegion: example.argument("registryType"),
-                        accountId: example.argument("registryType"),
-                        roleName: example.argument("registryType"),
-                        domain: example.argument("registryType"),
-                        domainOwner: example.argument("registryType"),
-                        jfrogOidcProviderName: example.argument("registryType"),
-                        audience: example.argument("registryType"),
-                        identityMappingName: example.argument("registryType"),
-                        namespace: example.argument("registryType"),
-                        serviceSlug: example.argument("registryType"),
-                        apiHost: example.argument("registryType"),
-                        workloadIdentityProvider: example.argument("registryType"),
-                        serviceAccount: example.argument("registryType")
-                    )
+            try await client.privateRegistries.updateOrgPrivateRegistry(
+                options: PrivateRegistriesMethods.PrivateRegistriesUpdateOrgPrivateRegistryOptions(
+                    org: "org",
+                    secretName: "Example Name",
+                    registryType: example.argument("registryType"),
+                    url: example.argument("registryType"),
+                    username: "monalisa",
+                    replacesBase: example.argument("registryType"),
+                    encryptedValue: "c2VjcmV0",
+                    keyId: "012345678912345678",
+                    visibility: example.argument("registryType"),
+                    selectedRepositoryIds: example.argument("registryType"),
+                    authType: example.argument("registryType"),
+                    tenantId: example.argument("registryType"),
+                    clientId: example.argument("registryType"),
+                    awsRegion: example.argument("registryType"),
+                    accountId: example.argument("registryType"),
+                    roleName: example.argument("registryType"),
+                    domain: example.argument("registryType"),
+                    domainOwner: example.argument("registryType"),
+                    jfrogOidcProviderName: example.argument("registryType"),
+                    audience: example.argument("registryType"),
+                    identityMappingName: example.argument("registryType"),
+                    namespace: example.argument("registryType"),
+                    serviceSlug: example.argument("registryType"),
+                    apiHost: example.argument("registryType"),
+                    workloadIdentityProvider: example.argument("registryType"),
+                    serviceAccount: example.argument("registryType")
                 )
+            )
         }
     }
 }

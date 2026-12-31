@@ -46,21 +46,21 @@ public struct StatusCheckPolicy: Codable, SdkResource {
         self.contexts = contexts
         self.checks = checks
         self.contextsUrl = contextsUrl
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("contexts_url", self.contextsUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("contexts_url", self.contextsUrl)
     }
 }
 
-extension StatusCheckPolicy {
-    public init(from decoder: Decoder) throws {
+public extension StatusCheckPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.strict = try container.sdkDecodeRequired(.strict)
-        self.contexts = try container.sdkDecodeRequired(.contexts)
-        self.checks = try container.sdkDecodeRequired(.checks)
-        self.contextsUrl = try container.sdkDecodeRequired(.contextsUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("contexts_url", self.contextsUrl)
+        url = try container.sdkDecodeRequired(.url)
+        strict = try container.sdkDecodeRequired(.strict)
+        contexts = try container.sdkDecodeRequired(.contexts)
+        checks = try container.sdkDecodeRequired(.checks)
+        contextsUrl = try container.sdkDecodeRequired(.contextsUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("contexts_url", contextsUrl)
     }
 }
 
@@ -83,11 +83,11 @@ public struct StatusCheckPolicyChecksItem: Codable {
     }
 }
 
-extension StatusCheckPolicyChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension StatusCheckPolicyChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.context = try container.sdkDecodeRequired(.context)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
+        context = try container.sdkDecodeRequired(.context)
+        appId = try container.sdkDecodeIfPresent(.appId)
     }
 }
 
@@ -158,19 +158,19 @@ public struct Status: Codable, SdkResource {
     }
 }
 
-extension Status {
-    public init(from decoder: Decoder) throws {
+public extension Status {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.targetUrl = try container.sdkDecodeIfPresent(.targetUrl)
-        self.context = try container.sdkDecodeRequired(.context)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
+        url = try container.sdkDecodeRequired(.url)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        state = try container.sdkDecodeRequired(.state)
+        description = try container.sdkDecodeIfPresent(.description)
+        targetUrl = try container.sdkDecodeIfPresent(.targetUrl)
+        context = try container.sdkDecodeRequired(.context)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        creator = try container.sdkDecodeIfPresent(.creator)
     }
 }

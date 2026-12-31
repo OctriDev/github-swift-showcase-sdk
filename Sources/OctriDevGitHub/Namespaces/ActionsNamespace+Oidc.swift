@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
-/// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and personal access tokens
-/// (classic) need the `repo` scope to use this endpoint.
-    public func getCustomOidcSubClaimForRepo(
+public extension ActionsNamespace {
+    /// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and personal access
+    /// tokens
+    /// (classic) need the `repo` scope to use this endpoint.
+    func getCustomOidcSubClaimForRepo(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OidcCustomSubRepo {
-        return try await ActionsMethods.actionsGetCustomOidcSubClaimForRepo(
+        try await ActionsMethods.actionsGetCustomOidcSubClaimForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -23,9 +24,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for a
-/// repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func setCustomOidcSubClaimForRepo(
+    /// Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for a
+    /// repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    func setCustomOidcSubClaimForRepo(
         owner: String,
         repo: String,
         useDefault: Bool,
@@ -33,7 +34,7 @@ extension ActionsNamespace {
         useImmutableSubject: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsSetCustomOidcSubClaimForRepo(
+        try await ActionsMethods.actionsSetCustomOidcSubClaimForRepo(
             config: config,
             owner: owner,
             repo: repo,

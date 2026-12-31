@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// Deletes a Git reference from a repository. Use `owner` and `repo` to identify the repository and `ref` to select
     /// the reference to remove. The default branch cannot be deleted.
     ///
@@ -21,7 +21,7 @@ extension GitMethods {
     ///   - ref: The Git reference. For more information, see "[Git
     ///     References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
     ///     the Git documentation.
-    public static func gitDeleteRef(
+    static func gitDeleteRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension GitMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/git/refs/",
-                sdkPathParameter("ref", ref)
+                sdkPathParameter("ref", ref),
             ].joined(),
             config: config,
             decoder: .empty,

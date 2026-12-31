@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether
     /// or not the pull request has been merged; the response body is empty.
     ///
@@ -17,7 +17,7 @@ extension PullsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - pullNumber: The number that identifies the pull request.
-    public static func pullsCheckIfMerged(
+    static func pullsCheckIfMerged(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/merge"
+                "/merge",
             ].joined(),
             config: config,
             decoder: .empty,

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsSetGithubActionsPermissionsOrganization")
         _ = try await client.actions.setGithubActionsPermissionsOrganization(
-                    org: "org",
-                    enabledRepositories: example.argument("enabledRepositories"),
-                    allowedActions: example.argument("allowedActions"),
-                    shaPinningRequired: example.argument("shaPinningRequired")
-                )
+            org: "org",
+            enabledRepositories: example.argument("enabledRepositories"),
+            allowedActions: example.argument("allowedActions"),
+            shaPinningRequired: example.argument("shaPinningRequired")
+        )
     }
 }

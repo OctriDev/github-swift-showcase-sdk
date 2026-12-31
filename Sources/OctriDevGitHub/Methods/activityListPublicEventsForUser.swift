@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
     ///
@@ -17,7 +17,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListPublicEventsForUser(
+    static func activityListPublicEventsForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -31,7 +31,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListPublicEventsForUser", options: requestOptions)
+            ], decoder: .json, operationId: "activityListPublicEventsForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -46,7 +47,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReceivedEventsForUser(
+    static func activityListReceivedEventsForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -60,7 +61,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListReceivedEventsForUser", options: requestOptions)
+            ], decoder: .json, operationId: "activityListReceivedEventsForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

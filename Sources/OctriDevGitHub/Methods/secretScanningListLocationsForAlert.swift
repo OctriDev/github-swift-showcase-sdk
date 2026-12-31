@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be
     /// an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
     /// app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
@@ -26,7 +26,7 @@ extension SecretScanningMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func secretScanningListLocationsForAlert(
+    static func secretScanningListLocationsForAlert(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension SecretScanningMethods {
                 sdkPathParameter("repo", repo),
                 "/secret-scanning/alerts/",
                 sdkPathParameter("alert_number", alertNumber),
-                "/locations"
+                "/locations",
             ].joined(),
             config: config,
             query: [
@@ -54,7 +54,8 @@ extension SecretScanningMethods {
             decoder: .json,
             operationId: "secretScanningListLocationsForAlert",
             options: requestOptions,
-            errors: ["503": ServiceUnavailable.self])
+            errors: ["503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsListSelectedReposForOrgVariable")
         let actual = try await client.actions.listSelectedReposForOrgVariable(
-                    org: "org",
-                    name: "Example Name",
-                    page: 1,
-                    perPage: 30
-                )
+            org: "org",
+            name: "Example Name",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 }

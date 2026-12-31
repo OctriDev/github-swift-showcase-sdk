@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Removes review requests from a pull request for a given set of users and/or teams.
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension PullsMethods {
     ///   - pullNumber: The number that identifies the pull request.
     ///   - reviewers: An array of user `login`s that will be removed.
     ///   - teamReviewers: An array of team `slug`s that will be removed.
-    public static func pullsRemoveRequestedReviewers(
+    static func pullsRemoveRequestedReviewers(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/requested_reviewers"
+                "/requested_reviewers",
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ struct PullsRemoveRequestedReviewersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.reviewers, forKey: SdkCodingKey("reviewers"))
-        try keyedContainer.encodeIfPresent(self.teamReviewers, forKey: SdkCodingKey("team_reviewers"))
+        try keyedContainer.encode(reviewers, forKey: SdkCodingKey("reviewers"))
+        try keyedContainer.encodeIfPresent(teamReviewers, forKey: SdkCodingKey("team_reviewers"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns all community profile metrics for a repository. The repository cannot be a fork. The returned metrics
     /// include an overall health score, the repository description, the presence of documentation, the detected code of
     /// conduct, the detected license, and the presence of ISSUE\_TEMPLATE, PULL\_REQUEST\_TEMPLATE, README, and
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetCommunityProfileMetrics(
+    static func reposGetCommunityProfileMetrics(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/community/profile"
+                "/community/profile",
             ].joined(),
             config: config,
             decoder: .json,

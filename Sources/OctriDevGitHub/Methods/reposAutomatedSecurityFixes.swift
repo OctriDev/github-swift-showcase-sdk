@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Shows whether Dependabot security updates are enabled, disabled or paused for a repository. The authenticated
     /// user must have admin read access to the repository. For more information, see "[Configuring Dependabot security
     /// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposCheckAutomatedSecurityFixes(
+    static func reposCheckAutomatedSecurityFixes(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/automated-security-fixes"
+                "/automated-security-fixes",
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposEnableAutomatedSecurityFixes(
+    static func reposEnableAutomatedSecurityFixes(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -62,7 +62,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/automated-security-fixes"
+                "/automated-security-fixes",
             ].joined(),
             config: config,
             decoder: .empty,

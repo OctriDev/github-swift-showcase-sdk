@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
-    public struct ChecksListForRefOptions: Codable {
+public extension ChecksMethods {
+    struct ChecksListForRefOptions: Codable {
         public var owner: String
         public var repo: String
         public var ref: String
@@ -73,7 +73,7 @@ extension ChecksMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func checksListForRef(
+    static func checksListForRef(
         config: ClientConfig,
         options: ChecksListForRefOptions,
         requestOptions: RequestOptions? = nil
@@ -87,7 +87,7 @@ extension ChecksMethods {
                 sdkPathParameter("repo", options.repo),
                 "/commits/",
                 sdkPathParameter("ref", options.ref),
-                "/check-runs"
+                "/check-runs",
             ].joined(),
             config: config,
             query: [
@@ -97,7 +97,8 @@ extension ChecksMethods {
                 SdkQueryParameter("per_page", value: options.perPage),
                 SdkQueryParameter("page", value: options.page),
                 SdkQueryParameter("app_id", value: options.appId),
-            ], decoder: .json, operationId: "checksListForRef", options: requestOptions)
+            ], decoder: .json, operationId: "checksListForRef", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

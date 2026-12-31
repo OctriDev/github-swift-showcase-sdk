@@ -10,24 +10,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesListForRepo")
         let actual = try await client.issues.listForRepo(
-                    options: IssuesMethods.IssuesListForRepoOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        milestone: "milestone",
-                        state: example.argument("state"),
-                        assignee: "assignee",
-                        type: "type",
-                        creator: "creator",
-                        mentioned: "mentioned",
-                        issueFieldValues: "issue_field_values",
-                        labels: "labels",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        since: example.argument("since"),
-                        perPage: 30,
-                        page: 1
-                    )
-                )
+            options: IssuesMethods.IssuesListForRepoOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                milestone: "milestone",
+                state: example.argument("state"),
+                assignee: "assignee",
+                type: "type",
+                creator: "creator",
+                mentioned: "mentioned",
+                issueFieldValues: "issue_field_values",
+                labels: "labels",
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                since: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -35,25 +35,25 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 301)
         let example = try MethodExample("issuesListForRepo", "301")
         await example.expectError(301) {
-        try await client.issues.listForRepo(
-                    options: IssuesMethods.IssuesListForRepoOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        milestone: "milestone",
-                        state: example.argument("state"),
-                        assignee: "assignee",
-                        type: "type",
-                        creator: "creator",
-                        mentioned: "mentioned",
-                        issueFieldValues: "issue_field_values",
-                        labels: "labels",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        since: example.argument("since"),
-                        perPage: 30,
-                        page: 1
-                    )
+            try await client.issues.listForRepo(
+                options: IssuesMethods.IssuesListForRepoOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    milestone: "milestone",
+                    state: example.argument("state"),
+                    assignee: "assignee",
+                    type: "type",
+                    creator: "creator",
+                    mentioned: "mentioned",
+                    issueFieldValues: "issue_field_values",
+                    labels: "labels",
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    since: example.argument("since"),
+                    perPage: 30,
+                    page: 1
                 )
+            )
         }
     }
 }

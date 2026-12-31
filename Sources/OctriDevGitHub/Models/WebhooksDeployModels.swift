@@ -65,23 +65,23 @@ public struct WebhooksDeployKey: Codable {
         self.addedBy = addedBy
         self.lastUsed = lastUsed
         self.enabled = enabled
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhooksDeployKey {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksDeployKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.readOnly = try container.sdkDecodeRequired(.readOnly)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.addedBy = try container.sdkDecodeIfPresent(.addedBy)
-        self.lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-            try sdkValidateUri("url", self.url)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        readOnly = try container.sdkDecodeRequired(.readOnly)
+        title = try container.sdkDecodeRequired(.title)
+        url = try container.sdkDecodeRequired(.url)
+        verified = try container.sdkDecodeRequired(.verified)
+        addedBy = try container.sdkDecodeIfPresent(.addedBy)
+        lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        try sdkValidateUri("url", url)
     }
 }

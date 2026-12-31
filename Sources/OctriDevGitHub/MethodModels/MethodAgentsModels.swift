@@ -22,11 +22,11 @@ public struct AgentsListRepoVariablesResponse: Codable {
     }
 }
 
-extension AgentsListRepoVariablesResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentsListRepoVariablesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.variables = try container.sdkDecodeRequired(.variables)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        variables = try container.sdkDecodeRequired(.variables)
     }
 }
 
@@ -45,11 +45,11 @@ public struct AgentsListRepoOrganizationVariablesResponse: Codable {
     }
 }
 
-extension AgentsListRepoOrganizationVariablesResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentsListRepoOrganizationVariablesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.variables = try container.sdkDecodeRequired(.variables)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        variables = try container.sdkDecodeRequired(.variables)
     }
 }
 
@@ -68,11 +68,11 @@ public struct AgentsListOrgSecretsResponse: Codable {
     }
 }
 
-extension AgentsListOrgSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentsListOrgSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -91,11 +91,11 @@ public struct AgentsListRepoSecretsResponse: Codable {
     }
 }
 
-extension AgentsListRepoSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentsListRepoSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -114,11 +114,11 @@ public struct AgentsListRepoOrganizationSecretsResponse: Codable {
     }
 }
 
-extension AgentsListRepoOrganizationSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentsListRepoOrganizationSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -137,11 +137,11 @@ public struct AgentsListSelectedReposForOrgSecretResponse: Codable {
     }
 }
 
-extension AgentsListSelectedReposForOrgSecretResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentsListSelectedReposForOrgSecretResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -160,11 +160,11 @@ public struct AgentsListOrgVariablesResponse: Codable {
     }
 }
 
-extension AgentsListOrgVariablesResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentsListOrgVariablesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.variables = try container.sdkDecodeRequired(.variables)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        variables = try container.sdkDecodeRequired(.variables)
     }
 }
 
@@ -183,10 +183,10 @@ public struct AgentsListSelectedReposForOrgVariableResponse: Codable {
     }
 }
 
-extension AgentsListSelectedReposForOrgVariableResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentsListSelectedReposForOrgVariableResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }

@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetCommit")
         await example.expectRefusal {
-        try await client.repos.getCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "ref",
-                    page: 1,
-                    perPage: 30
-                )
+            try await client.repos.getCommit(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "ref",
+                page: 1,
+                perPage: 30
+            )
         }
     }
 
@@ -24,13 +24,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetCommit", "404")
         await example.expectError(404) {
-        try await client.repos.getCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "ref",
-                    page: 1,
-                    perPage: 30
-                )
+            try await client.repos.getCommit(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "ref",
+                page: 1,
+                perPage: 30
+            )
         }
     }
 }

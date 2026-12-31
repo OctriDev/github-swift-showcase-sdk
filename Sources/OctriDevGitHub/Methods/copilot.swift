@@ -9,7 +9,7 @@ import Foundation
 
 public enum CopilotMethods {}
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets the GitHub Copilot seat details
     /// for a member of an organization who currently has access to GitHub Copilot. The seat object contains information
     /// about the user's most recent Copilot activity. Users must have telemetry enabled in their IDE for Copilot in the
@@ -21,7 +21,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func copilotGetCopilotSeatDetailsForUser(
+    static func copilotGetCopilotSeatDetailsForUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -34,7 +34,7 @@ extension CopilotMethods {
                 sdkPathParameter("org", org),
                 "/members/",
                 sdkPathParameter("username", username),
-                "/copilot"
+                "/copilot",
             ].joined(),
             config: config,
             decoder: .json,

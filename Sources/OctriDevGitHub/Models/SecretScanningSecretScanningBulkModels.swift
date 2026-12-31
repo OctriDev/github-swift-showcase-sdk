@@ -20,7 +20,9 @@ public struct SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError
 
     public init(
         message: String? = nil,
-        validationErrors: SdkMap<SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue>? =
+        validationErrors: SdkMap<
+            SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue
+        >? =
             nil
     ) {
         self.message = message
@@ -28,11 +30,11 @@ public struct SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError
     }
 }
 
-extension SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.validationErrors = try container.sdkDecodeIfPresent(.validationErrors)
+        message = try container.sdkDecodeIfPresent(.message)
+        validationErrors = try container.sdkDecodeIfPresent(.validationErrors)
     }
 }
 
@@ -49,10 +51,10 @@ public struct SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorV
     }
 }
 
-extension SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -71,7 +73,9 @@ public struct SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError:
 
     public init(
         message: String? = nil,
-        validationErrors: SdkMap<SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue>? =
+        validationErrors: SdkMap<
+            SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue
+        >? =
             nil
     ) {
         self.message = message
@@ -79,11 +83,11 @@ public struct SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError:
     }
 }
 
-extension SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.validationErrors = try container.sdkDecodeIfPresent(.validationErrors)
+        message = try container.sdkDecodeIfPresent(.message)
+        validationErrors = try container.sdkDecodeIfPresent(.validationErrors)
     }
 }
 
@@ -100,9 +104,9 @@ public struct SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError
     }
 }
 
-extension SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }

@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesNamespace {
-/// Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
-/// specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
-/// access tokens (classic) need the `codespace` scope to use this endpoint.
-    public func listDevcontainersInRepositoryForAuthenticatedUser(
+public extension CodespacesNamespace {
+    /// Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
+    /// specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
+    /// access tokens (classic) need the `codespace` scope to use this endpoint.
+    func listDevcontainersInRepositoryForAuthenticatedUser(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse {
-        return try await CodespacesMethods.codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+        try await CodespacesMethods.codespacesListDevcontainersInRepositoryForAuthenticatedUser(
             config: config,
             owner: owner,
             repo: repo,

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSpacesUpdateCollaboratorForOrg")
         let actual = try await client.copilotSpaces.updateCollaboratorForOrg(
-                    org: "org",
-                    spaceNumber: 1,
-                    actorType: example.argument("actorType"),
-                    actorIdentifier: "actor_identifier",
-                    role: example.argument("role")
-                )
+            org: "org",
+            spaceNumber: 1,
+            actorType: example.argument("actorType"),
+            actorIdentifier: "actor_identifier",
+            role: example.argument("role")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotSpacesUpdateCollaboratorForOrg", "403")
         await example.expectError(403) {
-        try await client.copilotSpaces.updateCollaboratorForOrg(
-                    org: "org",
-                    spaceNumber: 1,
-                    actorType: example.argument("actorType"),
-                    actorIdentifier: "actor_identifier",
-                    role: example.argument("role")
-                )
+            try await client.copilotSpaces.updateCollaboratorForOrg(
+                org: "org",
+                spaceNumber: 1,
+                actorType: example.argument("actorType"),
+                actorIdentifier: "actor_identifier",
+                role: example.argument("role")
+            )
         }
     }
 }

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsList")
         let actual = try await client.orgs.list(
-                    since: 1,
-                    perPage: 30
-                )
+            since: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 }

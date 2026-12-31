@@ -9,7 +9,7 @@ import Foundation
 
 public enum AgentAutomationsMethods {}
 
-extension AgentAutomationsMethods {
+public extension AgentAutomationsMethods {
     /// Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can
     /// read. This includes both user-owned and repository-owned automations created by the caller but excludes
     /// repository-owned automations created by someone else even if the caller has write access to the repository. Use
@@ -27,18 +27,18 @@ extension AgentAutomationsMethods {
     ///   - ownerType: Filter automations by owner type. `user` returns automations
     ///     owned by their creator, `repository` returns automations owned by the
     ///     repository. Omit to return both.
-    public static func agentAutomationsListAutomations(
+    static func agentAutomationsListAutomations(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         ownerType: AgentAutomationsListAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AgentAutomationsListAutomationsResponseItem] {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -56,8 +56,9 @@ extension AgentAutomationsMethods {
             options: requestOptions,
             errors: [
                 "400": AgentAutomationsListAutomationsBadRequestError.self,
-                "401": AgentAutomationsListAutomationsUnauthorizedError.self
-            ])
+                "401": AgentAutomationsListAutomationsUnauthorizedError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -74,7 +75,7 @@ extension AgentAutomationsMethods {
     ///
     /// - Parameters:
     ///   - automationId: The unique identifier of the automation.
-    public static func agentAutomationsGetAutomation(
+    static func agentAutomationsGetAutomation(
         config: ClientConfig,
         automationId: String,
         requestOptions: RequestOptions? = nil
@@ -89,7 +90,7 @@ extension AgentAutomationsMethods {
             errors: [
                 "400": AgentAutomationsGetAutomationBadRequestError.self,
                 "401": AgentAutomationsGetAutomationUnauthorizedError.self,
-                "404": AgentAutomationsGetAutomationNotFoundError.self
+                "404": AgentAutomationsGetAutomationNotFoundError.self,
             ]
         )
         return responseEnvelope.data

@@ -43,14 +43,14 @@ public struct WebhookProjectsV2StatusUpdateCreated: Codable {
     }
 }
 
-extension WebhookProjectsV2StatusUpdateCreated {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2StatusUpdateCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.projectsV2StatusUpdate = try container.sdkDecodeRequired(.projectsV2StatusUpdate)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        organization = try container.sdkDecodeRequired(.organization)
+        projectsV2StatusUpdate = try container.sdkDecodeRequired(.projectsV2StatusUpdate)
+        sender = try container.sdkDecodeRequired(.sender)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 

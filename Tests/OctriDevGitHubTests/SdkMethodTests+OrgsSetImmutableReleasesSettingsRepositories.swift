@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testOrgsSetImmutableReleasesSettingsRepositories() async throws {
         let client = try mockClient()
         _ = try await client.orgs.setImmutableReleasesSettingsRepositories(
-                    org: "org",
-                    selectedRepositoryIds: [64780797]
-                )
+            org: "org",
+            selectedRepositoryIds: [64_780_797]
+        )
     }
 }

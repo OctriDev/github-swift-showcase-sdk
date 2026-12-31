@@ -9,7 +9,7 @@ extension SdkMethodTests {
     func testCodespacesDeleteSecretForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.codespaces.deleteSecretForAuthenticatedUser(
-                    secretName: "Example Name"
-                )
+            secretName: "Example Name"
+        )
     }
 }

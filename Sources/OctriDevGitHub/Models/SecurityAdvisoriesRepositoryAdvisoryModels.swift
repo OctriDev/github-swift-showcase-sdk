@@ -153,61 +153,61 @@ public struct RepositoryAdvisory: Codable, SdkResource {
     }
 }
 
-extension RepositoryAdvisory {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ghsaId = try container.sdkDecodeRequired(.ghsaId)
-        self.cveId = try container.sdkDecodeIfPresent(.cveId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.severity = try container.sdkDecodeIfPresent(.severity)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.publisher = try container.sdkDecodeIfPresent(.publisher)
-        self.identifiers = try container.sdkDecodeRequired(.identifiers)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
-        self.closedAt = try container.sdkDecodeIfPresent(.closedAt)
-        self.withdrawnAt = try container.sdkDecodeIfPresent(.withdrawnAt)
-        self.submission = try container.sdkDecodeIfPresent(.submission)
-        self.vulnerabilities = try container.sdkDecodeIfPresent(.vulnerabilities)
-        self.cvss = try container.sdkDecodeIfPresent(.cvss)
-        self.cwes = try container.sdkDecodeIfPresent(.cwes)
-        self.cweIds = try container.sdkDecodeIfPresent(.cweIds)
-        self.credits = try container.sdkDecodeIfPresent(.credits)
-        self.creditsDetailed = try container.sdkDecodeIfPresent(.creditsDetailed)
-        self.collaboratingUsers = try container.sdkDecodeIfPresent(.collaboratingUsers)
-        self.collaboratingTeams = try container.sdkDecodeIfPresent(.collaboratingTeams)
-        self.privateFork = try container.sdkDecodeIfPresent(.privateFork)
-        self.cvssSeverities = try container.sdkDecodeIfPresent(.cvssSeverities)
+        ghsaId = try container.sdkDecodeRequired(.ghsaId)
+        cveId = try container.sdkDecodeIfPresent(.cveId)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        summary = try container.sdkDecodeRequired(.summary)
+        description = try container.sdkDecodeIfPresent(.description)
+        severity = try container.sdkDecodeIfPresent(.severity)
+        author = try container.sdkDecodeIfPresent(.author)
+        publisher = try container.sdkDecodeIfPresent(.publisher)
+        identifiers = try container.sdkDecodeRequired(.identifiers)
+        state = try container.sdkDecodeRequired(.state)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
+        closedAt = try container.sdkDecodeIfPresent(.closedAt)
+        withdrawnAt = try container.sdkDecodeIfPresent(.withdrawnAt)
+        submission = try container.sdkDecodeIfPresent(.submission)
+        vulnerabilities = try container.sdkDecodeIfPresent(.vulnerabilities)
+        cvss = try container.sdkDecodeIfPresent(.cvss)
+        cwes = try container.sdkDecodeIfPresent(.cwes)
+        cweIds = try container.sdkDecodeIfPresent(.cweIds)
+        credits = try container.sdkDecodeIfPresent(.credits)
+        creditsDetailed = try container.sdkDecodeIfPresent(.creditsDetailed)
+        collaboratingUsers = try container.sdkDecodeIfPresent(.collaboratingUsers)
+        collaboratingTeams = try container.sdkDecodeIfPresent(.collaboratingTeams)
+        privateFork = try container.sdkDecodeIfPresent(.privateFork)
+        cvssSeverities = try container.sdkDecodeIfPresent(.cvssSeverities)
         try sdkValidateConstraints()
     }
 }
 
 extension RepositoryAdvisory {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try validateLength("summary", self.summary, min: nil, max: 1024)
-        if let value = self.description {
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try validateLength("summary", summary, min: nil, max: 1024)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 65535)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-        if let value = self.publishedAt {
+        if let value = publishedAt {
             try sdkValidateDateTime("published_at", sdkWireString(value))
         }
-        if let value = self.closedAt {
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
-        if let value = self.withdrawnAt {
+        if let value = withdrawnAt {
             try sdkValidateDateTime("withdrawn_at", sdkWireString(value))
         }
     }
@@ -227,10 +227,10 @@ public struct RepositoryAdvisorySubmission: Codable {
     }
 }
 
-extension RepositoryAdvisorySubmission {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisorySubmission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accepted = try container.sdkDecodeRequired(.accepted)
+        accepted = try container.sdkDecodeRequired(.accepted)
     }
 }
 
@@ -252,11 +252,11 @@ public struct GlobalAdvisoryCreditsItem: Codable {
     }
 }
 
-extension GlobalAdvisoryCreditsItem {
-    public init(from decoder: Decoder) throws {
+public extension GlobalAdvisoryCreditsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.type = try container.sdkDecodeRequired(.type)
+        user = try container.sdkDecodeRequired(.user)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -286,12 +286,12 @@ public struct RepositoryAdvisoryDescriptionValidationError: Codable {
     }
 }
 
-extension RepositoryAdvisoryDescriptionValidationError {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryDescriptionValidationError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -326,13 +326,13 @@ public struct Vulnerability: Codable {
     }
 }
 
-extension Vulnerability {
-    public init(from decoder: Decoder) throws {
+public extension Vulnerability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.package = try container.sdkDecodeIfPresent(.package)
-        self.vulnerableVersionRange = try container.sdkDecodeIfPresent(.vulnerableVersionRange)
-        self.firstPatchedVersion = try container.sdkDecodeIfPresent(.firstPatchedVersion)
-        self.vulnerableFunctions = try container.sdkDecodeIfPresent(.vulnerableFunctions)
+        package = try container.sdkDecodeIfPresent(.package)
+        vulnerableVersionRange = try container.sdkDecodeIfPresent(.vulnerableVersionRange)
+        firstPatchedVersion = try container.sdkDecodeIfPresent(.firstPatchedVersion)
+        vulnerableFunctions = try container.sdkDecodeIfPresent(.vulnerableFunctions)
     }
 }
 
@@ -343,7 +343,6 @@ public indirect enum RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue
 }
 
 extension RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -410,11 +409,11 @@ public struct GlobalAdvisoryCwesItem: Codable {
     }
 }
 
-extension GlobalAdvisoryCwesItem {
-    public init(from decoder: Decoder) throws {
+public extension GlobalAdvisoryCwesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cweId = try container.sdkDecodeRequired(.cweId)
-        self.name = try container.sdkDecodeRequired(.name)
+        cweId = try container.sdkDecodeRequired(.cweId)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -436,11 +435,11 @@ public struct RepositoryAdvisoryCwesItem: Codable {
     }
 }
 
-extension RepositoryAdvisoryCwesItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryCwesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cweId = try container.sdkDecodeRequired(.cweId)
-        self.name = try container.sdkDecodeRequired(.name)
+        cweId = try container.sdkDecodeRequired(.cweId)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 

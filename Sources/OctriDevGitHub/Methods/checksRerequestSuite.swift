@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
+public extension ChecksMethods {
     /// Triggers GitHub to rerequest an existing check suite, without pushing new code to a repository. This endpoint
     /// will trigger the [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event
     /// with the action `rerequested`. When a check suite is `rerequested`, its `status` is reset to `queued` and the
@@ -19,7 +19,7 @@ extension ChecksMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - checkSuiteId: The unique identifier of the check suite.
-    public static func checksRerequestSuite(
+    static func checksRerequestSuite(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension ChecksMethods {
                 sdkPathParameter("repo", repo),
                 "/check-suites/",
                 sdkPathParameter("check_suite_id", checkSuiteId),
-                "/rerequest"
+                "/rerequest",
             ].joined(),
             config: config,
             decoder: .json,

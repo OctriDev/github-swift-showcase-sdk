@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Updates an issue type for an organization. You can find out more about issue types in Managing issue types in an
     /// organization. To use this endpoint, the authenticated user must be an administrator for the organization. OAuth
     /// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -20,7 +20,7 @@ extension OrgsMethods {
     ///     level.
     ///   - description: Description of the issue type.
     ///   - color: Color for the issue type.
-    public static func orgsUpdateIssueType(
+    static func orgsUpdateIssueType(
         config: ClientConfig,
         org: String,
         issueTypeId: Int,
@@ -43,7 +43,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/issue-types/",
-                sdkPathParameter("issue_type_id", issueTypeId)
+                sdkPathParameter("issue_type_id", issueTypeId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -68,10 +68,10 @@ extension OrgsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.isEnabled, forKey: SdkCodingKey("is_enabled"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.color, forKey: SdkCodingKey("color"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(isEnabled, forKey: SdkCodingKey("is_enabled"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(color, forKey: SdkCodingKey("color"))
         }
     }
 
@@ -82,7 +82,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - issueTypeId: The unique identifier of the issue type.
-    public static func orgsDeleteIssueType(
+    static func orgsDeleteIssueType(
         config: ClientConfig,
         org: String,
         issueTypeId: Int,
@@ -94,7 +94,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/issue-types/",
-                sdkPathParameter("issue_type_id", issueTypeId)
+                sdkPathParameter("issue_type_id", issueTypeId),
             ].joined(),
             config: config,
             decoder: .empty,

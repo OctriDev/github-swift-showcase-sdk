@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ClassroomMethods {
+public extension ClassroomMethods {
     /// Retrieves grades for a classroom assignment. Supply the `assignment_id` to identify the assignment whose grades
     /// you need. This operation is no longer available as of August 28, 2026.
     ///
@@ -18,7 +18,7 @@ extension ClassroomMethods {
     ///   - assignmentId: The unique identifier of the classroom assignment.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func classroomGetAssignmentGrades(
+    static func classroomGetAssignmentGrades(
         config: ClientConfig,
         assignmentId: Int,
         requestOptions: RequestOptions? = nil

@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListWebhookDeliveries")
         let actual = try await client.repos.listWebhookDeliveries(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    hookId: 1,
-                    perPage: 30,
-                    cursor: "cursor",
-                    status: example.argument("status")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            hookId: 1,
+            perPage: 30,
+            cursor: "cursor",
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("reposListWebhookDeliveries", "400")
         await example.expectError(400) {
-        try await client.repos.listWebhookDeliveries(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    hookId: 1,
-                    perPage: 30,
-                    cursor: "cursor",
-                    status: example.argument("status")
-                )
+            try await client.repos.listWebhookDeliveries(
+                owner: "octocat",
+                repo: "Hello-World",
+                hookId: 1,
+                perPage: 30,
+                cursor: "cursor",
+                status: example.argument("status")
+            )
         }
     }
 }

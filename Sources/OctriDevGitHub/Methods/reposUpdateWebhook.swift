@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposUpdateWebhookOptions: Codable {
+public extension ReposMethods {
+    struct ReposUpdateWebhookOptions: Codable {
         public var owner: String
         public var repo: String
         public var hookId: Int
@@ -60,7 +60,7 @@ extension ReposMethods {
     ///     events that the Hook triggers for.
     ///   - active: Determines if notifications are sent when the webhook is
     ///     triggered. Set to `true` to send notifications.
-    public static func reposUpdateWebhook(
+    static func reposUpdateWebhook(
         config: ClientConfig,
         options: ReposUpdateWebhookOptions,
         requestOptions: RequestOptions? = nil
@@ -75,7 +75,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/hooks/",
-                sdkPathParameter("hook_id", options.hookId)
+                sdkPathParameter("hook_id", options.hookId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -97,18 +97,18 @@ struct ReposUpdateWebhookRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.config, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.events, forKey: SdkCodingKey("events"))
-        try keyedContainer.encodeIfPresent(self.addEvents, forKey: SdkCodingKey("add_events"))
-        try keyedContainer.encodeIfPresent(self.removeEvents, forKey: SdkCodingKey("remove_events"))
-        try keyedContainer.encodeIfPresent(self.active, forKey: SdkCodingKey("active"))
+        try keyedContainer.encodeIfPresent(config, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encodeIfPresent(addEvents, forKey: SdkCodingKey("add_events"))
+        try keyedContainer.encodeIfPresent(removeEvents, forKey: SdkCodingKey("remove_events"))
+        try keyedContainer.encodeIfPresent(active, forKey: SdkCodingKey("active"))
     }
 
     init(options: ReposMethods.ReposUpdateWebhookOptions) {
-        self.config = options.config
-        self.events = options.events
-        self.addEvents = options.addEvents
-        self.removeEvents = options.removeEvents
-        self.active = options.active
+        config = options.config
+        events = options.events
+        addEvents = options.addEvents
+        removeEvents = options.removeEvents
+        active = options.active
     }
 }

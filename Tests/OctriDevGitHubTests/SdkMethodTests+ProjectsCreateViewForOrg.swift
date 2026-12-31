@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projectsCreateViewForOrg")
         await example.expectRefusal {
-        try await client.projects.createViewForOrg(
-                    options: ProjectsMethods.ProjectsCreateViewForOrgOptions(
-                        org: "org",
-                        projectNumber: 1,
-                        name: "All Issues",
-                        layout: example.argument("layout"),
-                        filter: "is:issue",
-                        visibleFields: [123, 456, 789],
-                        sortBy: example.argument("sortBy"),
-                        groupBy: example.argument("sortBy"),
-                        verticalGroupBy: example.argument("sortBy")
-                    )
+            try await client.projects.createViewForOrg(
+                options: ProjectsMethods.ProjectsCreateViewForOrgOptions(
+                    org: "org",
+                    projectNumber: 1,
+                    name: "All Issues",
+                    layout: example.argument("layout"),
+                    filter: "is:issue",
+                    visibleFields: [123, 456, 789],
+                    sortBy: example.argument("sortBy"),
+                    groupBy: example.argument("sortBy"),
+                    verticalGroupBy: example.argument("sortBy")
                 )
+            )
         }
     }
 
@@ -30,19 +30,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projectsCreateViewForOrg", "401")
         await example.expectError(401) {
-        try await client.projects.createViewForOrg(
-                    options: ProjectsMethods.ProjectsCreateViewForOrgOptions(
-                        org: "org",
-                        projectNumber: 1,
-                        name: "All Issues",
-                        layout: example.argument("layout"),
-                        filter: "is:issue",
-                        visibleFields: [123, 456, 789],
-                        sortBy: example.argument("sortBy"),
-                        groupBy: example.argument("sortBy"),
-                        verticalGroupBy: example.argument("sortBy")
-                    )
+            try await client.projects.createViewForOrg(
+                options: ProjectsMethods.ProjectsCreateViewForOrgOptions(
+                    org: "org",
+                    projectNumber: 1,
+                    name: "All Issues",
+                    layout: example.argument("layout"),
+                    filter: "is:issue",
+                    visibleFields: [123, 456, 789],
+                    sortBy: example.argument("sortBy"),
+                    groupBy: example.argument("sortBy"),
+                    verticalGroupBy: example.argument("sortBy")
                 )
+            )
         }
     }
 }

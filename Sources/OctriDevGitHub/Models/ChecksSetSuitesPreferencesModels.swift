@@ -19,10 +19,10 @@ public struct CheckSuitePreferencePreferences: Codable {
     }
 }
 
-extension CheckSuitePreferencePreferences {
-    public init(from decoder: Decoder) throws {
+public extension CheckSuitePreferencePreferences {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.autoTriggerChecks = try container.sdkDecodeIfPresent(.autoTriggerChecks)
+        autoTriggerChecks = try container.sdkDecodeIfPresent(.autoTriggerChecks)
     }
 }
 
@@ -45,11 +45,11 @@ public struct CheckSuitePreference: Codable, SdkResource {
     }
 }
 
-extension CheckSuitePreference {
-    public init(from decoder: Decoder) throws {
+public extension CheckSuitePreference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.preferences = try container.sdkDecodeRequired(.preferences)
-        self.repository = try container.sdkDecodeRequired(.repository)
+        preferences = try container.sdkDecodeRequired(.preferences)
+        repository = try container.sdkDecodeRequired(.repository)
     }
 }
 
@@ -71,10 +71,10 @@ public struct CheckSuitePreferencePreferencesAutoTriggerChecksItem: Codable {
     }
 }
 
-extension CheckSuitePreferencePreferencesAutoTriggerChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension CheckSuitePreferencePreferencesAutoTriggerChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeRequired(.appId)
-        self.setting = try container.sdkDecodeRequired(.setting)
+        appId = try container.sdkDecodeRequired(.appId)
+        setting = try container.sdkDecodeRequired(.setting)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
     /// assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
     /// returned. Use `state=all` to return suggestions in every state, or `state=<state>` to filter to a single state.
@@ -27,7 +27,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListSuggestions(
+    static func issuesListSuggestions(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +47,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/suggestions"
+                "/suggestions",
             ].joined(),
             config: config,
             query: [
@@ -59,7 +59,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListSuggestions",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

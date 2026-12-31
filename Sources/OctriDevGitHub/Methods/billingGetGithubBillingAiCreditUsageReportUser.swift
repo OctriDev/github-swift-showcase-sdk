@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is accessible via this
     /// endpoint.
     ///
@@ -25,7 +25,7 @@ extension BillingMethods {
     ///   - model: The model name to query usage for. The name is not case sensitive.
     ///   - product: The product name to query usage for. The name is not case
     ///     sensitive.
-    public static func billingGetGithubBillingAiCreditUsageReportUser(
+    static func billingGetGithubBillingAiCreditUsageReportUser(
         config: ClientConfig,
         username: String,
         year: Int? = nil,
@@ -54,8 +54,9 @@ extension BillingMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

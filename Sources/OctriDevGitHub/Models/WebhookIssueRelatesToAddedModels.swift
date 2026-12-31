@@ -64,18 +64,18 @@ public struct WebhookIssueRelatesToAdded: Codable {
     }
 }
 
-extension WebhookIssueRelatesToAdded {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssueRelatesToAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.issueId = try container.sdkDecodeIfPresent(.issueId)
-        self.issue = try container.sdkDecodeIfPresent(.issue)
-        self.relatedIssueId = try container.sdkDecodeIfPresent(.relatedIssueId)
-        self.relatedIssue = try container.sdkDecodeIfPresent(.relatedIssue)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        organization = try container.sdkDecodeRequired(.organization)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        issueId = try container.sdkDecodeIfPresent(.issueId)
+        issue = try container.sdkDecodeIfPresent(.issue)
+        relatedIssueId = try container.sdkDecodeIfPresent(.relatedIssueId)
+        relatedIssue = try container.sdkDecodeIfPresent(.relatedIssue)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 

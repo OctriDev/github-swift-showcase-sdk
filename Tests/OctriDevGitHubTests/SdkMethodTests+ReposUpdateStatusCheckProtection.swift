@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdateStatusCheckProtection")
         await example.expectRefusal {
-        try await client.repos.updateStatusCheckProtection(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    strict: true,
-                    contexts: ["continuous-integration/travis-ci"],
-                    checks: example.argument("checks")
-                )
+            try await client.repos.updateStatusCheckProtection(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                strict: true,
+                contexts: ["continuous-integration/travis-ci"],
+                checks: example.argument("checks")
+            )
         }
     }
 
@@ -25,14 +25,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposUpdateStatusCheckProtection", "404")
         await example.expectError(404) {
-        try await client.repos.updateStatusCheckProtection(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    strict: true,
-                    contexts: ["continuous-integration/travis-ci"],
-                    checks: example.argument("checks")
-                )
+            try await client.repos.updateStatusCheckProtection(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                strict: true,
+                contexts: ["continuous-integration/travis-ci"],
+                checks: example.argument("checks")
+            )
         }
     }
 }

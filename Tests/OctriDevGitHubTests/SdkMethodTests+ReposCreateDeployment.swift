@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateDeployment")
         let actual = try await client.repos.createDeployment(
-                    options: ReposMethods.ReposCreateDeploymentOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        ref: "topic-branch",
-                        task: example.argument("task"),
-                        autoMerge: example.argument("task"),
-                        requiredContexts: example.argument("task"),
-                        payload: example.argument("payload"),
-                        environment: example.argument("task"),
-                        description: "Deploy request from hubot",
-                        transientEnvironment: example.argument("task"),
-                        productionEnvironment: example.argument("task")
-                    )
-                )
+            options: ReposMethods.ReposCreateDeploymentOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "topic-branch",
+                task: example.argument("task"),
+                autoMerge: example.argument("task"),
+                requiredContexts: example.argument("task"),
+                payload: example.argument("payload"),
+                environment: example.argument("task"),
+                description: "Deploy request from hubot",
+                transientEnvironment: example.argument("task"),
+                productionEnvironment: example.argument("task")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposCreateDeployment", "422")
         await example.expectError(422) {
-        try await client.repos.createDeployment(
-                    options: ReposMethods.ReposCreateDeploymentOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        ref: "topic-branch",
-                        task: example.argument("task"),
-                        autoMerge: example.argument("task"),
-                        requiredContexts: example.argument("task"),
-                        payload: example.argument("payload"),
-                        environment: example.argument("task"),
-                        description: "Deploy request from hubot",
-                        transientEnvironment: example.argument("task"),
-                        productionEnvironment: example.argument("task")
-                    )
+            try await client.repos.createDeployment(
+                options: ReposMethods.ReposCreateDeploymentOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    ref: "topic-branch",
+                    task: example.argument("task"),
+                    autoMerge: example.argument("task"),
+                    requiredContexts: example.argument("task"),
+                    payload: example.argument("payload"),
+                    environment: example.argument("task"),
+                    description: "Deploy request from hubot",
+                    transientEnvironment: example.argument("task"),
+                    productionEnvironment: example.argument("task")
                 )
+            )
         }
     }
 }

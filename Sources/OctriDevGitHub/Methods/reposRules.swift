@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that would
     /// apply to a branch with that name will be returned. All active rules that apply will be returned, regardless of
     /// the level at which they are configured (e.g. repository or organization). Rules in rulesets with "evaluate" or
@@ -25,7 +25,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetBranchRules(
+    static func reposGetBranchRules(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,13 +42,14 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/rules/branches/",
-                sdkPathParameter("branch", branch)
+                sdkPathParameter("branch", branch),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposGetBranchRules", options: requestOptions)
+            ], decoder: .json, operationId: "reposGetBranchRules", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

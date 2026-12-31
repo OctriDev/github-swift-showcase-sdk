@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves a delivery record for a webhook configured in a repository. Use the repository owner, repository name,
     /// hook ID, and delivery ID to inspect the delivery status, event metadata, and request and response details.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func reposGetWebhookDelivery(
+    static func reposGetWebhookDelivery(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
                 "/deliveries/",
-                sdkPathParameter("delivery_id", deliveryId)
+                sdkPathParameter("delivery_id", deliveryId),
             ].joined(),
             config: config,
             decoder: .json,

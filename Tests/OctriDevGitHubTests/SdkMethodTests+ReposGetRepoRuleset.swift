@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetRepoRuleset")
         let actual = try await client.repos.getRepoRuleset(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    rulesetId: 1,
-                    includesParents: true
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            rulesetId: 1,
+            includesParents: true
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetRepoRuleset", "404")
         await example.expectError(404) {
-        try await client.repos.getRepoRuleset(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    rulesetId: 1,
-                    includesParents: true
-                )
+            try await client.repos.getRepoRuleset(
+                owner: "octocat",
+                repo: "Hello-World",
+                rulesetId: 1,
+                includesParents: true
+            )
         }
     }
 }

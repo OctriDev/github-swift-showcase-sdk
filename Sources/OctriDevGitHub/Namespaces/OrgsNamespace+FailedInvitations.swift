@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-/// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
-/// failed and the reason for the failure.
-    public func listFailedInvitations(
+public extension OrgsNamespace {
+    /// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
+    /// failed and the reason for the failure.
+    func listFailedInvitations(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationInvitation] {
-        return try await OrgsMethods.orgsListFailedInvitations(
+        try await OrgsMethods.orgsListFailedInvitations(
             config: config,
             org: org,
             perPage: perPage,

@@ -9,10 +9,10 @@ extension SdkMethodTests {
     func testActionsDeleteEnvironmentVariable() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteEnvironmentVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name",
-                    environmentName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name",
+            environmentName: "Example Name"
+        )
     }
 }

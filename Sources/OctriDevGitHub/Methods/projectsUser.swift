@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Create draft issue item for the specified user owned project.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ProjectsMethods {
     ///   - projectNumber: The project's number.
     ///   - title: The title of the draft issue item to create in the project.
     ///   - body: The body content of the draft issue item to create in the project.
-    public static func projectsCreateDraftItemForAuthenticatedUser(
+    static func projectsCreateDraftItemForAuthenticatedUser(
         config: ClientConfig,
         userId: String,
         projectNumber: Int,
@@ -32,7 +32,7 @@ extension ProjectsMethods {
                 sdkPathParameter("user_id", userId),
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
-                "/drafts"
+                "/drafts",
             ].joined(),
             config: config,
             body: requestBody,
@@ -51,7 +51,7 @@ struct ProjectsCreateDraftItemForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
     }
 }

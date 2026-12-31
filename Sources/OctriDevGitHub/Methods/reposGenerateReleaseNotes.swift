@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Generate a name and body describing a [release](https://docs.github.com/rest/releases/releases#get-a-release).
     /// The body content will be markdown formatted and contain information like the changes since last release and
     /// users who contributed. The generated release notes are not saved anywhere. They are intended to be generated and
@@ -31,7 +31,7 @@ extension ReposMethods {
     ///     unspecified, the configuration file located in the repository at
     ///     '.github/release.yml' or '.github/release.yaml' will be used. If that is not
     ///     present, the default configuration will be used.
-    public static func reposGenerateReleaseNotes(
+    static func reposGenerateReleaseNotes(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -55,7 +55,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/releases/generate-notes"
+                "/releases/generate-notes",
             ].joined(),
             config: config,
             body: requestBody,
@@ -76,9 +76,9 @@ struct ReposGenerateReleaseNotesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tagName, forKey: SdkCodingKey("tag_name"))
-        try keyedContainer.encodeIfPresent(self.targetCommitish, forKey: SdkCodingKey("target_commitish"))
-        try keyedContainer.encodeIfPresent(self.previousTagName, forKey: SdkCodingKey("previous_tag_name"))
-        try keyedContainer.encodeIfPresent(self.configurationFilePath, forKey: SdkCodingKey("configuration_file_path"))
+        try keyedContainer.encode(tagName, forKey: SdkCodingKey("tag_name"))
+        try keyedContainer.encodeIfPresent(targetCommitish, forKey: SdkCodingKey("target_commitish"))
+        try keyedContainer.encodeIfPresent(previousTagName, forKey: SdkCodingKey("previous_tag_name"))
+        try keyedContainer.encodeIfPresent(configurationFilePath, forKey: SdkCodingKey("configuration_file_path"))
     }
 }

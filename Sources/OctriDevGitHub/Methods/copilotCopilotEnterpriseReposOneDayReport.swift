@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Use this endpoint to retrieve download links for the Copilot enterprise repository report for a specific day.
     /// The report provides per-repository pull request metrics for Copilot across the enterprise, with one entry per
     /// repository. The report contains repository-level pull request activity for the specified day, including the
@@ -22,7 +22,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
     ///   - day: The day to request data for, in `YYYY-MM-DD` format.
-    public static func copilotCopilotEnterpriseReposOneDayReport(
+    static func copilotCopilotEnterpriseReposOneDayReport(
         config: ClientConfig,
         enterprise: String,
         day: String,
@@ -35,7 +35,7 @@ extension CopilotMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/copilot/metrics/reports/repos-1-day"
+                "/copilot/metrics/reports/repos-1-day",
             ].joined(),
             config: config,
             query: [
@@ -44,7 +44,8 @@ extension CopilotMethods {
             decoder: .json,
             operationId: "copilotCopilotEnterpriseReposOneDayReport",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
     ///   - day: The day to request data for, in `YYYY-MM-DD` format.
-    public static func copilotCopilotEnterpriseUserTeamsOneDayReport(
+    static func copilotCopilotEnterpriseUserTeamsOneDayReport(
         config: ClientConfig,
         enterprise: String,
         day: String,
@@ -75,7 +76,7 @@ extension CopilotMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/copilot/metrics/reports/user-teams-1-day"
+                "/copilot/metrics/reports/user-teams-1-day",
             ].joined(),
             config: config,
             query: [
@@ -84,7 +85,8 @@ extension CopilotMethods {
             decoder: .json,
             operationId: "copilotCopilotEnterpriseUserTeamsOneDayReport",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

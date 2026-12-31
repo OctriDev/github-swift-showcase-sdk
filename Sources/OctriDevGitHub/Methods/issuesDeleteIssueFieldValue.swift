@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Remove a specific custom field value from an issue. Only users with push access to the repository can delete
     /// issue field values. If you don't have the proper permissions, you'll receive a `403 Forbidden` response. If the
     /// specified field does not have a value set on the issue, this operation will return a `404` error. This endpoint
@@ -21,7 +21,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - issueFieldId: The unique identifier of the issue field.
-    public static func issuesDeleteIssueFieldValue(
+    static func issuesDeleteIssueFieldValue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension IssuesMethods {
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
                 "/issue-field-values/",
-                sdkPathParameter("issue_field_id", issueFieldId)
+                sdkPathParameter("issue_field_id", issueFieldId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -49,7 +49,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.data

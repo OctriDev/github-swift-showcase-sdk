@@ -13,7 +13,7 @@ public class ProjectsNamespace {
         self.config = config
     }
 
-/// List all projects owned by a specific organization accessible by the authenticated user.
+    /// List all projects owned by a specific organization accessible by the authenticated user.
     public func listForOrg(
         org: String,
         q: String? = nil,
@@ -22,7 +22,7 @@ public class ProjectsNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ProjectsV2] {
-        return try await ProjectsMethods.projectsListForOrg(
+        try await ProjectsMethods.projectsListForOrg(
             config: config,
             org: org,
             q: q,
@@ -33,8 +33,9 @@ public class ProjectsNamespace {
         )
     }
 
-/// Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the organization
-/// and project. The response includes project details such as its title, owner, visibility, and state.
+    /// Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the
+    /// organization
+    /// and project. The response includes project details such as its title, owner, visibility, and state.
     ///
     /// Get a specific organization-owned project.
     public func getForOrg(
@@ -42,7 +43,7 @@ public class ProjectsNamespace {
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2 {
-        return try await ProjectsMethods.projectsGetForOrg(
+        try await ProjectsMethods.projectsGetForOrg(
             config: config,
             projectNumber: projectNumber,
             org: org,
@@ -50,7 +51,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// Create draft issue item for the specified organization owned project.
+    /// Create draft issue item for the specified organization owned project.
     public func createDraftItemForOrg(
         org: String,
         projectNumber: Int,
@@ -58,7 +59,7 @@ public class ProjectsNamespace {
         body: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2ItemSimple {
-        return try await ProjectsMethods.projectsCreateDraftItemForOrg(
+        try await ProjectsMethods.projectsCreateDraftItemForOrg(
             config: config,
             org: org,
             projectNumber: projectNumber,
@@ -68,7 +69,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// List all fields for a specific organization-owned project.
+    /// List all fields for a specific organization-owned project.
     public func listFieldsForOrg(
         projectNumber: Int,
         org: String,
@@ -77,7 +78,7 @@ public class ProjectsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ProjectsV2Field] {
-        return try await ProjectsMethods.projectsListFieldsForOrg(
+        try await ProjectsMethods.projectsListFieldsForOrg(
             config: config,
             projectNumber: projectNumber,
             org: org,
@@ -88,9 +89,11 @@ public class ProjectsNamespace {
         )
     }
 
-/// Creates a field in an organization-owned project. Supply a request body matching a supported field configuration,
-/// such as an issue field reference or a named field with its data type. A single-select field configuration includes
-/// its available options.
+    /// Creates a field in an organization-owned project. Supply a request body matching a supported field
+    /// configuration,
+    /// such as an issue field reference or a named field with its data type. A single-select field configuration
+    /// includes
+    /// its available options.
     ///
     /// Add a field to an organization-owned project.
     public func addFieldForOrg(
@@ -99,7 +102,7 @@ public class ProjectsNamespace {
         body: ProjectsAddFieldForOrgRequestBody,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2Field {
-        return try await ProjectsMethods.projectsAddFieldForOrg(
+        try await ProjectsMethods.projectsAddFieldForOrg(
             config: config,
             projectNumber: projectNumber,
             org: org,
@@ -108,14 +111,14 @@ public class ProjectsNamespace {
         )
     }
 
-/// Get a specific field for an organization-owned project.
+    /// Get a specific field for an organization-owned project.
     public func getFieldForOrg(
         projectNumber: Int,
         fieldId: Int,
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2Field {
-        return try await ProjectsMethods.projectsGetFieldForOrg(
+        try await ProjectsMethods.projectsGetFieldForOrg(
             config: config,
             projectNumber: projectNumber,
             fieldId: fieldId,
@@ -124,7 +127,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// List all items for a specific organization-owned project accessible by the authenticated user.
+    /// List all items for a specific organization-owned project accessible by the authenticated user.
     public func listItemsForOrg(
         projectNumber: Int,
         org: String,
@@ -135,7 +138,7 @@ public class ProjectsNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ProjectsV2ItemWithContent] {
-        return try await ProjectsMethods.projectsListItemsForOrg(
+        try await ProjectsMethods.projectsListItemsForOrg(
             config: config,
             projectNumber: projectNumber,
             org: org,
@@ -148,7 +151,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// Add an issue or pull request item to the specified organization owned project.
+    /// Add an issue or pull request item to the specified organization owned project.
     public func addItemForOrg(
         org: String,
         projectNumber: Int,
@@ -159,7 +162,7 @@ public class ProjectsNamespace {
         number: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2ItemSimple {
-        return try await ProjectsMethods.projectsAddItemForOrg(
+        try await ProjectsMethods.projectsAddItemForOrg(
             config: config,
             org: org,
             projectNumber: projectNumber,
@@ -173,16 +176,16 @@ public class ProjectsNamespace {
     }
 }
 
-extension ProjectsNamespace {
-/// Get a specific item from an organization-owned project.
-    public func getOrgItem(
+public extension ProjectsNamespace {
+    /// Get a specific item from an organization-owned project.
+    func getOrgItem(
         projectNumber: Int,
         org: String,
         itemId: Int,
         fields: ProjectsGetOrgItemFields? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2ItemWithContent {
-        return try await ProjectsMethods.projectsGetOrgItem(
+        try await ProjectsMethods.projectsGetOrgItem(
             config: config,
             projectNumber: projectNumber,
             org: org,
@@ -192,15 +195,15 @@ extension ProjectsNamespace {
         )
     }
 
-/// Update a specific item in an organization-owned project.
-    public func updateItemForOrg(
+    /// Update a specific item in an organization-owned project.
+    func updateItemForOrg(
         projectNumber: Int,
         org: String,
         itemId: Int,
         fields: [ProjectsUpdateItemForOrgRequestBodyFieldsItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2ItemWithContent {
-        return try await ProjectsMethods.projectsUpdateItemForOrg(
+        try await ProjectsMethods.projectsUpdateItemForOrg(
             config: config,
             projectNumber: projectNumber,
             org: org,
@@ -210,15 +213,15 @@ extension ProjectsNamespace {
         )
     }
 
-/// Delete a specific item from an organization-owned project.
+    /// Delete a specific item from an organization-owned project.
     @discardableResult
-    public func deleteItemForOrg(
+    func deleteItemForOrg(
         projectNumber: Int,
         org: String,
         itemId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectsMethods.projectsDeleteItemForOrg(
+        try await ProjectsMethods.projectsDeleteItemForOrg(
             config: config,
             projectNumber: projectNumber,
             org: org,
@@ -227,21 +230,21 @@ extension ProjectsNamespace {
         )
     }
 
-/// Create a new view in an organization-owned project. Views allow you to customize how items in a project are
-/// displayed and filtered.
-    public func createViewForOrg(
+    /// Create a new view in an organization-owned project. Views allow you to customize how items in a project are
+    /// displayed and filtered.
+    func createViewForOrg(
         options: ProjectsMethods.ProjectsCreateViewForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2View {
-        return try await ProjectsMethods.projectsCreateViewForOrg(
+        try await ProjectsMethods.projectsCreateViewForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// List items in an organization project with the saved view's filter applied.
-    public func listViewItemsForOrg(
+    /// List items in an organization project with the saved view's filter applied.
+    func listViewItemsForOrg(
         projectNumber: Int,
         org: String,
         viewNumber: Int,
@@ -251,7 +254,7 @@ extension ProjectsNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ProjectsV2ItemWithContent] {
-        return try await ProjectsMethods.projectsListViewItemsForOrg(
+        try await ProjectsMethods.projectsListViewItemsForOrg(
             config: config,
             projectNumber: projectNumber,
             org: org,
@@ -264,15 +267,15 @@ extension ProjectsNamespace {
         )
     }
 
-/// Create draft issue item for the specified user owned project.
-    public func createDraftItemForAuthenticatedUser(
+    /// Create draft issue item for the specified user owned project.
+    func createDraftItemForAuthenticatedUser(
         userId: String,
         projectNumber: Int,
         title: String,
         body: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2ItemSimple {
-        return try await ProjectsMethods.projectsCreateDraftItemForAuthenticatedUser(
+        try await ProjectsMethods.projectsCreateDraftItemForAuthenticatedUser(
             config: config,
             userId: userId,
             projectNumber: projectNumber,
@@ -282,21 +285,21 @@ extension ProjectsNamespace {
         )
     }
 
-/// Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
-/// filtered.
-    public func createViewForUser(
+    /// Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
+    /// filtered.
+    func createViewForUser(
         options: ProjectsMethods.ProjectsCreateViewForUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2View {
-        return try await ProjectsMethods.projectsCreateViewForUser(
+        try await ProjectsMethods.projectsCreateViewForUser(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// List all projects owned by a specific user accessible by the authenticated user.
-    public func listForUser(
+    /// List all projects owned by a specific user accessible by the authenticated user.
+    func listForUser(
         username: String,
         q: String? = nil,
         before: String? = nil,
@@ -304,7 +307,7 @@ extension ProjectsNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ProjectsV2] {
-        return try await ProjectsMethods.projectsListForUser(
+        try await ProjectsMethods.projectsListForUser(
             config: config,
             username: username,
             q: q,
@@ -316,17 +319,18 @@ extension ProjectsNamespace {
     }
 }
 
-extension ProjectsNamespace {
-/// Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to identify
-/// the user and project; the response includes project metadata and ownership details.
+public extension ProjectsNamespace {
+    /// Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to
+    /// identify
+    /// the user and project; the response includes project metadata and ownership details.
     ///
     /// Get a specific user-owned project.
-    public func getForUser(
+    func getForUser(
         projectNumber: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2 {
-        return try await ProjectsMethods.projectsGetForUser(
+        try await ProjectsMethods.projectsGetForUser(
             config: config,
             projectNumber: projectNumber,
             username: username,
@@ -334,8 +338,8 @@ extension ProjectsNamespace {
         )
     }
 
-/// List all fields for a specific user-owned project.
-    public func listFieldsForUser(
+    /// List all fields for a specific user-owned project.
+    func listFieldsForUser(
         projectNumber: Int,
         username: String,
         perPage: Int? = nil,
@@ -343,7 +347,7 @@ extension ProjectsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ProjectsV2Field] {
-        return try await ProjectsMethods.projectsListFieldsForUser(
+        try await ProjectsMethods.projectsListFieldsForUser(
             config: config,
             projectNumber: projectNumber,
             username: username,
@@ -354,18 +358,19 @@ extension ProjectsNamespace {
         )
     }
 
-/// Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date, single_select,
-/// or iteration and provide the configuration required for that type. A 201 response returns the created field,
-/// including its identifier and project URL.
+    /// Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date,
+    /// single_select,
+    /// or iteration and provide the configuration required for that type. A 201 response returns the created field,
+    /// including its identifier and project URL.
     ///
     /// Add a field to a specified user owned project.
-    public func addFieldForUser(
+    func addFieldForUser(
         username: String,
         projectNumber: Int,
         body: ProjectsAddFieldForUserRequestBody,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2Field {
-        return try await ProjectsMethods.projectsAddFieldForUser(
+        try await ProjectsMethods.projectsAddFieldForUser(
             config: config,
             username: username,
             projectNumber: projectNumber,
@@ -374,18 +379,19 @@ extension ProjectsNamespace {
         )
     }
 
-/// Retrieves a specific field from a project owned by the specified user. Use the project number and field identifier
-/// to select the field to inspect. The response includes the field's name, data type, project URL, and any field
-/// configuration.
+    /// Retrieves a specific field from a project owned by the specified user. Use the project number and field
+    /// identifier
+    /// to select the field to inspect. The response includes the field's name, data type, project URL, and any field
+    /// configuration.
     ///
     /// Get a specific field for a user-owned project.
-    public func getFieldForUser(
+    func getFieldForUser(
         projectNumber: Int,
         fieldId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2Field {
-        return try await ProjectsMethods.projectsGetFieldForUser(
+        try await ProjectsMethods.projectsGetFieldForUser(
             config: config,
             projectNumber: projectNumber,
             fieldId: fieldId,
@@ -394,8 +400,8 @@ extension ProjectsNamespace {
         )
     }
 
-/// List all items for a specific user-owned project accessible by the authenticated user.
-    public func listItemsForUser(
+    /// List all items for a specific user-owned project accessible by the authenticated user.
+    func listItemsForUser(
         projectNumber: Int,
         username: String,
         before: String? = nil,
@@ -405,7 +411,7 @@ extension ProjectsNamespace {
         fields: ProjectsListItemsForUserFields? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ProjectsV2ItemWithContent] {
-        return try await ProjectsMethods.projectsListItemsForUser(
+        try await ProjectsMethods.projectsListItemsForUser(
             config: config,
             projectNumber: projectNumber,
             username: username,
@@ -418,8 +424,8 @@ extension ProjectsNamespace {
         )
     }
 
-/// Add an issue or pull request item to the specified user owned project.
-    public func addItemForUser(
+    /// Add an issue or pull request item to the specified user owned project.
+    func addItemForUser(
         username: String,
         projectNumber: Int,
         type: ProjectsAddItemForUserRequestBodyType,
@@ -429,7 +435,7 @@ extension ProjectsNamespace {
         number: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2ItemSimple {
-        return try await ProjectsMethods.projectsAddItemForUser(
+        try await ProjectsMethods.projectsAddItemForUser(
             config: config,
             username: username,
             projectNumber: projectNumber,
@@ -442,19 +448,20 @@ extension ProjectsNamespace {
         )
     }
 
-/// Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
-/// values; when omitted, the response includes the title field. The item response also identifies its content type and
-/// includes item and project details.
+    /// Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
+    /// values; when omitted, the response includes the title field. The item response also identifies its content type
+    /// and
+    /// includes item and project details.
     ///
     /// Get a specific item from a user-owned project.
-    public func getUserItem(
+    func getUserItem(
         projectNumber: Int,
         username: String,
         itemId: Int,
         fields: ProjectsGetUserItemFields? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2ItemWithContent {
-        return try await ProjectsMethods.projectsGetUserItem(
+        try await ProjectsMethods.projectsGetUserItem(
             config: config,
             projectNumber: projectNumber,
             username: username,
@@ -464,19 +471,19 @@ extension ProjectsNamespace {
         )
     }
 
-/// Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
-/// values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
-/// returns the updated project item.
+    /// Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
+    /// values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
+    /// returns the updated project item.
     ///
     /// Update a specific item in a user-owned project.
-    public func updateItemForUser(
+    func updateItemForUser(
         projectNumber: Int,
         username: String,
         itemId: Int,
         fields: [ProjectsUpdateItemForUserRequestBodyFieldsItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsV2ItemWithContent {
-        return try await ProjectsMethods.projectsUpdateItemForUser(
+        try await ProjectsMethods.projectsUpdateItemForUser(
             config: config,
             projectNumber: projectNumber,
             username: username,
@@ -487,19 +494,20 @@ extension ProjectsNamespace {
     }
 }
 
-extension ProjectsNamespace {
-/// Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
-/// item identifier to select the item to remove. A 204 response confirms the deletion and contains no response body.
+public extension ProjectsNamespace {
+    /// Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
+    /// item identifier to select the item to remove. A 204 response confirms the deletion and contains no response
+    /// body.
     ///
     /// Delete a specific item from a user-owned project.
     @discardableResult
-    public func deleteItemForUser(
+    func deleteItemForUser(
         projectNumber: Int,
         username: String,
         itemId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectsMethods.projectsDeleteItemForUser(
+        try await ProjectsMethods.projectsDeleteItemForUser(
             config: config,
             projectNumber: projectNumber,
             username: username,
@@ -508,8 +516,8 @@ extension ProjectsNamespace {
         )
     }
 
-/// List items in a user project with the saved view's filter applied.
-    public func listViewItemsForUser(
+    /// List items in a user project with the saved view's filter applied.
+    func listViewItemsForUser(
         projectNumber: Int,
         username: String,
         viewNumber: Int,
@@ -519,7 +527,7 @@ extension ProjectsNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ProjectsV2ItemWithContent] {
-        return try await ProjectsMethods.projectsListViewItemsForUser(
+        try await ProjectsMethods.projectsListViewItemsForUser(
             config: config,
             projectNumber: projectNumber,
             username: username,

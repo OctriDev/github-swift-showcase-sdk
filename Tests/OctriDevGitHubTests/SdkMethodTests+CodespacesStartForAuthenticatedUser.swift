@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesStartForAuthenticatedUser")
         let actual = try await client.codespaces.startForAuthenticatedUser(
-                    codespaceName: "Example Name"
-                )
+            codespaceName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codespacesStartForAuthenticatedUser", "400")
         await example.expectError(400) {
-        try await client.codespaces.startForAuthenticatedUser(
-                    codespaceName: "Example Name"
-                )
+            try await client.codespaces.startForAuthenticatedUser(
+                codespaceName: "Example Name"
+            )
         }
     }
 }

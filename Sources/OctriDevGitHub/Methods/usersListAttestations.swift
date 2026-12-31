@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// List a collection of artifact attestations with a given subject digest that are associated with repositories
     /// owned by a user. The collection of attestations returned by this endpoint is filtered according to the
     /// authenticated user's permissions; if the authenticated user cannot read a repository, the attestations
@@ -32,7 +32,7 @@ extension UsersMethods {
     ///   - predicateType: Optional filter for fetching attestations with a given
     ///     predicate type. This option accepts `provenance`, `sbom`, `release`, or
     ///     freeform text for custom predicate types.
-    public static func usersListAttestations(
+    static func usersListAttestations(
         config: ClientConfig,
         username: String,
         subjectDigest: String,
@@ -48,7 +48,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("username", username),
                 "/attestations/",
-                sdkPathParameter("subject_digest", subjectDigest)
+                sdkPathParameter("subject_digest", subjectDigest),
             ].joined(),
             config: config,
             query: [
@@ -60,7 +60,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListAttestations",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

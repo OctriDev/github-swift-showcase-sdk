@@ -11,14 +11,11 @@ public indirect enum RepositoryRulesetConditionsValue {
 }
 
 extension RepositoryRulesetConditionsValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -53,7 +50,9 @@ extension RepositoryRulesetConditionsValue {
         if let value = try? container.decode(RepositoryRulesetConditions.self) {
             return .repositoryRulesetConditions(value)
         }
-        if let value = try? container.decode(OrgRulesetConditions.self) { return .orgRulesetConditions(value) }
+        if let value = try? container.decode(OrgRulesetConditions.self) {
+            return .orgRulesetConditions(value)
+        }
         return nil
     }
 }
@@ -70,17 +69,17 @@ public struct RepositoryRulesetLinks: Codable {
         case html
     }
 
-    public init(`self` selfValue: RepositoryRulesetLinksSelf? = nil, html: RepositoryRulesetLinksHtml? = nil) {
+    public init(self selfValue: RepositoryRulesetLinksSelf? = nil, html: RepositoryRulesetLinksHtml? = nil) {
         self.`self` = selfValue
         self.html = html
     }
 }
 
-extension RepositoryRulesetLinks {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.`self` = try container.sdkDecodeIfPresent(.`self`)
-        self.html = try container.sdkDecodeIfPresent(.html)
+        html = try container.sdkDecodeIfPresent(.html)
     }
 }
 
@@ -174,27 +173,27 @@ public struct RepositoryRuleset: Codable, SdkResource {
     }
 }
 
-extension RepositoryRuleset {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.enforcement = try container.sdkDecodeRequired(.enforcement)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.sourceType = try container.sdkDecodeIfPresent(.sourceType)
-        self.bypassActors = try container.sdkDecodeIfPresent(.bypassActors)
-        self.currentUserCanBypass = try container.sdkDecodeIfPresent(.currentUserCanBypass)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.conditions = try container.sdkDecodeIfPresent(.conditions)
-        self.rules = try container.sdkDecodeIfPresent(.rules)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeRequired(.source)
+        enforcement = try container.sdkDecodeRequired(.enforcement)
+        target = try container.sdkDecodeIfPresent(.target)
+        sourceType = try container.sdkDecodeIfPresent(.sourceType)
+        bypassActors = try container.sdkDecodeIfPresent(.bypassActors)
+        currentUserCanBypass = try container.sdkDecodeIfPresent(.currentUserCanBypass)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        links = try container.sdkDecodeIfPresent(.links)
+        conditions = try container.sdkDecodeIfPresent(.conditions)
+        rules = try container.sdkDecodeIfPresent(.rules)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -219,11 +218,11 @@ public struct RepositoryRulesetConditionsRefName: Codable {
     }
 }
 
-extension RepositoryRulesetConditionsRefName {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetConditionsRefName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.exclude = try container.sdkDecodeIfPresent(.exclude)
+        include = try container.sdkDecodeIfPresent(.include)
+        exclude = try container.sdkDecodeIfPresent(.exclude)
     }
 }
 
@@ -241,10 +240,10 @@ public struct RepositoryRulesetLinksSelf: Codable {
     }
 }
 
-extension RepositoryRulesetLinksSelf {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetLinksSelf {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeIfPresent(.href)
+        href = try container.sdkDecodeIfPresent(.href)
     }
 }
 
@@ -262,10 +261,10 @@ public struct RepositoryRulesetConditions: Codable {
     }
 }
 
-extension RepositoryRulesetConditions {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetConditions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.refName = try container.sdkDecodeIfPresent(.refName)
+        refName = try container.sdkDecodeIfPresent(.refName)
     }
 }
 
@@ -283,10 +282,10 @@ public struct RepositoryRulesetLinksHtml: Codable {
     }
 }
 
-extension RepositoryRulesetLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeIfPresent(.href)
+        href = try container.sdkDecodeIfPresent(.href)
     }
 }
 
@@ -330,17 +329,17 @@ public struct RepositoryRulesetBypassActor: Codable {
     }
 }
 
-extension RepositoryRulesetBypassActor {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetBypassActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actorType = try container.sdkDecodeRequired(.actorType)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.bypassMode = try container.sdkDecodeIfPresent(.bypassMode)
+        actorType = try container.sdkDecodeRequired(.actorType)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        bypassMode = try container.sdkDecodeIfPresent(.bypassMode)
     }
 }
 
-extension RepositoryRulesetBypassActor {
-    public func encode(to encoder: Encoder) throws {
+public extension RepositoryRulesetBypassActor {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(actorType, forKey: .actorType)
         try container.encodeIfPresent(actorId, forKey: .actorId)

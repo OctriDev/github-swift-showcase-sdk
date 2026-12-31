@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
     /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
     /// scope to use this endpoint. If the repository is private, the `repo` scope is also required.
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListSelfHostedRunnersForOrg(
+    static func actionsListSelfHostedRunnersForOrg(
         config: ClientConfig,
         org: String,
         name: String? = nil,
@@ -35,7 +35,8 @@ extension ActionsMethods {
                 SdkQueryParameter("name", value: name),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListSelfHostedRunnersForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListSelfHostedRunnersForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -47,7 +48,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - version: The runner version to look up.
-    public static func actionsGetRunnerVersionDeprecationForOrg(
+    static func actionsGetRunnerVersionDeprecationForOrg(
         config: ClientConfig,
         org: String,
         version: String,
@@ -59,7 +60,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/runners/deprecations/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .json,

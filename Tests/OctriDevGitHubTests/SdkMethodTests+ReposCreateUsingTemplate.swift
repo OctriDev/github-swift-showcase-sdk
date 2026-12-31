@@ -10,15 +10,15 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateUsingTemplate")
         await example.expectRefusal {
-        try await client.repos.createUsingTemplate(
-                    templateOwner: "template_owner",
-                    templateRepo: "template_repo",
-                    name: "Hello-World",
-                    owner: "octocat",
-                    description: "This is your first repository",
-                    includeAllBranches: false,
-                    private: false
-                )
+            try await client.repos.createUsingTemplate(
+                templateOwner: "template_owner",
+                templateRepo: "template_repo",
+                name: "Hello-World",
+                owner: "octocat",
+                description: "This is your first repository",
+                includeAllBranches: false,
+                private: false
+            )
         }
     }
 }

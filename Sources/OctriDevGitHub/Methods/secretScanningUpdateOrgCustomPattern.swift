@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
-    public struct SecretScanningUpdateOrgCustomPatternOptions: Codable {
+public extension SecretScanningMethods {
+    struct SecretScanningUpdateOrgCustomPatternOptions: Codable {
         public var org: String
         public var patternId: Int
         public var customPatternVersion: SecretScanningRowVersion?
@@ -53,7 +53,7 @@ extension SecretScanningMethods {
     ///   - endDelimiter: The updated end delimiter regex for the custom pattern.
     ///   - mustMatch: Updated list of regexes that the secret must match.
     ///   - mustNotMatch: Updated list of regexes that the secret must not match.
-    public static func secretScanningUpdateOrgCustomPattern(
+    static func secretScanningUpdateOrgCustomPattern(
         config: ClientConfig,
         options: SecretScanningUpdateOrgCustomPatternOptions,
         requestOptions: RequestOptions? = nil
@@ -66,7 +66,7 @@ extension SecretScanningMethods {
                 "/orgs/",
                 sdkPathParameter("org", options.org),
                 "/secret-scanning/custom-patterns/",
-                sdkPathParameter("pattern_id", options.patternId)
+                sdkPathParameter("pattern_id", options.patternId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -78,7 +78,7 @@ extension SecretScanningMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "412": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -95,20 +95,20 @@ struct SecretScanningUpdateOrgCustomPatternRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.customPatternVersion, forKey: SdkCodingKey("custom_pattern_version"))
-        try keyedContainer.encodeIfPresent(self.pattern, forKey: SdkCodingKey("pattern"))
-        try keyedContainer.encodeIfPresent(self.startDelimiter, forKey: SdkCodingKey("start_delimiter"))
-        try keyedContainer.encodeIfPresent(self.endDelimiter, forKey: SdkCodingKey("end_delimiter"))
-        try keyedContainer.encodeIfPresent(self.mustMatch, forKey: SdkCodingKey("must_match"))
-        try keyedContainer.encodeIfPresent(self.mustNotMatch, forKey: SdkCodingKey("must_not_match"))
+        try keyedContainer.encode(customPatternVersion, forKey: SdkCodingKey("custom_pattern_version"))
+        try keyedContainer.encodeIfPresent(pattern, forKey: SdkCodingKey("pattern"))
+        try keyedContainer.encodeIfPresent(startDelimiter, forKey: SdkCodingKey("start_delimiter"))
+        try keyedContainer.encodeIfPresent(endDelimiter, forKey: SdkCodingKey("end_delimiter"))
+        try keyedContainer.encodeIfPresent(mustMatch, forKey: SdkCodingKey("must_match"))
+        try keyedContainer.encodeIfPresent(mustNotMatch, forKey: SdkCodingKey("must_not_match"))
     }
 
     init(options: SecretScanningMethods.SecretScanningUpdateOrgCustomPatternOptions) {
-        self.customPatternVersion = options.customPatternVersion
-        self.pattern = options.pattern
-        self.startDelimiter = options.startDelimiter
-        self.endDelimiter = options.endDelimiter
-        self.mustMatch = options.mustMatch
-        self.mustNotMatch = options.mustNotMatch
+        customPatternVersion = options.customPatternVersion
+        pattern = options.pattern
+        startDelimiter = options.startDelimiter
+        endDelimiter = options.endDelimiter
+        mustMatch = options.mustMatch
+        mustNotMatch = options.mustNotMatch
     }
 }

@@ -27,11 +27,11 @@ public struct SelfHostedRunnersSettings: Codable, SdkResource {
     }
 }
 
-extension SelfHostedRunnersSettings {
-    public init(from decoder: Decoder) throws {
+public extension SelfHostedRunnersSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabledRepositories = try container.sdkDecodeRequired(.enabledRepositories)
-        self.selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
+        enabledRepositories = try container.sdkDecodeRequired(.enabledRepositories)
+        selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
     }
 }
 

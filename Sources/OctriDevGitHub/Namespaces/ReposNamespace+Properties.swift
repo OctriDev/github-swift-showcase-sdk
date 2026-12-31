@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Gets all custom property values that are set for a repository. Users with read access to the repository can use this
-/// endpoint.
-    public func customPropertiesForReposGetRepositoryValues(
+public extension ReposNamespace {
+    /// Gets all custom property values that are set for a repository. Users with read access to the repository can use
+    /// this
+    /// endpoint.
+    func customPropertiesForReposGetRepositoryValues(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CustomPropertyValue] {
-        return try await ReposMethods.reposCustomPropertiesForReposGetRepositoryValues(
+        try await ReposMethods.reposCustomPropertiesForReposGetRepositoryValues(
             config: config,
             owner: owner,
             repo: repo,
@@ -23,17 +24,18 @@ extension ReposNamespace {
         )
     }
 
-/// Create new or update existing custom property values for a repository. Using a value of `null` for a custom property
-/// will remove or 'unset' the property value from the repository. Repository admins and other users with the
-/// repository-level "edit custom property values" fine-grained permission can use this endpoint.
+    /// Create new or update existing custom property values for a repository. Using a value of `null` for a custom
+    /// property
+    /// will remove or 'unset' the property value from the repository. Repository admins and other users with the
+    /// repository-level "edit custom property values" fine-grained permission can use this endpoint.
     @discardableResult
-    public func customPropertiesForReposCreateOrUpdateRepositoryValues(
+    func customPropertiesForReposCreateOrUpdateRepositoryValues(
         owner: String,
         repo: String,
         properties: [CustomPropertyValue],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
+        try await ReposMethods.reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
             config: config,
             owner: owner,
             repo: repo,

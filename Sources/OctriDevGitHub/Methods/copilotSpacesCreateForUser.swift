@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Creates a new Copilot Space owned by a user. Only the authenticated user can create spaces for their own
     /// account. Users can create personal Copilot Spaces for their individual use. OAuth app tokens and personal access
     /// tokens (classic) need the `read:user` scope to use this endpoint.
@@ -22,7 +22,7 @@ extension CopilotSpacesMethods {
     ///     publicly readable Note: User spaces do not support writer or admin base
     ///     roles.
     ///   - resourcesAttributes: Resources to attach to the space.
-    public static func copilotSpacesCreateForUser(
+    static func copilotSpacesCreateForUser(
         config: ClientConfig,
         username: String,
         name: String,
@@ -32,7 +32,7 @@ extension CopilotSpacesMethods {
         resourcesAttributes: [CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        if let generalInstructions = generalInstructions {
+        if let generalInstructions {
             try validateLength("general_instructions", generalInstructions, max: 4000)
         }
 
@@ -65,7 +65,7 @@ extension CopilotSpacesMethods {
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
-    public static func copilotSpacesGetForUser(
+    static func copilotSpacesGetForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -77,7 +77,7 @@ extension CopilotSpacesMethods {
                 "/users/",
                 sdkPathParameter("username", username),
                 "/copilot-spaces/",
-                sdkPathParameter("space_number", spaceNumber)
+                sdkPathParameter("space_number", spaceNumber),
             ].joined(),
             config: config,
             decoder: .json,
@@ -109,10 +109,10 @@ struct CopilotSpacesCreateForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.generalInstructions, forKey: SdkCodingKey("general_instructions"))
-        try keyedContainer.encodeIfPresent(self.baseRole, forKey: SdkCodingKey("base_role"))
-        try keyedContainer.encodeIfPresent(self.resourcesAttributes, forKey: SdkCodingKey("resources_attributes"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(generalInstructions, forKey: SdkCodingKey("general_instructions"))
+        try keyedContainer.encodeIfPresent(baseRole, forKey: SdkCodingKey("base_role"))
+        try keyedContainer.encodeIfPresent(resourcesAttributes, forKey: SdkCodingKey("resources_attributes"))
     }
 }

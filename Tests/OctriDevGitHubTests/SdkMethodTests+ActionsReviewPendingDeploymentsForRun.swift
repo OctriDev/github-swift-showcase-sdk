@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsReviewPendingDeploymentsForRun")
         let actual = try await client.actions.reviewPendingDeploymentsForRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1,
-                    environmentIds: [161171787],
-                    state: example.argument("state"),
-                    comment: "Ship it!"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runId: 1,
+            environmentIds: [161_171_787],
+            state: example.argument("state"),
+            comment: "Ship it!"
+        )
         try example.expect(actual)
     }
 }

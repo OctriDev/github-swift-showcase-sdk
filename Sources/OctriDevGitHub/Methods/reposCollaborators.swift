@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// For organization-owned repositories, the list of collaborators includes outside collaborators, organization
     /// members that are direct collaborators, organization members with access through team memberships, organization
     /// members with access through default organization permissions, and organization owners. The `permissions` hash
@@ -35,7 +35,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListCollaborators(
+    static func reposListCollaborators(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -52,7 +52,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/collaborators"
+                "/collaborators",
             ].joined(),
             config: config,
             query: [
@@ -64,7 +64,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListCollaborators",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

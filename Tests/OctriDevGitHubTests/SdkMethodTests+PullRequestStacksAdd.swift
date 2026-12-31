@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullRequestStacksAdd")
         let actual = try await client.pulls.requestStacksAdd(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    stackNumber: 1,
-                    pullRequests: [104, 102]
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            stackNumber: 1,
+            pullRequests: [104, 102]
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("pullRequestStacksAdd", "404")
         await example.expectError(404) {
-        try await client.pulls.requestStacksAdd(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    stackNumber: 1,
-                    pullRequests: [104, 102]
-                )
+            try await client.pulls.requestStacksAdd(
+                owner: "octocat",
+                repo: "Hello-World",
+                stackNumber: 1,
+                pullRequests: [104, 102]
+            )
         }
     }
 }

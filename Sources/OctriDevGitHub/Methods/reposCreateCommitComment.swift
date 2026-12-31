@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Create a comment for a commit using its `:commit_sha`. Access to commit comments can be controlled by
     /// organization owners. For more information, see "Managing commit comments for your organization". This endpoint
     /// triggers notifications. Creating content too quickly using this endpoint may result in secondary rate limiting.
@@ -32,7 +32,7 @@ extension ReposMethods {
     ///   - position: Line index in the diff to comment on.
     ///   - line: **Closing down notice**. Use **position** parameter instead. Line
     ///     number in the file to comment on.
-    public static func reposCreateCommitComment(
+    static func reposCreateCommitComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -54,7 +54,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/commits/",
                 sdkPathParameter("commit_sha", commitSha),
-                "/comments"
+                "/comments",
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,9 +75,9 @@ struct ReposCreateCommitCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encodeIfPresent(self.position, forKey: SdkCodingKey("position"))
-        try keyedContainer.encodeIfPresent(self.line, forKey: SdkCodingKey("line"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encodeIfPresent(position, forKey: SdkCodingKey("position"))
+        try keyedContainer.encodeIfPresent(line, forKey: SdkCodingKey("line"))
     }
 }

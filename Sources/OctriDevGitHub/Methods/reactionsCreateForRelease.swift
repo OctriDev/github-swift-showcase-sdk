@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// Create a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with
     /// a `Status: 200 OK` means that you already added the reaction type to this release.
     ///
@@ -20,7 +20,7 @@ extension ReactionsMethods {
     ///   - content: The [reaction
     ///     type](https://docs.github.com/rest/reactions/reactions#about-reactions) to
     ///     add to the release.
-    public static func reactionsCreateForRelease(
+    static func reactionsCreateForRelease(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension ReactionsMethods {
                 sdkPathParameter("repo", repo),
                 "/releases/",
                 sdkPathParameter("release_id", releaseId),
-                "/reactions"
+                "/reactions",
             ].joined(),
             config: config,
             body: requestBody,
@@ -71,6 +71,6 @@ struct ReactionsCreateForReleaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.content, forKey: SdkCodingKey("content"))
+        try keyedContainer.encode(content, forKey: SdkCodingKey("content"))
     }
 }

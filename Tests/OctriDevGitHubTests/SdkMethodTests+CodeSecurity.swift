@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityAttachConfiguration")
         let actual = try await client.codeSecurity.attachConfiguration(
-                    org: "org",
-                    configurationId: 1,
-                    scope: example.argument("scope"),
-                    selectedRepositoryIds: [32, 91]
-                )
+            org: "org",
+            configurationId: 1,
+            scope: example.argument("scope"),
+            selectedRepositoryIds: [32, 91]
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityAttachConfiguration", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.attachConfiguration(
-                    org: "org",
-                    configurationId: 1,
-                    scope: example.argument("scope"),
-                    selectedRepositoryIds: [32, 91]
-                )
+            try await client.codeSecurity.attachConfiguration(
+                org: "org",
+                configurationId: 1,
+                scope: example.argument("scope"),
+                selectedRepositoryIds: [32, 91]
+            )
         }
     }
 
@@ -35,10 +35,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityAttachEnterpriseConfiguration")
         let actual = try await client.codeSecurity.attachEnterpriseConfiguration(
-                    enterprise: "enterprise",
-                    configurationId: 1,
-                    scope: example.argument("scope")
-                )
+            enterprise: "enterprise",
+            configurationId: 1,
+            scope: example.argument("scope")
+        )
         try example.expect(actual)
     }
 
@@ -46,11 +46,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecurityAttachEnterpriseConfiguration", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.attachEnterpriseConfiguration(
-                    enterprise: "enterprise",
-                    configurationId: 1,
-                    scope: example.argument("scope")
-                )
+            try await client.codeSecurity.attachEnterpriseConfiguration(
+                enterprise: "enterprise",
+                configurationId: 1,
+                scope: example.argument("scope")
+            )
         }
     }
 
@@ -58,36 +58,36 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityCreateConfiguration")
         let actual = try await client.codeSecurity.createConfiguration(
-                    options: CodeSecurityMethods.CodeSecurityCreateConfigurationOptions(
-                        org: "org",
-                        name: "octo-org recommended settings",
-                        description: "This is a code security configuration for octo-org",
-                        advancedSecurity: example.argument("advancedSecurity"),
-                        codeSecurity: example.argument("codeSecurity"),
-                        dependencyGraph: example.argument("codeSecurity"),
-                        dependencyGraphAutosubmitAction: example.argument("codeSecurity"),
-                        dependencyGraphAutosubmitActionOptions: example.argument("codeSecurity"),
-                        dependabotAlerts: example.argument("advancedSecurity"),
-                        dependabotSecurityUpdates: example.argument("dependabotSecurityUpdates"),
-                        dependabotDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        codeScanningOptions: example.argument("codeSecurity"),
-                        codeScanningDefaultSetup: example.argument("codeSecurity"),
-                        codeScanningDefaultSetupOptions: example.argument("codeSecurity"),
-                        codeScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        secretProtection: example.argument("codeSecurity"),
-                        secretScanning: example.argument("advancedSecurity"),
-                        secretScanningPushProtection: example.argument("codeSecurity"),
-                        secretScanningDelegatedBypass: example.argument("codeSecurity"),
-                        secretScanningDelegatedBypassOptions: example.argument("codeSecurity"),
-                        secretScanningValidityChecks: example.argument("codeSecurity"),
-                        secretScanningNonProviderPatterns: example.argument("codeSecurity"),
-                        secretScanningGenericSecrets: example.argument("codeSecurity"),
-                        secretScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        secretScanningExtendedMetadata: example.argument("codeSecurity"),
-                        privateVulnerabilityReporting: example.argument("codeSecurity"),
-                        enforcement: example.argument("codeSecurity")
-                    )
-                )
+            options: CodeSecurityMethods.CodeSecurityCreateConfigurationOptions(
+                org: "org",
+                name: "octo-org recommended settings",
+                description: "This is a code security configuration for octo-org",
+                advancedSecurity: example.argument("advancedSecurity"),
+                codeSecurity: example.argument("codeSecurity"),
+                dependencyGraph: example.argument("codeSecurity"),
+                dependencyGraphAutosubmitAction: example.argument("codeSecurity"),
+                dependencyGraphAutosubmitActionOptions: example.argument("codeSecurity"),
+                dependabotAlerts: example.argument("advancedSecurity"),
+                dependabotSecurityUpdates: example.argument("dependabotSecurityUpdates"),
+                dependabotDelegatedAlertDismissal: example.argument("codeSecurity"),
+                codeScanningOptions: example.argument("codeSecurity"),
+                codeScanningDefaultSetup: example.argument("codeSecurity"),
+                codeScanningDefaultSetupOptions: example.argument("codeSecurity"),
+                codeScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
+                secretProtection: example.argument("codeSecurity"),
+                secretScanning: example.argument("advancedSecurity"),
+                secretScanningPushProtection: example.argument("codeSecurity"),
+                secretScanningDelegatedBypass: example.argument("codeSecurity"),
+                secretScanningDelegatedBypassOptions: example.argument("codeSecurity"),
+                secretScanningValidityChecks: example.argument("codeSecurity"),
+                secretScanningNonProviderPatterns: example.argument("codeSecurity"),
+                secretScanningGenericSecrets: example.argument("codeSecurity"),
+                secretScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
+                secretScanningExtendedMetadata: example.argument("codeSecurity"),
+                privateVulnerabilityReporting: example.argument("codeSecurity"),
+                enforcement: example.argument("codeSecurity")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -95,37 +95,37 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityCreateConfiguration", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.createConfiguration(
-                    options: CodeSecurityMethods.CodeSecurityCreateConfigurationOptions(
-                        org: "org",
-                        name: "octo-org recommended settings",
-                        description: "This is a code security configuration for octo-org",
-                        advancedSecurity: example.argument("advancedSecurity"),
-                        codeSecurity: example.argument("codeSecurity"),
-                        dependencyGraph: example.argument("codeSecurity"),
-                        dependencyGraphAutosubmitAction: example.argument("codeSecurity"),
-                        dependencyGraphAutosubmitActionOptions: example.argument("codeSecurity"),
-                        dependabotAlerts: example.argument("advancedSecurity"),
-                        dependabotSecurityUpdates: example.argument("dependabotSecurityUpdates"),
-                        dependabotDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        codeScanningOptions: example.argument("codeSecurity"),
-                        codeScanningDefaultSetup: example.argument("codeSecurity"),
-                        codeScanningDefaultSetupOptions: example.argument("codeSecurity"),
-                        codeScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        secretProtection: example.argument("codeSecurity"),
-                        secretScanning: example.argument("advancedSecurity"),
-                        secretScanningPushProtection: example.argument("codeSecurity"),
-                        secretScanningDelegatedBypass: example.argument("codeSecurity"),
-                        secretScanningDelegatedBypassOptions: example.argument("codeSecurity"),
-                        secretScanningValidityChecks: example.argument("codeSecurity"),
-                        secretScanningNonProviderPatterns: example.argument("codeSecurity"),
-                        secretScanningGenericSecrets: example.argument("codeSecurity"),
-                        secretScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        secretScanningExtendedMetadata: example.argument("codeSecurity"),
-                        privateVulnerabilityReporting: example.argument("codeSecurity"),
-                        enforcement: example.argument("codeSecurity")
-                    )
+            try await client.codeSecurity.createConfiguration(
+                options: CodeSecurityMethods.CodeSecurityCreateConfigurationOptions(
+                    org: "org",
+                    name: "octo-org recommended settings",
+                    description: "This is a code security configuration for octo-org",
+                    advancedSecurity: example.argument("advancedSecurity"),
+                    codeSecurity: example.argument("codeSecurity"),
+                    dependencyGraph: example.argument("codeSecurity"),
+                    dependencyGraphAutosubmitAction: example.argument("codeSecurity"),
+                    dependencyGraphAutosubmitActionOptions: example.argument("codeSecurity"),
+                    dependabotAlerts: example.argument("advancedSecurity"),
+                    dependabotSecurityUpdates: example.argument("dependabotSecurityUpdates"),
+                    dependabotDelegatedAlertDismissal: example.argument("codeSecurity"),
+                    codeScanningOptions: example.argument("codeSecurity"),
+                    codeScanningDefaultSetup: example.argument("codeSecurity"),
+                    codeScanningDefaultSetupOptions: example.argument("codeSecurity"),
+                    codeScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
+                    secretProtection: example.argument("codeSecurity"),
+                    secretScanning: example.argument("advancedSecurity"),
+                    secretScanningPushProtection: example.argument("codeSecurity"),
+                    secretScanningDelegatedBypass: example.argument("codeSecurity"),
+                    secretScanningDelegatedBypassOptions: example.argument("codeSecurity"),
+                    secretScanningValidityChecks: example.argument("codeSecurity"),
+                    secretScanningNonProviderPatterns: example.argument("codeSecurity"),
+                    secretScanningGenericSecrets: example.argument("codeSecurity"),
+                    secretScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
+                    secretScanningExtendedMetadata: example.argument("codeSecurity"),
+                    privateVulnerabilityReporting: example.argument("codeSecurity"),
+                    enforcement: example.argument("codeSecurity")
                 )
+            )
         }
     }
 
@@ -133,33 +133,33 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityCreateConfigurationForEnterprise")
         let actual = try await client.codeSecurity.createConfigurationForEnterprise(
-                    options: CodeSecurityMethods.CodeSecurityCreateConfigurationForEnterpriseOptions(
-                        enterprise: "enterprise",
-                        name: "High rish settings",
-                        description: "This is a code security configuration for octo-enterprise",
-                        advancedSecurity: example.argument("advancedSecurity"),
-                        codeSecurity: example.argument("codeSecurity"),
-                        dependencyGraph: example.argument("codeSecurity"),
-                        dependencyGraphAutosubmitAction: example.argument("codeSecurity"),
-                        dependencyGraphAutosubmitActionOptions: example.argument("codeSecurity"),
-                        dependabotAlerts: example.argument("advancedSecurity"),
-                        dependabotSecurityUpdates: example.argument("dependabotSecurityUpdates"),
-                        codeScanningOptions: example.argument("codeSecurity"),
-                        codeScanningDefaultSetup: example.argument("codeSecurity"),
-                        codeScanningDefaultSetupOptions: example.argument("codeSecurity"),
-                        codeScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        secretProtection: example.argument("codeSecurity"),
-                        secretScanning: example.argument("advancedSecurity"),
-                        secretScanningPushProtection: example.argument("codeSecurity"),
-                        secretScanningValidityChecks: example.argument("codeSecurity"),
-                        secretScanningNonProviderPatterns: example.argument("codeSecurity"),
-                        secretScanningGenericSecrets: example.argument("codeSecurity"),
-                        secretScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        secretScanningExtendedMetadata: example.argument("codeSecurity"),
-                        privateVulnerabilityReporting: example.argument("codeSecurity"),
-                        enforcement: example.argument("codeSecurity")
-                    )
-                )
+            options: CodeSecurityMethods.CodeSecurityCreateConfigurationForEnterpriseOptions(
+                enterprise: "enterprise",
+                name: "High rish settings",
+                description: "This is a code security configuration for octo-enterprise",
+                advancedSecurity: example.argument("advancedSecurity"),
+                codeSecurity: example.argument("codeSecurity"),
+                dependencyGraph: example.argument("codeSecurity"),
+                dependencyGraphAutosubmitAction: example.argument("codeSecurity"),
+                dependencyGraphAutosubmitActionOptions: example.argument("codeSecurity"),
+                dependabotAlerts: example.argument("advancedSecurity"),
+                dependabotSecurityUpdates: example.argument("dependabotSecurityUpdates"),
+                codeScanningOptions: example.argument("codeSecurity"),
+                codeScanningDefaultSetup: example.argument("codeSecurity"),
+                codeScanningDefaultSetupOptions: example.argument("codeSecurity"),
+                codeScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
+                secretProtection: example.argument("codeSecurity"),
+                secretScanning: example.argument("advancedSecurity"),
+                secretScanningPushProtection: example.argument("codeSecurity"),
+                secretScanningValidityChecks: example.argument("codeSecurity"),
+                secretScanningNonProviderPatterns: example.argument("codeSecurity"),
+                secretScanningGenericSecrets: example.argument("codeSecurity"),
+                secretScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
+                secretScanningExtendedMetadata: example.argument("codeSecurity"),
+                privateVulnerabilityReporting: example.argument("codeSecurity"),
+                enforcement: example.argument("codeSecurity")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -167,91 +167,91 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityCreateConfigurationForEnterprise", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.createConfigurationForEnterprise(
-                    options: CodeSecurityMethods.CodeSecurityCreateConfigurationForEnterpriseOptions(
-                        enterprise: "enterprise",
-                        name: "High rish settings",
-                        description: "This is a code security configuration for octo-enterprise",
-                        advancedSecurity: example.argument("advancedSecurity"),
-                        codeSecurity: example.argument("codeSecurity"),
-                        dependencyGraph: example.argument("codeSecurity"),
-                        dependencyGraphAutosubmitAction: example.argument("codeSecurity"),
-                        dependencyGraphAutosubmitActionOptions: example.argument("codeSecurity"),
-                        dependabotAlerts: example.argument("advancedSecurity"),
-                        dependabotSecurityUpdates: example.argument("dependabotSecurityUpdates"),
-                        codeScanningOptions: example.argument("codeSecurity"),
-                        codeScanningDefaultSetup: example.argument("codeSecurity"),
-                        codeScanningDefaultSetupOptions: example.argument("codeSecurity"),
-                        codeScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        secretProtection: example.argument("codeSecurity"),
-                        secretScanning: example.argument("advancedSecurity"),
-                        secretScanningPushProtection: example.argument("codeSecurity"),
-                        secretScanningValidityChecks: example.argument("codeSecurity"),
-                        secretScanningNonProviderPatterns: example.argument("codeSecurity"),
-                        secretScanningGenericSecrets: example.argument("codeSecurity"),
-                        secretScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
-                        secretScanningExtendedMetadata: example.argument("codeSecurity"),
-                        privateVulnerabilityReporting: example.argument("codeSecurity"),
-                        enforcement: example.argument("codeSecurity")
-                    )
+            try await client.codeSecurity.createConfigurationForEnterprise(
+                options: CodeSecurityMethods.CodeSecurityCreateConfigurationForEnterpriseOptions(
+                    enterprise: "enterprise",
+                    name: "High rish settings",
+                    description: "This is a code security configuration for octo-enterprise",
+                    advancedSecurity: example.argument("advancedSecurity"),
+                    codeSecurity: example.argument("codeSecurity"),
+                    dependencyGraph: example.argument("codeSecurity"),
+                    dependencyGraphAutosubmitAction: example.argument("codeSecurity"),
+                    dependencyGraphAutosubmitActionOptions: example.argument("codeSecurity"),
+                    dependabotAlerts: example.argument("advancedSecurity"),
+                    dependabotSecurityUpdates: example.argument("dependabotSecurityUpdates"),
+                    codeScanningOptions: example.argument("codeSecurity"),
+                    codeScanningDefaultSetup: example.argument("codeSecurity"),
+                    codeScanningDefaultSetupOptions: example.argument("codeSecurity"),
+                    codeScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
+                    secretProtection: example.argument("codeSecurity"),
+                    secretScanning: example.argument("advancedSecurity"),
+                    secretScanningPushProtection: example.argument("codeSecurity"),
+                    secretScanningValidityChecks: example.argument("codeSecurity"),
+                    secretScanningNonProviderPatterns: example.argument("codeSecurity"),
+                    secretScanningGenericSecrets: example.argument("codeSecurity"),
+                    secretScanningDelegatedAlertDismissal: example.argument("codeSecurity"),
+                    secretScanningExtendedMetadata: example.argument("codeSecurity"),
+                    privateVulnerabilityReporting: example.argument("codeSecurity"),
+                    enforcement: example.argument("codeSecurity")
                 )
+            )
         }
     }
 
     func testCodeSecurityDeleteConfiguration() async throws {
         let client = try mockClient()
         _ = try await client.codeSecurity.deleteConfiguration(
-                    org: "org",
-                    configurationId: 1
-                )
+            org: "org",
+            configurationId: 1
+        )
     }
 
     func testCodeSecurityDeleteConfiguration400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityDeleteConfiguration", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.deleteConfiguration(
-                    org: "org",
-                    configurationId: 1
-                )
+            try await client.codeSecurity.deleteConfiguration(
+                org: "org",
+                configurationId: 1
+            )
         }
     }
 
     func testCodeSecurityDeleteConfigurationForEnterprise() async throws {
         let client = try mockClient()
         _ = try await client.codeSecurity.deleteConfigurationForEnterprise(
-                    enterprise: "enterprise",
-                    configurationId: 1
-                )
+            enterprise: "enterprise",
+            configurationId: 1
+        )
     }
 
     func testCodeSecurityDeleteConfigurationForEnterprise400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityDeleteConfigurationForEnterprise", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.deleteConfigurationForEnterprise(
-                    enterprise: "enterprise",
-                    configurationId: 1
-                )
+            try await client.codeSecurity.deleteConfigurationForEnterprise(
+                enterprise: "enterprise",
+                configurationId: 1
+            )
         }
     }
 
     func testCodeSecurityDetachConfiguration() async throws {
         let client = try mockClient()
         _ = try await client.codeSecurity.detachConfiguration(
-                    org: "org",
-                    selectedRepositoryIds: [32, 91]
-                )
+            org: "org",
+            selectedRepositoryIds: [32, 91]
+        )
     }
 
     func testCodeSecurityDetachConfiguration400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityDetachConfiguration", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.detachConfiguration(
-                    org: "org",
-                    selectedRepositoryIds: [32, 91]
-                )
+            try await client.codeSecurity.detachConfiguration(
+                org: "org",
+                selectedRepositoryIds: [32, 91]
+            )
         }
     }
 
@@ -259,9 +259,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetConfiguration")
         let actual = try await client.codeSecurity.getConfiguration(
-                    org: "org",
-                    configurationId: 1
-                )
+            org: "org",
+            configurationId: 1
+        )
         try example.expect(actual)
     }
 
@@ -269,10 +269,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecurityGetConfiguration", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.getConfiguration(
-                    org: "org",
-                    configurationId: 1
-                )
+            try await client.codeSecurity.getConfiguration(
+                org: "org",
+                configurationId: 1
+            )
         }
     }
 
@@ -280,9 +280,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetConfigurationForRepository")
         let actual = try await client.codeSecurity.getConfigurationForRepository(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -290,10 +290,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecurityGetConfigurationForRepository", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.getConfigurationForRepository(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.codeSecurity.getConfigurationForRepository(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
@@ -301,11 +301,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetConfigurationsForEnterprise")
         let actual = try await client.codeSecurity.getConfigurationsForEnterprise(
-                    enterprise: "enterprise",
-                    perPage: 30,
-                    before: "before",
-                    after: "after"
-                )
+            enterprise: "enterprise",
+            perPage: 30,
+            before: "before",
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -313,12 +313,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecurityGetConfigurationsForEnterprise", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.getConfigurationsForEnterprise(
-                    enterprise: "enterprise",
-                    perPage: 30,
-                    before: "before",
-                    after: "after"
-                )
+            try await client.codeSecurity.getConfigurationsForEnterprise(
+                enterprise: "enterprise",
+                perPage: 30,
+                before: "before",
+                after: "after"
+            )
         }
     }
 
@@ -326,12 +326,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetConfigurationsForOrg")
         let actual = try await client.codeSecurity.getConfigurationsForOrg(
-                    org: "org",
-                    targetType: example.argument("targetType"),
-                    perPage: 30,
-                    before: "before",
-                    after: "after"
-                )
+            org: "org",
+            targetType: example.argument("targetType"),
+            perPage: 30,
+            before: "before",
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -339,13 +339,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecurityGetConfigurationsForOrg", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.getConfigurationsForOrg(
-                    org: "org",
-                    targetType: example.argument("targetType"),
-                    perPage: 30,
-                    before: "before",
-                    after: "after"
-                )
+            try await client.codeSecurity.getConfigurationsForOrg(
+                org: "org",
+                targetType: example.argument("targetType"),
+                perPage: 30,
+                before: "before",
+                after: "after"
+            )
         }
     }
 
@@ -353,8 +353,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetDefaultConfigurations")
         let actual = try await client.codeSecurity.getDefaultConfigurations(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -362,9 +362,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecurityGetDefaultConfigurations", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.getDefaultConfigurations(
-                    org: "org"
-                )
+            try await client.codeSecurity.getDefaultConfigurations(
+                org: "org"
+            )
         }
     }
 
@@ -372,8 +372,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetDefaultConfigurationsForEnterprise")
         let actual = try await client.codeSecurity.getDefaultConfigurationsForEnterprise(
-                    enterprise: "enterprise"
-                )
+            enterprise: "enterprise"
+        )
         try example.expect(actual)
     }
 
@@ -381,14 +381,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetRepositoriesForConfiguration")
         await example.expectRefusal {
-        try await client.codeSecurity.getRepositoriesForConfiguration(
-                    org: "org",
-                    configurationId: 1,
-                    perPage: 30,
-                    before: "before",
-                    after: "after",
-                    status: "all"
-                )
+            try await client.codeSecurity.getRepositoriesForConfiguration(
+                org: "org",
+                configurationId: 1,
+                perPage: 30,
+                before: "before",
+                after: "after",
+                status: "all"
+            )
         }
     }
 
@@ -396,14 +396,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityGetRepositoriesForConfiguration", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.getRepositoriesForConfiguration(
-                    org: "org",
-                    configurationId: 1,
-                    perPage: 30,
-                    before: "before",
-                    after: "after",
-                    status: "all"
-                )
+            try await client.codeSecurity.getRepositoriesForConfiguration(
+                org: "org",
+                configurationId: 1,
+                perPage: 30,
+                before: "before",
+                after: "after",
+                status: "all"
+            )
         }
     }
 
@@ -411,14 +411,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetRepositoriesForEnterpriseConfiguration")
         await example.expectRefusal {
-        try await client.codeSecurity.getRepositoriesForEnterpriseConfiguration(
-                    enterprise: "enterprise",
-                    configurationId: 1,
-                    perPage: 30,
-                    before: "before",
-                    after: "after",
-                    status: "all"
-                )
+            try await client.codeSecurity.getRepositoriesForEnterpriseConfiguration(
+                enterprise: "enterprise",
+                configurationId: 1,
+                perPage: 30,
+                before: "before",
+                after: "after",
+                status: "all"
+            )
         }
     }
 
@@ -426,14 +426,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityGetRepositoriesForEnterpriseConfiguration", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.getRepositoriesForEnterpriseConfiguration(
-                    enterprise: "enterprise",
-                    configurationId: 1,
-                    perPage: 30,
-                    before: "before",
-                    after: "after",
-                    status: "all"
-                )
+            try await client.codeSecurity.getRepositoriesForEnterpriseConfiguration(
+                enterprise: "enterprise",
+                configurationId: 1,
+                perPage: 30,
+                before: "before",
+                after: "after",
+                status: "all"
+            )
         }
     }
 
@@ -441,9 +441,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityGetSingleConfigurationForEnterprise")
         let actual = try await client.codeSecurity.getSingleConfigurationForEnterprise(
-                    enterprise: "enterprise",
-                    configurationId: 1
-                )
+            enterprise: "enterprise",
+            configurationId: 1
+        )
         try example.expect(actual)
     }
 
@@ -451,10 +451,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecurityGetSingleConfigurationForEnterprise", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.getSingleConfigurationForEnterprise(
-                    enterprise: "enterprise",
-                    configurationId: 1
-                )
+            try await client.codeSecurity.getSingleConfigurationForEnterprise(
+                enterprise: "enterprise",
+                configurationId: 1
+            )
         }
     }
 
@@ -462,10 +462,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecuritySetConfigurationAsDefault")
         let actual = try await client.codeSecurity.setConfigurationAsDefault(
-                    org: "org",
-                    configurationId: 1,
-                    defaultForNewRepos: example.argument("defaultForNewRepos")
-                )
+            org: "org",
+            configurationId: 1,
+            defaultForNewRepos: example.argument("defaultForNewRepos")
+        )
         try example.expect(actual)
     }
 
@@ -473,11 +473,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecuritySetConfigurationAsDefault", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.setConfigurationAsDefault(
-                    org: "org",
-                    configurationId: 1,
-                    defaultForNewRepos: example.argument("defaultForNewRepos")
-                )
+            try await client.codeSecurity.setConfigurationAsDefault(
+                org: "org",
+                configurationId: 1,
+                defaultForNewRepos: example.argument("defaultForNewRepos")
+            )
         }
     }
 
@@ -485,10 +485,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecuritySetConfigurationAsDefaultForEnterprise")
         let actual = try await client.codeSecurity.setConfigurationAsDefaultForEnterprise(
-                    enterprise: "enterprise",
-                    configurationId: 1,
-                    defaultForNewRepos: example.argument("defaultForNewRepos")
-                )
+            enterprise: "enterprise",
+            configurationId: 1,
+            defaultForNewRepos: example.argument("defaultForNewRepos")
+        )
         try example.expect(actual)
     }
 
@@ -496,11 +496,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeSecuritySetConfigurationAsDefaultForEnterprise", "403")
         await example.expectError(403) {
-        try await client.codeSecurity.setConfigurationAsDefaultForEnterprise(
-                    enterprise: "enterprise",
-                    configurationId: 1,
-                    defaultForNewRepos: example.argument("defaultForNewRepos")
-                )
+            try await client.codeSecurity.setConfigurationAsDefaultForEnterprise(
+                enterprise: "enterprise",
+                configurationId: 1,
+                defaultForNewRepos: example.argument("defaultForNewRepos")
+            )
         }
     }
 
@@ -508,37 +508,37 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityUpdateConfiguration")
         let actual = try await client.codeSecurity.updateConfiguration(
-                    options: CodeSecurityMethods.CodeSecurityUpdateConfigurationOptions(
-                        org: "org",
-                        configurationId: 1,
-                        name: "octo-org recommended settings v2",
-                        description: example.argument("description"),
-                        advancedSecurity: example.argument("description"),
-                        codeSecurity: example.argument("description"),
-                        dependencyGraph: example.argument("description"),
-                        dependencyGraphAutosubmitAction: example.argument("description"),
-                        dependencyGraphAutosubmitActionOptions: example.argument("description"),
-                        dependabotAlerts: example.argument("description"),
-                        dependabotSecurityUpdates: example.argument("description"),
-                        dependabotDelegatedAlertDismissal: example.argument("description"),
-                        codeScanningDefaultSetup: example.argument("codeScanningDefaultSetup"),
-                        codeScanningDefaultSetupOptions: example.argument("description"),
-                        codeScanningOptions: example.argument("description"),
-                        codeScanningDelegatedAlertDismissal: example.argument("description"),
-                        secretProtection: example.argument("description"),
-                        secretScanning: example.argument("secretScanning"),
-                        secretScanningPushProtection: example.argument("description"),
-                        secretScanningDelegatedBypass: example.argument("description"),
-                        secretScanningDelegatedBypassOptions: example.argument("description"),
-                        secretScanningValidityChecks: example.argument("description"),
-                        secretScanningNonProviderPatterns: example.argument("description"),
-                        secretScanningGenericSecrets: example.argument("description"),
-                        secretScanningDelegatedAlertDismissal: example.argument("description"),
-                        secretScanningExtendedMetadata: example.argument("description"),
-                        privateVulnerabilityReporting: example.argument("description"),
-                        enforcement: example.argument("description")
-                    )
-                )
+            options: CodeSecurityMethods.CodeSecurityUpdateConfigurationOptions(
+                org: "org",
+                configurationId: 1,
+                name: "octo-org recommended settings v2",
+                description: example.argument("description"),
+                advancedSecurity: example.argument("description"),
+                codeSecurity: example.argument("description"),
+                dependencyGraph: example.argument("description"),
+                dependencyGraphAutosubmitAction: example.argument("description"),
+                dependencyGraphAutosubmitActionOptions: example.argument("description"),
+                dependabotAlerts: example.argument("description"),
+                dependabotSecurityUpdates: example.argument("description"),
+                dependabotDelegatedAlertDismissal: example.argument("description"),
+                codeScanningDefaultSetup: example.argument("codeScanningDefaultSetup"),
+                codeScanningDefaultSetupOptions: example.argument("description"),
+                codeScanningOptions: example.argument("description"),
+                codeScanningDelegatedAlertDismissal: example.argument("description"),
+                secretProtection: example.argument("description"),
+                secretScanning: example.argument("secretScanning"),
+                secretScanningPushProtection: example.argument("description"),
+                secretScanningDelegatedBypass: example.argument("description"),
+                secretScanningDelegatedBypassOptions: example.argument("description"),
+                secretScanningValidityChecks: example.argument("description"),
+                secretScanningNonProviderPatterns: example.argument("description"),
+                secretScanningGenericSecrets: example.argument("description"),
+                secretScanningDelegatedAlertDismissal: example.argument("description"),
+                secretScanningExtendedMetadata: example.argument("description"),
+                privateVulnerabilityReporting: example.argument("description"),
+                enforcement: example.argument("description")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -546,38 +546,38 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityUpdateConfiguration", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.updateConfiguration(
-                    options: CodeSecurityMethods.CodeSecurityUpdateConfigurationOptions(
-                        org: "org",
-                        configurationId: 1,
-                        name: "octo-org recommended settings v2",
-                        description: example.argument("description"),
-                        advancedSecurity: example.argument("description"),
-                        codeSecurity: example.argument("description"),
-                        dependencyGraph: example.argument("description"),
-                        dependencyGraphAutosubmitAction: example.argument("description"),
-                        dependencyGraphAutosubmitActionOptions: example.argument("description"),
-                        dependabotAlerts: example.argument("description"),
-                        dependabotSecurityUpdates: example.argument("description"),
-                        dependabotDelegatedAlertDismissal: example.argument("description"),
-                        codeScanningDefaultSetup: example.argument("codeScanningDefaultSetup"),
-                        codeScanningDefaultSetupOptions: example.argument("description"),
-                        codeScanningOptions: example.argument("description"),
-                        codeScanningDelegatedAlertDismissal: example.argument("description"),
-                        secretProtection: example.argument("description"),
-                        secretScanning: example.argument("secretScanning"),
-                        secretScanningPushProtection: example.argument("description"),
-                        secretScanningDelegatedBypass: example.argument("description"),
-                        secretScanningDelegatedBypassOptions: example.argument("description"),
-                        secretScanningValidityChecks: example.argument("description"),
-                        secretScanningNonProviderPatterns: example.argument("description"),
-                        secretScanningGenericSecrets: example.argument("description"),
-                        secretScanningDelegatedAlertDismissal: example.argument("description"),
-                        secretScanningExtendedMetadata: example.argument("description"),
-                        privateVulnerabilityReporting: example.argument("description"),
-                        enforcement: example.argument("description")
-                    )
+            try await client.codeSecurity.updateConfiguration(
+                options: CodeSecurityMethods.CodeSecurityUpdateConfigurationOptions(
+                    org: "org",
+                    configurationId: 1,
+                    name: "octo-org recommended settings v2",
+                    description: example.argument("description"),
+                    advancedSecurity: example.argument("description"),
+                    codeSecurity: example.argument("description"),
+                    dependencyGraph: example.argument("description"),
+                    dependencyGraphAutosubmitAction: example.argument("description"),
+                    dependencyGraphAutosubmitActionOptions: example.argument("description"),
+                    dependabotAlerts: example.argument("description"),
+                    dependabotSecurityUpdates: example.argument("description"),
+                    dependabotDelegatedAlertDismissal: example.argument("description"),
+                    codeScanningDefaultSetup: example.argument("codeScanningDefaultSetup"),
+                    codeScanningDefaultSetupOptions: example.argument("description"),
+                    codeScanningOptions: example.argument("description"),
+                    codeScanningDelegatedAlertDismissal: example.argument("description"),
+                    secretProtection: example.argument("description"),
+                    secretScanning: example.argument("secretScanning"),
+                    secretScanningPushProtection: example.argument("description"),
+                    secretScanningDelegatedBypass: example.argument("description"),
+                    secretScanningDelegatedBypassOptions: example.argument("description"),
+                    secretScanningValidityChecks: example.argument("description"),
+                    secretScanningNonProviderPatterns: example.argument("description"),
+                    secretScanningGenericSecrets: example.argument("description"),
+                    secretScanningDelegatedAlertDismissal: example.argument("description"),
+                    secretScanningExtendedMetadata: example.argument("description"),
+                    privateVulnerabilityReporting: example.argument("description"),
+                    enforcement: example.argument("description")
                 )
+            )
         }
     }
 
@@ -585,34 +585,34 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeSecurityUpdateEnterpriseConfiguration")
         let actual = try await client.codeSecurity.updateEnterpriseConfiguration(
-                    options: CodeSecurityMethods.CodeSecurityUpdateEnterpriseConfigurationOptions(
-                        enterprise: "enterprise",
-                        configurationId: 1,
-                        name: "octo-enterprise recommended settings v2",
-                        description: example.argument("description"),
-                        advancedSecurity: example.argument("description"),
-                        codeSecurity: example.argument("description"),
-                        dependencyGraph: example.argument("description"),
-                        dependencyGraphAutosubmitAction: example.argument("description"),
-                        dependencyGraphAutosubmitActionOptions: example.argument("description"),
-                        dependabotAlerts: example.argument("description"),
-                        dependabotSecurityUpdates: example.argument("description"),
-                        codeScanningDefaultSetup: example.argument("codeScanningDefaultSetup"),
-                        codeScanningDefaultSetupOptions: example.argument("description"),
-                        codeScanningOptions: example.argument("description"),
-                        codeScanningDelegatedAlertDismissal: example.argument("description"),
-                        secretProtection: example.argument("description"),
-                        secretScanning: example.argument("secretScanning"),
-                        secretScanningPushProtection: example.argument("description"),
-                        secretScanningValidityChecks: example.argument("description"),
-                        secretScanningNonProviderPatterns: example.argument("description"),
-                        secretScanningGenericSecrets: example.argument("description"),
-                        secretScanningDelegatedAlertDismissal: example.argument("description"),
-                        secretScanningExtendedMetadata: example.argument("description"),
-                        privateVulnerabilityReporting: example.argument("description"),
-                        enforcement: example.argument("description")
-                    )
-                )
+            options: CodeSecurityMethods.CodeSecurityUpdateEnterpriseConfigurationOptions(
+                enterprise: "enterprise",
+                configurationId: 1,
+                name: "octo-enterprise recommended settings v2",
+                description: example.argument("description"),
+                advancedSecurity: example.argument("description"),
+                codeSecurity: example.argument("description"),
+                dependencyGraph: example.argument("description"),
+                dependencyGraphAutosubmitAction: example.argument("description"),
+                dependencyGraphAutosubmitActionOptions: example.argument("description"),
+                dependabotAlerts: example.argument("description"),
+                dependabotSecurityUpdates: example.argument("description"),
+                codeScanningDefaultSetup: example.argument("codeScanningDefaultSetup"),
+                codeScanningDefaultSetupOptions: example.argument("description"),
+                codeScanningOptions: example.argument("description"),
+                codeScanningDelegatedAlertDismissal: example.argument("description"),
+                secretProtection: example.argument("description"),
+                secretScanning: example.argument("secretScanning"),
+                secretScanningPushProtection: example.argument("description"),
+                secretScanningValidityChecks: example.argument("description"),
+                secretScanningNonProviderPatterns: example.argument("description"),
+                secretScanningGenericSecrets: example.argument("description"),
+                secretScanningDelegatedAlertDismissal: example.argument("description"),
+                secretScanningExtendedMetadata: example.argument("description"),
+                privateVulnerabilityReporting: example.argument("description"),
+                enforcement: example.argument("description")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -620,35 +620,35 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeSecurityUpdateEnterpriseConfiguration", "400")
         await example.expectError(400) {
-        try await client.codeSecurity.updateEnterpriseConfiguration(
-                    options: CodeSecurityMethods.CodeSecurityUpdateEnterpriseConfigurationOptions(
-                        enterprise: "enterprise",
-                        configurationId: 1,
-                        name: "octo-enterprise recommended settings v2",
-                        description: example.argument("description"),
-                        advancedSecurity: example.argument("description"),
-                        codeSecurity: example.argument("description"),
-                        dependencyGraph: example.argument("description"),
-                        dependencyGraphAutosubmitAction: example.argument("description"),
-                        dependencyGraphAutosubmitActionOptions: example.argument("description"),
-                        dependabotAlerts: example.argument("description"),
-                        dependabotSecurityUpdates: example.argument("description"),
-                        codeScanningDefaultSetup: example.argument("codeScanningDefaultSetup"),
-                        codeScanningDefaultSetupOptions: example.argument("description"),
-                        codeScanningOptions: example.argument("description"),
-                        codeScanningDelegatedAlertDismissal: example.argument("description"),
-                        secretProtection: example.argument("description"),
-                        secretScanning: example.argument("secretScanning"),
-                        secretScanningPushProtection: example.argument("description"),
-                        secretScanningValidityChecks: example.argument("description"),
-                        secretScanningNonProviderPatterns: example.argument("description"),
-                        secretScanningGenericSecrets: example.argument("description"),
-                        secretScanningDelegatedAlertDismissal: example.argument("description"),
-                        secretScanningExtendedMetadata: example.argument("description"),
-                        privateVulnerabilityReporting: example.argument("description"),
-                        enforcement: example.argument("description")
-                    )
+            try await client.codeSecurity.updateEnterpriseConfiguration(
+                options: CodeSecurityMethods.CodeSecurityUpdateEnterpriseConfigurationOptions(
+                    enterprise: "enterprise",
+                    configurationId: 1,
+                    name: "octo-enterprise recommended settings v2",
+                    description: example.argument("description"),
+                    advancedSecurity: example.argument("description"),
+                    codeSecurity: example.argument("description"),
+                    dependencyGraph: example.argument("description"),
+                    dependencyGraphAutosubmitAction: example.argument("description"),
+                    dependencyGraphAutosubmitActionOptions: example.argument("description"),
+                    dependabotAlerts: example.argument("description"),
+                    dependabotSecurityUpdates: example.argument("description"),
+                    codeScanningDefaultSetup: example.argument("codeScanningDefaultSetup"),
+                    codeScanningDefaultSetupOptions: example.argument("description"),
+                    codeScanningOptions: example.argument("description"),
+                    codeScanningDelegatedAlertDismissal: example.argument("description"),
+                    secretProtection: example.argument("description"),
+                    secretScanning: example.argument("secretScanning"),
+                    secretScanningPushProtection: example.argument("description"),
+                    secretScanningValidityChecks: example.argument("description"),
+                    secretScanningNonProviderPatterns: example.argument("description"),
+                    secretScanningGenericSecrets: example.argument("description"),
+                    secretScanningDelegatedAlertDismissal: example.argument("description"),
+                    secretScanningExtendedMetadata: example.argument("description"),
+                    privateVulnerabilityReporting: example.argument("description"),
+                    enforcement: example.argument("description")
                 )
+            )
         }
     }
 }

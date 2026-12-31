@@ -27,11 +27,11 @@ public struct CodeSecurityConfigurationForRepository: Codable, SdkResource {
     }
 }
 
-extension CodeSecurityConfigurationForRepository {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityConfigurationForRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        status = try container.sdkDecodeIfPresent(.status)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 

@@ -13,7 +13,6 @@ public indirect enum ReposAddTeamAccessRestrictionsRequestBody {
 }
 
 extension ReposAddTeamAccessRestrictionsRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ReposAddTeamAccessRestrictionsRequestBodyObject.self) {
@@ -62,12 +61,12 @@ public struct ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequest
     }
 }
 
-extension ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances {
-    public init(from decoder: Decoder) throws {
+public extension ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.users = try container.sdkDecodeIfPresent(.users)
-        self.teams = try container.sdkDecodeIfPresent(.teams)
-        self.apps = try container.sdkDecodeIfPresent(.apps)
+        users = try container.sdkDecodeIfPresent(.users)
+        teams = try container.sdkDecodeIfPresent(.teams)
+        apps = try container.sdkDecodeIfPresent(.apps)
     }
 }
 
@@ -84,10 +83,10 @@ public struct ReposSetStatusCheckContextsRequestBodyObject: Codable {
     }
 }
 
-extension ReposSetStatusCheckContextsRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension ReposSetStatusCheckContextsRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contexts = try container.sdkDecodeRequired(.contexts)
+        contexts = try container.sdkDecodeRequired(.contexts)
     }
 }
 
@@ -114,12 +113,12 @@ public struct ReposCreateOrUpdateFileContentsRequestBodyCommitter: Codable {
     }
 }
 
-extension ReposCreateOrUpdateFileContentsRequestBodyCommitter {
-    public init(from decoder: Decoder) throws {
+public extension ReposCreateOrUpdateFileContentsRequestBodyCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.date = try container.sdkDecodeIfPresent(.date)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        date = try container.sdkDecodeIfPresent(.date)
     }
 }
 
@@ -138,10 +137,10 @@ public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProvider
     }
 }
 
-extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns {
-    public init(from decoder: Decoder) throws {
+public extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -158,10 +157,10 @@ public struct ReposRemoveStatusCheckContextsRequestBodyObject: Codable {
     }
 }
 
-extension ReposRemoveStatusCheckContextsRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension ReposRemoveStatusCheckContextsRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contexts = try container.sdkDecodeRequired(.contexts)
+        contexts = try container.sdkDecodeRequired(.contexts)
     }
 }
 
@@ -171,7 +170,6 @@ public indirect enum ReposSetTeamAccessRestrictionsRequestBody {
 }
 
 extension ReposSetTeamAccessRestrictionsRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ReposSetTeamAccessRestrictionsRequestBodyObject.self) {
@@ -212,10 +210,10 @@ public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAl
     }
 }
 
-extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal {
-    public init(from decoder: Decoder) throws {
+public extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -229,18 +227,16 @@ public indirect enum ReposGetContentResponse {
 }
 
 extension ReposGetContentResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -270,21 +266,29 @@ extension ReposGetContentResponse: Codable {
 extension ReposGetContentResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "array": return .contentDirectory(try ContentDirectory(from: decoder))
-        case "file": return .contentFile(try ContentFile(from: decoder))
-        case "symlink": return .contentSymlink(try ContentSymlink(from: decoder))
-        case "submodule": return .contentSubmodule(try ContentSubmodule(from: decoder))
-        default: return nil
+        case "array": try .contentDirectory(ContentDirectory(from: decoder))
+        case "file": try .contentFile(ContentFile(from: decoder))
+        case "symlink": try .contentSymlink(ContentSymlink(from: decoder))
+        case "submodule": try .contentSubmodule(ContentSubmodule(from: decoder))
+        default: nil
         }
     }
 }
 
 extension ReposGetContentResponse {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ContentDirectory.self) { return .contentDirectory(value) }
-        if let value = try? container.decode(ContentFile.self) { return .contentFile(value) }
-        if let value = try? container.decode(ContentSymlink.self) { return .contentSymlink(value) }
-        if let value = try? container.decode(ContentSubmodule.self) { return .contentSubmodule(value) }
+        if let value = try? container.decode(ContentDirectory.self) {
+            return .contentDirectory(value)
+        }
+        if let value = try? container.decode(ContentFile.self) {
+            return .contentFile(value)
+        }
+        if let value = try? container.decode(ContentSymlink.self) {
+            return .contentSymlink(value)
+        }
+        if let value = try? container.decode(ContentSubmodule.self) {
+            return .contentSubmodule(value)
+        }
         return nil
     }
 }
@@ -310,11 +314,11 @@ public struct ReposListCustomDeploymentRuleIntegrationsResponse: Codable {
     }
 }
 
-extension ReposListCustomDeploymentRuleIntegrationsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ReposListCustomDeploymentRuleIntegrationsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.availableCustomDeploymentProtectionRuleIntegrations = try container.sdkDecodeIfPresent(
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        availableCustomDeploymentProtectionRuleIntegrations = try container.sdkDecodeIfPresent(
             .availableCustomDeploymentProtectionRuleIntegrations
         )
     }
@@ -369,15 +373,15 @@ public struct ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews: 
     }
 }
 
-extension ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews {
-    public init(from decoder: Decoder) throws {
+public extension ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dismissalRestrictions = try container.sdkDecodeIfPresent(.dismissalRestrictions)
-        self.dismissStaleReviews = try container.sdkDecodeIfPresent(.dismissStaleReviews)
-        self.requireCodeOwnerReviews = try container.sdkDecodeIfPresent(.requireCodeOwnerReviews)
-        self.requiredApprovingReviewCount = try container.sdkDecodeIfPresent(.requiredApprovingReviewCount)
-        self.requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
-        self.bypassPullRequestAllowances = try container.sdkDecodeIfPresent(.bypassPullRequestAllowances)
+        dismissalRestrictions = try container.sdkDecodeIfPresent(.dismissalRestrictions)
+        dismissStaleReviews = try container.sdkDecodeIfPresent(.dismissStaleReviews)
+        requireCodeOwnerReviews = try container.sdkDecodeIfPresent(.requireCodeOwnerReviews)
+        requiredApprovingReviewCount = try container.sdkDecodeIfPresent(.requiredApprovingReviewCount)
+        requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
+        bypassPullRequestAllowances = try container.sdkDecodeIfPresent(.bypassPullRequestAllowances)
     }
 }
 
@@ -404,12 +408,12 @@ public struct ReposCreateAttestationRequestBodyBundle: Codable {
     }
 }
 
-extension ReposCreateAttestationRequestBodyBundle {
-    public init(from decoder: Decoder) throws {
+public extension ReposCreateAttestationRequestBodyBundle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mediaType = try container.sdkDecodeIfPresent(.mediaType)
-        self.verificationMaterial = try container.sdkDecodeIfPresent(.verificationMaterial)
-        self.dsseEnvelope = try container.sdkDecodeIfPresent(.dsseEnvelope)
+        mediaType = try container.sdkDecodeIfPresent(.mediaType)
+        verificationMaterial = try container.sdkDecodeIfPresent(.verificationMaterial)
+        dsseEnvelope = try container.sdkDecodeIfPresent(.dsseEnvelope)
     }
 }
 
@@ -426,10 +430,10 @@ public struct ReposAddTeamAccessRestrictionsRequestBodyObject: Codable {
     }
 }
 
-extension ReposAddTeamAccessRestrictionsRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension ReposAddTeamAccessRestrictionsRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teams = try container.sdkDecodeRequired(.teams)
+        teams = try container.sdkDecodeRequired(.teams)
     }
 }
 
@@ -452,11 +456,11 @@ public struct ReposUpdateStatusCheckProtectionRequestBodyChecksItem: Codable {
     }
 }
 
-extension ReposUpdateStatusCheckProtectionRequestBodyChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension ReposUpdateStatusCheckProtectionRequestBodyChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.context = try container.sdkDecodeRequired(.context)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
+        context = try container.sdkDecodeRequired(.context)
+        appId = try container.sdkDecodeIfPresent(.appId)
     }
 }
 
@@ -475,10 +479,10 @@ public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection
     }
 }
 
-extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection {
-    public init(from decoder: Decoder) throws {
+public extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -500,11 +504,11 @@ public struct ReposDeleteFileRequestBodyAuthor: Codable {
     }
 }
 
-extension ReposDeleteFileRequestBodyAuthor {
-    public init(from decoder: Decoder) throws {
+public extension ReposDeleteFileRequestBodyAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }
 
@@ -525,11 +529,11 @@ public struct ReposGetAllDeploymentProtectionRulesResponse: Codable {
     }
 }
 
-extension ReposGetAllDeploymentProtectionRulesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ReposGetAllDeploymentProtectionRulesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.customDeploymentProtectionRules = try container.sdkDecodeIfPresent(.customDeploymentProtectionRules)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        customDeploymentProtectionRules = try container.sdkDecodeIfPresent(.customDeploymentProtectionRules)
     }
 }
 
@@ -546,10 +550,10 @@ public struct ReposRemoveTeamAccessRestrictionsRequestBodyObject: Codable {
     }
 }
 
-extension ReposRemoveTeamAccessRestrictionsRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension ReposRemoveTeamAccessRestrictionsRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teams = try container.sdkDecodeRequired(.teams)
+        teams = try container.sdkDecodeRequired(.teams)
     }
 }
 
@@ -566,10 +570,10 @@ public struct ReposAddStatusCheckContextsRequestBodyObject: Codable {
     }
 }
 
-extension ReposAddStatusCheckContextsRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension ReposAddStatusCheckContextsRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contexts = try container.sdkDecodeRequired(.contexts)
+        contexts = try container.sdkDecodeRequired(.contexts)
     }
 }
 
@@ -599,11 +603,11 @@ public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBy
     }
 }
 
-extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem {
-    public init(from decoder: Decoder) throws {
+public extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewerId = try container.sdkDecodeRequired(.reviewerId)
-        self.reviewerType = try container.sdkDecodeRequired(.reviewerType)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
+        reviewerId = try container.sdkDecodeRequired(.reviewerId)
+        reviewerType = try container.sdkDecodeRequired(.reviewerType)
+        mode = try container.sdkDecodeIfPresent(.mode)
     }
 }

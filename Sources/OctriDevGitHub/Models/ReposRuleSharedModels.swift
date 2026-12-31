@@ -13,18 +13,16 @@ public indirect enum RuleSuiteRuleEvaluationsItemMetadata {
 }
 
 extension RuleSuiteRuleEvaluationsItemMetadata: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "rule_type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -52,18 +50,20 @@ extension RuleSuiteRuleEvaluationsItemMetadata: Codable {
 extension RuleSuiteRuleEvaluationsItemMetadata {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "pull_request": return .ruleSuitePullRequest(try RuleSuitePullRequest(from: decoder))
-        case "required_status_checks": return .ruleSuiteRequiredStatusChecks(
-            try RuleSuiteRequiredStatusChecks(from: decoder)
-        )
-        default: return nil
+        case "pull_request": try .ruleSuitePullRequest(RuleSuitePullRequest(from: decoder))
+        case "required_status_checks": try .ruleSuiteRequiredStatusChecks(
+                RuleSuiteRequiredStatusChecks(from: decoder)
+            )
+        default: nil
         }
     }
 }
 
 extension RuleSuiteRuleEvaluationsItemMetadata {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RuleSuitePullRequest.self) { return .ruleSuitePullRequest(value) }
+        if let value = try? container.decode(RuleSuitePullRequest.self) {
+            return .ruleSuitePullRequest(value)
+        }
         if let value = try? container.decode(RuleSuiteRequiredStatusChecks.self) {
             return .ruleSuiteRequiredStatusChecks(value)
         }
@@ -142,21 +142,21 @@ public struct RuleSuitesItem: Codable {
     }
 }
 
-extension RuleSuitesItem {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuitesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.actorName = try container.sdkDecodeIfPresent(.actorName)
-        self.beforeSha = try container.sdkDecodeIfPresent(.beforeSha)
-        self.afterSha = try container.sdkDecodeIfPresent(.afterSha)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.repositoryName = try container.sdkDecodeIfPresent(.repositoryName)
-        self.pushedAt = try container.sdkDecodeIfPresent(.pushedAt)
-        self.result = try container.sdkDecodeIfPresent(.result)
-        self.evaluationResult = try container.sdkDecodeIfPresent(.evaluationResult)
-        if let value = self.pushedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        actorName = try container.sdkDecodeIfPresent(.actorName)
+        beforeSha = try container.sdkDecodeIfPresent(.beforeSha)
+        afterSha = try container.sdkDecodeIfPresent(.afterSha)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        repositoryName = try container.sdkDecodeIfPresent(.repositoryName)
+        pushedAt = try container.sdkDecodeIfPresent(.pushedAt)
+        result = try container.sdkDecodeIfPresent(.result)
+        evaluationResult = try container.sdkDecodeIfPresent(.evaluationResult)
+        if let value = pushedAt {
             try sdkValidateDateTime("pushed_at", sdkWireString(value))
         }
     }
@@ -203,15 +203,15 @@ public struct RuleSuiteRuleEvaluationsItem: Codable {
     }
 }
 
-extension RuleSuiteRuleEvaluationsItem {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuiteRuleEvaluationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ruleSource = try container.sdkDecodeIfPresent(.ruleSource)
-        self.enforcement = try container.sdkDecodeIfPresent(.enforcement)
-        self.result = try container.sdkDecodeIfPresent(.result)
-        self.ruleType = try container.sdkDecodeIfPresent(.ruleType)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.details = try container.sdkDecodeIfPresent(.details)
+        ruleSource = try container.sdkDecodeIfPresent(.ruleSource)
+        enforcement = try container.sdkDecodeIfPresent(.enforcement)
+        result = try container.sdkDecodeIfPresent(.result)
+        ruleType = try container.sdkDecodeIfPresent(.ruleType)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        details = try container.sdkDecodeIfPresent(.details)
     }
 }
 
@@ -239,12 +239,12 @@ public struct RuleSuitePullRequest: Codable {
     }
 }
 
-extension RuleSuitePullRequest {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuitePullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pullRequest = try container.sdkDecodeIfPresent(.pullRequest)
-        self.ruleType = try container.sdkDecodeIfPresent(.ruleType)
-        if let value = self.ruleType {
+        pullRequest = try container.sdkDecodeIfPresent(.pullRequest)
+        ruleType = try container.sdkDecodeIfPresent(.ruleType)
+        if let value = ruleType {
             try sdkValidateRawEnum("rule_type", value, RuleSuitePullRequestRuleType.allCases.map(\.rawValue))
         }
     }
@@ -272,12 +272,12 @@ public struct RuleSuitePullRequestPullRequestReviewsItemUser: Codable {
     }
 }
 
-extension RuleSuitePullRequestPullRequestReviewsItemUser {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuitePullRequestPullRequestReviewsItemUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        login = try container.sdkDecodeIfPresent(.login)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -317,14 +317,14 @@ public struct RuleSuiteRequiredStatusChecksChecksItem: Codable {
     }
 }
 
-extension RuleSuiteRequiredStatusChecksChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuiteRequiredStatusChecksChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.context = try container.sdkDecodeIfPresent(.context)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.app = try container.sdkDecodeIfPresent(.app)
+        id = try container.sdkDecodeIfPresent(.id)
+        context = try container.sdkDecodeIfPresent(.context)
+        state = try container.sdkDecodeIfPresent(.state)
+        type = try container.sdkDecodeIfPresent(.type)
+        app = try container.sdkDecodeIfPresent(.app)
     }
 }
 
@@ -350,12 +350,12 @@ public struct RuleSuiteRequiredStatusChecksChecksItemApp: Codable {
     }
 }
 
-extension RuleSuiteRequiredStatusChecksChecksItemApp {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuiteRequiredStatusChecksChecksItemApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -437,22 +437,22 @@ public struct RuleSuite: Codable, SdkResource {
     }
 }
 
-extension RuleSuite {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.actorName = try container.sdkDecodeIfPresent(.actorName)
-        self.beforeSha = try container.sdkDecodeIfPresent(.beforeSha)
-        self.afterSha = try container.sdkDecodeIfPresent(.afterSha)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.repositoryName = try container.sdkDecodeIfPresent(.repositoryName)
-        self.pushedAt = try container.sdkDecodeIfPresent(.pushedAt)
-        self.result = try container.sdkDecodeIfPresent(.result)
-        self.evaluationResult = try container.sdkDecodeIfPresent(.evaluationResult)
-        self.ruleEvaluations = try container.sdkDecodeIfPresent(.ruleEvaluations)
-        if let value = self.pushedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        actorName = try container.sdkDecodeIfPresent(.actorName)
+        beforeSha = try container.sdkDecodeIfPresent(.beforeSha)
+        afterSha = try container.sdkDecodeIfPresent(.afterSha)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        repositoryName = try container.sdkDecodeIfPresent(.repositoryName)
+        pushedAt = try container.sdkDecodeIfPresent(.pushedAt)
+        result = try container.sdkDecodeIfPresent(.result)
+        evaluationResult = try container.sdkDecodeIfPresent(.evaluationResult)
+        ruleEvaluations = try container.sdkDecodeIfPresent(.ruleEvaluations)
+        if let value = pushedAt {
             try sdkValidateDateTime("pushed_at", sdkWireString(value))
         }
     }
@@ -482,12 +482,12 @@ public struct RuleSuiteRequiredStatusChecks: Codable {
     }
 }
 
-extension RuleSuiteRequiredStatusChecks {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuiteRequiredStatusChecks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checks = try container.sdkDecodeIfPresent(.checks)
-        self.ruleType = try container.sdkDecodeIfPresent(.ruleType)
-        if let value = self.ruleType {
+        checks = try container.sdkDecodeIfPresent(.checks)
+        ruleType = try container.sdkDecodeIfPresent(.ruleType)
+        if let value = ruleType {
             try sdkValidateRawEnum("rule_type", value, RuleSuiteRequiredStatusChecksRuleType.allCases.map(\.rawValue))
         }
     }
@@ -515,12 +515,12 @@ public struct RuleSuitePullRequestPullRequestProofOfPresenceVerifier: Codable {
     }
 }
 
-extension RuleSuitePullRequestPullRequestProofOfPresenceVerifier {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuitePullRequestPullRequestProofOfPresenceVerifier {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        login = try container.sdkDecodeIfPresent(.login)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -546,12 +546,12 @@ public struct RuleSuitePullRequestPullRequestReviewsItem: Codable {
     }
 }
 
-extension RuleSuitePullRequestPullRequestReviewsItem {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuitePullRequestPullRequestReviewsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.state = try container.sdkDecodeIfPresent(.state)
+        id = try container.sdkDecodeIfPresent(.id)
+        user = try container.sdkDecodeIfPresent(.user)
+        state = try container.sdkDecodeIfPresent(.state)
     }
 }
 
@@ -577,11 +577,11 @@ public struct RuleSuiteRuleEvaluationsItemRuleSource: Codable {
     }
 }
 
-extension RuleSuiteRuleEvaluationsItemRuleSource {
-    public init(from decoder: Decoder) throws {
+public extension RuleSuiteRuleEvaluationsItemRuleSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }

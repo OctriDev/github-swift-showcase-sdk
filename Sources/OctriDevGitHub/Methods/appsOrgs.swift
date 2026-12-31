@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Enables an authenticated GitHub App to find the organization's installation information. You must use a JWT to
     /// access this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func appsGetOrgInstallation(
+    static func appsGetOrgInstallation(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

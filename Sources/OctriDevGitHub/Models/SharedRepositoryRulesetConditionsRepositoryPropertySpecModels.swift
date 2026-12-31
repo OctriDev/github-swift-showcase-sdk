@@ -31,12 +31,12 @@ public struct RepositoryRulesetConditionsRepositoryPropertySpec: Codable {
     }
 }
 
-extension RepositoryRulesetConditionsRepositoryPropertySpec {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulesetConditionsRepositoryPropertySpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.propertyValues = try container.sdkDecodeRequired(.propertyValues)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        name = try container.sdkDecodeRequired(.name)
+        propertyValues = try container.sdkDecodeRequired(.propertyValues)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 
@@ -58,10 +58,10 @@ public struct RepositoryRuleViolationErrorMetadataSecretScanning: Codable {
     }
 }
 
-extension RepositoryRuleViolationErrorMetadataSecretScanning {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleViolationErrorMetadataSecretScanning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bypassPlaceholders = try container.sdkDecodeIfPresent(.bypassPlaceholders)
+        bypassPlaceholders = try container.sdkDecodeIfPresent(.bypassPlaceholders)
     }
 }
 

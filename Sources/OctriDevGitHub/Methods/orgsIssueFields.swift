@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists all issue fields for an organization. OAuth app tokens and personal access tokens (classic) need the
     /// read:org scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsListIssueFields(
+    static func orgsListIssueFields(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

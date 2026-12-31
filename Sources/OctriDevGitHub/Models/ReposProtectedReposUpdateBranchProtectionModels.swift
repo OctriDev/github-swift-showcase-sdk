@@ -80,27 +80,27 @@ public struct ProtectedBranch: Codable, SdkResource {
         self.blockCreations = blockCreations
         self.lockBranch = lockBranch
         self.allowForkSyncing = allowForkSyncing
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension ProtectedBranch {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.requiredStatusChecks = try container.sdkDecodeIfPresent(.requiredStatusChecks)
-        self.requiredPullRequestReviews = try container.sdkDecodeIfPresent(.requiredPullRequestReviews)
-        self.requiredSignatures = try container.sdkDecodeIfPresent(.requiredSignatures)
-        self.enforceAdmins = try container.sdkDecodeIfPresent(.enforceAdmins)
-        self.requiredLinearHistory = try container.sdkDecodeIfPresent(.requiredLinearHistory)
-        self.allowForcePushes = try container.sdkDecodeIfPresent(.allowForcePushes)
-        self.allowDeletions = try container.sdkDecodeIfPresent(.allowDeletions)
-        self.restrictions = try container.sdkDecodeIfPresent(.restrictions)
-        self.requiredConversationResolution = try container.sdkDecodeIfPresent(.requiredConversationResolution)
-        self.blockCreations = try container.sdkDecodeIfPresent(.blockCreations)
-        self.lockBranch = try container.sdkDecodeIfPresent(.lockBranch)
-        self.allowForkSyncing = try container.sdkDecodeIfPresent(.allowForkSyncing)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        requiredStatusChecks = try container.sdkDecodeIfPresent(.requiredStatusChecks)
+        requiredPullRequestReviews = try container.sdkDecodeIfPresent(.requiredPullRequestReviews)
+        requiredSignatures = try container.sdkDecodeIfPresent(.requiredSignatures)
+        enforceAdmins = try container.sdkDecodeIfPresent(.enforceAdmins)
+        requiredLinearHistory = try container.sdkDecodeIfPresent(.requiredLinearHistory)
+        allowForcePushes = try container.sdkDecodeIfPresent(.allowForcePushes)
+        allowDeletions = try container.sdkDecodeIfPresent(.allowDeletions)
+        restrictions = try container.sdkDecodeIfPresent(.restrictions)
+        requiredConversationResolution = try container.sdkDecodeIfPresent(.requiredConversationResolution)
+        blockCreations = try container.sdkDecodeIfPresent(.blockCreations)
+        lockBranch = try container.sdkDecodeIfPresent(.lockBranch)
+        allowForkSyncing = try container.sdkDecodeIfPresent(.allowForkSyncing)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -126,12 +126,12 @@ public struct ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowanc
     }
 }
 
-extension ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.users = try container.sdkDecodeRequired(.users)
-        self.teams = try container.sdkDecodeRequired(.teams)
-        self.apps = try container.sdkDecodeIfPresent(.apps)
+        users = try container.sdkDecodeRequired(.users)
+        teams = try container.sdkDecodeRequired(.teams)
+        apps = try container.sdkDecodeIfPresent(.apps)
     }
 }
 
@@ -150,16 +150,16 @@ public struct ProtectedBranchEnforceAdmins: Codable {
     public init(url: String, enabled: Bool) throws {
         self.url = url
         self.enabled = enabled
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension ProtectedBranchEnforceAdmins {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchEnforceAdmins {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -177,10 +177,10 @@ public struct ProtectedBranchRequiredLinearHistory: Codable {
     }
 }
 
-extension ProtectedBranchRequiredLinearHistory {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchRequiredLinearHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -198,10 +198,10 @@ public struct ProtectedBranchRequiredConversationResolution: Codable {
     }
 }
 
-extension ProtectedBranchRequiredConversationResolution {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchRequiredConversationResolution {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -220,10 +220,10 @@ public struct ProtectedBranchAllowForkSyncing: Codable {
     }
 }
 
-extension ProtectedBranchAllowForkSyncing {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchAllowForkSyncing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -265,24 +265,24 @@ public struct ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions: Co
         self.users = users
         self.teams = teams
         self.apps = apps
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("users_url", self.usersUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("users_url", self.usersUrl)
+        try sdkValidateUri("teams_url", self.teamsUrl)
     }
 }
 
-extension ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.usersUrl = try container.sdkDecodeRequired(.usersUrl)
-        self.teamsUrl = try container.sdkDecodeRequired(.teamsUrl)
-        self.users = try container.sdkDecodeRequired(.users)
-        self.teams = try container.sdkDecodeRequired(.teams)
-        self.apps = try container.sdkDecodeIfPresent(.apps)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("users_url", self.usersUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
+        url = try container.sdkDecodeRequired(.url)
+        usersUrl = try container.sdkDecodeRequired(.usersUrl)
+        teamsUrl = try container.sdkDecodeRequired(.teamsUrl)
+        users = try container.sdkDecodeRequired(.users)
+        teams = try container.sdkDecodeRequired(.teams)
+        apps = try container.sdkDecodeIfPresent(.apps)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("users_url", usersUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
     }
 }
 
@@ -300,10 +300,10 @@ public struct ProtectedBranchBlockCreations: Codable {
     }
 }
 
-extension ProtectedBranchBlockCreations {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchBlockCreations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -321,10 +321,10 @@ public struct ProtectedBranchLockBranch: Codable {
     }
 }
 
-extension ProtectedBranchLockBranch {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchLockBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -342,10 +342,10 @@ public struct ProtectedBranchAllowDeletions: Codable {
     }
 }
 
-extension ProtectedBranchAllowDeletions {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchAllowDeletions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -363,10 +363,10 @@ public struct ProtectedBranchAllowForcePushes: Codable {
     }
 }
 
-extension ProtectedBranchAllowForcePushes {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchAllowForcePushes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -413,21 +413,21 @@ public struct ProtectedBranchRequiredPullRequestReviews: Codable {
         self.requireLastPushApproval = requireLastPushApproval
         self.dismissalRestrictions = dismissalRestrictions
         self.bypassPullRequestAllowances = bypassPullRequestAllowances
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension ProtectedBranchRequiredPullRequestReviews {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchRequiredPullRequestReviews {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.dismissStaleReviews = try container.sdkDecodeIfPresent(.dismissStaleReviews)
-        self.requireCodeOwnerReviews = try container.sdkDecodeIfPresent(.requireCodeOwnerReviews)
-        self.requiredApprovingReviewCount = try container.sdkDecodeIfPresent(.requiredApprovingReviewCount)
-        self.requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
-        self.dismissalRestrictions = try container.sdkDecodeIfPresent(.dismissalRestrictions)
-        self.bypassPullRequestAllowances = try container.sdkDecodeIfPresent(.bypassPullRequestAllowances)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        dismissStaleReviews = try container.sdkDecodeIfPresent(.dismissStaleReviews)
+        requireCodeOwnerReviews = try container.sdkDecodeIfPresent(.requireCodeOwnerReviews)
+        requiredApprovingReviewCount = try container.sdkDecodeIfPresent(.requiredApprovingReviewCount)
+        requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
+        dismissalRestrictions = try container.sdkDecodeIfPresent(.dismissalRestrictions)
+        bypassPullRequestAllowances = try container.sdkDecodeIfPresent(.bypassPullRequestAllowances)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -448,15 +448,15 @@ public struct ProtectedBranchRequiredSignatures: Codable {
     public init(url: String, enabled: Bool) throws {
         self.url = url
         self.enabled = enabled
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension ProtectedBranchRequiredSignatures {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchRequiredSignatures {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        try sdkValidateUri("url", url)
     }
 }

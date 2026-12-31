@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityNamespace {
-/// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can be
-/// anywhere from 30s to 6h.
-    public func listPublicEvents(
+public extension ActivityNamespace {
+    /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
+    /// be
+    /// anywhere from 30s to 6h.
+    func listPublicEvents(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        return try await ActivityMethods.activityListPublicEvents(
+        try await ActivityMethods.activityListPublicEvents(
             config: config,
             perPage: perPage,
             page: page,

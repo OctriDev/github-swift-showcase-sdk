@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InteractionsMethods {
+public extension InteractionsMethods {
     /// Gets the pull request creation cap configuration for a repository. The cap limits the number of open pull
     /// requests a user can have at one time. Only users with admin access to the repository can view the cap
     /// configuration.
@@ -17,7 +17,7 @@ extension InteractionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func interactionsGetPullRequestCreationCapForRepo(
+    static func interactionsGetPullRequestCreationCapForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension InteractionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/interaction-limits/pulls/creation-cap"
+                "/interaction-limits/pulls/creation-cap",
             ].joined(),
             config: config,
             decoder: .json,

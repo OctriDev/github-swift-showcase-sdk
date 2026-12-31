@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testIssuesDeleteComment() async throws {
         let client = try mockClient()
         _ = try await client.issues.deleteComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1
+        )
     }
 }

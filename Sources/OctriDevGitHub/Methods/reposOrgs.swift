@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Get all the repository rulesets for an organization.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - targets: A comma-separated list of rule targets to filter by. If provided,
     ///     only rulesets that apply to the specified targets will be returned. For
     ///     example, `branch,tag,push`.
-    public static func reposGetOrgRulesets(
+    static func reposGetOrgRulesets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -39,7 +39,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetOrgRulesets",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

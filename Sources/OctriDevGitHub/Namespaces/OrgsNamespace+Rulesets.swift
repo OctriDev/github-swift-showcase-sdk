@@ -7,19 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-/// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset, and
-/// use `page` and `per_page` to paginate the results.
+public extension OrgsNamespace {
+    /// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset,
+    /// and
+    /// use `page` and `per_page` to paginate the results.
     ///
     /// Get the history of an organization ruleset.
-    public func getOrgRulesetHistory(
+    func getOrgRulesetHistory(
         org: String,
         rulesetId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RulesetVersion] {
-        return try await OrgsMethods.orgsGetOrgRulesetHistory(
+        try await OrgsMethods.orgsGetOrgRulesetHistory(
             config: config,
             org: org,
             rulesetId: rulesetId,
@@ -29,17 +30,17 @@ extension OrgsNamespace {
         )
     }
 
-/// Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
-/// identify the organization, ruleset, and version to retrieve.
+    /// Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
+    /// identify the organization, ruleset, and version to retrieve.
     ///
     /// Get a version of an organization ruleset.
-    public func getOrgRulesetVersion(
+    func getOrgRulesetVersion(
         org: String,
         rulesetId: Int,
         versionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> RulesetVersionWithState {
-        return try await OrgsMethods.orgsGetOrgRulesetVersion(
+        try await OrgsMethods.orgsGetOrgRulesetVersion(
             config: config,
             org: org,
             rulesetId: rulesetId,

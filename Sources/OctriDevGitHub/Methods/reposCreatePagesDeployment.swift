@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Create a GitHub Pages deployment for a repository. The authenticated user must have write permission to the
     /// repository.
     ///
@@ -27,7 +27,7 @@ extension ReposMethods {
     ///     static assets to deploy. The artifact belongs to the repository. Either
     ///     `artifact_id` or `artifact_url` are required.
     ///   - environment: The target environment for this GitHub Pages deployment.
-    public static func reposCreatePagesDeployment(
+    static func reposCreatePagesDeployment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -53,7 +53,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/pages/deployments"
+                "/pages/deployments",
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,10 +75,10 @@ struct ReposCreatePagesDeploymentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.pagesBuildVersion, forKey: SdkCodingKey("pages_build_version"))
-        try keyedContainer.encode(self.oidcToken, forKey: SdkCodingKey("oidc_token"))
-        try keyedContainer.encodeIfPresent(self.artifactId, forKey: SdkCodingKey("artifact_id"))
-        try keyedContainer.encodeIfPresent(self.artifactUrl, forKey: SdkCodingKey("artifact_url"))
-        try keyedContainer.encodeIfPresent(self.environment, forKey: SdkCodingKey("environment"))
+        try keyedContainer.encode(pagesBuildVersion, forKey: SdkCodingKey("pages_build_version"))
+        try keyedContainer.encode(oidcToken, forKey: SdkCodingKey("oidc_token"))
+        try keyedContainer.encodeIfPresent(artifactId, forKey: SdkCodingKey("artifact_id"))
+        try keyedContainer.encodeIfPresent(artifactUrl, forKey: SdkCodingKey("artifact_url"))
+        try keyedContainer.encodeIfPresent(environment, forKey: SdkCodingKey("environment"))
     }
 }

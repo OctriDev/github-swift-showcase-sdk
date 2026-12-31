@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For more
     /// information about using parameters, see Parameters. Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
@@ -24,7 +24,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListJobsForWorkflowRunAttempt(
+    static func actionsListJobsForWorkflowRunAttempt(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension ActionsMethods {
                 sdkPathParameter("run_id", runId),
                 "/attempts/",
                 sdkPathParameter("attempt_number", attemptNumber),
-                "/jobs"
+                "/jobs",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension ActionsMethods {
             decoder: .json,
             operationId: "actionsListJobsForWorkflowRunAttempt",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

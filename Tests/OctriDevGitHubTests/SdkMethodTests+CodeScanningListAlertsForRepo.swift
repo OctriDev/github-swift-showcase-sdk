@@ -10,24 +10,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningListAlertsForRepo")
         let actual = try await client.codeScanning.listAlertsForRepo(
-                    options: CodeScanningMethods.CodeScanningListAlertsForRepoOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        toolName: example.argument("toolName"),
-                        toolGuid: example.argument("toolGuid"),
-                        page: 1,
-                        perPage: 30,
-                        ref: example.argument("ref"),
-                        pr: 1,
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after",
-                        sort: example.argument("sort"),
-                        state: example.argument("state"),
-                        severity: example.argument("severity"),
-                        assignees: "assignees"
-                    )
-                )
+            options: CodeScanningMethods.CodeScanningListAlertsForRepoOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                toolName: example.argument("toolName"),
+                toolGuid: example.argument("toolGuid"),
+                page: 1,
+                perPage: 30,
+                ref: example.argument("ref"),
+                pr: 1,
+                direction: example.argument("direction"),
+                before: "before",
+                after: "after",
+                sort: example.argument("sort"),
+                state: example.argument("state"),
+                severity: example.argument("severity"),
+                assignees: "assignees"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -35,25 +35,25 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningListAlertsForRepo", "403")
         await example.expectError(403) {
-        try await client.codeScanning.listAlertsForRepo(
-                    options: CodeScanningMethods.CodeScanningListAlertsForRepoOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        toolName: example.argument("toolName"),
-                        toolGuid: example.argument("toolGuid"),
-                        page: 1,
-                        perPage: 30,
-                        ref: example.argument("ref"),
-                        pr: 1,
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after",
-                        sort: example.argument("sort"),
-                        state: example.argument("state"),
-                        severity: example.argument("severity"),
-                        assignees: "assignees"
-                    )
+            try await client.codeScanning.listAlertsForRepo(
+                options: CodeScanningMethods.CodeScanningListAlertsForRepoOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    toolName: example.argument("toolName"),
+                    toolGuid: example.argument("toolGuid"),
+                    page: 1,
+                    perPage: 30,
+                    ref: example.argument("ref"),
+                    pr: 1,
+                    direction: example.argument("direction"),
+                    before: "before",
+                    after: "after",
+                    sort: example.argument("sort"),
+                    state: example.argument("state"),
+                    severity: example.argument("severity"),
+                    assignees: "assignees"
                 )
+            )
         }
     }
 }

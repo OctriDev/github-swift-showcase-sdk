@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Deletes an organization and all its repositories. The organization login will be unavailable for 90 days after
     /// deletion. Please review the Terms of Service regarding account deletion before using this endpoint:
     /// https://docs.github.com/site-policy/github-terms/github-terms-of-service
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsDelete(
+    static func orgsDelete(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

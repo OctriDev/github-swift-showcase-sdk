@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Updates an organization webhook, including its delivery URL, subscribed events, active state, and configuration.
     /// If you previously set a `secret`, provide the same secret or a new one; otherwise, the secret is removed. You
     /// must be an organization owner, and OAuth app tokens and personal access tokens (classic) need the
@@ -30,7 +30,7 @@ extension OrgsMethods {
     ///     triggered for.
     ///   - active: Determines if notifications are sent when the webhook is
     ///     triggered. Set to `true` to send notifications.
-    public static func orgsUpdateWebhook(
+    static func orgsUpdateWebhook(
         config: ClientConfig,
         org: String,
         hookId: Int,
@@ -64,9 +64,9 @@ struct OrgsUpdateWebhookRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.events, forKey: SdkCodingKey("events"))
-        try keyedContainer.encodeIfPresent(self.active, forKey: SdkCodingKey("active"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encodeIfPresent(active, forKey: SdkCodingKey("active"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsUpdate")
         await example.expectRefusal {
-        try await client.pulls.update(
-                    options: PullsMethods.PullsUpdateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        title: "new title",
-                        body: "updated body",
-                        state: example.argument("state"),
-                        base: "master",
-                        maintainerCanModify: example.argument("maintainerCanModify")
-                    )
+            try await client.pulls.update(
+                options: PullsMethods.PullsUpdateOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    pullNumber: 1,
+                    title: "new title",
+                    body: "updated body",
+                    state: example.argument("state"),
+                    base: "master",
+                    maintainerCanModify: example.argument("maintainerCanModify")
                 )
+            )
         }
     }
 
@@ -29,18 +29,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("pullsUpdate", "403")
         await example.expectError(403) {
-        try await client.pulls.update(
-                    options: PullsMethods.PullsUpdateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        title: "new title",
-                        body: "updated body",
-                        state: example.argument("state"),
-                        base: "master",
-                        maintainerCanModify: example.argument("maintainerCanModify")
-                    )
+            try await client.pulls.update(
+                options: PullsMethods.PullsUpdateOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    pullNumber: 1,
+                    title: "new title",
+                    body: "updated body",
+                    state: example.argument("state"),
+                    base: "master",
+                    maintainerCanModify: example.argument("maintainerCanModify")
                 )
+            )
         }
     }
 }

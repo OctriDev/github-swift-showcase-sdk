@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
     /// `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
     /// body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the
@@ -37,7 +37,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListReviewCommentsForRepo(
+    static func pullsListReviewCommentsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -48,7 +48,7 @@ extension PullsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PullRequestReviewComment] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -59,7 +59,7 @@ extension PullsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/pulls/comments"
+                "/pulls/comments",
             ].joined(),
             config: config,
             query: [
@@ -68,7 +68,8 @@ extension PullsMethods {
                 SdkQueryParameter("since", value: since),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "pullsListReviewCommentsForRepo", options: requestOptions)
+            ], decoder: .json, operationId: "pullsListReviewCommentsForRepo", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

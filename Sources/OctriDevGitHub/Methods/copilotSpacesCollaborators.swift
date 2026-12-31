@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Lists all collaborators for a specific Copilot Space owned by an organization. The authenticated user must have
     /// appropriate permissions to view collaborators. Each collaborator entry specifies which user or team has access
     /// to the space and at what level (reader, writer, or admin). The space owner (organization) is excluded from this
@@ -19,7 +19,7 @@ extension CopilotSpacesMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
-    public static func copilotSpacesListCollaboratorsForOrg(
+    static func copilotSpacesListCollaboratorsForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -32,7 +32,7 @@ extension CopilotSpacesMethods {
                 sdkPathParameter("org", org),
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
-                "/collaborators"
+                "/collaborators",
             ].joined(),
             config: config,
             decoder: .json,
@@ -58,7 +58,7 @@ extension CopilotSpacesMethods {
     ///   - actorIdentifier: The username (for users) or team slug (for teams). The
     ///     numeric ID of a user or team is also accepted.
     ///   - role: The role to grant to the collaborator.
-    public static func copilotSpacesAddCollaboratorForOrg(
+    static func copilotSpacesAddCollaboratorForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -80,7 +80,7 @@ extension CopilotSpacesMethods {
                 sdkPathParameter("org", org),
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
-                "/collaborators"
+                "/collaborators",
             ].joined(),
             config: config,
             body: requestBody,
@@ -121,8 +121,8 @@ struct CopilotSpacesAddCollaboratorForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.actorType, forKey: SdkCodingKey("actor_type"))
-        try keyedContainer.encode(self.actorIdentifier, forKey: SdkCodingKey("actor_identifier"))
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(actorType, forKey: SdkCodingKey("actor_type"))
+        try keyedContainer.encode(actorIdentifier, forKey: SdkCodingKey("actor_identifier"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

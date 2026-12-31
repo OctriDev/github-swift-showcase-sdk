@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find repositories via various criteria. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for repositories,
     /// you can get text match metadata for the **name** and **description** fields when you pass the `text-match` media
@@ -38,7 +38,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchRepos(
+    static func searchRepos(
         config: ClientConfig,
         q: String,
         sort: SearchReposSort? = nil,
@@ -61,7 +61,8 @@ extension SearchMethods {
             decoder: .json,
             operationId: "searchRepos",
             options: requestOptions,
-            errors: ["422": ValidationError.self, "503": ServiceUnavailable.self])
+            errors: ["422": ValidationError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.data
     }
 }

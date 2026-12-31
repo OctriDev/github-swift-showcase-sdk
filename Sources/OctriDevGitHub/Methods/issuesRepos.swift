@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the available assignees for issues in a repository.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListAssignees(
+    static func issuesListAssignees(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListAssignees",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -54,7 +55,7 @@ extension IssuesMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func issuesCheckUserCanBeAssigned(
+    static func issuesCheckUserCanBeAssigned(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,7 +70,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/assignees/",
-                sdkPathParameter("assignee", assignee)
+                sdkPathParameter("assignee", assignee),
             ].joined(),
             config: config,
             decoder: .empty,

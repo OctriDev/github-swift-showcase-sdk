@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListForks(
+    static func gistsListForks(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
@@ -34,7 +34,8 @@ extension GistsMethods {
             decoder: .json,
             operationId: "gistsListForks",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -43,7 +44,7 @@ extension GistsMethods {
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsFork(
+    static func gistsFork(
         config: ClientConfig,
         gistId: String,
         requestOptions: RequestOptions? = nil

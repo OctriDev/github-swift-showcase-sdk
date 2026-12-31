@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Submits a pending review for a pull request. For more information about creating a pending review for a pull
     /// request, see "Create a review for a pull request." This endpoint supports the following custom media types. For
     /// more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
@@ -31,7 +31,7 @@ extension PullsMethods {
     ///     state to `PENDING`, which means you will need to re-submit the pull request
     ///     review using a review action.
     ///   - body: The body text of the pull request review
-    public static func pullsSubmitReview(
+    static func pullsSubmitReview(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -54,7 +54,7 @@ extension PullsMethods {
                 sdkPathParameter("pull_number", pullNumber),
                 "/reviews/",
                 sdkPathParameter("review_id", reviewId),
-                "/events"
+                "/events",
             ].joined(),
             config: config,
             body: requestBody,
@@ -87,7 +87,7 @@ struct PullsSubmitReviewRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.event, forKey: SdkCodingKey("event"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(event, forKey: SdkCodingKey("event"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
     }
 }

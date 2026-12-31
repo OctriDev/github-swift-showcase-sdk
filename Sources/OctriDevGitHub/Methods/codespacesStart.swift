@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
     /// use this endpoint.
     ///
     /// - Parameters:
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesStartForAuthenticatedUser(
+    static func codespacesStartForAuthenticatedUser(
         config: ClientConfig,
         codespaceName: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension CodespacesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.sdkResource()

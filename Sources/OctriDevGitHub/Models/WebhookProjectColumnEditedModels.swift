@@ -61,17 +61,17 @@ public struct WebhookProjectColumnEdited: Codable {
     }
 }
 
-extension WebhookProjectColumnEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectColumnEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.projectColumn = try container.sdkDecodeRequired(.projectColumn)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        projectColumn = try container.sdkDecodeRequired(.projectColumn)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 
@@ -89,10 +89,10 @@ public struct WebhookProjectColumnEditedChanges: Codable {
     }
 }
 
-extension WebhookProjectColumnEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectColumnEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -110,10 +110,10 @@ public struct WebhookProjectColumnEditedChangesName: Codable {
     }
 }
 
-extension WebhookProjectColumnEditedChangesName {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectColumnEditedChangesName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 

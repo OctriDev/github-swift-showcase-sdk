@@ -7,16 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// List any syntax errors that are detected in the CODEOWNERS file. For more information about the correct CODEOWNERS
-/// syntax, see "About code owners."
-    public func codeownersErrors(
+public extension ReposNamespace {
+    /// List any syntax errors that are detected in the CODEOWNERS file. For more information about the correct
+    /// CODEOWNERS
+    /// syntax, see "About code owners."
+    func codeownersErrors(
         owner: String,
         repo: String,
         ref: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeownersErrors {
-        return try await ReposMethods.reposCodeownersErrors(
+        try await ReposMethods.reposCodeownersErrors(
             config: config,
             owner: owner,
             repo: repo,

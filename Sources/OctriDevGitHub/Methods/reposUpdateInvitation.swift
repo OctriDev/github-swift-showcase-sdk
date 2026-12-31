@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's access level;
     /// accepted values are read, write, maintain, triage, and admin. A 200 response returns the updated invitation,
     /// including its repository, invitee, inviter, and permissions.
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///   - permissions: The permissions that the associated user will have on the
     ///     repository. Valid values are `read`, `write`, `maintain`, `triage`, and
     ///     `admin`.
-    public static func reposUpdateInvitation(
+    static func reposUpdateInvitation(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/invitations/",
-                sdkPathParameter("invitation_id", invitationId)
+                sdkPathParameter("invitation_id", invitationId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -70,6 +70,6 @@ struct ReposUpdateInvitationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("permissions"))
+        try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("permissions"))
     }
 }

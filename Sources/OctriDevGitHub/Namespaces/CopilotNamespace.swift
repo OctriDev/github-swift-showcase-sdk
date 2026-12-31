@@ -13,19 +13,24 @@ public class CopilotNamespace {
         self.config = config
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets the GitHub Copilot seat details for a
-/// member of an organization who currently has access to GitHub Copilot. The seat object contains information about the
-/// user's most recent Copilot activity. Users must have telemetry enabled in their IDE for Copilot in the IDE activity
-/// to be reflected in `last_activity_at`. For more information about activity data, see [Metrics data properties for
-/// GitHub Copilot](https://docs.github.com/copilot/reference/metrics-data). Only organization owners can view Copilot
-/// seat assignment details for members of their organization. OAuth app tokens and personal access tokens (classic)
-/// need either the `manage_billing:copilot` or `read:org` scopes to use this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets the GitHub Copilot seat details
+    /// for a
+    /// member of an organization who currently has access to GitHub Copilot. The seat object contains information about
+    /// the
+    /// user's most recent Copilot activity. Users must have telemetry enabled in their IDE for Copilot in the IDE
+    /// activity
+    /// to be reflected in `last_activity_at`. For more information about activity data, see [Metrics data properties
+    /// for
+    /// GitHub Copilot](https://docs.github.com/copilot/reference/metrics-data). Only organization owners can view
+    /// Copilot
+    /// seat assignment details for members of their organization. OAuth app tokens and personal access tokens (classic)
+    /// need either the `manage_billing:copilot` or `read:org` scopes to use this endpoint.
     public func getCopilotSeatDetailsForUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSeatDetails {
-        return try await CopilotMethods.copilotGetCopilotSeatDetailsForUser(
+        try await CopilotMethods.copilotGetCopilotSeatDetailsForUser(
             config: config,
             org: org,
             username: username,

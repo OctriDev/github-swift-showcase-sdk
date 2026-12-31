@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets GitHub Actions cache storage limit for an enterprise. All organizations and repositories under this
     /// enterprise may not set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
     /// `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///   - enterprise: The slug version of the enterprise name.
     ///   - maxCacheSizeGb: For repositories & organizations in an enterprise, the
     ///     maximum size limit for the sum of all caches in a repository, in gigabytes.
-    public static func actionsSetActionsCacheStorageLimitForEnterprise(
+    static func actionsSetActionsCacheStorageLimitForEnterprise(
         config: ClientConfig,
         enterprise: String,
         maxCacheSizeGb: Int? = nil,
@@ -45,7 +45,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetActionsCacheRetentionLimitForOrganization(
+    static func actionsGetActionsCacheRetentionLimitForOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -70,7 +70,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - maxCacheRetentionDays: For repositories in this organization, the maximum
     ///     duration, in days, for which caches in a repository may be retained.
-    public static func actionsSetActionsCacheRetentionLimitForOrganization(
+    static func actionsSetActionsCacheRetentionLimitForOrganization(
         config: ClientConfig,
         org: String,
         maxCacheRetentionDays: Int? = nil,
@@ -99,7 +99,7 @@ struct ActionsSetActionsCacheStorageLimitForEnterpriseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.maxCacheSizeGb, forKey: SdkCodingKey("max_cache_size_gb"))
+        try keyedContainer.encodeIfPresent(maxCacheSizeGb, forKey: SdkCodingKey("max_cache_size_gb"))
     }
 }
 
@@ -108,6 +108,6 @@ struct ActionsSetActionsCacheRetentionLimitForOrganizationRequestBody: Encodable
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.maxCacheRetentionDays, forKey: SdkCodingKey("max_cache_retention_days"))
+        try keyedContainer.encodeIfPresent(maxCacheRetentionDays, forKey: SdkCodingKey("max_cache_retention_days"))
     }
 }

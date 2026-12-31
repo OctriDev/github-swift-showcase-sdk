@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningGetCodeqlDatabase")
         let actual = try await client.codeScanning.getCodeqlDatabase(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    language: "language"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            language: "language"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningGetCodeqlDatabase", "403")
         await example.expectError(403) {
-        try await client.codeScanning.getCodeqlDatabase(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    language: "language"
-                )
+            try await client.codeScanning.getCodeqlDatabase(
+                owner: "octocat",
+                repo: "Hello-World",
+                language: "language"
+            )
         }
     }
 }

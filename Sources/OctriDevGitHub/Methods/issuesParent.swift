@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
     /// the sub-issue; the selected media type controls which representation of the parent's Markdown body is included.
     ///
@@ -25,7 +25,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
-    public static func issuesGetParent(
+    static func issuesGetParent(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/parent"
+                "/parent",
             ].joined(),
             config: config,
             decoder: .json,

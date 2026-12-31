@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
     /// app's access to your account's resources, then we recommend the "[Suspend an app
     /// installation](https://docs.github.com/rest/apps/apps#suspend-an-app-installation)" endpoint. You must use a JWT
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
-    public static func appsDeleteInstallation(
+    static func appsDeleteInstallation(
         config: ClientConfig,
         installationId: Int,
         requestOptions: RequestOptions? = nil
@@ -57,7 +57,7 @@ extension AppsMethods {
     ///     to
     ///   - repositoryIds: List of repository IDs that the token should have access to
     ///   - permissions: The permissions granted to the fine-grained access token.
-    public static func appsCreateInstallationAccessToken(
+    static func appsCreateInstallationAccessToken(
         config: ClientConfig,
         installationId: Int,
         repositories: [String]? = nil,
@@ -83,7 +83,7 @@ extension AppsMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -97,8 +97,8 @@ struct AppsCreateInstallationAccessTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.repositories, forKey: SdkCodingKey("repositories"))
-        try keyedContainer.encodeIfPresent(self.repositoryIds, forKey: SdkCodingKey("repository_ids"))
-        try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("permissions"))
+        try keyedContainer.encodeIfPresent(repositories, forKey: SdkCodingKey("repositories"))
+        try keyedContainer.encodeIfPresent(repositoryIds, forKey: SdkCodingKey("repository_ids"))
+        try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("permissions"))
     }
 }

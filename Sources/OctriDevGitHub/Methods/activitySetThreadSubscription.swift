@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// If you are watching a repository, you receive notifications for all threads by default. Use this endpoint to
     /// ignore future notifications for threads until you comment on the thread or get an **@mention**. You can also use
     /// this endpoint to subscribe to threads that you are currently not receiving notifications for or to subscribed to
@@ -19,7 +19,7 @@ extension ActivityMethods {
     ///     corresponds to the value returned in the `id` field when you retrieve
     ///     notifications (for example with the `GET /notifications` operation).
     ///   - ignored: Whether to block all notifications from a thread.
-    public static func activitySetThreadSubscription(
+    static func activitySetThreadSubscription(
         config: ClientConfig,
         threadId: Int,
         ignored: Bool? = nil,
@@ -48,7 +48,7 @@ extension ActivityMethods {
     ///   - threadId: The unique identifier of the notification thread. This
     ///     corresponds to the value returned in the `id` field when you retrieve
     ///     notifications (for example with the `GET /notifications` operation).
-    public static func activityDeleteThreadSubscription(
+    static func activityDeleteThreadSubscription(
         config: ClientConfig,
         threadId: Int,
         requestOptions: RequestOptions? = nil
@@ -71,6 +71,6 @@ struct ActivitySetThreadSubscriptionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.ignored, forKey: SdkCodingKey("ignored"))
+        try keyedContainer.encodeIfPresent(ignored, forKey: SdkCodingKey("ignored"))
     }
 }

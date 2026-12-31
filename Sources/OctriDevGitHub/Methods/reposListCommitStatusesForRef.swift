@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch
     /// name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be
     /// the latest one. This resource is also available via a legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
@@ -26,7 +26,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListCommitStatusesForRef(
+    static func reposListCommitStatusesForRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/commits/",
                 sdkPathParameter("ref", ref),
-                "/statuses"
+                "/statuses",
             ].joined(),
             config: config,
             query: [
@@ -54,7 +54,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListCommitStatusesForRef",
             options: requestOptions,
-            errors: ["301": BasicError.self])
+            errors: ["301": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

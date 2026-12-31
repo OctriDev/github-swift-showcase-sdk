@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct OrgsCreateArtifactDeploymentRecordOptions: Codable {
+public extension OrgsMethods {
+    struct OrgsCreateArtifactDeploymentRecordOptions: Codable {
         public var org: String
         public var name: String
         public var digest: String
@@ -86,7 +86,7 @@ extension OrgsMethods {
     ///     attestation instead of this parameter.
     ///   - returnRecords: If true, the endpoint will return the created or updated
     ///     record in the response body.
-    public static func orgsCreateArtifactDeploymentRecord(
+    static func orgsCreateArtifactDeploymentRecord(
         config: ClientConfig,
         options: OrgsCreateArtifactDeploymentRecordOptions,
         requestOptions: RequestOptions? = nil
@@ -174,32 +174,32 @@ struct OrgsCreateArtifactDeploymentRecordRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.digest, forKey: SdkCodingKey("digest"))
-        try keyedContainer.encode(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encode(self.logicalEnvironment, forKey: SdkCodingKey("logical_environment"))
-        try keyedContainer.encode(self.deploymentName, forKey: SdkCodingKey("deployment_name"))
-        try keyedContainer.encodeIfPresent(self.version, forKey: SdkCodingKey("version"))
-        try keyedContainer.encodeIfPresent(self.physicalEnvironment, forKey: SdkCodingKey("physical_environment"))
-        try keyedContainer.encodeIfPresent(self.cluster, forKey: SdkCodingKey("cluster"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.runtimeRisks, forKey: SdkCodingKey("runtime_risks"))
-        try keyedContainer.encodeIfPresent(self.githubRepository, forKey: SdkCodingKey("github_repository"))
-        try keyedContainer.encodeIfPresent(self.returnRecords, forKey: SdkCodingKey("return_records"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(digest, forKey: SdkCodingKey("digest"))
+        try keyedContainer.encode(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encode(logicalEnvironment, forKey: SdkCodingKey("logical_environment"))
+        try keyedContainer.encode(deploymentName, forKey: SdkCodingKey("deployment_name"))
+        try keyedContainer.encodeIfPresent(version, forKey: SdkCodingKey("version"))
+        try keyedContainer.encodeIfPresent(physicalEnvironment, forKey: SdkCodingKey("physical_environment"))
+        try keyedContainer.encodeIfPresent(cluster, forKey: SdkCodingKey("cluster"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(runtimeRisks, forKey: SdkCodingKey("runtime_risks"))
+        try keyedContainer.encodeIfPresent(githubRepository, forKey: SdkCodingKey("github_repository"))
+        try keyedContainer.encodeIfPresent(returnRecords, forKey: SdkCodingKey("return_records"))
     }
 
     init(options: OrgsMethods.OrgsCreateArtifactDeploymentRecordOptions) {
-        self.name = options.name
-        self.digest = options.digest
-        self.status = options.status
-        self.logicalEnvironment = options.logicalEnvironment
-        self.deploymentName = options.deploymentName
-        self.version = options.version
-        self.physicalEnvironment = options.physicalEnvironment
-        self.cluster = options.cluster
-        self.tags = options.tags
-        self.runtimeRisks = options.runtimeRisks
-        self.githubRepository = options.githubRepository
-        self.returnRecords = options.returnRecords
+        name = options.name
+        digest = options.digest
+        status = options.status
+        logicalEnvironment = options.logicalEnvironment
+        deploymentName = options.deploymentName
+        version = options.version
+        physicalEnvironment = options.physicalEnvironment
+        cluster = options.cluster
+        tags = options.tags
+        runtimeRisks = options.runtimeRisks
+        githubRepository = options.githubRepository
+        returnRecords = options.returnRecords
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types.
     /// For more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when
     /// the star was created.
@@ -21,7 +21,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReposStarredByAuthenticatedUser(
+    static func activityListReposStarredByAuthenticatedUser(
         config: ClientConfig,
         sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
@@ -42,7 +42,8 @@ extension ActivityMethods {
             decoder: .json,
             operationId: "activityListReposStarredByAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -53,7 +54,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityCheckRepoIsStarredByAuthenticatedUser(
+    static func activityCheckRepoIsStarredByAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,

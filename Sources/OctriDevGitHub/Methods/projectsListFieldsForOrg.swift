@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// List all fields for a specific organization-owned project.
     ///
     /// - Parameters:
@@ -21,7 +21,7 @@ extension ProjectsMethods {
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor. For more information, see "Using
     ///     pagination in the REST API."
-    public static func projectsListFieldsForOrg(
+    static func projectsListFieldsForOrg(
         config: ClientConfig,
         projectNumber: Int,
         org: String,
@@ -37,7 +37,7 @@ extension ProjectsMethods {
                 sdkPathParameter("org", org),
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
-                "/fields"
+                "/fields",
             ].joined(),
             config: config,
             query: [
@@ -48,7 +48,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projectsListFieldsForOrg",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

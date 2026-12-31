@@ -29,11 +29,11 @@ public struct ImmutableReleasesOrganizationSettings: Codable, SdkResource {
     }
 }
 
-extension ImmutableReleasesOrganizationSettings {
-    public init(from decoder: Decoder) throws {
+public extension ImmutableReleasesOrganizationSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enforcedRepositories = try container.sdkDecodeRequired(.enforcedRepositories)
-        self.selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
+        enforcedRepositories = try container.sdkDecodeRequired(.enforcedRepositories)
+        selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
     }
 }
 

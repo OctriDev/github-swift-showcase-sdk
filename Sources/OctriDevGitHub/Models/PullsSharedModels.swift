@@ -12,14 +12,11 @@ public indirect enum PullRequestMergeAsyncResultDetails {
 }
 
 extension PullRequestMergeAsyncResultDetails: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -41,15 +38,15 @@ extension PullRequestMergeAsyncResultDetails: Codable {
 extension PullRequestMergeAsyncResultDetails {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(PullRequestMergeAsyncResultDetailsWithUuid.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .pullRequestMergeAsyncResultDetailsWithUuid(value)
         }
         if let value = try? container.decode(PullRequestMergeAsyncResultDetailsWithOnlyMessage.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .pullRequestMergeAsyncResultDetailsWithOnlyMessage(value)
         }
         if let value = try? container.decode(PullRequestMergeAsyncResultDetailsWithSha.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .pullRequestMergeAsyncResultDetailsWithSha(value)
         }
         return nil
@@ -61,17 +58,17 @@ extension PullRequestMergeAsyncResultDetails {
         if let value = try? container.decode(
             PullRequestMergeAsyncResultDetailsWithUuid.self
         ) {
-            return             .pullRequestMergeAsyncResultDetailsWithUuid(value)
+            return .pullRequestMergeAsyncResultDetailsWithUuid(value)
         }
         if let value = try? container.decode(
             PullRequestMergeAsyncResultDetailsWithOnlyMessage.self
         ) {
-            return             .pullRequestMergeAsyncResultDetailsWithOnlyMessage(value)
+            return .pullRequestMergeAsyncResultDetailsWithOnlyMessage(value)
         }
         if let value = try? container.decode(
             PullRequestMergeAsyncResultDetailsWithSha.self
         ) {
-            return             .pullRequestMergeAsyncResultDetailsWithSha(value)
+            return .pullRequestMergeAsyncResultDetailsWithSha(value)
         }
         return nil
     }
@@ -115,7 +112,7 @@ public struct PullRequestLinks: Codable {
         issue: Link,
         reviewComments: Link,
         reviewComment: Link,
-        `self` selfValue: Link
+        self selfValue: Link
     ) {
         self.comments = comments
         self.commits = commits
@@ -128,16 +125,16 @@ public struct PullRequestLinks: Codable {
     }
 }
 
-extension PullRequestLinks {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.comments = try container.sdkDecodeRequired(.comments)
-        self.commits = try container.sdkDecodeRequired(.commits)
-        self.statuses = try container.sdkDecodeRequired(.statuses)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.issue = try container.sdkDecodeRequired(.issue)
-        self.reviewComments = try container.sdkDecodeRequired(.reviewComments)
-        self.reviewComment = try container.sdkDecodeRequired(.reviewComment)
+        comments = try container.sdkDecodeRequired(.comments)
+        commits = try container.sdkDecodeRequired(.commits)
+        statuses = try container.sdkDecodeRequired(.statuses)
+        html = try container.sdkDecodeRequired(.html)
+        issue = try container.sdkDecodeRequired(.issue)
+        reviewComments = try container.sdkDecodeRequired(.reviewComments)
+        reviewComment = try container.sdkDecodeRequired(.reviewComment)
         self.`self` = try container.sdkDecodeRequired(.`self`)
     }
 }
@@ -179,7 +176,7 @@ public struct PullRequestLabelsItem: Codable {
         name: String,
         description: String?,
         color: String,
-        `default`: Bool,
+        default: Bool,
         archivedBy: SimpleUser?
     ) {
         self.id = id
@@ -188,22 +185,22 @@ public struct PullRequestLabelsItem: Codable {
         self.name = name
         self.description = description
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.archivedBy = archivedBy
     }
 }
 
-extension PullRequestLabelsItem {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestLabelsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        color = try container.sdkDecodeRequired(.color)
+        self.default = try container.sdkDecodeRequired(.default)
+        archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
     }
 }
 
@@ -249,15 +246,15 @@ public struct PullRequestMergeAsyncResultDetailsWithUuid: Codable {
     }
 }
 
-extension PullRequestMergeAsyncResultDetailsWithUuid {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestMergeAsyncResultDetailsWithUuid {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-        self.mergeMethod = try container.sdkDecodeRequired(.mergeMethod)
-        self.mergeAction = try container.sdkDecodeRequired(.mergeAction)
-        self.expectedHeadSha = try container.sdkDecodeRequired(.expectedHeadSha)
-        self.bypassRules = try container.sdkDecodeIfPresent(.bypassRules)
+        message = try container.sdkDecodeRequired(.message)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        mergeMethod = try container.sdkDecodeRequired(.mergeMethod)
+        mergeAction = try container.sdkDecodeRequired(.mergeAction)
+        expectedHeadSha = try container.sdkDecodeRequired(.expectedHeadSha)
+        bypassRules = try container.sdkDecodeIfPresent(.bypassRules)
     }
 }
 
@@ -291,13 +288,13 @@ public struct PullRequestBase: Codable {
     }
 }
 
-extension PullRequestBase {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.user = try container.sdkDecodeRequired(.user)
+        label = try container.sdkDecodeRequired(.label)
+        ref = try container.sdkDecodeRequired(.ref)
+        repo = try container.sdkDecodeRequired(.repo)
+        sha = try container.sdkDecodeRequired(.sha)
+        user = try container.sdkDecodeRequired(.user)
     }
 }

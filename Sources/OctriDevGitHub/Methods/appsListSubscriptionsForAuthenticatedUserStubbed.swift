@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists the active subscriptions for the authenticated user.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListSubscriptionsForAuthenticatedUserStubbed(
+    static func appsListSubscriptionsForAuthenticatedUserStubbed(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -32,7 +32,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListSubscriptionsForAuthenticatedUserStubbed",
             options: requestOptions,
-            errors: ["401": BasicError.self])
+            errors: ["401": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

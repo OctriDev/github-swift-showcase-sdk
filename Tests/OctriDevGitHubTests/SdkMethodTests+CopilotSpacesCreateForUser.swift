@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSpacesCreateForUser")
         let actual = try await client.copilotSpaces.createForUser(
-                    username: "Example Name",
-                    name: "My Development Space",
-                    description: "Personal space for development assistance",
-                    generalInstructions: "Help me with React development patterns and best practices",
-                    baseRole: example.argument("baseRole"),
-                    resourcesAttributes: example.argument("resourcesAttributes")
-                )
+            username: "Example Name",
+            name: "My Development Space",
+            description: "Personal space for development assistance",
+            generalInstructions: "Help me with React development patterns and best practices",
+            baseRole: example.argument("baseRole"),
+            resourcesAttributes: example.argument("resourcesAttributes")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotSpacesCreateForUser", "403")
         await example.expectError(403) {
-        try await client.copilotSpaces.createForUser(
-                    username: "Example Name",
-                    name: "My Development Space",
-                    description: "Personal space for development assistance",
-                    generalInstructions: "Help me with React development patterns and best practices",
-                    baseRole: example.argument("baseRole"),
-                    resourcesAttributes: example.argument("resourcesAttributes")
-                )
+            try await client.copilotSpaces.createForUser(
+                username: "Example Name",
+                name: "My Development Space",
+                description: "Personal space for development assistance",
+                generalInstructions: "Help me with React development patterns and best practices",
+                baseRole: example.argument("baseRole"),
+                resourcesAttributes: example.argument("resourcesAttributes")
+            )
         }
     }
 }

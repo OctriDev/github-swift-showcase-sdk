@@ -7,18 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
-/// Lists all organization variables shared with a repository. Authenticated users must have collaborator access to a
-/// repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
-/// `repo` scope to use this endpoint.
-    public func listRepoOrganizationVariables(
+public extension ActionsNamespace {
+    /// Lists all organization variables shared with a repository. Authenticated users must have collaborator access to
+    /// a
+    /// repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint.
+    func listRepoOrganizationVariables(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListRepoOrganizationVariablesResponse {
-        return try await ActionsMethods.actionsListRepoOrganizationVariables(
+        try await ActionsMethods.actionsListRepoOrganizationVariables(
             config: config,
             owner: owner,
             repo: repo,

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsListArtifactsForRepo")
         let actual = try await client.actions.listArtifactsForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1,
-                    name: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1,
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 }

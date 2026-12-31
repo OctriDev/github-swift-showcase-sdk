@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateFork")
         await example.expectRefusal {
-        try await client.repos.createFork(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    organization: "octocat",
-                    name: "Hello-World",
-                    defaultBranchOnly: true
-                )
+            try await client.repos.createFork(
+                owner: "octocat",
+                repo: "Hello-World",
+                organization: "octocat",
+                name: "Hello-World",
+                defaultBranchOnly: true
+            )
         }
     }
 
@@ -24,13 +24,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("reposCreateFork", "400")
         await example.expectError(400) {
-        try await client.repos.createFork(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    organization: "octocat",
-                    name: "Hello-World",
-                    defaultBranchOnly: true
-                )
+            try await client.repos.createFork(
+                owner: "octocat",
+                repo: "Hello-World",
+                organization: "octocat",
+                name: "Hello-World",
+                defaultBranchOnly: true
+            )
         }
     }
 }

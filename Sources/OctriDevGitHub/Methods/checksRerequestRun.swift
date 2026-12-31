@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
+public extension ChecksMethods {
     /// Triggers GitHub to rerequest an existing check run, without pushing new code to a repository. This endpoint will
     /// trigger the [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with the
     /// action `rerequested`. When a check run is `rerequested`, the `status` of the check suite it belongs to is reset
@@ -23,7 +23,7 @@ extension ChecksMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - checkRunId: The unique identifier of the check run.
-    public static func checksRerequestRun(
+    static func checksRerequestRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension ChecksMethods {
                 sdkPathParameter("repo", repo),
                 "/check-runs/",
                 sdkPathParameter("check_run_id", checkRunId),
-                "/rerequest"
+                "/rerequest",
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,8 @@ extension ChecksMethods {
 
     /// Creates a check suite manually. By default, check suites are automatically created when you create a [check
     /// run](https://docs.github.com/rest/checks/runs). You only need to use this endpoint for manually creating check
-    /// suites when you've disabled automatic creation using "Update repository preferences for check suites". > [!NOTE] >
+    /// suites when you've disabled automatic creation using "Update repository preferences for check suites". > [!NOTE]
+    /// >
     /// The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
     /// to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value
     /// for `head_branch`. OAuth apps and personal access tokens (classic) cannot use this endpoint.
@@ -63,7 +64,7 @@ extension ChecksMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - headSha: The sha of the head commit.
-    public static func checksCreateSuite(
+    static func checksCreateSuite(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -79,7 +80,7 @@ extension ChecksMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/check-suites"
+                "/check-suites",
             ].joined(),
             config: config,
             body: requestBody,
@@ -96,6 +97,6 @@ struct ChecksCreateSuiteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.headSha, forKey: SdkCodingKey("head_sha"))
+        try keyedContainer.encode(headSha, forKey: SdkCodingKey("head_sha"))
     }
 }

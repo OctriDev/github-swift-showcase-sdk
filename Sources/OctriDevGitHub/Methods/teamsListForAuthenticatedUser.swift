@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// List all of the teams across all of the organizations to which the authenticated user belongs. OAuth app tokens
     /// and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When
     /// using a fine-grained personal access token, the resource owner of the token must be a single organization, and
@@ -18,7 +18,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListForAuthenticatedUser(
+    static func teamsListForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -35,7 +35,8 @@ extension TeamsMethods {
             decoder: .json,
             operationId: "teamsListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

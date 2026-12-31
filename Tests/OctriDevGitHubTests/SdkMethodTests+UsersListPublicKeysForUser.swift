@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersListPublicKeysForUser")
         let actual = try await client.users.listPublicKeysForUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 }

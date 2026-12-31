@@ -11,14 +11,11 @@ public indirect enum PendingDeploymentReviewersItemReviewer {
 }
 
 extension PendingDeploymentReviewersItemReviewer: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension PendingDeploymentReviewersItemReviewer {
 
 extension PendingDeploymentReviewersItemReviewer {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SimpleUser.self) { return .simpleUser(value) }
-        if let value = try? container.decode(Team.self) { return .team(value) }
+        if let value = try? container.decode(SimpleUser.self) {
+            return .simpleUser(value)
+        }
+        if let value = try? container.decode(Team.self) {
+            return .team(value)
+        }
         return nil
     }
 }
@@ -101,15 +102,15 @@ public struct PendingDeployment: Codable, SdkResource {
     }
 }
 
-extension PendingDeployment {
-    public init(from decoder: Decoder) throws {
+public extension PendingDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.waitTimer = try container.sdkDecodeRequired(.waitTimer)
-        self.waitTimerStartedAt = try container.sdkDecodeIfPresent(.waitTimerStartedAt)
-        self.currentUserCanApprove = try container.sdkDecodeRequired(.currentUserCanApprove)
-        self.reviewers = try container.sdkDecodeRequired(.reviewers)
-        if let value = self.waitTimerStartedAt {
+        environment = try container.sdkDecodeRequired(.environment)
+        waitTimer = try container.sdkDecodeRequired(.waitTimer)
+        waitTimerStartedAt = try container.sdkDecodeIfPresent(.waitTimerStartedAt)
+        currentUserCanApprove = try container.sdkDecodeRequired(.currentUserCanApprove)
+        reviewers = try container.sdkDecodeRequired(.reviewers)
+        if let value = waitTimerStartedAt {
             try sdkValidateDateTime("wait_timer_started_at", sdkWireString(value))
         }
     }
@@ -156,14 +157,14 @@ public struct PendingDeploymentEnvironment: Codable {
     }
 }
 
-extension PendingDeploymentEnvironment {
-    public init(from decoder: Decoder) throws {
+public extension PendingDeploymentEnvironment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        name = try container.sdkDecodeIfPresent(.name)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
     }
 }
 
@@ -186,10 +187,10 @@ public struct PendingDeploymentReviewersItem: Codable {
     }
 }
 
-extension PendingDeploymentReviewersItem {
-    public init(from decoder: Decoder) throws {
+public extension PendingDeploymentReviewersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.reviewer = try container.sdkDecodeIfPresent(.reviewer)
+        type = try container.sdkDecodeIfPresent(.type)
+        reviewer = try container.sdkDecodeIfPresent(.reviewer)
     }
 }

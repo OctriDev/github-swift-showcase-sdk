@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Gets the immutable releases policy for repositories in an organization. OAuth tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsGetImmutableReleasesSettings(
+    static func orgsGetImmutableReleasesSettings(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -42,7 +42,7 @@ extension OrgsMethods {
     ///     can add and remove individual repositories using the Enable a selected
     ///     repository for immutable releases in an organization and Disable a selected
     ///     repository for immutable releases in an organization endpoints.
-    public static func orgsSetImmutableReleasesSettings(
+    static func orgsSetImmutableReleasesSettings(
         config: ClientConfig,
         org: String,
         enforcedRepositories: OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories,
@@ -84,7 +84,7 @@ struct OrgsSetImmutableReleasesSettingsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enforcedRepositories, forKey: SdkCodingKey("enforced_repositories"))
-        try keyedContainer.encodeIfPresent(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(enforcedRepositories, forKey: SdkCodingKey("enforced_repositories"))
+        try keyedContainer.encodeIfPresent(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

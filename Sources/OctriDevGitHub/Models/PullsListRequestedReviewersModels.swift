@@ -24,10 +24,10 @@ public struct PullRequestReviewRequest: Codable, SdkResource {
     }
 }
 
-extension PullRequestReviewRequest {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.users = try container.sdkDecodeRequired(.users)
-        self.teams = try container.sdkDecodeRequired(.teams)
+        users = try container.sdkDecodeRequired(.users)
+        teams = try container.sdkDecodeRequired(.teams)
     }
 }

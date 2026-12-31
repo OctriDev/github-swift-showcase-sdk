@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// List repositories that an app installation can access.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListReposAccessibleToInstallation(
+    static func appsListReposAccessibleToInstallation(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -32,7 +32,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListReposAccessibleToInstallation",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -40,7 +41,7 @@ extension AppsMethods {
     /// installation token is revoked, the token is invalidated and cannot be used. Other endpoints that require the
     /// revoked installation token must have a new installation token to work. You can create a new token using the
     /// "Create an installation access token for an app" endpoint.
-    public static func appsRevokeInstallationAccessToken(
+    static func appsRevokeInstallationAccessToken(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {

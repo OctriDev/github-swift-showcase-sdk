@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testUsersDeleteAttestationsBySubjectDigest() async throws {
         let client = try mockClient()
         _ = try await client.users.deleteAttestationsBySubjectDigest(
-                    username: "Example Name",
-                    subjectDigest: "subject_digest"
-                )
+            username: "Example Name",
+            subjectDigest: "subject_digest"
+        )
     }
 
     func testUsersDeleteAttestationsBySubjectDigest404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("usersDeleteAttestationsBySubjectDigest", "404")
         await example.expectError(404) {
-        try await client.users.deleteAttestationsBySubjectDigest(
-                    username: "Example Name",
-                    subjectDigest: "subject_digest"
-                )
+            try await client.users.deleteAttestationsBySubjectDigest(
+                username: "Example Name",
+                subjectDigest: "subject_digest"
+            )
         }
     }
 }

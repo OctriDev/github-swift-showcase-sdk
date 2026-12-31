@@ -29,12 +29,12 @@ public struct RepositoryCollaboratorPermission: Codable, SdkResource {
     }
 }
 
-extension RepositoryCollaboratorPermission {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryCollaboratorPermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.permission = try container.sdkDecodeRequired(.permission)
-        self.roleName = try container.sdkDecodeRequired(.roleName)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        permission = try container.sdkDecodeRequired(.permission)
+        roleName = try container.sdkDecodeRequired(.roleName)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -54,10 +54,10 @@ public struct RepositoryHashAlgorithm: Codable, SdkResource {
     }
 }
 
-extension RepositoryHashAlgorithm {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryHashAlgorithm {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hashAlgorithm = try container.sdkDecodeRequired(.hashAlgorithm)
+        hashAlgorithm = try container.sdkDecodeRequired(.hashAlgorithm)
     }
 }
 
@@ -125,24 +125,24 @@ public struct RepositoryInvitation: Codable, SdkResource {
         self.htmlUrl = htmlUrl
         self.nodeId = nodeId
         self.expired = expired
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension RepositoryInvitation {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryInvitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.invitee = try container.sdkDecodeIfPresent(.invitee)
-        self.inviter = try container.sdkDecodeIfPresent(.inviter)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.expired = try container.sdkDecodeIfPresent(.expired)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        repository = try container.sdkDecodeRequired(.repository)
+        invitee = try container.sdkDecodeIfPresent(.invitee)
+        inviter = try container.sdkDecodeIfPresent(.inviter)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        expired = try container.sdkDecodeIfPresent(.expired)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 

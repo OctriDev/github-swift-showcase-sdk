@@ -29,18 +29,18 @@ public struct RulesetVersionWithState: Codable, SdkResource {
         self.actor = actor
         self.updatedAt = updatedAt
         self.state = state
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension RulesetVersionWithState {
-    public init(from decoder: Decoder) throws {
+public extension RulesetVersionWithState {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.versionId = try container.sdkDecodeRequired(.versionId)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        versionId = try container.sdkDecodeRequired(.versionId)
+        actor = try container.sdkDecodeRequired(.actor)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        state = try container.sdkDecodeRequired(.state)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -62,11 +62,11 @@ public struct RulesetVersionActor: Codable {
     }
 }
 
-extension RulesetVersionActor {
-    public init(from decoder: Decoder) throws {
+public extension RulesetVersionActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -90,16 +90,16 @@ public struct RulesetVersion: Codable, SdkResource {
         self.versionId = versionId
         self.actor = actor
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension RulesetVersion {
-    public init(from decoder: Decoder) throws {
+public extension RulesetVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.versionId = try container.sdkDecodeRequired(.versionId)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        versionId = try container.sdkDecodeRequired(.versionId)
+        actor = try container.sdkDecodeRequired(.actor)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }

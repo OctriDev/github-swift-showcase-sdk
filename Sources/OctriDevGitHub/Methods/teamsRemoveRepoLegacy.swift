@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new Remove a repository from a team
     /// endpoint. If the authenticated user is an organization owner or a team maintainer, they can remove any
@@ -23,7 +23,7 @@ extension TeamsMethods {
     ///     not case sensitive.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsRemoveRepoLegacy(
+    static func teamsRemoveRepoLegacy(
         config: ClientConfig,
         teamId: Int,
         owner: String,
@@ -38,7 +38,7 @@ extension TeamsMethods {
                 "/repos/",
                 sdkPathParameter("owner", owner),
                 "/",
-                sdkPathParameter("repo", repo)
+                sdkPathParameter("repo", repo),
             ].joined(),
             config: config,
             decoder: .empty,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Create new or update existing custom property values for repositories in a batch that belong to an organization.
     /// Each target repository will have its custom property values updated to match the values provided in the request.
     /// A maximum of 30 repositories can be updated in a single request. Using a value of `null` for a custom property
@@ -21,7 +21,7 @@ extension OrgsMethods {
     ///     will be applied to.
     ///   - properties: List of custom property names and associated values to apply
     ///     to the repositories.
-    public static func orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
+    static func orgsCustomPropertiesForReposCreateOrUpdateOrganizationValues(
         config: ClientConfig,
         org: String,
         repositoryNames: [String],
@@ -55,7 +55,7 @@ struct OrgsCustomPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody: 
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.repositoryNames, forKey: SdkCodingKey("repository_names"))
-        try keyedContainer.encode(self.properties, forKey: SdkCodingKey("properties"))
+        try keyedContainer.encode(repositoryNames, forKey: SdkCodingKey("repository_names"))
+        try keyedContainer.encode(properties, forKey: SdkCodingKey("properties"))
     }
 }

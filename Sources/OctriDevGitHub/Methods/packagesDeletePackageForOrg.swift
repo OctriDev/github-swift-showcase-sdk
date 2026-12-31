@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Deletes an entire package in an organization. You cannot delete a public package if any version of the package
     /// has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. The
     /// authenticated user must have admin permissions in the organization to use this endpoint. If the `package_type`
@@ -25,7 +25,7 @@ extension PackagesMethods {
     ///     Container registry.
     ///   - packageName: The name of the package.
     ///   - org: The organization name. The name is not case sensitive.
-    public static func packagesDeletePackageForOrg(
+    static func packagesDeletePackageForOrg(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -40,7 +40,7 @@ extension PackagesMethods {
                 "/packages/",
                 sdkPathParameter("package_type", packageType),
                 "/",
-                sdkPathParameter("package_name", packageName)
+                sdkPathParameter("package_name", packageName),
             ].joined(),
             config: config,
             decoder: .empty,

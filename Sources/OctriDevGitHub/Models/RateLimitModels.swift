@@ -26,11 +26,11 @@ public struct RateLimitOverview: Codable, SdkResource {
     }
 }
 
-extension RateLimitOverview {
-    public init(from decoder: Decoder) throws {
+public extension RateLimitOverview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeRequired(.resources)
-        self.rate = try container.sdkDecodeRequired(.rate)
+        resources = try container.sdkDecodeRequired(.resources)
+        rate = try container.sdkDecodeRequired(.rate)
     }
 }
 
@@ -105,21 +105,21 @@ public struct RateLimitOverviewResources: Codable {
     }
 }
 
-extension RateLimitOverviewResources {
-    public init(from decoder: Decoder) throws {
+public extension RateLimitOverviewResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.core = try container.sdkDecodeRequired(.core)
-        self.search = try container.sdkDecodeRequired(.search)
-        self.graphql = try container.sdkDecodeIfPresent(.graphql)
-        self.codeSearch = try container.sdkDecodeIfPresent(.codeSearch)
-        self.sourceImport = try container.sdkDecodeIfPresent(.sourceImport)
-        self.integrationManifest = try container.sdkDecodeIfPresent(.integrationManifest)
-        self.actionsRunnerRegistration = try container.sdkDecodeIfPresent(.actionsRunnerRegistration)
-        self.scim = try container.sdkDecodeIfPresent(.scim)
-        self.dependencySnapshots = try container.sdkDecodeIfPresent(.dependencySnapshots)
-        self.dependencySbom = try container.sdkDecodeIfPresent(.dependencySbom)
-        self.codeScanningAutofix = try container.sdkDecodeIfPresent(.codeScanningAutofix)
-        self.copilotUsageRecords = try container.sdkDecodeIfPresent(.copilotUsageRecords)
+        core = try container.sdkDecodeRequired(.core)
+        search = try container.sdkDecodeRequired(.search)
+        graphql = try container.sdkDecodeIfPresent(.graphql)
+        codeSearch = try container.sdkDecodeIfPresent(.codeSearch)
+        sourceImport = try container.sdkDecodeIfPresent(.sourceImport)
+        integrationManifest = try container.sdkDecodeIfPresent(.integrationManifest)
+        actionsRunnerRegistration = try container.sdkDecodeIfPresent(.actionsRunnerRegistration)
+        scim = try container.sdkDecodeIfPresent(.scim)
+        dependencySnapshots = try container.sdkDecodeIfPresent(.dependencySnapshots)
+        dependencySbom = try container.sdkDecodeIfPresent(.dependencySbom)
+        codeScanningAutofix = try container.sdkDecodeIfPresent(.codeScanningAutofix)
+        copilotUsageRecords = try container.sdkDecodeIfPresent(.copilotUsageRecords)
     }
 }
 
@@ -149,12 +149,12 @@ public struct RateLimit: Codable {
     }
 }
 
-extension RateLimit {
-    public init(from decoder: Decoder) throws {
+public extension RateLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeRequired(.limit)
-        self.remaining = try container.sdkDecodeRequired(.remaining)
-        self.reset = try container.sdkDecodeRequired(.reset)
-        self.used = try container.sdkDecodeRequired(.used)
+        limit = try container.sdkDecodeRequired(.limit)
+        remaining = try container.sdkDecodeRequired(.remaining)
+        reset = try container.sdkDecodeRequired(.reset)
+        used = try container.sdkDecodeRequired(.used)
     }
 }

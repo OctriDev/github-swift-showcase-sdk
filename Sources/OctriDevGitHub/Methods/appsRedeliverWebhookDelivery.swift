@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id`
     /// to identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
     ///
     /// Redeliver a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
-    public static func appsRedeliverWebhookDelivery(
+    static func appsRedeliverWebhookDelivery(
         config: ClientConfig,
         deliveryId: Int,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListInstallationRequestsForAuthenticatedApp(
+    static func appsListInstallationRequestsForAuthenticatedApp(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -53,7 +53,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListInstallationRequestsForAuthenticatedApp",
             options: requestOptions,
-            errors: ["401": BasicError.self])
+            errors: ["401": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

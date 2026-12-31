@@ -25,7 +25,7 @@ extension OrgsMethods {
         reason: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        if let reason = reason {
+        if let reason {
             try validateLength("reason", reason, max: 1024)
         }
 
@@ -37,7 +37,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/personal-access-token-requests/",
-                sdkPathParameter("pat_request_id", patRequestId)
+                sdkPathParameter("pat_request_id", patRequestId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -48,7 +48,7 @@ extension OrgsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data
@@ -64,8 +64,8 @@ extension OrgsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
-            try keyedContainer.encodeIfPresent(self.reason, forKey: SdkCodingKey("reason"))
+            try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
+            try keyedContainer.encodeIfPresent(reason, forKey: SdkCodingKey("reason"))
         }
     }
 }

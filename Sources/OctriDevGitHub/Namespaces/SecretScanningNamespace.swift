@@ -13,23 +13,26 @@ public class SecretScanningNamespace {
         self.config = config
     }
 
-/// Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The authenticated
-/// user must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
-/// personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
-/// is only used with public repositories, the token can use the `public_repo` scope instead.
+    /// Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest. The
+    /// authenticated
+    /// user must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens
+    /// and
+    /// personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
+    /// endpoint
+    /// is only used with public repositories, the token can use the `public_repo` scope instead.
     public func listAlertsForOrg(
         options: SecretScanningMethods.SecretScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationSecretScanningAlert] {
-        return try await SecretScanningMethods.secretScanningListAlertsForOrg(
+        try await SecretScanningMethods.secretScanningListAlertsForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists secret scanning custom patterns for an organization. Personal access tokens (classic) need the `read:org`
-/// scope to use this endpoint.
+    /// Lists secret scanning custom patterns for an organization. Personal access tokens (classic) need the `read:org`
+    /// scope to use this endpoint.
     public func listOrgCustomPatterns(
         org: String,
         state: SecretScanningListOrgCustomPatternsState? = nil,
@@ -40,7 +43,7 @@ public class SecretScanningNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SecretScanningCustomPattern] {
-        return try await SecretScanningMethods.secretScanningListOrgCustomPatterns(
+        try await SecretScanningMethods.secretScanningListOrgCustomPatterns(
             config: config,
             org: org,
             state: state,
@@ -53,14 +56,14 @@ public class SecretScanningNamespace {
         )
     }
 
-/// Bulk creates secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-/// `write:org` scope to use this endpoint.
+    /// Bulk creates secret scanning custom patterns for an organization. Personal access tokens (classic) need the
+    /// `write:org` scope to use this endpoint.
     public func bulkCreateOrgCustomPatterns(
         org: String,
         patterns: [SecretScanningCustomPatternToCreate],
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningBulkCreateOrgCustomPatternsResponse {
-        return try await SecretScanningMethods.secretScanningBulkCreateOrgCustomPatterns(
+        try await SecretScanningMethods.secretScanningBulkCreateOrgCustomPatterns(
             config: config,
             org: org,
             patterns: patterns,
@@ -68,8 +71,8 @@ public class SecretScanningNamespace {
         )
     }
 
-/// Bulk deletes secret scanning custom patterns for an organization. Personal access tokens (classic) need the
-/// `write:org` scope to use this endpoint.
+    /// Bulk deletes secret scanning custom patterns for an organization. Personal access tokens (classic) need the
+    /// `write:org` scope to use this endpoint.
     @discardableResult
     public func bulkDeleteOrgCustomPatterns(
         org: String,
@@ -77,7 +80,7 @@ public class SecretScanningNamespace {
         postDeleteAction: SecretScanningBulkDeleteOrgCustomPatternsRequestBodyPostDeleteAction? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SecretScanningMethods.secretScanningBulkDeleteOrgCustomPatterns(
+        try await SecretScanningMethods.secretScanningBulkDeleteOrgCustomPatterns(
             config: config,
             org: org,
             patterns: patterns,
@@ -86,34 +89,36 @@ public class SecretScanningNamespace {
         )
     }
 
-/// Updates a secret scanning custom pattern for an organization. Personal access tokens (classic) need the `write:org`
-/// scope to use this endpoint.
+    /// Updates a secret scanning custom pattern for an organization. Personal access tokens (classic) need the
+    /// `write:org`
+    /// scope to use this endpoint.
     public func updateOrgCustomPattern(
         options: SecretScanningMethods.SecretScanningUpdateOrgCustomPatternOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningCustomPattern {
-        return try await SecretScanningMethods.secretScanningUpdateOrgCustomPattern(
+        try await SecretScanningMethods.secretScanningUpdateOrgCustomPattern(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
-/// `read:org` scope to use this endpoint.
+    /// Lists the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
+    /// `read:org` scope to use this endpoint.
     public func listOrgPatternConfigs(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningPatternConfiguration {
-        return try await SecretScanningMethods.secretScanningListOrgPatternConfigs(
+        try await SecretScanningMethods.secretScanningListOrgPatternConfigs(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
-/// `write:org` scope to use this endpoint.
+    /// Updates the secret scanning pattern configurations for an organization. Personal access tokens (classic) need
+    /// the
+    /// `write:org` scope to use this endpoint.
     public func updateOrgPatternConfigs(
         org: String,
         patternConfigVersion: SecretScanningRowVersion? = nil,
@@ -121,7 +126,7 @@ public class SecretScanningNamespace {
         customPatternSettings: SecretScanningUpdateOrgPatternConfigsCustomPatternSettingsList? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningUpdateOrgPatternConfigsResponse {
-        return try await SecretScanningMethods.secretScanningUpdateOrgPatternConfigs(
+        try await SecretScanningMethods.secretScanningUpdateOrgPatternConfigs(
             config: config,
             org: org,
             patternConfigVersion: patternConfigVersion,
@@ -131,15 +136,18 @@ public class SecretScanningNamespace {
         )
     }
 
-/// Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be an
-/// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-/// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
-/// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+    /// Lists secret scanning alerts for an eligible repository, from newest to oldest. The authenticated user must be
+    /// an
+    /// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
+    /// app
+    /// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
+    /// this
+    /// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
     public func listAlertsForRepo(
         options: SecretScanningMethods.SecretScanningListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SecretScanningAlert] {
-        return try await SecretScanningMethods.secretScanningListAlertsForRepo(
+        try await SecretScanningMethods.secretScanningListAlertsForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -147,19 +155,21 @@ public class SecretScanningNamespace {
     }
 }
 
-extension SecretScanningNamespace {
-/// Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be an
-/// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-/// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
-/// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
-    public func getAlert(
+public extension SecretScanningNamespace {
+    /// Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be an
+    /// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
+    /// app
+    /// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
+    /// this
+    /// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+    func getAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         hideSecret: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningAlertWithMetadata {
-        return try await SecretScanningMethods.secretScanningGetAlert(
+        try await SecretScanningMethods.secretScanningGetAlert(
             config: config,
             owner: owner,
             repo: repo,
@@ -169,27 +179,33 @@ extension SecretScanningNamespace {
         )
     }
 
-/// Updates the status of a secret scanning alert in an eligible repository. You can also use this endpoint to assign or
-/// unassign an alert to a user who has write access to the repository. The authenticated user must be an administrator
-/// for the repository or for the organization that owns the repository to use this endpoint. OAuth app tokens and
-/// personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint
-/// is only used with public repositories, the token can use the `public_repo` scope instead.
-    public func updateAlert(
+    /// Updates the status of a secret scanning alert in an eligible repository. You can also use this endpoint to
+    /// assign or
+    /// unassign an alert to a user who has write access to the repository. The authenticated user must be an
+    /// administrator
+    /// for the repository or for the organization that owns the repository to use this endpoint. OAuth app tokens and
+    /// personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
+    /// endpoint
+    /// is only used with public repositories, the token can use the `public_repo` scope instead.
+    func updateAlert(
         options: SecretScanningMethods.SecretScanningUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningAlertWithMetadata {
-        return try await SecretScanningMethods.secretScanningUpdateAlert(
+        try await SecretScanningMethods.secretScanningUpdateAlert(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be an
-/// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth app
-/// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this
-/// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
-    public func listLocationsForAlert(
+    /// Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be
+    /// an
+    /// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
+    /// app
+    /// tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If
+    /// this
+    /// endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+    func listLocationsForAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
@@ -197,7 +213,7 @@ extension SecretScanningNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SecretScanningLocation] {
-        return try await SecretScanningMethods.secretScanningListLocationsForAlert(
+        try await SecretScanningMethods.secretScanningListLocationsForAlert(
             config: config,
             owner: owner,
             repo: repo,
@@ -208,31 +224,36 @@ extension SecretScanningNamespace {
         )
     }
 
-/// Lists secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic) need
-/// the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the
-/// `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository permission.
-    public func listRepoCustomPatterns(
+    /// Lists secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic)
+    /// need
+    /// the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use
+    /// the
+    /// `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
+    /// permission.
+    func listRepoCustomPatterns(
         options: SecretScanningMethods.SecretScanningListRepoCustomPatternsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SecretScanningCustomPattern] {
-        return try await SecretScanningMethods.secretScanningListRepoCustomPatterns(
+        try await SecretScanningMethods.secretScanningListRepoCustomPatterns(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
-/// use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
-/// permission.
-    public func bulkCreateRepoCustomPatterns(
+    /// Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token
+    /// can
+    /// use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
+    /// permission.
+    func bulkCreateRepoCustomPatterns(
         owner: String,
         repo: String,
         patterns: [SecretScanningCustomPatternToCreate],
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningBulkCreateRepoCustomPatternsResponse {
-        return try await SecretScanningMethods.secretScanningBulkCreateRepoCustomPatterns(
+        try await SecretScanningMethods.secretScanningBulkCreateRepoCustomPatterns(
             config: config,
             owner: owner,
             repo: repo,
@@ -241,19 +262,21 @@ extension SecretScanningNamespace {
         )
     }
 
-/// Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
-/// use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
-/// permission.
+    /// Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token
+    /// can
+    /// use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
+    /// permission.
     @discardableResult
-    public func bulkDeleteRepoCustomPatterns(
+    func bulkDeleteRepoCustomPatterns(
         owner: String,
         repo: String,
         patterns: [SecretScanningCustomPatternToDelete],
         postDeleteAction: SecretScanningBulkDeleteRepoCustomPatternsRequestBodyPostDeleteAction? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SecretScanningMethods.secretScanningBulkDeleteRepoCustomPatterns(
+        try await SecretScanningMethods.secretScanningBulkDeleteRepoCustomPatterns(
             config: config,
             owner: owner,
             repo: repo,
@@ -263,31 +286,34 @@ extension SecretScanningNamespace {
         )
     }
 
-/// Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can
-/// use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
-/// permission.
-    public func updateRepoCustomPattern(
+    /// Updates a secret scanning custom pattern for a repository. OAuth app tokens and personal access tokens (classic)
+    /// need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token
+    /// can
+    /// use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write` repository
+    /// permission.
+    func updateRepoCustomPattern(
         options: SecretScanningMethods.SecretScanningUpdateRepoCustomPatternOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningCustomPattern {
-        return try await SecretScanningMethods.secretScanningUpdateRepoCustomPattern(
+        try await SecretScanningMethods.secretScanningUpdateRepoCustomPattern(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a bypass for a previously push protected secret. The authenticated user must be the original author of the
-/// committed secret. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func createPushProtectionBypass(
+    /// Creates a bypass for a previously push protected secret. The authenticated user must be the original author of
+    /// the
+    /// committed secret. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
+    /// endpoint.
+    func createPushProtectionBypass(
         owner: String,
         repo: String,
         reason: SecretScanningPushProtectionBypassReason,
         placeholderId: SecretScanningPushProtectionBypassPlaceholderId,
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningPushProtectionBypass {
-        return try await SecretScanningMethods.secretScanningCreatePushProtectionBypass(
+        try await SecretScanningMethods.secretScanningCreatePushProtectionBypass(
             config: config,
             owner: owner,
             repo: repo,
@@ -298,17 +324,19 @@ extension SecretScanningNamespace {
     }
 }
 
-extension SecretScanningNamespace {
-/// Lists the latest default incremental and backfill scans by type for a repository. > [!NOTE] > This endpoint requires
-/// GitHub Advanced Security. OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events`
-/// scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the
-/// `public_repo` scope instead.
-    public func getScanHistory(
+public extension SecretScanningNamespace {
+    /// Lists the latest default incremental and backfill scans by type for a repository. > [!NOTE] > This endpoint
+    /// requires
+    /// GitHub Advanced Security. OAuth app tokens and personal access tokens (classic) need the `repo` or
+    /// `security_events`
+    /// scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the
+    /// `public_repo` scope instead.
+    func getScanHistory(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SecretScanningScanHistory {
-        return try await SecretScanningMethods.secretScanningGetScanHistory(
+        try await SecretScanningMethods.secretScanningGetScanHistory(
             config: config,
             owner: owner,
             repo: repo,

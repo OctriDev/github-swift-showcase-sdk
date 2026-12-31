@@ -7,13 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the issues that block a specified issue in a repository. Use `page` and `per_page` to paginate the
     /// results; returned issues include their issue details.
     ///
     /// You can use the REST API to list the dependencies an issue is blocked by. This endpoint supports the following
     /// custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+    /// -
     /// **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
@@ -29,7 +30,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListDependenciesBlockedBy(
+    static func issuesListDependenciesBlockedBy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +48,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/dependencies/blocked_by"
+                "/dependencies/blocked_by",
             ].joined(),
             config: config,
             query: [
@@ -57,7 +58,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListDependenciesBlockedBy",
             options: requestOptions,
-            errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self])
+            errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

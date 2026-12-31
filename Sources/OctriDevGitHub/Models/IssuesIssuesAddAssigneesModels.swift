@@ -11,7 +11,6 @@ public indirect enum IssuesAddAssigneesRequestAssigneesItem {
 }
 
 extension IssuesAddAssigneesRequestAssigneesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -68,13 +67,13 @@ public struct IssuesAddAssigneesRequestAssigneesItemObject: Codable {
     }
 }
 
-extension IssuesAddAssigneesRequestAssigneesItemObject {
-    public init(from decoder: Decoder) throws {
+public extension IssuesAddAssigneesRequestAssigneesItemObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
+        login = try container.sdkDecodeRequired(.login)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
     }
 }
 

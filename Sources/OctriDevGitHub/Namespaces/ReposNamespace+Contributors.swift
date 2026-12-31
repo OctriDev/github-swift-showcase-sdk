@@ -7,14 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Lists contributors to the specified repository and sorts them by the number of commits per contributor in descending
-/// order. This endpoint may return information that is a few hours old because the GitHub REST API caches contributor
-/// data to improve performance. GitHub identifies contributors by author email address. This endpoint groups
-/// contribution counts by GitHub user, which includes all associated email addresses. To improve performance, only the
-/// first 500 author email addresses in the repository link to GitHub users. The rest will appear as anonymous
-/// contributors without associated GitHub user information.
-    public func listContributors(
+public extension ReposNamespace {
+    /// Lists contributors to the specified repository and sorts them by the number of commits per contributor in
+    /// descending
+    /// order. This endpoint may return information that is a few hours old because the GitHub REST API caches
+    /// contributor
+    /// data to improve performance. GitHub identifies contributors by author email address. This endpoint groups
+    /// contribution counts by GitHub user, which includes all associated email addresses. To improve performance, only
+    /// the
+    /// first 500 author email addresses in the repository link to GitHub users. The rest will appear as anonymous
+    /// contributors without associated GitHub user information.
+    func listContributors(
         owner: String,
         repo: String,
         anon: String? = nil,
@@ -22,7 +25,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Contributor] {
-        return try await ReposMethods.reposListContributors(
+        try await ReposMethods.reposListContributors(
             config: config,
             owner: owner,
             repo: repo,

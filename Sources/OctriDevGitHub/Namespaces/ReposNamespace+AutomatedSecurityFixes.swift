@@ -7,16 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Shows whether Dependabot security updates are enabled, disabled or paused for a repository. The authenticated user
-/// must have admin read access to the repository. For more information, see "[Configuring Dependabot security
-/// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
-    public func checkAutomatedSecurityFixes(
+public extension ReposNamespace {
+    /// Shows whether Dependabot security updates are enabled, disabled or paused for a repository. The authenticated
+    /// user
+    /// must have admin read access to the repository. For more information, see "[Configuring Dependabot security
+    /// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
+    func checkAutomatedSecurityFixes(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckAutomatedSecurityFixes {
-        return try await ReposMethods.reposCheckAutomatedSecurityFixes(
+        try await ReposMethods.reposCheckAutomatedSecurityFixes(
             config: config,
             owner: owner,
             repo: repo,
@@ -24,16 +25,16 @@ extension ReposNamespace {
         )
     }
 
-/// Enables Dependabot security updates for a repository. The authenticated user must have admin access to the
-/// repository. For more information, see "[Configuring Dependabot security
-/// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
+    /// Enables Dependabot security updates for a repository. The authenticated user must have admin access to the
+    /// repository. For more information, see "[Configuring Dependabot security
+    /// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
     @discardableResult
-    public func enableAutomatedSecurityFixes(
+    func enableAutomatedSecurityFixes(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposEnableAutomatedSecurityFixes(
+        try await ReposMethods.reposEnableAutomatedSecurityFixes(
             config: config,
             owner: owner,
             repo: repo,
@@ -41,16 +42,16 @@ extension ReposNamespace {
         )
     }
 
-/// Disables Dependabot security updates for a repository. The authenticated user must have admin access to the
-/// repository. For more information, see "[Configuring Dependabot security
-/// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
+    /// Disables Dependabot security updates for a repository. The authenticated user must have admin access to the
+    /// repository. For more information, see "[Configuring Dependabot security
+    /// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
     @discardableResult
-    public func disableAutomatedSecurityFixes(
+    func disableAutomatedSecurityFixes(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDisableAutomatedSecurityFixes(
+        try await ReposMethods.reposDisableAutomatedSecurityFixes(
             config: config,
             owner: owner,
             repo: repo,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access tokens (classic)
     /// need the `repo` scope to use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///   - jobId: The unique identifier of the job.
     ///   - enableDebugLogging: Whether to enable debug logging for the re-run.
     ///   - enableDebugger: Whether to enable the debugger for the re-run of this job.
-    public static func actionsReRunJobForWorkflowRun(
+    static func actionsReRunJobForWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/jobs/",
                 sdkPathParameter("job_id", jobId),
-                "/rerun"
+                "/rerun",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,7 +61,7 @@ struct ActionsReRunJobForWorkflowRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enableDebugLogging, forKey: SdkCodingKey("enable_debug_logging"))
-        try keyedContainer.encodeIfPresent(self.enableDebugger, forKey: SdkCodingKey("enable_debugger"))
+        try keyedContainer.encodeIfPresent(enableDebugLogging, forKey: SdkCodingKey("enable_debug_logging"))
+        try keyedContainer.encodeIfPresent(enableDebugger, forKey: SdkCodingKey("enable_debugger"))
     }
 }

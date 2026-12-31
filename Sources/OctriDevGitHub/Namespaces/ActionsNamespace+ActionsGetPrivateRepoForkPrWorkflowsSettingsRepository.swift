@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
-/// Gets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app tokens
-/// and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getPrivateRepoForkPrWorkflowsSettingsRepository(
+public extension ActionsNamespace {
+    /// Gets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app
+    /// tokens
+    /// and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    func getPrivateRepoForkPrWorkflowsSettingsRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsForkPrWorkflowsPrivateRepos {
-        return try await ActionsMethods.actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
+        try await ActionsMethods.actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -23,10 +24,11 @@ extension ActionsNamespace {
         )
     }
 
-/// Sets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app tokens
-/// and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Sets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app
+    /// tokens
+    /// and personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func setPrivateRepoForkPrWorkflowsSettingsRepository(
+    func setPrivateRepoForkPrWorkflowsSettingsRepository(
         owner: String,
         repo: String,
         runWorkflowsFromForkPullRequests: Bool,
@@ -35,7 +37,7 @@ extension ActionsNamespace {
         requireApprovalForForkPrWorkflows: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
+        try await ActionsMethods.actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -47,16 +49,18 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets the settings for selected actions and reusable workflows that are allowed in a repository. To use this
-/// endpoint, the repository policy for `allowed_actions` must be configured to `selected`. For more information, see
-/// "Set GitHub Actions permissions for a repository." OAuth tokens and personal access tokens (classic) need the `repo`
-/// scope to use this endpoint.
-    public func getAllowedActionsRepository(
+    /// Gets the settings for selected actions and reusable workflows that are allowed in a repository. To use this
+    /// endpoint, the repository policy for `allowed_actions` must be configured to `selected`. For more information,
+    /// see
+    /// "Set GitHub Actions permissions for a repository." OAuth tokens and personal access tokens (classic) need the
+    /// `repo`
+    /// scope to use this endpoint.
+    func getAllowedActionsRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SelectedActions {
-        return try await ActionsMethods.actionsGetAllowedActionsRepository(
+        try await ActionsMethods.actionsGetAllowedActionsRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -64,12 +68,13 @@ extension ActionsNamespace {
         )
     }
 
-/// Sets the actions and reusable workflows that are allowed in a repository. To use this endpoint, the repository
-/// permission policy for `allowed_actions` must be configured to `selected`. For more information, see "Set GitHub
-/// Actions permissions for a repository." OAuth app tokens and personal access tokens (classic) need the `repo` scope
-/// to use this endpoint.
+    /// Sets the actions and reusable workflows that are allowed in a repository. To use this endpoint, the repository
+    /// permission policy for `allowed_actions` must be configured to `selected`. For more information, see "Set GitHub
+    /// Actions permissions for a repository." OAuth app tokens and personal access tokens (classic) need the `repo`
+    /// scope
+    /// to use this endpoint.
     @discardableResult
-    public func setAllowedActionsRepository(
+    func setAllowedActionsRepository(
         owner: String,
         repo: String,
         githubOwnedAllowed: Bool? = nil,
@@ -77,7 +82,7 @@ extension ActionsNamespace {
         patternsAllowed: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetAllowedActionsRepository(
+        try await ActionsMethods.actionsSetAllowedActionsRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -88,16 +93,19 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, as well
-/// as if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the permissions
-/// of the GITHUB_TOKEN for your repository." OAuth tokens and personal access tokens (classic) need the `repo` scope to
-/// use this endpoint.
-    public func getGithubActionsDefaultWorkflowPermissionsRepository(
+    /// Gets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, as
+    /// well
+    /// as if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the
+    /// permissions
+    /// of the GITHUB_TOKEN for your repository." OAuth tokens and personal access tokens (classic) need the `repo`
+    /// scope to
+    /// use this endpoint.
+    func getGithubActionsDefaultWorkflowPermissionsRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetDefaultWorkflowPermissions {
-        return try await ActionsMethods.actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
+        try await ActionsMethods.actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -105,19 +113,22 @@ extension ActionsNamespace {
         )
     }
 
-/// Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, and sets
-/// if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the permissions of
-/// the GITHUB_TOKEN for your repository." OAuth app tokens and personal access tokens (classic) need the `repo` scope
-/// to use this endpoint.
+    /// Sets the default workflow permissions granted to the `GITHUB_TOKEN` when running workflows in a repository, and
+    /// sets
+    /// if GitHub Actions can submit approving pull request reviews. For more information, see "Setting the permissions
+    /// of
+    /// the GITHUB_TOKEN for your repository." OAuth app tokens and personal access tokens (classic) need the `repo`
+    /// scope
+    /// to use this endpoint.
     @discardableResult
-    public func setGithubActionsDefaultWorkflowPermissionsRepository(
+    func setGithubActionsDefaultWorkflowPermissionsRepository(
         owner: String,
         repo: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = nil,
         canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
+        try await ActionsMethods.actionsSetGithubActionsDefaultWorkflowPermissionsRepository(
             config: config,
             owner: owner,
             repo: repo,

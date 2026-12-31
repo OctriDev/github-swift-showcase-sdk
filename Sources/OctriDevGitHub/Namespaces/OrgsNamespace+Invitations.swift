@@ -7,11 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-/// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-/// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a GitHub
-/// member, the `login` field in the return hash will be `null`.
-    public func listPendingInvitations(
+public extension OrgsNamespace {
+    /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
+    /// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a
+    /// GitHub
+    /// member, the `login` field in the return hash will be `null`.
+    func listPendingInvitations(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -19,7 +20,7 @@ extension OrgsNamespace {
         invitationSource: OrgsListPendingInvitationsInvitationSource? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationInvitation] {
-        return try await OrgsMethods.orgsListPendingInvitations(
+        try await OrgsMethods.orgsListPendingInvitations(
             config: config,
             org: org,
             perPage: perPage,
@@ -30,11 +31,11 @@ extension OrgsNamespace {
         )
     }
 
-/// Invite people to an organization by using their GitHub user ID or their email address. In order to create
-/// invitations in an organization, the authenticated user must be an organization owner. This endpoint triggers
-/// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-/// information, see "Rate limits for the API" and "Best practices for using the REST API."
-    public func createInvitation(
+    /// Invite people to an organization by using their GitHub user ID or their email address. In order to create
+    /// invitations in an organization, the authenticated user must be an organization owner. This endpoint triggers
+    /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
+    /// information, see "Rate limits for the API" and "Best practices for using the REST API."
+    func createInvitation(
         org: String,
         inviteeId: Int? = nil,
         email: String? = nil,
@@ -42,7 +43,7 @@ extension OrgsNamespace {
         teamIds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitation {
-        return try await OrgsMethods.orgsCreateInvitation(
+        try await OrgsMethods.orgsCreateInvitation(
             config: config,
             org: org,
             inviteeId: inviteeId,
@@ -53,15 +54,16 @@ extension OrgsNamespace {
         )
     }
 
-/// Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be an
-/// organization owner. This endpoint triggers notifications.
+    /// Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be
+    /// an
+    /// organization owner. This endpoint triggers notifications.
     @discardableResult
-    public func cancelInvitation(
+    func cancelInvitation(
         org: String,
         invitationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsCancelInvitation(
+        try await OrgsMethods.orgsCancelInvitation(
             config: config,
             org: org,
             invitationId: invitationId,
@@ -69,16 +71,17 @@ extension OrgsNamespace {
         )
     }
 
-/// List all teams associated with an invitation. In order to see invitations in an organization, the authenticated user
-/// must be an organization owner.
-    public func listInvitationTeams(
+    /// List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
+    /// user
+    /// must be an organization owner.
+    func listInvitationTeams(
         org: String,
         invitationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
-        return try await OrgsMethods.orgsListInvitationTeams(
+        try await OrgsMethods.orgsListInvitationTeams(
             config: config,
             org: org,
             invitationId: invitationId,

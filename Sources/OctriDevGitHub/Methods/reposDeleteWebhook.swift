@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Delete a webhook for an organization. The authenticated user must be a repository owner, or have admin access in
     /// the repository, to delete the webhook.
     ///
@@ -18,7 +18,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func reposDeleteWebhook(
+    static func reposDeleteWebhook(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/hooks/",
-                sdkPathParameter("hook_id", hookId)
+                sdkPathParameter("hook_id", hookId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -55,7 +55,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func reposGetWebhookConfigForRepo(
+    static func reposGetWebhookConfigForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,7 +71,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
-                "/config"
+                "/config",
             ].joined(),
             config: config,
             decoder: .json,

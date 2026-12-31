@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
+public extension ChecksMethods {
     /// Gets a single check run using its `id`. > [!NOTE] > The Checks API only looks for pushes in the repository where
     /// the check suite or check run were created. Pushes to a branch in a forked repository are not detected and return
     /// an empty `pull_requests` array. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
@@ -19,7 +19,7 @@ extension ChecksMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - checkRunId: The unique identifier of the check run.
-    public static func checksGet(
+    static func checksGet(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ChecksMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/check-runs/",
-                sdkPathParameter("check_run_id", checkRunId)
+                sdkPathParameter("check_run_id", checkRunId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -55,7 +55,7 @@ extension ChecksMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - checkRunId: The unique identifier of the check run.
-    public static func checksUpdate(
+    static func checksUpdate(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,10 +71,10 @@ extension ChecksMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/check-runs/",
-                sdkPathParameter("check_run_id", checkRunId)
+                sdkPathParameter("check_run_id", checkRunId),
             ].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "checksUpdate",
             options: requestOptions

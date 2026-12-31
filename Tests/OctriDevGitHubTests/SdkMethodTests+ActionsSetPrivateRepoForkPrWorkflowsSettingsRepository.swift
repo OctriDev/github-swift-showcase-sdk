@@ -9,27 +9,27 @@ extension SdkMethodTests {
     func testActionsSetPrivateRepoForkPrWorkflowsSettingsRepository() async throws {
         let client = try mockClient()
         _ = try await client.actions.setPrivateRepoForkPrWorkflowsSettingsRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runWorkflowsFromForkPullRequests: true,
-                    sendWriteTokensToWorkflows: false,
-                    sendSecretsAndVariables: false,
-                    requireApprovalForForkPrWorkflows: true
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runWorkflowsFromForkPullRequests: true,
+            sendWriteTokensToWorkflows: false,
+            sendSecretsAndVariables: false,
+            requireApprovalForForkPrWorkflows: true
+        )
     }
 
     func testActionsSetPrivateRepoForkPrWorkflowsSettingsRepository404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsSetPrivateRepoForkPrWorkflowsSettingsRepository", "404")
         await example.expectError(404) {
-        try await client.actions.setPrivateRepoForkPrWorkflowsSettingsRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runWorkflowsFromForkPullRequests: true,
-                    sendWriteTokensToWorkflows: false,
-                    sendSecretsAndVariables: false,
-                    requireApprovalForForkPrWorkflows: true
-                )
+            try await client.actions.setPrivateRepoForkPrWorkflowsSettingsRepository(
+                owner: "octocat",
+                repo: "Hello-World",
+                runWorkflowsFromForkPullRequests: true,
+                sendWriteTokensToWorkflows: false,
+                sendSecretsAndVariables: false,
+                requireApprovalForForkPrWorkflows: true
+            )
         }
     }
 }

@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListCommits")
         let actual = try await client.repos.listCommits(
-                    options: ReposMethods.ReposListCommitsOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        sha: "sha",
-                        path: "path",
-                        author: "author",
-                        committer: "committer",
-                        since: example.argument("since"),
-                        until: example.argument("since"),
-                        perPage: 30,
-                        page: 1
-                    )
-                )
+            options: ReposMethods.ReposListCommitsOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                sha: "sha",
+                path: "path",
+                author: "author",
+                committer: "committer",
+                since: example.argument("since"),
+                until: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("reposListCommits", "400")
         await example.expectError(400) {
-        try await client.repos.listCommits(
-                    options: ReposMethods.ReposListCommitsOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        sha: "sha",
-                        path: "path",
-                        author: "author",
-                        committer: "committer",
-                        since: example.argument("since"),
-                        until: example.argument("since"),
-                        perPage: 30,
-                        page: 1
-                    )
+            try await client.repos.listCommits(
+                options: ReposMethods.ReposListCommitsOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    sha: "sha",
+                    path: "path",
+                    author: "author",
+                    committer: "committer",
+                    since: example.argument("since"),
+                    until: example.argument("since"),
+                    perPage: 30,
+                    page: 1
                 )
+            )
         }
     }
 }

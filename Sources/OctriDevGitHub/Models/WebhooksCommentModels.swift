@@ -81,22 +81,22 @@ public struct WebhooksComment: Codable {
     }
 }
 
-extension WebhooksComment {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.childCommentCount = try container.sdkDecodeRequired(.childCommentCount)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.discussionId = try container.sdkDecodeRequired(.discussionId)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.reactions = try container.sdkDecodeRequired(.reactions)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        body = try container.sdkDecodeRequired(.body)
+        childCommentCount = try container.sdkDecodeRequired(.childCommentCount)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        discussionId = try container.sdkDecodeRequired(.discussionId)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        reactions = try container.sdkDecodeRequired(.reactions)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -157,18 +157,18 @@ public struct WebhooksChanges8TierFrom: Codable {
     }
 }
 
-extension WebhooksChanges8TierFrom {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksChanges8TierFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.isOneTime = try container.sdkDecodeRequired(.isOneTime)
-        self.monthlyPriceInCents = try container.sdkDecodeRequired(.monthlyPriceInCents)
-        self.monthlyPriceInDollars = try container.sdkDecodeRequired(.monthlyPriceInDollars)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.isCustomAmmount = try container.sdkDecodeIfPresent(.isCustomAmmount)
-        self.isCustomAmount = try container.sdkDecodeIfPresent(.isCustomAmount)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeRequired(.description)
+        isOneTime = try container.sdkDecodeRequired(.isOneTime)
+        monthlyPriceInCents = try container.sdkDecodeRequired(.monthlyPriceInCents)
+        monthlyPriceInDollars = try container.sdkDecodeRequired(.monthlyPriceInDollars)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        isCustomAmmount = try container.sdkDecodeIfPresent(.isCustomAmmount)
+        isCustomAmount = try container.sdkDecodeIfPresent(.isCustomAmount)
     }
 }
 
@@ -324,48 +324,48 @@ public struct WebhooksRule: Codable {
         self.createProtected = createProtected
         self.lockAllowsForkSync = lockAllowsForkSync
         self.requireLastPushApproval = requireLastPushApproval
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension WebhooksRule {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adminEnforced = try container.sdkDecodeRequired(.adminEnforced)
-        self.allowDeletionsEnforcementLevel = try container.sdkDecodeRequired(.allowDeletionsEnforcementLevel)
-        self.allowForcePushesEnforcementLevel = try container.sdkDecodeRequired(.allowForcePushesEnforcementLevel)
-        self.authorizedActorNames = try container.sdkDecodeRequired(.authorizedActorNames)
-        self.authorizedActorsOnly = try container.sdkDecodeRequired(.authorizedActorsOnly)
-        self.authorizedDismissalActorsOnly = try container.sdkDecodeRequired(.authorizedDismissalActorsOnly)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.dismissStaleReviewsOnPush = try container.sdkDecodeRequired(.dismissStaleReviewsOnPush)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ignoreApprovalsFromContributors = try container.sdkDecodeRequired(.ignoreApprovalsFromContributors)
-        self.linearHistoryRequirementEnforcementLevel = try container.sdkDecodeRequired(
+        adminEnforced = try container.sdkDecodeRequired(.adminEnforced)
+        allowDeletionsEnforcementLevel = try container.sdkDecodeRequired(.allowDeletionsEnforcementLevel)
+        allowForcePushesEnforcementLevel = try container.sdkDecodeRequired(.allowForcePushesEnforcementLevel)
+        authorizedActorNames = try container.sdkDecodeRequired(.authorizedActorNames)
+        authorizedActorsOnly = try container.sdkDecodeRequired(.authorizedActorsOnly)
+        authorizedDismissalActorsOnly = try container.sdkDecodeRequired(.authorizedDismissalActorsOnly)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        dismissStaleReviewsOnPush = try container.sdkDecodeRequired(.dismissStaleReviewsOnPush)
+        id = try container.sdkDecodeRequired(.id)
+        ignoreApprovalsFromContributors = try container.sdkDecodeRequired(.ignoreApprovalsFromContributors)
+        linearHistoryRequirementEnforcementLevel = try container.sdkDecodeRequired(
             .linearHistoryRequirementEnforcementLevel
         )
-        self.lockBranchEnforcementLevel = try container.sdkDecodeRequired(.lockBranchEnforcementLevel)
-        self.mergeQueueEnforcementLevel = try container.sdkDecodeRequired(.mergeQueueEnforcementLevel)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.pullRequestReviewsEnforcementLevel = try container.sdkDecodeRequired(.pullRequestReviewsEnforcementLevel)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.requireCodeOwnerReview = try container.sdkDecodeRequired(.requireCodeOwnerReview)
-        self.requiredApprovingReviewCount = try container.sdkDecodeRequired(.requiredApprovingReviewCount)
-        self.requiredConversationResolutionLevel = try container.sdkDecodeRequired(.requiredConversationResolutionLevel)
-        self.requiredDeploymentsEnforcementLevel = try container.sdkDecodeRequired(.requiredDeploymentsEnforcementLevel)
-        self.requiredStatusChecks = try container.sdkDecodeRequired(.requiredStatusChecks)
-        self.requiredStatusChecksEnforcementLevel =
+        lockBranchEnforcementLevel = try container.sdkDecodeRequired(.lockBranchEnforcementLevel)
+        mergeQueueEnforcementLevel = try container.sdkDecodeRequired(.mergeQueueEnforcementLevel)
+        name = try container.sdkDecodeRequired(.name)
+        pullRequestReviewsEnforcementLevel = try container.sdkDecodeRequired(.pullRequestReviewsEnforcementLevel)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        requireCodeOwnerReview = try container.sdkDecodeRequired(.requireCodeOwnerReview)
+        requiredApprovingReviewCount = try container.sdkDecodeRequired(.requiredApprovingReviewCount)
+        requiredConversationResolutionLevel = try container.sdkDecodeRequired(.requiredConversationResolutionLevel)
+        requiredDeploymentsEnforcementLevel = try container.sdkDecodeRequired(.requiredDeploymentsEnforcementLevel)
+        requiredStatusChecks = try container.sdkDecodeRequired(.requiredStatusChecks)
+        requiredStatusChecksEnforcementLevel =
             try container.sdkDecodeRequired(.requiredStatusChecksEnforcementLevel)
-        self.signatureRequirementEnforcementLevel =
+        signatureRequirementEnforcementLevel =
             try container.sdkDecodeRequired(.signatureRequirementEnforcementLevel)
-        self.strictRequiredStatusChecksPolicy = try container.sdkDecodeRequired(.strictRequiredStatusChecksPolicy)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createProtected = try container.sdkDecodeIfPresent(.createProtected)
-        self.lockAllowsForkSync = try container.sdkDecodeIfPresent(.lockAllowsForkSync)
-        self.requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        strictRequiredStatusChecksPolicy = try container.sdkDecodeRequired(.strictRequiredStatusChecksPolicy)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createProtected = try container.sdkDecodeIfPresent(.createProtected)
+        lockAllowsForkSync = try container.sdkDecodeIfPresent(.lockAllowsForkSync)
+        requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -491,59 +491,59 @@ public struct WebhooksCommentUser: Codable {
     }
 }
 
-extension WebhooksCommentUser {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksCommentUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension WebhooksCommentUser {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -595,15 +595,15 @@ public struct WebhooksPreviousMarketplacePurchase: Codable {
     }
 }
 
-extension WebhooksPreviousMarketplacePurchase {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksPreviousMarketplacePurchase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.account = try container.sdkDecodeRequired(.account)
-        self.billingCycle = try container.sdkDecodeRequired(.billingCycle)
-        self.freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
-        self.onFreeTrial = try container.sdkDecodeRequired(.onFreeTrial)
-        self.plan = try container.sdkDecodeRequired(.plan)
-        self.unitCount = try container.sdkDecodeRequired(.unitCount)
-        self.nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
+        account = try container.sdkDecodeRequired(.account)
+        billingCycle = try container.sdkDecodeRequired(.billingCycle)
+        freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
+        onFreeTrial = try container.sdkDecodeRequired(.onFreeTrial)
+        plan = try container.sdkDecodeRequired(.plan)
+        unitCount = try container.sdkDecodeRequired(.unitCount)
+        nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
     }
 }

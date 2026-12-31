@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
     /// levels, and `page` and `per_page` to paginate the results.
     ///
@@ -24,7 +24,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - hasParents: Include policies configured at higher levels that apply to
     ///     this repository
-    public static func actionsGetRepoActionsPolicies(
+    static func actionsGetRepoActionsPolicies(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/policies"
+                "/actions/policies",
             ].joined(),
             config: config,
             query: [
@@ -51,7 +51,8 @@ extension ActionsMethods {
             decoder: .json,
             operationId: "actionsGetRepoActionsPolicies",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

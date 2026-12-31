@@ -22,16 +22,16 @@ public struct NullableSimpleCommitCommitter: Codable {
     public init(name: String, email: String) throws {
         self.name = name
         self.email = email
-            try sdkValidateEmail("email", self.email)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension NullableSimpleCommitCommitter {
-    public init(from decoder: Decoder) throws {
+public extension NullableSimpleCommitCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-            try sdkValidateEmail("email", self.email)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -52,16 +52,16 @@ public struct NullableSimpleCommitAuthor: Codable {
     public init(name: String, email: String) throws {
         self.name = name
         self.email = email
-            try sdkValidateEmail("email", self.email)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension NullableSimpleCommitAuthor {
-    public init(from decoder: Decoder) throws {
+public extension NullableSimpleCommitAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-            try sdkValidateEmail("email", self.email)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -106,20 +106,20 @@ public struct NullableSimpleCommit: Codable {
         self.timestamp = timestamp
         self.author = author
         self.committer = committer
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension NullableSimpleCommit {
-    public init(from decoder: Decoder) throws {
+public extension NullableSimpleCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.treeId = try container.sdkDecodeRequired(.treeId)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.committer = try container.sdkDecodeIfPresent(.committer)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        id = try container.sdkDecodeRequired(.id)
+        treeId = try container.sdkDecodeRequired(.treeId)
+        message = try container.sdkDecodeRequired(.message)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        author = try container.sdkDecodeIfPresent(.author)
+        committer = try container.sdkDecodeIfPresent(.committer)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
 
@@ -163,14 +163,14 @@ public struct NullableActionsHostedRunnerPoolImage: Codable {
     }
 }
 
-extension NullableActionsHostedRunnerPoolImage {
-    public init(from decoder: Decoder) throws {
+public extension NullableActionsHostedRunnerPoolImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.sizeGb = try container.sdkDecodeRequired(.sizeGb)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        id = try container.sdkDecodeRequired(.id)
+        sizeGb = try container.sdkDecodeRequired(.sizeGb)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        source = try container.sdkDecodeRequired(.source)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 

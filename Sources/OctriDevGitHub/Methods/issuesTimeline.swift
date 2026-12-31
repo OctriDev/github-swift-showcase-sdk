@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page`
     /// and `per_page` to paginate the results.
     ///
@@ -25,7 +25,7 @@ extension IssuesMethods {
     ///     "Using pagination in the REST API."
     ///   - exclude: A comma-separated list of timeline event names to exclude from
     ///     the response.
-    public static func issuesListEventsForTimeline(
+    static func issuesListEventsForTimeline(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/timeline"
+                "/timeline",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListEventsForTimeline",
             options: requestOptions,
-            errors: ["400": BasicError.self, "404": BasicError.self, "410": BasicError.self])
+            errors: ["400": BasicError.self, "404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

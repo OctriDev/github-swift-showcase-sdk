@@ -11,14 +11,11 @@ public indirect enum CopilotSpaceCollaborator {
 }
 
 extension CopilotSpaceCollaborator: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -66,14 +63,11 @@ public indirect enum CopilotSpaceOwner {
 }
 
 extension CopilotSpaceOwner: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -105,8 +99,12 @@ extension CopilotSpaceOwner {
 
 extension CopilotSpaceOwner {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SimpleUser.self) { return .simpleUser(value) }
-        if let value = try? container.decode(OrganizationSimple.self) { return .organizationSimple(value) }
+        if let value = try? container.decode(SimpleUser.self) {
+            return .simpleUser(value)
+        }
+        if let value = try? container.decode(OrganizationSimple.self) {
+            return .organizationSimple(value)
+        }
         return nil
     }
 }
@@ -261,52 +259,52 @@ public struct CopilotSpaceCollaboratorUser: Codable {
     }
 }
 
-extension CopilotSpaceCollaboratorUser {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpaceCollaboratorUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.followersUrl = try container.sdkDecodeRequired(.followersUrl)
-        self.followingUrl = try container.sdkDecodeRequired(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
-        self.starredUrl = try container.sdkDecodeRequired(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeRequired(.subscriptionsUrl)
-        self.organizationsUrl = try container.sdkDecodeRequired(.organizationsUrl)
-        self.reposUrl = try container.sdkDecodeRequired(.reposUrl)
-        self.eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeRequired(.receivedEventsUrl)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.siteAdmin = try container.sdkDecodeRequired(.siteAdmin)
-        self.actorType = try container.sdkDecodeRequired(.actorType)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.starredAt = try container.sdkDecodeIfPresent(.starredAt)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        login = try container.sdkDecodeRequired(.login)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        followersUrl = try container.sdkDecodeRequired(.followersUrl)
+        followingUrl = try container.sdkDecodeRequired(.followingUrl)
+        gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
+        starredUrl = try container.sdkDecodeRequired(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeRequired(.subscriptionsUrl)
+        organizationsUrl = try container.sdkDecodeRequired(.organizationsUrl)
+        reposUrl = try container.sdkDecodeRequired(.reposUrl)
+        eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
+        receivedEventsUrl = try container.sdkDecodeRequired(.receivedEventsUrl)
+        type = try container.sdkDecodeRequired(.type)
+        siteAdmin = try container.sdkDecodeRequired(.siteAdmin)
+        actorType = try container.sdkDecodeRequired(.actorType)
+        role = try container.sdkDecodeRequired(.role)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        starredAt = try container.sdkDecodeIfPresent(.starredAt)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension CopilotSpaceCollaboratorUser {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("avatar_url", self.avatarUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("followers_url", self.followersUrl)
-            try sdkValidateUri("subscriptions_url", self.subscriptionsUrl)
-            try sdkValidateUri("organizations_url", self.organizationsUrl)
-            try sdkValidateUri("repos_url", self.reposUrl)
-            try sdkValidateUri("received_events_url", self.receivedEventsUrl)
-            try sdkValidateRawEnum(
-                "actor_type",
-                self.actorType,
-                CopilotSpaceCollaboratorUserActorType.allCases.map(\.rawValue)
-            )
+        try sdkValidateUri("avatar_url", avatarUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("followers_url", followersUrl)
+        try sdkValidateUri("subscriptions_url", subscriptionsUrl)
+        try sdkValidateUri("organizations_url", organizationsUrl)
+        try sdkValidateUri("repos_url", reposUrl)
+        try sdkValidateUri("received_events_url", receivedEventsUrl)
+        try sdkValidateRawEnum(
+            "actor_type",
+            actorType,
+            CopilotSpaceCollaboratorUserActorType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -357,19 +355,19 @@ public struct CopilotSpaceResourcesAttributesItem: Codable {
     }
 }
 
-extension CopilotSpaceResourcesAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpaceResourcesAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.copilotChatAttachmentId = try container.sdkDecodeIfPresent(.copilotChatAttachmentId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        copilotChatAttachmentId = try container.sdkDecodeIfPresent(.copilotChatAttachmentId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -414,22 +412,22 @@ public struct CopilotSpaceResource: Codable, SdkResource {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.copilotChatAttachmentId = copilotChatAttachmentId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension CopilotSpaceResource {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpaceResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.resourceType = try container.sdkDecodeRequired(.resourceType)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.copilotChatAttachmentId = try container.sdkDecodeIfPresent(.copilotChatAttachmentId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        resourceType = try container.sdkDecodeRequired(.resourceType)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        copilotChatAttachmentId = try container.sdkDecodeIfPresent(.copilotChatAttachmentId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -506,11 +504,11 @@ public struct CopilotSpaceCollaboratorTeam: Codable {
         self.repositoriesUrl = repositoriesUrl
         self.organizationId = organizationId
         self.parent = parent
-            try sdkValidateRawEnum(
-                "actor_type",
-                self.actorType,
-                CopilotSpaceCollaboratorTeamActorType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "actor_type",
+            self.actorType,
+            CopilotSpaceCollaboratorTeamActorType.allCases.map(\.rawValue)
+        )
         if let value = self.url {
             try sdkValidateUri("url", value)
         }
@@ -523,37 +521,37 @@ public struct CopilotSpaceCollaboratorTeam: Codable {
     }
 }
 
-extension CopilotSpaceCollaboratorTeam {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpaceCollaboratorTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actorType = try container.sdkDecodeRequired(.actorType)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.privacy = try container.sdkDecodeIfPresent(.privacy)
-        self.notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.membersUrl = try container.sdkDecodeIfPresent(.membersUrl)
-        self.repositoriesUrl = try container.sdkDecodeIfPresent(.repositoriesUrl)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.parent = try container.sdkDecodeIfPresent(.parent)
-            try sdkValidateRawEnum(
-                "actor_type",
-                self.actorType,
-                CopilotSpaceCollaboratorTeamActorType.allCases.map(\.rawValue)
-            )
-        if let value = self.url {
+        actorType = try container.sdkDecodeRequired(.actorType)
+        role = try container.sdkDecodeRequired(.role)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        description = try container.sdkDecodeIfPresent(.description)
+        privacy = try container.sdkDecodeIfPresent(.privacy)
+        notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        membersUrl = try container.sdkDecodeIfPresent(.membersUrl)
+        repositoriesUrl = try container.sdkDecodeIfPresent(.repositoriesUrl)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        parent = try container.sdkDecodeIfPresent(.parent)
+        try sdkValidateRawEnum(
+            "actor_type",
+            actorType,
+            CopilotSpaceCollaboratorTeamActorType.allCases.map(\.rawValue)
+        )
+        if let value = url {
             try sdkValidateUri("url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.repositoriesUrl {
+        if let value = repositoriesUrl {
             try sdkValidateUri("repositories_url", value)
         }
     }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum CodespacesMethods {}
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListInOrganization(
+    static func codespacesListInOrganization(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -37,7 +37,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesListInOrganization",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -51,7 +52,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesGetCodespacesForUserInOrg(
+    static func codespacesGetCodespacesForUserInOrg(
         config: ClientConfig,
         org: String,
         username: String,
@@ -66,7 +67,7 @@ extension CodespacesMethods {
                 sdkPathParameter("org", org),
                 "/members/",
                 sdkPathParameter("username", username),
-                "/codespaces"
+                "/codespaces",
             ].joined(),
             config: config,
             query: [
@@ -76,7 +77,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesGetCodespacesForUserInOrg",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesPreFlightWithRepoForAuthenticatedUser")
         let actual = try await client.codespaces.preFlightWithRepoForAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "main",
-                    clientIp: "1.2.3.4"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "main",
+            clientIp: "1.2.3.4"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesPreFlightWithRepoForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.codespaces.preFlightWithRepoForAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "main",
-                    clientIp: "1.2.3.4"
-                )
+            try await client.codespaces.preFlightWithRepoForAuthenticatedUser(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "main",
+                clientIp: "1.2.3.4"
+            )
         }
     }
 }

@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testReposEnableImmutableReleases() async throws {
         let client = try mockClient()
         _ = try await client.repos.enableImmutableReleases(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
     }
 
     func testReposEnableImmutableReleases409() async throws {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("reposEnableImmutableReleases", "409")
         await example.expectError(409) {
-        try await client.repos.enableImmutableReleases(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.repos.enableImmutableReleases(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets information about a suite of rule evaluations from within a repository. For more information, see "Managing
     /// rulesets for a repository."
     ///
@@ -22,7 +22,7 @@ extension ReposMethods {
     ///   - includeMetadata: When set to `true`, the response will include additional
     ///     metadata for pull request and required status check rule evaluation. Results
     ///     are capped at 50 entries.
-    public static func reposGetRepoRuleSuite(
+    static func reposGetRepoRuleSuite(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/rulesets/rule-suites/",
-                sdkPathParameter("rule_suite_id", ruleSuiteId)
+                sdkPathParameter("rule_suite_id", ruleSuiteId),
             ].joined(),
             config: config,
             query: [
@@ -47,7 +47,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetRepoRuleSuite",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

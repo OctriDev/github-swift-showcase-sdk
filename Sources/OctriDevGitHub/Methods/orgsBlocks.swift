@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
     ///
     /// List the users blocked by an organization.
@@ -18,7 +18,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListBlockedUsers(
+    static func orgsListBlockedUsers(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListBlockedUsers", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListBlockedUsers", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -42,7 +43,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckBlockedUser(
+    static func orgsCheckBlockedUser(
         config: ClientConfig,
         org: String,
         username: String,

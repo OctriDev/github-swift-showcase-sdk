@@ -34,7 +34,6 @@ public indirect enum RepositoryRuleDetailed {
 }
 
 extension RepositoryRuleDetailed: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -71,9 +70,15 @@ extension RepositoryRuleDetailed: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromRepositoryRuleDetailedCreation(to: encoder) { return }
-        if try encodeBranchesFromRepositoryRuleDetailedCommitterEmailPattern(to: encoder) { return }
-        if try encodeBranchesFromRepositoryRuleDetailedMaxFileSize(to: encoder) { return }
+        if try encodeBranchesFromRepositoryRuleDetailedCreation(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromRepositoryRuleDetailedCommitterEmailPattern(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromRepositoryRuleDetailedMaxFileSize(to: encoder) {
+            return
+        }
     }
 }
 
@@ -92,18 +97,18 @@ extension RepositoryRuleDetailed {
             return .repositoryRuleDetailedDeletion(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedRequiredLinearHistory.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedRequiredLinearHistory(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedMergeQueue.self), sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedMergeQueue(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedRequiredDeployments.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedRequiredDeployments(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedRequiredSignatures.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedRequiredSignatures(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedPullRequest.self), sdkKeepsEveryKey(value, of: raw) {
@@ -119,31 +124,31 @@ extension RepositoryRuleDetailed {
         _ raw: JSONValue
     ) -> Self? {
         if let value = try? container.decode(RepositoryRuleDetailedRequiredStatusChecks.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedRequiredStatusChecks(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedNonFastForward.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedNonFastForward(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedCommitMessagePattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedCommitMessagePattern(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedCommitAuthorEmailPattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedCommitAuthorEmailPattern(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedCommitterEmailPattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedCommitterEmailPattern(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedBranchNamePattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedBranchNamePattern(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedTagNamePattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedTagNamePattern(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedWorkflows.self), sdkKeepsEveryKey(value, of: raw) {
@@ -159,34 +164,34 @@ extension RepositoryRuleDetailed {
         _ raw: JSONValue
     ) -> Self? {
         if let value = try? container.decode(RepositoryRuleDetailedCodeScanning.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedCodeScanning(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedCodeQuality.self), sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedCodeQuality(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedCodeCoverage.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedCodeCoverage(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedCopilotCodeReview.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedCopilotCodeReview(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedLicenseComplianceScanning.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedLicenseComplianceScanning(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedFilePathRestriction.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedFilePathRestriction(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedMaxFilePathLength.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedMaxFilePathLength(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedFileExtensionRestriction.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .repositoryRuleDetailedFileExtensionRestriction(value)
         }
         return nil
@@ -221,7 +226,7 @@ extension RepositoryRuleDetailed {
         if let value = try? container.decode(
             RepositoryRuleDetailedRequiredLinearHistory.self
         ) {
-            return             .repositoryRuleDetailedRequiredLinearHistory(value)
+            return .repositoryRuleDetailedRequiredLinearHistory(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedMergeQueue.self) {
             return .repositoryRuleDetailedMergeQueue(value)
@@ -229,12 +234,12 @@ extension RepositoryRuleDetailed {
         if let value = try? container.decode(
             RepositoryRuleDetailedRequiredDeployments.self
         ) {
-            return             .repositoryRuleDetailedRequiredDeployments(value)
+            return .repositoryRuleDetailedRequiredDeployments(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedRequiredSignatures.self
         ) {
-            return             .repositoryRuleDetailedRequiredSignatures(value)
+            return .repositoryRuleDetailedRequiredSignatures(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedPullRequest.self) {
             return .repositoryRuleDetailedPullRequest(value)
@@ -242,22 +247,22 @@ extension RepositoryRuleDetailed {
         if let value = try? container.decode(
             RepositoryRuleDetailedRequiredStatusChecks.self
         ) {
-            return             .repositoryRuleDetailedRequiredStatusChecks(value)
+            return .repositoryRuleDetailedRequiredStatusChecks(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedNonFastForward.self
         ) {
-            return             .repositoryRuleDetailedNonFastForward(value)
+            return .repositoryRuleDetailedNonFastForward(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedCommitMessagePattern.self
         ) {
-            return             .repositoryRuleDetailedCommitMessagePattern(value)
+            return .repositoryRuleDetailedCommitMessagePattern(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedCommitAuthorEmailPattern.self
         ) {
-            return             .repositoryRuleDetailedCommitAuthorEmailPattern(value)
+            return .repositoryRuleDetailedCommitAuthorEmailPattern(value)
         }
         return nil
     }
@@ -270,17 +275,17 @@ extension RepositoryRuleDetailed {
         if let value = try? container.decode(
             RepositoryRuleDetailedCommitterEmailPattern.self
         ) {
-            return             .repositoryRuleDetailedCommitterEmailPattern(value)
+            return .repositoryRuleDetailedCommitterEmailPattern(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedBranchNamePattern.self
         ) {
-            return             .repositoryRuleDetailedBranchNamePattern(value)
+            return .repositoryRuleDetailedBranchNamePattern(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedTagNamePattern.self
         ) {
-            return             .repositoryRuleDetailedTagNamePattern(value)
+            return .repositoryRuleDetailedTagNamePattern(value)
         }
         if let value = try? container.decode(RepositoryRuleDetailedWorkflows.self) {
             return .repositoryRuleDetailedWorkflows(value)
@@ -297,27 +302,27 @@ extension RepositoryRuleDetailed {
         if let value = try? container.decode(
             RepositoryRuleDetailedCopilotCodeReview.self
         ) {
-            return             .repositoryRuleDetailedCopilotCodeReview(value)
+            return .repositoryRuleDetailedCopilotCodeReview(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedLicenseComplianceScanning.self
         ) {
-            return             .repositoryRuleDetailedLicenseComplianceScanning(value)
+            return .repositoryRuleDetailedLicenseComplianceScanning(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedFilePathRestriction.self
         ) {
-            return             .repositoryRuleDetailedFilePathRestriction(value)
+            return .repositoryRuleDetailedFilePathRestriction(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedMaxFilePathLength.self
         ) {
-            return             .repositoryRuleDetailedMaxFilePathLength(value)
+            return .repositoryRuleDetailedMaxFilePathLength(value)
         }
         if let value = try? container.decode(
             RepositoryRuleDetailedFileExtensionRestriction.self
         ) {
-            return             .repositoryRuleDetailedFileExtensionRestriction(value)
+            return .repositoryRuleDetailedFileExtensionRestriction(value)
         }
         return nil
     }
@@ -418,19 +423,19 @@ public struct RepositoryRuleDetailedRequiredStatusChecks: Codable {
         self.rulesetSourceType = rulesetSourceType
         self.rulesetSource = rulesetSource
         self.rulesetId = rulesetId
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredStatusChecksType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredStatusChecksType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleDetailedRequiredStatusChecks {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleDetailedRequiredStatusChecks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.rulesetSourceType = try container.sdkDecodeIfPresent(.rulesetSourceType)
-        self.rulesetSource = try container.sdkDecodeIfPresent(.rulesetSource)
-        self.rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredStatusChecksType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        rulesetSourceType = try container.sdkDecodeIfPresent(.rulesetSourceType)
+        rulesetSource = try container.sdkDecodeIfPresent(.rulesetSource)
+        rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
+        try sdkValidateRawEnum("type", type, RepositoryRuleRequiredStatusChecksType.allCases.map(\.rawValue))
     }
 }
 
@@ -466,26 +471,26 @@ public struct RepositoryRuleDetailedFileExtensionRestriction: Codable {
         self.rulesetSourceType = rulesetSourceType
         self.rulesetSource = rulesetSource
         self.rulesetId = rulesetId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RepositoryRuleDetailedFileExtensionRestriction {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleDetailedFileExtensionRestriction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.rulesetSourceType = try container.sdkDecodeIfPresent(.rulesetSourceType)
-        self.rulesetSource = try container.sdkDecodeIfPresent(.rulesetSource)
-        self.rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        rulesetSourceType = try container.sdkDecodeIfPresent(.rulesetSourceType)
+        rulesetSource = try container.sdkDecodeIfPresent(.rulesetSource)
+        rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
+        )
     }
 }

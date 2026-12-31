@@ -145,57 +145,57 @@ public struct Release: Codable, SdkResource {
     }
 }
 
-extension Release {
-    public init(from decoder: Decoder) throws {
+public extension Release {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.assetsUrl = try container.sdkDecodeRequired(.assetsUrl)
-        self.uploadUrl = try container.sdkDecodeRequired(.uploadUrl)
-        self.tarballUrl = try container.sdkDecodeIfPresent(.tarballUrl)
-        self.zipballUrl = try container.sdkDecodeIfPresent(.zipballUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.tagName = try container.sdkDecodeRequired(.tagName)
-        self.targetCommitish = try container.sdkDecodeRequired(.targetCommitish)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.draft = try container.sdkDecodeRequired(.draft)
-        self.prerelease = try container.sdkDecodeRequired(.prerelease)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.assets = try container.sdkDecodeRequired(.assets)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.immutable = try container.sdkDecodeIfPresent(.immutable)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
-        self.bodyText = try container.sdkDecodeIfPresent(.bodyText)
-        self.mentionsCount = try container.sdkDecodeIfPresent(.mentionsCount)
-        self.discussionUrl = try container.sdkDecodeIfPresent(.discussionUrl)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        assetsUrl = try container.sdkDecodeRequired(.assetsUrl)
+        uploadUrl = try container.sdkDecodeRequired(.uploadUrl)
+        tarballUrl = try container.sdkDecodeIfPresent(.tarballUrl)
+        zipballUrl = try container.sdkDecodeIfPresent(.zipballUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        tagName = try container.sdkDecodeRequired(.tagName)
+        targetCommitish = try container.sdkDecodeRequired(.targetCommitish)
+        name = try container.sdkDecodeIfPresent(.name)
+        draft = try container.sdkDecodeRequired(.draft)
+        prerelease = try container.sdkDecodeRequired(.prerelease)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
+        author = try container.sdkDecodeRequired(.author)
+        assets = try container.sdkDecodeRequired(.assets)
+        body = try container.sdkDecodeIfPresent(.body)
+        immutable = try container.sdkDecodeIfPresent(.immutable)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
+        bodyText = try container.sdkDecodeIfPresent(.bodyText)
+        mentionsCount = try container.sdkDecodeIfPresent(.mentionsCount)
+        discussionUrl = try container.sdkDecodeIfPresent(.discussionUrl)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
         try sdkValidateConstraints()
     }
 }
 
 extension Release {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("assets_url", self.assetsUrl)
-        if let value = self.tarballUrl {
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("assets_url", assetsUrl)
+        if let value = tarballUrl {
             try sdkValidateUri("tarball_url", value)
         }
-        if let value = self.zipballUrl {
+        if let value = zipballUrl {
             try sdkValidateUri("zipball_url", value)
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.publishedAt {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = publishedAt {
             try sdkValidateDateTime("published_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-        if let value = self.discussionUrl {
+        if let value = discussionUrl {
             try sdkValidateUri("discussion_url", value)
         }
     }
@@ -221,10 +221,10 @@ public struct ReleaseNotesContent: Codable, SdkResource {
     }
 }
 
-extension ReleaseNotesContent {
-    public init(from decoder: Decoder) throws {
+public extension ReleaseNotesContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.body = try container.sdkDecodeRequired(.body)
+        name = try container.sdkDecodeRequired(.name)
+        body = try container.sdkDecodeRequired(.body)
     }
 }

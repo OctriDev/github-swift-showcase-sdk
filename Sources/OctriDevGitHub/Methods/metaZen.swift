@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MetaMethods {
+public extension MetaMethods {
     /// Returns a random sentence from the Zen of GitHub. Use it when you want a brief, randomly selected phrase; the
     /// response is plain text.
     ///
     /// Get a random sentence from the Zen of GitHub
-    public static func metaGetZen(config: ClientConfig, requestOptions: RequestOptions? = nil) async throws -> String {
+    static func metaGetZen(config: ClientConfig, requestOptions: RequestOptions? = nil) async throws -> String {
         let responseEnvelope: SdkResponse<String> = try await sdkRequest(
             "GET",
             "/zen",

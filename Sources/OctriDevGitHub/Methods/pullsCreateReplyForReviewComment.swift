@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review
     /// comment you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment.
     /// Replies to replies are not supported. This endpoint triggers notifications. Creating content too quickly using
@@ -29,7 +29,7 @@ extension PullsMethods {
     ///   - pullNumber: The number that identifies the pull request.
     ///   - commentId: The unique identifier of the comment.
     ///   - body: The text of the review comment.
-    public static func pullsCreateReplyForReviewComment(
+    static func pullsCreateReplyForReviewComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -51,7 +51,7 @@ extension PullsMethods {
                 sdkPathParameter("pull_number", pullNumber),
                 "/comments/",
                 sdkPathParameter("comment_id", commentId),
-                "/replies"
+                "/replies",
             ].joined(),
             config: config,
             body: requestBody,
@@ -69,6 +69,6 @@ struct PullsCreateReplyForReviewCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
     }
 }

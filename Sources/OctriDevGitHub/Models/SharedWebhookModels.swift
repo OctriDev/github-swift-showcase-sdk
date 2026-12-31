@@ -13,7 +13,6 @@ public indirect enum WebhookConfigInsecureSsl {
 }
 
 extension WebhookConfigInsecureSsl: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -93,14 +92,14 @@ public struct WebhookConfig: Codable, SdkResource {
     }
 }
 
-extension WebhookConfig {
-    public init(from decoder: Decoder) throws {
+public extension WebhookConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-        self.insecureSsl = try container.sdkDecodeIfPresent(.insecureSsl)
-        if let value = self.url {
+        url = try container.sdkDecodeIfPresent(.url)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        secret = try container.sdkDecodeIfPresent(.secret)
+        insecureSsl = try container.sdkDecodeIfPresent(.insecureSsl)
+        if let value = url {
             try sdkValidateUri("url", sdkWireString(value))
         }
     }

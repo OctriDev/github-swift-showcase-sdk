@@ -129,43 +129,43 @@ public struct Import: Codable, SdkResource {
         self.message = message
         self.authorsCount = authorsCount
         self.svnRoot = svnRoot
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("authors_url", self.authorsUrl)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("authors_url", self.authorsUrl)
+        try sdkValidateUri("repository_url", self.repositoryUrl)
     }
 }
 
-extension Import {
-    public init(from decoder: Decoder) throws {
+public extension Import {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vcs = try container.sdkDecodeIfPresent(.vcs)
-        self.vcsUrl = try container.sdkDecodeRequired(.vcsUrl)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.authorsUrl = try container.sdkDecodeRequired(.authorsUrl)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-        self.useLfs = try container.sdkDecodeIfPresent(.useLfs)
-        self.svcRoot = try container.sdkDecodeIfPresent(.svcRoot)
-        self.tfvcProject = try container.sdkDecodeIfPresent(.tfvcProject)
-        self.statusText = try container.sdkDecodeIfPresent(.statusText)
-        self.failedStep = try container.sdkDecodeIfPresent(.failedStep)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.importPercent = try container.sdkDecodeIfPresent(.importPercent)
-        self.commitCount = try container.sdkDecodeIfPresent(.commitCount)
-        self.pushPercent = try container.sdkDecodeIfPresent(.pushPercent)
-        self.hasLargeFiles = try container.sdkDecodeIfPresent(.hasLargeFiles)
-        self.largeFilesSize = try container.sdkDecodeIfPresent(.largeFilesSize)
-        self.largeFilesCount = try container.sdkDecodeIfPresent(.largeFilesCount)
-        self.projectChoices = try container.sdkDecodeIfPresent(.projectChoices)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.authorsCount = try container.sdkDecodeIfPresent(.authorsCount)
-        self.svnRoot = try container.sdkDecodeIfPresent(.svnRoot)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("authors_url", self.authorsUrl)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        vcs = try container.sdkDecodeIfPresent(.vcs)
+        vcsUrl = try container.sdkDecodeRequired(.vcsUrl)
+        status = try container.sdkDecodeRequired(.status)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        authorsUrl = try container.sdkDecodeRequired(.authorsUrl)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        useLfs = try container.sdkDecodeIfPresent(.useLfs)
+        svcRoot = try container.sdkDecodeIfPresent(.svcRoot)
+        tfvcProject = try container.sdkDecodeIfPresent(.tfvcProject)
+        statusText = try container.sdkDecodeIfPresent(.statusText)
+        failedStep = try container.sdkDecodeIfPresent(.failedStep)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        importPercent = try container.sdkDecodeIfPresent(.importPercent)
+        commitCount = try container.sdkDecodeIfPresent(.commitCount)
+        pushPercent = try container.sdkDecodeIfPresent(.pushPercent)
+        hasLargeFiles = try container.sdkDecodeIfPresent(.hasLargeFiles)
+        largeFilesSize = try container.sdkDecodeIfPresent(.largeFilesSize)
+        largeFilesCount = try container.sdkDecodeIfPresent(.largeFilesCount)
+        projectChoices = try container.sdkDecodeIfPresent(.projectChoices)
+        message = try container.sdkDecodeIfPresent(.message)
+        authorsCount = try container.sdkDecodeIfPresent(.authorsCount)
+        svnRoot = try container.sdkDecodeIfPresent(.svnRoot)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("authors_url", authorsUrl)
+        try sdkValidateUri("repository_url", repositoryUrl)
     }
 }
 
@@ -191,12 +191,12 @@ public struct ImportProjectChoicesItem: Codable {
     }
 }
 
-extension ImportProjectChoicesItem {
-    public init(from decoder: Decoder) throws {
+public extension ImportProjectChoicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vcs = try container.sdkDecodeIfPresent(.vcs)
-        self.tfvcProject = try container.sdkDecodeIfPresent(.tfvcProject)
-        self.humanName = try container.sdkDecodeIfPresent(.humanName)
+        vcs = try container.sdkDecodeIfPresent(.vcs)
+        tfvcProject = try container.sdkDecodeIfPresent(.tfvcProject)
+        humanName = try container.sdkDecodeIfPresent(.humanName)
     }
 }
 
@@ -307,40 +307,40 @@ public struct Migration: Codable, SdkResource {
         self.nodeId = nodeId
         self.archiveUrl = archiveUrl
         self.exclude = exclude
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.archiveUrl {
             try sdkValidateUri("archive_url", value)
         }
     }
 }
 
-extension Migration {
-    public init(from decoder: Decoder) throws {
+public extension Migration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.guid = try container.sdkDecodeRequired(.guid)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.lockRepositories = try container.sdkDecodeRequired(.lockRepositories)
-        self.excludeMetadata = try container.sdkDecodeRequired(.excludeMetadata)
-        self.excludeGitData = try container.sdkDecodeRequired(.excludeGitData)
-        self.excludeAttachments = try container.sdkDecodeRequired(.excludeAttachments)
-        self.excludeReleases = try container.sdkDecodeRequired(.excludeReleases)
-        self.excludeOwnerProjects = try container.sdkDecodeRequired(.excludeOwnerProjects)
-        self.orgMetadataOnly = try container.sdkDecodeRequired(.orgMetadataOnly)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.archiveUrl = try container.sdkDecodeIfPresent(.archiveUrl)
-        self.exclude = try container.sdkDecodeIfPresent(.exclude)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.archiveUrl {
+        id = try container.sdkDecodeRequired(.id)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        guid = try container.sdkDecodeRequired(.guid)
+        state = try container.sdkDecodeRequired(.state)
+        lockRepositories = try container.sdkDecodeRequired(.lockRepositories)
+        excludeMetadata = try container.sdkDecodeRequired(.excludeMetadata)
+        excludeGitData = try container.sdkDecodeRequired(.excludeGitData)
+        excludeAttachments = try container.sdkDecodeRequired(.excludeAttachments)
+        excludeReleases = try container.sdkDecodeRequired(.excludeReleases)
+        excludeOwnerProjects = try container.sdkDecodeRequired(.excludeOwnerProjects)
+        orgMetadataOnly = try container.sdkDecodeRequired(.orgMetadataOnly)
+        repositories = try container.sdkDecodeRequired(.repositories)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        archiveUrl = try container.sdkDecodeIfPresent(.archiveUrl)
+        exclude = try container.sdkDecodeIfPresent(.exclude)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = archiveUrl {
             try sdkValidateUri("archive_url", value)
         }
     }
@@ -390,23 +390,23 @@ public struct PorterAuthor: Codable, SdkResource {
         self.name = name
         self.url = url
         self.importUrl = importUrl
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("import_url", self.importUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("import_url", self.importUrl)
     }
 }
 
-extension PorterAuthor {
-    public init(from decoder: Decoder) throws {
+public extension PorterAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.remoteId = try container.sdkDecodeRequired(.remoteId)
-        self.remoteName = try container.sdkDecodeRequired(.remoteName)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.importUrl = try container.sdkDecodeRequired(.importUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("import_url", self.importUrl)
+        id = try container.sdkDecodeRequired(.id)
+        remoteId = try container.sdkDecodeRequired(.remoteId)
+        remoteName = try container.sdkDecodeRequired(.remoteName)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        importUrl = try container.sdkDecodeRequired(.importUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("import_url", importUrl)
     }
 }
 
@@ -437,13 +437,13 @@ public struct PorterLargeFile: Codable, SdkResource {
     }
 }
 
-extension PorterLargeFile {
-    public init(from decoder: Decoder) throws {
+public extension PorterLargeFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.refName = try container.sdkDecodeRequired(.refName)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.oid = try container.sdkDecodeRequired(.oid)
-        self.size = try container.sdkDecodeRequired(.size)
+        refName = try container.sdkDecodeRequired(.refName)
+        path = try container.sdkDecodeRequired(.path)
+        oid = try container.sdkDecodeRequired(.oid)
+        size = try container.sdkDecodeRequired(.size)
     }
 }
 

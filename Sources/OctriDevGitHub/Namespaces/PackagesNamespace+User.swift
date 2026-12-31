@@ -7,13 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesNamespace {
-/// Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
-/// conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the `read:packages`
-/// scope to use this endpoint.
-    public func listDockerMigrationConflictingPackagesForAuthenticatedUser(requestOptions: RequestOptions? = nil) async
+public extension PackagesNamespace {
+    /// Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
+    /// conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:packages`
+    /// scope to use this endpoint.
+    func listDockerMigrationConflictingPackagesForAuthenticatedUser(requestOptions: RequestOptions? = nil) async
         throws -> [Package] {
-        return try await PackagesMethods.packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
+        try await PackagesMethods.packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
             config: config,
             requestOptions: requestOptions
         )

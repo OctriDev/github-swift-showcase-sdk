@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsListWorkflowRunsForRepo")
         let actual = try await client.actions.listWorkflowRunsForRepo(
-                    options: ActionsMethods.ActionsListWorkflowRunsForRepoOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        actor: "actor",
-                        branch: "branch",
-                        event: "event",
-                        status: example.argument("status"),
-                        perPage: 30,
-                        page: 1,
-                        created: example.argument("created"),
-                        excludePullRequests: false,
-                        checkSuiteId: 1,
-                        headSha: "head_sha"
-                    )
-                )
+            options: ActionsMethods.ActionsListWorkflowRunsForRepoOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                actor: "actor",
+                branch: "branch",
+                event: "event",
+                status: example.argument("status"),
+                perPage: 30,
+                page: 1,
+                created: example.argument("created"),
+                excludePullRequests: false,
+                checkSuiteId: 1,
+                headSha: "head_sha"
+            )
+        )
         try example.expect(actual)
     }
 }

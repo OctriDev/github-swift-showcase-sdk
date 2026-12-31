@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// List image versions of a custom image for an organization. OAuth tokens and personal access tokens (classic)
     /// need the `manage_runners:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - imageDefinitionId: Image definition ID of custom image
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsListCustomImageVersionsForOrg(
+    static func actionsListCustomImageVersionsForOrg(
         config: ClientConfig,
         imageDefinitionId: Int,
         org: String,
@@ -27,7 +27,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/hosted-runners/images/custom/",
                 sdkPathParameter("image_definition_id", imageDefinitionId),
-                "/versions"
+                "/versions",
             ].joined(),
             config: config,
             decoder: .json,
@@ -44,7 +44,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - imageDefinitionId: Image definition ID of custom image
     ///   - version: Version of a custom image
-    public static func actionsGetCustomImageVersionForOrg(
+    static func actionsGetCustomImageVersionForOrg(
         config: ClientConfig,
         org: String,
         imageDefinitionId: Int,
@@ -61,7 +61,7 @@ extension ActionsMethods {
                 "/actions/hosted-runners/images/custom/",
                 sdkPathParameter("image_definition_id", imageDefinitionId),
                 "/versions/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .json,

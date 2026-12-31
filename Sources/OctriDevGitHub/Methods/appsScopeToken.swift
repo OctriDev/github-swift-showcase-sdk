@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You
     /// can specify which repositories the token can access and which permissions are granted to the token. Invalid
     /// tokens will return `404 NOT FOUND`.
@@ -24,7 +24,7 @@ extension AppsMethods {
     ///   - repositoryIds: The list of repository IDs to scope the user access token
     ///     to. `repository_ids` may not be specified if `repositories` is specified.
     ///   - permissions: The permissions granted to the fine-grained access token.
-    public static func appsScopeToken(
+    static func appsScopeToken(
         config: ClientConfig,
         clientId: String,
         accessToken: String,
@@ -56,7 +56,7 @@ extension AppsMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -73,11 +73,11 @@ struct AppsScopeTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.accessToken, forKey: SdkCodingKey("access_token"))
-        try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
-        try keyedContainer.encodeIfPresent(self.targetId, forKey: SdkCodingKey("target_id"))
-        try keyedContainer.encodeIfPresent(self.repositories, forKey: SdkCodingKey("repositories"))
-        try keyedContainer.encodeIfPresent(self.repositoryIds, forKey: SdkCodingKey("repository_ids"))
-        try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("permissions"))
+        try keyedContainer.encode(accessToken, forKey: SdkCodingKey("access_token"))
+        try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
+        try keyedContainer.encodeIfPresent(targetId, forKey: SdkCodingKey("target_id"))
+        try keyedContainer.encodeIfPresent(repositories, forKey: SdkCodingKey("repositories"))
+        try keyedContainer.encodeIfPresent(repositoryIds, forKey: SdkCodingKey("repository_ids"))
+        try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("permissions"))
     }
 }

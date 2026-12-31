@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find commits via various criteria on the default branch (usually `main`). This method returns up to 100 results
     /// [per page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for commits,
     /// you can get text match metadata for the **message** field when you provide the `text-match` media type. For more
@@ -32,7 +32,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchCommits(
+    static func searchCommits(
         config: ClientConfig,
         q: String,
         sort: SearchCommitsSort? = nil,
@@ -51,7 +51,8 @@ extension SearchMethods {
                 SdkQueryParameter("order", value: order),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "searchCommits", options: requestOptions)
+            ], decoder: .json, operationId: "searchCommits", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

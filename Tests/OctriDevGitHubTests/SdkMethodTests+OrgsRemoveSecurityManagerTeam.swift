@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testOrgsRemoveSecurityManagerTeam() async throws {
         let client = try mockClient()
         _ = try await client.orgs.removeSecurityManagerTeam(
-                    org: "org",
-                    teamSlug: "team_slug"
-                )
+            org: "org",
+            teamSlug: "team_slug"
+        )
     }
 }

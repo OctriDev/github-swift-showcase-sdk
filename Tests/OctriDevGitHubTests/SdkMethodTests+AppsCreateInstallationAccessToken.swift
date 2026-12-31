@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsCreateInstallationAccessToken")
         let actual = try await client.apps.createInstallationAccessToken(
-                    installationId: 1,
-                    repositories: ["Hello-World"],
-                    repositoryIds: example.argument("repositoryIds"),
-                    permissions: example.argument("permissions")
-                )
+            installationId: 1,
+            repositories: ["Hello-World"],
+            repositoryIds: example.argument("repositoryIds"),
+            permissions: example.argument("permissions")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("appsCreateInstallationAccessToken", "401")
         await example.expectError(401) {
-        try await client.apps.createInstallationAccessToken(
-                    installationId: 1,
-                    repositories: ["Hello-World"],
-                    repositoryIds: example.argument("repositoryIds"),
-                    permissions: example.argument("permissions")
-                )
+            try await client.apps.createInstallationAccessToken(
+                installationId: 1,
+                repositories: ["Hello-World"],
+                repositoryIds: example.argument("repositoryIds"),
+                permissions: example.argument("permissions")
+            )
         }
     }
 }

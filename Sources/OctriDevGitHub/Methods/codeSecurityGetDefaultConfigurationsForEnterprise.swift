@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Lists the default code security configurations for an enterprise. The authenticated user must be an
     /// administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `read:enterprise` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
-    public static func codeSecurityGetDefaultConfigurationsForEnterprise(
+    static func codeSecurityGetDefaultConfigurationsForEnterprise(
         config: ClientConfig,
         enterprise: String,
         requestOptions: RequestOptions? = nil
@@ -24,7 +24,7 @@ extension CodeSecurityMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/code-security/configurations/defaults"
+                "/code-security/configurations/defaults",
             ].joined(),
             config: config,
             decoder: .json,
@@ -41,7 +41,7 @@ extension CodeSecurityMethods {
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
     ///   - configurationId: The unique identifier of the code security configuration.
-    public static func codeSecurityGetSingleConfigurationForEnterprise(
+    static func codeSecurityGetSingleConfigurationForEnterprise(
         config: ClientConfig,
         enterprise: String,
         configurationId: Int,
@@ -53,7 +53,7 @@ extension CodeSecurityMethods {
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
                 "/code-security/configurations/",
-                sdkPathParameter("configuration_id", configurationId)
+                sdkPathParameter("configuration_id", configurationId),
             ].joined(),
             config: config,
             decoder: .json,

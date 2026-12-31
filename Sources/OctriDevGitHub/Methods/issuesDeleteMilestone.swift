@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Deletes a milestone using the given milestone number.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - milestoneNumber: The number that identifies the milestone.
-    public static func issuesDeleteMilestone(
+    static func issuesDeleteMilestone(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,7 +31,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/milestones/",
-                sdkPathParameter("milestone_number", milestoneNumber)
+                sdkPathParameter("milestone_number", milestoneNumber),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -54,7 +54,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListLabelsForMilestone(
+    static func issuesListLabelsForMilestone(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -72,13 +72,14 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/milestones/",
                 sdkPathParameter("milestone_number", milestoneNumber),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "issuesListLabelsForMilestone", options: requestOptions)
+            ], decoder: .json, operationId: "issuesListLabelsForMilestone", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

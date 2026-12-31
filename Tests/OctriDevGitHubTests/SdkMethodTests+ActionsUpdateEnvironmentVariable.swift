@@ -9,12 +9,12 @@ extension SdkMethodTests {
     func testActionsUpdateEnvironmentVariable() async throws {
         let client = try mockClient()
         _ = try await client.actions.updateEnvironmentVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name",
-                    environmentName: "Example Name",
-                    name2: "USERNAME",
-                    value: "octocat"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name",
+            environmentName: "Example Name",
+            name2: "USERNAME",
+            value: "octocat"
+        )
     }
 }

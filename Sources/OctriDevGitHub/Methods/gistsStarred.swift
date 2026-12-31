@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
     /// with `per_page` to paginate the results.
     ///
@@ -21,14 +21,14 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListStarred(
+    static func gistsListStarred(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [BaseGist] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -44,7 +44,8 @@ extension GistsMethods {
             decoder: .json,
             operationId: "gistsListStarred",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

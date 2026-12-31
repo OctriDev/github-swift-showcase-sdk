@@ -28,12 +28,12 @@ public struct BranchShort: Codable, SdkResource {
     }
 }
 
-extension BranchShort {
-    public init(from decoder: Decoder) throws {
+public extension BranchShort {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.commit = try container.sdkDecodeRequired(.commit)
-        self.protected = try container.sdkDecodeRequired(.protected)
+        name = try container.sdkDecodeRequired(.name)
+        commit = try container.sdkDecodeRequired(.commit)
+        protected = try container.sdkDecodeRequired(.protected)
     }
 }
 
@@ -55,10 +55,10 @@ public struct BranchShortCommit: Codable {
     }
 }
 
-extension BranchShortCommit {
-    public init(from decoder: Decoder) throws {
+public extension BranchShortCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
     }
 }

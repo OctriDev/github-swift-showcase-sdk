@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSpacesGetForOrg")
         let actual = try await client.copilotSpaces.getForOrg(
-                    org: "org",
-                    spaceNumber: 1
-                )
+            org: "org",
+            spaceNumber: 1
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotSpacesGetForOrg", "403")
         await example.expectError(403) {
-        try await client.copilotSpaces.getForOrg(
-                    org: "org",
-                    spaceNumber: 1
-                )
+            try await client.copilotSpaces.getForOrg(
+                org: "org",
+                spaceNumber: 1
+            )
         }
     }
 }

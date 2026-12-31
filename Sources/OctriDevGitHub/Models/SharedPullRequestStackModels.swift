@@ -41,14 +41,14 @@ public struct PullRequestStack: Codable {
     }
 }
 
-extension PullRequestStack {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStack {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.position = try container.sdkDecodeIfPresent(.position)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.number = try container.sdkDecodeIfPresent(.number)
+        base = try container.sdkDecodeRequired(.base)
+        size = try container.sdkDecodeIfPresent(.size)
+        position = try container.sdkDecodeIfPresent(.position)
+        id = try container.sdkDecodeIfPresent(.id)
+        number = try container.sdkDecodeIfPresent(.number)
     }
 }
 
@@ -276,46 +276,46 @@ public struct PullRequestSimple: Codable, SdkResource {
     }
 }
 
-extension PullRequestSimple {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestSimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.diffUrl = try container.sdkDecodeRequired(.diffUrl)
-        self.patchUrl = try container.sdkDecodeRequired(.patchUrl)
-        self.issueUrl = try container.sdkDecodeRequired(.issueUrl)
-        self.commitsUrl = try container.sdkDecodeRequired(.commitsUrl)
-        self.reviewCommentsUrl = try container.sdkDecodeRequired(.reviewCommentsUrl)
-        self.reviewCommentUrl = try container.sdkDecodeRequired(.reviewCommentUrl)
-        self.commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
-        self.statusesUrl = try container.sdkDecodeRequired(.statusesUrl)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.locked = try container.sdkDecodeRequired(.locked)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.milestone = try container.sdkDecodeIfPresent(.milestone)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.closedAt = try container.sdkDecodeIfPresent(.closedAt)
-        self.mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
-        self.mergeCommitSha = try container.sdkDecodeIfPresent(.mergeCommitSha)
-        self.assignee = try container.sdkDecodeIfPresent(.assignee)
-        self.head = try container.sdkDecodeRequired(.head)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-        self.autoMerge = try container.sdkDecodeIfPresent(.autoMerge)
-        self.activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.requestedReviewers = try container.sdkDecodeIfPresent(.requestedReviewers)
-        self.requestedTeams = try container.sdkDecodeIfPresent(.requestedTeams)
-        self.stack = try container.sdkDecodeIfPresent(.stack)
-        self.draft = try container.sdkDecodeIfPresent(.draft)
+        url = try container.sdkDecodeRequired(.url)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        diffUrl = try container.sdkDecodeRequired(.diffUrl)
+        patchUrl = try container.sdkDecodeRequired(.patchUrl)
+        issueUrl = try container.sdkDecodeRequired(.issueUrl)
+        commitsUrl = try container.sdkDecodeRequired(.commitsUrl)
+        reviewCommentsUrl = try container.sdkDecodeRequired(.reviewCommentsUrl)
+        reviewCommentUrl = try container.sdkDecodeRequired(.reviewCommentUrl)
+        commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
+        statusesUrl = try container.sdkDecodeRequired(.statusesUrl)
+        number = try container.sdkDecodeRequired(.number)
+        state = try container.sdkDecodeRequired(.state)
+        locked = try container.sdkDecodeRequired(.locked)
+        title = try container.sdkDecodeRequired(.title)
+        user = try container.sdkDecodeIfPresent(.user)
+        body = try container.sdkDecodeIfPresent(.body)
+        labels = try container.sdkDecodeRequired(.labels)
+        milestone = try container.sdkDecodeIfPresent(.milestone)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        closedAt = try container.sdkDecodeIfPresent(.closedAt)
+        mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
+        mergeCommitSha = try container.sdkDecodeIfPresent(.mergeCommitSha)
+        assignee = try container.sdkDecodeIfPresent(.assignee)
+        head = try container.sdkDecodeRequired(.head)
+        base = try container.sdkDecodeRequired(.base)
+        links = try container.sdkDecodeRequired(.links)
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        autoMerge = try container.sdkDecodeIfPresent(.autoMerge)
+        activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        requestedReviewers = try container.sdkDecodeIfPresent(.requestedReviewers)
+        requestedTeams = try container.sdkDecodeIfPresent(.requestedTeams)
+        stack = try container.sdkDecodeIfPresent(.stack)
+        draft = try container.sdkDecodeIfPresent(.draft)
         try sdkValidateConstraintsFromUrl()
         try sdkValidateConstraintsFromMergedAt()
     }
@@ -323,18 +323,18 @@ extension PullRequestSimple {
 
 extension PullRequestSimple {
     func sdkValidateConstraintsFromUrl() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("diff_url", self.diffUrl)
-            try sdkValidateUri("patch_url", self.patchUrl)
-            try sdkValidateUri("issue_url", self.issueUrl)
-            try sdkValidateUri("commits_url", self.commitsUrl)
-            try sdkValidateUri("review_comments_url", self.reviewCommentsUrl)
-            try sdkValidateUri("comments_url", self.commentsUrl)
-            try sdkValidateUri("statuses_url", self.statusesUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.closedAt {
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("diff_url", diffUrl)
+        try sdkValidateUri("patch_url", patchUrl)
+        try sdkValidateUri("issue_url", issueUrl)
+        try sdkValidateUri("commits_url", commitsUrl)
+        try sdkValidateUri("review_comments_url", reviewCommentsUrl)
+        try sdkValidateUri("comments_url", commentsUrl)
+        try sdkValidateUri("statuses_url", statusesUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
     }
@@ -342,7 +342,7 @@ extension PullRequestSimple {
 
 extension PullRequestSimple {
     func sdkValidateConstraintsFromMergedAt() throws {
-        if let value = self.mergedAt {
+        if let value = mergedAt {
             try sdkValidateDateTime("merged_at", sdkWireString(value))
         }
     }
@@ -385,7 +385,7 @@ public struct PullRequestSimpleLabelsItem: Codable {
         name: String,
         description: String,
         color: String,
-        `default`: Bool,
+        default: Bool,
         archivedBy: SimpleUser?
     ) {
         self.id = id
@@ -394,22 +394,22 @@ public struct PullRequestSimpleLabelsItem: Codable {
         self.name = name
         self.description = description
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.archivedBy = archivedBy
     }
 }
 
-extension PullRequestSimpleLabelsItem {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestSimpleLabelsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        color = try container.sdkDecodeRequired(.color)
+        self.default = try container.sdkDecodeRequired(.default)
+        archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
     }
 }
 
@@ -443,14 +443,14 @@ public struct PullRequestMinimal: Codable {
     }
 }
 
-extension PullRequestMinimal {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestMinimal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.head = try container.sdkDecodeRequired(.head)
-        self.base = try container.sdkDecodeRequired(.base)
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        url = try container.sdkDecodeRequired(.url)
+        head = try container.sdkDecodeRequired(.head)
+        base = try container.sdkDecodeRequired(.base)
     }
 }
 
@@ -476,12 +476,12 @@ public struct PullRequestMinimalHeadRepo: Codable {
     }
 }
 
-extension PullRequestMinimalHeadRepo {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestMinimalHeadRepo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.name = try container.sdkDecodeRequired(.name)
+        id = try container.sdkDecodeRequired(.id)
+        url = try container.sdkDecodeRequired(.url)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 

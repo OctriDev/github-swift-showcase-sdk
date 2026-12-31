@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsUpdateBranch")
         let actual = try await client.pulls.updateBranch(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    expectedHeadSha: "6dcb09b5b57875f334f61aebed695e2e4193db5e"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            pullNumber: 1,
+            expectedHeadSha: "6dcb09b5b57875f334f61aebed695e2e4193db5e"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("pullsUpdateBranch", "403")
         await example.expectError(403) {
-        try await client.pulls.updateBranch(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    expectedHeadSha: "6dcb09b5b57875f334f61aebed695e2e4193db5e"
-                )
+            try await client.pulls.updateBranch(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                expectedHeadSha: "6dcb09b5b57875f334f61aebed695e2e4193db5e"
+            )
         }
     }
 }

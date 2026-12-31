@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposListDeploymentsOptions: Codable {
+public extension ReposMethods {
+    struct ReposListDeploymentsOptions: Codable {
         public var owner: String
         public var repo: String
         public var sha: String?
@@ -56,7 +56,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeployments(
+    static func reposListDeployments(
         config: ClientConfig,
         options: ReposListDeploymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -68,7 +68,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/deployments"
+                "/deployments",
             ].joined(),
             config: config,
             query: [
@@ -78,7 +78,8 @@ extension ReposMethods {
                 SdkQueryParameter("environment", value: options.environment),
                 SdkQueryParameter("per_page", value: options.perPage),
                 SdkQueryParameter("page", value: options.page),
-            ], decoder: .json, operationId: "reposListDeployments", options: requestOptions)
+            ], decoder: .json, operationId: "reposListDeployments", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

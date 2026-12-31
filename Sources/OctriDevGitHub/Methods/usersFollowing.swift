@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the people who the specified user follows. If the specified user has a private profile, this endpoint
     /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
     /// user returns the list even if the token has no OAuth scopes.
@@ -18,7 +18,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListFollowingForUser(
+    static func usersListFollowingForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension UsersMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "usersListFollowingForUser", options: requestOptions)
+            ], decoder: .json, operationId: "usersListFollowingForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -41,7 +42,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersCheckFollowingForUser(
+    static func usersCheckFollowingForUser(
         config: ClientConfig,
         username: String,
         targetUser: String,
@@ -53,7 +54,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("username", username),
                 "/following/",
-                sdkPathParameter("target_user", targetUser)
+                sdkPathParameter("target_user", targetUser),
             ].joined(),
             config: config,
             decoder: .empty,

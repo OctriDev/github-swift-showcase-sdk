@@ -24,11 +24,11 @@ public struct CreateBudget: Codable, SdkResource {
     }
 }
 
-extension CreateBudget {
-    public init(from decoder: Decoder) throws {
+public extension CreateBudget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.budget = try container.sdkDecodeRequired(.budget)
+        message = try container.sdkDecodeRequired(.message)
+        budget = try container.sdkDecodeRequired(.budget)
     }
 }
 
@@ -53,11 +53,11 @@ public struct CreateBudgetBudgetBudgetAlerting: Codable {
     }
 }
 
-extension CreateBudgetBudgetBudgetAlerting {
-    public init(from decoder: Decoder) throws {
+public extension CreateBudgetBudgetBudgetAlerting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.willAlert = try container.sdkDecodeIfPresent(.willAlert)
-        self.alertRecipients = try container.sdkDecodeIfPresent(.alertRecipients)
+        willAlert = try container.sdkDecodeIfPresent(.willAlert)
+        alertRecipients = try container.sdkDecodeIfPresent(.alertRecipients)
     }
 }
 
@@ -139,19 +139,19 @@ public struct CreateBudgetBudget: Codable {
     }
 }
 
-extension CreateBudgetBudget {
-    public init(from decoder: Decoder) throws {
+public extension CreateBudgetBudget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.budgetScope = try container.sdkDecodeIfPresent(.budgetScope)
-        self.budgetEntityName = try container.sdkDecodeIfPresent(.budgetEntityName)
-        self.budgetAmount = try container.sdkDecodeIfPresent(.budgetAmount)
-        self.preventFurtherUsage = try container.sdkDecodeIfPresent(.preventFurtherUsage)
-        self.budgetProductSku = try container.sdkDecodeIfPresent(.budgetProductSku)
-        self.budgetType = try container.sdkDecodeIfPresent(.budgetType)
-        self.budgetAlerting = try container.sdkDecodeIfPresent(.budgetAlerting)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.budgetAmount {
+        id = try container.sdkDecodeIfPresent(.id)
+        budgetScope = try container.sdkDecodeIfPresent(.budgetScope)
+        budgetEntityName = try container.sdkDecodeIfPresent(.budgetEntityName)
+        budgetAmount = try container.sdkDecodeIfPresent(.budgetAmount)
+        preventFurtherUsage = try container.sdkDecodeIfPresent(.preventFurtherUsage)
+        budgetProductSku = try container.sdkDecodeIfPresent(.budgetProductSku)
+        budgetType = try container.sdkDecodeIfPresent(.budgetType)
+        budgetAlerting = try container.sdkDecodeIfPresent(.budgetAlerting)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = budgetAmount {
             try validateRange(
                 "budget_amount",
                 Double(value),
@@ -162,7 +162,7 @@ extension CreateBudgetBudget {
                 multipleOf: nil
             )
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDate("expires_at", value)
         }
     }

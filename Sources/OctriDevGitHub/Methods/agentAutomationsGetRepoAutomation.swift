@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentAutomationsMethods {
+public extension AgentAutomationsMethods {
     /// Returns an automation by ID in a repository. User-owned automations are visible only to their creator.
     /// Repository-owned automations are visible to anyone with read access to the repository. The `created_by` field
     /// identifies the creator and is distinct from the automation's `owner_type`. **Fine-grained access tokens for "Get
@@ -22,7 +22,7 @@ extension AgentAutomationsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository. The name is not case sensitive.
     ///   - automationId: The unique identifier of the automation.
-    public static func agentAutomationsGetRepoAutomation(
+    static func agentAutomationsGetRepoAutomation(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension AgentAutomationsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/automations/",
-                sdkPathParameter("automation_id", automationId)
+                sdkPathParameter("automation_id", automationId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -46,7 +46,7 @@ extension AgentAutomationsMethods {
             errors: [
                 "400": AgentAutomationsGetRepoAutomationBadRequestError.self,
                 "401": AgentAutomationsGetRepoAutomationUnauthorizedError.self,
-                "404": AgentAutomationsGetRepoAutomationNotFoundError.self
+                "404": AgentAutomationsGetRepoAutomationNotFoundError.self,
             ]
         )
         return responseEnvelope.data

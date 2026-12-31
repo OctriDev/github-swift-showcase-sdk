@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
     /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
     /// not pass any specific media type.
@@ -18,7 +18,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListComments(
+    static func gistsListComments(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
@@ -36,7 +36,8 @@ extension GistsMethods {
             decoder: .json,
             operationId: "gistsListComments",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -47,7 +48,7 @@ extension GistsMethods {
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
     ///   - body: The comment text.
-    public static func gistsCreateComment(
+    static func gistsCreateComment(
         config: ClientConfig,
         gistId: String,
         body: String,
@@ -76,6 +77,6 @@ struct GistsCreateCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
     }
 }

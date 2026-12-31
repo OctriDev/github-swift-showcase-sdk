@@ -9,11 +9,11 @@ extension SdkMethodTests {
     func testActionsUpdateRepoVariable() async throws {
         let client = try mockClient()
         _ = try await client.actions.updateRepoVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name",
-                    name2: "USERNAME",
-                    value: "octocat"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name",
+            name2: "USERNAME",
+            value: "octocat"
+        )
     }
 }

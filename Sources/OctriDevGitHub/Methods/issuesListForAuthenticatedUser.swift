@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
-    public struct IssuesListForAuthenticatedUserOptions: Codable {
+public extension IssuesMethods {
+    struct IssuesListForAuthenticatedUserOptions: Codable {
         public var filter: IssuesListForAuthenticatedUserFilter?
         public var state: IssuesListForAuthenticatedUserState?
         public var labels: String?
@@ -69,7 +69,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListForAuthenticatedUser(
+    static func issuesListForAuthenticatedUser(
         config: ClientConfig,
         options: IssuesListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

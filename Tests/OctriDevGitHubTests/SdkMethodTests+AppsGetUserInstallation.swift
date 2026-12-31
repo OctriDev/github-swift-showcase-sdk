@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsGetUserInstallation")
         let actual = try await client.apps.getUserInstallation(
-                    username: "Example Name"
-                )
+            username: "Example Name"
+        )
         try example.expect(actual)
     }
 }

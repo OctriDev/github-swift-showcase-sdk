@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsUpdatePatAccesses")
         let actual = try await client.orgs.updatePatAccesses(
-                    org: "org",
-                    action: example.argument("action"),
-                    patIds: [1296269, 1296280]
-                )
+            org: "org",
+            action: example.argument("action"),
+            patIds: [1_296_269, 1_296_280]
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsUpdatePatAccesses", "403")
         await example.expectError(403) {
-        try await client.orgs.updatePatAccesses(
-                    org: "org",
-                    action: example.argument("action"),
-                    patIds: [1296269, 1296280]
-                )
+            try await client.orgs.updatePatAccesses(
+                org: "org",
+                action: example.argument("action"),
+                patIds: [1_296_269, 1_296_280]
+            )
         }
     }
 }

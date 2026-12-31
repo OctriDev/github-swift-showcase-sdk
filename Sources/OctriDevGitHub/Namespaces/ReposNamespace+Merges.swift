@@ -7,11 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Merges a branch or commit into a base branch in a repository. Supply `base` and `head`; `commit_message` is optional
-/// and defaults to a generated message when omitted. If the changes are already merged, the endpoint returns 204
-/// without a merge commit body.
-    public func merge(
+public extension ReposNamespace {
+    /// Merges a branch or commit into a base branch in a repository. Supply `base` and `head`; `commit_message` is
+    /// optional
+    /// and defaults to a generated message when omitted. If the changes are already merged, the endpoint returns 204
+    /// without a merge commit body.
+    func merge(
         owner: String,
         repo: String,
         base: String,
@@ -19,7 +20,7 @@ extension ReposNamespace {
         commitMessage: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Commit {
-        return try await ReposMethods.reposMerge(
+        try await ReposMethods.reposMerge(
             config: config,
             owner: owner,
             repo: repo,

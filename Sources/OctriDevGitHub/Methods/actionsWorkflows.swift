@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListRepoWorkflows(
+    static func actionsListRepoWorkflows(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,13 +36,14 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/workflows"
+                "/actions/workflows",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListRepoWorkflows", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListRepoWorkflows", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - workflowId: The ID of the workflow. You can also pass the workflow file
     ///     name as a string.
-    public static func actionsGetWorkflow(
+    static func actionsGetWorkflow(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -72,7 +73,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/workflows/",
-                sdkPathParameter("workflow_id", workflowId)
+                sdkPathParameter("workflow_id", workflowId),
             ].joined(),
             config: config,
             decoder: .json,

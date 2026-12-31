@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the actions and reusable workflows that are allowed in an organization. To use this endpoint, the
     /// organization permission policy for `allowed_actions` must be configured to `selected`. For more information, see
     /// "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic) need
@@ -25,7 +25,7 @@ extension ActionsMethods {
     ///     allowed. For example, `monalisa/octocat@*`, `monalisa/octocat@v2`,
     ///     `monalisa/*`. > [!NOTE] > The `patterns_allowed` setting only applies to
     ///     public repositories.
-    public static func actionsSetAllowedActionsOrganization(
+    static func actionsSetAllowedActionsOrganization(
         config: ClientConfig,
         org: String,
         githubOwnedAllowed: Bool? = nil,
@@ -56,7 +56,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetSelfHostedRunnersPermissionsOrganization(
+    static func actionsGetSelfHostedRunnersPermissionsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -81,8 +81,8 @@ struct ActionsSetAllowedActionsOrganizationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.githubOwnedAllowed, forKey: SdkCodingKey("github_owned_allowed"))
-        try keyedContainer.encodeIfPresent(self.verifiedAllowed, forKey: SdkCodingKey("verified_allowed"))
-        try keyedContainer.encodeIfPresent(self.patternsAllowed, forKey: SdkCodingKey("patterns_allowed"))
+        try keyedContainer.encodeIfPresent(githubOwnedAllowed, forKey: SdkCodingKey("github_owned_allowed"))
+        try keyedContainer.encodeIfPresent(verifiedAllowed, forKey: SdkCodingKey("verified_allowed"))
+        try keyedContainer.encodeIfPresent(patternsAllowed, forKey: SdkCodingKey("patterns_allowed"))
     }
 }

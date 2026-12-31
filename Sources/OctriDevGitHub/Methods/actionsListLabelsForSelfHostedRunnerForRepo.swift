@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all labels for a self-hosted runner configured in a repository. Authenticated users must have admin access
     /// to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint.
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsListLabelsForSelfHostedRunnerForRepo(
+    static func actionsListLabelsForSelfHostedRunnerForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             decoder: .json,
@@ -56,7 +56,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
     ///   - labels: The names of the custom labels to add to the runner.
-    public static func actionsAddCustomLabelsToSelfHostedRunnerForRepo(
+    static func actionsAddCustomLabelsToSelfHostedRunnerForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -77,7 +77,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             body: requestBody,
@@ -95,6 +95,6 @@ struct ActionsAddCustomLabelsToSelfHostedRunnerForRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.labels, forKey: SdkCodingKey("labels"))
+        try keyedContainer.encode(labels, forKey: SdkCodingKey("labels"))
     }
 }

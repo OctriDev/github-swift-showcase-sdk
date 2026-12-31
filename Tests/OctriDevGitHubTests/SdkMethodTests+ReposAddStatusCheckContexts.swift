@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposAddStatusCheckContexts")
         let actual = try await client.repos.addStatusCheckContexts(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    body: example.argument("body")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "branch",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("reposAddStatusCheckContexts", "403")
         await example.expectError(403) {
-        try await client.repos.addStatusCheckContexts(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    body: example.argument("body")
-                )
+            try await client.repos.addStatusCheckContexts(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                body: example.argument("body")
+            )
         }
     }
 }

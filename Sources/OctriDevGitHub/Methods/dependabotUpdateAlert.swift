@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
-    public struct DependabotUpdateAlertOptions: Codable {
+public extension DependabotMethods {
+    struct DependabotUpdateAlertOptions: Codable {
         public var owner: String
         public var repo: String
         public var alertNumber: AlertNumber
@@ -72,7 +72,7 @@ extension DependabotMethods {
     ///   - agentAssignment: Parameters for AI agent assignment. Only used when an
     ///     agent bot login is included in `assignees`. Ignored when no agent is being
     ///     assigned.
-    public static func dependabotUpdateAlert(
+    static func dependabotUpdateAlert(
         config: ClientConfig,
         options: DependabotUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
@@ -91,7 +91,7 @@ extension DependabotMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/dependabot/alerts/",
-                sdkPathParameter("alert_number", options.alertNumber)
+                sdkPathParameter("alert_number", options.alertNumber),
             ].joined(),
             config: config,
             body: requestBody,
@@ -104,7 +104,7 @@ extension DependabotMethods {
                 "404": BasicError.self,
                 "409": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationErrorSimple.self
+                "422": ValidationErrorSimple.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -144,18 +144,18 @@ struct DependabotUpdateAlertRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.dismissedReason, forKey: SdkCodingKey("dismissed_reason"))
-        try keyedContainer.encodeIfPresent(self.dismissedComment, forKey: SdkCodingKey("dismissed_comment"))
-        try keyedContainer.encodeIfPresent(self.assignees, forKey: SdkCodingKey("assignees"))
-        try keyedContainer.encodeIfPresent(self.agentAssignment, forKey: SdkCodingKey("agent_assignment"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(dismissedReason, forKey: SdkCodingKey("dismissed_reason"))
+        try keyedContainer.encodeIfPresent(dismissedComment, forKey: SdkCodingKey("dismissed_comment"))
+        try keyedContainer.encodeIfPresent(assignees, forKey: SdkCodingKey("assignees"))
+        try keyedContainer.encodeIfPresent(agentAssignment, forKey: SdkCodingKey("agent_assignment"))
     }
 
     init(options: DependabotMethods.DependabotUpdateAlertOptions) {
-        self.state = options.state
-        self.dismissedReason = options.dismissedReason
-        self.dismissedComment = options.dismissedComment
-        self.assignees = options.assignees
-        self.agentAssignment = options.agentAssignment
+        state = options.state
+        dismissedReason = options.dismissedReason
+        dismissedComment = options.dismissedComment
+        assignees = options.assignees
+        agentAssignment = options.agentAssignment
     }
 }

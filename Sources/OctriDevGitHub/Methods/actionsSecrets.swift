@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all secrets available in an organization without revealing their encrypted values. Authenticated users
     /// must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListOrgSecrets(
+    static func actionsListOrgSecrets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -33,7 +33,8 @@ extension ActionsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListOrgSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListOrgSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -45,7 +46,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetOrgPublicKey(
+    static func actionsGetOrgPublicKey(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -69,7 +70,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func actionsGetOrgSecret(
+    static func actionsGetOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -81,7 +82,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

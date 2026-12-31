@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsForceCancelWorkflowRun")
         let actual = try await client.actions.forceCancelWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runId: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("actionsForceCancelWorkflowRun", "409")
         await example.expectError(409) {
-        try await client.actions.forceCancelWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1
-                )
+            try await client.actions.forceCancelWorkflowRun(
+                owner: "octocat",
+                repo: "Hello-World",
+                runId: 1
+            )
         }
     }
 }

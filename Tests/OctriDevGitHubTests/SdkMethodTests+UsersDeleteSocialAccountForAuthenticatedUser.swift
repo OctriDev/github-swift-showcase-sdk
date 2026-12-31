@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testUsersDeleteSocialAccountForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.users.deleteSocialAccountForAuthenticatedUser(
-                    accountUrls: ["https://facebook.com/GitHub", "https://www.youtube.com/@GitHub"]
-                )
+            accountUrls: ["https://facebook.com/GitHub", "https://www.youtube.com/@GitHub"]
+        )
     }
 
     func testUsersDeleteSocialAccountForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersDeleteSocialAccountForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.deleteSocialAccountForAuthenticatedUser(
-                    accountUrls: ["https://facebook.com/GitHub", "https://www.youtube.com/@GitHub"]
-                )
+            try await client.users.deleteSocialAccountForAuthenticatedUser(
+                accountUrls: ["https://facebook.com/GitHub", "https://www.youtube.com/@GitHub"]
+            )
         }
     }
 }

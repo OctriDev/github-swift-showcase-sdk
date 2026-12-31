@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Removes the specified team's push access to a protected branch, including access for child teams. Provide team
     /// slugs in `teams` to identify the teams whose access you want to remove.
     ///
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///   - branch: The name of the branch. Cannot contain wildcard characters. To use
     ///     wildcard characters in branch names, use [the GraphQL
     ///     API](https://docs.github.com/graphql).
-    public static func reposRemoveTeamAccessRestrictions(
+    static func reposRemoveTeamAccessRestrictions(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,10 +41,10 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/branches/",
                 sdkPathParameter("branch", branch),
-                "/protection/restrictions/teams"
+                "/protection/restrictions/teams",
             ].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "reposRemoveTeamAccessRestrictions",
             options: requestOptions,

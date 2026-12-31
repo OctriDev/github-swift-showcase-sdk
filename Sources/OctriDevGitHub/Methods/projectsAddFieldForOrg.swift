@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Creates a field in an organization-owned project. Supply a request body matching a supported field
     /// configuration, such as an issue field reference or a named field with its data type. A single-select field
     /// configuration includes its available options.
@@ -17,7 +17,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - projectNumber: The project's number.
     ///   - org: The organization name. The name is not case sensitive.
-    public static func projectsAddFieldForOrg(
+    static func projectsAddFieldForOrg(
         config: ClientConfig,
         projectNumber: Int,
         org: String,
@@ -31,10 +31,10 @@ extension ProjectsMethods {
                 sdkPathParameter("org", org),
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
-                "/fields"
+                "/fields",
             ].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "projectsAddFieldForOrg",
             options: requestOptions,
@@ -49,7 +49,7 @@ extension ProjectsMethods {
     ///   - projectNumber: The project's number.
     ///   - fieldId: The unique identifier of the field.
     ///   - org: The organization name. The name is not case sensitive.
-    public static func projectsGetFieldForOrg(
+    static func projectsGetFieldForOrg(
         config: ClientConfig,
         projectNumber: Int,
         fieldId: Int,
@@ -64,7 +64,7 @@ extension ProjectsMethods {
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
                 "/fields/",
-                sdkPathParameter("field_id", fieldId)
+                sdkPathParameter("field_id", fieldId),
             ].joined(),
             config: config,
             decoder: .json,

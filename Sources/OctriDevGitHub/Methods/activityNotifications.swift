@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// List all notifications for the current user, sorted by most recently updated.
     ///
     /// - Parameters:
@@ -24,7 +24,7 @@ extension ActivityMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 50). For more information,
     ///     see "Using pagination in the REST API."
-    public static func activityListNotificationsForAuthenticatedUser(
+    static func activityListNotificationsForAuthenticatedUser(
         config: ClientConfig,
         all: Bool? = nil,
         participating: Bool? = nil,
@@ -34,11 +34,11 @@ extension ActivityMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ThreadModel] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
-        if let before = before {
+        if let before {
             try sdkValidateDateTime("before", before)
         }
 
@@ -57,7 +57,8 @@ extension ActivityMethods {
             decoder: .json,
             operationId: "activityListNotificationsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

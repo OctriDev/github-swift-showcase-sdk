@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
-    public struct CodespacesCreateWithPrForAuthenticatedUserOptions: Codable {
+public extension CodespacesMethods {
+    struct CodespacesCreateWithPrForAuthenticatedUserOptions: Codable {
         public var owner: String
         public var repo: String
         public var pullNumber: Int
@@ -79,7 +79,7 @@ extension CodespacesMethods {
     ///   - retentionPeriodMinutes: Duration in minutes after codespace has gone idle
     ///     in which it will be deleted. Must be integer minutes between 0 and 43200 (30
     ///     days).
-    public static func codespacesCreateWithPrForAuthenticatedUser(
+    static func codespacesCreateWithPrForAuthenticatedUser(
         config: ClientConfig,
         options: CodespacesCreateWithPrForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,7 @@ extension CodespacesMethods {
                 sdkPathParameter("repo", options.repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", options.pullNumber),
-                "/codespaces"
+                "/codespaces",
             ].joined(),
             config: config,
             body: requestBody,
@@ -106,7 +106,7 @@ extension CodespacesMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -140,34 +140,34 @@ struct CodespacesCreateWithPrForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.location, forKey: SdkCodingKey("location"))
-        try keyedContainer.encodeIfPresent(self.geo, forKey: SdkCodingKey("geo"))
-        try keyedContainer.encodeIfPresent(self.clientIp, forKey: SdkCodingKey("client_ip"))
-        try keyedContainer.encodeIfPresent(self.machine, forKey: SdkCodingKey("machine"))
-        try keyedContainer.encodeIfPresent(self.devcontainerPath, forKey: SdkCodingKey("devcontainer_path"))
+        try keyedContainer.encodeIfPresent(location, forKey: SdkCodingKey("location"))
+        try keyedContainer.encodeIfPresent(geo, forKey: SdkCodingKey("geo"))
+        try keyedContainer.encodeIfPresent(clientIp, forKey: SdkCodingKey("client_ip"))
+        try keyedContainer.encodeIfPresent(machine, forKey: SdkCodingKey("machine"))
+        try keyedContainer.encodeIfPresent(devcontainerPath, forKey: SdkCodingKey("devcontainer_path"))
         try keyedContainer.encodeIfPresent(
-            self.multiRepoPermissionsOptOut,
+            multiRepoPermissionsOptOut,
             forKey: SdkCodingKey("multi_repo_permissions_opt_out")
         )
-        try keyedContainer.encodeIfPresent(self.workingDirectory, forKey: SdkCodingKey("working_directory"))
-        try keyedContainer.encodeIfPresent(self.idleTimeoutMinutes, forKey: SdkCodingKey("idle_timeout_minutes"))
-        try keyedContainer.encodeIfPresent(self.displayName, forKey: SdkCodingKey("display_name"))
+        try keyedContainer.encodeIfPresent(workingDirectory, forKey: SdkCodingKey("working_directory"))
+        try keyedContainer.encodeIfPresent(idleTimeoutMinutes, forKey: SdkCodingKey("idle_timeout_minutes"))
+        try keyedContainer.encodeIfPresent(displayName, forKey: SdkCodingKey("display_name"))
         try keyedContainer.encodeIfPresent(
-            self.retentionPeriodMinutes,
+            retentionPeriodMinutes,
             forKey: SdkCodingKey("retention_period_minutes")
         )
     }
 
     init(options: CodespacesMethods.CodespacesCreateWithPrForAuthenticatedUserOptions) {
-        self.location = options.location
-        self.geo = options.geo
-        self.clientIp = options.clientIp
-        self.machine = options.machine
-        self.devcontainerPath = options.devcontainerPath
-        self.multiRepoPermissionsOptOut = options.multiRepoPermissionsOptOut
-        self.workingDirectory = options.workingDirectory
-        self.idleTimeoutMinutes = options.idleTimeoutMinutes
-        self.displayName = options.displayName
-        self.retentionPeriodMinutes = options.retentionPeriodMinutes
+        location = options.location
+        geo = options.geo
+        clientIp = options.clientIp
+        machine = options.machine
+        devcontainerPath = options.devcontainerPath
+        multiRepoPermissionsOptOut = options.multiRepoPermissionsOptOut
+        workingDirectory = options.workingDirectory
+        idleTimeoutMinutes = options.idleTimeoutMinutes
+        displayName = options.displayName
+        retentionPeriodMinutes = options.retentionPeriodMinutes
     }
 }

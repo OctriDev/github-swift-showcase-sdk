@@ -7,16 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint. Fine-grained access tokens require the "Metadata" repository permission
-/// (read).
-    public func listIssueTypes(
+public extension ReposNamespace {
+    /// Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `repo` scope to use this endpoint. Fine-grained access tokens require the "Metadata" repository
+    /// permission
+    /// (read).
+    func listIssueTypes(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueType?] {
-        return try await ReposMethods.reposListIssueTypes(
+        try await ReposMethods.reposListIssueTypes(
             config: config,
             owner: owner,
             repo: repo,

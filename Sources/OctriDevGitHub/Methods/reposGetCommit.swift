@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns the contents of a single commit reference. You must have `read` access for the repository to use this
     /// endpoint. > [!NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is
     /// requested, the response will include pagination link headers for the remaining files, up to a limit of 3000
@@ -20,7 +20,8 @@ extension ReposMethods {
     /// endpoint to check if a remote reference's SHA-1 hash is the same as your local reference's SHA-1 hash by
     /// providing the local SHA-1 reference as the ETag. **Signature verification object** The response will include a
     /// `verification` object that describes the result of verifying the commit's signature. The following fields are
-    /// included in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` |
+    /// included in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified`
+    /// |
     /// `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. | | `reason` |
     /// `string` | The reason for verified value. Possible values and their meanings are enumerated in table below. | |
     /// `signature` | `string` | The signature that was extracted from the commit. | | `payload` | `string` | The value
@@ -41,7 +42,7 @@ extension ReposMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func reposGetCommit(
+    static func reposGetCommit(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -58,7 +59,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/commits/",
-                sdkPathParameter("ref", ref)
+                sdkPathParameter("ref", ref),
             ].joined(),
             config: config,
             query: [
@@ -74,8 +75,9 @@ extension ReposMethods {
                 "422": ValidationError.self,
                 "429": BasicError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

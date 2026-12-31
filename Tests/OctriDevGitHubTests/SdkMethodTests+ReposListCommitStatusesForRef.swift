@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListCommitStatusesForRef")
         let actual = try await client.repos.listCommitStatusesForRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "ref",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "ref",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 301)
         let example = try MethodExample("reposListCommitStatusesForRef", "301")
         await example.expectError(301) {
-        try await client.repos.listCommitStatusesForRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "ref",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.repos.listCommitStatusesForRef(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "ref",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

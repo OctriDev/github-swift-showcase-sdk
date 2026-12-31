@@ -9,31 +9,31 @@ extension SdkMethodTests {
     func testAgentsAddSelectedRepoToOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.agents.addSelectedRepoToOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    repositoryId: 1
-                )
+            org: "org",
+            secretName: "Example Name",
+            repositoryId: 1
+        )
     }
 
     func testAgentsAddSelectedRepoToOrgVariable() async throws {
         let client = try mockClient()
         _ = try await client.agents.addSelectedRepoToOrgVariable(
-                    org: "org",
-                    name: "Example Name",
-                    repositoryId: 1
-                )
+            org: "org",
+            name: "Example Name",
+            repositoryId: 1
+        )
     }
 
     func testAgentsCreateOrgVariable() async throws {
         let client = try mockClient()
         let example = try MethodExample("agentsCreateOrgVariable")
         let actual = try await client.agents.createOrgVariable(
-                    org: "org",
-                    name: "USERNAME",
-                    value: "octocat",
-                    visibility: example.argument("visibility"),
-                    selectedRepositoryIds: [1296269, 1296280]
-                )
+            org: "org",
+            name: "USERNAME",
+            value: "octocat",
+            visibility: example.argument("visibility"),
+            selectedRepositoryIds: [1_296_269, 1_296_280]
+        )
         try example.expect(actual)
     }
 
@@ -41,13 +41,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsCreateOrUpdateOrgSecret")
         let actual = try await client.agents.createOrUpdateOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    encryptedValue: "c2VjcmV0",
-                    keyId: "012345678912345678",
-                    visibility: example.argument("visibility"),
-                    selectedRepositoryIds: [1296269, 1296280]
-                )
+            org: "org",
+            secretName: "Example Name",
+            encryptedValue: "c2VjcmV0",
+            keyId: "012345678912345678",
+            visibility: example.argument("visibility"),
+            selectedRepositoryIds: [1_296_269, 1_296_280]
+        )
         try example.expect(actual)
     }
 
@@ -55,12 +55,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsCreateOrUpdateRepoSecret")
         let actual = try await client.agents.createOrUpdateRepoSecret(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    secretName: "Example Name",
-                    encryptedValue: "c2VjcmV0",
-                    keyId: "012345678912345678"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            secretName: "Example Name",
+            encryptedValue: "c2VjcmV0",
+            keyId: "012345678912345678"
+        )
         try example.expect(actual)
     }
 
@@ -68,54 +68,54 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsCreateRepoVariable")
         let actual = try await client.agents.createRepoVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "USERNAME",
-                    value: "octocat"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "USERNAME",
+            value: "octocat"
+        )
         try example.expect(actual)
     }
 
     func testAgentsDeleteOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.agents.deleteOrgSecret(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            org: "org",
+            secretName: "Example Name"
+        )
     }
 
     func testAgentsDeleteOrgVariable() async throws {
         let client = try mockClient()
         _ = try await client.agents.deleteOrgVariable(
-                    org: "org",
-                    name: "Example Name"
-                )
+            org: "org",
+            name: "Example Name"
+        )
     }
 
     func testAgentsDeleteRepoSecret() async throws {
         let client = try mockClient()
         _ = try await client.agents.deleteRepoSecret(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    secretName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            secretName: "Example Name"
+        )
     }
 
     func testAgentsDeleteRepoVariable() async throws {
         let client = try mockClient()
         _ = try await client.agents.deleteRepoVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name"
+        )
     }
 
     func testAgentsGetOrgPublicKey() async throws {
         let client = try mockClient()
         let example = try MethodExample("agentsGetOrgPublicKey")
         let actual = try await client.agents.getOrgPublicKey(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -123,9 +123,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsGetOrgSecret")
         let actual = try await client.agents.getOrgSecret(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            org: "org",
+            secretName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -133,9 +133,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsGetOrgVariable")
         let actual = try await client.agents.getOrgVariable(
-                    org: "org",
-                    name: "Example Name"
-                )
+            org: "org",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -143,9 +143,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsGetRepoPublicKey")
         let actual = try await client.agents.getRepoPublicKey(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -153,10 +153,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsGetRepoSecret")
         let actual = try await client.agents.getRepoSecret(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    secretName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            secretName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -164,10 +164,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsGetRepoVariable")
         let actual = try await client.agents.getRepoVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -175,10 +175,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsListOrgSecrets")
         let actual = try await client.agents.listOrgSecrets(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -186,10 +186,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsListOrgVariables")
         let actual = try await client.agents.listOrgVariables(
-                    org: "org",
-                    perPage: 10,
-                    page: 1
-                )
+            org: "org",
+            perPage: 10,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -197,11 +197,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsListRepoOrganizationSecrets")
         let actual = try await client.agents.listRepoOrganizationSecrets(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -209,11 +209,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsListRepoOrganizationVariables")
         let actual = try await client.agents.listRepoOrganizationVariables(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 10,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 10,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -221,11 +221,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsListRepoSecrets")
         let actual = try await client.agents.listRepoSecrets(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -233,11 +233,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsListRepoVariables")
         let actual = try await client.agents.listRepoVariables(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 10,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 10,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -245,11 +245,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsListSelectedReposForOrgSecret")
         let actual = try await client.agents.listSelectedReposForOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    page: 1,
-                    perPage: 30
-                )
+            org: "org",
+            secretName: "Example Name",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -257,71 +257,71 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentsListSelectedReposForOrgVariable")
         let actual = try await client.agents.listSelectedReposForOrgVariable(
-                    org: "org",
-                    name: "Example Name",
-                    page: 1,
-                    perPage: 30
-                )
+            org: "org",
+            name: "Example Name",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
     func testAgentsRemoveSelectedRepoFromOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.agents.removeSelectedRepoFromOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    repositoryId: 1
-                )
+            org: "org",
+            secretName: "Example Name",
+            repositoryId: 1
+        )
     }
 
     func testAgentsRemoveSelectedRepoFromOrgVariable() async throws {
         let client = try mockClient()
         _ = try await client.agents.removeSelectedRepoFromOrgVariable(
-                    org: "org",
-                    name: "Example Name",
-                    repositoryId: 1
-                )
+            org: "org",
+            name: "Example Name",
+            repositoryId: 1
+        )
     }
 
     func testAgentsSetSelectedReposForOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.agents.setSelectedReposForOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    selectedRepositoryIds: [64780797]
-                )
+            org: "org",
+            secretName: "Example Name",
+            selectedRepositoryIds: [64_780_797]
+        )
     }
 
     func testAgentsSetSelectedReposForOrgVariable() async throws {
         let client = try mockClient()
         _ = try await client.agents.setSelectedReposForOrgVariable(
-                    org: "org",
-                    name: "Example Name",
-                    selectedRepositoryIds: [64780797]
-                )
+            org: "org",
+            name: "Example Name",
+            selectedRepositoryIds: [64_780_797]
+        )
     }
 
     func testAgentsUpdateOrgVariable() async throws {
         let client = try mockClient()
         let example = try MethodExample("agentsUpdateOrgVariable")
         _ = try await client.agents.updateOrgVariable(
-                    org: "org",
-                    name: "Example Name",
-                    name2: "USERNAME",
-                    value: "octocat",
-                    visibility: example.argument("visibility"),
-                    selectedRepositoryIds: [1296269, 1296280]
-                )
+            org: "org",
+            name: "Example Name",
+            name2: "USERNAME",
+            value: "octocat",
+            visibility: example.argument("visibility"),
+            selectedRepositoryIds: [1_296_269, 1_296_280]
+        )
     }
 
     func testAgentsUpdateRepoVariable() async throws {
         let client = try mockClient()
         _ = try await client.agents.updateRepoVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name",
-                    name2: "USERNAME",
-                    value: "octocat"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name",
+            name2: "USERNAME",
+            value: "octocat"
+        )
     }
 }

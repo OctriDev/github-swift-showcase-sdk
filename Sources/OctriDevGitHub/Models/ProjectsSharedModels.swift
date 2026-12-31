@@ -12,14 +12,11 @@ public indirect enum ProjectsV2ItemSimpleContent {
 }
 
 extension ProjectsV2ItemSimpleContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -55,9 +52,15 @@ extension ProjectsV2ItemSimpleContent {
 
 extension ProjectsV2ItemSimpleContent {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(Issue.self) { return .issue(value) }
-        if let value = try? container.decode(PullRequestSimple.self) { return .pullRequestSimple(value) }
-        if let value = try? container.decode(ProjectsV2DraftIssue.self) { return .projectsV2DraftIssue(value) }
+        if let value = try? container.decode(Issue.self) {
+            return .issue(value)
+        }
+        if let value = try? container.decode(PullRequestSimple.self) {
+            return .pullRequestSimple(value)
+        }
+        if let value = try? container.decode(ProjectsV2DraftIssue.self) {
+            return .projectsV2DraftIssue(value)
+        }
         return nil
     }
 }
@@ -80,11 +83,11 @@ public struct ProjectsV2SingleSelectOptionsName: Codable {
     }
 }
 
-extension ProjectsV2SingleSelectOptionsName {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2SingleSelectOptionsName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.raw = try container.sdkDecodeRequired(.raw)
-        self.html = try container.sdkDecodeRequired(.html)
+        raw = try container.sdkDecodeRequired(.raw)
+        html = try container.sdkDecodeRequired(.html)
     }
 }
 
@@ -111,17 +114,17 @@ public struct ProjectsV2FieldIterationConfiguration: Codable {
         self.startDate = startDate
         self.duration = duration
         self.iterations = iterations
-            try sdkValidateDate("start_date", self.startDate)
+        try sdkValidateDate("start_date", self.startDate)
     }
 }
 
-extension ProjectsV2FieldIterationConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2FieldIterationConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startDate = try container.sdkDecodeRequired(.startDate)
-        self.duration = try container.sdkDecodeRequired(.duration)
-        self.iterations = try container.sdkDecodeIfPresent(.iterations)
-            try sdkValidateDate("start_date", self.startDate)
+        startDate = try container.sdkDecodeRequired(.startDate)
+        duration = try container.sdkDecodeRequired(.duration)
+        iterations = try container.sdkDecodeIfPresent(.iterations)
+        try sdkValidateDate("start_date", startDate)
     }
 }
 
@@ -188,8 +191,8 @@ public struct ProjectsV2StatusUpdate: Codable {
         self.startDate = startDate
         self.targetDate = targetDate
         self.body = body
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.startDate {
             try sdkValidateDate("start_date", value)
         }
@@ -199,25 +202,25 @@ public struct ProjectsV2StatusUpdate: Codable {
     }
 }
 
-extension ProjectsV2StatusUpdate {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2StatusUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.projectNodeId = try container.sdkDecodeIfPresent(.projectNodeId)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.startDate = try container.sdkDecodeIfPresent(.startDate)
-        self.targetDate = try container.sdkDecodeIfPresent(.targetDate)
-        self.body = try container.sdkDecodeIfPresent(.body)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.startDate {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        projectNodeId = try container.sdkDecodeIfPresent(.projectNodeId)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        status = try container.sdkDecodeIfPresent(.status)
+        startDate = try container.sdkDecodeIfPresent(.startDate)
+        targetDate = try container.sdkDecodeIfPresent(.targetDate)
+        body = try container.sdkDecodeIfPresent(.body)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = startDate {
             try sdkValidateDate("start_date", value)
         }
-        if let value = self.targetDate {
+        if let value = targetDate {
             try sdkValidateDate("target_date", value)
         }
     }
@@ -245,12 +248,12 @@ public struct ProjectsV2FieldSingleSelectOption: Codable {
     }
 }
 
-extension ProjectsV2FieldSingleSelectOption {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2FieldSingleSelectOption {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeIfPresent(.name)
+        color = try container.sdkDecodeIfPresent(.color)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -260,7 +263,6 @@ public indirect enum ProjectsV2ViewSortByItemItem {
 }
 
 extension ProjectsV2ViewSortByItemItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -326,13 +328,13 @@ public struct ProjectsV2SingleSelectOption: Codable {
     }
 }
 
-extension ProjectsV2SingleSelectOption {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2SingleSelectOption {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeIfPresent(.color)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -354,11 +356,11 @@ public struct ProjectsV2SingleSelectOptionsDescription: Codable {
     }
 }
 
-extension ProjectsV2SingleSelectOptionsDescription {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2SingleSelectOptionsDescription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.raw = try container.sdkDecodeRequired(.raw)
-        self.html = try container.sdkDecodeRequired(.html)
+        raw = try container.sdkDecodeRequired(.raw)
+        html = try container.sdkDecodeRequired(.html)
     }
 }
 
@@ -424,8 +426,8 @@ public struct ProjectsV2ItemSimple: Codable, SdkResource {
         self.creator = creator
         self.projectUrl = projectUrl
         self.itemUrl = itemUrl
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
@@ -438,28 +440,28 @@ public struct ProjectsV2ItemSimple: Codable, SdkResource {
     }
 }
 
-extension ProjectsV2ItemSimple {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2ItemSimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.contentType = try container.sdkDecodeRequired(.contentType)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.projectUrl = try container.sdkDecodeIfPresent(.projectUrl)
-        self.itemUrl = try container.sdkDecodeIfPresent(.itemUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.archivedAt {
+        id = try container.sdkDecodeRequired(.id)
+        contentType = try container.sdkDecodeRequired(.contentType)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        content = try container.sdkDecodeIfPresent(.content)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        projectUrl = try container.sdkDecodeIfPresent(.projectUrl)
+        itemUrl = try container.sdkDecodeIfPresent(.itemUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-        if let value = self.projectUrl {
+        if let value = projectUrl {
             try sdkValidateUri("project_url", value)
         }
-        if let value = self.itemUrl {
+        if let value = itemUrl {
             try sdkValidateUri("item_url", value)
         }
     }
@@ -534,7 +536,7 @@ public struct ProjectsV2: Codable, SdkResource {
         creator: SimpleUser,
         title: String,
         description: String?,
-        `public`: Bool,
+        public: Bool,
         closedAt: Date?,
         createdAt: Date,
         updatedAt: Date,
@@ -552,7 +554,7 @@ public struct ProjectsV2: Codable, SdkResource {
         self.creator = creator
         self.title = title
         self.description = description
-        self.`public` = `public`
+        self.public = `public`
         self.closedAt = closedAt
         self.createdAt = createdAt
         self.updatedAt = updatedAt
@@ -566,40 +568,40 @@ public struct ProjectsV2: Codable, SdkResource {
         if let value = self.closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
     }
 }
 
-extension ProjectsV2 {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.creator = try container.sdkDecodeRequired(.creator)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.`public` = try container.sdkDecodeRequired(.`public`)
-        self.closedAt = try container.sdkDecodeIfPresent(.closedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.deletedBy = try container.sdkDecodeIfPresent(.deletedBy)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.latestStatusUpdate = try container.sdkDecodeIfPresent(.latestStatusUpdate)
-        self.isTemplate = try container.sdkDecodeIfPresent(.isTemplate)
-        if let value = self.closedAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        owner = try container.sdkDecodeRequired(.owner)
+        creator = try container.sdkDecodeRequired(.creator)
+        title = try container.sdkDecodeRequired(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        self.public = try container.sdkDecodeRequired(.public)
+        closedAt = try container.sdkDecodeIfPresent(.closedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        number = try container.sdkDecodeRequired(.number)
+        shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        deletedBy = try container.sdkDecodeIfPresent(.deletedBy)
+        state = try container.sdkDecodeIfPresent(.state)
+        latestStatusUpdate = try container.sdkDecodeIfPresent(.latestStatusUpdate)
+        isTemplate = try container.sdkDecodeIfPresent(.isTemplate)
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.deletedAt {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
     }

@@ -7,30 +7,30 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-/// Gets the immutable releases policy for repositories in an organization. OAuth tokens and personal access tokens
-/// (classic) need the `admin:org` scope to use this endpoint.
-    public func getImmutableReleasesSettings(
+public extension OrgsNamespace {
+    /// Gets the immutable releases policy for repositories in an organization. OAuth tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
+    func getImmutableReleasesSettings(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImmutableReleasesOrganizationSettings {
-        return try await OrgsMethods.orgsGetImmutableReleasesSettings(
+        try await OrgsMethods.orgsGetImmutableReleasesSettings(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Sets the immutable releases policy for repositories in an organization. OAuth tokens and personal access tokens
-/// (classic) need the `admin:org` scope to use this endpoint.
+    /// Sets the immutable releases policy for repositories in an organization. OAuth tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setImmutableReleasesSettings(
+    func setImmutableReleasesSettings(
         org: String,
         enforcedRepositories: OrgsSetImmutableReleasesSettingsRequestBodyEnforcedRepositories,
         selectedRepositoryIds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsSetImmutableReleasesSettings(
+        try await OrgsMethods.orgsSetImmutableReleasesSettings(
             config: config,
             org: org,
             enforcedRepositories: enforcedRepositories,
@@ -39,15 +39,16 @@ extension OrgsNamespace {
         )
     }
 
-/// List all of the repositories that have been selected for immutable releases enforcement in an organization. OAuth
-/// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func getImmutableReleasesSettingsRepositories(
+    /// List all of the repositories that have been selected for immutable releases enforcement in an organization.
+    /// OAuth
+    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    func getImmutableReleasesSettingsRepositories(
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsGetImmutableReleasesSettingsRepositoriesResponse {
-        return try await OrgsMethods.orgsGetImmutableReleasesSettingsRepositories(
+        try await OrgsMethods.orgsGetImmutableReleasesSettingsRepositories(
             config: config,
             org: org,
             page: page,
@@ -56,16 +57,18 @@ extension OrgsNamespace {
         )
     }
 
-/// Replaces all repositories that have been selected for immutable releases enforcement in an organization. To use this
-/// endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to `selected`.
-/// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Replaces all repositories that have been selected for immutable releases enforcement in an organization. To use
+    /// this
+    /// endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to
+    /// `selected`.
+    /// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setImmutableReleasesSettingsRepositories(
+    func setImmutableReleasesSettingsRepositories(
         org: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsSetImmutableReleasesSettingsRepositories(
+        try await OrgsMethods.orgsSetImmutableReleasesSettingsRepositories(
             config: config,
             org: org,
             selectedRepositoryIds: selectedRepositoryIds,
@@ -73,16 +76,18 @@ extension OrgsNamespace {
         )
     }
 
-/// Adds a repository to the list of selected repositories that are enforced for immutable releases in an organization.
-/// To use this endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to
-/// `selected`. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Adds a repository to the list of selected repositories that are enforced for immutable releases in an
+    /// organization.
+    /// To use this endpoint, the organization immutable releases policy for `enforced_repositories` must be configured
+    /// to
+    /// `selected`. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func enableSelectedRepositoryImmutableReleasesOrganization(
+    func enableSelectedRepositoryImmutableReleasesOrganization(
         org: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsEnableSelectedRepositoryImmutableReleasesOrganization(
+        try await OrgsMethods.orgsEnableSelectedRepositoryImmutableReleasesOrganization(
             config: config,
             org: org,
             repositoryId: repositoryId,
@@ -90,17 +95,19 @@ extension OrgsNamespace {
         )
     }
 
-/// Removes a repository from the list of selected repositories that are enforced for immutable releases in an
-/// organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must be
-/// configured to `selected`. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this
-/// endpoint.
+    /// Removes a repository from the list of selected repositories that are enforced for immutable releases in an
+    /// organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must
+    /// be
+    /// configured to `selected`. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use
+    /// this
+    /// endpoint.
     @discardableResult
-    public func disableSelectedRepositoryImmutableReleasesOrganization(
+    func disableSelectedRepositoryImmutableReleasesOrganization(
         org: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsDisableSelectedRepositoryImmutableReleasesOrganization(
+        try await OrgsMethods.orgsDisableSelectedRepositoryImmutableReleasesOrganization(
             config: config,
             org: org,
             repositoryId: repositoryId,

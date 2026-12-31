@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Gets all external custom properties defined for the authenticated GitHub App installation on an organization. To
     /// use this endpoint, the authenticated GitHub App must have the `organization_external_properties_for_repos:read`
     /// permission.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsExternalPropertiesForReposGetOrganizationDefinitions(
+    static func orgsExternalPropertiesForReposGetOrganizationDefinitions(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -44,7 +44,7 @@ extension OrgsMethods {
     ///     property values will be applied to.
     ///   - properties: List of external custom property names and associated values
     ///     to apply to the repositories.
-    public static func orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
+    static func orgsExternalPropertiesForReposCreateOrUpdateOrganizationValues(
         config: ClientConfig,
         org: String,
         repositoryNames: [String],
@@ -78,7 +78,7 @@ struct OrgsExternalPropertiesForReposCreateOrUpdateOrganizationValuesRequestBody
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.repositoryNames, forKey: SdkCodingKey("repository_names"))
-        try keyedContainer.encode(self.properties, forKey: SdkCodingKey("properties"))
+        try keyedContainer.encode(repositoryNames, forKey: SdkCodingKey("repository_names"))
+        try keyedContainer.encode(properties, forKey: SdkCodingKey("properties"))
     }
 }

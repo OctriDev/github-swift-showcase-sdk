@@ -45,18 +45,18 @@ public struct OrganizationCreateIssueFieldOptionsItem: Codable {
     }
 }
 
-extension OrganizationCreateIssueFieldOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationCreateIssueFieldOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.priority = try container.sdkDecodeRequired(.priority)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeRequired(.color)
+        priority = try container.sdkDecodeRequired(.priority)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
-extension OrganizationCreateIssueFieldOptionsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension OrganizationCreateIssueFieldOptionsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(color, forKey: .color)
@@ -114,19 +114,19 @@ public struct OrganizationCreateIssueField: Codable {
     }
 }
 
-extension OrganizationCreateIssueField {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationCreateIssueField {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-        self.options = try container.sdkDecodeIfPresent(.options)
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        options = try container.sdkDecodeIfPresent(.options)
     }
 }
 
-extension OrganizationCreateIssueField {
-    public func encode(to encoder: Encoder) throws {
+public extension OrganizationCreateIssueField {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(dataType, forKey: .dataType)

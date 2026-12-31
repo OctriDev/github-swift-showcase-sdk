@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("credentialsRevoke")
         let actual = try await client.credentials.revoke(
-                    credentials: example.argument("credentials")
-                )
+            credentials: example.argument("credentials")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("credentialsRevoke", "422")
         await example.expectError(422) {
-        try await client.credentials.revoke(
-                    credentials: example.argument("credentials")
-                )
+            try await client.credentials.revoke(
+                credentials: example.argument("credentials")
+            )
         }
     }
 }

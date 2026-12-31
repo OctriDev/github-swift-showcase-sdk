@@ -9,7 +9,7 @@ import Foundation
 
 public enum ReactionsMethods {}
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// List the reactions to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
     ///
     /// - Parameters:
@@ -25,7 +25,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForCommitComment(
+    static func reactionsListForCommitComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension ReactionsMethods {
                 sdkPathParameter("repo", repo),
                 "/comments/",
                 sdkPathParameter("comment_id", commentId),
-                "/reactions"
+                "/reactions",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension ReactionsMethods {
             decoder: .json,
             operationId: "reactionsListForCommitComment",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

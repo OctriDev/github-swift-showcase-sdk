@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves a deployment from a repository by its deployment ID. Use this operation to inspect the deployment's
     /// ref, environment, task, and current record details.
     ///
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - deploymentId: deployment_id parameter
-    public static func reposGetDeployment(
+    static func reposGetDeployment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/deployments/",
-                sdkPathParameter("deployment_id", deploymentId)
+                sdkPathParameter("deployment_id", deploymentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -57,7 +57,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - deploymentId: deployment_id parameter
-    public static func reposDeleteDeployment(
+    static func reposDeleteDeployment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -72,7 +72,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/deployments/",
-                sdkPathParameter("deployment_id", deploymentId)
+                sdkPathParameter("deployment_id", deploymentId),
             ].joined(),
             config: config,
             decoder: .empty,

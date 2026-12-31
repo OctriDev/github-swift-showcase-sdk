@@ -9,7 +9,7 @@ import Foundation
 
 public enum ProjectsMethods {}
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// List all projects owned by a specific organization accessible by the authenticated user.
     ///
     /// - Parameters:
@@ -23,7 +23,7 @@ extension ProjectsMethods {
     ///     pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func projectsListForOrg(
+    static func projectsListForOrg(
         config: ClientConfig,
         org: String,
         q: String? = nil,
@@ -45,7 +45,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projectsListForOrg",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

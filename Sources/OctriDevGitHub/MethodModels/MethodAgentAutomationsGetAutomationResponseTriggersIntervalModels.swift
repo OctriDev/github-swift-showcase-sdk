@@ -43,7 +43,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersInterval: Codable {
         self.dayOfWeek = dayOfWeek
         self.minuteUtc = minuteUtc
         self.writeScope = writeScope
-            try validateItems("cadence", self.cadence, min: 1, max: nil)
+        try validateItems("cadence", self.cadence, min: 1, max: nil)
         if let value = self.hourUtc {
             try validateRange(
                 "hour_utc",
@@ -69,16 +69,16 @@ public struct AgentAutomationsGetAutomationResponseTriggersInterval: Codable {
     }
 }
 
-extension AgentAutomationsGetAutomationResponseTriggersInterval {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsGetAutomationResponseTriggersInterval {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cadence = try container.sdkDecodeRequired(.cadence)
-        self.hourUtc = try container.sdkDecodeIfPresent(.hourUtc)
-        self.dayOfWeek = try container.sdkDecodeIfPresent(.dayOfWeek)
-        self.minuteUtc = try container.sdkDecodeIfPresent(.minuteUtc)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-            try validateItems("cadence", self.cadence, min: 1, max: nil)
-        if let value = self.hourUtc {
+        cadence = try container.sdkDecodeRequired(.cadence)
+        hourUtc = try container.sdkDecodeIfPresent(.hourUtc)
+        dayOfWeek = try container.sdkDecodeIfPresent(.dayOfWeek)
+        minuteUtc = try container.sdkDecodeIfPresent(.minuteUtc)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        try validateItems("cadence", cadence, min: 1, max: nil)
+        if let value = hourUtc {
             try validateRange(
                 "hour_utc",
                 Double(value),
@@ -89,7 +89,7 @@ extension AgentAutomationsGetAutomationResponseTriggersInterval {
                 multipleOf: nil
             )
         }
-        if let value = self.dayOfWeek {
+        if let value = dayOfWeek {
             try validateRange(
                 "day_of_week",
                 Double(value),
@@ -138,12 +138,12 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
     }
@@ -192,16 +192,16 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReady
     }
 }
 
-extension AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReview {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.paths = try container.sdkDecodeIfPresent(.paths)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        paths = try container.sdkDecodeIfPresent(.paths)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.paths {
+        if let value = paths {
             try validateItems("paths", value, min: 1, max: nil)
         }
     }
@@ -250,16 +250,16 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSy
     }
 }
 
-extension AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.paths = try container.sdkDecodeIfPresent(.paths)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        paths = try container.sdkDecodeIfPresent(.paths)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.paths {
+        if let value = paths {
             try validateItems("paths", value, min: 1, max: nil)
         }
     }
@@ -316,24 +316,24 @@ public struct AgentAutomationsGetAutomationResponseTriggersWorkflowRun: Codable 
         self.conclusions = conclusions
         self.query = query
         self.writeScope = writeScope
-            try validateItems("workflows", self.workflows, min: 1, max: nil)
-            try validateItems("conclusions", self.conclusions, min: 1, max: 1)
+        try validateItems("workflows", self.workflows, min: 1, max: nil)
+        try validateItems("conclusions", self.conclusions, min: 1, max: 1)
         if let value = self.query {
             try validateLength("query", value, min: 1, max: nil)
         }
     }
 }
 
-extension AgentAutomationsGetAutomationResponseTriggersWorkflowRun {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsGetAutomationResponseTriggersWorkflowRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflows = try container.sdkDecodeRequired(.workflows)
-        self.conclusions = try container.sdkDecodeRequired(.conclusions)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-            try validateItems("workflows", self.workflows, min: 1, max: nil)
-            try validateItems("conclusions", self.conclusions, min: 1, max: 1)
-        if let value = self.query {
+        workflows = try container.sdkDecodeRequired(.workflows)
+        conclusions = try container.sdkDecodeRequired(.conclusions)
+        query = try container.sdkDecodeIfPresent(.query)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        try validateItems("workflows", workflows, min: 1, max: nil)
+        try validateItems("conclusions", conclusions, min: 1, max: 1)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
     }
@@ -383,16 +383,16 @@ public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers
     }
 }
 
-extension AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMerged {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMerged {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.paths = try container.sdkDecodeIfPresent(.paths)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        paths = try container.sdkDecodeIfPresent(.paths)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.paths {
+        if let value = paths {
             try validateItems("paths", value, min: 1, max: nil)
         }
     }
@@ -441,16 +441,16 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpe
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.paths = try container.sdkDecodeIfPresent(.paths)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        paths = try container.sdkDecodeIfPresent(.paths)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.paths {
+        if let value = paths {
             try validateItems("paths", value, min: 1, max: nil)
         }
     }
@@ -499,16 +499,16 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestRev
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.paths = try container.sdkDecodeIfPresent(.paths)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        paths = try container.sdkDecodeIfPresent(.paths)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.paths {
+        if let value = paths {
             try validateItems("paths", value, min: 1, max: nil)
         }
     }
@@ -543,16 +543,16 @@ public struct AgentAutomationsGetRepoAutomationResponseTriggersAutomationComplet
     ) throws {
         self.automationIds = automationIds
         self.writeScope = writeScope
-            try validateItems("automation_ids", self.automationIds, min: 1, max: 3)
+        try validateItems("automation_ids", self.automationIds, min: 1, max: 3)
     }
 }
 
-extension AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompleted {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.automationIds = try container.sdkDecodeRequired(.automationIds)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-            try validateItems("automation_ids", self.automationIds, min: 1, max: 3)
+        automationIds = try container.sdkDecodeRequired(.automationIds)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        try validateItems("automation_ids", automationIds, min: 1, max: 3)
     }
 }
 
@@ -585,15 +585,15 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersAutomationComp
     ) throws {
         self.automationIds = automationIds
         self.writeScope = writeScope
-            try validateItems("automation_ids", self.automationIds, min: 1, max: 3)
+        try validateItems("automation_ids", self.automationIds, min: 1, max: 3)
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.automationIds = try container.sdkDecodeRequired(.automationIds)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-            try validateItems("automation_ids", self.automationIds, min: 1, max: 3)
+        automationIds = try container.sdkDecodeRequired(.automationIds)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        try validateItems("automation_ids", automationIds, min: 1, max: 3)
     }
 }

@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListForAuthenticatedUser")
         let actual = try await client.repos.listForAuthenticatedUser(
-                    options: ReposMethods.ReposListForAuthenticatedUserOptions(
-                        visibility: example.argument("visibility"),
-                        affiliation: "owner,collaborator,organization_member",
-                        type: example.argument("visibility"),
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        perPage: 30,
-                        page: 1,
-                        since: example.argument("since"),
-                        before: example.argument("since")
-                    )
-                )
+            options: ReposMethods.ReposListForAuthenticatedUserOptions(
+                visibility: example.argument("visibility"),
+                affiliation: "owner,collaborator,organization_member",
+                type: example.argument("visibility"),
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                perPage: 30,
+                page: 1,
+                since: example.argument("since"),
+                before: example.argument("since")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reposListForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.repos.listForAuthenticatedUser(
-                    options: ReposMethods.ReposListForAuthenticatedUserOptions(
-                        visibility: example.argument("visibility"),
-                        affiliation: "owner,collaborator,organization_member",
-                        type: example.argument("visibility"),
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        perPage: 30,
-                        page: 1,
-                        since: example.argument("since"),
-                        before: example.argument("since")
-                    )
+            try await client.repos.listForAuthenticatedUser(
+                options: ReposMethods.ReposListForAuthenticatedUserOptions(
+                    visibility: example.argument("visibility"),
+                    affiliation: "owner,collaborator,organization_member",
+                    type: example.argument("visibility"),
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    perPage: 30,
+                    page: 1,
+                    since: example.argument("since"),
+                    before: example.argument("since")
                 )
+            )
         }
     }
 }

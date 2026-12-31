@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotAddCopilotSeatsForTeams")
         let actual = try await client.copilot.addCopilotSeatsForTeams(
-                    org: "org",
-                    selectedTeams: ["engteam1", "engteam2", "engteam3"]
-                )
+            org: "org",
+            selectedTeams: ["engteam1", "engteam2", "engteam3"]
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotAddCopilotSeatsForTeams", "401")
         await example.expectError(401) {
-        try await client.copilot.addCopilotSeatsForTeams(
-                    org: "org",
-                    selectedTeams: ["engteam1", "engteam2", "engteam3"]
-                )
+            try await client.copilot.addCopilotSeatsForTeams(
+                org: "org",
+                selectedTeams: ["engteam1", "engteam2", "engteam3"]
+            )
         }
     }
 
@@ -31,9 +31,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotAddCopilotSeatsForUsers")
         let actual = try await client.copilot.addCopilotSeatsForUsers(
-                    org: "org",
-                    selectedUsernames: ["cooluser1", "hacker2", "octocat"]
-                )
+            org: "org",
+            selectedUsernames: ["cooluser1", "hacker2", "octocat"]
+        )
         try example.expect(actual)
     }
 
@@ -41,10 +41,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotAddCopilotSeatsForUsers", "401")
         await example.expectError(401) {
-        try await client.copilot.addCopilotSeatsForUsers(
-                    org: "org",
-                    selectedUsernames: ["cooluser1", "hacker2", "octocat"]
-                )
+            try await client.copilot.addCopilotSeatsForUsers(
+                org: "org",
+                selectedUsernames: ["cooluser1", "hacker2", "octocat"]
+            )
         }
     }
 
@@ -52,21 +52,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotAddOrganizationsToEnterpriseCodingAgentPolicy")
         _ = try await client.copilot.addOrganizationsToEnterpriseCodingAgentPolicy(
-                    enterprise: "enterprise",
-                    organizations: ["my-org-1", "my-org-2"],
-                    customProperties: example.argument("customProperties")
-                )
+            enterprise: "enterprise",
+            organizations: ["my-org-1", "my-org-2"],
+            customProperties: example.argument("customProperties")
+        )
     }
 
     func testCopilotAddOrganizationsToEnterpriseCodingAgentPolicy400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("copilotAddOrganizationsToEnterpriseCodingAgentPolicy", "400")
         await example.expectError(400) {
-        try await client.copilot.addOrganizationsToEnterpriseCodingAgentPolicy(
-                    enterprise: "enterprise",
-                    organizations: ["my-org-1", "my-org-2"],
-                    customProperties: example.argument("customProperties")
-                )
+            try await client.copilot.addOrganizationsToEnterpriseCodingAgentPolicy(
+                enterprise: "enterprise",
+                organizations: ["my-org-1", "my-org-2"],
+                customProperties: example.argument("customProperties")
+            )
         }
     }
 
@@ -74,9 +74,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCancelCopilotSeatAssignmentForTeams")
         let actual = try await client.copilot.cancelCopilotSeatAssignmentForTeams(
-                    org: "org",
-                    selectedTeams: ["engteam1", "engteam2", "engteam3"]
-                )
+            org: "org",
+            selectedTeams: ["engteam1", "engteam2", "engteam3"]
+        )
         try example.expect(actual)
     }
 
@@ -84,10 +84,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotCancelCopilotSeatAssignmentForTeams", "401")
         await example.expectError(401) {
-        try await client.copilot.cancelCopilotSeatAssignmentForTeams(
-                    org: "org",
-                    selectedTeams: ["engteam1", "engteam2", "engteam3"]
-                )
+            try await client.copilot.cancelCopilotSeatAssignmentForTeams(
+                org: "org",
+                selectedTeams: ["engteam1", "engteam2", "engteam3"]
+            )
         }
     }
 
@@ -95,9 +95,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCancelCopilotSeatAssignmentForUsers")
         let actual = try await client.copilot.cancelCopilotSeatAssignmentForUsers(
-                    org: "org",
-                    selectedUsernames: ["cooluser1", "hacker2", "octocat"]
-                )
+            org: "org",
+            selectedUsernames: ["cooluser1", "hacker2", "octocat"]
+        )
         try example.expect(actual)
     }
 
@@ -105,10 +105,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotCancelCopilotSeatAssignmentForUsers", "401")
         await example.expectError(401) {
-        try await client.copilot.cancelCopilotSeatAssignmentForUsers(
-                    org: "org",
-                    selectedUsernames: ["cooluser1", "hacker2", "octocat"]
-                )
+            try await client.copilot.cancelCopilotSeatAssignmentForUsers(
+                org: "org",
+                selectedUsernames: ["cooluser1", "hacker2", "octocat"]
+            )
         }
     }
 
@@ -116,8 +116,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotContentExclusionForOrganization")
         let actual = try await client.copilot.copilotContentExclusionForOrganization(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -125,9 +125,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotCopilotContentExclusionForOrganization", "401")
         await example.expectError(401) {
-        try await client.copilot.copilotContentExclusionForOrganization(
-                    org: "org"
-                )
+            try await client.copilot.copilotContentExclusionForOrganization(
+                org: "org"
+            )
         }
     }
 
@@ -135,9 +135,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotEnterpriseOneDayUsageMetrics")
         let actual = try await client.copilot.copilotEnterpriseOneDayUsageMetrics(
-                    enterprise: "enterprise",
-                    day: "2025-10-13"
-                )
+            enterprise: "enterprise",
+            day: "2025-10-13"
+        )
         try example.expect(actual)
     }
 
@@ -145,10 +145,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotEnterpriseOneDayUsageMetrics", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotEnterpriseOneDayUsageMetrics(
-                    enterprise: "enterprise",
-                    day: "2025-10-13"
-                )
+            try await client.copilot.copilotEnterpriseOneDayUsageMetrics(
+                enterprise: "enterprise",
+                day: "2025-10-13"
+            )
         }
     }
 
@@ -156,9 +156,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotEnterpriseReposOneDayReport")
         let actual = try await client.copilot.copilotEnterpriseReposOneDayReport(
-                    enterprise: "enterprise",
-                    day: "2025-10-13"
-                )
+            enterprise: "enterprise",
+            day: "2025-10-13"
+        )
         try example.expect(actual)
     }
 
@@ -166,10 +166,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotEnterpriseReposOneDayReport", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotEnterpriseReposOneDayReport(
-                    enterprise: "enterprise",
-                    day: "2025-10-13"
-                )
+            try await client.copilot.copilotEnterpriseReposOneDayReport(
+                enterprise: "enterprise",
+                day: "2025-10-13"
+            )
         }
     }
 
@@ -177,8 +177,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotEnterpriseUsageMetrics")
         let actual = try await client.copilot.copilotEnterpriseUsageMetrics(
-                    enterprise: "enterprise"
-                )
+            enterprise: "enterprise"
+        )
         try example.expect(actual)
     }
 
@@ -186,9 +186,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotEnterpriseUsageMetrics", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotEnterpriseUsageMetrics(
-                    enterprise: "enterprise"
-                )
+            try await client.copilot.copilotEnterpriseUsageMetrics(
+                enterprise: "enterprise"
+            )
         }
     }
 
@@ -196,9 +196,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotEnterpriseUserTeamsOneDayReport")
         let actual = try await client.copilot.copilotEnterpriseUserTeamsOneDayReport(
-                    enterprise: "enterprise",
-                    day: "2025-10-13"
-                )
+            enterprise: "enterprise",
+            day: "2025-10-13"
+        )
         try example.expect(actual)
     }
 
@@ -206,10 +206,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotEnterpriseUserTeamsOneDayReport", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotEnterpriseUserTeamsOneDayReport(
-                    enterprise: "enterprise",
-                    day: "2025-10-13"
-                )
+            try await client.copilot.copilotEnterpriseUserTeamsOneDayReport(
+                enterprise: "enterprise",
+                day: "2025-10-13"
+            )
         }
     }
 
@@ -217,9 +217,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotOrganizationOneDayUsageMetrics")
         let actual = try await client.copilot.copilotOrganizationOneDayUsageMetrics(
-                    org: "org",
-                    day: "2025-10-13"
-                )
+            org: "org",
+            day: "2025-10-13"
+        )
         try example.expect(actual)
     }
 
@@ -227,10 +227,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotOrganizationOneDayUsageMetrics", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotOrganizationOneDayUsageMetrics(
-                    org: "org",
-                    day: "2025-10-13"
-                )
+            try await client.copilot.copilotOrganizationOneDayUsageMetrics(
+                org: "org",
+                day: "2025-10-13"
+            )
         }
     }
 
@@ -238,9 +238,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotOrganizationReposOneDayReport")
         let actual = try await client.copilot.copilotOrganizationReposOneDayReport(
-                    org: "org",
-                    day: "2025-10-13"
-                )
+            org: "org",
+            day: "2025-10-13"
+        )
         try example.expect(actual)
     }
 
@@ -248,10 +248,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotOrganizationReposOneDayReport", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotOrganizationReposOneDayReport(
-                    org: "org",
-                    day: "2025-10-13"
-                )
+            try await client.copilot.copilotOrganizationReposOneDayReport(
+                org: "org",
+                day: "2025-10-13"
+            )
         }
     }
 
@@ -259,8 +259,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotOrganizationUsageMetrics")
         let actual = try await client.copilot.copilotOrganizationUsageMetrics(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -268,9 +268,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotOrganizationUsageMetrics", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotOrganizationUsageMetrics(
-                    org: "org"
-                )
+            try await client.copilot.copilotOrganizationUsageMetrics(
+                org: "org"
+            )
         }
     }
 
@@ -278,9 +278,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotOrganizationUsersOneDayUsageMetrics")
         let actual = try await client.copilot.copilotOrganizationUsersOneDayUsageMetrics(
-                    org: "org",
-                    day: "2025-10-13"
-                )
+            org: "org",
+            day: "2025-10-13"
+        )
         try example.expect(actual)
     }
 
@@ -288,10 +288,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotOrganizationUsersOneDayUsageMetrics", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotOrganizationUsersOneDayUsageMetrics(
-                    org: "org",
-                    day: "2025-10-13"
-                )
+            try await client.copilot.copilotOrganizationUsersOneDayUsageMetrics(
+                org: "org",
+                day: "2025-10-13"
+            )
         }
     }
 
@@ -299,8 +299,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotOrganizationUsersUsageMetrics")
         let actual = try await client.copilot.copilotOrganizationUsersUsageMetrics(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -308,9 +308,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotOrganizationUsersUsageMetrics", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotOrganizationUsersUsageMetrics(
-                    org: "org"
-                )
+            try await client.copilot.copilotOrganizationUsersUsageMetrics(
+                org: "org"
+            )
         }
     }
 
@@ -318,9 +318,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotOrganizationUserTeamsOneDayReport")
         let actual = try await client.copilot.copilotOrganizationUserTeamsOneDayReport(
-                    org: "org",
-                    day: "2025-10-13"
-                )
+            org: "org",
+            day: "2025-10-13"
+        )
         try example.expect(actual)
     }
 
@@ -328,10 +328,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotOrganizationUserTeamsOneDayReport", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotOrganizationUserTeamsOneDayReport(
-                    org: "org",
-                    day: "2025-10-13"
-                )
+            try await client.copilot.copilotOrganizationUserTeamsOneDayReport(
+                org: "org",
+                day: "2025-10-13"
+            )
         }
     }
 
@@ -339,9 +339,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotUsersOneDayUsageMetrics")
         let actual = try await client.copilot.copilotUsersOneDayUsageMetrics(
-                    enterprise: "enterprise",
-                    day: "2025-10-13"
-                )
+            enterprise: "enterprise",
+            day: "2025-10-13"
+        )
         try example.expect(actual)
     }
 
@@ -349,10 +349,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotUsersOneDayUsageMetrics", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotUsersOneDayUsageMetrics(
-                    enterprise: "enterprise",
-                    day: "2025-10-13"
-                )
+            try await client.copilot.copilotUsersOneDayUsageMetrics(
+                enterprise: "enterprise",
+                day: "2025-10-13"
+            )
         }
     }
 
@@ -360,8 +360,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotCopilotUsersUsageMetrics")
         let actual = try await client.copilot.copilotUsersUsageMetrics(
-                    enterprise: "enterprise"
-                )
+            enterprise: "enterprise"
+        )
         try example.expect(actual)
     }
 
@@ -369,47 +369,47 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotCopilotUsersUsageMetrics", "403")
         await example.expectError(403) {
-        try await client.copilot.copilotUsersUsageMetrics(
-                    enterprise: "enterprise"
-                )
+            try await client.copilot.copilotUsersUsageMetrics(
+                enterprise: "enterprise"
+            )
         }
     }
 
     func testCopilotDisableCopilotCodingAgentForRepositoryInOrganization() async throws {
         let client = try mockClient()
         _ = try await client.copilot.disableCopilotCodingAgentForRepositoryInOrganization(
-                    org: "org",
-                    repositoryId: 1
-                )
+            org: "org",
+            repositoryId: 1
+        )
     }
 
     func testCopilotDisableCopilotCodingAgentForRepositoryInOrganization401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotDisableCopilotCodingAgentForRepositoryInOrganization", "401")
         await example.expectError(401) {
-        try await client.copilot.disableCopilotCodingAgentForRepositoryInOrganization(
-                    org: "org",
-                    repositoryId: 1
-                )
+            try await client.copilot.disableCopilotCodingAgentForRepositoryInOrganization(
+                org: "org",
+                repositoryId: 1
+            )
         }
     }
 
     func testCopilotEnableCopilotCodingAgentForRepositoryInOrganization() async throws {
         let client = try mockClient()
         _ = try await client.copilot.enableCopilotCodingAgentForRepositoryInOrganization(
-                    org: "org",
-                    repositoryId: 1
-                )
+            org: "org",
+            repositoryId: 1
+        )
     }
 
     func testCopilotEnableCopilotCodingAgentForRepositoryInOrganization401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotEnableCopilotCodingAgentForRepositoryInOrganization", "401")
         await example.expectError(401) {
-        try await client.copilot.enableCopilotCodingAgentForRepositoryInOrganization(
-                    org: "org",
-                    repositoryId: 1
-                )
+            try await client.copilot.enableCopilotCodingAgentForRepositoryInOrganization(
+                org: "org",
+                repositoryId: 1
+            )
         }
     }
 
@@ -417,9 +417,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotGetCopilotCloudAgentConfiguration")
         let actual = try await client.copilot.getCopilotCloudAgentConfiguration(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -427,10 +427,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotGetCopilotCloudAgentConfiguration", "401")
         await example.expectError(401) {
-        try await client.copilot.getCopilotCloudAgentConfiguration(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.copilot.getCopilotCloudAgentConfiguration(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
@@ -438,8 +438,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotGetCopilotCodingAgentPermissionsOrganization")
         let actual = try await client.copilot.getCopilotCodingAgentPermissionsOrganization(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -447,9 +447,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotGetCopilotCodingAgentPermissionsOrganization", "401")
         await example.expectError(401) {
-        try await client.copilot.getCopilotCodingAgentPermissionsOrganization(
-                    org: "org"
-                )
+            try await client.copilot.getCopilotCodingAgentPermissionsOrganization(
+                org: "org"
+            )
         }
     }
 
@@ -457,8 +457,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotGetCopilotOrganizationDetails")
         let actual = try await client.copilot.getCopilotOrganizationDetails(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -466,9 +466,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotGetCopilotOrganizationDetails", "401")
         await example.expectError(401) {
-        try await client.copilot.getCopilotOrganizationDetails(
-                    org: "org"
-                )
+            try await client.copilot.getCopilotOrganizationDetails(
+                org: "org"
+            )
         }
     }
 
@@ -476,10 +476,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotGetCopilotSeatDetailsForUser")
         await example.expectRefusal {
-        try await client.copilot.getCopilotSeatDetailsForUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            try await client.copilot.getCopilotSeatDetailsForUser(
+                org: "org",
+                username: "Example Name"
+            )
         }
     }
 
@@ -487,10 +487,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotGetCopilotSeatDetailsForUser", "401")
         await example.expectError(401) {
-        try await client.copilot.getCopilotSeatDetailsForUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            try await client.copilot.getCopilotSeatDetailsForUser(
+                org: "org",
+                username: "Example Name"
+            )
         }
     }
 
@@ -498,10 +498,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotListCopilotCodingAgentSelectedRepositoriesForOrganization")
         let actual = try await client.copilot.listCopilotCodingAgentSelectedRepositoriesForOrganization(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -509,11 +509,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotListCopilotCodingAgentSelectedRepositoriesForOrganization", "401")
         await example.expectError(401) {
-        try await client.copilot.listCopilotCodingAgentSelectedRepositoriesForOrganization(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.copilot.listCopilotCodingAgentSelectedRepositoriesForOrganization(
+                org: "org",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -521,11 +521,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotListCopilotSeats")
         await example.expectRefusal {
-        try await client.copilot.listCopilotSeats(
-                    org: "org",
-                    page: 1,
-                    perPage: 50
-                )
+            try await client.copilot.listCopilotSeats(
+                org: "org",
+                page: 1,
+                perPage: 50
+            )
         }
     }
 
@@ -533,11 +533,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotListCopilotSeats", "401")
         await example.expectError(401) {
-        try await client.copilot.listCopilotSeats(
-                    org: "org",
-                    page: 1,
-                    perPage: 50
-                )
+            try await client.copilot.listCopilotSeats(
+                org: "org",
+                page: 1,
+                perPage: 50
+            )
         }
     }
 
@@ -545,21 +545,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy")
         _ = try await client.copilot.removeOrganizationsFromEnterpriseCodingAgentPolicy(
-                    enterprise: "enterprise",
-                    organizations: ["my-org-1", "my-org-2"],
-                    customProperties: example.argument("customProperties")
-                )
+            enterprise: "enterprise",
+            organizations: ["my-org-1", "my-org-2"],
+            customProperties: example.argument("customProperties")
+        )
     }
 
     func testCopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy", "400")
         await example.expectError(400) {
-        try await client.copilot.removeOrganizationsFromEnterpriseCodingAgentPolicy(
-                    enterprise: "enterprise",
-                    organizations: ["my-org-1", "my-org-2"],
-                    customProperties: example.argument("customProperties")
-                )
+            try await client.copilot.removeOrganizationsFromEnterpriseCodingAgentPolicy(
+                enterprise: "enterprise",
+                organizations: ["my-org-1", "my-org-2"],
+                customProperties: example.argument("customProperties")
+            )
         }
     }
 
@@ -567,38 +567,38 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSetCopilotCodingAgentPermissionsOrganization")
         _ = try await client.copilot.setCopilotCodingAgentPermissionsOrganization(
-                    org: "org",
-                    enabledRepositories: example.argument("enabledRepositories")
-                )
+            org: "org",
+            enabledRepositories: example.argument("enabledRepositories")
+        )
     }
 
     func testCopilotSetCopilotCodingAgentPermissionsOrganization401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotSetCopilotCodingAgentPermissionsOrganization", "401")
         await example.expectError(401) {
-        try await client.copilot.setCopilotCodingAgentPermissionsOrganization(
-                    org: "org",
-                    enabledRepositories: example.argument("enabledRepositories")
-                )
+            try await client.copilot.setCopilotCodingAgentPermissionsOrganization(
+                org: "org",
+                enabledRepositories: example.argument("enabledRepositories")
+            )
         }
     }
 
     func testCopilotSetCopilotCodingAgentSelectedRepositoriesForOrganization() async throws {
         let client = try mockClient()
         _ = try await client.copilot.setCopilotCodingAgentSelectedRepositoriesForOrganization(
-                    org: "org",
-                    selectedRepositoryIds: [32, 42]
-                )
+            org: "org",
+            selectedRepositoryIds: [32, 42]
+        )
     }
 
     func testCopilotSetCopilotCodingAgentSelectedRepositoriesForOrganization401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization", "401")
         await example.expectError(401) {
-        try await client.copilot.setCopilotCodingAgentSelectedRepositoriesForOrganization(
-                    org: "org",
-                    selectedRepositoryIds: [32, 42]
-                )
+            try await client.copilot.setCopilotCodingAgentSelectedRepositoriesForOrganization(
+                org: "org",
+                selectedRepositoryIds: [32, 42]
+            )
         }
     }
 
@@ -606,9 +606,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSetCopilotContentExclusionForOrganization")
         let actual = try await client.copilot.setCopilotContentExclusionForOrganization(
-                    org: "org",
-                    body: example.argument("body")
-                )
+            org: "org",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -616,10 +616,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("copilotSetCopilotContentExclusionForOrganization", "401")
         await example.expectError(401) {
-        try await client.copilot.setCopilotContentExclusionForOrganization(
-                    org: "org",
-                    body: example.argument("body")
-                )
+            try await client.copilot.setCopilotContentExclusionForOrganization(
+                org: "org",
+                body: example.argument("body")
+            )
         }
     }
 
@@ -627,19 +627,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSetEnterpriseCodingAgentPolicy")
         _ = try await client.copilot.setEnterpriseCodingAgentPolicy(
-                    enterprise: "enterprise",
-                    policyState: example.argument("policyState")
-                )
+            enterprise: "enterprise",
+            policyState: example.argument("policyState")
+        )
     }
 
     func testCopilotSetEnterpriseCodingAgentPolicy400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("copilotSetEnterpriseCodingAgentPolicy", "400")
         await example.expectError(400) {
-        try await client.copilot.setEnterpriseCodingAgentPolicy(
-                    enterprise: "enterprise",
-                    policyState: example.argument("policyState")
-                )
+            try await client.copilot.setEnterpriseCodingAgentPolicy(
+                enterprise: "enterprise",
+                policyState: example.argument("policyState")
+            )
         }
     }
 }

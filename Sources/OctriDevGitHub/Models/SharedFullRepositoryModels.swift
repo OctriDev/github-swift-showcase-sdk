@@ -310,7 +310,7 @@ public struct FullRepository: Codable, SdkResource {
         name: String,
         fullName: String,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -386,7 +386,7 @@ public struct FullRepository: Codable, SdkResource {
         self.name = name
         self.fullName = fullName
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.htmlUrl = htmlUrl
         self.description = description
         self.fork = fork

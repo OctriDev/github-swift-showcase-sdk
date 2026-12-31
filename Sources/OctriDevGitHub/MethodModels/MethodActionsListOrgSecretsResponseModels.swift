@@ -22,11 +22,11 @@ public struct ActionsListOrgSecretsResponse: Codable {
     }
 }
 
-extension ActionsListOrgSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListOrgSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -60,16 +60,16 @@ public struct ActionsGetRunnerVersionDeprecationForOrgResponse: Codable {
     }
 }
 
-extension ActionsGetRunnerVersionDeprecationForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsGetRunnerVersionDeprecationForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runnerVersion = try container.sdkDecodeRequired(.runnerVersion)
-        self.registrationDeprecatesAt = try container.sdkDecodeIfPresent(.registrationDeprecatesAt)
-        self.runtimeDeprecatesAt = try container.sdkDecodeIfPresent(.runtimeDeprecatesAt)
-        if let value = self.registrationDeprecatesAt {
+        runnerVersion = try container.sdkDecodeRequired(.runnerVersion)
+        registrationDeprecatesAt = try container.sdkDecodeIfPresent(.registrationDeprecatesAt)
+        runtimeDeprecatesAt = try container.sdkDecodeIfPresent(.runtimeDeprecatesAt)
+        if let value = registrationDeprecatesAt {
             try sdkValidateDateTime("registration_deprecates_at", sdkWireString(value))
         }
-        if let value = self.runtimeDeprecatesAt {
+        if let value = runtimeDeprecatesAt {
             try sdkValidateDateTime("runtime_deprecates_at", sdkWireString(value))
         }
     }
@@ -90,11 +90,11 @@ public struct ActionsListCustomImageVersionsForOrgResponse: Codable {
     }
 }
 
-extension ActionsListCustomImageVersionsForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListCustomImageVersionsForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.imageVersions = try container.sdkDecodeRequired(.imageVersions)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        imageVersions = try container.sdkDecodeRequired(.imageVersions)
     }
 }
 
@@ -113,11 +113,11 @@ public struct ActionsListArtifactsForRepoResponse: Codable {
     }
 }
 
-extension ActionsListArtifactsForRepoResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListArtifactsForRepoResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.artifacts = try container.sdkDecodeRequired(.artifacts)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        artifacts = try container.sdkDecodeRequired(.artifacts)
     }
 }
 
@@ -136,11 +136,11 @@ public struct ActionsListJobsForWorkflowRunAttemptResponse: Codable {
     }
 }
 
-extension ActionsListJobsForWorkflowRunAttemptResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListJobsForWorkflowRunAttemptResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.jobs = try container.sdkDecodeRequired(.jobs)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        jobs = try container.sdkDecodeRequired(.jobs)
     }
 }
 
@@ -159,11 +159,11 @@ public struct ActionsListEnvironmentSecretsResponse: Codable {
     }
 }
 
-extension ActionsListEnvironmentSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListEnvironmentSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -182,11 +182,11 @@ public struct ActionsListEnvironmentVariablesResponse: Codable {
     }
 }
 
-extension ActionsListEnvironmentVariablesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListEnvironmentVariablesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.variables = try container.sdkDecodeRequired(.variables)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        variables = try container.sdkDecodeRequired(.variables)
     }
 }
 
@@ -205,11 +205,11 @@ public struct ActionsListSelfHostedRunnersInGroupForOrgResponse: Codable {
     }
 }
 
-extension ActionsListSelfHostedRunnersInGroupForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListSelfHostedRunnersInGroupForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.runners = try container.sdkDecodeRequired(.runners)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        runners = try container.sdkDecodeRequired(.runners)
     }
 }
 
@@ -228,11 +228,11 @@ public struct ActionsGetHostedRunnersPlatformsForOrgResponse: Codable {
     }
 }
 
-extension ActionsGetHostedRunnersPlatformsForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsGetHostedRunnersPlatformsForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.platforms = try container.sdkDecodeRequired(.platforms)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        platforms = try container.sdkDecodeRequired(.platforms)
     }
 }
 
@@ -251,11 +251,11 @@ public struct ActionsListSelectedReposForOrgVariableResponse: Codable {
     }
 }
 
-extension ActionsListSelectedReposForOrgVariableResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListSelectedReposForOrgVariableResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -274,11 +274,11 @@ public struct ActionsGetHostedRunnersMachineSpecsForOrgResponse: Codable {
     }
 }
 
-extension ActionsGetHostedRunnersMachineSpecsForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsGetHostedRunnersMachineSpecsForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.machineSpecs = try container.sdkDecodeRequired(.machineSpecs)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        machineSpecs = try container.sdkDecodeRequired(.machineSpecs)
     }
 }
 
@@ -297,11 +297,11 @@ public struct ActionsListRepoSecretsResponse: Codable {
     }
 }
 
-extension ActionsListRepoSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListRepoSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -320,11 +320,11 @@ public struct ActionsListRepoWorkflowsResponse: Codable {
     }
 }
 
-extension ActionsListRepoWorkflowsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListRepoWorkflowsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.workflows = try container.sdkDecodeRequired(.workflows)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        workflows = try container.sdkDecodeRequired(.workflows)
     }
 }
 
@@ -343,11 +343,11 @@ public struct ActionsListSelectedReposForOrgSecretResponse: Codable {
     }
 }
 
-extension ActionsListSelectedReposForOrgSecretResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListSelectedReposForOrgSecretResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -366,11 +366,11 @@ public struct ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse: Codable
     }
 }
 
-extension ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -389,11 +389,11 @@ public struct ActionsListOrgVariablesResponse: Codable {
     }
 }
 
-extension ActionsListOrgVariablesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListOrgVariablesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.variables = try container.sdkDecodeRequired(.variables)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        variables = try container.sdkDecodeRequired(.variables)
     }
 }
 
@@ -412,11 +412,11 @@ public struct ActionsListWorkflowRunsForRepoResponse: Codable {
     }
 }
 
-extension ActionsListWorkflowRunsForRepoResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListWorkflowRunsForRepoResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.workflowRuns = try container.sdkDecodeRequired(.workflowRuns)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        workflowRuns = try container.sdkDecodeRequired(.workflowRuns)
     }
 }
 
@@ -437,11 +437,11 @@ public struct ActionsGetOrgActionsPoliciesResponse: Codable {
     }
 }
 
-extension ActionsGetOrgActionsPoliciesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsGetOrgActionsPoliciesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.policies = try container.sdkDecodeRequired(.policies)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        policies = try container.sdkDecodeRequired(.policies)
     }
 }
 
@@ -460,11 +460,11 @@ public struct ActionsGetActionsCacheUsageByRepoForOrgResponse: Codable {
     }
 }
 
-extension ActionsGetActionsCacheUsageByRepoForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsGetActionsCacheUsageByRepoForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositoryCacheUsages = try container.sdkDecodeRequired(.repositoryCacheUsages)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositoryCacheUsages = try container.sdkDecodeRequired(.repositoryCacheUsages)
     }
 }
 
@@ -483,11 +483,11 @@ public struct ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationRespon
     }
 }
 
-extension ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.repositories = try container.sdkDecodeIfPresent(.repositories)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        repositories = try container.sdkDecodeIfPresent(.repositories)
     }
 }
 
@@ -506,11 +506,11 @@ public struct ActionsListRepoOrganizationVariablesResponse: Codable {
     }
 }
 
-extension ActionsListRepoOrganizationVariablesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListRepoOrganizationVariablesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.variables = try container.sdkDecodeRequired(.variables)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        variables = try container.sdkDecodeRequired(.variables)
     }
 }
 
@@ -529,11 +529,11 @@ public struct ActionsGetHostedRunnersPartnerImagesForOrgResponse: Codable {
     }
 }
 
-extension ActionsGetHostedRunnersPartnerImagesForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsGetHostedRunnersPartnerImagesForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.images = try container.sdkDecodeRequired(.images)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        images = try container.sdkDecodeRequired(.images)
     }
 }
 
@@ -552,11 +552,11 @@ public struct ActionsListRepoVariablesResponse: Codable {
     }
 }
 
-extension ActionsListRepoVariablesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListRepoVariablesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.variables = try container.sdkDecodeRequired(.variables)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        variables = try container.sdkDecodeRequired(.variables)
     }
 }
 
@@ -575,11 +575,11 @@ public struct ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse: Codable {
     }
 }
 
-extension ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.images = try container.sdkDecodeRequired(.images)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        images = try container.sdkDecodeRequired(.images)
     }
 }
 
@@ -598,10 +598,10 @@ public struct ActionsListWorkflowRunArtifactsResponse: Codable {
     }
 }
 
-extension ActionsListWorkflowRunArtifactsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionsListWorkflowRunArtifactsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.artifacts = try container.sdkDecodeRequired(.artifacts)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        artifacts = try container.sdkDecodeRequired(.artifacts)
     }
 }

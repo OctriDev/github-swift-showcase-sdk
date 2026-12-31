@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Adds an existing issue as a sub-issue of a parent issue in a repository. Provide the sub-issue's `sub_issue_id`;
     /// it must belong to the same repository owner as the parent, and `replace_parent` transfers it from its current
     /// parent when true. A 201 response returns the added sub-issue.
@@ -32,7 +32,7 @@ extension IssuesMethods {
     ///     the same repository owner as the parent issue
     ///   - replaceParent: Option that, when true, instructs the operation to replace
     ///     the sub-issues current parent issue
-    public static func issuesAddSubIssue(
+    static func issuesAddSubIssue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -52,7 +52,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/sub_issues"
+                "/sub_issues",
             ].joined(),
             config: config,
             body: requestBody,
@@ -63,7 +63,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -76,7 +76,7 @@ struct IssuesAddSubIssueRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.subIssueId, forKey: SdkCodingKey("sub_issue_id"))
-        try keyedContainer.encodeIfPresent(self.replaceParent, forKey: SdkCodingKey("replace_parent"))
+        try keyedContainer.encode(subIssueId, forKey: SdkCodingKey("sub_issue_id"))
+        try keyedContainer.encodeIfPresent(replaceParent, forKey: SdkCodingKey("replace_parent"))
     }
 }

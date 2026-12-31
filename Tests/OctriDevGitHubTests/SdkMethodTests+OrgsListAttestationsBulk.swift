@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListAttestationsBulk")
         let actual = try await client.orgs.listAttestationsBulk(
-                    org: "org",
-                    subjectDigests: ["sha256:abc123", "sha512:def456"],
-                    perPage: 30,
-                    before: "before",
-                    after: "after",
-                    predicateType: example.argument("predicateType")
-                )
+            org: "org",
+            subjectDigests: ["sha256:abc123", "sha512:def456"],
+            perPage: 30,
+            before: "before",
+            after: "after",
+            predicateType: example.argument("predicateType")
+        )
         try example.expect(actual)
     }
 }

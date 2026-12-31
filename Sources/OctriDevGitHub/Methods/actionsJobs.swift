@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a specific job in a workflow run. Anyone with read access to the repository can use this endpoint. If the
     /// repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - jobId: The unique identifier of the job.
-    public static func actionsGetJobForWorkflowRun(
+    static func actionsGetJobForWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/jobs/",
-                sdkPathParameter("job_id", jobId)
+                sdkPathParameter("job_id", jobId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -54,7 +54,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - jobId: The unique identifier of the job.
-    public static func actionsDownloadJobLogsForWorkflowRun(
+    static func actionsDownloadJobLogsForWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -70,7 +70,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/jobs/",
                 sdkPathParameter("job_id", jobId),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             decoder: .empty,

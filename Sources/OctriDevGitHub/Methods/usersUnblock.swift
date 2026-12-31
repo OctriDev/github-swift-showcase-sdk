@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Removes a user from the authenticated user's block list. Use `username` to identify the account to unblock; the
     /// request returns no content when the removal succeeds.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersUnblock(
+    static func usersUnblock(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - visibility: Denotes whether an email is publicly visible.
-    public static func usersSetPrimaryEmailVisibilityForAuthenticatedUser(
+    static func usersSetPrimaryEmailVisibilityForAuthenticatedUser(
         config: ClientConfig,
         visibility: UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility,
         requestOptions: RequestOptions? = nil
@@ -55,7 +55,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResources()
@@ -69,7 +69,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListEmailsForAuthenticatedUser(
+    static func usersListEmailsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -86,7 +86,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListEmailsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }
@@ -106,6 +107,6 @@ struct UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody: Encodable 
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encode(visibility, forKey: SdkCodingKey("visibility"))
     }
 }

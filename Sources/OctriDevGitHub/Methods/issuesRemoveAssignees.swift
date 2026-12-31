@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Removes specified assignees from an issue in a repository. Use `assignees` to identify the usernames to remove;
     /// users without push access cannot remove assignees, and those changes are silently ignored.
     ///
@@ -22,7 +22,7 @@ extension IssuesMethods {
     ///   - assignees: Usernames of assignees to remove from an issue. _NOTE: Only
     ///     users with push access can remove assignees from an issue. Assignees are
     ///     silently ignored otherwise._
-    public static func issuesRemoveAssignees(
+    static func issuesRemoveAssignees(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/assignees"
+                "/assignees",
             ].joined(),
             config: config,
             body: requestBody,
@@ -58,6 +58,6 @@ struct IssuesRemoveAssigneesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.assignees, forKey: SdkCodingKey("assignees"))
+        try keyedContainer.encodeIfPresent(assignees, forKey: SdkCodingKey("assignees"))
     }
 }

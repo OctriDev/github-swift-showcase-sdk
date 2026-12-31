@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Deletes a budget by ID for an organization. The authenticated user must be an organization admin or billing
     /// manager.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - budgetId: The ID corresponding to the budget.
-    public static func billingDeleteBudgetOrg(
+    static func billingDeleteBudgetOrg(
         config: ClientConfig,
         org: String,
         budgetId: String,
@@ -26,7 +26,7 @@ extension BillingMethods {
                 "/organizations/",
                 sdkPathParameter("org", org),
                 "/settings/billing/budgets/",
-                sdkPathParameter("budget_id", budgetId)
+                sdkPathParameter("budget_id", budgetId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -37,7 +37,7 @@ extension BillingMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -19,9 +19,9 @@ public struct WebhookCheckRunRerequestedFormEncoded: Codable {
     }
 }
 
-extension WebhookCheckRunRerequestedFormEncoded {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckRunRerequestedFormEncoded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.payload = try container.sdkDecodeRequired(.payload)
+        payload = try container.sdkDecodeRequired(.payload)
     }
 }

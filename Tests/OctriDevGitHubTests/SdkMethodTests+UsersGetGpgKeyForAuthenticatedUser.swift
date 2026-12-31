@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersGetGpgKeyForAuthenticatedUser")
         let actual = try await client.users.getGpgKeyForAuthenticatedUser(
-                    gpgKeyId: 1
-                )
+            gpgKeyId: 1
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersGetGpgKeyForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.getGpgKeyForAuthenticatedUser(
-                    gpgKeyId: 1
-                )
+            try await client.users.getGpgKeyForAuthenticatedUser(
+                gpgKeyId: 1
+            )
         }
     }
 }

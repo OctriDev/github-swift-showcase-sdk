@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
     /// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
     /// endpoint.
@@ -17,7 +17,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListPlansStubbed(
+    static func appsListPlansStubbed(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -34,7 +34,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListPlansStubbed",
             options: requestOptions,
-            errors: ["401": BasicError.self])
+            errors: ["401": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -53,7 +54,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListAccountsForPlanStubbed(
+    static func appsListAccountsForPlanStubbed(
         config: ClientConfig,
         planId: Int,
         sort: AppsListAccountsForPlanSort? = nil,
@@ -75,7 +76,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListAccountsForPlanStubbed",
             options: requestOptions,
-            errors: ["401": BasicError.self])
+            errors: ["401": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

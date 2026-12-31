@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// To delete a team, the authenticated user must be an organization owner or team maintainer. If you are an
     /// organization owner, deleting a parent team will delete all of its child teams as well. > [!NOTE] > You can also
     /// specify a team by `org_id` and `team_id` using the route `DELETE /organizations/{org_id}/team/{team_id}`.
@@ -15,7 +15,7 @@ extension TeamsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - teamSlug: The slug of the team name.
-    public static func teamsDeleteInOrg(
+    static func teamsDeleteInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -42,7 +42,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListChildInOrg(
+    static func teamsListChildInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -57,13 +57,14 @@ extension TeamsMethods {
                 sdkPathParameter("org", org),
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
-                "/teams"
+                "/teams",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListChildInOrg", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListChildInOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

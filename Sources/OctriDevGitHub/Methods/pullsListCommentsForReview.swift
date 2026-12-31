@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists comments for a specific pull request review. This endpoint supports the following custom media types. For
     /// more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
     /// markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
@@ -28,7 +28,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListCommentsForReview(
+    static func pullsListCommentsForReview(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -49,7 +49,7 @@ extension PullsMethods {
                 sdkPathParameter("pull_number", pullNumber),
                 "/reviews/",
                 sdkPathParameter("review_id", reviewId),
-                "/comments"
+                "/comments",
             ].joined(),
             config: config,
             query: [
@@ -59,7 +59,8 @@ extension PullsMethods {
             decoder: .json,
             operationId: "pullsListCommentsForReview",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

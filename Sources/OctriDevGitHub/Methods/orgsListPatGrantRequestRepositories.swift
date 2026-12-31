@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists the repositories a fine-grained personal access token request is requesting access to. Only GitHub Apps
     /// can use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListPatGrantRequestRepositories(
+    static func orgsListPatGrantRequestRepositories(
         config: ClientConfig,
         org: String,
         patRequestId: Int,
@@ -34,7 +34,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/personal-access-token-requests/",
                 sdkPathParameter("pat_request_id", patRequestId),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
@@ -44,7 +44,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListPatGrantRequestRepositories",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

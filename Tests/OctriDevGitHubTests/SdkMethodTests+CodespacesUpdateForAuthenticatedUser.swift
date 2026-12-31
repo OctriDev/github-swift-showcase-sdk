@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesUpdateForAuthenticatedUser")
         let actual = try await client.codespaces.updateForAuthenticatedUser(
-                    codespaceName: "Example Name",
-                    machine: "standardLinux",
-                    displayName: example.argument("displayName"),
-                    recentFolders: example.argument("displayName")
-                )
+            codespaceName: "Example Name",
+            machine: "standardLinux",
+            displayName: example.argument("displayName"),
+            recentFolders: example.argument("displayName")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesUpdateForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.codespaces.updateForAuthenticatedUser(
-                    codespaceName: "Example Name",
-                    machine: "standardLinux",
-                    displayName: example.argument("displayName"),
-                    recentFolders: example.argument("displayName")
-                )
+            try await client.codespaces.updateForAuthenticatedUser(
+                codespaceName: "Example Name",
+                machine: "standardLinux",
+                displayName: example.argument("displayName"),
+                recentFolders: example.argument("displayName")
+            )
         }
     }
 }

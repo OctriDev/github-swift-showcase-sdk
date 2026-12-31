@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find issues by state and keyword. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for issues, you can
     /// get text match metadata for the issue **title**, issue **body**, and issue **comment body** fields when you pass
@@ -50,7 +50,7 @@ extension SearchMethods {
     ///     semantic search with lexical search for best results. Semantic and hybrid
     ///     search require authentication and are rate limited to 10 requests per
     ///     minute. Only applies to issue searches (`/search/issues`).
-    public static func searchIssuesAndPullRequests(
+    static func searchIssuesAndPullRequests(
         config: ClientConfig,
         q: String,
         sort: SearchIssuesAndPullRequestsSort? = nil,
@@ -81,8 +81,9 @@ extension SearchMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "422": ValidationError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

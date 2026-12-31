@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Deletes a self-hosted runner group for an organization. OAuth tokens and personal access tokens (classic) need
     /// the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
-    public static func actionsDeleteSelfHostedRunnerGroupFromOrg(
+    static func actionsDeleteSelfHostedRunnerGroupFromOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -26,7 +26,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/runner-groups/",
-                sdkPathParameter("runner_group_id", runnerGroupId)
+                sdkPathParameter("runner_group_id", runnerGroupId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -46,7 +46,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListGithubHostedRunnersInGroupForOrg(
+    static func actionsListGithubHostedRunnersInGroupForOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -61,13 +61,14 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
-                "/hosted-runners"
+                "/hosted-runners",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListGithubHostedRunnersInGroupForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListGithubHostedRunnersInGroupForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

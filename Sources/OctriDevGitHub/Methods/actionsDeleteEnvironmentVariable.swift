@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Deletes an environment variable using the variable name. Authenticated users must have collaborator access to a
     /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint.
@@ -20,7 +20,7 @@ extension ActionsMethods {
     ///   - name: The name of the variable.
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
-    public static func actionsDeleteEnvironmentVariable(
+    static func actionsDeleteEnvironmentVariable(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ActionsMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/variables/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             decoder: .empty,

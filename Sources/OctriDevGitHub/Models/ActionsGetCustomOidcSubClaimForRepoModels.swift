@@ -39,12 +39,12 @@ public struct OidcCustomSubRepo: Codable, SdkResource {
     }
 }
 
-extension OidcCustomSubRepo {
-    public init(from decoder: Decoder) throws {
+public extension OidcCustomSubRepo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.useDefault = try container.sdkDecodeRequired(.useDefault)
-        self.includeClaimKeys = try container.sdkDecodeIfPresent(.includeClaimKeys)
-        self.useImmutableSubject = try container.sdkDecodeIfPresent(.useImmutableSubject)
-        self.subClaimPrefix = try container.sdkDecodeIfPresent(.subClaimPrefix)
+        useDefault = try container.sdkDecodeRequired(.useDefault)
+        includeClaimKeys = try container.sdkDecodeIfPresent(.includeClaimKeys)
+        useImmutableSubject = try container.sdkDecodeIfPresent(.useImmutableSubject)
+        subClaimPrefix = try container.sdkDecodeIfPresent(.subClaimPrefix)
     }
 }

@@ -42,14 +42,14 @@ public struct GetAllBudgets: Codable, SdkResource {
     }
 }
 
-extension GetAllBudgets {
-    public init(from decoder: Decoder) throws {
+public extension GetAllBudgets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.budgets = try container.sdkDecodeRequired(.budgets)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.effectiveBudget = try container.sdkDecodeIfPresent(.effectiveBudget)
-        self.hasNextPage = try container.sdkDecodeIfPresent(.hasNextPage)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        budgets = try container.sdkDecodeRequired(.budgets)
+        user = try container.sdkDecodeIfPresent(.user)
+        effectiveBudget = try container.sdkDecodeIfPresent(.effectiveBudget)
+        hasNextPage = try container.sdkDecodeIfPresent(.hasNextPage)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
     }
 }
 
@@ -73,11 +73,11 @@ public struct BudgetBudgetAlerting: Codable {
     }
 }
 
-extension BudgetBudgetAlerting {
-    public init(from decoder: Decoder) throws {
+public extension BudgetBudgetAlerting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.willAlert = try container.sdkDecodeRequired(.willAlert)
-        self.alertRecipients = try container.sdkDecodeRequired(.alertRecipients)
+        willAlert = try container.sdkDecodeRequired(.willAlert)
+        alertRecipients = try container.sdkDecodeRequired(.alertRecipients)
     }
 }
 
@@ -103,12 +103,12 @@ public struct GetAllBudgetsEffectiveBudget: Codable {
     }
 }
 
-extension GetAllBudgetsEffectiveBudget {
-    public init(from decoder: Decoder) throws {
+public extension GetAllBudgetsEffectiveBudget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.budgetAmount = try container.sdkDecodeRequired(.budgetAmount)
-        self.consumedAmount = try container.sdkDecodeRequired(.consumedAmount)
+        id = try container.sdkDecodeRequired(.id)
+        budgetAmount = try container.sdkDecodeRequired(.budgetAmount)
+        consumedAmount = try container.sdkDecodeRequired(.consumedAmount)
     }
 }
 
@@ -190,21 +190,21 @@ public struct Budget: Codable {
     }
 }
 
-extension Budget {
-    public init(from decoder: Decoder) throws {
+public extension Budget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.budgetType = try container.sdkDecodeRequired(.budgetType)
-        self.budgetAmount = try container.sdkDecodeRequired(.budgetAmount)
-        self.preventFurtherUsage = try container.sdkDecodeRequired(.preventFurtherUsage)
-        self.budgetScope = try container.sdkDecodeRequired(.budgetScope)
-        self.budgetProductSku = try container.sdkDecodeRequired(.budgetProductSku)
-        self.budgetAlerting = try container.sdkDecodeRequired(.budgetAlerting)
-        self.budgetEntityName = try container.sdkDecodeIfPresent(.budgetEntityName)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.consumedAmount = try container.sdkDecodeIfPresent(.consumedAmount)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        id = try container.sdkDecodeRequired(.id)
+        budgetType = try container.sdkDecodeRequired(.budgetType)
+        budgetAmount = try container.sdkDecodeRequired(.budgetAmount)
+        preventFurtherUsage = try container.sdkDecodeRequired(.preventFurtherUsage)
+        budgetScope = try container.sdkDecodeRequired(.budgetScope)
+        budgetProductSku = try container.sdkDecodeRequired(.budgetProductSku)
+        budgetAlerting = try container.sdkDecodeRequired(.budgetAlerting)
+        budgetEntityName = try container.sdkDecodeIfPresent(.budgetEntityName)
+        user = try container.sdkDecodeIfPresent(.user)
+        consumedAmount = try container.sdkDecodeIfPresent(.consumedAmount)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try sdkValidateDate("expires_at", value)
         }
     }

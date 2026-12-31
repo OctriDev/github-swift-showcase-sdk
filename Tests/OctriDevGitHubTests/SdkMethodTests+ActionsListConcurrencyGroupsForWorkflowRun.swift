@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsListConcurrencyGroupsForWorkflowRun")
         let actual = try await client.actions.listConcurrencyGroupsForWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1,
-                    perPage: 30,
-                    before: "before",
-                    after: "after"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runId: 1,
+            perPage: 30,
+            before: "before",
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsListConcurrencyGroupsForWorkflowRun", "404")
         await example.expectError(404) {
-        try await client.actions.listConcurrencyGroupsForWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1,
-                    perPage: 30,
-                    before: "before",
-                    after: "after"
-                )
+            try await client.actions.listConcurrencyGroupsForWorkflowRun(
+                owner: "octocat",
+                repo: "Hello-World",
+                runId: 1,
+                perPage: 30,
+                before: "before",
+                after: "after"
+            )
         }
     }
 }

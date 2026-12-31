@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// In order to remove a user's membership with an organization, the authenticated user must be an organization
     /// owner. If the specified user is an active member of the organization, this will remove them from the
     /// organization. If the specified user has been invited to the organization, this will cancel their invitation. The
@@ -19,7 +19,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsRemoveMembershipForUser(
+    static func orgsRemoveMembershipForUser(
         config: ClientConfig,
         org: String,
         username: String,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a specific variable in an environment. Authenticated users must have collaborator access to a repository to
     /// create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to
     /// use this endpoint.
@@ -20,7 +20,7 @@ extension ActionsMethods {
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
     ///   - name: The name of the variable.
-    public static func actionsGetEnvironmentVariable(
+    static func actionsGetEnvironmentVariable(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ActionsMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/variables/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             decoder: .json,

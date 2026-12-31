@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the [Get a team by
     /// name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
@@ -16,7 +16,7 @@ extension TeamsMethods {
     ///   - teamId: The unique identifier of the team.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsGetLegacy(
+    static func teamsGetLegacy(
         config: ClientConfig,
         teamId: Int,
         requestOptions: RequestOptions? = nil

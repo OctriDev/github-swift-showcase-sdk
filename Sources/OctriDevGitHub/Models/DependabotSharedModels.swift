@@ -13,7 +13,6 @@ public indirect enum DependabotListAlertsForEnterpriseHas {
 }
 
 extension DependabotListAlertsForEnterpriseHas: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -55,15 +54,15 @@ public struct DependabotAlertSecurityAdvisoryReferencesItem: Codable {
 
     public init(url: String) throws {
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension DependabotAlertSecurityAdvisoryReferencesItem {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertSecurityAdvisoryReferencesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -81,10 +80,10 @@ public struct DependabotAlertSecurityVulnerabilityFirstPatchedVersion: Codable {
     }
 }
 
-extension DependabotAlertSecurityVulnerabilityFirstPatchedVersion {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertSecurityVulnerabilityFirstPatchedVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.identifier = try container.sdkDecodeRequired(.identifier)
+        identifier = try container.sdkDecodeRequired(.identifier)
     }
 }
 
@@ -119,13 +118,13 @@ public struct DependabotAlertSecurityVulnerability: Codable {
     }
 }
 
-extension DependabotAlertSecurityVulnerability {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertSecurityVulnerability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.package = try container.sdkDecodeRequired(.package)
-        self.severity = try container.sdkDecodeRequired(.severity)
-        self.vulnerableVersionRange = try container.sdkDecodeRequired(.vulnerableVersionRange)
-        self.firstPatchedVersion = try container.sdkDecodeIfPresent(.firstPatchedVersion)
+        package = try container.sdkDecodeRequired(.package)
+        severity = try container.sdkDecodeRequired(.severity)
+        vulnerableVersionRange = try container.sdkDecodeRequired(.vulnerableVersionRange)
+        firstPatchedVersion = try container.sdkDecodeIfPresent(.firstPatchedVersion)
     }
 }
 
@@ -147,11 +146,11 @@ public struct DependabotAlertDismissalRequestSimpleRequester: Codable {
     }
 }
 
-extension DependabotAlertDismissalRequestSimpleRequester {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertDismissalRequestSimpleRequester {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.login = try container.sdkDecodeIfPresent(.login)
+        id = try container.sdkDecodeIfPresent(.id)
+        login = try container.sdkDecodeIfPresent(.login)
     }
 }
 
@@ -178,10 +177,10 @@ public struct DependabotRepositoryAccessDetails: Codable, SdkResource {
     }
 }
 
-extension DependabotRepositoryAccessDetails {
-    public init(from decoder: Decoder) throws {
+public extension DependabotRepositoryAccessDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultLevel = try container.sdkDecodeIfPresent(.defaultLevel)
-        self.accessibleRepositories = try container.sdkDecodeIfPresent(.accessibleRepositories)
+        defaultLevel = try container.sdkDecodeIfPresent(.defaultLevel)
+        accessibleRepositories = try container.sdkDecodeIfPresent(.accessibleRepositories)
     }
 }

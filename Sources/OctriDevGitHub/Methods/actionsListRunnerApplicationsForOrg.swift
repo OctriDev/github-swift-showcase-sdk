@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists binaries for the runner application that you can download and run. Authenticated users must have admin
     /// access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
     /// `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsListRunnerApplicationsForOrg(
+    static func actionsListRunnerApplicationsForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -43,7 +43,7 @@ extension ActionsMethods {
     ///     items**: 1. **Maximum items**: 100.
     ///   - workFolder: The working directory to be used for job execution, relative
     ///     to the runner install directory.
-    public static func actionsGenerateRunnerJitconfigForOrg(
+    static func actionsGenerateRunnerJitconfigForOrg(
         config: ClientConfig,
         org: String,
         name: String,
@@ -83,9 +83,9 @@ struct ActionsGenerateRunnerJitconfigForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.runnerGroupId, forKey: SdkCodingKey("runner_group_id"))
-        try keyedContainer.encode(self.labels, forKey: SdkCodingKey("labels"))
-        try keyedContainer.encodeIfPresent(self.workFolder, forKey: SdkCodingKey("work_folder"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(runnerGroupId, forKey: SdkCodingKey("runner_group_id"))
+        try keyedContainer.encode(labels, forKey: SdkCodingKey("labels"))
+        try keyedContainer.encodeIfPresent(workFolder, forKey: SdkCodingKey("work_folder"))
     }
 }

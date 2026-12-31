@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation. Updating required status
@@ -29,7 +29,7 @@ extension ReposMethods {
     ///     more fine-grained control.
     ///   - checks: The list of status checks to require in order to merge into this
     ///     branch.
-    public static func reposUpdateStatusCheckProtection(
+    static func reposUpdateStatusCheckProtection(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -54,7 +54,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/branches/",
                 sdkPathParameter("branch", branch),
-                "/protection/required_status_checks"
+                "/protection/required_status_checks",
             ].joined(),
             config: config,
             body: requestBody,
@@ -74,8 +74,8 @@ struct ReposUpdateStatusCheckProtectionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.strict, forKey: SdkCodingKey("strict"))
-        try keyedContainer.encodeIfPresent(self.contexts, forKey: SdkCodingKey("contexts"))
-        try keyedContainer.encodeIfPresent(self.checks, forKey: SdkCodingKey("checks"))
+        try keyedContainer.encodeIfPresent(strict, forKey: SdkCodingKey("strict"))
+        try keyedContainer.encodeIfPresent(contexts, forKey: SdkCodingKey("contexts"))
+        try keyedContainer.encodeIfPresent(checks, forKey: SdkCodingKey("checks"))
     }
 }

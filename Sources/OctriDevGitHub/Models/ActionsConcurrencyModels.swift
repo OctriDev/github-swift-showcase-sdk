@@ -75,7 +75,7 @@ public struct ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItem: Coda
         if let value = self.runHtmlUrl {
             try sdkValidateUri("run_html_url", value)
         }
-            try sdkValidateUri("position_url", self.positionUrl)
+        try sdkValidateUri("position_url", self.positionUrl)
         if let value = self.jobUrl {
             try sdkValidateUri("job_url", value)
         }
@@ -85,31 +85,31 @@ public struct ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItem: Coda
     }
 }
 
-extension ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItem {
-    public init(from decoder: Decoder) throws {
+public extension ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runId = try container.sdkDecodeRequired(.runId)
-        self.runName = try container.sdkDecodeRequired(.runName)
-        self.runUrl = try container.sdkDecodeIfPresent(.runUrl)
-        self.runHtmlUrl = try container.sdkDecodeIfPresent(.runHtmlUrl)
-        self.position = try container.sdkDecodeRequired(.position)
-        self.positionUrl = try container.sdkDecodeRequired(.positionUrl)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.jobId = try container.sdkDecodeIfPresent(.jobId)
-        self.jobName = try container.sdkDecodeIfPresent(.jobName)
-        self.jobUrl = try container.sdkDecodeIfPresent(.jobUrl)
-        self.jobHtmlUrl = try container.sdkDecodeIfPresent(.jobHtmlUrl)
-        if let value = self.runUrl {
+        runId = try container.sdkDecodeRequired(.runId)
+        runName = try container.sdkDecodeRequired(.runName)
+        runUrl = try container.sdkDecodeIfPresent(.runUrl)
+        runHtmlUrl = try container.sdkDecodeIfPresent(.runHtmlUrl)
+        position = try container.sdkDecodeRequired(.position)
+        positionUrl = try container.sdkDecodeRequired(.positionUrl)
+        status = try container.sdkDecodeRequired(.status)
+        jobId = try container.sdkDecodeIfPresent(.jobId)
+        jobName = try container.sdkDecodeIfPresent(.jobName)
+        jobUrl = try container.sdkDecodeIfPresent(.jobUrl)
+        jobHtmlUrl = try container.sdkDecodeIfPresent(.jobHtmlUrl)
+        if let value = runUrl {
             try sdkValidateUri("run_url", value)
         }
-        if let value = self.runHtmlUrl {
+        if let value = runHtmlUrl {
             try sdkValidateUri("run_html_url", value)
         }
-            try sdkValidateUri("position_url", self.positionUrl)
-        if let value = self.jobUrl {
+        try sdkValidateUri("position_url", positionUrl)
+        if let value = jobUrl {
             try sdkValidateUri("job_url", value)
         }
-        if let value = self.jobHtmlUrl {
+        if let value = jobHtmlUrl {
             try sdkValidateUri("job_html_url", value)
         }
     }
@@ -137,11 +137,11 @@ public struct ConcurrencyGroupRunList: Codable, SdkResource {
     }
 }
 
-extension ConcurrencyGroupRunList {
-    public init(from decoder: Decoder) throws {
+public extension ConcurrencyGroupRunList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.concurrencyGroups = try container.sdkDecodeRequired(.concurrencyGroups)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        concurrencyGroups = try container.sdkDecodeRequired(.concurrencyGroups)
     }
 }
 
@@ -171,17 +171,17 @@ public struct ConcurrencyGroupRunListConcurrencyGroupsItem: Codable {
         self.groupName = groupName
         self.groupUrl = groupUrl
         self.groupMembers = groupMembers
-            try sdkValidateUri("group_url", self.groupUrl)
+        try sdkValidateUri("group_url", self.groupUrl)
     }
 }
 
-extension ConcurrencyGroupRunListConcurrencyGroupsItem {
-    public init(from decoder: Decoder) throws {
+public extension ConcurrencyGroupRunListConcurrencyGroupsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupName = try container.sdkDecodeRequired(.groupName)
-        self.groupUrl = try container.sdkDecodeRequired(.groupUrl)
-        self.groupMembers = try container.sdkDecodeRequired(.groupMembers)
-            try sdkValidateUri("group_url", self.groupUrl)
+        groupName = try container.sdkDecodeRequired(.groupName)
+        groupUrl = try container.sdkDecodeRequired(.groupUrl)
+        groupMembers = try container.sdkDecodeRequired(.groupMembers)
+        try sdkValidateUri("group_url", groupUrl)
     }
 }
 
@@ -204,11 +204,11 @@ public struct ConcurrencyGroupList: Codable, SdkResource {
     }
 }
 
-extension ConcurrencyGroupList {
-    public init(from decoder: Decoder) throws {
+public extension ConcurrencyGroupList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.concurrencyGroups = try container.sdkDecodeRequired(.concurrencyGroups)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        concurrencyGroups = try container.sdkDecodeRequired(.concurrencyGroups)
     }
 }
 
@@ -242,18 +242,18 @@ public struct ConcurrencyGroup: Codable, SdkResource {
         self.groupUrl = groupUrl
         self.totalCount = totalCount
         self.groupMembers = groupMembers
-            try sdkValidateUri("group_url", self.groupUrl)
+        try sdkValidateUri("group_url", self.groupUrl)
     }
 }
 
-extension ConcurrencyGroup {
-    public init(from decoder: Decoder) throws {
+public extension ConcurrencyGroup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupName = try container.sdkDecodeRequired(.groupName)
-        self.groupUrl = try container.sdkDecodeRequired(.groupUrl)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.groupMembers = try container.sdkDecodeRequired(.groupMembers)
-            try sdkValidateUri("group_url", self.groupUrl)
+        groupName = try container.sdkDecodeRequired(.groupName)
+        groupUrl = try container.sdkDecodeRequired(.groupUrl)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        groupMembers = try container.sdkDecodeRequired(.groupMembers)
+        try sdkValidateUri("group_url", groupUrl)
     }
 }
 
@@ -276,21 +276,21 @@ public struct ConcurrencyGroupListConcurrencyGroupsItem: Codable {
         self.groupName = groupName
         self.groupUrl = groupUrl
         self.lastAcquiredAt = lastAcquiredAt
-            try sdkValidateUri("group_url", self.groupUrl)
+        try sdkValidateUri("group_url", self.groupUrl)
         if let value = self.lastAcquiredAt {
             try sdkValidateDateTime("last_acquired_at", sdkWireString(value))
         }
     }
 }
 
-extension ConcurrencyGroupListConcurrencyGroupsItem {
-    public init(from decoder: Decoder) throws {
+public extension ConcurrencyGroupListConcurrencyGroupsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupName = try container.sdkDecodeRequired(.groupName)
-        self.groupUrl = try container.sdkDecodeRequired(.groupUrl)
-        self.lastAcquiredAt = try container.sdkDecodeIfPresent(.lastAcquiredAt)
-            try sdkValidateUri("group_url", self.groupUrl)
-        if let value = self.lastAcquiredAt {
+        groupName = try container.sdkDecodeRequired(.groupName)
+        groupUrl = try container.sdkDecodeRequired(.groupUrl)
+        lastAcquiredAt = try container.sdkDecodeIfPresent(.lastAcquiredAt)
+        try sdkValidateUri("group_url", groupUrl)
+        if let value = lastAcquiredAt {
             try sdkValidateDateTime("last_acquired_at", sdkWireString(value))
         }
     }
@@ -364,28 +364,28 @@ public struct ConcurrencyGroupGroupMembersItem: Codable {
     }
 }
 
-extension ConcurrencyGroupGroupMembersItem {
-    public init(from decoder: Decoder) throws {
+public extension ConcurrencyGroupGroupMembersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runId = try container.sdkDecodeRequired(.runId)
-        self.runName = try container.sdkDecodeRequired(.runName)
-        self.runUrl = try container.sdkDecodeIfPresent(.runUrl)
-        self.runHtmlUrl = try container.sdkDecodeIfPresent(.runHtmlUrl)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.jobId = try container.sdkDecodeIfPresent(.jobId)
-        self.jobName = try container.sdkDecodeIfPresent(.jobName)
-        self.jobUrl = try container.sdkDecodeIfPresent(.jobUrl)
-        self.jobHtmlUrl = try container.sdkDecodeIfPresent(.jobHtmlUrl)
-        if let value = self.runUrl {
+        runId = try container.sdkDecodeRequired(.runId)
+        runName = try container.sdkDecodeRequired(.runName)
+        runUrl = try container.sdkDecodeIfPresent(.runUrl)
+        runHtmlUrl = try container.sdkDecodeIfPresent(.runHtmlUrl)
+        status = try container.sdkDecodeRequired(.status)
+        jobId = try container.sdkDecodeIfPresent(.jobId)
+        jobName = try container.sdkDecodeIfPresent(.jobName)
+        jobUrl = try container.sdkDecodeIfPresent(.jobUrl)
+        jobHtmlUrl = try container.sdkDecodeIfPresent(.jobHtmlUrl)
+        if let value = runUrl {
             try sdkValidateUri("run_url", value)
         }
-        if let value = self.runHtmlUrl {
+        if let value = runHtmlUrl {
             try sdkValidateUri("run_html_url", value)
         }
-        if let value = self.jobUrl {
+        if let value = jobUrl {
             try sdkValidateUri("job_url", value)
         }
-        if let value = self.jobHtmlUrl {
+        if let value = jobHtmlUrl {
             try sdkValidateUri("job_html_url", value)
         }
     }

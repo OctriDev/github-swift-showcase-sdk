@@ -37,13 +37,13 @@ public struct CodeScanningVariantAnalysisSkippedRepositories: Codable {
     }
 }
 
-extension CodeScanningVariantAnalysisSkippedRepositories {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningVariantAnalysisSkippedRepositories {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessMismatchRepos = try container.sdkDecodeRequired(.accessMismatchRepos)
-        self.notFoundRepos = try container.sdkDecodeRequired(.notFoundRepos)
-        self.noCodeqlDbRepos = try container.sdkDecodeRequired(.noCodeqlDbRepos)
-        self.overLimitRepos = try container.sdkDecodeRequired(.overLimitRepos)
+        accessMismatchRepos = try container.sdkDecodeRequired(.accessMismatchRepos)
+        notFoundRepos = try container.sdkDecodeRequired(.notFoundRepos)
+        noCodeqlDbRepos = try container.sdkDecodeRequired(.noCodeqlDbRepos)
+        overLimitRepos = try container.sdkDecodeRequired(.overLimitRepos)
     }
 }
 
@@ -83,14 +83,14 @@ public struct CodeScanningVariantAnalysisScannedRepositoriesItem: Codable {
     }
 }
 
-extension CodeScanningVariantAnalysisScannedRepositoriesItem {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningVariantAnalysisScannedRepositoriesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.analysisStatus = try container.sdkDecodeRequired(.analysisStatus)
-        self.resultCount = try container.sdkDecodeIfPresent(.resultCount)
-        self.artifactSizeInBytes = try container.sdkDecodeIfPresent(.artifactSizeInBytes)
-        self.failureMessage = try container.sdkDecodeIfPresent(.failureMessage)
+        repository = try container.sdkDecodeRequired(.repository)
+        analysisStatus = try container.sdkDecodeRequired(.analysisStatus)
+        resultCount = try container.sdkDecodeIfPresent(.resultCount)
+        artifactSizeInBytes = try container.sdkDecodeIfPresent(.artifactSizeInBytes)
+        failureMessage = try container.sdkDecodeIfPresent(.failureMessage)
     }
 }
 
@@ -146,17 +146,17 @@ public struct CodeScanningVariantAnalysisRepoTask: Codable, SdkResource {
     }
 }
 
-extension CodeScanningVariantAnalysisRepoTask {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningVariantAnalysisRepoTask {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.analysisStatus = try container.sdkDecodeRequired(.analysisStatus)
-        self.artifactSizeInBytes = try container.sdkDecodeIfPresent(.artifactSizeInBytes)
-        self.resultCount = try container.sdkDecodeIfPresent(.resultCount)
-        self.failureMessage = try container.sdkDecodeIfPresent(.failureMessage)
-        self.databaseCommitSha = try container.sdkDecodeIfPresent(.databaseCommitSha)
-        self.sourceLocationPrefix = try container.sdkDecodeIfPresent(.sourceLocationPrefix)
-        self.artifactUrl = try container.sdkDecodeIfPresent(.artifactUrl)
+        repository = try container.sdkDecodeRequired(.repository)
+        analysisStatus = try container.sdkDecodeRequired(.analysisStatus)
+        artifactSizeInBytes = try container.sdkDecodeIfPresent(.artifactSizeInBytes)
+        resultCount = try container.sdkDecodeIfPresent(.resultCount)
+        failureMessage = try container.sdkDecodeIfPresent(.failureMessage)
+        databaseCommitSha = try container.sdkDecodeIfPresent(.databaseCommitSha)
+        sourceLocationPrefix = try container.sdkDecodeIfPresent(.sourceLocationPrefix)
+        artifactUrl = try container.sdkDecodeIfPresent(.artifactUrl)
     }
 }
 
@@ -250,29 +250,29 @@ public struct CodeScanningVariantAnalysis: Codable, SdkResource {
     }
 }
 
-extension CodeScanningVariantAnalysis {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningVariantAnalysis {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.controllerRepo = try container.sdkDecodeRequired(.controllerRepo)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.queryLanguage = try container.sdkDecodeRequired(.queryLanguage)
-        self.queryPackUrl = try container.sdkDecodeRequired(.queryPackUrl)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.actionsWorkflowRunId = try container.sdkDecodeIfPresent(.actionsWorkflowRunId)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.scannedRepositories = try container.sdkDecodeIfPresent(.scannedRepositories)
-        self.skippedRepositories = try container.sdkDecodeIfPresent(.skippedRepositories)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        controllerRepo = try container.sdkDecodeRequired(.controllerRepo)
+        actor = try container.sdkDecodeRequired(.actor)
+        queryLanguage = try container.sdkDecodeRequired(.queryLanguage)
+        queryPackUrl = try container.sdkDecodeRequired(.queryPackUrl)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        actionsWorkflowRunId = try container.sdkDecodeIfPresent(.actionsWorkflowRunId)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        scannedRepositories = try container.sdkDecodeIfPresent(.scannedRepositories)
+        skippedRepositories = try container.sdkDecodeIfPresent(.skippedRepositories)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -298,11 +298,11 @@ public struct CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos: Codab
     }
 }
 
-extension CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryCount = try container.sdkDecodeRequired(.repositoryCount)
-        self.repositoryFullNames = try container.sdkDecodeRequired(.repositoryFullNames)
+        repositoryCount = try container.sdkDecodeRequired(.repositoryCount)
+        repositoryFullNames = try container.sdkDecodeRequired(.repositoryFullNames)
     }
 }
 
@@ -326,11 +326,11 @@ public struct CodeScanningVariantAnalysisSkippedRepoGroup: Codable {
     }
 }
 
-extension CodeScanningVariantAnalysisSkippedRepoGroup {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningVariantAnalysisSkippedRepoGroup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryCount = try container.sdkDecodeRequired(.repositoryCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        repositoryCount = try container.sdkDecodeRequired(.repositoryCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -367,14 +367,14 @@ public struct CodeScanningVariantAnalysisRepository: Codable {
         id: Int,
         name: String,
         fullName: String,
-        `private`: Bool,
+        private: Bool,
         stargazersCount: Int,
         updatedAt: Date?
     ) throws {
         self.id = id
         self.name = name
         self.fullName = fullName
-        self.`private` = `private`
+        self.private = `private`
         self.stargazersCount = stargazersCount
         self.updatedAt = updatedAt
         if let value = self.updatedAt {
@@ -383,16 +383,16 @@ public struct CodeScanningVariantAnalysisRepository: Codable {
     }
 }
 
-extension CodeScanningVariantAnalysisRepository {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningVariantAnalysisRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.fullName = try container.sdkDecodeRequired(.fullName)
-        self.`private` = try container.sdkDecodeRequired(.`private`)
-        self.stargazersCount = try container.sdkDecodeRequired(.stargazersCount)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.updatedAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        fullName = try container.sdkDecodeRequired(.fullName)
+        self.private = try container.sdkDecodeRequired(.private)
+        stargazersCount = try container.sdkDecodeRequired(.stargazersCount)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

@@ -7,17 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
-/// Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`, or
-/// `:admin`) to access. The authenticated user has explicit permission to access repositories they own, repositories
-/// where they are a collaborator, and repositories that they can access through an organization membership. You can
-/// find the permissions for the installation under the `permissions` key.
-    public func listInstallationsForAuthenticatedUser(
+public extension AppsNamespace {
+    /// Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`,
+    /// or
+    /// `:admin`) to access. The authenticated user has explicit permission to access repositories they own,
+    /// repositories
+    /// where they are a collaborator, and repositories that they can access through an organization membership. You can
+    /// find the permissions for the installation under the `permissions` key.
+    func listInstallationsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsListInstallationsForAuthenticatedUserResponse {
-        return try await AppsMethods.appsListInstallationsForAuthenticatedUser(
+        try await AppsMethods.appsListInstallationsForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -25,17 +27,20 @@ extension AppsNamespace {
         )
     }
 
-/// List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access for
-/// an installation. The authenticated user has explicit permission to access repositories they own, repositories where
-/// they are a collaborator, and repositories that they can access through an organization membership. The access the
-/// user has to each repository is included in the hash under the `permissions` key.
-    public func listInstallationReposForAuthenticatedUser(
+    /// List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access
+    /// for
+    /// an installation. The authenticated user has explicit permission to access repositories they own, repositories
+    /// where
+    /// they are a collaborator, and repositories that they can access through an organization membership. The access
+    /// the
+    /// user has to each repository is included in the hash under the `permissions` key.
+    func listInstallationReposForAuthenticatedUser(
         installationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsListInstallationReposForAuthenticatedUserResponse {
-        return try await AppsMethods.appsListInstallationReposForAuthenticatedUser(
+        try await AppsMethods.appsListInstallationReposForAuthenticatedUser(
             config: config,
             installationId: installationId,
             perPage: perPage,
@@ -44,14 +49,14 @@ extension AppsNamespace {
         )
     }
 
-/// Add a single repository to an installation. The authenticated user must have admin access to the repository.
+    /// Add a single repository to an installation. The authenticated user must have admin access to the repository.
     @discardableResult
-    public func addRepoToInstallationForAuthenticatedUser(
+    func addRepoToInstallationForAuthenticatedUser(
         installationId: Int,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AppsMethods.appsAddRepoToInstallationForAuthenticatedUser(
+        try await AppsMethods.appsAddRepoToInstallationForAuthenticatedUser(
             config: config,
             installationId: installationId,
             repositoryId: repositoryId,
@@ -59,16 +64,18 @@ extension AppsNamespace {
         )
     }
 
-/// Remove a single repository from an installation. The authenticated user must have admin access to the repository.
-/// The installation must have the `repository_selection` of `selected`. To use a PAT (classic) with this endpoint, the
-/// `repo` scope is required
+    /// Remove a single repository from an installation. The authenticated user must have admin access to the
+    /// repository.
+    /// The installation must have the `repository_selection` of `selected`. To use a PAT (classic) with this endpoint,
+    /// the
+    /// `repo` scope is required
     @discardableResult
-    public func removeRepoFromInstallationForAuthenticatedUser(
+    func removeRepoFromInstallationForAuthenticatedUser(
         installationId: Int,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AppsMethods.appsRemoveRepoFromInstallationForAuthenticatedUser(
+        try await AppsMethods.appsRemoveRepoFromInstallationForAuthenticatedUser(
             config: config,
             installationId: installationId,
             repositoryId: repositoryId,
@@ -76,13 +83,13 @@ extension AppsNamespace {
         )
     }
 
-/// Lists the active subscriptions for the authenticated user.
-    public func listSubscriptionsForAuthenticatedUser(
+    /// Lists the active subscriptions for the authenticated user.
+    func listSubscriptionsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [UserMarketplacePurchase] {
-        return try await AppsMethods.appsListSubscriptionsForAuthenticatedUser(
+        try await AppsMethods.appsListSubscriptionsForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -90,13 +97,13 @@ extension AppsNamespace {
         )
     }
 
-/// Lists the active subscriptions for the authenticated user.
-    public func listSubscriptionsForAuthenticatedUserStubbed(
+    /// Lists the active subscriptions for the authenticated user.
+    func listSubscriptionsForAuthenticatedUserStubbed(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [UserMarketplacePurchase] {
-        return try await AppsMethods.appsListSubscriptionsForAuthenticatedUserStubbed(
+        try await AppsMethods.appsListSubscriptionsForAuthenticatedUserStubbed(
             config: config,
             perPage: perPage,
             page: page,

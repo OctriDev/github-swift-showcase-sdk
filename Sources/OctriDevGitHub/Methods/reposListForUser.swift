@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
     /// `direction`; use `page` and `per_page` to paginate the results.
     ///
@@ -23,7 +23,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListForUser(
+    static func reposListForUser(
         config: ClientConfig,
         username: String,
         type: ReposListForUserType? = nil,
@@ -43,7 +43,8 @@ extension ReposMethods {
                 SdkQueryParameter("direction", value: direction),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListForUser", options: requestOptions)
+            ], decoder: .json, operationId: "reposListForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a redirect URL to download a plain text file of logs for a specific step of a workflow job. This link
     /// expires after 1 minute. Look for `Location:` in the response header to find the URL for the download. This
     /// endpoint is intended for selective retrieval of one step. To download complete job logs, use the job logs
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - jobId: The unique identifier of the job.
     ///   - stepNumber: The zero-based position number of the step in the job.
-    public static func actionsDownloadStepLogsForWorkflowRunJob(
+    static func actionsDownloadStepLogsForWorkflowRunJob(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension ActionsMethods {
                 sdkPathParameter("job_id", jobId),
                 "/steps/",
                 sdkPathParameter("step_number", stepNumber),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             decoder: .empty,

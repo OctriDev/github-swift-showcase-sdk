@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Removes the public membership for the authenticated user from the specified organization, unless public
     /// visibility is enforced by default.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsRemovePublicMembershipForAuthenticatedUser(
+    static func orgsRemovePublicMembershipForAuthenticatedUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -26,7 +26,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/public_members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

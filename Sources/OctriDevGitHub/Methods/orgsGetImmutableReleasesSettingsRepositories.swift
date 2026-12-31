@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List all of the repositories that have been selected for immutable releases enforcement in an organization.
     /// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func orgsGetImmutableReleasesSettingsRepositories(
+    static func orgsGetImmutableReleasesSettingsRepositories(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -31,7 +31,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "orgsGetImmutableReleasesSettingsRepositories", options: requestOptions)
+            ], decoder: .json, operationId: "orgsGetImmutableReleasesSettingsRepositories", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -47,7 +48,7 @@ extension OrgsMethods {
     ///     can add and remove individual repositories using the Enable a selected
     ///     repository for immutable releases in an organization and Disable a selected
     ///     repository for immutable releases in an organization endpoints.
-    public static func orgsSetImmutableReleasesSettingsRepositories(
+    static func orgsSetImmutableReleasesSettingsRepositories(
         config: ClientConfig,
         org: String,
         selectedRepositoryIds: [Int],
@@ -75,6 +76,6 @@ struct OrgsSetImmutableReleasesSettingsRepositoriesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateDeploymentStatus")
         let actual = try await client.repos.createDeploymentStatus(
-                    options: ReposMethods.ReposCreateDeploymentStatusOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        deploymentId: 1,
-                        state: example.argument("state"),
-                        targetUrl: example.argument("targetUrl"),
-                        logUrl: "https://example.com/deployment/42/output",
-                        description: "Deployment finished successfully.",
-                        environment: "production",
-                        environmentUrl: example.argument("targetUrl"),
-                        autoInactive: example.argument("targetUrl")
-                    )
-                )
+            options: ReposMethods.ReposCreateDeploymentStatusOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                deploymentId: 1,
+                state: example.argument("state"),
+                targetUrl: example.argument("targetUrl"),
+                logUrl: "https://example.com/deployment/42/output",
+                description: "Deployment finished successfully.",
+                environment: "production",
+                environmentUrl: example.argument("targetUrl"),
+                autoInactive: example.argument("targetUrl")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposCreateDeploymentStatus", "422")
         await example.expectError(422) {
-        try await client.repos.createDeploymentStatus(
-                    options: ReposMethods.ReposCreateDeploymentStatusOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        deploymentId: 1,
-                        state: example.argument("state"),
-                        targetUrl: example.argument("targetUrl"),
-                        logUrl: "https://example.com/deployment/42/output",
-                        description: "Deployment finished successfully.",
-                        environment: "production",
-                        environmentUrl: example.argument("targetUrl"),
-                        autoInactive: example.argument("targetUrl")
-                    )
+            try await client.repos.createDeploymentStatus(
+                options: ReposMethods.ReposCreateDeploymentStatusOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    deploymentId: 1,
+                    state: example.argument("state"),
+                    targetUrl: example.argument("targetUrl"),
+                    logUrl: "https://example.com/deployment/42/output",
+                    description: "Deployment finished successfully.",
+                    environment: "production",
+                    environmentUrl: example.argument("targetUrl"),
+                    autoInactive: example.argument("targetUrl")
                 )
+            )
         }
     }
 }

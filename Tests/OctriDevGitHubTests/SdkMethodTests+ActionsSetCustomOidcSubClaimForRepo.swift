@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsSetCustomOidcSubClaimForRepo")
         let actual = try await client.actions.setCustomOidcSubClaimForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    useDefault: false,
-                    includeClaimKeys: ["repo", "context"],
-                    useImmutableSubject: example.argument("useImmutableSubject")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            useDefault: false,
+            includeClaimKeys: ["repo", "context"],
+            useImmutableSubject: example.argument("useImmutableSubject")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("actionsSetCustomOidcSubClaimForRepo", "400")
         await example.expectError(400) {
-        try await client.actions.setCustomOidcSubClaimForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    useDefault: false,
-                    includeClaimKeys: ["repo", "context"],
-                    useImmutableSubject: example.argument("useImmutableSubject")
-                )
+            try await client.actions.setCustomOidcSubClaimForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                useDefault: false,
+                includeClaimKeys: ["repo", "context"],
+                useImmutableSubject: example.argument("useImmutableSubject")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// An import can be updated with credentials or a project choice by passing in the appropriate parameters in this
     /// API request. If no parameters are provided, the import will be restarted. Some servers (e.g. TFS servers) can
     /// have several projects at a single URL. In those cases the import progress will have the status
@@ -29,7 +29,7 @@ extension MigrationsMethods {
     ///     imported.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func migrationsUpdateImport(
+    static func migrationsUpdateImport(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -80,9 +80,9 @@ struct MigrationsUpdateImportRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.vcsUsername, forKey: SdkCodingKey("vcs_username"))
-        try keyedContainer.encodeIfPresent(self.vcsPassword, forKey: SdkCodingKey("vcs_password"))
-        try keyedContainer.encodeIfPresent(self.vcs, forKey: SdkCodingKey("vcs"))
-        try keyedContainer.encodeIfPresent(self.tfvcProject, forKey: SdkCodingKey("tfvc_project"))
+        try keyedContainer.encodeIfPresent(vcsUsername, forKey: SdkCodingKey("vcs_username"))
+        try keyedContainer.encodeIfPresent(vcsPassword, forKey: SdkCodingKey("vcs_password"))
+        try keyedContainer.encodeIfPresent(vcs, forKey: SdkCodingKey("vcs"))
+        try keyedContainer.encodeIfPresent(tfvcProject, forKey: SdkCodingKey("tfvc_project"))
     }
 }

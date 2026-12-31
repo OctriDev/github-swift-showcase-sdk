@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesCreate")
         let actual = try await client.issues.create(
-                    options: IssuesMethods.IssuesCreateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        title: example.argument("title"),
-                        body: "I'm having a problem with this.",
-                        assignee: example.argument("assignee"),
-                        milestone: example.argument("milestone"),
-                        labels: example.argument("labels"),
-                        assignees: ["octocat"],
-                        issueFieldValues: example.argument("assignee"),
-                        type: example.argument("assignee"),
-                        parentIssueId: example.argument("assignee")
-                    )
-                )
+            options: IssuesMethods.IssuesCreateOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                title: example.argument("title"),
+                body: "I'm having a problem with this.",
+                assignee: example.argument("assignee"),
+                milestone: example.argument("milestone"),
+                labels: example.argument("labels"),
+                assignees: ["octocat"],
+                issueFieldValues: example.argument("assignee"),
+                type: example.argument("assignee"),
+                parentIssueId: example.argument("assignee")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("issuesCreate", "400")
         await example.expectError(400) {
-        try await client.issues.create(
-                    options: IssuesMethods.IssuesCreateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        title: example.argument("title"),
-                        body: "I'm having a problem with this.",
-                        assignee: example.argument("assignee"),
-                        milestone: example.argument("milestone"),
-                        labels: example.argument("labels"),
-                        assignees: ["octocat"],
-                        issueFieldValues: example.argument("assignee"),
-                        type: example.argument("assignee"),
-                        parentIssueId: example.argument("assignee")
-                    )
+            try await client.issues.create(
+                options: IssuesMethods.IssuesCreateOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    title: example.argument("title"),
+                    body: "I'm having a problem with this.",
+                    assignee: example.argument("assignee"),
+                    milestone: example.argument("milestone"),
+                    labels: example.argument("labels"),
+                    assignees: ["octocat"],
+                    issueFieldValues: example.argument("assignee"),
+                    type: example.argument("assignee"),
+                    parentIssueId: example.argument("assignee")
                 )
+            )
         }
     }
 }

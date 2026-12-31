@@ -9,7 +9,7 @@ import Foundation
 
 public enum ReposMethods {}
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists repositories for the specified organization. > [!NOTE] > In order to see the `security_and_analysis` block
     /// for a repository you must have admin permissions for the repository or be an owner or security manager for the
     /// organization that owns the repository. For more information, see "Managing security managers in your
@@ -25,7 +25,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListForOrg(
+    static func reposListForOrg(
         config: ClientConfig,
         org: String,
         type: ReposListForOrgType? = nil,
@@ -45,7 +45,8 @@ extension ReposMethods {
                 SdkQueryParameter("direction", value: direction),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "reposListForOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

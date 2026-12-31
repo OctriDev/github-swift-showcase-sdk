@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// Returns a single reference from your Git database. The `:ref` in the URL must be formatted as `heads/<branch
     /// name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn't match an existing ref, a `404` is
     /// returned. > [!NOTE] > You need to explicitly [request a pull
@@ -22,7 +22,7 @@ extension GitMethods {
     ///   - ref: The Git reference. For more information, see "[Git
     ///     References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
     ///     the Git documentation.
-    public static func gitGetRef(
+    static func gitGetRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension GitMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/git/ref/",
-                sdkPathParameter("ref", ref)
+                sdkPathParameter("ref", ref),
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// Fetches the status of a migration. The `state` of a migration can be one of the following values: * `pending`,
     /// which means the migration hasn't started yet. * `exporting`, which means the migration is in progress. *
     /// `exported`, which means the migration finished successfully. * `failed`, which means the migration failed.
@@ -16,7 +16,7 @@ extension MigrationsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - migrationId: The unique identifier of the migration.
     ///   - exclude: Exclude attributes from the API response to improve performance
-    public static func migrationsGetStatusForOrg(
+    static func migrationsGetStatusForOrg(
         config: ClientConfig,
         org: String,
         migrationId: Int,
@@ -29,7 +29,7 @@ extension MigrationsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/migrations/",
-                sdkPathParameter("migration_id", migrationId)
+                sdkPathParameter("migration_id", migrationId),
             ].joined(),
             config: config,
             query: [
@@ -38,7 +38,8 @@ extension MigrationsMethods {
             decoder: .json,
             operationId: "migrationsGetStatusForOrg",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension MigrationsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func migrationsListForAuthenticatedUser(
+    static func migrationsListForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -69,7 +70,8 @@ extension MigrationsMethods {
             decoder: .json,
             operationId: "migrationsListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

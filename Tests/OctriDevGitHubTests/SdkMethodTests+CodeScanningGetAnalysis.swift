@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningGetAnalysis")
         let actual = try await client.codeScanning.getAnalysis(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    analysisId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            analysisId: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningGetAnalysis", "403")
         await example.expectError(403) {
-        try await client.codeScanning.getAnalysis(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    analysisId: 1
-                )
+            try await client.codeScanning.getAnalysis(
+                owner: "octocat",
+                repo: "Hello-World",
+                analysisId: 1
+            )
         }
     }
 }

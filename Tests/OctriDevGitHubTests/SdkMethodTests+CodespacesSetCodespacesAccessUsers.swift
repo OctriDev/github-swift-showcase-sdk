@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testCodespacesSetCodespacesAccessUsers() async throws {
         let client = try mockClient()
         _ = try await client.codespaces.setCodespacesAccessUsers(
-                    org: "org",
-                    selectedUsernames: ["johnDoe", "atomIO"]
-                )
+            org: "org",
+            selectedUsernames: ["johnDoe", "atomIO"]
+        )
     }
 
     func testCodespacesSetCodespacesAccessUsers404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codespacesSetCodespacesAccessUsers", "404")
         await example.expectError(404) {
-        try await client.codespaces.setCodespacesAccessUsers(
-                    org: "org",
-                    selectedUsernames: ["johnDoe", "atomIO"]
-                )
+            try await client.codespaces.setCodespacesAccessUsers(
+                org: "org",
+                selectedUsernames: ["johnDoe", "atomIO"]
+            )
         }
     }
 }

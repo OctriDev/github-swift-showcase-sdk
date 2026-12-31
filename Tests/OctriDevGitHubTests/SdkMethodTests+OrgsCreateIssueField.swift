@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsCreateIssueField")
         let actual = try await client.orgs.createIssueField(
-                    org: "org",
-                    name: "Priority",
-                    dataType: example.argument("dataType"),
-                    description: "Level of importance for the issue",
-                    visibility: example.argument("visibility"),
-                    options: example.argument("options")
-                )
+            org: "org",
+            name: "Priority",
+            dataType: example.argument("dataType"),
+            description: "Level of importance for the issue",
+            visibility: example.argument("visibility"),
+            options: example.argument("options")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsCreateIssueField", "404")
         await example.expectError(404) {
-        try await client.orgs.createIssueField(
-                    org: "org",
-                    name: "Priority",
-                    dataType: example.argument("dataType"),
-                    description: "Level of importance for the issue",
-                    visibility: example.argument("visibility"),
-                    options: example.argument("options")
-                )
+            try await client.orgs.createIssueField(
+                org: "org",
+                name: "Priority",
+                dataType: example.argument("dataType"),
+                description: "Level of importance for the issue",
+                visibility: example.argument("visibility"),
+                options: example.argument("options")
+            )
         }
     }
 }

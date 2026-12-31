@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List deployment records for an artifact metadata associated with an organization.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - subjectDigest: The SHA256 digest of the artifact, in the form
     ///     `sha256:HEX_DIGEST`.
-    public static func orgsListArtifactDeploymentRecords(
+    static func orgsListArtifactDeploymentRecords(
         config: ClientConfig,
         org: String,
         subjectDigest: String,
@@ -30,7 +30,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/artifacts/",
                 sdkPathParameter("subject_digest", subjectDigest),
-                "/metadata/deployment-records"
+                "/metadata/deployment-records",
             ].joined(),
             config: config,
             decoder: .json,
@@ -48,7 +48,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - subjectDigest: The parameter should be set to the attestation's subject's
     ///     SHA256 digest, in the form `sha256:HEX_DIGEST`.
-    public static func orgsListArtifactStorageRecords(
+    static func orgsListArtifactStorageRecords(
         config: ClientConfig,
         org: String,
         subjectDigest: String,
@@ -64,7 +64,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/artifacts/",
                 sdkPathParameter("subject_digest", subjectDigest),
-                "/metadata/storage-records"
+                "/metadata/storage-records",
             ].joined(),
             config: config,
             decoder: .json,

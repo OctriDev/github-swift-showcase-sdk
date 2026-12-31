@@ -19,10 +19,10 @@ public struct PullRequestStacksCreateResponseBase: Codable {
     }
 }
 
-extension PullRequestStacksCreateResponseBase {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksCreateResponseBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
+        ref = try container.sdkDecodeRequired(.ref)
     }
 }
 
@@ -66,24 +66,24 @@ public struct PullRequestStacksGetResponse: Codable {
         self.open = open
         self.createdAt = createdAt
         self.pullRequests = pullRequests
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension PullRequestStacksGetResponse {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksGetResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.open = try container.sdkDecodeRequired(.open)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.pullRequests = try container.sdkDecodeRequired(.pullRequests)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        base = try container.sdkDecodeRequired(.base)
+        open = try container.sdkDecodeRequired(.open)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        pullRequests = try container.sdkDecodeRequired(.pullRequests)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -99,10 +99,10 @@ public struct PullRequestStacksUnstackResponseBase: Codable {
     }
 }
 
-extension PullRequestStacksUnstackResponseBase {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksUnstackResponseBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
+        ref = try container.sdkDecodeRequired(.ref)
     }
 }
 
@@ -146,24 +146,24 @@ public struct PullRequestStacksAddResponse: Codable {
         self.open = open
         self.createdAt = createdAt
         self.pullRequests = pullRequests
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension PullRequestStacksAddResponse {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksAddResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.open = try container.sdkDecodeRequired(.open)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.pullRequests = try container.sdkDecodeRequired(.pullRequests)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        base = try container.sdkDecodeRequired(.base)
+        open = try container.sdkDecodeRequired(.open)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        pullRequests = try container.sdkDecodeRequired(.pullRequests)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -216,16 +216,16 @@ public struct PullsCreateReviewRequestBodyCommentsItem: Codable {
     }
 }
 
-extension PullsCreateReviewRequestBodyCommentsItem {
-    public init(from decoder: Decoder) throws {
+public extension PullsCreateReviewRequestBodyCommentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.position = try container.sdkDecodeIfPresent(.position)
-        self.line = try container.sdkDecodeIfPresent(.line)
-        self.side = try container.sdkDecodeIfPresent(.side)
-        self.startLine = try container.sdkDecodeIfPresent(.startLine)
-        self.startSide = try container.sdkDecodeIfPresent(.startSide)
+        path = try container.sdkDecodeRequired(.path)
+        body = try container.sdkDecodeRequired(.body)
+        position = try container.sdkDecodeIfPresent(.position)
+        line = try container.sdkDecodeIfPresent(.line)
+        side = try container.sdkDecodeIfPresent(.side)
+        startLine = try container.sdkDecodeIfPresent(.startLine)
+        startSide = try container.sdkDecodeIfPresent(.startSide)
     }
 }
 
@@ -269,24 +269,24 @@ public struct PullRequestStacksCreateResponse: Codable {
         self.open = open
         self.createdAt = createdAt
         self.pullRequests = pullRequests
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension PullRequestStacksCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.open = try container.sdkDecodeRequired(.open)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.pullRequests = try container.sdkDecodeRequired(.pullRequests)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        base = try container.sdkDecodeRequired(.base)
+        open = try container.sdkDecodeRequired(.open)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        pullRequests = try container.sdkDecodeRequired(.pullRequests)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -305,11 +305,11 @@ public struct PullsUpdateBranchResponse: Codable {
     }
 }
 
-extension PullsUpdateBranchResponse {
-    public init(from decoder: Decoder) throws {
+public extension PullsUpdateBranchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        message = try container.sdkDecodeIfPresent(.message)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -325,10 +325,10 @@ public struct PullRequestStacksAddResponseBase: Codable {
     }
 }
 
-extension PullRequestStacksAddResponseBase {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksAddResponseBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
+        ref = try container.sdkDecodeRequired(.ref)
     }
 }
 
@@ -372,24 +372,24 @@ public struct PullRequestStacksUnstackResponse: Codable {
         self.open = open
         self.createdAt = createdAt
         self.pullRequests = pullRequests
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension PullRequestStacksUnstackResponse {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksUnstackResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.open = try container.sdkDecodeRequired(.open)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.pullRequests = try container.sdkDecodeRequired(.pullRequests)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        base = try container.sdkDecodeRequired(.base)
+        open = try container.sdkDecodeRequired(.open)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        pullRequests = try container.sdkDecodeRequired(.pullRequests)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -405,9 +405,9 @@ public struct PullRequestStacksGetResponseBase: Codable {
     }
 }
 
-extension PullRequestStacksGetResponseBase {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStacksGetResponseBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
+        ref = try container.sdkDecodeRequired(.ref)
     }
 }

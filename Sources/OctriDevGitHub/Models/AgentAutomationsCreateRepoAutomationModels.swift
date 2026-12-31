@@ -36,12 +36,12 @@ public struct AgentAutomationsCreateRepoAutomationUnprocessableEntityError: Coda
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationUnprocessableEntityError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationUnprocessableEntityError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -63,11 +63,11 @@ public struct AgentAutomationsCreateRepoAutomationNotFoundErrorErrorsItem: Codab
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -102,12 +102,12 @@ public struct AgentAutomationsCreateRepoAutomationBadRequestError: Codable {
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -129,11 +129,11 @@ public struct AgentAutomationsCreateRepoAutomationBadRequestErrorErrorsItem: Cod
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -164,12 +164,12 @@ public struct AgentAutomationsCreateRepoAutomationNotFoundError: Codable {
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -194,11 +194,11 @@ public struct AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrors
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationUnprocessableEntityErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -220,11 +220,11 @@ public struct AgentAutomationsCreateRepoAutomationUnauthorizedErrorErrorsItem: C
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationUnauthorizedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationUnauthorizedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -259,12 +259,12 @@ public struct AgentAutomationsCreateRepoAutomationUnauthorizedError: Codable {
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -286,11 +286,11 @@ public struct AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsIte
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationPermissionDeniedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -325,12 +325,12 @@ public struct AgentAutomationsCreateRepoAutomationPermissionDeniedError: Codable
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 

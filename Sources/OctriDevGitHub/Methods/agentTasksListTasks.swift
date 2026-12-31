@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentTasksMethods {
+public extension AgentTasksMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for the
     /// authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
     /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
@@ -26,7 +26,7 @@ extension AgentTasksMethods {
     ///     tasks. When `false` or omitted, returns only non-archived tasks. Defaults to
     ///     `false`.
     ///   - since: Only show tasks updated at or after this time (ISO 8601 timestamp)
-    public static func agentTasksListTasks(
+    static func agentTasksListTasks(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -37,15 +37,15 @@ extension AgentTasksMethods {
         since: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksListTasksResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -69,8 +69,9 @@ extension AgentTasksMethods {
                 "400": AgentTasksListTasksBadRequestError.self,
                 "401": AgentTasksListTasksUnauthorizedError.self,
                 "403": AgentTasksListTasksPermissionDeniedError.self,
-                "422": AgentTasksListTasksUnprocessableEntityError.self
-            ])
+                "422": AgentTasksListTasksUnprocessableEntityError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

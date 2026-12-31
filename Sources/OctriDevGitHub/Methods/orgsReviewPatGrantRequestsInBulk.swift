@@ -26,11 +26,11 @@ extension OrgsMethods {
         reason: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        if let patRequestIds = patRequestIds {
+        if let patRequestIds {
             try validateItems("pat_request_ids", patRequestIds, min: 1, max: 100)
         }
 
-        if let reason = reason {
+        if let reason {
             try validateLength("reason", reason, max: 1024)
         }
 
@@ -52,7 +52,7 @@ extension OrgsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data
@@ -69,9 +69,9 @@ extension OrgsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
-            try keyedContainer.encodeIfPresent(self.patRequestIds, forKey: SdkCodingKey("pat_request_ids"))
-            try keyedContainer.encodeIfPresent(self.reason, forKey: SdkCodingKey("reason"))
+            try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
+            try keyedContainer.encodeIfPresent(patRequestIds, forKey: SdkCodingKey("pat_request_ids"))
+            try keyedContainer.encodeIfPresent(reason, forKey: SdkCodingKey("reason"))
         }
     }
 }

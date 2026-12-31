@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsCreateArtifactStorageRecord")
         let actual = try await client.orgs.createArtifactStorageRecord(
-                    options: OrgsMethods.OrgsCreateArtifactStorageRecordOptions(
-                        org: "org",
-                        name: "libfoo",
-                        digest: example.argument("digest"),
-                        registryUrl: "https://reg.example.com/artifactory/",
-                        version: "1.2.3",
-                        artifactUrl: "https://reg.example.com/artifactory/bar/libfoo-1.2.3",
-                        path: example.argument("path"),
-                        repository: "bar",
-                        status: example.argument("status"),
-                        githubRepository: example.argument("path"),
-                        returnRecords: example.argument("path")
-                    )
-                )
+            options: OrgsMethods.OrgsCreateArtifactStorageRecordOptions(
+                org: "org",
+                name: "libfoo",
+                digest: example.argument("digest"),
+                registryUrl: "https://reg.example.com/artifactory/",
+                version: "1.2.3",
+                artifactUrl: "https://reg.example.com/artifactory/bar/libfoo-1.2.3",
+                path: example.argument("path"),
+                repository: "bar",
+                status: example.argument("status"),
+                githubRepository: example.argument("path"),
+                returnRecords: example.argument("path")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsCreateArtifactStorageRecord", "403")
         await example.expectError(403) {
-        try await client.orgs.createArtifactStorageRecord(
-                    options: OrgsMethods.OrgsCreateArtifactStorageRecordOptions(
-                        org: "org",
-                        name: "libfoo",
-                        digest: example.argument("digest"),
-                        registryUrl: "https://reg.example.com/artifactory/",
-                        version: "1.2.3",
-                        artifactUrl: "https://reg.example.com/artifactory/bar/libfoo-1.2.3",
-                        path: example.argument("path"),
-                        repository: "bar",
-                        status: example.argument("status"),
-                        githubRepository: example.argument("path"),
-                        returnRecords: example.argument("path")
-                    )
+            try await client.orgs.createArtifactStorageRecord(
+                options: OrgsMethods.OrgsCreateArtifactStorageRecordOptions(
+                    org: "org",
+                    name: "libfoo",
+                    digest: example.argument("digest"),
+                    registryUrl: "https://reg.example.com/artifactory/",
+                    version: "1.2.3",
+                    artifactUrl: "https://reg.example.com/artifactory/bar/libfoo-1.2.3",
+                    path: example.argument("path"),
+                    repository: "bar",
+                    status: example.argument("status"),
+                    githubRepository: example.argument("path"),
+                    returnRecords: example.argument("path")
                 )
+            )
         }
     }
 }

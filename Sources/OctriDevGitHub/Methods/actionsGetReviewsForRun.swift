@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint with a private repository.
     ///
@@ -17,7 +17,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsGetReviewsForRun(
+    static func actionsGetReviewsForRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/approvals"
+                "/approvals",
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,7 +53,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsApproveWorkflowRun(
+    static func actionsApproveWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,7 +69,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/approve"
+                "/approve",
             ].joined(),
             config: config,
             decoder: .json,

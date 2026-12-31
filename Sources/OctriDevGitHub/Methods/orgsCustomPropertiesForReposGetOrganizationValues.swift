@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists organization repositories with all of their custom property values. Organization members can read these
     /// properties.
     ///
@@ -24,7 +24,7 @@ extension OrgsMethods {
     ///     format of the query, see Constructing a search query. See "[Searching for
     ///     repositories](https://docs.github.com/articles/searching-for-repositories/)"
     ///     for a detailed list of qualifiers.
-    public static func orgsCustomPropertiesForReposGetOrganizationValues(
+    static func orgsCustomPropertiesForReposGetOrganizationValues(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -44,7 +44,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsCustomPropertiesForReposGetOrganizationValues",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

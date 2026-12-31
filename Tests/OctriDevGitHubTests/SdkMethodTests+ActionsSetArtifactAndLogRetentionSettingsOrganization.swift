@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testActionsSetArtifactAndLogRetentionSettingsOrganization() async throws {
         let client = try mockClient()
         _ = try await client.actions.setArtifactAndLogRetentionSettingsOrganization(
-                    org: "org",
-                    days: 100
-                )
+            org: "org",
+            days: 100
+        )
     }
 
     func testActionsSetArtifactAndLogRetentionSettingsOrganization403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsSetArtifactAndLogRetentionSettingsOrganization", "403")
         await example.expectError(403) {
-        try await client.actions.setArtifactAndLogRetentionSettingsOrganization(
-                    org: "org",
-                    days: 100
-                )
+            try await client.actions.setArtifactAndLogRetentionSettingsOrganization(
+                org: "org",
+                days: 100
+            )
         }
     }
 }

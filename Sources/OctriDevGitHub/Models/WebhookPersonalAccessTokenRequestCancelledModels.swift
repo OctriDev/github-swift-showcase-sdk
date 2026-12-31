@@ -50,15 +50,15 @@ public struct WebhookPersonalAccessTokenRequestCancelled: Codable {
     }
 }
 
-extension WebhookPersonalAccessTokenRequestCancelled {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPersonalAccessTokenRequestCancelled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.personalAccessTokenRequest = try container.sdkDecodeRequired(.personalAccessTokenRequest)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.installation = try container.sdkDecodeRequired(.installation)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        action = try container.sdkDecodeRequired(.action)
+        personalAccessTokenRequest = try container.sdkDecodeRequired(.personalAccessTokenRequest)
+        organization = try container.sdkDecodeRequired(.organization)
+        sender = try container.sdkDecodeRequired(.sender)
+        installation = try container.sdkDecodeRequired(.installation)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
     }
 }
 

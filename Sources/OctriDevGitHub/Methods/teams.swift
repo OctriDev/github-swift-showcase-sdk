@@ -9,7 +9,7 @@ import Foundation
 
 public enum TeamsMethods {}
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Lists all teams in an organization that are visible to the authenticated user.
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension TeamsMethods {
     ///     "Using pagination in the REST API."
     ///   - teamType: Filter team results by their type. For more information, see
     ///     "What kind of team should I use?"
-    public static func teamsList(
+    static func teamsList(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -36,7 +36,8 @@ extension TeamsMethods {
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("team_type", value: teamType),
-            ], decoder: .json, operationId: "teamsList", options: requestOptions, errors: ["403": BasicError.self])
+            ], decoder: .json, operationId: "teamsList", options: requestOptions, errors: ["403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

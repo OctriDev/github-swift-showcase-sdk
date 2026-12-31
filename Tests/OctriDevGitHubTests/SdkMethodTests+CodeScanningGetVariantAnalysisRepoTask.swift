@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningGetVariantAnalysisRepoTask")
         let actual = try await client.codeScanning.getVariantAnalysisRepoTask(
-                    owner: "octocat",
-                    repo: "repo",
-                    codeqlVariantAnalysisId: 1,
-                    repoOwner: "repo_owner",
-                    repoName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "repo",
+            codeqlVariantAnalysisId: 1,
+            repoOwner: "repo_owner",
+            repoName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codeScanningGetVariantAnalysisRepoTask", "404")
         await example.expectError(404) {
-        try await client.codeScanning.getVariantAnalysisRepoTask(
-                    owner: "octocat",
-                    repo: "repo",
-                    codeqlVariantAnalysisId: 1,
-                    repoOwner: "repo_owner",
-                    repoName: "Example Name"
-                )
+            try await client.codeScanning.getVariantAnalysisRepoTask(
+                owner: "octocat",
+                repo: "repo",
+                codeqlVariantAnalysisId: 1,
+                repoOwner: "repo_owner",
+                repoName: "Example Name"
+            )
         }
     }
 }

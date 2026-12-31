@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsApproveWorkflowRun")
         let actual = try await client.actions.approveWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runId: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsApproveWorkflowRun", "403")
         await example.expectError(403) {
-        try await client.actions.approveWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1
-                )
+            try await client.actions.approveWorkflowRun(
+                owner: "octocat",
+                repo: "Hello-World",
+                runId: 1
+            )
         }
     }
 }

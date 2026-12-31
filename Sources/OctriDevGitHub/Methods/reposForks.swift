@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page`
     /// and `per_page` to paginate the results.
     ///
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListForks(
+    static func reposListForks(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,8 @@ extension ReposMethods {
                 SdkQueryParameter("sort", value: sort),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListForks", options: requestOptions, errors: ["400": BasicError.self])
+            ], decoder: .json, operationId: "reposListForks", options: requestOptions, errors: ["400": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

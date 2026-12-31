@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
     /// `per_page` to paginate the results.
     ///
@@ -17,7 +17,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListCommits(
+    static func gistsListCommits(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
@@ -35,7 +35,8 @@ extension GistsMethods {
             decoder: .json,
             operationId: "gistsListCommits",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

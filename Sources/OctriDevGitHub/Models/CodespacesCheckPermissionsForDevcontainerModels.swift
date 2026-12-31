@@ -21,9 +21,9 @@ public struct CodespacesPermissionsCheckForDevcontainer: Codable, SdkResource {
     }
 }
 
-extension CodespacesPermissionsCheckForDevcontainer {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesPermissionsCheckForDevcontainer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accepted = try container.sdkDecodeRequired(.accepted)
+        accepted = try container.sdkDecodeRequired(.accepted)
     }
 }

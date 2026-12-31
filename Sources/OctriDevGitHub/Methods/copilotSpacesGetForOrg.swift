@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Gets details about a specific Copilot Space owned by an organization. The authenticated user must have read
     /// access to the Space. Internal Spaces require the authenticated user to be a member of the organization or have
     /// been granted read permissions. OAuth app tokens and personal access tokens (classic) need the `read:org` scope
@@ -18,7 +18,7 @@ extension CopilotSpacesMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
-    public static func copilotSpacesGetForOrg(
+    static func copilotSpacesGetForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -30,7 +30,7 @@ extension CopilotSpacesMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/copilot-spaces/",
-                sdkPathParameter("space_number", spaceNumber)
+                sdkPathParameter("space_number", spaceNumber),
             ].joined(),
             config: config,
             decoder: .json,

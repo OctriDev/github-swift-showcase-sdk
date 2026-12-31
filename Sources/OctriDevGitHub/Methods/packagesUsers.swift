@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists all packages that are in a specific user's namespace, that the requesting user has access to, and that
     /// encountered a conflict during Docker migration. OAuth app tokens and personal access tokens (classic) need the
     /// `read:packages` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func packagesListDockerMigrationConflictingPackagesForUser(
+    static func packagesListDockerMigrationConflictingPackagesForUser(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil

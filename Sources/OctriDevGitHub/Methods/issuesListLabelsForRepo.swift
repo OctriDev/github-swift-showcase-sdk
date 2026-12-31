@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page`
     /// to paginate the results.
     ///
@@ -22,7 +22,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListLabelsForRepo(
+    static func issuesListLabelsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListLabelsForRepo",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

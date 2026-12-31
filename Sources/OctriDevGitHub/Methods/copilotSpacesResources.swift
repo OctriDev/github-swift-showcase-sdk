@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Lists all resources attached to a specific Copilot Space owned by an organization. The authenticated user must
     /// have appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
     /// `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
@@ -17,7 +17,7 @@ extension CopilotSpacesMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
-    public static func copilotSpacesListResourcesForOrg(
+    static func copilotSpacesListResourcesForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -30,7 +30,7 @@ extension CopilotSpacesMethods {
                 sdkPathParameter("org", org),
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
-                "/resources"
+                "/resources",
             ].joined(),
             config: config,
             decoder: .json,
@@ -55,7 +55,7 @@ extension CopilotSpacesMethods {
     ///   - spaceNumber: The unique identifier of the Copilot Space.
     ///   - resourceType: The type of resource to create.
     ///   - metadata: Resource-specific metadata.
-    public static func copilotSpacesCreateResourceForOrg(
+    static func copilotSpacesCreateResourceForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -72,7 +72,7 @@ extension CopilotSpacesMethods {
                 sdkPathParameter("org", org),
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
-                "/resources"
+                "/resources",
             ].joined(),
             config: config,
             body: requestBody,
@@ -104,7 +104,7 @@ struct CopilotSpacesCreateResourceForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.resourceType, forKey: SdkCodingKey("resource_type"))
-        try keyedContainer.encode(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(resourceType, forKey: SdkCodingKey("resource_type"))
+        try keyedContainer.encode(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

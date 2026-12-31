@@ -32,12 +32,12 @@ public struct PublicIp: Codable {
     }
 }
 
-extension PublicIp {
-    public init(from decoder: Decoder) throws {
+public extension PublicIp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.prefix = try container.sdkDecodeIfPresent(.prefix)
-        self.length = try container.sdkDecodeIfPresent(.length)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        prefix = try container.sdkDecodeIfPresent(.prefix)
+        length = try container.sdkDecodeIfPresent(.length)
     }
 }
 
@@ -84,20 +84,20 @@ public struct AuthenticationToken: Codable, SdkResource {
         self.repositories = repositories
         self.singleFile = singleFile
         self.repositorySelection = repositorySelection
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
     }
 }
 
-extension AuthenticationToken {
-    public init(from decoder: Decoder) throws {
+public extension AuthenticationToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.repositories = try container.sdkDecodeIfPresent(.repositories)
-        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
-        self.repositorySelection = try container.sdkDecodeIfPresent(.repositorySelection)
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        token = try container.sdkDecodeRequired(.token)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        repositories = try container.sdkDecodeIfPresent(.repositories)
+        singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        repositorySelection = try container.sdkDecodeIfPresent(.repositorySelection)
+        try sdkValidateDateTime("expires_at", sdkWireString(expiresAt))
     }
 }
 
@@ -190,28 +190,28 @@ public struct Artifact: Codable, SdkResource {
     }
 }
 
-extension Artifact {
-    public init(from decoder: Decoder) throws {
+public extension Artifact {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.archiveDownloadUrl = try container.sdkDecodeRequired(.archiveDownloadUrl)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.workflowRun = try container.sdkDecodeIfPresent(.workflowRun)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
+        url = try container.sdkDecodeRequired(.url)
+        archiveDownloadUrl = try container.sdkDecodeRequired(.archiveDownloadUrl)
+        expired = try container.sdkDecodeRequired(.expired)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        workflowRun = try container.sdkDecodeIfPresent(.workflowRun)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -258,14 +258,14 @@ public struct ArtifactWorkflowRun: Codable {
     }
 }
 
-extension ArtifactWorkflowRun {
-    public init(from decoder: Decoder) throws {
+public extension ArtifactWorkflowRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.headRepositoryId = try container.sdkDecodeIfPresent(.headRepositoryId)
-        self.headBranch = try container.sdkDecodeIfPresent(.headBranch)
-        self.headSha = try container.sdkDecodeIfPresent(.headSha)
+        id = try container.sdkDecodeIfPresent(.id)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        headRepositoryId = try container.sdkDecodeIfPresent(.headRepositoryId)
+        headBranch = try container.sdkDecodeIfPresent(.headBranch)
+        headSha = try container.sdkDecodeIfPresent(.headSha)
     }
 }
 
@@ -322,19 +322,19 @@ public struct JobStepsItem: Codable {
     }
 }
 
-extension JobStepsItem {
-    public init(from decoder: Decoder) throws {
+public extension JobStepsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        if let value = self.startedAt {
+        status = try container.sdkDecodeRequired(.status)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        name = try container.sdkDecodeRequired(.name)
+        number = try container.sdkDecodeRequired(.number)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -362,12 +362,12 @@ public struct ReferencedWorkflow: Codable {
     }
 }
 
-extension ReferencedWorkflow {
-    public init(from decoder: Decoder) throws {
+public extension ReferencedWorkflow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
+        path = try container.sdkDecodeRequired(.path)
+        sha = try container.sdkDecodeRequired(.sha)
+        ref = try container.sdkDecodeIfPresent(.ref)
     }
 }
 
@@ -521,43 +521,43 @@ public struct Job: Codable, SdkResource {
         self.headBranch = headBranch
         self.runAttempt = runAttempt
         self.steps = steps
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
         if let value = self.completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
 }
 
-extension Job {
-    public init(from decoder: Decoder) throws {
+public extension Job {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.runId = try container.sdkDecodeRequired(.runId)
-        self.runUrl = try container.sdkDecodeRequired(.runUrl)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.headSha = try container.sdkDecodeRequired(.headSha)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.checkRunUrl = try container.sdkDecodeRequired(.checkRunUrl)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.runnerId = try container.sdkDecodeIfPresent(.runnerId)
-        self.runnerName = try container.sdkDecodeIfPresent(.runnerName)
-        self.runnerGroupId = try container.sdkDecodeIfPresent(.runnerGroupId)
-        self.runnerGroupName = try container.sdkDecodeIfPresent(.runnerGroupName)
-        self.workflowName = try container.sdkDecodeIfPresent(.workflowName)
-        self.headBranch = try container.sdkDecodeIfPresent(.headBranch)
-        self.runAttempt = try container.sdkDecodeIfPresent(.runAttempt)
-        self.steps = try container.sdkDecodeIfPresent(.steps)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
-        if let value = self.completedAt {
+        id = try container.sdkDecodeRequired(.id)
+        runId = try container.sdkDecodeRequired(.runId)
+        runUrl = try container.sdkDecodeRequired(.runUrl)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        headSha = try container.sdkDecodeRequired(.headSha)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        status = try container.sdkDecodeRequired(.status)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        name = try container.sdkDecodeRequired(.name)
+        checkRunUrl = try container.sdkDecodeRequired(.checkRunUrl)
+        labels = try container.sdkDecodeRequired(.labels)
+        runnerId = try container.sdkDecodeIfPresent(.runnerId)
+        runnerName = try container.sdkDecodeIfPresent(.runnerName)
+        runnerGroupId = try container.sdkDecodeIfPresent(.runnerGroupId)
+        runnerGroupName = try container.sdkDecodeIfPresent(.runnerGroupName)
+        workflowName = try container.sdkDecodeIfPresent(.workflowName)
+        headBranch = try container.sdkDecodeIfPresent(.headBranch)
+        runAttempt = try container.sdkDecodeIfPresent(.runAttempt)
+        steps = try container.sdkDecodeIfPresent(.steps)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("started_at", sdkWireString(startedAt))
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }

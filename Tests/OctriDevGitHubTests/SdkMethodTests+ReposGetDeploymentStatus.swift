@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetDeploymentStatus")
         let actual = try await client.repos.getDeploymentStatus(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    deploymentId: 1,
-                    statusId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            deploymentId: 1,
+            statusId: 1
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetDeploymentStatus", "404")
         await example.expectError(404) {
-        try await client.repos.getDeploymentStatus(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    deploymentId: 1,
-                    statusId: 1
-                )
+            try await client.repos.getDeploymentStatus(
+                owner: "octocat",
+                repo: "Hello-World",
+                deploymentId: 1,
+                statusId: 1
+            )
         }
     }
 }

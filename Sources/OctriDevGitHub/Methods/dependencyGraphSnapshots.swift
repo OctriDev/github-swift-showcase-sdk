@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependencyGraphMethods {
-    public struct DependencyGraphCreateRepositorySnapshotOptions: Codable {
+public extension DependencyGraphMethods {
+    struct DependencyGraphCreateRepositorySnapshotOptions: Codable {
         public var owner: String
         public var repo: String
         public var version: Int
@@ -70,7 +70,7 @@ extension DependencyGraphMethods {
     ///   - manifests: A collection of package manifests, which are a collection of
     ///     related dependencies declared in a file or representing a logical group of
     ///     dependencies.
-    public static func dependencyGraphCreateRepositorySnapshot(
+    static func dependencyGraphCreateRepositorySnapshot(
         config: ClientConfig,
         options: DependencyGraphCreateRepositorySnapshotOptions,
         requestOptions: RequestOptions? = nil
@@ -90,7 +90,7 @@ extension DependencyGraphMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/dependency-graph/snapshots"
+                "/dependency-graph/snapshots",
             ].joined(),
             config: config,
             body: requestBody,
@@ -114,24 +114,24 @@ struct DependencyGraphCreateRepositorySnapshotRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.version, forKey: SdkCodingKey("version"))
-        try keyedContainer.encode(self.job, forKey: SdkCodingKey("job"))
-        try keyedContainer.encode(self.sha, forKey: SdkCodingKey("sha"))
-        try keyedContainer.encode(self.ref, forKey: SdkCodingKey("ref"))
-        try keyedContainer.encode(self.detector, forKey: SdkCodingKey("detector"))
-        try keyedContainer.encode(self.scanned, forKey: SdkCodingKey("scanned"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-        try keyedContainer.encodeIfPresent(self.manifests, forKey: SdkCodingKey("manifests"))
+        try keyedContainer.encode(version, forKey: SdkCodingKey("version"))
+        try keyedContainer.encode(job, forKey: SdkCodingKey("job"))
+        try keyedContainer.encode(sha, forKey: SdkCodingKey("sha"))
+        try keyedContainer.encode(ref, forKey: SdkCodingKey("ref"))
+        try keyedContainer.encode(detector, forKey: SdkCodingKey("detector"))
+        try keyedContainer.encode(scanned, forKey: SdkCodingKey("scanned"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(manifests, forKey: SdkCodingKey("manifests"))
     }
 
     init(options: DependencyGraphMethods.DependencyGraphCreateRepositorySnapshotOptions) {
-        self.version = options.version
-        self.job = options.job
-        self.sha = options.sha
-        self.ref = options.ref
-        self.detector = options.detector
-        self.scanned = options.scanned
-        self.metadata = options.metadata
-        self.manifests = options.manifests
+        version = options.version
+        job = options.job
+        sha = options.sha
+        ref = options.ref
+        detector = options.detector
+        scanned = options.scanned
+        metadata = options.metadata
+        manifests = options.manifests
     }
 }

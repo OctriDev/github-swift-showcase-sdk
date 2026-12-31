@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListInvitationsForAuthenticatedUser(
+    static func reposListInvitationsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -32,7 +32,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListInvitationsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -41,7 +42,7 @@ extension ReposMethods {
     ///
     /// - Parameters:
     ///   - invitationId: The unique identifier of the invitation.
-    public static func reposAcceptInvitationForAuthenticatedUser(
+    static func reposAcceptInvitationForAuthenticatedUser(
         config: ClientConfig,
         invitationId: Int,
         requestOptions: RequestOptions? = nil
@@ -63,7 +64,7 @@ extension ReposMethods {
     ///
     /// - Parameters:
     ///   - invitationId: The unique identifier of the invitation.
-    public static func reposDeclineInvitationForAuthenticatedUser(
+    static func reposDeclineInvitationForAuthenticatedUser(
         config: ClientConfig,
         invitationId: Int,
         requestOptions: RequestOptions? = nil

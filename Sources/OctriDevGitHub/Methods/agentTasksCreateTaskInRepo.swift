@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentTasksMethods {
-    public struct AgentTasksCreateTaskInRepoOptions: Codable {
+public extension AgentTasksMethods {
+    struct AgentTasksCreateTaskInRepoOptions: Codable {
         public var owner: String
         public var repo: String
         public var prompt: String
@@ -65,7 +65,7 @@ extension AgentTasksMethods {
     ///   - headRef: Head ref for existing branch/PR. If provided with `base_ref`, the
     ///     agent looks up open PR context for `head_ref` targeting `base_ref` and
     ///     commits to `head_ref` instead of creating a new branch.
-    public static func agentTasksCreateTaskInRepo(
+    static func agentTasksCreateTaskInRepo(
         config: ClientConfig,
         options: AgentTasksCreateTaskInRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension AgentTasksMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/tasks"
+                "/tasks",
             ].joined(),
             config: config,
             body: requestBody,
@@ -90,7 +90,7 @@ extension AgentTasksMethods {
                 "400": AgentTasksCreateTaskInRepoBadRequestError.self,
                 "401": AgentTasksCreateTaskInRepoUnauthorizedError.self,
                 "403": AgentTasksCreateTaskInRepoPermissionDeniedError.self,
-                "422": AgentTasksCreateTaskInRepoUnprocessableEntityError.self
+                "422": AgentTasksCreateTaskInRepoUnprocessableEntityError.self,
             ]
         )
         return responseEnvelope.data
@@ -107,20 +107,20 @@ struct AgentTasksCreateTaskInRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.prompt, forKey: SdkCodingKey("prompt"))
-        try keyedContainer.encodeIfPresent(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encodeIfPresent(self.customAgent, forKey: SdkCodingKey("custom_agent"))
-        try keyedContainer.encodeIfPresent(self.createPullRequest, forKey: SdkCodingKey("create_pull_request"))
-        try keyedContainer.encodeIfPresent(self.baseRef, forKey: SdkCodingKey("base_ref"))
-        try keyedContainer.encodeIfPresent(self.headRef, forKey: SdkCodingKey("head_ref"))
+        try keyedContainer.encode(prompt, forKey: SdkCodingKey("prompt"))
+        try keyedContainer.encodeIfPresent(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encodeIfPresent(customAgent, forKey: SdkCodingKey("custom_agent"))
+        try keyedContainer.encodeIfPresent(createPullRequest, forKey: SdkCodingKey("create_pull_request"))
+        try keyedContainer.encodeIfPresent(baseRef, forKey: SdkCodingKey("base_ref"))
+        try keyedContainer.encodeIfPresent(headRef, forKey: SdkCodingKey("head_ref"))
     }
 
     init(options: AgentTasksMethods.AgentTasksCreateTaskInRepoOptions) {
-        self.prompt = options.prompt
-        self.model = options.model
-        self.customAgent = options.customAgent
-        self.createPullRequest = options.createPullRequest
-        self.baseRef = options.baseRef
-        self.headRef = options.headRef
+        prompt = options.prompt
+        model = options.model
+        customAgent = options.customAgent
+        createPullRequest = options.createPullRequest
+        baseRef = options.baseRef
+        headRef = options.headRef
     }
 }

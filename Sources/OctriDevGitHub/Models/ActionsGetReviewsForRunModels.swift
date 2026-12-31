@@ -39,13 +39,13 @@ public struct EnvironmentApprovals: Codable, SdkResource {
     }
 }
 
-extension EnvironmentApprovals {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentApprovals {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.comment = try container.sdkDecodeRequired(.comment)
+        environments = try container.sdkDecodeRequired(.environments)
+        state = try container.sdkDecodeRequired(.state)
+        user = try container.sdkDecodeRequired(.user)
+        comment = try container.sdkDecodeRequired(.comment)
     }
 }
 
@@ -108,20 +108,20 @@ public struct EnvironmentApprovalsEnvironmentsItem: Codable {
     }
 }
 
-extension EnvironmentApprovalsEnvironmentsItem {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentApprovalsEnvironmentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        name = try container.sdkDecodeIfPresent(.name)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

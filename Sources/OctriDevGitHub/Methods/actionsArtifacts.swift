@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
@@ -23,7 +23,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - name: The name field of an artifact. When specified, only artifacts with
     ///     this name will be returned.
-    public static func actionsListArtifactsForRepo(
+    static func actionsListArtifactsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,14 +39,15 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/artifacts"
+                "/actions/artifacts",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("name", value: name),
-            ], decoder: .json, operationId: "actionsListArtifactsForRepo", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListArtifactsForRepo", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

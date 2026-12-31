@@ -56,17 +56,17 @@ public struct MarketplacePurchaseMarketplacePurchase: Codable {
     }
 }
 
-extension MarketplacePurchaseMarketplacePurchase {
-    public init(from decoder: Decoder) throws {
+public extension MarketplacePurchaseMarketplacePurchase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billingCycle = try container.sdkDecodeIfPresent(.billingCycle)
-        self.nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
-        self.isInstalled = try container.sdkDecodeIfPresent(.isInstalled)
-        self.unitCount = try container.sdkDecodeIfPresent(.unitCount)
-        self.onFreeTrial = try container.sdkDecodeIfPresent(.onFreeTrial)
-        self.freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
+        billingCycle = try container.sdkDecodeIfPresent(.billingCycle)
+        nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
+        isInstalled = try container.sdkDecodeIfPresent(.isInstalled)
+        unitCount = try container.sdkDecodeIfPresent(.unitCount)
+        onFreeTrial = try container.sdkDecodeIfPresent(.onFreeTrial)
+        freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        plan = try container.sdkDecodeIfPresent(.plan)
     }
 }
 
@@ -89,17 +89,17 @@ public struct AuthorizationApp: Codable {
         self.clientId = clientId
         self.name = name
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension AuthorizationApp {
-    public init(from decoder: Decoder) throws {
+public extension AuthorizationApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -155,17 +155,17 @@ public struct MarketplacePurchase: Codable, SdkResource {
     }
 }
 
-extension MarketplacePurchase {
-    public init(from decoder: Decoder) throws {
+public extension MarketplacePurchase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.marketplacePurchase = try container.sdkDecodeRequired(.marketplacePurchase)
-        self.organizationBillingEmail = try container.sdkDecodeIfPresent(.organizationBillingEmail)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.marketplacePendingChange = try container.sdkDecodeIfPresent(.marketplacePendingChange)
+        url = try container.sdkDecodeRequired(.url)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        marketplacePurchase = try container.sdkDecodeRequired(.marketplacePurchase)
+        organizationBillingEmail = try container.sdkDecodeIfPresent(.organizationBillingEmail)
+        email = try container.sdkDecodeIfPresent(.email)
+        marketplacePendingChange = try container.sdkDecodeIfPresent(.marketplacePendingChange)
     }
 }
 
@@ -253,43 +253,43 @@ public struct Authorization: Codable, SdkResource {
         self.expiresAt = expiresAt
         self.user = user
         self.installation = installation
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.noteUrl {
             try sdkValidateUri("note_url", value)
         }
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
 }
 
-extension Authorization {
-    public init(from decoder: Decoder) throws {
+public extension Authorization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.tokenLastEight = try container.sdkDecodeIfPresent(.tokenLastEight)
-        self.hashedToken = try container.sdkDecodeIfPresent(.hashedToken)
-        self.app = try container.sdkDecodeRequired(.app)
-        self.note = try container.sdkDecodeIfPresent(.note)
-        self.noteUrl = try container.sdkDecodeIfPresent(.noteUrl)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.fingerprint = try container.sdkDecodeIfPresent(.fingerprint)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-            try sdkValidateUri("url", self.url)
-        if let value = self.noteUrl {
+        id = try container.sdkDecodeRequired(.id)
+        url = try container.sdkDecodeRequired(.url)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        token = try container.sdkDecodeRequired(.token)
+        tokenLastEight = try container.sdkDecodeIfPresent(.tokenLastEight)
+        hashedToken = try container.sdkDecodeIfPresent(.hashedToken)
+        app = try container.sdkDecodeRequired(.app)
+        note = try container.sdkDecodeIfPresent(.note)
+        noteUrl = try container.sdkDecodeIfPresent(.noteUrl)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        fingerprint = try container.sdkDecodeIfPresent(.fingerprint)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        user = try container.sdkDecodeIfPresent(.user)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        try sdkValidateUri("url", url)
+        if let value = noteUrl {
             try sdkValidateUri("note_url", value)
         }
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.expiresAt {
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -331,14 +331,14 @@ public struct MarketplacePurchaseMarketplacePendingChange: Codable {
     }
 }
 
-extension MarketplacePurchaseMarketplacePendingChange {
-    public init(from decoder: Decoder) throws {
+public extension MarketplacePurchaseMarketplacePendingChange {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isInstalled = try container.sdkDecodeIfPresent(.isInstalled)
-        self.effectiveDate = try container.sdkDecodeIfPresent(.effectiveDate)
-        self.unitCount = try container.sdkDecodeIfPresent(.unitCount)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
+        isInstalled = try container.sdkDecodeIfPresent(.isInstalled)
+        effectiveDate = try container.sdkDecodeIfPresent(.effectiveDate)
+        unitCount = try container.sdkDecodeIfPresent(.unitCount)
+        id = try container.sdkDecodeIfPresent(.id)
+        plan = try container.sdkDecodeIfPresent(.plan)
     }
 }
 
@@ -428,29 +428,29 @@ public struct MarketplaceListingPlan: Codable, SdkResource {
         self.unitName = unitName
         self.state = state
         self.bullets = bullets
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("accounts_url", self.accountsUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("accounts_url", self.accountsUrl)
     }
 }
 
-extension MarketplaceListingPlan {
-    public init(from decoder: Decoder) throws {
+public extension MarketplaceListingPlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.accountsUrl = try container.sdkDecodeRequired(.accountsUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.monthlyPriceInCents = try container.sdkDecodeRequired(.monthlyPriceInCents)
-        self.yearlyPriceInCents = try container.sdkDecodeRequired(.yearlyPriceInCents)
-        self.priceModel = try container.sdkDecodeRequired(.priceModel)
-        self.hasFreeTrial = try container.sdkDecodeRequired(.hasFreeTrial)
-        self.unitName = try container.sdkDecodeIfPresent(.unitName)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.bullets = try container.sdkDecodeRequired(.bullets)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("accounts_url", self.accountsUrl)
+        url = try container.sdkDecodeRequired(.url)
+        accountsUrl = try container.sdkDecodeRequired(.accountsUrl)
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        monthlyPriceInCents = try container.sdkDecodeRequired(.monthlyPriceInCents)
+        yearlyPriceInCents = try container.sdkDecodeRequired(.yearlyPriceInCents)
+        priceModel = try container.sdkDecodeRequired(.priceModel)
+        hasFreeTrial = try container.sdkDecodeRequired(.hasFreeTrial)
+        unitName = try container.sdkDecodeIfPresent(.unitName)
+        state = try container.sdkDecodeRequired(.state)
+        bullets = try container.sdkDecodeRequired(.bullets)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("accounts_url", accountsUrl)
     }
 }
 
@@ -502,21 +502,21 @@ public struct NullableScopedInstallation: Codable {
         self.account = account
         self.hasMultipleSingleFiles = hasMultipleSingleFiles
         self.singleFilePaths = singleFilePaths
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        try sdkValidateUri("repositories_url", self.repositoriesUrl)
     }
 }
 
-extension NullableScopedInstallation {
-    public init(from decoder: Decoder) throws {
+public extension NullableScopedInstallation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
-        self.singleFileName = try container.sdkDecodeIfPresent(.singleFileName)
-        self.repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
-        self.account = try container.sdkDecodeRequired(.account)
-        self.hasMultipleSingleFiles = try container.sdkDecodeIfPresent(.hasMultipleSingleFiles)
-        self.singleFilePaths = try container.sdkDecodeIfPresent(.singleFilePaths)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
+        singleFileName = try container.sdkDecodeIfPresent(.singleFileName)
+        repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
+        account = try container.sdkDecodeRequired(.account)
+        hasMultipleSingleFiles = try container.sdkDecodeIfPresent(.hasMultipleSingleFiles)
+        singleFilePaths = try container.sdkDecodeIfPresent(.singleFilePaths)
+        try sdkValidateUri("repositories_url", repositoriesUrl)
     }
 }
 
@@ -563,7 +563,7 @@ public struct MarketplaceAccount: Codable {
         self.nodeId = nodeId
         self.email = email
         self.organizationBillingEmail = organizationBillingEmail
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.email {
             try sdkValidateEmail("email", value)
         }
@@ -573,21 +573,21 @@ public struct MarketplaceAccount: Codable {
     }
 }
 
-extension MarketplaceAccount {
-    public init(from decoder: Decoder) throws {
+public extension MarketplaceAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.organizationBillingEmail = try container.sdkDecodeIfPresent(.organizationBillingEmail)
-            try sdkValidateUri("url", self.url)
-        if let value = self.email {
+        url = try container.sdkDecodeRequired(.url)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        login = try container.sdkDecodeRequired(.login)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        email = try container.sdkDecodeIfPresent(.email)
+        organizationBillingEmail = try container.sdkDecodeIfPresent(.organizationBillingEmail)
+        try sdkValidateUri("url", url)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
-        if let value = self.organizationBillingEmail {
+        if let value = organizationBillingEmail {
             try sdkValidateEmail("organization_billing_email", value)
         }
     }

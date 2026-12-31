@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Downloads a ZIP archive of a repository at the specified revision. Use `ref` to select a branch, tag, or commit;
     /// if omitted, the repository’s default branch is used. Follow the redirect or use its `Location` header to make a
     /// second GET request; download links for private repositories expire after five minutes.
@@ -23,7 +23,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposDownloadZipballArchive(
+    static func reposDownloadZipballArchive(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/zipball/",
-                sdkPathParameter("ref", ref)
+                sdkPathParameter("ref", ref),
             ].joined(),
             config: config,
             decoder: .empty,

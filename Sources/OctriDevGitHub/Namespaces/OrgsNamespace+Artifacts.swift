@@ -7,32 +7,39 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-/// Create or update deployment records for an artifact associated with an organization. This endpoint allows you to
-/// record information about a specific artifact, such as its name, digest, environments, cluster, and deployment. The
-/// deployment name has to be uniqe within a cluster (i.e a combination of logical, physical environment and cluster) as
-/// it identifies unique deployment. Multiple requests for the same combination of logical, physical environment,
-/// cluster and deployment name will only create one record, successive request will update the existing record. This
-/// allows for a stable tracking of a deployment where the actual deployed artifact can change over time.
-    public func createArtifactDeploymentRecord(
+public extension OrgsNamespace {
+    /// Create or update deployment records for an artifact associated with an organization. This endpoint allows you to
+    /// record information about a specific artifact, such as its name, digest, environments, cluster, and deployment.
+    /// The
+    /// deployment name has to be uniqe within a cluster (i.e a combination of logical, physical environment and
+    /// cluster) as
+    /// it identifies unique deployment. Multiple requests for the same combination of logical, physical environment,
+    /// cluster and deployment name will only create one record, successive request will update the existing record.
+    /// This
+    /// allows for a stable tracking of a deployment where the actual deployed artifact can change over time.
+    func createArtifactDeploymentRecord(
         options: OrgsMethods.OrgsCreateArtifactDeploymentRecordOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsCreateArtifactDeploymentRecordResponse {
-        return try await OrgsMethods.orgsCreateArtifactDeploymentRecord(
+        try await OrgsMethods.orgsCreateArtifactDeploymentRecord(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Set deployment records for a given cluster. If proposed records in the 'deployments' field have identical 'cluster',
-/// 'logical_environment', 'physical_environment', and 'deployment_name' values as existing records, the existing
-/// records will be updated. If no existing records match, new records will be created. Note: Artifacts are uniquely
-/// identified by the combination of their repository and digest fields. If two entries in the deployments array resolve
-/// to the same repository and have identical digest fields but differing name and version fields, the endpoint will use
-/// the artifact name and version from the record processed first, since a single artifact (identified by repository and
-/// digest) can only have one name and version.
-    public func setClusterDeploymentRecords(
+    /// Set deployment records for a given cluster. If proposed records in the 'deployments' field have identical
+    /// 'cluster',
+    /// 'logical_environment', 'physical_environment', and 'deployment_name' values as existing records, the existing
+    /// records will be updated. If no existing records match, new records will be created. Note: Artifacts are uniquely
+    /// identified by the combination of their repository and digest fields. If two entries in the deployments array
+    /// resolve
+    /// to the same repository and have identical digest fields but differing name and version fields, the endpoint will
+    /// use
+    /// the artifact name and version from the record processed first, since a single artifact (identified by repository
+    /// and
+    /// digest) can only have one name and version.
+    func setClusterDeploymentRecords(
         org: String,
         cluster: String,
         logicalEnvironment: String,
@@ -42,7 +49,7 @@ extension OrgsNamespace {
         returnRecords: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsSetClusterDeploymentRecordsResponse {
-        return try await OrgsMethods.orgsSetClusterDeploymentRecords(
+        try await OrgsMethods.orgsSetClusterDeploymentRecords(
             config: config,
             org: org,
             cluster: cluster,
@@ -55,10 +62,11 @@ extension OrgsNamespace {
         )
     }
 
-/// Create a background job to set deployment records for a given cluster. Performs validation and permission checks
-/// synchronously, returning rejected deployments immediately, then enqueues a background job for the actual deployment
-/// updates. Use the companion GET endpoint to poll for job status.
-    public func createClusterDeploymentRecordsJob(
+    /// Create a background job to set deployment records for a given cluster. Performs validation and permission checks
+    /// synchronously, returning rejected deployments immediately, then enqueues a background job for the actual
+    /// deployment
+    /// updates. Use the companion GET endpoint to poll for job status.
+    func createClusterDeploymentRecordsJob(
         org: String,
         cluster: String,
         logicalEnvironment: String,
@@ -66,7 +74,7 @@ extension OrgsNamespace {
         physicalEnvironment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsCreateClusterDeploymentRecordsJobResponse {
-        return try await OrgsMethods.orgsCreateClusterDeploymentRecordsJob(
+        try await OrgsMethods.orgsCreateClusterDeploymentRecordsJob(
             config: config,
             org: org,
             cluster: cluster,
@@ -77,14 +85,14 @@ extension OrgsNamespace {
         )
     }
 
-/// Get the status and results of a previously created cluster deployment records job.
-    public func getClusterDeploymentRecordsJob(
+    /// Get the status and results of a previously created cluster deployment records job.
+    func getClusterDeploymentRecordsJob(
         org: String,
         cluster: String,
         jobId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsGetClusterDeploymentRecordsJobResponse {
-        return try await OrgsMethods.orgsGetClusterDeploymentRecordsJob(
+        try await OrgsMethods.orgsGetClusterDeploymentRecordsJob(
             config: config,
             org: org,
             cluster: cluster,
@@ -93,27 +101,27 @@ extension OrgsNamespace {
         )
     }
 
-/// Create metadata storage records for artifacts associated with an organization. This endpoint will create a new
-/// artifact storage record on behalf of any artifact matching the provided digest and associated with a repository
-/// owned by the organization.
-    public func createArtifactStorageRecord(
+    /// Create metadata storage records for artifacts associated with an organization. This endpoint will create a new
+    /// artifact storage record on behalf of any artifact matching the provided digest and associated with a repository
+    /// owned by the organization.
+    func createArtifactStorageRecord(
         options: OrgsMethods.OrgsCreateArtifactStorageRecordOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsCreateArtifactStorageRecordResponse {
-        return try await OrgsMethods.orgsCreateArtifactStorageRecord(
+        try await OrgsMethods.orgsCreateArtifactStorageRecord(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// List deployment records for an artifact metadata associated with an organization.
-    public func listArtifactDeploymentRecords(
+    /// List deployment records for an artifact metadata associated with an organization.
+    func listArtifactDeploymentRecords(
         org: String,
         subjectDigest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsListArtifactDeploymentRecordsResponse {
-        return try await OrgsMethods.orgsListArtifactDeploymentRecords(
+        try await OrgsMethods.orgsListArtifactDeploymentRecords(
             config: config,
             org: org,
             subjectDigest: subjectDigest,
@@ -121,15 +129,15 @@ extension OrgsNamespace {
         )
     }
 
-/// List artifact storage records with a given subject digest for repositories owned by an organization. Results are
-/// filtered by the authenticated user's permissions; records for repositories the user cannot read are omitted.
-/// Fine-grained access tokens require the `artifact-metadata:read` permission.
-    public func listArtifactStorageRecords(
+    /// List artifact storage records with a given subject digest for repositories owned by an organization. Results are
+    /// filtered by the authenticated user's permissions; records for repositories the user cannot read are omitted.
+    /// Fine-grained access tokens require the `artifact-metadata:read` permission.
+    func listArtifactStorageRecords(
         org: String,
         subjectDigest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsListArtifactStorageRecordsResponse {
-        return try await OrgsMethods.orgsListArtifactStorageRecords(
+        try await OrgsMethods.orgsListArtifactStorageRecords(
             config: config,
             org: org,
             subjectDigest: subjectDigest,

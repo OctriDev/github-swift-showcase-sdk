@@ -7,26 +7,26 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentAutomationsMethods {
+public extension AgentAutomationsMethods {
     /// Returns the tools available to the authenticated caller for use when creating or updating an automation.
     /// **Fine-grained access tokens for "List available automation tools"** This endpoint works with the following
     /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens This endpoint
     /// does not require repository permissions. GitHub App installation access tokens are not supported for this
     /// endpoint.
-    public static func agentAutomationsListAvailableAutomationTools(
+    static func agentAutomationsListAvailableAutomationTools(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AgentAutomationsListAvailableAutomationToolsResponseItem] {
         let responseEnvelope: SdkResponse<[AgentAutomationsListAvailableAutomationToolsResponseItem]> =
             try await sdkRequest(
-            "GET",
-            "/agents/automations/available-tools",
-            config: config,
-            decoder: .json,
-            operationId: "agentAutomationsListAvailableAutomationTools",
-            options: requestOptions,
-            errors: ["401": AgentAutomationsListAvailableAutomationToolsUnauthorizedError.self]
-        )
+                "GET",
+                "/agents/automations/available-tools",
+                config: config,
+                decoder: .json,
+                operationId: "agentAutomationsListAvailableAutomationTools",
+                options: requestOptions,
+                errors: ["401": AgentAutomationsListAvailableAutomationToolsUnauthorizedError.self]
+            )
         return responseEnvelope.data
     }
 }

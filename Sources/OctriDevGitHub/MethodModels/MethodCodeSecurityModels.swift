@@ -27,11 +27,11 @@ public struct CodeSecuritySetConfigurationAsDefaultResponse: Codable {
     }
 }
 
-extension CodeSecuritySetConfigurationAsDefaultResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecuritySetConfigurationAsDefaultResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultForNewRepos = try container.sdkDecodeIfPresent(.defaultForNewRepos)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        defaultForNewRepos = try container.sdkDecodeIfPresent(.defaultForNewRepos)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 
@@ -61,10 +61,10 @@ public struct CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGrap
     }
 }
 
-extension CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
+        labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
     }
 }
 
@@ -82,10 +82,10 @@ public struct CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmi
     }
 }
 
-extension CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
+        labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
     }
 }
 
@@ -109,11 +109,11 @@ public struct CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse: Codabl
     }
 }
 
-extension CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultForNewRepos = try container.sdkDecodeIfPresent(.defaultForNewRepos)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        defaultForNewRepos = try container.sdkDecodeIfPresent(.defaultForNewRepos)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 
@@ -143,10 +143,10 @@ public struct CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmi
     }
 }
 
-extension CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
+        labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
     }
 }
 
@@ -176,12 +176,12 @@ public struct CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedB
     }
 }
 
-extension CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersItem {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewerId = try container.sdkDecodeRequired(.reviewerId)
-        self.reviewerType = try container.sdkDecodeRequired(.reviewerType)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
+        reviewerId = try container.sdkDecodeRequired(.reviewerId)
+        reviewerType = try container.sdkDecodeRequired(.reviewerType)
+        mode = try container.sdkDecodeIfPresent(.mode)
     }
 }
 
@@ -231,12 +231,12 @@ public struct CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedB
     }
 }
 
-extension CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersItem {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewerId = try container.sdkDecodeRequired(.reviewerId)
-        self.reviewerType = try container.sdkDecodeRequired(.reviewerType)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
+        reviewerId = try container.sdkDecodeRequired(.reviewerId)
+        reviewerType = try container.sdkDecodeRequired(.reviewerType)
+        mode = try container.sdkDecodeIfPresent(.mode)
     }
 }
 
@@ -280,10 +280,10 @@ public struct CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedB
     }
 }
 
-extension CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewers = try container.sdkDecodeIfPresent(.reviewers)
+        reviewers = try container.sdkDecodeIfPresent(.reviewers)
     }
 }
 
@@ -301,10 +301,10 @@ public struct CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyG
     }
 }
 
-extension CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
+        labeledRunners = try container.sdkDecodeIfPresent(.labeledRunners)
     }
 }
 
@@ -328,9 +328,9 @@ public struct CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedB
     }
 }
 
-extension CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptions {
-    public init(from decoder: Decoder) throws {
+public extension CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewers = try container.sdkDecodeIfPresent(.reviewers)
+        reviewers = try container.sdkDecodeIfPresent(.reviewers)
     }
 }

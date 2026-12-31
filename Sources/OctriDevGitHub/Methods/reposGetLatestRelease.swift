@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// View the latest published full release for the repository. The latest release is the most recent non-prerelease,
     /// non-draft release, sorted by the `created_at` attribute. The `created_at` attribute is the date of the commit
     /// used for the release, and not the date when the release was drafted or published.
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetLatestRelease(
+    static func reposGetLatestRelease(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/releases/latest"
+                "/releases/latest",
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - tag: tag parameter
-    public static func reposGetReleaseByTag(
+    static func reposGetReleaseByTag(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -67,7 +67,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/releases/tags/",
-                sdkPathParameter("tag", tag)
+                sdkPathParameter("tag", tag),
             ].joined(),
             config: config,
             decoder: .json,

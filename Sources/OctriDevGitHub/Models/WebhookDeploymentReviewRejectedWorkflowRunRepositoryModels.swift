@@ -154,63 +154,63 @@ extension WebhookDeploymentReviewRejectedWorkflowRunRepository {
     }
 }
 
-extension WebhookDeploymentReviewRejectedWorkflowRunRepository {
+public extension WebhookDeploymentReviewRejectedWorkflowRunRepository {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(sdkDefaults: ())
-        self.archiveUrl = try container.sdkDecodeIfPresent(.archiveUrl)
-        self.assigneesUrl = try container.sdkDecodeIfPresent(.assigneesUrl)
-        self.blobsUrl = try container.sdkDecodeIfPresent(.blobsUrl)
-        self.branchesUrl = try container.sdkDecodeIfPresent(.branchesUrl)
-        self.collaboratorsUrl = try container.sdkDecodeIfPresent(.collaboratorsUrl)
-        self.commentsUrl = try container.sdkDecodeIfPresent(.commentsUrl)
-        self.commitsUrl = try container.sdkDecodeIfPresent(.commitsUrl)
-        self.compareUrl = try container.sdkDecodeIfPresent(.compareUrl)
-        self.contentsUrl = try container.sdkDecodeIfPresent(.contentsUrl)
-        self.contributorsUrl = try container.sdkDecodeIfPresent(.contributorsUrl)
-        self.deploymentsUrl = try container.sdkDecodeIfPresent(.deploymentsUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.downloadsUrl = try container.sdkDecodeIfPresent(.downloadsUrl)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.fork = try container.sdkDecodeIfPresent(.fork)
-        self.forksUrl = try container.sdkDecodeIfPresent(.forksUrl)
-        self.fullName = try container.sdkDecodeIfPresent(.fullName)
-        self.gitCommitsUrl = try container.sdkDecodeIfPresent(.gitCommitsUrl)
-        self.gitRefsUrl = try container.sdkDecodeIfPresent(.gitRefsUrl)
-        self.gitTagsUrl = try container.sdkDecodeIfPresent(.gitTagsUrl)
-        self.hooksUrl = try container.sdkDecodeIfPresent(.hooksUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.issueCommentUrl = try container.sdkDecodeIfPresent(.issueCommentUrl)
-        self.issueEventsUrl = try container.sdkDecodeIfPresent(.issueEventsUrl)
-        self.issuesUrl = try container.sdkDecodeIfPresent(.issuesUrl)
-        self.keysUrl = try container.sdkDecodeIfPresent(.keysUrl)
-        self.labelsUrl = try container.sdkDecodeIfPresent(.labelsUrl)
-        self.languagesUrl = try container.sdkDecodeIfPresent(.languagesUrl)
-        self.mergesUrl = try container.sdkDecodeIfPresent(.mergesUrl)
-        self.milestonesUrl = try container.sdkDecodeIfPresent(.milestonesUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.notificationsUrl = try container.sdkDecodeIfPresent(.notificationsUrl)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.`private` = try container.sdkDecodeIfPresent(.`private`)
-        self.pullsUrl = try container.sdkDecodeIfPresent(.pullsUrl)
-        self.releasesUrl = try container.sdkDecodeIfPresent(.releasesUrl)
-        self.stargazersUrl = try container.sdkDecodeIfPresent(.stargazersUrl)
-        self.statusesUrl = try container.sdkDecodeIfPresent(.statusesUrl)
-        self.subscribersUrl = try container.sdkDecodeIfPresent(.subscribersUrl)
-        self.subscriptionUrl = try container.sdkDecodeIfPresent(.subscriptionUrl)
-        self.tagsUrl = try container.sdkDecodeIfPresent(.tagsUrl)
-        self.teamsUrl = try container.sdkDecodeIfPresent(.teamsUrl)
-        self.treesUrl = try container.sdkDecodeIfPresent(.treesUrl)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        archiveUrl = try container.sdkDecodeIfPresent(.archiveUrl)
+        assigneesUrl = try container.sdkDecodeIfPresent(.assigneesUrl)
+        blobsUrl = try container.sdkDecodeIfPresent(.blobsUrl)
+        branchesUrl = try container.sdkDecodeIfPresent(.branchesUrl)
+        collaboratorsUrl = try container.sdkDecodeIfPresent(.collaboratorsUrl)
+        commentsUrl = try container.sdkDecodeIfPresent(.commentsUrl)
+        commitsUrl = try container.sdkDecodeIfPresent(.commitsUrl)
+        compareUrl = try container.sdkDecodeIfPresent(.compareUrl)
+        contentsUrl = try container.sdkDecodeIfPresent(.contentsUrl)
+        contributorsUrl = try container.sdkDecodeIfPresent(.contributorsUrl)
+        deploymentsUrl = try container.sdkDecodeIfPresent(.deploymentsUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        downloadsUrl = try container.sdkDecodeIfPresent(.downloadsUrl)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        fork = try container.sdkDecodeIfPresent(.fork)
+        forksUrl = try container.sdkDecodeIfPresent(.forksUrl)
+        fullName = try container.sdkDecodeIfPresent(.fullName)
+        gitCommitsUrl = try container.sdkDecodeIfPresent(.gitCommitsUrl)
+        gitRefsUrl = try container.sdkDecodeIfPresent(.gitRefsUrl)
+        gitTagsUrl = try container.sdkDecodeIfPresent(.gitTagsUrl)
+        hooksUrl = try container.sdkDecodeIfPresent(.hooksUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        issueCommentUrl = try container.sdkDecodeIfPresent(.issueCommentUrl)
+        issueEventsUrl = try container.sdkDecodeIfPresent(.issueEventsUrl)
+        issuesUrl = try container.sdkDecodeIfPresent(.issuesUrl)
+        keysUrl = try container.sdkDecodeIfPresent(.keysUrl)
+        labelsUrl = try container.sdkDecodeIfPresent(.labelsUrl)
+        languagesUrl = try container.sdkDecodeIfPresent(.languagesUrl)
+        mergesUrl = try container.sdkDecodeIfPresent(.mergesUrl)
+        milestonesUrl = try container.sdkDecodeIfPresent(.milestonesUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        notificationsUrl = try container.sdkDecodeIfPresent(.notificationsUrl)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        self.private = try container.sdkDecodeIfPresent(.private)
+        pullsUrl = try container.sdkDecodeIfPresent(.pullsUrl)
+        releasesUrl = try container.sdkDecodeIfPresent(.releasesUrl)
+        stargazersUrl = try container.sdkDecodeIfPresent(.stargazersUrl)
+        statusesUrl = try container.sdkDecodeIfPresent(.statusesUrl)
+        subscribersUrl = try container.sdkDecodeIfPresent(.subscribersUrl)
+        subscriptionUrl = try container.sdkDecodeIfPresent(.subscriptionUrl)
+        tagsUrl = try container.sdkDecodeIfPresent(.tagsUrl)
+        teamsUrl = try container.sdkDecodeIfPresent(.teamsUrl)
+        treesUrl = try container.sdkDecodeIfPresent(.treesUrl)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
-extension WebhookDeploymentReviewRejectedWorkflowRunRepository {
+public extension WebhookDeploymentReviewRejectedWorkflowRunRepository {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         archiveUrl: String? = nil,
         assigneesUrl: String? = nil,
         blobsUrl: String? = nil,
@@ -246,7 +246,7 @@ extension WebhookDeploymentReviewRejectedWorkflowRunRepository {
         nodeId: String? = nil,
         notificationsUrl: String? = nil,
         owner: WebhookDeploymentReviewRejectedWorkflowRunRepositoryOwner? = nil,
-        `private`: Bool? = nil,
+        private: Bool? = nil,
         pullsUrl: String? = nil,
         releasesUrl: String? = nil,
         stargazersUrl: String? = nil,
@@ -294,7 +294,7 @@ extension WebhookDeploymentReviewRejectedWorkflowRunRepository {
         self.nodeId = nodeId
         self.notificationsUrl = notificationsUrl
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.releasesUrl = releasesUrl
         self.stargazersUrl = stargazersUrl

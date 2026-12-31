@@ -20,17 +20,15 @@ public struct GistsCreateRequestBodyFilesValue: Codable {
     }
 }
 
-extension GistsCreateRequestBodyFilesValue {
-    public init(from decoder: Decoder) throws {
+public extension GistsCreateRequestBodyFilesValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
+        content = try container.sdkDecodeRequired(.content)
     }
 }
 
 public struct GistsCheckIsStarredResponse: Codable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public indirect enum GistsCreateRequestBodyPublic {
@@ -39,7 +37,6 @@ public indirect enum GistsCreateRequestBodyPublic {
 }
 
 extension GistsCreateRequestBodyPublic: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Bool.self) {
@@ -91,16 +88,16 @@ public struct GistsUpdateRequestBodyFilesValue: Codable {
     }
 }
 
-extension GistsUpdateRequestBodyFilesValue {
-    public init(from decoder: Decoder) throws {
+public extension GistsUpdateRequestBodyFilesValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
+        content = try container.sdkDecodeIfPresent(.content)
+        filename = try container.sdkDecodeIfPresent(.filename)
     }
 }
 
-extension GistsUpdateRequestBodyFilesValue {
-    public func encode(to encoder: Encoder) throws {
+public extension GistsUpdateRequestBodyFilesValue {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(content, forKey: .content)
         try container.encodeIfPresent(filename, forKey: .filename)

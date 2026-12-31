@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetOrgVariable")
         let actual = try await client.actions.getOrgVariable(
-                    org: "org",
-                    name: "Example Name"
-                )
+            org: "org",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 }

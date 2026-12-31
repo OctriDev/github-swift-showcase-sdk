@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves a specific historical version of a repository ruleset. Identify the repository and ruleset with
     /// `owner`, `repo`, and `ruleset_id`, then specify the version with `version_id`. The response includes the version
     /// details and the ruleset state for that version.
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - rulesetId: The ID of the ruleset.
     ///   - versionId: The ID of the version
-    public static func reposGetRepoRulesetVersion(
+    static func reposGetRepoRulesetVersion(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension ReposMethods {
                 "/rulesets/",
                 sdkPathParameter("ruleset_id", rulesetId),
                 "/history/",
-                sdkPathParameter("version_id", versionId)
+                sdkPathParameter("version_id", versionId),
             ].joined(),
             config: config,
             decoder: .json,

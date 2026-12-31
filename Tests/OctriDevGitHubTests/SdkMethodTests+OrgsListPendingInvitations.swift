@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListPendingInvitations")
         let actual = try await client.orgs.listPendingInvitations(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    role: example.argument("role"),
-                    invitationSource: example.argument("role")
-                )
+            org: "org",
+            perPage: 30,
+            page: 1,
+            role: example.argument("role"),
+            invitationSource: example.argument("role")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsListPendingInvitations", "404")
         await example.expectError(404) {
-        try await client.orgs.listPendingInvitations(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    role: example.argument("role"),
-                    invitationSource: example.argument("role")
-                )
+            try await client.orgs.listPendingInvitations(
+                org: "org",
+                perPage: 30,
+                page: 1,
+                role: example.argument("role"),
+                invitationSource: example.argument("role")
+            )
         }
     }
 }

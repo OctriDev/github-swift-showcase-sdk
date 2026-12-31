@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Members of an organization can choose to have their membership publicized or not.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListPublicMembers(
+    static func orgsListPublicMembers(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -30,7 +30,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListPublicMembers", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListPublicMembers", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -39,7 +40,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckPublicMembershipForUser(
+    static func orgsCheckPublicMembershipForUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -51,7 +52,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/public_members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -68,7 +69,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsSetPublicMembershipForAuthenticatedUser(
+    static func orgsSetPublicMembershipForAuthenticatedUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -80,7 +81,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/public_members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

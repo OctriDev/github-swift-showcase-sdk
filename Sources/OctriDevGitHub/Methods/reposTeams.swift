@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the teams that have access to the specified repository and that are also visible to the authenticated
     /// user. For a public repository, a team is listed only if that team added the public repository explicitly. OAuth
     /// app tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to use this endpoint with
@@ -22,7 +22,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListTeams(
+    static func reposListTeams(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,8 @@ extension ReposMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListTeams", options: requestOptions, errors: ["404": BasicError.self])
+            ], decoder: .json, operationId: "reposListTeams", options: requestOptions, errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

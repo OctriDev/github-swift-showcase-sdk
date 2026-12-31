@@ -31,12 +31,12 @@ public struct OrganizationProgrammaticAccessGrantRequestPermissions: Codable {
     }
 }
 
-extension OrganizationProgrammaticAccessGrantRequestPermissions {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationProgrammaticAccessGrantRequestPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.other = try container.sdkDecodeIfPresent(.other)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        other = try container.sdkDecodeIfPresent(.other)
     }
 }
 
@@ -116,21 +116,21 @@ public struct OrganizationProgrammaticAccessGrantRequest: Codable, SdkResource {
     }
 }
 
-extension OrganizationProgrammaticAccessGrantRequest {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationProgrammaticAccessGrantRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
-        self.repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.tokenId = try container.sdkDecodeRequired(.tokenId)
-        self.tokenName = try container.sdkDecodeRequired(.tokenName)
-        self.tokenExpired = try container.sdkDecodeRequired(.tokenExpired)
-        self.tokenExpiresAt = try container.sdkDecodeIfPresent(.tokenExpiresAt)
-        self.tokenLastUsedAt = try container.sdkDecodeIfPresent(.tokenLastUsedAt)
+        id = try container.sdkDecodeRequired(.id)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        owner = try container.sdkDecodeRequired(.owner)
+        repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
+        repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        tokenId = try container.sdkDecodeRequired(.tokenId)
+        tokenName = try container.sdkDecodeRequired(.tokenName)
+        tokenExpired = try container.sdkDecodeRequired(.tokenExpired)
+        tokenExpiresAt = try container.sdkDecodeIfPresent(.tokenExpiresAt)
+        tokenLastUsedAt = try container.sdkDecodeIfPresent(.tokenLastUsedAt)
     }
 }
 

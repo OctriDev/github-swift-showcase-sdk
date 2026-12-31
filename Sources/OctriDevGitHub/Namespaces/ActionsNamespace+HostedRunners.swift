@@ -7,16 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
-/// Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens (classic)
-/// need the `manage_runner:org` scope to use this endpoint.
-    public func listHostedRunnersForOrg(
+public extension ActionsNamespace {
+    /// Lists all GitHub-hosted runners configured in an organization. OAuth app tokens and personal access tokens
+    /// (classic)
+    /// need the `manage_runner:org` scope to use this endpoint.
+    func listHostedRunnersForOrg(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListHostedRunnersForOrgResponse {
-        return try await ActionsMethods.actionsListHostedRunnersForOrg(
+        try await ActionsMethods.actionsListHostedRunnersForOrg(
             config: config,
             org: org,
             perPage: perPage,
@@ -25,40 +26,41 @@ extension ActionsNamespace {
         )
     }
 
-/// Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access tokens (classic) need the
-/// `manage_runners:org` scope to use this endpoint.
-    public func createHostedRunnerForOrg(
+    /// Creates a GitHub-hosted runner for an organization. OAuth tokens and personal access tokens (classic) need the
+    /// `manage_runners:org` scope to use this endpoint.
+    func createHostedRunnerForOrg(
         options: ActionsMethods.ActionsCreateHostedRunnerForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsHostedRunner {
-        return try await ActionsMethods.actionsCreateHostedRunnerForOrg(
+        try await ActionsMethods.actionsCreateHostedRunnerForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// List custom images for an organization. OAuth tokens and personal access tokens (classic) need the
-/// `manage_runners:org` scope to use this endpoint.
-    public func listCustomImagesForOrg(
+    /// List custom images for an organization. OAuth tokens and personal access tokens (classic) need the
+    /// `manage_runners:org` scope to use this endpoint.
+    func listCustomImagesForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListCustomImagesForOrgResponse {
-        return try await ActionsMethods.actionsListCustomImagesForOrg(
+        try await ActionsMethods.actionsListCustomImagesForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens (classic)
-/// need the `manage_runners:org` scope to use this endpoint.
-    public func getCustomImageForOrg(
+    /// Get a custom image definition for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
+    /// (classic)
+    /// need the `manage_runners:org` scope to use this endpoint.
+    func getCustomImageForOrg(
         org: String,
         imageDefinitionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsHostedRunnerCustomImage {
-        return try await ActionsMethods.actionsGetCustomImageForOrg(
+        try await ActionsMethods.actionsGetCustomImageForOrg(
             config: config,
             org: org,
             imageDefinitionId: imageDefinitionId,
@@ -66,15 +68,15 @@ extension ActionsNamespace {
         )
     }
 
-/// Delete a custom image from the organization. OAuth tokens and personal access tokens (classic) need the
-/// `manage_runners:org` scope to use this endpoint.
+    /// Delete a custom image from the organization. OAuth tokens and personal access tokens (classic) need the
+    /// `manage_runners:org` scope to use this endpoint.
     @discardableResult
-    public func deleteCustomImageFromOrg(
+    func deleteCustomImageFromOrg(
         org: String,
         imageDefinitionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteCustomImageFromOrg(
+        try await ActionsMethods.actionsDeleteCustomImageFromOrg(
             config: config,
             org: org,
             imageDefinitionId: imageDefinitionId,
@@ -82,14 +84,15 @@ extension ActionsNamespace {
         )
     }
 
-/// List image versions of a custom image for an organization. OAuth tokens and personal access tokens (classic) need
-/// the `manage_runners:org` scope to use this endpoint.
-    public func listCustomImageVersionsForOrg(
+    /// List image versions of a custom image for an organization. OAuth tokens and personal access tokens (classic)
+    /// need
+    /// the `manage_runners:org` scope to use this endpoint.
+    func listCustomImageVersionsForOrg(
         imageDefinitionId: Int,
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListCustomImageVersionsForOrgResponse {
-        return try await ActionsMethods.actionsListCustomImageVersionsForOrg(
+        try await ActionsMethods.actionsListCustomImageVersionsForOrg(
             config: config,
             imageDefinitionId: imageDefinitionId,
             org: org,
@@ -97,15 +100,16 @@ extension ActionsNamespace {
         )
     }
 
-/// Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and personal access tokens
-/// (classic) need the `manage_runners:org` scope to use this endpoint.
-    public func getCustomImageVersionForOrg(
+    /// Get an image version of a custom image for GitHub Actions Hosted Runners. OAuth tokens and personal access
+    /// tokens
+    /// (classic) need the `manage_runners:org` scope to use this endpoint.
+    func getCustomImageVersionForOrg(
         org: String,
         imageDefinitionId: Int,
         version: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsHostedRunnerCustomImageVersion {
-        return try await ActionsMethods.actionsGetCustomImageVersionForOrg(
+        try await ActionsMethods.actionsGetCustomImageVersionForOrg(
             config: config,
             org: org,
             imageDefinitionId: imageDefinitionId,
@@ -114,16 +118,16 @@ extension ActionsNamespace {
         )
     }
 
-/// Delete an image version of custom image from the organization. OAuth tokens and personal access tokens (classic)
-/// need the `manage_runners:org` scope to use this endpoint.
+    /// Delete an image version of custom image from the organization. OAuth tokens and personal access tokens (classic)
+    /// need the `manage_runners:org` scope to use this endpoint.
     @discardableResult
-    public func deleteCustomImageVersionFromOrg(
+    func deleteCustomImageVersionFromOrg(
         org: String,
         imageDefinitionId: Int,
         version: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteCustomImageVersionFromOrg(
+        try await ActionsMethods.actionsDeleteCustomImageVersionFromOrg(
             config: config,
             org: org,
             imageDefinitionId: imageDefinitionId,
@@ -133,75 +137,75 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
-/// Get the list of GitHub-owned images available for GitHub-hosted runners for an organization.
-    public func getHostedRunnersGithubOwnedImagesForOrg(
+public extension ActionsNamespace {
+    /// Get the list of GitHub-owned images available for GitHub-hosted runners for an organization.
+    func getHostedRunnersGithubOwnedImagesForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse {
-        return try await ActionsMethods.actionsGetHostedRunnersGithubOwnedImagesForOrg(
+        try await ActionsMethods.actionsGetHostedRunnersGithubOwnedImagesForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Get the list of partner images available for GitHub-hosted runners for an organization.
-    public func getHostedRunnersPartnerImagesForOrg(
+    /// Get the list of partner images available for GitHub-hosted runners for an organization.
+    func getHostedRunnersPartnerImagesForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetHostedRunnersPartnerImagesForOrgResponse {
-        return try await ActionsMethods.actionsGetHostedRunnersPartnerImagesForOrg(
+        try await ActionsMethods.actionsGetHostedRunnersPartnerImagesForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Get the GitHub-hosted runners limits for an organization.
-    public func getHostedRunnersLimitsForOrg(
+    /// Get the GitHub-hosted runners limits for an organization.
+    func getHostedRunnersLimitsForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsHostedRunnerLimits {
-        return try await ActionsMethods.actionsGetHostedRunnersLimitsForOrg(
+        try await ActionsMethods.actionsGetHostedRunnersLimitsForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Get the list of machine specs available for GitHub-hosted runners for an organization.
-    public func getHostedRunnersMachineSpecsForOrg(
+    /// Get the list of machine specs available for GitHub-hosted runners for an organization.
+    func getHostedRunnersMachineSpecsForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetHostedRunnersMachineSpecsForOrgResponse {
-        return try await ActionsMethods.actionsGetHostedRunnersMachineSpecsForOrg(
+        try await ActionsMethods.actionsGetHostedRunnersMachineSpecsForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Get the list of platforms available for GitHub-hosted runners for an organization.
-    public func getHostedRunnersPlatformsForOrg(
+    /// Get the list of platforms available for GitHub-hosted runners for an organization.
+    func getHostedRunnersPlatformsForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetHostedRunnersPlatformsForOrgResponse {
-        return try await ActionsMethods.actionsGetHostedRunnersPlatformsForOrg(
+        try await ActionsMethods.actionsGetHostedRunnersPlatformsForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal access tokens (classic)
-/// need the `manage_runners:org` scope to use this endpoint.
-    public func getHostedRunnerForOrg(
+    /// Gets a GitHub-hosted runner configured in an organization. OAuth app tokens and personal access tokens (classic)
+    /// need the `manage_runners:org` scope to use this endpoint.
+    func getHostedRunnerForOrg(
         org: String,
         hostedRunnerId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsHostedRunner {
-        return try await ActionsMethods.actionsGetHostedRunnerForOrg(
+        try await ActionsMethods.actionsGetHostedRunnerForOrg(
             config: config,
             org: org,
             hostedRunnerId: hostedRunnerId,
@@ -209,26 +213,27 @@ extension ActionsNamespace {
         )
     }
 
-/// Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access tokens (classic) need the
-/// `manage_runners:org` scope to use this endpoint.
-    public func updateHostedRunnerForOrg(
+    /// Updates a GitHub-hosted runner for an organization. OAuth app tokens and personal access tokens (classic) need
+    /// the
+    /// `manage_runners:org` scope to use this endpoint.
+    func updateHostedRunnerForOrg(
         options: ActionsMethods.ActionsUpdateHostedRunnerForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsHostedRunner {
-        return try await ActionsMethods.actionsUpdateHostedRunnerForOrg(
+        try await ActionsMethods.actionsUpdateHostedRunnerForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a GitHub-hosted runner for an organization.
-    public func deleteHostedRunnerForOrg(
+    /// Deletes a GitHub-hosted runner for an organization.
+    func deleteHostedRunnerForOrg(
         org: String,
         hostedRunnerId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsHostedRunner {
-        return try await ActionsMethods.actionsDeleteHostedRunnerForOrg(
+        try await ActionsMethods.actionsDeleteHostedRunnerForOrg(
             config: config,
             org: org,
             hostedRunnerId: hostedRunnerId,

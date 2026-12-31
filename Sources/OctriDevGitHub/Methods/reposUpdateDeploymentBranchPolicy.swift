@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Updates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     ///
@@ -25,7 +25,7 @@ extension ReposMethods {
     ///     use `release/*/*`. For more information about pattern matching syntax, see
     ///     the [Ruby File.fnmatch
     ///     documentation](https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch).
-    public static func reposUpdateDeploymentBranchPolicy(
+    static func reposUpdateDeploymentBranchPolicy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,7 +46,7 @@ extension ReposMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/deployment-branch-policies/",
-                sdkPathParameter("branch_policy_id", branchPolicyId)
+                sdkPathParameter("branch_policy_id", branchPolicyId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -63,6 +63,6 @@ struct ReposUpdateDeploymentBranchPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

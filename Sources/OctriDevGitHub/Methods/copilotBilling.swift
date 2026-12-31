@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Retrieves an organization's Copilot subscription details, including its seat breakdown and feature policies. Use
     /// `org` to identify the organization; only organization owners can view these details. OAuth app tokens and
     /// classic personal access tokens need the `manage_billing:copilot` or `read:org` scope.
@@ -21,7 +21,7 @@ extension CopilotMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func copilotGetCopilotOrganizationDetails(
+    static func copilotGetCopilotOrganizationDetails(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -52,7 +52,7 @@ extension CopilotMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func copilotListCopilotSeats(
+    static func copilotListCopilotSeats(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -70,7 +70,8 @@ extension CopilotMethods {
             decoder: .json,
             operationId: "copilotListCopilotSeats",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

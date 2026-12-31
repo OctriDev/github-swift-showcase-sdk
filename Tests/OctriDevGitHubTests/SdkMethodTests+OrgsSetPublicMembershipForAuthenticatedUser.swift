@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testOrgsSetPublicMembershipForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.orgs.setPublicMembershipForAuthenticatedUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            org: "org",
+            username: "Example Name"
+        )
     }
 
     func testOrgsSetPublicMembershipForAuthenticatedUser403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsSetPublicMembershipForAuthenticatedUser", "403")
         await example.expectError(403) {
-        try await client.orgs.setPublicMembershipForAuthenticatedUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            try await client.orgs.setPublicMembershipForAuthenticatedUser(
+                org: "org",
+                username: "Example Name"
+            )
         }
     }
 }

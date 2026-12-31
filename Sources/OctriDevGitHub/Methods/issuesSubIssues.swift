@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
     /// parent issue, and `page` and `per_page` to paginate the results.
     ///
@@ -29,7 +29,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListSubIssues(
+    static func issuesListSubIssues(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +47,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/sub_issues"
+                "/sub_issues",
             ].joined(),
             config: config,
             query: [
@@ -57,7 +57,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListSubIssues",
             options: requestOptions,
-            errors: ["404": BasicError.self, "410": BasicError.self])
+            errors: ["404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

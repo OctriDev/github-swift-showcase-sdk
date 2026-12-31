@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
     /// specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
     /// access tokens (classic) need the `codespace` scope to use this endpoint.
@@ -21,7 +21,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+    static func codespacesListDevcontainersInRepositoryForAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,29 +31,30 @@ extension CodespacesMethods {
     ) async throws -> CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse {
         let responseEnvelope: SdkResponse<CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse> =
             try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/codespaces/devcontainers"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "codespacesListDevcontainersInRepositoryForAuthenticatedUser",
-            options: requestOptions,
-            errors: [
-                "400": BasicError.self,
-                "401": BasicError.self,
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "500": BasicError.self
-            ])
+                "GET",
+                [
+                    "/repos/",
+                    sdkPathParameter("owner", owner),
+                    "/",
+                    sdkPathParameter("repo", repo),
+                    "/codespaces/devcontainers",
+                ].joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("per_page", value: perPage),
+                    SdkQueryParameter("page", value: page),
+                ],
+                decoder: .json,
+                operationId: "codespacesListDevcontainersInRepositoryForAuthenticatedUser",
+                options: requestOptions,
+                errors: [
+                    "400": BasicError.self,
+                    "401": BasicError.self,
+                    "403": BasicError.self,
+                    "404": BasicError.self,
+                    "500": BasicError.self,
+                ]
+            )
         return responseEnvelope.data
     }
 }

@@ -35,13 +35,13 @@ public struct DeploymentProtectionRule: Codable, SdkResource {
     }
 }
 
-extension DeploymentProtectionRule {
-    public init(from decoder: Decoder) throws {
+public extension DeploymentProtectionRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.app = try container.sdkDecodeRequired(.app)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        app = try container.sdkDecodeRequired(.app)
     }
 }
 
@@ -68,11 +68,11 @@ public struct DeploymentBranchPolicyNamePatternWithType: Codable {
     }
 }
 
-extension DeploymentBranchPolicyNamePatternWithType {
-    public init(from decoder: Decoder) throws {
+public extension DeploymentBranchPolicyNamePatternWithType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -107,13 +107,13 @@ public struct DeploymentBranchPolicy: Codable, SdkResource {
     }
 }
 
-extension DeploymentBranchPolicy {
-    public init(from decoder: Decoder) throws {
+public extension DeploymentBranchPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -220,41 +220,41 @@ public struct DeploymentStatus: Codable, SdkResource {
     }
 }
 
-extension DeploymentStatus {
-    public init(from decoder: Decoder) throws {
+public extension DeploymentStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.targetUrl = try container.sdkDecodeRequired(.targetUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.deploymentUrl = try container.sdkDecodeRequired(.deploymentUrl)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.environmentUrl = try container.sdkDecodeIfPresent(.environmentUrl)
-        self.logUrl = try container.sdkDecodeIfPresent(.logUrl)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        url = try container.sdkDecodeRequired(.url)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        state = try container.sdkDecodeRequired(.state)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        description = try container.sdkDecodeRequired(.description)
+        targetUrl = try container.sdkDecodeRequired(.targetUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        deploymentUrl = try container.sdkDecodeRequired(.deploymentUrl)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        environmentUrl = try container.sdkDecodeIfPresent(.environmentUrl)
+        logUrl = try container.sdkDecodeIfPresent(.logUrl)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
         try sdkValidateConstraints()
     }
 }
 
 extension DeploymentStatus {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", self.url)
-            try validateLength("description", self.description, min: nil, max: 140)
-            try sdkValidateUri("target_url", self.targetUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("deployment_url", self.deploymentUrl)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
-        if let value = self.environmentUrl {
+        try sdkValidateUri("url", url)
+        try validateLength("description", description, min: nil, max: 140)
+        try sdkValidateUri("target_url", targetUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("deployment_url", deploymentUrl)
+        try sdkValidateUri("repository_url", repositoryUrl)
+        if let value = environmentUrl {
             try sdkValidateUri("environment_url", value)
         }
-        if let value = self.logUrl {
+        if let value = logUrl {
             try sdkValidateUri("log_url", value)
         }
     }
@@ -282,11 +282,11 @@ public struct DeploymentBranchPolicySettings: Codable {
     }
 }
 
-extension DeploymentBranchPolicySettings {
-    public init(from decoder: Decoder) throws {
+public extension DeploymentBranchPolicySettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.protectedBranches = try container.sdkDecodeRequired(.protectedBranches)
-        self.customBranchPolicies = try container.sdkDecodeRequired(.customBranchPolicies)
+        protectedBranches = try container.sdkDecodeRequired(.protectedBranches)
+        customBranchPolicies = try container.sdkDecodeRequired(.customBranchPolicies)
     }
 }
 
@@ -308,10 +308,10 @@ public struct DeploymentBranchPolicyNamePattern: Codable {
     }
 }
 
-extension DeploymentBranchPolicyNamePattern {
-    public init(from decoder: Decoder) throws {
+public extension DeploymentBranchPolicyNamePattern {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 

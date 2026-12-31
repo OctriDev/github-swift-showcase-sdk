@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Retrieves a specific Actions policy for a repository. Use `policy_id` to identify the policy and inspect its
     /// target, source, enforcement level, and rules.
     ///
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - policyId: The ID of the policy.
-    public static func actionsGetRepoActionsPolicy(
+    static func actionsGetRepoActionsPolicy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/policies/",
-                sdkPathParameter("policy_id", policyId)
+                sdkPathParameter("policy_id", policyId),
             ].joined(),
             config: config,
             decoder: .json,

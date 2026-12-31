@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LicensesMethods {
+public extension LicensesMethods {
     /// This method returns the contents of the repository's license file, if one is detected. This endpoint supports
     /// the following custom media types. For more information, see "Media types." -
     /// **`application/vnd.github.raw+json`**: Returns the raw contents of the license. -
@@ -22,7 +22,7 @@ extension LicensesMethods {
     ///   - ref: The Git reference for the results you want to list. The `ref` for a
     ///     branch can be formatted either as `refs/heads/<branch name>` or simply
     ///     `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
-    public static func licensesGetForRepo(
+    static func licensesGetForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,8 @@ extension LicensesMethods {
             decoder: .json,
             operationId: "licensesGetForRepo",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

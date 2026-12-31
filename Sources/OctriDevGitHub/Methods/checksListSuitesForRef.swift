@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
+public extension ChecksMethods {
     /// Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The
     /// endpoints to manage checks only look for pushes in the repository where the check suite or check run were
     /// created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array
@@ -30,7 +30,7 @@ extension ChecksMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func checksListSuitesForRef(
+    static func checksListSuitesForRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -50,7 +50,7 @@ extension ChecksMethods {
                 sdkPathParameter("repo", repo),
                 "/commits/",
                 sdkPathParameter("ref", ref),
-                "/check-suites"
+                "/check-suites",
             ].joined(),
             config: config,
             query: [
@@ -58,7 +58,8 @@ extension ChecksMethods {
                 SdkQueryParameter("check_name", value: checkName),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "checksListSuitesForRef", options: requestOptions)
+            ], decoder: .json, operationId: "checksListSuitesForRef", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

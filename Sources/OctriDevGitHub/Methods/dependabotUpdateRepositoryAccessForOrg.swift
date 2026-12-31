@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Updates repositories according to the list of repositories that organization admins have given Dependabot access
     /// to when they've updated dependencies. > [!NOTE] > This operation supports both server-to-server and
     /// user-to-server access. Unauthorized users will not see the existence of this endpoint. OAuth app tokens and
@@ -18,7 +18,7 @@ extension DependabotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - repositoryIdsToAdd: List of repository IDs to add.
     ///   - repositoryIdsToRemove: List of repository IDs to remove.
-    public static func dependabotUpdateRepositoryAccessForOrg(
+    static func dependabotUpdateRepositoryAccessForOrg(
         config: ClientConfig,
         org: String,
         repositoryIdsToAdd: [Int]? = nil,
@@ -53,7 +53,7 @@ extension DependabotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - defaultLevel: The default repository access level for Dependabot updates.
-    public static func dependabotSetRepositoryAccessDefaultLevel(
+    static func dependabotSetRepositoryAccessDefaultLevel(
         config: ClientConfig,
         org: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel,
@@ -81,8 +81,8 @@ struct DependabotUpdateRepositoryAccessForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.repositoryIdsToAdd, forKey: SdkCodingKey("repository_ids_to_add"))
-        try keyedContainer.encodeIfPresent(self.repositoryIdsToRemove, forKey: SdkCodingKey("repository_ids_to_remove"))
+        try keyedContainer.encodeIfPresent(repositoryIdsToAdd, forKey: SdkCodingKey("repository_ids_to_add"))
+        try keyedContainer.encodeIfPresent(repositoryIdsToRemove, forKey: SdkCodingKey("repository_ids_to_remove"))
     }
 }
 
@@ -101,6 +101,6 @@ struct DependabotSetRepositoryAccessDefaultLevelRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.defaultLevel, forKey: SdkCodingKey("default_level"))
+        try keyedContainer.encode(defaultLevel, forKey: SdkCodingKey("default_level"))
     }
 }

@@ -68,19 +68,19 @@ public struct ReviewDismissedIssueEvent: Codable {
     }
 }
 
-extension ReviewDismissedIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension ReviewDismissedIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.dismissedReview = try container.sdkDecodeRequired(.dismissedReview)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        dismissedReview = try container.sdkDecodeRequired(.dismissedReview)
     }
 }
 
@@ -157,21 +157,21 @@ public struct ReviewRequestRemovedIssueEvent: Codable {
     }
 }
 
-extension ReviewRequestRemovedIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension ReviewRequestRemovedIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.reviewRequester = try container.sdkDecodeRequired(.reviewRequester)
-        self.requestedTeam = try container.sdkDecodeIfPresent(.requestedTeam)
-        self.requestedReviewer = try container.sdkDecodeIfPresent(.requestedReviewer)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        reviewRequester = try container.sdkDecodeRequired(.reviewRequester)
+        requestedTeam = try container.sdkDecodeIfPresent(.requestedTeam)
+        requestedReviewer = try container.sdkDecodeIfPresent(.requestedReviewer)
     }
 }
 
@@ -201,13 +201,13 @@ public struct ReviewDismissedIssueEventDismissedReview: Codable {
     }
 }
 
-extension ReviewDismissedIssueEventDismissedReview {
-    public init(from decoder: Decoder) throws {
+public extension ReviewDismissedIssueEventDismissedReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.reviewId = try container.sdkDecodeRequired(.reviewId)
-        self.dismissalMessage = try container.sdkDecodeIfPresent(.dismissalMessage)
-        self.dismissalCommitId = try container.sdkDecodeIfPresent(.dismissalCommitId)
+        state = try container.sdkDecodeRequired(.state)
+        reviewId = try container.sdkDecodeRequired(.reviewId)
+        dismissalMessage = try container.sdkDecodeIfPresent(.dismissalMessage)
+        dismissalCommitId = try container.sdkDecodeIfPresent(.dismissalCommitId)
     }
 }
 
@@ -284,20 +284,20 @@ public struct ReviewRequestedIssueEvent: Codable {
     }
 }
 
-extension ReviewRequestedIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension ReviewRequestedIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.reviewRequester = try container.sdkDecodeRequired(.reviewRequester)
-        self.requestedTeam = try container.sdkDecodeIfPresent(.requestedTeam)
-        self.requestedReviewer = try container.sdkDecodeIfPresent(.requestedReviewer)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        reviewRequester = try container.sdkDecodeRequired(.reviewRequester)
+        requestedTeam = try container.sdkDecodeIfPresent(.requestedTeam)
+        requestedReviewer = try container.sdkDecodeIfPresent(.requestedReviewer)
     }
 }

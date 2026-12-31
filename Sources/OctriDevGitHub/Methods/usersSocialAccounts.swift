@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists social media accounts for a user. This endpoint is accessible by anyone.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListSocialAccountsForUser(
+    static func usersListSocialAccountsForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -30,7 +30,8 @@ extension UsersMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "usersListSocialAccountsForUser", options: requestOptions)
+            ], decoder: .json, operationId: "usersListSocialAccountsForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

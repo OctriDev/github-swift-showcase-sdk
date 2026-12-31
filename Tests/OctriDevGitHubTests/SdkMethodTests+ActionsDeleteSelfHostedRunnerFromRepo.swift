@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testActionsDeleteSelfHostedRunnerFromRepo() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteSelfHostedRunnerFromRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runnerId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runnerId: 1
+        )
     }
 
     func testActionsDeleteSelfHostedRunnerFromRepo422() async throws {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("actionsDeleteSelfHostedRunnerFromRepo", "422")
         await example.expectError(422) {
-        try await client.actions.deleteSelfHostedRunnerFromRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runnerId: 1
-                )
+            try await client.actions.deleteSelfHostedRunnerFromRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                runnerId: 1
+            )
         }
     }
 }

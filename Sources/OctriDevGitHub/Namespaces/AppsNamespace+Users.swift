@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
-/// Enables an authenticated GitHub App to find the user’s installation information. You must use a JWT to access this
-/// endpoint.
-    public func getUserInstallation(
+public extension AppsNamespace {
+    /// Enables an authenticated GitHub App to find the user’s installation information. You must use a JWT to access
+    /// this
+    /// endpoint.
+    func getUserInstallation(
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Installation {
-        return try await AppsMethods.appsGetUserInstallation(
+        try await AppsMethods.appsGetUserInstallation(
             config: config,
             username: username,
             requestOptions: requestOptions

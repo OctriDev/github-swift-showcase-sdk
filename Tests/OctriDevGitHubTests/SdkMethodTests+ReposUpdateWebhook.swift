@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdateWebhook")
         let actual = try await client.repos.updateWebhook(
-                    options: ReposMethods.ReposUpdateWebhookOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        hookId: 1,
-                        config: example.argument("config"),
-                        events: example.argument("config"),
-                        addEvents: ["pull_request"],
-                        removeEvents: example.argument("config"),
-                        active: true
-                    )
-                )
+            options: ReposMethods.ReposUpdateWebhookOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                hookId: 1,
+                config: example.argument("config"),
+                events: example.argument("config"),
+                addEvents: ["pull_request"],
+                removeEvents: example.argument("config"),
+                active: true
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposUpdateWebhook", "404")
         await example.expectError(404) {
-        try await client.repos.updateWebhook(
-                    options: ReposMethods.ReposUpdateWebhookOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        hookId: 1,
-                        config: example.argument("config"),
-                        events: example.argument("config"),
-                        addEvents: ["pull_request"],
-                        removeEvents: example.argument("config"),
-                        active: true
-                    )
+            try await client.repos.updateWebhook(
+                options: ReposMethods.ReposUpdateWebhookOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    hookId: 1,
+                    config: example.argument("config"),
+                    events: example.argument("config"),
+                    addEvents: ["pull_request"],
+                    removeEvents: example.argument("config"),
+                    active: true
                 )
+            )
         }
     }
 }

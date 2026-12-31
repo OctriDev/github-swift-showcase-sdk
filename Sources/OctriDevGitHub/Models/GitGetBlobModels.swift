@@ -49,20 +49,20 @@ public struct Blob: Codable, SdkResource {
         self.size = size
         self.nodeId = nodeId
         self.highlightedContent = highlightedContent
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension Blob {
-    public init(from decoder: Decoder) throws {
+public extension Blob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.highlightedContent = try container.sdkDecodeIfPresent(.highlightedContent)
-            try sdkValidateUri("url", self.url)
+        content = try container.sdkDecodeRequired(.content)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        url = try container.sdkDecodeRequired(.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        size = try container.sdkDecodeIfPresent(.size)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        highlightedContent = try container.sdkDecodeIfPresent(.highlightedContent)
+        try sdkValidateUri("url", url)
     }
 }

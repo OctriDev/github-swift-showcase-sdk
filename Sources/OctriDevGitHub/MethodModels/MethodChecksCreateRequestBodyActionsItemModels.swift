@@ -25,21 +25,21 @@ public struct ChecksCreateRequestBodyActionsItem: Codable {
         self.label = label
         self.description = description
         self.identifier = identifier
-            try validateLength("label", self.label, min: nil, max: 20)
-            try validateLength("description", self.description, min: nil, max: 40)
-            try validateLength("identifier", self.identifier, min: nil, max: 20)
+        try validateLength("label", self.label, min: nil, max: 20)
+        try validateLength("description", self.description, min: nil, max: 40)
+        try validateLength("identifier", self.identifier, min: nil, max: 20)
     }
 }
 
-extension ChecksCreateRequestBodyActionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksCreateRequestBodyActionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.identifier = try container.sdkDecodeRequired(.identifier)
-            try validateLength("label", self.label, min: nil, max: 20)
-            try validateLength("description", self.description, min: nil, max: 40)
-            try validateLength("identifier", self.identifier, min: nil, max: 20)
+        label = try container.sdkDecodeRequired(.label)
+        description = try container.sdkDecodeRequired(.description)
+        identifier = try container.sdkDecodeRequired(.identifier)
+        try validateLength("label", label, min: nil, max: 20)
+        try validateLength("description", description, min: nil, max: 40)
+        try validateLength("identifier", identifier, min: nil, max: 20)
     }
 }
 
@@ -64,12 +64,12 @@ public struct ChecksCreateRequestBodyWithStatusQueued: Codable {
     }
 }
 
-extension ChecksCreateRequestBodyWithStatusQueued {
-    public init(from decoder: Decoder) throws {
+public extension ChecksCreateRequestBodyWithStatusQueued {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
-        if let value = self.status {
+        if let value = status {
             try sdkValidateRawEnum(
                 "status",
                 value,
@@ -79,8 +79,8 @@ extension ChecksCreateRequestBodyWithStatusQueued {
     }
 }
 
-extension ChecksCreateRequestBodyWithStatusQueued {
-    public func encode(to encoder: Encoder) throws {
+public extension ChecksCreateRequestBodyWithStatusQueued {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(status, forKey: .status)
@@ -111,14 +111,11 @@ public indirect enum ChecksUpdateRequestBody {
 }
 
 extension ChecksUpdateRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -142,7 +139,7 @@ extension ChecksUpdateRequestBody {
             return .checksUpdateRequestBodyCompleted(value)
         }
         if let value = try? container.decode(ChecksUpdateRequestBodyWithStatusQueued.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .checksUpdateRequestBodyWithStatusQueued(value)
         }
         return nil
@@ -157,7 +154,7 @@ extension ChecksUpdateRequestBody {
         if let value = try? container.decode(
             ChecksUpdateRequestBodyWithStatusQueued.self
         ) {
-            return             .checksUpdateRequestBodyWithStatusQueued(value)
+            return .checksUpdateRequestBodyWithStatusQueued(value)
         }
         return nil
     }
@@ -201,7 +198,7 @@ public struct ChecksUpdateRequestBodyCompletedOutput: Codable {
         self.text = text
         self.annotations = annotations
         self.images = images
-            try validateLength("summary", self.summary, min: nil, max: 65535)
+        try validateLength("summary", self.summary, min: nil, max: 65535)
         if let value = self.text {
             try validateLength("text", value, min: nil, max: 65535)
         }
@@ -211,19 +208,19 @@ public struct ChecksUpdateRequestBodyCompletedOutput: Codable {
     }
 }
 
-extension ChecksUpdateRequestBodyCompletedOutput {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyCompletedOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-        self.images = try container.sdkDecodeIfPresent(.images)
-            try validateLength("summary", self.summary, min: nil, max: 65535)
-        if let value = self.text {
+        summary = try container.sdkDecodeRequired(.summary)
+        title = try container.sdkDecodeIfPresent(.title)
+        text = try container.sdkDecodeIfPresent(.text)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        images = try container.sdkDecodeIfPresent(.images)
+        try validateLength("summary", summary, min: nil, max: 65535)
+        if let value = text {
             try validateLength("text", value, min: nil, max: 65535)
         }
-        if let value = self.annotations {
+        if let value = annotations {
             try validateItems("annotations", value, min: nil, max: 50)
         }
     }
@@ -240,29 +237,29 @@ public struct ChecksCreateRequestBodyCompleted: Codable {
 
     public init(status: ChecksCreateRequestBodyCompletedStatus) throws {
         self.status = status
-            try sdkValidateRawEnum(
-                "status",
-                self.status,
-                ChecksCreateRequestBodyCompletedStatus.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "status",
+            self.status,
+            ChecksCreateRequestBodyCompletedStatus.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChecksCreateRequestBodyCompleted {
-    public init(from decoder: Decoder) throws {
+public extension ChecksCreateRequestBodyCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
-            try sdkValidateRawEnum(
-                "status",
-                self.status,
-                ChecksCreateRequestBodyCompletedStatus.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "status",
+            status,
+            ChecksCreateRequestBodyCompletedStatus.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChecksCreateRequestBodyCompleted {
-    public func encode(to encoder: Encoder) throws {
+public extension ChecksCreateRequestBodyCompleted {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(status, forKey: .status)
@@ -304,21 +301,21 @@ public struct ChecksUpdateRequestBodyCompletedActionsItem: Codable {
         self.label = label
         self.description = description
         self.identifier = identifier
-            try validateLength("label", self.label, min: nil, max: 20)
-            try validateLength("description", self.description, min: nil, max: 40)
-            try validateLength("identifier", self.identifier, min: nil, max: 20)
+        try validateLength("label", self.label, min: nil, max: 20)
+        try validateLength("description", self.description, min: nil, max: 40)
+        try validateLength("identifier", self.identifier, min: nil, max: 20)
     }
 }
 
-extension ChecksUpdateRequestBodyCompletedActionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyCompletedActionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.identifier = try container.sdkDecodeRequired(.identifier)
-            try validateLength("label", self.label, min: nil, max: 20)
-            try validateLength("description", self.description, min: nil, max: 40)
-            try validateLength("identifier", self.identifier, min: nil, max: 20)
+        label = try container.sdkDecodeRequired(.label)
+        description = try container.sdkDecodeRequired(.description)
+        identifier = try container.sdkDecodeRequired(.identifier)
+        try validateLength("label", label, min: nil, max: 20)
+        try validateLength("description", description, min: nil, max: 40)
+        try validateLength("identifier", identifier, min: nil, max: 20)
     }
 }
 
@@ -343,12 +340,12 @@ public struct ChecksUpdateRequestBodyWithStatusQueuedOutputImagesItem: Codable {
     }
 }
 
-extension ChecksUpdateRequestBodyWithStatusQueuedOutputImagesItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyWithStatusQueuedOutputImagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alt = try container.sdkDecodeRequired(.alt)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.caption = try container.sdkDecodeIfPresent(.caption)
+        alt = try container.sdkDecodeRequired(.alt)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        caption = try container.sdkDecodeIfPresent(.caption)
     }
 }
 
@@ -367,11 +364,11 @@ public struct ChecksListSuitesForRefResponse: Codable {
     }
 }
 
-extension ChecksListSuitesForRefResponse {
-    public init(from decoder: Decoder) throws {
+public extension ChecksListSuitesForRefResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.checkSuites = try container.sdkDecodeRequired(.checkSuites)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        checkSuites = try container.sdkDecodeRequired(.checkSuites)
     }
 }
 
@@ -432,18 +429,18 @@ public struct ChecksCreateRequestBodyOutputAnnotationsItem: Codable {
     }
 }
 
-extension ChecksCreateRequestBodyOutputAnnotationsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksCreateRequestBodyOutputAnnotationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.startLine = try container.sdkDecodeRequired(.startLine)
-        self.endLine = try container.sdkDecodeRequired(.endLine)
-        self.annotationLevel = try container.sdkDecodeRequired(.annotationLevel)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.startColumn = try container.sdkDecodeIfPresent(.startColumn)
-        self.endColumn = try container.sdkDecodeIfPresent(.endColumn)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.rawDetails = try container.sdkDecodeIfPresent(.rawDetails)
+        path = try container.sdkDecodeRequired(.path)
+        startLine = try container.sdkDecodeRequired(.startLine)
+        endLine = try container.sdkDecodeRequired(.endLine)
+        annotationLevel = try container.sdkDecodeRequired(.annotationLevel)
+        message = try container.sdkDecodeRequired(.message)
+        startColumn = try container.sdkDecodeIfPresent(.startColumn)
+        endColumn = try container.sdkDecodeIfPresent(.endColumn)
+        title = try container.sdkDecodeIfPresent(.title)
+        rawDetails = try container.sdkDecodeIfPresent(.rawDetails)
     }
 }
 
@@ -515,18 +512,18 @@ public struct ChecksUpdateRequestBodyWithStatusQueuedOutputAnnotationsItem: Coda
     }
 }
 
-extension ChecksUpdateRequestBodyWithStatusQueuedOutputAnnotationsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyWithStatusQueuedOutputAnnotationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.startLine = try container.sdkDecodeRequired(.startLine)
-        self.endLine = try container.sdkDecodeRequired(.endLine)
-        self.annotationLevel = try container.sdkDecodeRequired(.annotationLevel)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.startColumn = try container.sdkDecodeIfPresent(.startColumn)
-        self.endColumn = try container.sdkDecodeIfPresent(.endColumn)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.rawDetails = try container.sdkDecodeIfPresent(.rawDetails)
+        path = try container.sdkDecodeRequired(.path)
+        startLine = try container.sdkDecodeRequired(.startLine)
+        endLine = try container.sdkDecodeRequired(.endLine)
+        annotationLevel = try container.sdkDecodeRequired(.annotationLevel)
+        message = try container.sdkDecodeRequired(.message)
+        startColumn = try container.sdkDecodeIfPresent(.startColumn)
+        endColumn = try container.sdkDecodeIfPresent(.endColumn)
+        title = try container.sdkDecodeIfPresent(.title)
+        rawDetails = try container.sdkDecodeIfPresent(.rawDetails)
     }
 }
 
@@ -559,21 +556,21 @@ public struct ChecksUpdateRequestBodyWithStatusQueuedActionsItem: Codable {
         self.label = label
         self.description = description
         self.identifier = identifier
-            try validateLength("label", self.label, min: nil, max: 20)
-            try validateLength("description", self.description, min: nil, max: 40)
-            try validateLength("identifier", self.identifier, min: nil, max: 20)
+        try validateLength("label", self.label, min: nil, max: 20)
+        try validateLength("description", self.description, min: nil, max: 40)
+        try validateLength("identifier", self.identifier, min: nil, max: 20)
     }
 }
 
-extension ChecksUpdateRequestBodyWithStatusQueuedActionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyWithStatusQueuedActionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.identifier = try container.sdkDecodeRequired(.identifier)
-            try validateLength("label", self.label, min: nil, max: 20)
-            try validateLength("description", self.description, min: nil, max: 40)
-            try validateLength("identifier", self.identifier, min: nil, max: 20)
+        label = try container.sdkDecodeRequired(.label)
+        description = try container.sdkDecodeRequired(.description)
+        identifier = try container.sdkDecodeRequired(.identifier)
+        try validateLength("label", label, min: nil, max: 20)
+        try validateLength("description", description, min: nil, max: 40)
+        try validateLength("identifier", identifier, min: nil, max: 20)
     }
 }
 
@@ -598,11 +595,11 @@ public struct ChecksUpdateRequestBodyCompletedOutputImagesItem: Codable {
     }
 }
 
-extension ChecksUpdateRequestBodyCompletedOutputImagesItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyCompletedOutputImagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alt = try container.sdkDecodeRequired(.alt)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.caption = try container.sdkDecodeIfPresent(.caption)
+        alt = try container.sdkDecodeRequired(.alt)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        caption = try container.sdkDecodeIfPresent(.caption)
     }
 }

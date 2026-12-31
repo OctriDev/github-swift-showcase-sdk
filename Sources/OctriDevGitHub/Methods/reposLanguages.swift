@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists languages for the specified repository. The value shown for each language is the number of bytes of code
     /// written in that language.
     ///
@@ -16,7 +16,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposListLanguages(
+    static func reposListLanguages(
         config: ClientConfig,
         owner: String,
         repo: String,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom
     /// of the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
     ///
@@ -18,7 +18,7 @@ extension PullsMethods {
     ///     not case sensitive.
     ///   - pullRequests: An ordered list of pull request numbers forming the stack
     ///     from bottom to top.
-    public static func pullRequestStacksCreate(
+    static func pullRequestStacksCreate(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -50,7 +50,7 @@ extension PullsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - stackNumber: The number that identifies the pull request stack.
-    public static func pullRequestStacksGet(
+    static func pullRequestStacksGet(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -65,7 +65,7 @@ extension PullsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/stacks/",
-                sdkPathParameter("stack_number", stackNumber)
+                sdkPathParameter("stack_number", stackNumber),
             ].joined(),
             config: config,
             decoder: .json,
@@ -82,6 +82,6 @@ struct PullRequestStacksCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.pullRequests, forKey: SdkCodingKey("pull_requests"))
+        try keyedContainer.encode(pullRequests, forKey: SdkCodingKey("pull_requests"))
     }
 }

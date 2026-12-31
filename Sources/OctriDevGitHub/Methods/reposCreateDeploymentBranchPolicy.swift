@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Creates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     ///
@@ -25,7 +25,7 @@ extension ReposMethods {
     ///     syntax, see the [Ruby File.fnmatch
     ///     documentation](https://ruby-doc.org/core-2.5.1/File.html#method-c-fnmatch).
     ///   - type: Whether this rule targets a branch or tag
-    public static func reposCreateDeploymentBranchPolicy(
+    static func reposCreateDeploymentBranchPolicy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
-                "/deployment-branch-policies"
+                "/deployment-branch-policies",
             ].joined(),
             config: config,
             body: requestBody,
@@ -63,7 +63,7 @@ struct ReposCreateDeploymentBranchPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
     }
 }

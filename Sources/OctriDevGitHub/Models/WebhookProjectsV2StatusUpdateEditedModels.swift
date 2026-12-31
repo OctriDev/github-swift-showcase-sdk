@@ -48,15 +48,15 @@ public struct WebhookProjectsV2StatusUpdateEdited: Codable {
     }
 }
 
-extension WebhookProjectsV2StatusUpdateEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2StatusUpdateEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.projectsV2StatusUpdate = try container.sdkDecodeRequired(.projectsV2StatusUpdate)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        organization = try container.sdkDecodeRequired(.organization)
+        projectsV2StatusUpdate = try container.sdkDecodeRequired(.projectsV2StatusUpdate)
+        sender = try container.sdkDecodeRequired(.sender)
+        changes = try container.sdkDecodeIfPresent(.changes)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 
@@ -91,13 +91,13 @@ public struct WebhookProjectsV2StatusUpdateEditedChanges: Codable {
     }
 }
 
-extension WebhookProjectsV2StatusUpdateEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2StatusUpdateEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.startDate = try container.sdkDecodeIfPresent(.startDate)
-        self.targetDate = try container.sdkDecodeIfPresent(.targetDate)
+        body = try container.sdkDecodeIfPresent(.body)
+        status = try container.sdkDecodeIfPresent(.status)
+        startDate = try container.sdkDecodeIfPresent(.startDate)
+        targetDate = try container.sdkDecodeIfPresent(.targetDate)
     }
 }
 
@@ -122,11 +122,11 @@ public struct WebhookProjectsV2StatusUpdateEditedChangesStatus: Codable {
     }
 }
 
-extension WebhookProjectsV2StatusUpdateEditedChangesStatus {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2StatusUpdateEditedChangesStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 
@@ -148,11 +148,11 @@ public struct WebhookProjectsV2StatusUpdateEditedChangesBody: Codable {
     }
 }
 
-extension WebhookProjectsV2StatusUpdateEditedChangesBody {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2StatusUpdateEditedChangesBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 
@@ -180,15 +180,15 @@ public struct WebhookProjectsV2StatusUpdateEditedChangesStartDate: Codable {
     }
 }
 
-extension WebhookProjectsV2StatusUpdateEditedChangesStartDate {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2StatusUpdateEditedChangesStartDate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        if let value = self.from {
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
+        if let value = from {
             try sdkValidateDate("from", value)
         }
-        if let value = self.to {
+        if let value = to {
             try sdkValidateDate("to", value)
         }
     }
@@ -218,15 +218,15 @@ public struct WebhookProjectsV2StatusUpdateEditedChangesTargetDate: Codable {
     }
 }
 
-extension WebhookProjectsV2StatusUpdateEditedChangesTargetDate {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2StatusUpdateEditedChangesTargetDate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        if let value = self.from {
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
+        if let value = from {
             try sdkValidateDate("from", value)
         }
-        if let value = self.to {
+        if let value = to {
             try sdkValidateDate("to", value)
         }
     }

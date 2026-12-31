@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// If you are authenticated as the given user, you will see your private events. Otherwise, you'll only see public
     /// events. _Optional_: use the fine-grained token with following permission set to view private events: "Events"
     /// user permissions (read). > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time
@@ -19,7 +19,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListEventsForAuthenticatedUser(
+    static func activityListEventsForAuthenticatedUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -33,7 +33,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListEventsForAuthenticatedUser", options: requestOptions)
+            ], decoder: .json, operationId: "activityListEventsForAuthenticatedUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -48,7 +49,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListOrgEventsForAuthenticatedUser(
+    static func activityListOrgEventsForAuthenticatedUser(
         config: ClientConfig,
         username: String,
         org: String,
@@ -63,7 +64,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListOrgEventsForAuthenticatedUser", options: requestOptions)
+            ], decoder: .json, operationId: "activityListOrgEventsForAuthenticatedUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

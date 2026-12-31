@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// View extended details for a single GPG key. OAuth app tokens and personal access tokens (classic) need the
     /// `read:gpg_key` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - gpgKeyId: The unique identifier of the GPG key.
-    public static func usersGetGpgKeyForAuthenticatedUser(
+    static func usersGetGpgKeyForAuthenticatedUser(
         config: ClientConfig,
         gpgKeyId: Int,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - gpgKeyId: The unique identifier of the GPG key.
-    public static func usersDeleteGpgKeyForAuthenticatedUser(
+    static func usersDeleteGpgKeyForAuthenticatedUser(
         config: ClientConfig,
         gpgKeyId: Int,
         requestOptions: RequestOptions? = nil
@@ -51,7 +51,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -65,20 +65,25 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListPublicSshKeysForAuthenticatedUser(
+    static func usersListPublicSshKeysForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Key] {
-        let responseEnvelope: SdkResponse<[Key]> = try await sdkRequest("GET", "/user/keys", config: config, query: [
-            SdkQueryParameter("per_page", value: perPage),
-            SdkQueryParameter("page", value: page),
-        ],
-        decoder: .json,
-        operationId: "usersListPublicSshKeysForAuthenticatedUser",
-        options: requestOptions,
-        errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+        let responseEnvelope: SdkResponse<[Key]> = try await sdkRequest(
+            "GET",
+            "/user/keys",
+            config: config,
+            query: [
+                SdkQueryParameter("per_page", value: perPage),
+                SdkQueryParameter("page", value: page),
+            ],
+            decoder: .json,
+            operationId: "usersListPublicSshKeysForAuthenticatedUser",
+            options: requestOptions,
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

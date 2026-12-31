@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetUsersWithAccessToProtectedBranch")
         let actual = try await client.repos.getUsersWithAccessToProtectedBranch(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "branch"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetUsersWithAccessToProtectedBranch", "404")
         await example.expectError(404) {
-        try await client.repos.getUsersWithAccessToProtectedBranch(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            try await client.repos.getUsersWithAccessToProtectedBranch(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch"
+            )
         }
     }
 }

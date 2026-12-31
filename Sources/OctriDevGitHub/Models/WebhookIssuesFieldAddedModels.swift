@@ -31,13 +31,13 @@ public struct WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem: Coda
     }
 }
 
-extension WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        color = try container.sdkDecodeIfPresent(.color)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -108,19 +108,19 @@ public struct WebhookIssuesFieldAdded: Codable {
     }
 }
 
-extension WebhookIssuesFieldAdded {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.issue = try container.sdkDecodeRequired(.issue)
-        self.issueField = try container.sdkDecodeRequired(.issueField)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.issueFieldValue = try container.sdkDecodeIfPresent(.issueFieldValue)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        issue = try container.sdkDecodeRequired(.issue)
+        issueField = try container.sdkDecodeRequired(.issueField)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        issueFieldValue = try container.sdkDecodeIfPresent(.issueFieldValue)
+        changes = try container.sdkDecodeIfPresent(.changes)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -150,13 +150,13 @@ public struct WebhookIssuesFieldAddedIssueFieldValueOption: Codable {
     }
 }
 
-extension WebhookIssuesFieldAddedIssueFieldValueOption {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedIssueFieldValueOption {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        color = try container.sdkDecodeIfPresent(.color)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -186,13 +186,13 @@ public struct WebhookIssuesFieldAddedChangesIssueFieldValueFromOption: Codable {
     }
 }
 
-extension WebhookIssuesFieldAddedChangesIssueFieldValueFromOption {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedChangesIssueFieldValueFromOption {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        color = try container.sdkDecodeIfPresent(.color)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -210,10 +210,10 @@ public struct WebhookIssuesFieldAddedChanges: Codable {
     }
 }
 
-extension WebhookIssuesFieldAddedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issueFieldValue = try container.sdkDecodeIfPresent(.issueFieldValue)
+        issueFieldValue = try container.sdkDecodeIfPresent(.issueFieldValue)
     }
 }
 
@@ -243,13 +243,13 @@ public struct WebhookIssuesFieldAddedIssueFieldValueOptionsItem: Codable {
     }
 }
 
-extension WebhookIssuesFieldAddedIssueFieldValueOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedIssueFieldValueOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        color = try container.sdkDecodeIfPresent(.color)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -295,15 +295,15 @@ public struct WebhookIssuesFieldAddedIssueFieldValue: Codable {
     }
 }
 
-extension WebhookIssuesFieldAddedIssueFieldValue {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedIssueFieldValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.valueId = try container.sdkDecodeIfPresent(.valueId)
-        self.option = try container.sdkDecodeIfPresent(.option)
-        self.valueIds = try container.sdkDecodeIfPresent(.valueIds)
-        self.options = try container.sdkDecodeIfPresent(.options)
+        id = try container.sdkDecodeRequired(.id)
+        value = try container.sdkDecodeIfPresent(.value)
+        valueId = try container.sdkDecodeIfPresent(.valueId)
+        option = try container.sdkDecodeIfPresent(.option)
+        valueIds = try container.sdkDecodeIfPresent(.valueIds)
+        options = try container.sdkDecodeIfPresent(.options)
     }
 }
 
@@ -321,10 +321,10 @@ public struct WebhookIssuesFieldAddedChangesIssueFieldValue: Codable {
     }
 }
 
-extension WebhookIssuesFieldAddedChangesIssueFieldValue {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedChangesIssueFieldValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -350,12 +350,12 @@ public struct WebhookIssuesFieldAddedIssueField: Codable {
     }
 }
 
-extension WebhookIssuesFieldAddedIssueField {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedIssueField {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.fieldType = try container.sdkDecodeRequired(.fieldType)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        fieldType = try container.sdkDecodeRequired(.fieldType)
     }
 }
 
@@ -366,7 +366,6 @@ public indirect enum WebhookIssuesFieldAddedIssueFieldValueValue {
 }
 
 extension WebhookIssuesFieldAddedIssueFieldValueValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -419,7 +418,6 @@ public indirect enum WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
 }
 
 extension WebhookIssuesFieldAddedChangesIssueFieldValueFromValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -506,15 +504,15 @@ public struct WebhookIssuesFieldAddedChangesIssueFieldValueFrom: Codable {
     }
 }
 
-extension WebhookIssuesFieldAddedChangesIssueFieldValueFrom {
-    public init(from decoder: Decoder) throws {
+public extension WebhookIssuesFieldAddedChangesIssueFieldValueFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.valueId = try container.sdkDecodeIfPresent(.valueId)
-        self.option = try container.sdkDecodeIfPresent(.option)
-        self.valueIds = try container.sdkDecodeIfPresent(.valueIds)
-        self.options = try container.sdkDecodeIfPresent(.options)
+        id = try container.sdkDecodeRequired(.id)
+        value = try container.sdkDecodeIfPresent(.value)
+        valueId = try container.sdkDecodeIfPresent(.valueId)
+        option = try container.sdkDecodeIfPresent(.option)
+        valueIds = try container.sdkDecodeIfPresent(.valueIds)
+        options = try container.sdkDecodeIfPresent(.options)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Creates a review on a specified pull request. This endpoint triggers notifications. Creating content too quickly
     /// using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API"
     /// and "Best practices for using the REST API." Pull request reviews created in the `PENDING` state are not
@@ -42,7 +42,7 @@ extension PullsMethods {
     ///     the pull request review when you are ready.
     ///   - comments: Use the following table to specify the location, destination,
     ///     and contents of the draft review comment.
-    public static func pullsCreateReview(
+    static func pullsCreateReview(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -64,7 +64,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/reviews"
+                "/reviews",
             ].joined(),
             config: config,
             body: requestBody,
@@ -98,9 +98,9 @@ struct PullsCreateReviewRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.commitId, forKey: SdkCodingKey("commit_id"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.event, forKey: SdkCodingKey("event"))
-        try keyedContainer.encodeIfPresent(self.comments, forKey: SdkCodingKey("comments"))
+        try keyedContainer.encodeIfPresent(commitId, forKey: SdkCodingKey("commit_id"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(event, forKey: SdkCodingKey("event"))
+        try keyedContainer.encodeIfPresent(comments, forKey: SdkCodingKey("comments"))
     }
 }

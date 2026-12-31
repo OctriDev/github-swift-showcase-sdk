@@ -40,12 +40,12 @@ public struct OrgRepoCustomPropertyValues: Codable, SdkResource {
     }
 }
 
-extension OrgRepoCustomPropertyValues {
-    public init(from decoder: Decoder) throws {
+public extension OrgRepoCustomPropertyValues {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.repositoryName = try container.sdkDecodeRequired(.repositoryName)
-        self.repositoryFullName = try container.sdkDecodeRequired(.repositoryFullName)
-        self.properties = try container.sdkDecodeRequired(.properties)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        repositoryName = try container.sdkDecodeRequired(.repositoryName)
+        repositoryFullName = try container.sdkDecodeRequired(.repositoryFullName)
+        properties = try container.sdkDecodeRequired(.properties)
     }
 }

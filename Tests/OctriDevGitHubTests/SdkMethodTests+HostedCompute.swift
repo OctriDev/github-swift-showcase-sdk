@@ -10,31 +10,31 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("hostedComputeCreateNetworkConfigurationForOrg")
         let actual = try await client.hostedCompute.createNetworkConfigurationForOrg(
-                    org: "org",
-                    name: "my-network-configuration",
-                    networkSettingsIds: ["23456789ABDCEF1"],
-                    computeService: example.argument("computeService"),
-                    failoverNetworkSettingsIds: example.argument("failoverNetworkSettingsIds"),
-                    failoverNetworkEnabled: example.argument("failoverNetworkSettingsIds")
-                )
+            org: "org",
+            name: "my-network-configuration",
+            networkSettingsIds: ["23456789ABDCEF1"],
+            computeService: example.argument("computeService"),
+            failoverNetworkSettingsIds: example.argument("failoverNetworkSettingsIds"),
+            failoverNetworkEnabled: example.argument("failoverNetworkSettingsIds")
+        )
         try example.expect(actual)
     }
 
     func testHostedComputeDeleteNetworkConfigurationFromOrg() async throws {
         let client = try mockClient()
         _ = try await client.hostedCompute.deleteNetworkConfigurationFromOrg(
-                    org: "org",
-                    networkConfigurationId: "network_configuration-1"
-                )
+            org: "org",
+            networkConfigurationId: "network_configuration-1"
+        )
     }
 
     func testHostedComputeGetNetworkConfigurationForOrg() async throws {
         let client = try mockClient()
         let example = try MethodExample("hostedComputeGetNetworkConfigurationForOrg")
         let actual = try await client.hostedCompute.getNetworkConfigurationForOrg(
-                    org: "org",
-                    networkConfigurationId: "network_configuration-1"
-                )
+            org: "org",
+            networkConfigurationId: "network_configuration-1"
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("hostedComputeGetNetworkSettingsForOrg")
         let actual = try await client.hostedCompute.getNetworkSettingsForOrg(
-                    org: "org",
-                    networkSettingsId: "network_settings-1"
-                )
+            org: "org",
+            networkSettingsId: "network_settings-1"
+        )
         try example.expect(actual)
     }
 
@@ -52,10 +52,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("hostedComputeListNetworkConfigurationsForOrg")
         let actual = try await client.hostedCompute.listNetworkConfigurationsForOrg(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -63,14 +63,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("hostedComputeUpdateNetworkConfigurationForOrg")
         let actual = try await client.hostedCompute.updateNetworkConfigurationForOrg(
-                    org: "org",
-                    networkConfigurationId: "network_configuration-1",
-                    name: "my-network-configuration",
-                    computeService: example.argument("computeService"),
-                    networkSettingsIds: ["23456789ABDCEF1"],
-                    failoverNetworkSettingsIds: example.argument("failoverNetworkSettingsIds"),
-                    failoverNetworkEnabled: example.argument("failoverNetworkSettingsIds")
-                )
+            org: "org",
+            networkConfigurationId: "network_configuration-1",
+            name: "my-network-configuration",
+            computeService: example.argument("computeService"),
+            networkSettingsIds: ["23456789ABDCEF1"],
+            failoverNetworkSettingsIds: example.argument("failoverNetworkSettingsIds"),
+            failoverNetworkEnabled: example.argument("failoverNetworkSettingsIds")
+        )
         try example.expect(actual)
     }
 }

@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesGetOrgPublicKey")
         let actual = try await client.codespaces.getOrgPublicKey(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 }

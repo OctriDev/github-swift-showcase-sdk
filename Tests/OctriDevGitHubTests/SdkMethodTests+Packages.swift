@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesDeletePackageForAuthenticatedUser")
         _ = try await client.packages.deletePackageForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name"
+        )
     }
 
     func testPackagesDeletePackageForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesDeletePackageForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.packages.deletePackageForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name"
-                )
+            try await client.packages.deletePackageForAuthenticatedUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name"
+            )
         }
     }
 
@@ -30,21 +30,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesDeletePackageForOrg")
         _ = try await client.packages.deletePackageForOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            org: "org"
+        )
     }
 
     func testPackagesDeletePackageForOrg401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesDeletePackageForOrg", "401")
         await example.expectError(401) {
-        try await client.packages.deletePackageForOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org"
-                )
+            try await client.packages.deletePackageForOrg(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                org: "org"
+            )
         }
     }
 
@@ -52,21 +52,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesDeletePackageForUser")
         _ = try await client.packages.deletePackageForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            username: "Example Name"
+        )
     }
 
     func testPackagesDeletePackageForUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesDeletePackageForUser", "401")
         await example.expectError(401) {
-        try await client.packages.deletePackageForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name"
-                )
+            try await client.packages.deletePackageForUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                username: "Example Name"
+            )
         }
     }
 
@@ -74,21 +74,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesDeletePackageVersionForAuthenticatedUser")
         _ = try await client.packages.deletePackageVersionForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    packageVersionId: 30
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            packageVersionId: 30
+        )
     }
 
     func testPackagesDeletePackageVersionForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesDeletePackageVersionForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.packages.deletePackageVersionForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    packageVersionId: 30
-                )
+            try await client.packages.deletePackageVersionForAuthenticatedUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                packageVersionId: 30
+            )
         }
     }
 
@@ -96,23 +96,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesDeletePackageVersionForOrg")
         _ = try await client.packages.deletePackageVersionForOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    packageVersionId: 30
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            org: "org",
+            packageVersionId: 30
+        )
     }
 
     func testPackagesDeletePackageVersionForOrg401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesDeletePackageVersionForOrg", "401")
         await example.expectError(401) {
-        try await client.packages.deletePackageVersionForOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    packageVersionId: 30
-                )
+            try await client.packages.deletePackageVersionForOrg(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                org: "org",
+                packageVersionId: 30
+            )
         }
     }
 
@@ -120,23 +120,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesDeletePackageVersionForUser")
         _ = try await client.packages.deletePackageVersionForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name",
-                    packageVersionId: 30
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            username: "Example Name",
+            packageVersionId: 30
+        )
     }
 
     func testPackagesDeletePackageVersionForUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesDeletePackageVersionForUser", "401")
         await example.expectError(401) {
-        try await client.packages.deletePackageVersionForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name",
-                    packageVersionId: 30
-                )
+            try await client.packages.deletePackageVersionForUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                username: "Example Name",
+                packageVersionId: 30
+            )
         }
     }
 
@@ -144,12 +144,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser")
         let actual = try await client.packages.getAllPackageVersionsForPackageOwnedByAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    page: 1,
-                    perPage: 30,
-                    state: example.argument("state")
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            page: 1,
+            perPage: 30,
+            state: example.argument("state")
+        )
         try example.expect(actual)
     }
 
@@ -157,13 +157,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.packages.getAllPackageVersionsForPackageOwnedByAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    page: 1,
-                    perPage: 30,
-                    state: example.argument("state")
-                )
+            try await client.packages.getAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                page: 1,
+                perPage: 30,
+                state: example.argument("state")
+            )
         }
     }
 
@@ -171,13 +171,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetAllPackageVersionsForPackageOwnedByOrg")
         let actual = try await client.packages.getAllPackageVersionsForPackageOwnedByOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    page: 1,
-                    perPage: 30,
-                    state: example.argument("state")
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            org: "org",
+            page: 1,
+            perPage: 30,
+            state: example.argument("state")
+        )
         try example.expect(actual)
     }
 
@@ -185,14 +185,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesGetAllPackageVersionsForPackageOwnedByOrg", "401")
         await example.expectError(401) {
-        try await client.packages.getAllPackageVersionsForPackageOwnedByOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    page: 1,
-                    perPage: 30,
-                    state: example.argument("state")
-                )
+            try await client.packages.getAllPackageVersionsForPackageOwnedByOrg(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                org: "org",
+                page: 1,
+                perPage: 30,
+                state: example.argument("state")
+            )
         }
     }
 
@@ -200,10 +200,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetAllPackageVersionsForPackageOwnedByUser")
         let actual = try await client.packages.getAllPackageVersionsForPackageOwnedByUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            username: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -211,11 +211,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesGetAllPackageVersionsForPackageOwnedByUser", "401")
         await example.expectError(401) {
-        try await client.packages.getAllPackageVersionsForPackageOwnedByUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name"
-                )
+            try await client.packages.getAllPackageVersionsForPackageOwnedByUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                username: "Example Name"
+            )
         }
     }
 
@@ -223,9 +223,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetPackageForAuthenticatedUser")
         let actual = try await client.packages.getPackageForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -233,10 +233,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetPackageForOrganization")
         let actual = try await client.packages.getPackageForOrganization(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -244,10 +244,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetPackageForUser")
         let actual = try await client.packages.getPackageForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            username: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -255,10 +255,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetPackageVersionForAuthenticatedUser")
         let actual = try await client.packages.getPackageVersionForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    packageVersionId: 30
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            packageVersionId: 30
+        )
         try example.expect(actual)
     }
 
@@ -266,11 +266,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetPackageVersionForOrganization")
         let actual = try await client.packages.getPackageVersionForOrganization(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    packageVersionId: 30
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            org: "org",
+            packageVersionId: 30
+        )
         try example.expect(actual)
     }
 
@@ -278,11 +278,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesGetPackageVersionForUser")
         let actual = try await client.packages.getPackageVersionForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    packageVersionId: 30,
-                    username: "Example Name"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            packageVersionId: 30,
+            username: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -297,8 +297,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesListDockerMigrationConflictingPackagesForOrganization")
         let actual = try await client.packages.listDockerMigrationConflictingPackagesForOrganization(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -306,9 +306,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesListDockerMigrationConflictingPackagesForOrganization", "401")
         await example.expectError(401) {
-        try await client.packages.listDockerMigrationConflictingPackagesForOrganization(
-                    org: "org"
-                )
+            try await client.packages.listDockerMigrationConflictingPackagesForOrganization(
+                org: "org"
+            )
         }
     }
 
@@ -316,8 +316,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesListDockerMigrationConflictingPackagesForUser")
         let actual = try await client.packages.listDockerMigrationConflictingPackagesForUser(
-                    username: "Example Name"
-                )
+            username: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -325,9 +325,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesListDockerMigrationConflictingPackagesForUser", "401")
         await example.expectError(401) {
-        try await client.packages.listDockerMigrationConflictingPackagesForUser(
-                    username: "Example Name"
-                )
+            try await client.packages.listDockerMigrationConflictingPackagesForUser(
+                username: "Example Name"
+            )
         }
     }
 
@@ -335,11 +335,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesListPackagesForAuthenticatedUser")
         let actual = try await client.packages.listPackagesForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    visibility: example.argument("visibility"),
-                    page: 1,
-                    perPage: 30
-                )
+            packageType: example.argument("packageType"),
+            visibility: example.argument("visibility"),
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -347,12 +347,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesListPackagesForOrganization")
         let actual = try await client.packages.listPackagesForOrganization(
-                    org: "org",
-                    packageType: example.argument("packageType"),
-                    visibility: example.argument("visibility"),
-                    page: 1,
-                    perPage: 30
-                )
+            org: "org",
+            packageType: example.argument("packageType"),
+            visibility: example.argument("visibility"),
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -360,13 +360,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesListPackagesForOrganization", "401")
         await example.expectError(401) {
-        try await client.packages.listPackagesForOrganization(
-                    org: "org",
-                    packageType: example.argument("packageType"),
-                    visibility: example.argument("visibility"),
-                    page: 1,
-                    perPage: 30
-                )
+            try await client.packages.listPackagesForOrganization(
+                org: "org",
+                packageType: example.argument("packageType"),
+                visibility: example.argument("visibility"),
+                page: 1,
+                perPage: 30
+            )
         }
     }
 
@@ -374,12 +374,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesListPackagesForUser")
         let actual = try await client.packages.listPackagesForUser(
-                    username: "Example Name",
-                    packageType: example.argument("packageType"),
-                    visibility: example.argument("visibility"),
-                    page: 1,
-                    perPage: 30
-                )
+            username: "Example Name",
+            packageType: example.argument("packageType"),
+            visibility: example.argument("visibility"),
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -387,13 +387,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesListPackagesForUser", "401")
         await example.expectError(401) {
-        try await client.packages.listPackagesForUser(
-                    username: "Example Name",
-                    packageType: example.argument("packageType"),
-                    visibility: example.argument("visibility"),
-                    page: 1,
-                    perPage: 30
-                )
+            try await client.packages.listPackagesForUser(
+                username: "Example Name",
+                packageType: example.argument("packageType"),
+                visibility: example.argument("visibility"),
+                page: 1,
+                perPage: 30
+            )
         }
     }
 
@@ -401,21 +401,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesRestorePackageForAuthenticatedUser")
         _ = try await client.packages.restorePackageForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    token: "token"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            token: "token"
+        )
     }
 
     func testPackagesRestorePackageForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesRestorePackageForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.packages.restorePackageForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    token: "token"
-                )
+            try await client.packages.restorePackageForAuthenticatedUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                token: "token"
+            )
         }
     }
 
@@ -423,23 +423,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesRestorePackageForOrg")
         _ = try await client.packages.restorePackageForOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    token: "token"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            org: "org",
+            token: "token"
+        )
     }
 
     func testPackagesRestorePackageForOrg401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesRestorePackageForOrg", "401")
         await example.expectError(401) {
-        try await client.packages.restorePackageForOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    token: "token"
-                )
+            try await client.packages.restorePackageForOrg(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                org: "org",
+                token: "token"
+            )
         }
     }
 
@@ -447,23 +447,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesRestorePackageForUser")
         _ = try await client.packages.restorePackageForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name",
-                    token: "token"
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            username: "Example Name",
+            token: "token"
+        )
     }
 
     func testPackagesRestorePackageForUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesRestorePackageForUser", "401")
         await example.expectError(401) {
-        try await client.packages.restorePackageForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name",
-                    token: "token"
-                )
+            try await client.packages.restorePackageForUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                username: "Example Name",
+                token: "token"
+            )
         }
     }
 
@@ -471,21 +471,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesRestorePackageVersionForAuthenticatedUser")
         _ = try await client.packages.restorePackageVersionForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    packageVersionId: 30
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            packageVersionId: 30
+        )
     }
 
     func testPackagesRestorePackageVersionForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesRestorePackageVersionForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.packages.restorePackageVersionForAuthenticatedUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    packageVersionId: 30
-                )
+            try await client.packages.restorePackageVersionForAuthenticatedUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                packageVersionId: 30
+            )
         }
     }
 
@@ -493,23 +493,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesRestorePackageVersionForOrg")
         _ = try await client.packages.restorePackageVersionForOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    packageVersionId: 30
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            org: "org",
+            packageVersionId: 30
+        )
     }
 
     func testPackagesRestorePackageVersionForOrg401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesRestorePackageVersionForOrg", "401")
         await example.expectError(401) {
-        try await client.packages.restorePackageVersionForOrg(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    org: "org",
-                    packageVersionId: 30
-                )
+            try await client.packages.restorePackageVersionForOrg(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                org: "org",
+                packageVersionId: 30
+            )
         }
     }
 
@@ -517,23 +517,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("packagesRestorePackageVersionForUser")
         _ = try await client.packages.restorePackageVersionForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name",
-                    packageVersionId: 30
-                )
+            packageType: example.argument("packageType"),
+            packageName: "Example Name",
+            username: "Example Name",
+            packageVersionId: 30
+        )
     }
 
     func testPackagesRestorePackageVersionForUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("packagesRestorePackageVersionForUser", "401")
         await example.expectError(401) {
-        try await client.packages.restorePackageVersionForUser(
-                    packageType: example.argument("packageType"),
-                    packageName: "Example Name",
-                    username: "Example Name",
-                    packageVersionId: 30
-                )
+            try await client.packages.restorePackageVersionForUser(
+                packageType: example.argument("packageType"),
+                packageName: "Example Name",
+                username: "Example Name",
+                packageVersionId: 30
+            )
         }
     }
 }

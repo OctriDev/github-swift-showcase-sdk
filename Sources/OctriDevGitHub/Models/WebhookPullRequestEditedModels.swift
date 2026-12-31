@@ -19,10 +19,10 @@ public struct WebhookPullRequestEditedChangesBody: Codable {
     }
 }
 
-extension WebhookPullRequestEditedChangesBody {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestEditedChangesBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -52,12 +52,12 @@ public struct WebhookPullRequestEditedChanges: Codable {
     }
 }
 
-extension WebhookPullRequestEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.base = try container.sdkDecodeIfPresent(.base)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.title = try container.sdkDecodeIfPresent(.title)
+        base = try container.sdkDecodeIfPresent(.base)
+        body = try container.sdkDecodeIfPresent(.body)
+        title = try container.sdkDecodeIfPresent(.title)
     }
 }
 
@@ -79,11 +79,11 @@ public struct WebhookPullRequestEditedChangesBase: Codable {
     }
 }
 
-extension WebhookPullRequestEditedChangesBase {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestEditedChangesBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.sha = try container.sdkDecodeRequired(.sha)
+        ref = try container.sdkDecodeRequired(.ref)
+        sha = try container.sdkDecodeRequired(.sha)
     }
 }
 
@@ -101,10 +101,10 @@ public struct WebhookPullRequestEditedChangesBaseRef: Codable {
     }
 }
 
-extension WebhookPullRequestEditedChangesBaseRef {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestEditedChangesBaseRef {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -122,10 +122,10 @@ public struct WebhookPullRequestEditedChangesBaseSha: Codable {
     }
 }
 
-extension WebhookPullRequestEditedChangesBaseSha {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestEditedChangesBaseSha {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -190,18 +190,18 @@ public struct WebhookPullRequestEdited: Codable {
     }
 }
 
-extension WebhookPullRequestEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        number = try container.sdkDecodeRequired(.number)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -219,10 +219,10 @@ public struct WebhookPullRequestEditedChangesTitle: Codable {
     }
 }
 
-extension WebhookPullRequestEditedChangesTitle {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestEditedChangesTitle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 

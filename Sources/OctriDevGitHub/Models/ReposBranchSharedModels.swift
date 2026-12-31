@@ -19,10 +19,10 @@ public struct BranchProtectionAllowForcePushes: Codable {
     }
 }
 
-extension BranchProtectionAllowForcePushes {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtectionAllowForcePushes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -40,10 +40,10 @@ public struct BranchProtectionLockBranch: Codable {
     }
 }
 
-extension BranchProtectionLockBranch {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtectionLockBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -61,10 +61,10 @@ public struct BranchProtectionBlockCreations: Codable {
     }
 }
 
-extension BranchProtectionBlockCreations {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtectionBlockCreations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -82,10 +82,10 @@ public struct BranchProtectionRequiredConversationResolution: Codable {
     }
 }
 
-extension BranchProtectionRequiredConversationResolution {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtectionRequiredConversationResolution {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -186,25 +186,25 @@ public struct BranchProtection: Codable, SdkResource {
     }
 }
 
-extension BranchProtection {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.requiredStatusChecks = try container.sdkDecodeIfPresent(.requiredStatusChecks)
-        self.enforceAdmins = try container.sdkDecodeIfPresent(.enforceAdmins)
-        self.requiredPullRequestReviews = try container.sdkDecodeIfPresent(.requiredPullRequestReviews)
-        self.restrictions = try container.sdkDecodeIfPresent(.restrictions)
-        self.requiredLinearHistory = try container.sdkDecodeIfPresent(.requiredLinearHistory)
-        self.allowForcePushes = try container.sdkDecodeIfPresent(.allowForcePushes)
-        self.allowDeletions = try container.sdkDecodeIfPresent(.allowDeletions)
-        self.blockCreations = try container.sdkDecodeIfPresent(.blockCreations)
-        self.requiredConversationResolution = try container.sdkDecodeIfPresent(.requiredConversationResolution)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.protectionUrl = try container.sdkDecodeIfPresent(.protectionUrl)
-        self.requiredSignatures = try container.sdkDecodeIfPresent(.requiredSignatures)
-        self.lockBranch = try container.sdkDecodeIfPresent(.lockBranch)
-        self.allowForkSyncing = try container.sdkDecodeIfPresent(.allowForkSyncing)
+        url = try container.sdkDecodeIfPresent(.url)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        requiredStatusChecks = try container.sdkDecodeIfPresent(.requiredStatusChecks)
+        enforceAdmins = try container.sdkDecodeIfPresent(.enforceAdmins)
+        requiredPullRequestReviews = try container.sdkDecodeIfPresent(.requiredPullRequestReviews)
+        restrictions = try container.sdkDecodeIfPresent(.restrictions)
+        requiredLinearHistory = try container.sdkDecodeIfPresent(.requiredLinearHistory)
+        allowForcePushes = try container.sdkDecodeIfPresent(.allowForcePushes)
+        allowDeletions = try container.sdkDecodeIfPresent(.allowDeletions)
+        blockCreations = try container.sdkDecodeIfPresent(.blockCreations)
+        requiredConversationResolution = try container.sdkDecodeIfPresent(.requiredConversationResolution)
+        name = try container.sdkDecodeIfPresent(.name)
+        protectionUrl = try container.sdkDecodeIfPresent(.protectionUrl)
+        requiredSignatures = try container.sdkDecodeIfPresent(.requiredSignatures)
+        lockBranch = try container.sdkDecodeIfPresent(.lockBranch)
+        allowForkSyncing = try container.sdkDecodeIfPresent(.allowForkSyncing)
     }
 }
 
@@ -234,13 +234,13 @@ public struct BranchRestrictionPolicyAppsItemPermissions: Codable {
     }
 }
 
-extension BranchRestrictionPolicyAppsItemPermissions {
-    public init(from decoder: Decoder) throws {
+public extension BranchRestrictionPolicyAppsItemPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.contents = try container.sdkDecodeIfPresent(.contents)
-        self.issues = try container.sdkDecodeIfPresent(.issues)
-        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        contents = try container.sdkDecodeIfPresent(.contents)
+        issues = try container.sdkDecodeIfPresent(.issues)
+        singleFile = try container.sdkDecodeIfPresent(.singleFile)
     }
 }
 
@@ -261,16 +261,16 @@ public struct BranchProtectionRequiredSignatures: Codable {
     public init(url: String, enabled: Bool) throws {
         self.url = url
         self.enabled = enabled
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension BranchProtectionRequiredSignatures {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtectionRequiredSignatures {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -288,10 +288,10 @@ public struct BranchProtectionAllowDeletions: Codable {
     }
 }
 
-extension BranchProtectionAllowDeletions {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtectionAllowDeletions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -310,10 +310,10 @@ public struct BranchProtectionAllowForkSyncing: Codable {
     }
 }
 
-extension BranchProtectionAllowForkSyncing {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtectionAllowForkSyncing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -331,10 +331,10 @@ public struct BranchProtectionRequiredLinearHistory: Codable {
     }
 }
 
-extension BranchProtectionRequiredLinearHistory {
-    public init(from decoder: Decoder) throws {
+public extension BranchProtectionRequiredLinearHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -350,19 +350,19 @@ public struct BranchWithProtectionLinks: Codable {
         case `self`
     }
 
-    public init(html: String, `self` selfValue: String) throws {
+    public init(html: String, self selfValue: String) throws {
         self.html = html
         self.`self` = selfValue
-            try sdkValidateUri("self", self.`self`)
+        try sdkValidateUri("self", self.`self`)
     }
 }
 
-extension BranchWithProtectionLinks {
-    public init(from decoder: Decoder) throws {
+public extension BranchWithProtectionLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.html = try container.sdkDecodeRequired(.html)
+        html = try container.sdkDecodeRequired(.html)
         self.`self` = try container.sdkDecodeRequired(.`self`)
-            try sdkValidateUri("self", self.`self`)
+        try sdkValidateUri("self", self.`self`)
     }
 }
 
@@ -508,32 +508,32 @@ public struct BranchRestrictionPolicyAppsItemOwner: Codable {
     }
 }
 
-extension BranchRestrictionPolicyAppsItemOwner {
-    public init(from decoder: Decoder) throws {
+public extension BranchRestrictionPolicyAppsItemOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.hooksUrl = try container.sdkDecodeIfPresent(.hooksUrl)
-        self.issuesUrl = try container.sdkDecodeIfPresent(.issuesUrl)
-        self.membersUrl = try container.sdkDecodeIfPresent(.membersUrl)
-        self.publicMembersUrl = try container.sdkDecodeIfPresent(.publicMembersUrl)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        login = try container.sdkDecodeIfPresent(.login)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        url = try container.sdkDecodeIfPresent(.url)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        hooksUrl = try container.sdkDecodeIfPresent(.hooksUrl)
+        issuesUrl = try container.sdkDecodeIfPresent(.issuesUrl)
+        membersUrl = try container.sdkDecodeIfPresent(.membersUrl)
+        publicMembersUrl = try container.sdkDecodeIfPresent(.publicMembersUrl)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
     }
 }

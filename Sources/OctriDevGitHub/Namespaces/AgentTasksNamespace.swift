@@ -13,51 +13,57 @@ public class AgentTasksNamespace {
         self.config = config
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for a specific
-/// repository **Fine-grained access tokens for "List tasks for repository"** This endpoint works with the following
-/// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
-/// token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub App installation
-/// access tokens are not supported for this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for a specific
+    /// repository **Fine-grained access tokens for "List tasks for repository"** This endpoint works with the following
+    /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
+    /// token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+    /// installation
+    /// access tokens are not supported for this endpoint.
     public func listTasksForRepo(
         options: AgentTasksMethods.AgentTasksListTasksForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksListTasksForRepoResponse {
-        return try await AgentTasksMethods.agentTasksListTasksForRepo(
+        try await AgentTasksMethods.agentTasksListTasksForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Starts a new Copilot cloud agent task for a
-/// repository. This endpoint is only available to users with a Copilot Business or Copilot Enterprise subscription.
-/// **Fine-grained access tokens for "Start a task"** This endpoint works with the following fine-grained token types: *
-/// GitHub App user access tokens * Fine-grained personal access tokens The fine-grained token must have the following
-/// permission set: * "Agent tasks" repository permissions (read and write) GitHub App installation access tokens are
-/// not supported for this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Starts a new Copilot cloud agent task
+    /// for a
+    /// repository. This endpoint is only available to users with a Copilot Business or Copilot Enterprise subscription.
+    /// **Fine-grained access tokens for "Start a task"** This endpoint works with the following fine-grained token
+    /// types: *
+    /// GitHub App user access tokens * Fine-grained personal access tokens The fine-grained token must have the
+    /// following
+    /// permission set: * "Agent tasks" repository permissions (read and write) GitHub App installation access tokens
+    /// are
+    /// not supported for this endpoint.
     public func createTaskInRepo(
         options: AgentTasksMethods.AgentTasksCreateTaskInRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksCreateTaskInRepoResponse {
-        return try await AgentTasksMethods.agentTasksCreateTaskInRepo(
+        try await AgentTasksMethods.agentTasksCreateTaskInRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID scoped to an
-/// owner/repo path **Fine-grained access tokens for "Get a task by repo"** This endpoint works with the following
-/// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
-/// token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub App installation
-/// access tokens are not supported for this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID scoped to an
+    /// owner/repo path **Fine-grained access tokens for "Get a task by repo"** This endpoint works with the following
+    /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
+    /// token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+    /// installation
+    /// access tokens are not supported for this endpoint.
     public func getTaskByRepoAndId(
         owner: String,
         repo: String,
         taskId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksGetTaskByRepoAndIdResponse {
-        return try await AgentTasksMethods.agentTasksGetTaskByRepoAndId(
+        try await AgentTasksMethods.agentTasksGetTaskByRepoAndId(
             config: config,
             owner: owner,
             repo: repo,
@@ -66,11 +72,12 @@ public class AgentTasksNamespace {
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for the
-/// authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
-/// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
-/// token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub App installation
-/// access tokens are not supported for this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for the
+    /// authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
+    /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
+    /// token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+    /// installation
+    /// access tokens are not supported for this endpoint.
     public func listTasks(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -81,7 +88,7 @@ public class AgentTasksNamespace {
         since: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksListTasksResponse {
-        return try await AgentTasksMethods.agentTasksListTasks(
+        try await AgentTasksMethods.agentTasksListTasks(
             config: config,
             perPage: perPage,
             page: page,
@@ -94,16 +101,20 @@ public class AgentTasksNamespace {
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID with its associated
-/// sessions **Fine-grained access tokens for "Get a task by ID"** This endpoint works with the following fine-grained
-/// token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained token must have
-/// the following permission set: * "Agent tasks" repository permissions (read) GitHub App installation access tokens
-/// are not supported for this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID with its
+    /// associated
+    /// sessions **Fine-grained access tokens for "Get a task by ID"** This endpoint works with the following
+    /// fine-grained
+    /// token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained token must
+    /// have
+    /// the following permission set: * "Agent tasks" repository permissions (read) GitHub App installation access
+    /// tokens
+    /// are not supported for this endpoint.
     public func getTaskById(
         taskId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksGetTaskByIdResponse {
-        return try await AgentTasksMethods.agentTasksGetTaskById(
+        try await AgentTasksMethods.agentTasksGetTaskById(
             config: config,
             taskId: taskId,
             requestOptions: requestOptions

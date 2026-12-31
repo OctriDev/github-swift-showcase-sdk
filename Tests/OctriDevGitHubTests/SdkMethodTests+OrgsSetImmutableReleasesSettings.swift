@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsSetImmutableReleasesSettings")
         _ = try await client.orgs.setImmutableReleasesSettings(
-                    org: "org",
-                    enforcedRepositories: example.argument("enforcedRepositories"),
-                    selectedRepositoryIds: example.argument("selectedRepositoryIds")
-                )
+            org: "org",
+            enforcedRepositories: example.argument("enforcedRepositories"),
+            selectedRepositoryIds: example.argument("selectedRepositoryIds")
+        )
     }
 }

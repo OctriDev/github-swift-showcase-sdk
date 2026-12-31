@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
     /// refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to
     /// get updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsGetActionsCacheUsageByRepoForOrg(
+    static func actionsGetActionsCacheUsageByRepoForOrg(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension ActionsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsGetActionsCacheUsageByRepoForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsGetActionsCacheUsageByRepoForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -45,7 +46,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetActionsCacheRetentionLimitForRepository(
+    static func actionsGetActionsCacheRetentionLimitForRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -58,7 +59,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/cache/retention-limit"
+                "/actions/cache/retention-limit",
             ].joined(),
             config: config,
             decoder: .json,

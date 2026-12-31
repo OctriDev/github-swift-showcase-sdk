@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Converts the authenticated user to an active member of the organization, if that user has a pending invitation
     /// from the organization.
     ///
@@ -15,7 +15,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - state: The state that the membership should be in. Only `"active"` will be
     ///     accepted.
-    public static func orgsUpdateMembershipForAuthenticatedUser(
+    static func orgsUpdateMembershipForAuthenticatedUser(
         config: ClientConfig,
         org: String,
         state: OrgsUpdateMembershipForAuthenticatedUserRequestBodyState,
@@ -48,7 +48,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListForAuthenticatedUser(
+    static func orgsListForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -65,7 +65,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }
@@ -84,6 +85,6 @@ struct OrgsUpdateMembershipForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encode(state, forKey: SdkCodingKey("state"))
     }
 }

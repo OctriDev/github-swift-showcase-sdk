@@ -13,8 +13,9 @@ public class LicensesNamespace {
         self.config = config
     }
 
-/// Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses, and use
-/// `page` and `per_page` to paginate the results.
+    /// Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses, and
+    /// use
+    /// `page` and `per_page` to paginate the results.
     ///
     /// Lists the most commonly used licenses on GitHub. For more information, see "Licensing a repository ."
     public func getAllCommonlyUsed(
@@ -23,7 +24,7 @@ public class LicensesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [LicenseSimple] {
-        return try await LicensesMethods.licensesGetAllCommonlyUsed(
+        try await LicensesMethods.licensesGetAllCommonlyUsed(
             config: config,
             featured: featured,
             perPage: perPage,
@@ -32,26 +33,28 @@ public class LicensesNamespace {
         )
     }
 
-/// Retrieves information about a specific license. Use `license` to identify the license whose details you need,
-/// including its permissions, conditions, limitations, and license text.
+    /// Retrieves information about a specific license. Use `license` to identify the license whose details you need,
+    /// including its permissions, conditions, limitations, and license text.
     ///
     /// Gets information about a specific license. For more information, see "Licensing a repository ."
     public func get(license: String, requestOptions: RequestOptions? = nil) async throws -> License {
-        return try await LicensesMethods.licensesGet(config: config, license: license, requestOptions: requestOptions)
+        try await LicensesMethods.licensesGet(config: config, license: license, requestOptions: requestOptions)
     }
 
-/// This method returns the contents of the repository's license file, if one is detected. This endpoint supports the
-/// following custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
-/// Returns the raw contents of the license. - **`application/vnd.github.html+json`**: Returns the license contents in
-/// HTML. Markup languages are rendered to HTML using GitHub's open-source [Markup
-/// library](https://github.com/github/markup).
+    /// This method returns the contents of the repository's license file, if one is detected. This endpoint supports
+    /// the
+    /// following custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
+    /// Returns the raw contents of the license. - **`application/vnd.github.html+json`**: Returns the license contents
+    /// in
+    /// HTML. Markup languages are rendered to HTML using GitHub's open-source [Markup
+    /// library](https://github.com/github/markup).
     public func getForRepo(
         owner: String,
         repo: String,
         ref: CodeScanningRef? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> LicenseContent {
-        return try await LicensesMethods.licensesGetForRepo(
+        try await LicensesMethods.licensesGetForRepo(
             config: config,
             owner: owner,
             repo: repo,

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PrivateRegistriesMethods {
+public extension PrivateRegistriesMethods {
     /// Get the configuration of a single private registry defined for an organization, omitting its encrypted value.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func privateRegistriesGetOrgPrivateRegistry(
+    static func privateRegistriesGetOrgPrivateRegistry(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -26,7 +26,7 @@ extension PrivateRegistriesMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/private-registries/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

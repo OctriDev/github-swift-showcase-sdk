@@ -31,12 +31,12 @@ public struct WebhookLabelEditedChanges: Codable {
     }
 }
 
-extension WebhookLabelEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookLabelEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        color = try container.sdkDecodeIfPresent(.color)
+        description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -54,10 +54,10 @@ public struct WebhookLabelEditedChangesName: Codable {
     }
 }
 
-extension WebhookLabelEditedChangesName {
-    public init(from decoder: Decoder) throws {
+public extension WebhookLabelEditedChangesName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -75,10 +75,10 @@ public struct WebhookLabelEditedChangesDescription: Codable {
     }
 }
 
-extension WebhookLabelEditedChangesDescription {
-    public init(from decoder: Decoder) throws {
+public extension WebhookLabelEditedChangesDescription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -138,17 +138,17 @@ public struct WebhookLabelEdited: Codable {
     }
 }
 
-extension WebhookLabelEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookLabelEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        label = try container.sdkDecodeRequired(.label)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        changes = try container.sdkDecodeIfPresent(.changes)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -166,10 +166,10 @@ public struct WebhookLabelEditedChangesColor: Codable {
     }
 }
 
-extension WebhookLabelEditedChangesColor {
-    public init(from decoder: Decoder) throws {
+public extension WebhookLabelEditedChangesColor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 

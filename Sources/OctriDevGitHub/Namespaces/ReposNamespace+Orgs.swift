@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Get all the repository rulesets for an organization.
-    public func getOrgRulesets(
+public extension ReposNamespace {
+    /// Get all the repository rulesets for an organization.
+    func getOrgRulesets(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         targets: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RepositoryRuleset] {
-        return try await ReposMethods.reposGetOrgRulesets(
+        try await ReposMethods.reposGetOrgRulesets(
             config: config,
             org: org,
             perPage: perPage,
@@ -26,12 +26,13 @@ extension ReposNamespace {
         )
     }
 
-/// Creates a repository ruleset for an organization. Set the required `name` and `enforcement`, and optionally
-/// configure the target, bypass actors, conditions, and rules. Use `evaluate` to test rules before enforcing them; this
-/// enforcement level is available only with GitHub Enterprise.
+    /// Creates a repository ruleset for an organization. Set the required `name` and `enforcement`, and optionally
+    /// configure the target, bypass actors, conditions, and rules. Use `evaluate` to test rules before enforcing them;
+    /// this
+    /// enforcement level is available only with GitHub Enterprise.
     ///
     /// Create a repository ruleset for an organization.
-    public func createOrgRuleset(
+    func createOrgRuleset(
         org: String,
         name: String,
         enforcement: RepositoryRuleEnforcement,
@@ -41,7 +42,7 @@ extension ReposNamespace {
         rules: [OrgRules]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposCreateOrgRuleset(
+        try await ReposMethods.reposCreateOrgRuleset(
             config: config,
             org: org,
             name: name,
@@ -54,28 +55,29 @@ extension ReposNamespace {
         )
     }
 
-/// Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
-/// repositories in your organization."
-    public func getOrgRuleSuites(
+    /// Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
+    /// repositories in your organization."
+    func getOrgRuleSuites(
         options: ReposMethods.ReposGetOrgRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RuleSuites {
-        return try await ReposMethods.reposGetOrgRuleSuites(
+        try await ReposMethods.reposGetOrgRuleSuites(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Gets information about a suite of rule evaluations from within an organization. For more information, see "Managing
-/// rulesets for repositories in your organization."
-    public func getOrgRuleSuite(
+    /// Gets information about a suite of rule evaluations from within an organization. For more information, see
+    /// "Managing
+    /// rulesets for repositories in your organization."
+    func getOrgRuleSuite(
         org: String,
         ruleSuiteId: Int,
         includeMetadata: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RuleSuite {
-        return try await ReposMethods.reposGetOrgRuleSuite(
+        try await ReposMethods.reposGetOrgRuleSuite(
             config: config,
             org: org,
             ruleSuiteId: ruleSuiteId,
@@ -84,14 +86,14 @@ extension ReposNamespace {
         )
     }
 
-/// Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive information, the
-/// `bypass_actors` property is only returned if the user making the API request has write access to the ruleset.
-    public func getOrgRuleset(
+    /// Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive information, the
+    /// `bypass_actors` property is only returned if the user making the API request has write access to the ruleset.
+    func getOrgRuleset(
         org: String,
         rulesetId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposGetOrgRuleset(
+        try await ReposMethods.reposGetOrgRuleset(
             config: config,
             org: org,
             rulesetId: rulesetId,
@@ -99,33 +101,35 @@ extension ReposNamespace {
         )
     }
 
-/// Replaces an organization repository ruleset. Supply the ruleset properties you want to change, including `target`
-/// and `enforcement` where applicable; `bypass_actors`, `conditions`, and `rules` configure access and matching
-/// behavior. A 200 response returns the updated ruleset.
+    /// Replaces an organization repository ruleset. Supply the ruleset properties you want to change, including
+    /// `target`
+    /// and `enforcement` where applicable; `bypass_actors`, `conditions`, and `rules` configure access and matching
+    /// behavior. A 200 response returns the updated ruleset.
     ///
     /// Update a ruleset for an organization.
-    public func updateOrgRuleset(
+    func updateOrgRuleset(
         options: ReposMethods.ReposUpdateOrgRulesetOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposUpdateOrgRuleset(
+        try await ReposMethods.reposUpdateOrgRuleset(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to identify the organization
-/// ruleset to remove. A 204 response confirms deletion and has no response body.
+    /// Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to identify the
+    /// organization
+    /// ruleset to remove. A 204 response confirms deletion and has no response body.
     ///
     /// Delete a ruleset for an organization.
     @discardableResult
-    public func deleteOrgRuleset(
+    func deleteOrgRuleset(
         org: String,
         rulesetId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteOrgRuleset(
+        try await ReposMethods.reposDeleteOrgRuleset(
             config: config,
             org: org,
             rulesetId: rulesetId,

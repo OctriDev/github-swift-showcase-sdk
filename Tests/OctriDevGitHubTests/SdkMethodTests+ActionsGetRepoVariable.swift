@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetRepoVariable")
         let actual = try await client.actions.getRepoVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 }

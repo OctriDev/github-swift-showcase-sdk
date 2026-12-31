@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListSelfHostedRunnersInGroupForOrg(
+    static func actionsListSelfHostedRunnersInGroupForOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -33,13 +33,14 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
-                "/runners"
+                "/runners",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListSelfHostedRunnersInGroupForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListSelfHostedRunnersInGroupForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
     ///   - runners: List of runner IDs to add to the runner group.
-    public static func actionsSetSelfHostedRunnersInGroupForOrg(
+    static func actionsSetSelfHostedRunnersInGroupForOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -66,7 +67,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
-                "/runners"
+                "/runners",
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,6 +84,6 @@ struct ActionsSetSelfHostedRunnersInGroupForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.runners, forKey: SdkCodingKey("runners"))
+        try keyedContainer.encode(runners, forKey: SdkCodingKey("runners"))
     }
 }

@@ -13,7 +13,6 @@ public indirect enum ActivityListReposStarredByUserResponse {
 }
 
 extension ActivityListReposStarredByUserResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([StarredRepository].self) {
@@ -46,31 +45,31 @@ public struct ActivityGetStargazerCountForRepoResponse: Codable {
 
     public init(count: Int) throws {
         self.count = count
-            try validateRange(
-                "count",
-                Double(self.count),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "count",
+            Double(self.count),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension ActivityGetStargazerCountForRepoResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActivityGetStargazerCountForRepoResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-            try validateRange(
-                "count",
-                Double(self.count),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        count = try container.sdkDecodeRequired(.count)
+        try validateRange(
+            "count",
+            Double(count),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -89,11 +88,11 @@ public struct ActivityMarkRepoNotificationsAsReadResponse: Codable {
     }
 }
 
-extension ActivityMarkRepoNotificationsAsReadResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActivityMarkRepoNotificationsAsReadResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        message = try container.sdkDecodeIfPresent(.message)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -103,7 +102,6 @@ public indirect enum ActivityListStargazersForRepoResponse {
 }
 
 extension ActivityListStargazersForRepoResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([SimpleUser].self) {
@@ -138,9 +136,9 @@ public struct ActivityMarkNotificationsAsReadResponse: Codable {
     }
 }
 
-extension ActivityMarkNotificationsAsReadResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActivityMarkNotificationsAsReadResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }

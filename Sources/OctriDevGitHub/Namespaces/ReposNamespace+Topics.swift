@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
-    public func getAllTopics(
+public extension ReposNamespace {
+    /// Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+    func getAllTopics(
         owner: String,
         repo: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Topic {
-        return try await ReposMethods.reposGetAllTopics(
+        try await ReposMethods.reposGetAllTopics(
             config: config,
             owner: owner,
             repo: repo,
@@ -26,15 +26,16 @@ extension ReposNamespace {
         )
     }
 
-/// Replaces all topics associated with a repository. Supply `names` with the complete topic list; send an empty array
-/// to clear all topics, and note that topic names are saved as lowercase.
-    public func replaceAllTopics(
+    /// Replaces all topics associated with a repository. Supply `names` with the complete topic list; send an empty
+    /// array
+    /// to clear all topics, and note that topic names are saved as lowercase.
+    func replaceAllTopics(
         owner: String,
         repo: String,
         names: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> Topic {
-        return try await ReposMethods.reposReplaceAllTopics(
+        try await ReposMethods.reposReplaceAllTopics(
             config: config,
             owner: owner,
             repo: repo,

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("oidcCreateOidcCustomPropertyInclusionForEnterprise")
         await example.expectRefusal {
-        try await client.oidc.createOidcCustomPropertyInclusionForEnterprise(
-                    enterprise: "enterprise",
-                    customPropertyName: "environment"
-                )
+            try await client.oidc.createOidcCustomPropertyInclusionForEnterprise(
+                enterprise: "enterprise",
+                customPropertyName: "environment"
+            )
         }
     }
 
@@ -21,10 +21,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("oidcCreateOidcCustomPropertyInclusionForEnterprise", "403")
         await example.expectError(403) {
-        try await client.oidc.createOidcCustomPropertyInclusionForEnterprise(
-                    enterprise: "enterprise",
-                    customPropertyName: "environment"
-                )
+            try await client.oidc.createOidcCustomPropertyInclusionForEnterprise(
+                enterprise: "enterprise",
+                customPropertyName: "environment"
+            )
         }
     }
 
@@ -32,10 +32,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("oidcCreateOidcCustomPropertyInclusionForOrg")
         await example.expectRefusal {
-        try await client.oidc.createOidcCustomPropertyInclusionForOrg(
-                    org: "org",
-                    customPropertyName: "environment"
-                )
+            try await client.oidc.createOidcCustomPropertyInclusionForOrg(
+                org: "org",
+                customPropertyName: "environment"
+            )
         }
     }
 
@@ -43,48 +43,48 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("oidcCreateOidcCustomPropertyInclusionForOrg", "403")
         await example.expectError(403) {
-        try await client.oidc.createOidcCustomPropertyInclusionForOrg(
-                    org: "org",
-                    customPropertyName: "environment"
-                )
+            try await client.oidc.createOidcCustomPropertyInclusionForOrg(
+                org: "org",
+                customPropertyName: "environment"
+            )
         }
     }
 
     func testOidcDeleteOidcCustomPropertyInclusionForEnterprise() async throws {
         let client = try mockClient()
         _ = try await client.oidc.deleteOidcCustomPropertyInclusionForEnterprise(
-                    enterprise: "enterprise",
-                    customPropertyName: "Example Name"
-                )
+            enterprise: "enterprise",
+            customPropertyName: "Example Name"
+        )
     }
 
     func testOidcDeleteOidcCustomPropertyInclusionForEnterprise403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("oidcDeleteOidcCustomPropertyInclusionForEnterprise", "403")
         await example.expectError(403) {
-        try await client.oidc.deleteOidcCustomPropertyInclusionForEnterprise(
-                    enterprise: "enterprise",
-                    customPropertyName: "Example Name"
-                )
+            try await client.oidc.deleteOidcCustomPropertyInclusionForEnterprise(
+                enterprise: "enterprise",
+                customPropertyName: "Example Name"
+            )
         }
     }
 
     func testOidcDeleteOidcCustomPropertyInclusionForOrg() async throws {
         let client = try mockClient()
         _ = try await client.oidc.deleteOidcCustomPropertyInclusionForOrg(
-                    org: "org",
-                    customPropertyName: "Example Name"
-                )
+            org: "org",
+            customPropertyName: "Example Name"
+        )
     }
 
     func testOidcDeleteOidcCustomPropertyInclusionForOrg403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("oidcDeleteOidcCustomPropertyInclusionForOrg", "403")
         await example.expectError(403) {
-        try await client.oidc.deleteOidcCustomPropertyInclusionForOrg(
-                    org: "org",
-                    customPropertyName: "Example Name"
-                )
+            try await client.oidc.deleteOidcCustomPropertyInclusionForOrg(
+                org: "org",
+                customPropertyName: "Example Name"
+            )
         }
     }
 
@@ -92,8 +92,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("oidcGetOidcCustomSubTemplateForOrg")
         let actual = try await client.oidc.getOidcCustomSubTemplateForOrg(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -101,8 +101,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("oidcListOidcCustomPropertyInclusionsForEnterprise")
         let actual = try await client.oidc.listOidcCustomPropertyInclusionsForEnterprise(
-                    enterprise: "enterprise"
-                )
+            enterprise: "enterprise"
+        )
         try example.expect(actual)
     }
 
@@ -110,9 +110,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("oidcListOidcCustomPropertyInclusionsForEnterprise", "403")
         await example.expectError(403) {
-        try await client.oidc.listOidcCustomPropertyInclusionsForEnterprise(
-                    enterprise: "enterprise"
-                )
+            try await client.oidc.listOidcCustomPropertyInclusionsForEnterprise(
+                enterprise: "enterprise"
+            )
         }
     }
 
@@ -120,9 +120,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("oidcListOidcCustomPropertyInclusionsForOrg")
         await example.expectRefusal {
-        try await client.oidc.listOidcCustomPropertyInclusionsForOrg(
-                    org: "org"
-                )
+            try await client.oidc.listOidcCustomPropertyInclusionsForOrg(
+                org: "org"
+            )
         }
     }
 
@@ -130,9 +130,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("oidcListOidcCustomPropertyInclusionsForOrg", "403")
         await example.expectError(403) {
-        try await client.oidc.listOidcCustomPropertyInclusionsForOrg(
-                    org: "org"
-                )
+            try await client.oidc.listOidcCustomPropertyInclusionsForOrg(
+                org: "org"
+            )
         }
     }
 
@@ -140,10 +140,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("oidcUpdateOidcCustomSubTemplateForOrg")
         let actual = try await client.oidc.updateOidcCustomSubTemplateForOrg(
-                    org: "org",
-                    includeClaimKeys: ["repo", "context"],
-                    useImmutableSubject: example.argument("useImmutableSubject")
-                )
+            org: "org",
+            includeClaimKeys: ["repo", "context"],
+            useImmutableSubject: example.argument("useImmutableSubject")
+        )
         try example.expect(actual)
     }
 
@@ -151,11 +151,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("oidcUpdateOidcCustomSubTemplateForOrg", "403")
         await example.expectError(403) {
-        try await client.oidc.updateOidcCustomSubTemplateForOrg(
-                    org: "org",
-                    includeClaimKeys: ["repo", "context"],
-                    useImmutableSubject: example.argument("useImmutableSubject")
-                )
+            try await client.oidc.updateOidcCustomSubTemplateForOrg(
+                org: "org",
+                includeClaimKeys: ["repo", "context"],
+                useImmutableSubject: example.argument("useImmutableSubject")
+            )
         }
     }
 }

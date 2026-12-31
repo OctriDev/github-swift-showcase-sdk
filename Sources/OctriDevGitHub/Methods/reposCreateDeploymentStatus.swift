@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposCreateDeploymentStatusOptions: Codable {
+public extension ReposMethods {
+    struct ReposCreateDeploymentStatusOptions: Codable {
         public var owner: String
         public var repo: String
         public var deploymentId: Int
@@ -78,7 +78,7 @@ extension ReposMethods {
     ///     non-production environment deployments with the same repository and
     ///     `environment` name as the created status's deployment. An `inactive` status
     ///     is only added to deployments that had a `success` state. Default: `true`
-    public static func reposCreateDeploymentStatus(
+    static func reposCreateDeploymentStatus(
         config: ClientConfig,
         options: ReposCreateDeploymentStatusOptions,
         requestOptions: RequestOptions? = nil
@@ -94,7 +94,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", options.repo),
                 "/deployments/",
                 sdkPathParameter("deployment_id", options.deploymentId),
-                "/statuses"
+                "/statuses",
             ].joined(),
             config: config,
             body: requestBody,
@@ -134,22 +134,22 @@ struct ReposCreateDeploymentStatusRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.targetUrl, forKey: SdkCodingKey("target_url"))
-        try keyedContainer.encodeIfPresent(self.logUrl, forKey: SdkCodingKey("log_url"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.environment, forKey: SdkCodingKey("environment"))
-        try keyedContainer.encodeIfPresent(self.environmentUrl, forKey: SdkCodingKey("environment_url"))
-        try keyedContainer.encodeIfPresent(self.autoInactive, forKey: SdkCodingKey("auto_inactive"))
+        try keyedContainer.encode(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(targetUrl, forKey: SdkCodingKey("target_url"))
+        try keyedContainer.encodeIfPresent(logUrl, forKey: SdkCodingKey("log_url"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(environment, forKey: SdkCodingKey("environment"))
+        try keyedContainer.encodeIfPresent(environmentUrl, forKey: SdkCodingKey("environment_url"))
+        try keyedContainer.encodeIfPresent(autoInactive, forKey: SdkCodingKey("auto_inactive"))
     }
 
     init(options: ReposMethods.ReposCreateDeploymentStatusOptions) {
-        self.state = options.state
-        self.targetUrl = options.targetUrl
-        self.logUrl = options.logUrl
-        self.description = options.description
-        self.environment = options.environment
-        self.environmentUrl = options.environmentUrl
-        self.autoInactive = options.autoInactive
+        state = options.state
+        targetUrl = options.targetUrl
+        logUrl = options.logUrl
+        description = options.description
+        environment = options.environment
+        environmentUrl = options.environmentUrl
+        autoInactive = options.autoInactive
     }
 }

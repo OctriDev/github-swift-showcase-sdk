@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsRerequestReviewers")
         await example.expectRefusal {
-        try await client.pulls.rerequestReviewers(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    reviewers: ["octocat", "hubot", "other_user"],
-                    teamReviewers: ["justice-league"]
-                )
+            try await client.pulls.rerequestReviewers(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                reviewers: ["octocat", "hubot", "other_user"],
+                teamReviewers: ["justice-league"]
+            )
         }
     }
 
@@ -24,13 +24,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("pullsRerequestReviewers", "403")
         await example.expectError(403) {
-        try await client.pulls.rerequestReviewers(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    reviewers: ["octocat", "hubot", "other_user"],
-                    teamReviewers: ["justice-league"]
-                )
+            try await client.pulls.rerequestReviewers(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                reviewers: ["octocat", "hubot", "other_user"],
+                teamReviewers: ["justice-league"]
+            )
         }
     }
 }

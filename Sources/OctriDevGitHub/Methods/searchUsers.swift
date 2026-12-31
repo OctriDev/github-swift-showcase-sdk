@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find users via various criteria. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for users, you can
     /// get text match metadata for the issue **login**, public **email**, and **name** fields when you pass the
@@ -38,7 +38,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchUsers(
+    static func searchUsers(
         config: ClientConfig,
         q: String,
         sort: SearchUsersSort? = nil,
@@ -61,7 +61,8 @@ extension SearchMethods {
             decoder: .json,
             operationId: "searchUsers",
             options: requestOptions,
-            errors: ["422": ValidationError.self, "503": ServiceUnavailable.self])
+            errors: ["422": ValidationError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.data
     }
 }

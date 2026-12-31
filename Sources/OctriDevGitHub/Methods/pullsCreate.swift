@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
-    public struct PullsCreateOptions: Codable {
+public extension PullsMethods {
+    struct PullsCreateOptions: Codable {
         public var owner: String
         public var repo: String
         public var head: String
@@ -85,7 +85,7 @@ extension PullsMethods {
     ///   - issue: An issue in the repository to convert to a pull request. The issue
     ///     title, body, and comments will become the title, body, and comments on the
     ///     new pull request. Required unless `title` is specified.
-    public static func pullsCreate(
+    static func pullsCreate(
         config: ClientConfig,
         options: PullsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -99,7 +99,7 @@ extension PullsMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/pulls"
+                "/pulls",
             ].joined(),
             config: config,
             body: requestBody,
@@ -124,24 +124,24 @@ struct PullsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.head, forKey: SdkCodingKey("head"))
-        try keyedContainer.encode(self.base, forKey: SdkCodingKey("base"))
-        try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encodeIfPresent(self.headRepo, forKey: SdkCodingKey("head_repo"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.maintainerCanModify, forKey: SdkCodingKey("maintainer_can_modify"))
-        try keyedContainer.encodeIfPresent(self.draft, forKey: SdkCodingKey("draft"))
-        try keyedContainer.encodeIfPresent(self.issue, forKey: SdkCodingKey("issue"))
+        try keyedContainer.encode(head, forKey: SdkCodingKey("head"))
+        try keyedContainer.encode(base, forKey: SdkCodingKey("base"))
+        try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encodeIfPresent(headRepo, forKey: SdkCodingKey("head_repo"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(maintainerCanModify, forKey: SdkCodingKey("maintainer_can_modify"))
+        try keyedContainer.encodeIfPresent(draft, forKey: SdkCodingKey("draft"))
+        try keyedContainer.encodeIfPresent(issue, forKey: SdkCodingKey("issue"))
     }
 
     init(options: PullsMethods.PullsCreateOptions) {
-        self.head = options.head
-        self.base = options.base
-        self.title = options.title
-        self.headRepo = options.headRepo
-        self.body = options.body
-        self.maintainerCanModify = options.maintainerCanModify
-        self.draft = options.draft
-        self.issue = options.issue
+        head = options.head
+        base = options.base
+        title = options.title
+        headRepo = options.headRepo
+        body = options.body
+        maintainerCanModify = options.maintainerCanModify
+        draft = options.draft
+        issue = options.issue
     }
 }

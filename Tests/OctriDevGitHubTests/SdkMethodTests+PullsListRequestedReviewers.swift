@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsListRequestedReviewers")
         await example.expectRefusal {
-        try await client.pulls.listRequestedReviewers(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1
-                )
+            try await client.pulls.listRequestedReviewers(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists all Codespaces development environment secrets available at the organization-level without revealing their
     /// encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
@@ -18,7 +18,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListOrgSecrets(
+    static func codespacesListOrgSecrets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension CodespacesMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "codespacesListOrgSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "codespacesListOrgSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -42,7 +43,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func codespacesGetOrgPublicKey(
+    static func codespacesGetOrgPublicKey(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -64,7 +65,7 @@ extension CodespacesMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func codespacesGetOrgSecret(
+    static func codespacesGetOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -76,7 +77,7 @@ extension CodespacesMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/codespaces/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

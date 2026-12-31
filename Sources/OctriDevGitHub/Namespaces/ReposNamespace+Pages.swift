@@ -7,11 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo`
-/// scope to use this endpoint.
-    public func getPages(owner: String, repo: String, requestOptions: RequestOptions? = nil) async throws -> Page {
-        return try await ReposMethods.reposGetPages(
+public extension ReposNamespace {
+    /// Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the
+    /// `repo`
+    /// scope to use this endpoint.
+    func getPages(owner: String, repo: String, requestOptions: RequestOptions? = nil) async throws -> Page {
+        try await ReposMethods.reposGetPages(
             config: config,
             owner: owner,
             repo: repo,
@@ -19,17 +20,18 @@ extension ReposNamespace {
         )
     }
 
-/// Configures a GitHub Pages site. For more information, see "About GitHub Pages." The authenticated user must be a
-/// repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens and
-/// personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func createPagesSite(
+    /// Configures a GitHub Pages site. For more information, see "About GitHub Pages." The authenticated user must be a
+    /// repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens
+    /// and
+    /// personal access tokens (classic) need the `repo` scope to use this endpoint.
+    func createPagesSite(
         owner: String,
         repo: String,
         buildType: ReposCreatePagesSiteRequestBodyBuildType? = nil,
         source: ReposCreatePagesSiteRequestBodySource? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Page {
-        return try await ReposMethods.reposCreatePagesSite(
+        try await ReposMethods.reposCreatePagesSite(
             config: config,
             owner: owner,
             repo: repo,
@@ -39,16 +41,17 @@ extension ReposNamespace {
         )
     }
 
-/// Updates GitHub Pages settings for a repository. Provide at least one of `build_type`, `source`, or `cname`;
-/// `build_type` accepts `legacy` or `workflow`, and `source` accepts a branch name with an optional `/docs` path or an
-/// object containing `branch` and `path`. The authenticated user must be a repository administrator, maintainer, or
-/// have the `manage GitHub Pages settings` permission.
+    /// Updates GitHub Pages settings for a repository. Provide at least one of `build_type`, `source`, or `cname`;
+    /// `build_type` accepts `legacy` or `workflow`, and `source` accepts a branch name with an optional `/docs` path or
+    /// an
+    /// object containing `branch` and `path`. The authenticated user must be a repository administrator, maintainer, or
+    /// have the `manage GitHub Pages settings` permission.
     ///
     /// Updates information for a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated
     /// user must be a repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission.
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func updateInformationAboutPagesSite(
+    func updateInformationAboutPagesSite(
         owner: String,
         repo: String,
         cname: String? = nil,
@@ -57,7 +60,7 @@ extension ReposNamespace {
         source: ReposUpdateInformationAboutPagesSiteRequestSource? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposUpdateInformationAboutPagesSite(
+        try await ReposMethods.reposUpdateInformationAboutPagesSite(
             config: config,
             owner: owner,
             repo: repo,
@@ -69,16 +72,17 @@ extension ReposNamespace {
         )
     }
 
-/// Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated user must be a
-/// repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens and
-/// personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated user must be a
+    /// repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens
+    /// and
+    /// personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func deletePagesSite(
+    func deletePagesSite(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeletePagesSite(
+        try await ReposMethods.reposDeletePagesSite(
             config: config,
             owner: owner,
             repo: repo,
@@ -86,16 +90,17 @@ extension ReposNamespace {
         )
     }
 
-/// Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-/// use this endpoint.
-    public func listPagesBuilds(
+    /// Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+    /// to
+    /// use this endpoint.
+    func listPagesBuilds(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PageBuild] {
-        return try await ReposMethods.reposListPagesBuilds(
+        try await ReposMethods.reposListPagesBuilds(
             config: config,
             owner: owner,
             repo: repo,
@@ -105,17 +110,21 @@ extension ReposNamespace {
         )
     }
 
-/// You can request that your site be built from the latest revision on the default branch. This has the same effect as
-/// pushing a commit to your default branch, but does not require an additional commit. Manually triggering page builds
-/// can be helpful when diagnosing build warnings and failures. Build requests are limited to one concurrent build per
-/// repository and one concurrent build per requester. If you request a build while another is still in progress, the
-/// second request will be queued until the first completes.
-    public func requestPagesBuild(
+    /// You can request that your site be built from the latest revision on the default branch. This has the same effect
+    /// as
+    /// pushing a commit to your default branch, but does not require an additional commit. Manually triggering page
+    /// builds
+    /// can be helpful when diagnosing build warnings and failures. Build requests are limited to one concurrent build
+    /// per
+    /// repository and one concurrent build per requester. If you request a build while another is still in progress,
+    /// the
+    /// second request will be queued until the first completes.
+    func requestPagesBuild(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PageBuildStatus {
-        return try await ReposMethods.reposRequestPagesBuild(
+        try await ReposMethods.reposRequestPagesBuild(
             config: config,
             owner: owner,
             repo: repo,
@@ -123,14 +132,14 @@ extension ReposNamespace {
         )
     }
 
-/// Gets information about the single most recent build of a GitHub Pages site. OAuth app tokens and personal access
-/// tokens (classic) need the `repo` scope to use this endpoint.
-    public func getLatestPagesBuild(
+    /// Gets information about the single most recent build of a GitHub Pages site. OAuth app tokens and personal access
+    /// tokens (classic) need the `repo` scope to use this endpoint.
+    func getLatestPagesBuild(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PageBuild {
-        return try await ReposMethods.reposGetLatestPagesBuild(
+        try await ReposMethods.reposGetLatestPagesBuild(
             config: config,
             owner: owner,
             repo: repo,
@@ -138,19 +147,21 @@ extension ReposNamespace {
         )
     }
 
-/// Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and `build_id` to identify
-/// the repository and build; the response includes the build status, commit, duration, timestamps, error details, and
-/// pusher.
+    /// Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and `build_id` to
+    /// identify
+    /// the repository and build; the response includes the build status, commit, duration, timestamps, error details,
+    /// and
+    /// pusher.
     ///
     /// Gets information about a GitHub Pages build. OAuth app tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint.
-    public func getPagesBuild(
+    func getPagesBuild(
         owner: String,
         repo: String,
         buildId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PageBuild {
-        return try await ReposMethods.reposGetPagesBuild(
+        try await ReposMethods.reposGetPagesBuild(
             config: config,
             owner: owner,
             repo: repo,
@@ -160,10 +171,10 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
-/// Create a GitHub Pages deployment for a repository. The authenticated user must have write permission to the
-/// repository.
-    public func createPagesDeployment(
+public extension ReposNamespace {
+    /// Create a GitHub Pages deployment for a repository. The authenticated user must have write permission to the
+    /// repository.
+    func createPagesDeployment(
         owner: String,
         repo: String,
         pagesBuildVersion: String,
@@ -173,7 +184,7 @@ extension ReposNamespace {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PageDeployment {
-        return try await ReposMethods.reposCreatePagesDeployment(
+        try await ReposMethods.reposCreatePagesDeployment(
             config: config,
             owner: owner,
             repo: repo,
@@ -186,15 +197,15 @@ extension ReposNamespace {
         )
     }
 
-/// Gets the current status of a GitHub Pages deployment. The authenticated user must have read permission for the
-/// GitHub Pages site.
-    public func getPagesDeployment(
+    /// Gets the current status of a GitHub Pages deployment. The authenticated user must have read permission for the
+    /// GitHub Pages site.
+    func getPagesDeployment(
         owner: String,
         repo: String,
         pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
         requestOptions: RequestOptions? = nil
     ) async throws -> PagesDeploymentStatus {
-        return try await ReposMethods.reposGetPagesDeployment(
+        try await ReposMethods.reposGetPagesDeployment(
             config: config,
             owner: owner,
             repo: repo,
@@ -203,15 +214,15 @@ extension ReposNamespace {
         )
     }
 
-/// Cancels a GitHub Pages deployment. The authenticated user must have write permissions for the GitHub Pages site.
+    /// Cancels a GitHub Pages deployment. The authenticated user must have write permissions for the GitHub Pages site.
     @discardableResult
-    public func cancelPagesDeployment(
+    func cancelPagesDeployment(
         owner: String,
         repo: String,
         pagesDeploymentId: ReposGetPagesDeploymentPagesDeploymentId,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposCancelPagesDeployment(
+        try await ReposMethods.reposCancelPagesDeployment(
             config: config,
             owner: owner,
             repo: repo,
@@ -220,18 +231,20 @@ extension ReposNamespace {
         )
     }
 
-/// Gets a health check of the DNS settings for the `CNAME` record configured for a repository's GitHub Pages. The first
-/// request to this endpoint returns a `202 Accepted` status and starts an asynchronous background task to get the
-/// results for the domain. After the background task completes, subsequent requests to this endpoint return a `200 OK`
-/// status with the health check results in the response. The authenticated user must be a repository administrator,
-/// maintainer, or have the 'manage GitHub Pages settings' permission to use this endpoint. OAuth app tokens and
-/// personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getPagesHealthCheck(
+    /// Gets a health check of the DNS settings for the `CNAME` record configured for a repository's GitHub Pages. The
+    /// first
+    /// request to this endpoint returns a `202 Accepted` status and starts an asynchronous background task to get the
+    /// results for the domain. After the background task completes, subsequent requests to this endpoint return a `200
+    /// OK`
+    /// status with the health check results in the response. The authenticated user must be a repository administrator,
+    /// maintainer, or have the 'manage GitHub Pages settings' permission to use this endpoint. OAuth app tokens and
+    /// personal access tokens (classic) need the `repo` scope to use this endpoint.
+    func getPagesHealthCheck(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PagesHealthCheck {
-        return try await ReposMethods.reposGetPagesHealthCheck(
+        try await ReposMethods.reposGetPagesHealthCheck(
             config: config,
             owner: owner,
             repo: repo,

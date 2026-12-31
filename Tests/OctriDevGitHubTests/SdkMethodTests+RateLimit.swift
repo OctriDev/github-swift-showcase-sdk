@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("rateLimitGet", "404")
         await example.expectError(404) {
-        try await client.rateLimit.get()
+            try await client.rateLimit.get()
         }
     }
 }

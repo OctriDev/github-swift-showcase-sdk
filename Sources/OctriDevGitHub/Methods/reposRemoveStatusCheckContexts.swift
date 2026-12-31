@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Removes status check contexts from a protected branch in a repository. Supply the context names to remove in
     /// `contexts`, either in an object or as a top-level array; the request body can be omitted. The `branch` name
     /// cannot contain wildcard characters.
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///   - branch: The name of the branch. Cannot contain wildcard characters. To use
     ///     wildcard characters in branch names, use [the GraphQL
     ///     API](https://docs.github.com/graphql).
-    public static func reposRemoveStatusCheckContexts(
+    static func reposRemoveStatusCheckContexts(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,10 +41,10 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/branches/",
                 sdkPathParameter("branch", branch),
-                "/protection/required_status_checks/contexts"
+                "/protection/required_status_checks/contexts",
             ].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "reposRemoveStatusCheckContexts",
             options: requestOptions,

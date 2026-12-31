@@ -7,20 +7,24 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Grants the specified apps push access
-/// for this branch. Only GitHub Apps that are installed on the repository and that have been granted write access to
-/// the repository contents can be added as authorized actors on a protected branch.
-    public func addAppAccessRestrictions(
+public extension ReposNamespace {
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Grants the specified apps push
+    /// access
+    /// for this branch. Only GitHub Apps that are installed on the repository and that have been granted write access
+    /// to
+    /// the repository contents can be added as authorized actors on a protected branch.
+    func addAppAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         apps: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> [Integration?] {
-        return try await ReposMethods.reposAddAppAccessRestrictions(
+        try await ReposMethods.reposAddAppAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -30,20 +34,25 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of apps that have
-/// push access to this branch. This removes all apps that previously had push access and grants push access to the new
-/// list of apps. Only GitHub Apps that are installed on the repository and that have been granted write access to the
-/// repository contents can be added as authorized actors on a protected branch.
-    public func setAppAccessRestrictions(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of apps that
+    /// have
+    /// push access to this branch. This removes all apps that previously had push access and grants push access to the
+    /// new
+    /// list of apps. Only GitHub Apps that are installed on the repository and that have been granted write access to
+    /// the
+    /// repository contents can be added as authorized actors on a protected branch.
+    func setAppAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         apps: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> [Integration?] {
-        return try await ReposMethods.reposSetAppAccessRestrictions(
+        try await ReposMethods.reposSetAppAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -53,19 +62,23 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of an app to push
-/// to this branch. Only GitHub Apps that are installed on the repository and that have been granted write access to the
-/// repository contents can be added as authorized actors on a protected branch.
-    public func removeAppAccessRestrictions(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of an app to
+    /// push
+    /// to this branch. Only GitHub Apps that are installed on the repository and that have been granted write access to
+    /// the
+    /// repository contents can be added as authorized actors on a protected branch.
+    func removeAppAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         apps: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> [Integration?] {
-        return try await ReposMethods.reposRemoveAppAccessRestrictions(
+        try await ReposMethods.reposRemoveAppAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -75,17 +88,20 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Lists the teams who have push access
-/// to this branch. The list includes child teams.
-    public func getTeamsWithAccessToProtectedBranch(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Lists the teams who have push
+    /// access
+    /// to this branch. The list includes child teams.
+    func getTeamsWithAccessToProtectedBranch(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
-        return try await ReposMethods.reposGetTeamsWithAccessToProtectedBranch(
+        try await ReposMethods.reposGetTeamsWithAccessToProtectedBranch(
             config: config,
             owner: owner,
             repo: repo,
@@ -94,21 +110,22 @@ extension ReposNamespace {
         )
     }
 
-/// Grants the specified teams push access to a protected branch, including access for child teams. Provide team slugs
-/// in `teams` to add those teams to the branch's access restrictions.
+    /// Grants the specified teams push access to a protected branch, including access for child teams. Provide team
+    /// slugs
+    /// in `teams` to add those teams to the branch's access restrictions.
     ///
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation. Grants the specified teams
     /// push access for this branch. You can also give push access to child teams.
-    public func addTeamAccessRestrictions(
+    func addTeamAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         body: ReposAddTeamAccessRestrictionsRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
-        return try await ReposMethods.reposAddTeamAccessRestrictions(
+        try await ReposMethods.reposAddTeamAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -118,22 +135,23 @@ extension ReposNamespace {
         )
     }
 
-/// Replaces the list of teams that have push access to a protected branch, including access for child teams. Provide
-/// the complete list in `teams`; teams not included in the new list lose push access.
+    /// Replaces the list of teams that have push access to a protected branch, including access for child teams.
+    /// Provide
+    /// the complete list in `teams`; teams not included in the new list lose push access.
     ///
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of teams
     /// that have push access to this branch. This removes all teams that previously had push access and grants push
     /// access to the new list of teams. Team restrictions include child teams.
-    public func setTeamAccessRestrictions(
+    func setTeamAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         body: ReposSetTeamAccessRestrictionsRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
-        return try await ReposMethods.reposSetTeamAccessRestrictions(
+        try await ReposMethods.reposSetTeamAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -143,21 +161,22 @@ extension ReposNamespace {
         )
     }
 
-/// Removes the specified team's push access to a protected branch, including access for child teams. Provide team slugs
-/// in `teams` to identify the teams whose access you want to remove.
+    /// Removes the specified team's push access to a protected branch, including access for child teams. Provide team
+    /// slugs
+    /// in `teams` to identify the teams whose access you want to remove.
     ///
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of a
     /// team to push to this branch. You can also remove push access for child teams.
-    public func removeTeamAccessRestrictions(
+    func removeTeamAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         body: ReposRemoveTeamAccessRestrictionsRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
-        return try await ReposMethods.reposRemoveTeamAccessRestrictions(
+        try await ReposMethods.reposRemoveTeamAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -167,17 +186,20 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Lists the people who have push access
-/// to this branch.
-    public func getUsersWithAccessToProtectedBranch(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Lists the people who have push
+    /// access
+    /// to this branch.
+    func getUsersWithAccessToProtectedBranch(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await ReposMethods.reposGetUsersWithAccessToProtectedBranch(
+        try await ReposMethods.reposGetUsersWithAccessToProtectedBranch(
             config: config,
             owner: owner,
             repo: repo,
@@ -187,22 +209,26 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Grants the specified people push
-/// access for this branch. | Type | Description | | ------- |
-/// ----------------------------------------------------------------------------------------------------------------------------- | |
-/// `array` | Usernames for people who can have push access. **Note**: The list of users, apps, and teams in total is
-/// limited to 100 items. |
-    public func addUserAccessRestrictions(
+public extension ReposNamespace {
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Grants the specified people push
+    /// access for this branch. | Type | Description | | ------- |
+    /// -----------------------------------------------------------------------------------------------------------------------------
+    /// | |
+    /// `array` | Usernames for people who can have push access. **Note**: The list of users, apps, and teams in total
+    /// is
+    /// limited to 100 items. |
+    func addUserAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         users: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await ReposMethods.reposAddUserAccessRestrictions(
+        try await ReposMethods.reposAddUserAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -212,22 +238,28 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of people that have
-/// push access to this branch. This removes all people that previously had push access and grants push access to the
-/// new list of people. | Type | Description | | ------- |
-/// ----------------------------------------------------------------------------------------------------------------------------- | |
-/// `array` | Usernames for people who can have push access. **Note**: The list of users, apps, and teams in total is
-/// limited to 100 items. |
-    public func setUserAccessRestrictions(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Replaces the list of people that
+    /// have
+    /// push access to this branch. This removes all people that previously had push access and grants push access to
+    /// the
+    /// new list of people. | Type | Description | | ------- |
+    /// -----------------------------------------------------------------------------------------------------------------------------
+    /// | |
+    /// `array` | Usernames for people who can have push access. **Note**: The list of users, apps, and teams in total
+    /// is
+    /// limited to 100 items. |
+    func setUserAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         users: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await ReposMethods.reposSetUserAccessRestrictions(
+        try await ReposMethods.reposSetUserAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -237,21 +269,25 @@ extension ReposNamespace {
         )
     }
 
-/// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and in
-/// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server.
-/// For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of a user to push
-/// to this branch. | Type | Description | | ------- |
-/// --------------------------------------------------------------------------------------------------------------------------------------------- | |
-/// `array` | Usernames of the people who should no longer have push access. **Note**: The list of users, apps, and
-/// teams in total is limited to 100 items. |
-    public func removeUserAccessRestrictions(
+    /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
+    /// in
+    /// public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
+    /// Server.
+    /// For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of a user to
+    /// push
+    /// to this branch. | Type | Description | | ------- |
+    /// ---------------------------------------------------------------------------------------------------------------------------------------------
+    /// | |
+    /// `array` | Usernames of the people who should no longer have push access. **Note**: The list of users, apps, and
+    /// teams in total is limited to 100 items. |
+    func removeUserAccessRestrictions(
         owner: String,
         repo: String,
         branch: String,
         users: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await ReposMethods.reposRemoveUserAccessRestrictions(
+        try await ReposMethods.reposRemoveUserAccessRestrictions(
             config: config,
             owner: owner,
             repo: repo,
@@ -261,20 +297,23 @@ extension ReposNamespace {
         )
     }
 
-/// Renames a branch in a repository. > [!NOTE] > Although the API responds immediately, the branch rename process might
-/// take some extra time to complete in the background. You won't be able to push to the old branch name while the
-/// rename process is in progress. For more information, see "Renaming a branch". The authenticated user must have push
-/// access to the branch. If the branch is the default branch, the authenticated user must also have admin or owner
-/// permissions. In order to rename the default branch, fine-grained access tokens also need the `administration:write`
-/// repository permission.
-    public func renameBranch(
+    /// Renames a branch in a repository. > [!NOTE] > Although the API responds immediately, the branch rename process
+    /// might
+    /// take some extra time to complete in the background. You won't be able to push to the old branch name while the
+    /// rename process is in progress. For more information, see "Renaming a branch". The authenticated user must have
+    /// push
+    /// access to the branch. If the branch is the default branch, the authenticated user must also have admin or owner
+    /// permissions. In order to rename the default branch, fine-grained access tokens also need the
+    /// `administration:write`
+    /// repository permission.
+    func renameBranch(
         owner: String,
         repo: String,
         branch: String,
         newName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchWithProtection {
-        return try await ReposMethods.reposRenameBranch(
+        try await ReposMethods.reposRenameBranch(
             config: config,
             owner: owner,
             repo: repo,

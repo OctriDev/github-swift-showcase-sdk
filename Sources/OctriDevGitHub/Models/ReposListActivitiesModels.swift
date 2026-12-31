@@ -61,22 +61,22 @@ public struct Activity: Codable, SdkResource {
         self.timestamp = timestamp
         self.activityType = activityType
         self.actor = actor
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension Activity {
-    public init(from decoder: Decoder) throws {
+public extension Activity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.before = try container.sdkDecodeRequired(.before)
-        self.after = try container.sdkDecodeRequired(.after)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.activityType = try container.sdkDecodeRequired(.activityType)
-        self.actor = try container.sdkDecodeIfPresent(.actor)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        before = try container.sdkDecodeRequired(.before)
+        after = try container.sdkDecodeRequired(.after)
+        ref = try container.sdkDecodeRequired(.ref)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        activityType = try container.sdkDecodeRequired(.activityType)
+        actor = try container.sdkDecodeIfPresent(.actor)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
 

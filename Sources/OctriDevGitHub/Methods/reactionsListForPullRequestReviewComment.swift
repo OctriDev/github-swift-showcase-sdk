@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// List the reactions to a pull request review comment.
     ///
     /// - Parameters:
@@ -23,7 +23,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForPullRequestReviewComment(
+    static func reactionsListForPullRequestReviewComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension ReactionsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/comments/",
                 sdkPathParameter("comment_id", commentId),
-                "/reactions"
+                "/reactions",
             ].joined(),
             config: config,
             query: [
@@ -53,7 +53,8 @@ extension ReactionsMethods {
             decoder: .json,
             operationId: "reactionsListForPullRequestReviewComment",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

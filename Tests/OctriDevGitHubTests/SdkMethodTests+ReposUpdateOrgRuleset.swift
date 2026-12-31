@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdateOrgRuleset")
         let actual = try await client.repos.updateOrgRuleset(
-                    options: ReposMethods.ReposUpdateOrgRulesetOptions(
-                        org: "org",
-                        rulesetId: 1,
-                        name: "super cool ruleset",
-                        target: example.argument("target"),
-                        enforcement: example.argument("enforcement"),
-                        bypassActors: example.argument("bypassActors"),
-                        conditions: example.argument("conditions"),
-                        rules: example.argument("rules")
-                    )
-                )
+            options: ReposMethods.ReposUpdateOrgRulesetOptions(
+                org: "org",
+                rulesetId: 1,
+                name: "super cool ruleset",
+                target: example.argument("target"),
+                enforcement: example.argument("enforcement"),
+                bypassActors: example.argument("bypassActors"),
+                conditions: example.argument("conditions"),
+                rules: example.argument("rules")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposUpdateOrgRuleset", "404")
         await example.expectError(404) {
-        try await client.repos.updateOrgRuleset(
-                    options: ReposMethods.ReposUpdateOrgRulesetOptions(
-                        org: "org",
-                        rulesetId: 1,
-                        name: "super cool ruleset",
-                        target: example.argument("target"),
-                        enforcement: example.argument("enforcement"),
-                        bypassActors: example.argument("bypassActors"),
-                        conditions: example.argument("conditions"),
-                        rules: example.argument("rules")
-                    )
+            try await client.repos.updateOrgRuleset(
+                options: ReposMethods.ReposUpdateOrgRulesetOptions(
+                    org: "org",
+                    rulesetId: 1,
+                    name: "super cool ruleset",
+                    target: example.argument("target"),
+                    enforcement: example.argument("enforcement"),
+                    bypassActors: example.argument("bypassActors"),
+                    conditions: example.argument("conditions"),
+                    rules: example.argument("rules")
                 )
+            )
         }
     }
 }

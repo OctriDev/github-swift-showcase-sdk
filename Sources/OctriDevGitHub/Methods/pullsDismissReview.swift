@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
     /// `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator or
     /// be included in the people or teams allowed to dismiss reviews; a successful response returns the dismissed
@@ -33,7 +33,7 @@ extension PullsMethods {
     ///   - pullNumber: The number that identifies the pull request.
     ///   - reviewId: The unique identifier of the review.
     ///   - message: The message for the pull request review dismissal
-    public static func pullsDismissReview(
+    static func pullsDismissReview(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -56,7 +56,7 @@ extension PullsMethods {
                 sdkPathParameter("pull_number", pullNumber),
                 "/reviews/",
                 sdkPathParameter("review_id", reviewId),
-                "/dismissals"
+                "/dismissals",
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,7 +83,7 @@ struct PullsDismissReviewRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encodeIfPresent(self.event, forKey: SdkCodingKey("event"))
+        try keyedContainer.encode(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encodeIfPresent(event, forKey: SdkCodingKey("event"))
     }
 }

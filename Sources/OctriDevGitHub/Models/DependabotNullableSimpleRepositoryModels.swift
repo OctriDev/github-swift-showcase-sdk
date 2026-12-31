@@ -149,7 +149,7 @@ public struct NullableSimpleRepository: Codable {
         name: String,
         fullName: String,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -196,7 +196,7 @@ public struct NullableSimpleRepository: Codable {
         self.name = name
         self.fullName = fullName
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.htmlUrl = htmlUrl
         self.description = description
         self.fork = fork
@@ -291,72 +291,72 @@ extension NullableSimpleRepository {
     }
 }
 
-extension NullableSimpleRepository {
+public extension NullableSimpleRepository {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.id),
-            nodeId: try container.sdkDecodeRequired(.nodeId),
-            name: try container.sdkDecodeRequired(.name),
-            fullName: try container.sdkDecodeRequired(.fullName),
-            owner: try container.sdkDecodeRequired(.owner),
-            `private`: try container.sdkDecodeRequired(.`private`),
-            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
-            description: try container.sdkDecodeIfPresent(.description),
-            fork: try container.sdkDecodeRequired(.fork),
-            url: try container.sdkDecodeRequired(.url),
-            archiveUrl: try container.sdkDecodeRequired(.archiveUrl),
-            assigneesUrl: try container.sdkDecodeRequired(.assigneesUrl),
-            blobsUrl: try container.sdkDecodeRequired(.blobsUrl),
-            branchesUrl: try container.sdkDecodeRequired(.branchesUrl),
-            collaboratorsUrl: try container.sdkDecodeRequired(.collaboratorsUrl),
-            commentsUrl: try container.sdkDecodeRequired(.commentsUrl),
-            commitsUrl: try container.sdkDecodeRequired(.commitsUrl),
-            compareUrl: try container.sdkDecodeRequired(.compareUrl),
-            contentsUrl: try container.sdkDecodeRequired(.contentsUrl),
-            contributorsUrl: try container.sdkDecodeRequired(.contributorsUrl),
-            deploymentsUrl: try container.sdkDecodeRequired(.deploymentsUrl),
-            downloadsUrl: try container.sdkDecodeRequired(.downloadsUrl),
-            eventsUrl: try container.sdkDecodeRequired(.eventsUrl),
-            forksUrl: try container.sdkDecodeRequired(.forksUrl),
-            gitCommitsUrl: try container.sdkDecodeRequired(.gitCommitsUrl),
-            gitRefsUrl: try container.sdkDecodeRequired(.gitRefsUrl),
-            gitTagsUrl: try container.sdkDecodeRequired(.gitTagsUrl),
-            issueCommentUrl: try container.sdkDecodeRequired(.issueCommentUrl),
-            issueEventsUrl: try container.sdkDecodeRequired(.issueEventsUrl),
-            issuesUrl: try container.sdkDecodeRequired(.issuesUrl),
-            keysUrl: try container.sdkDecodeRequired(.keysUrl),
-            labelsUrl: try container.sdkDecodeRequired(.labelsUrl),
-            languagesUrl: try container.sdkDecodeRequired(.languagesUrl),
-            mergesUrl: try container.sdkDecodeRequired(.mergesUrl),
-            milestonesUrl: try container.sdkDecodeRequired(.milestonesUrl),
-            notificationsUrl: try container.sdkDecodeRequired(.notificationsUrl),
-            pullsUrl: try container.sdkDecodeRequired(.pullsUrl),
-            releasesUrl: try container.sdkDecodeRequired(.releasesUrl),
-            stargazersUrl: try container.sdkDecodeRequired(.stargazersUrl),
-            statusesUrl: try container.sdkDecodeRequired(.statusesUrl),
-            subscribersUrl: try container.sdkDecodeRequired(.subscribersUrl),
-            subscriptionUrl: try container.sdkDecodeRequired(.subscriptionUrl),
-            tagsUrl: try container.sdkDecodeRequired(.tagsUrl),
-            teamsUrl: try container.sdkDecodeRequired(.teamsUrl),
-            treesUrl: try container.sdkDecodeRequired(.treesUrl),
-            hooksUrl: try container.sdkDecodeRequired(.hooksUrl)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.id),
+            nodeId: container.sdkDecodeRequired(.nodeId),
+            name: container.sdkDecodeRequired(.name),
+            fullName: container.sdkDecodeRequired(.fullName),
+            owner: container.sdkDecodeRequired(.owner),
+            private: container.sdkDecodeRequired(.private),
+            htmlUrl: container.sdkDecodeRequired(.htmlUrl),
+            description: container.sdkDecodeIfPresent(.description),
+            fork: container.sdkDecodeRequired(.fork),
+            url: container.sdkDecodeRequired(.url),
+            archiveUrl: container.sdkDecodeRequired(.archiveUrl),
+            assigneesUrl: container.sdkDecodeRequired(.assigneesUrl),
+            blobsUrl: container.sdkDecodeRequired(.blobsUrl),
+            branchesUrl: container.sdkDecodeRequired(.branchesUrl),
+            collaboratorsUrl: container.sdkDecodeRequired(.collaboratorsUrl),
+            commentsUrl: container.sdkDecodeRequired(.commentsUrl),
+            commitsUrl: container.sdkDecodeRequired(.commitsUrl),
+            compareUrl: container.sdkDecodeRequired(.compareUrl),
+            contentsUrl: container.sdkDecodeRequired(.contentsUrl),
+            contributorsUrl: container.sdkDecodeRequired(.contributorsUrl),
+            deploymentsUrl: container.sdkDecodeRequired(.deploymentsUrl),
+            downloadsUrl: container.sdkDecodeRequired(.downloadsUrl),
+            eventsUrl: container.sdkDecodeRequired(.eventsUrl),
+            forksUrl: container.sdkDecodeRequired(.forksUrl),
+            gitCommitsUrl: container.sdkDecodeRequired(.gitCommitsUrl),
+            gitRefsUrl: container.sdkDecodeRequired(.gitRefsUrl),
+            gitTagsUrl: container.sdkDecodeRequired(.gitTagsUrl),
+            issueCommentUrl: container.sdkDecodeRequired(.issueCommentUrl),
+            issueEventsUrl: container.sdkDecodeRequired(.issueEventsUrl),
+            issuesUrl: container.sdkDecodeRequired(.issuesUrl),
+            keysUrl: container.sdkDecodeRequired(.keysUrl),
+            labelsUrl: container.sdkDecodeRequired(.labelsUrl),
+            languagesUrl: container.sdkDecodeRequired(.languagesUrl),
+            mergesUrl: container.sdkDecodeRequired(.mergesUrl),
+            milestonesUrl: container.sdkDecodeRequired(.milestonesUrl),
+            notificationsUrl: container.sdkDecodeRequired(.notificationsUrl),
+            pullsUrl: container.sdkDecodeRequired(.pullsUrl),
+            releasesUrl: container.sdkDecodeRequired(.releasesUrl),
+            stargazersUrl: container.sdkDecodeRequired(.stargazersUrl),
+            statusesUrl: container.sdkDecodeRequired(.statusesUrl),
+            subscribersUrl: container.sdkDecodeRequired(.subscribersUrl),
+            subscriptionUrl: container.sdkDecodeRequired(.subscriptionUrl),
+            tagsUrl: container.sdkDecodeRequired(.tagsUrl),
+            teamsUrl: container.sdkDecodeRequired(.teamsUrl),
+            treesUrl: container.sdkDecodeRequired(.treesUrl),
+            hooksUrl: container.sdkDecodeRequired(.hooksUrl)
         )
         try sdkValidateConstraintsFromHtmlUrl()
         try sdkValidateConstraintsFromTagsUrl()
     }
 }
 
-extension NullableSimpleRepository {
+public extension NullableSimpleRepository {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         id: Int,
         nodeId: String,
         name: String,
         fullName: String,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -404,7 +404,7 @@ extension NullableSimpleRepository {
             name: name,
             fullName: fullName,
             owner: owner,
-            `private`: `private`,
+            private: `private`,
             htmlUrl: htmlUrl,
             description: description,
             fork: fork,
@@ -453,26 +453,26 @@ extension NullableSimpleRepository {
 
 extension NullableSimpleRepository {
     func sdkValidateConstraintsFromHtmlUrl() throws {
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("contributors_url", contributorsUrl)
+        try sdkValidateUri("deployments_url", deploymentsUrl)
+        try sdkValidateUri("downloads_url", downloadsUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("languages_url", languagesUrl)
+        try sdkValidateUri("merges_url", mergesUrl)
+        try sdkValidateUri("stargazers_url", stargazersUrl)
+        try sdkValidateUri("subscribers_url", subscribersUrl)
+        try sdkValidateUri("subscription_url", subscriptionUrl)
     }
 }
 
 extension NullableSimpleRepository {
     func sdkValidateConstraintsFromTagsUrl() throws {
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
+        try sdkValidateUri("tags_url", tagsUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
+        try sdkValidateUri("hooks_url", hooksUrl)
     }
 }
 
@@ -494,11 +494,11 @@ public struct DependabotAlertSecurityAdvisoryIdentifiersItem: Codable {
     }
 }
 
-extension DependabotAlertSecurityAdvisoryIdentifiersItem {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertSecurityAdvisoryIdentifiersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -520,10 +520,10 @@ public struct DependabotAlertSecurityAdvisoryCwesItem: Codable {
     }
 }
 
-extension DependabotAlertSecurityAdvisoryCwesItem {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertSecurityAdvisoryCwesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cweId = try container.sdkDecodeRequired(.cweId)
-        self.name = try container.sdkDecodeRequired(.name)
+        cweId = try container.sdkDecodeRequired(.cweId)
+        name = try container.sdkDecodeRequired(.name)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Deletes a secret in an environment using the secret name. Authenticated users must have collaborator access to a
     /// repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint.
@@ -20,7 +20,7 @@ extension ActionsMethods {
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
     ///   - secretName: The name of the secret.
-    public static func actionsDeleteEnvironmentSecret(
+    static func actionsDeleteEnvironmentSecret(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ActionsMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .empty,

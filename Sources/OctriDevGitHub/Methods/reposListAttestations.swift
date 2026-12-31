@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// List a collection of artifact attestations with a given subject digest that are associated with a repository.
     /// The authenticated user making the request must have read access to the repository. In addition, when using a
     /// fine-grained access token the `attestations:read` permission is required. **Please note:** in order to offer
@@ -34,7 +34,7 @@ extension ReposMethods {
     ///   - predicateType: Optional filter for fetching attestations with a given
     ///     predicate type. This option accepts `provenance`, `sbom`, `release`, or
     ///     freeform text for custom predicate types.
-    public static func reposListAttestations(
+    static func reposListAttestations(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -53,7 +53,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/attestations/",
-                sdkPathParameter("subject_digest", subjectDigest)
+                sdkPathParameter("subject_digest", subjectDigest),
             ].joined(),
             config: config,
             query: [
@@ -61,7 +61,8 @@ extension ReposMethods {
                 SdkQueryParameter("before", value: before),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("predicate_type", value: predicateType),
-            ], decoder: .json, operationId: "reposListAttestations", options: requestOptions)
+            ], decoder: .json, operationId: "reposListAttestations", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

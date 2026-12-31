@@ -11,14 +11,11 @@ public indirect enum IntegrationInstallationRequestAccount {
 }
 
 extension IntegrationInstallationRequestAccount: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension IntegrationInstallationRequestAccount {
 
 extension IntegrationInstallationRequestAccount {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SimpleUser.self) { return .simpleUser(value) }
-        if let value = try? container.decode(Enterprise.self) { return .enterprise(value) }
+        if let value = try? container.decode(SimpleUser.self) {
+            return .simpleUser(value)
+        }
+        if let value = try? container.decode(Enterprise.self) {
+            return .enterprise(value)
+        }
         return nil
     }
 }
@@ -93,18 +94,18 @@ public struct IntegrationInstallationRequest: Codable, SdkResource {
         self.requester = requester
         self.createdAt = createdAt
         self.nodeId = nodeId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension IntegrationInstallationRequest {
-    public init(from decoder: Decoder) throws {
+public extension IntegrationInstallationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.account = try container.sdkDecodeRequired(.account)
-        self.requester = try container.sdkDecodeRequired(.requester)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        account = try container.sdkDecodeRequired(.account)
+        requester = try container.sdkDecodeRequired(.requester)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }

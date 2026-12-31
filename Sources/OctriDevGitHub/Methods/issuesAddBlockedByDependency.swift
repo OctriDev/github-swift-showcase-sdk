@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Adds a “blocked by” dependency between an issue and another issue in a repository. Provide the blocking issue's
     /// ID in `issue_id`; creating content too quickly may result in secondary rate limiting.
     ///
@@ -28,7 +28,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - issueId: The id of the issue that blocks the current issue
-    public static func issuesAddBlockedByDependency(
+    static func issuesAddBlockedByDependency(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +47,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/dependencies/blocked_by"
+                "/dependencies/blocked_by",
             ].joined(),
             config: config,
             body: requestBody,
@@ -59,7 +59,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,6 +71,6 @@ struct IssuesAddBlockedByDependencyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.issueId, forKey: SdkCodingKey("issue_id"))
+        try keyedContainer.encode(issueId, forKey: SdkCodingKey("issue_id"))
     }
 }

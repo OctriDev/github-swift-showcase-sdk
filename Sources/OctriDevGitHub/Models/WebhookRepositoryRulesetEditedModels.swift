@@ -36,13 +36,13 @@ public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges:
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conditionType = try container.sdkDecodeIfPresent(.conditionType)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.exclude = try container.sdkDecodeIfPresent(.exclude)
+        conditionType = try container.sdkDecodeIfPresent(.conditionType)
+        target = try container.sdkDecodeIfPresent(.target)
+        include = try container.sdkDecodeIfPresent(.include)
+        exclude = try container.sdkDecodeIfPresent(.exclude)
     }
 }
 
@@ -72,12 +72,12 @@ public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges: Coda
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
-        self.ruleType = try container.sdkDecodeIfPresent(.ruleType)
-        self.pattern = try container.sdkDecodeIfPresent(.pattern)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
+        ruleType = try container.sdkDecodeIfPresent(.ruleType)
+        pattern = try container.sdkDecodeIfPresent(.pattern)
     }
 }
 
@@ -95,10 +95,10 @@ public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfig
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -116,10 +116,10 @@ public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPatter
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -137,10 +137,10 @@ public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesT
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -175,13 +175,13 @@ public struct WebhookRepositoryRulesetEditedChanges: Codable {
     }
 }
 
-extension WebhookRepositoryRulesetEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.enforcement = try container.sdkDecodeIfPresent(.enforcement)
-        self.conditions = try container.sdkDecodeIfPresent(.conditions)
-        self.rules = try container.sdkDecodeIfPresent(.rules)
+        name = try container.sdkDecodeIfPresent(.name)
+        enforcement = try container.sdkDecodeIfPresent(.enforcement)
+        conditions = try container.sdkDecodeIfPresent(.conditions)
+        rules = try container.sdkDecodeIfPresent(.rules)
     }
 }
 
@@ -199,10 +199,10 @@ public struct WebhookRepositoryRulesetEditedChangesEnforcement: Codable {
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesEnforcement {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesEnforcement {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -232,12 +232,12 @@ public struct WebhookRepositoryRulesetEditedChangesRules: Codable {
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesRules {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesRules {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.added = try container.sdkDecodeIfPresent(.added)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.updated = try container.sdkDecodeIfPresent(.updated)
+        added = try container.sdkDecodeIfPresent(.added)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        updated = try container.sdkDecodeIfPresent(.updated)
     }
 }
 
@@ -255,10 +255,10 @@ public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleTy
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -276,10 +276,10 @@ public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesC
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -309,12 +309,12 @@ public struct WebhookRepositoryRulesetEditedChangesConditions: Codable {
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesConditions {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesConditions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.added = try container.sdkDecodeIfPresent(.added)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.updated = try container.sdkDecodeIfPresent(.updated)
+        added = try container.sdkDecodeIfPresent(.added)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        updated = try container.sdkDecodeIfPresent(.updated)
     }
 }
 
@@ -332,10 +332,10 @@ public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesI
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -353,10 +353,10 @@ public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesE
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -374,10 +374,10 @@ public struct WebhookRepositoryRulesetEditedChangesName: Codable {
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesName {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -402,11 +402,11 @@ public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItem: Codable {
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rule = try container.sdkDecodeIfPresent(.rule)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
+        rule = try container.sdkDecodeIfPresent(.rule)
+        changes = try container.sdkDecodeIfPresent(.changes)
     }
 }
 
@@ -466,17 +466,17 @@ public struct WebhookRepositoryRulesetEdited: Codable {
     }
 }
 
-extension WebhookRepositoryRulesetEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.repositoryRuleset = try container.sdkDecodeRequired(.repositoryRuleset)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
+        action = try container.sdkDecodeRequired(.action)
+        repositoryRuleset = try container.sdkDecodeRequired(.repositoryRuleset)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        changes = try container.sdkDecodeIfPresent(.changes)
     }
 }
 
@@ -501,11 +501,11 @@ public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem: Codabl
     }
 }
 
-extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.condition = try container.sdkDecodeIfPresent(.condition)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
+        condition = try container.sdkDecodeIfPresent(.condition)
+        changes = try container.sdkDecodeIfPresent(.changes)
     }
 }
 

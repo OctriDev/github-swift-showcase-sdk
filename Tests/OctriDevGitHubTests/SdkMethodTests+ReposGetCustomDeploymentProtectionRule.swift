@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetCustomDeploymentProtectionRule")
         let actual = try await client.repos.getCustomDeploymentProtectionRule(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    environmentName: "Example Name",
-                    protectionRuleId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            environmentName: "Example Name",
+            protectionRuleId: 1
+        )
         try example.expect(actual)
     }
 }

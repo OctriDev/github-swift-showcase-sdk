@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new [`List team
     /// members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint. Team members will include the
@@ -24,7 +24,7 @@ extension TeamsMethods {
     ///     "Using pagination in the REST API."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsListMembersLegacy(
+    static func teamsListMembersLegacy(
         config: ClientConfig,
         teamId: Int,
         role: TeamsListMembersLegacyRole? = nil,
@@ -44,7 +44,8 @@ extension TeamsMethods {
             decoder: .json,
             operationId: "teamsListMembersLegacy",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -57,7 +58,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsGetMemberLegacy(
+    static func teamsGetMemberLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -69,7 +70,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

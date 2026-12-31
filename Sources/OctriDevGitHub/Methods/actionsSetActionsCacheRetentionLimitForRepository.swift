@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained
     /// for, if not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens
     /// (classic) need the `admin:repository` scope to use this endpoint.
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - maxCacheRetentionDays: The maximum number of days to keep caches in this
     ///     repository.
-    public static func actionsSetActionsCacheRetentionLimitForRepository(
+    static func actionsSetActionsCacheRetentionLimitForRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/cache/retention-limit"
+                "/actions/cache/retention-limit",
             ].joined(),
             config: config,
             body: requestBody,
@@ -58,7 +58,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetActionsCacheStorageLimitForRepository(
+    static func actionsGetActionsCacheStorageLimitForRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,7 +71,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/cache/storage-limit"
+                "/actions/cache/storage-limit",
             ].joined(),
             config: config,
             decoder: .json,
@@ -88,6 +88,6 @@ struct ActionsSetActionsCacheRetentionLimitForRepositoryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.maxCacheRetentionDays, forKey: SdkCodingKey("max_cache_retention_days"))
+        try keyedContainer.encodeIfPresent(maxCacheRetentionDays, forKey: SdkCodingKey("max_cache_retention_days"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
     /// replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
     /// self-hosted runner: ``` ./config.sh --url https://github.com/octo-org --token TOKEN ``` Authenticated users must
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsCreateRegistrationTokenForRepo(
+    static func actionsCreateRegistrationTokenForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/runners/registration-token"
+                "/actions/runners/registration-token",
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,7 +53,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsCreateRemoveTokenForRepo(
+    static func actionsCreateRemoveTokenForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -66,7 +66,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/runners/remove-token"
+                "/actions/runners/remove-token",
             ].joined(),
             config: config,
             decoder: .json,

@@ -28,12 +28,12 @@ public struct MergedUpstream: Codable, SdkResource {
     }
 }
 
-extension MergedUpstream {
-    public init(from decoder: Decoder) throws {
+public extension MergedUpstream {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.mergeType = try container.sdkDecodeIfPresent(.mergeType)
-        self.baseBranch = try container.sdkDecodeIfPresent(.baseBranch)
+        message = try container.sdkDecodeIfPresent(.message)
+        mergeType = try container.sdkDecodeIfPresent(.mergeType)
+        baseBranch = try container.sdkDecodeIfPresent(.baseBranch)
     }
 }
 

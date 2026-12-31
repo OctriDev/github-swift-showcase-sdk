@@ -79,35 +79,35 @@ public struct CodeSearchResultItem: Codable {
         self.lastModifiedAt = lastModifiedAt
         self.lineNumbers = lineNumbers
         self.textMatches = textMatches
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("git_url", self.gitUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("git_url", self.gitUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
         if let value = self.lastModifiedAt {
             try sdkValidateDateTime("last_modified_at", sdkWireString(value))
         }
     }
 }
 
-extension CodeSearchResultItem {
-    public init(from decoder: Decoder) throws {
+public extension CodeSearchResultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.gitUrl = try container.sdkDecodeRequired(.gitUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.score = try container.sdkDecodeRequired(.score)
-        self.fileSize = try container.sdkDecodeIfPresent(.fileSize)
-        self.language = try container.sdkDecodeIfPresent(.language)
-        self.lastModifiedAt = try container.sdkDecodeIfPresent(.lastModifiedAt)
-        self.lineNumbers = try container.sdkDecodeIfPresent(.lineNumbers)
-        self.textMatches = try container.sdkDecodeIfPresent(.textMatches)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("git_url", self.gitUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-        if let value = self.lastModifiedAt {
+        name = try container.sdkDecodeRequired(.name)
+        path = try container.sdkDecodeRequired(.path)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        gitUrl = try container.sdkDecodeRequired(.gitUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        repository = try container.sdkDecodeRequired(.repository)
+        score = try container.sdkDecodeRequired(.score)
+        fileSize = try container.sdkDecodeIfPresent(.fileSize)
+        language = try container.sdkDecodeIfPresent(.language)
+        lastModifiedAt = try container.sdkDecodeIfPresent(.lastModifiedAt)
+        lineNumbers = try container.sdkDecodeIfPresent(.lineNumbers)
+        textMatches = try container.sdkDecodeIfPresent(.textMatches)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("git_url", gitUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        if let value = lastModifiedAt {
             try sdkValidateDateTime("last_modified_at", sdkWireString(value))
         }
     }

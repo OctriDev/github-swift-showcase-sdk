@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Select the repositories that will use a user's development environment secret. The authenticated user must have
     /// Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` or `codespace:secrets` scope to use this endpoint.
@@ -19,7 +19,7 @@ extension CodespacesMethods {
     ///     using the List selected repositories for a user secret, Add a selected
     ///     repository to a user secret, and Remove a selected repository from a user
     ///     secret endpoints.
-    public static func codespacesSetRepositoriesForSecretForAuthenticatedUser(
+    static func codespacesSetRepositoriesForSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         selectedRepositoryIds: [Int],
@@ -52,7 +52,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - secretName: The name of the secret.
-    public static func codespacesAddRepositoryForSecretForAuthenticatedUser(
+    static func codespacesAddRepositoryForSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         repositoryId: Int,
@@ -64,7 +64,7 @@ extension CodespacesMethods {
                 "/user/codespaces/secrets/",
                 sdkPathParameter("secret_name", secretName),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -81,6 +81,6 @@ struct CodespacesSetRepositoriesForSecretForAuthenticatedUserRequestBody: Encoda
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Bulk creates secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories,
     /// the token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write`
@@ -19,7 +19,7 @@ extension SecretScanningMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - patterns: The list of custom patterns to create (maximum 100).
-    public static func secretScanningBulkCreateRepoCustomPatterns(
+    static func secretScanningBulkCreateRepoCustomPatterns(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension SecretScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/secret-scanning/custom-patterns"
+                "/secret-scanning/custom-patterns",
             ].joined(),
             config: config,
             body: requestBody,
@@ -48,7 +48,7 @@ extension SecretScanningMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError.self
+                "422": SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError.self,
             ]
         )
         return responseEnvelope.data
@@ -60,6 +60,6 @@ struct SecretScanningBulkCreateRepoCustomPatternsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.patterns, forKey: SdkCodingKey("patterns"))
+        try keyedContainer.encode(patterns, forKey: SdkCodingKey("patterns"))
     }
 }

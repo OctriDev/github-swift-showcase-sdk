@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Deletes a development environment secret from a user's codespaces using the secret name. Deleting the secret
     /// will remove access from all codespaces that were allowed to access the secret. The authenticated user must have
     /// Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
@@ -15,7 +15,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - secretName: The name of the secret.
-    public static func codespacesDeleteSecretForAuthenticatedUser(
+    static func codespacesDeleteSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         requestOptions: RequestOptions? = nil
@@ -37,21 +37,21 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - secretName: The name of the secret.
-    public static func codespacesListRepositoriesForSecretForAuthenticatedUser(
+    static func codespacesListRepositoriesForSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListRepositoriesForSecretForAuthenticatedUserResponse {
         let responseEnvelope: SdkResponse<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> =
             try await sdkRequest(
-            "GET",
-            ["/user/codespaces/secrets/", sdkPathParameter("secret_name", secretName), "/repositories"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "codespacesListRepositoriesForSecretForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
-        )
+                "GET",
+                ["/user/codespaces/secrets/", sdkPathParameter("secret_name", secretName), "/repositories"].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "codespacesListRepositoriesForSecretForAuthenticatedUser",
+                options: requestOptions,
+                errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+            )
         return responseEnvelope.data
     }
 }

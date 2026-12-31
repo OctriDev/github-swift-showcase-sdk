@@ -9,7 +9,7 @@ import Foundation
 
 public enum MigrationsMethods {}
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
     /// (which cannot be started using the REST API). A list of `repositories` is only returned for export migrations.
     ///
@@ -20,7 +20,7 @@ extension MigrationsMethods {
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
     ///   - exclude: Exclude attributes from the API response to improve performance
-    public static func migrationsListForOrg(
+    static func migrationsListForOrg(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -36,7 +36,8 @@ extension MigrationsMethods {
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("exclude", values: exclude, style: "form", explode: true),
-            ], decoder: .json, operationId: "migrationsListForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "migrationsListForOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -140,44 +140,44 @@ public struct OrgPrivateRegistryConfiguration: Codable, SdkResource {
         self.apiHost = apiHost
         self.workloadIdentityProvider = workloadIdentityProvider
         self.serviceAccount = serviceAccount
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.url {
             try sdkValidateUri("url", value)
         }
     }
 }
 
-extension OrgPrivateRegistryConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension OrgPrivateRegistryConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.registryType = try container.sdkDecodeRequired(.registryType)
-        self.visibility = try container.sdkDecodeRequired(.visibility)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.authType = try container.sdkDecodeIfPresent(.authType)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.replacesBase = try container.sdkDecodeIfPresent(.replacesBase)
-        self.tenantId = try container.sdkDecodeIfPresent(.tenantId)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.awsRegion = try container.sdkDecodeIfPresent(.awsRegion)
-        self.accountId = try container.sdkDecodeIfPresent(.accountId)
-        self.roleName = try container.sdkDecodeIfPresent(.roleName)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
-        self.domainOwner = try container.sdkDecodeIfPresent(.domainOwner)
-        self.jfrogOidcProviderName = try container.sdkDecodeIfPresent(.jfrogOidcProviderName)
-        self.audience = try container.sdkDecodeIfPresent(.audience)
-        self.identityMappingName = try container.sdkDecodeIfPresent(.identityMappingName)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.serviceSlug = try container.sdkDecodeIfPresent(.serviceSlug)
-        self.apiHost = try container.sdkDecodeIfPresent(.apiHost)
-        self.workloadIdentityProvider = try container.sdkDecodeIfPresent(.workloadIdentityProvider)
-        self.serviceAccount = try container.sdkDecodeIfPresent(.serviceAccount)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.url {
+        name = try container.sdkDecodeRequired(.name)
+        registryType = try container.sdkDecodeRequired(.registryType)
+        visibility = try container.sdkDecodeRequired(.visibility)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        authType = try container.sdkDecodeIfPresent(.authType)
+        url = try container.sdkDecodeIfPresent(.url)
+        username = try container.sdkDecodeIfPresent(.username)
+        replacesBase = try container.sdkDecodeIfPresent(.replacesBase)
+        tenantId = try container.sdkDecodeIfPresent(.tenantId)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        awsRegion = try container.sdkDecodeIfPresent(.awsRegion)
+        accountId = try container.sdkDecodeIfPresent(.accountId)
+        roleName = try container.sdkDecodeIfPresent(.roleName)
+        domain = try container.sdkDecodeIfPresent(.domain)
+        domainOwner = try container.sdkDecodeIfPresent(.domainOwner)
+        jfrogOidcProviderName = try container.sdkDecodeIfPresent(.jfrogOidcProviderName)
+        audience = try container.sdkDecodeIfPresent(.audience)
+        identityMappingName = try container.sdkDecodeIfPresent(.identityMappingName)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        serviceSlug = try container.sdkDecodeIfPresent(.serviceSlug)
+        apiHost = try container.sdkDecodeIfPresent(.apiHost)
+        workloadIdentityProvider = try container.sdkDecodeIfPresent(.workloadIdentityProvider)
+        serviceAccount = try container.sdkDecodeIfPresent(.serviceAccount)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -325,45 +325,45 @@ public struct OrgPrivateRegistryConfigurationWithSelectedRepositories: Codable, 
         self.apiHost = apiHost
         self.workloadIdentityProvider = workloadIdentityProvider
         self.serviceAccount = serviceAccount
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.url {
             try sdkValidateUri("url", value)
         }
     }
 }
 
-extension OrgPrivateRegistryConfigurationWithSelectedRepositories {
-    public init(from decoder: Decoder) throws {
+public extension OrgPrivateRegistryConfigurationWithSelectedRepositories {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.registryType = try container.sdkDecodeRequired(.registryType)
-        self.visibility = try container.sdkDecodeRequired(.visibility)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.authType = try container.sdkDecodeIfPresent(.authType)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.replacesBase = try container.sdkDecodeIfPresent(.replacesBase)
-        self.selectedRepositoryIds = try container.sdkDecodeIfPresent(.selectedRepositoryIds)
-        self.tenantId = try container.sdkDecodeIfPresent(.tenantId)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.awsRegion = try container.sdkDecodeIfPresent(.awsRegion)
-        self.accountId = try container.sdkDecodeIfPresent(.accountId)
-        self.roleName = try container.sdkDecodeIfPresent(.roleName)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
-        self.domainOwner = try container.sdkDecodeIfPresent(.domainOwner)
-        self.jfrogOidcProviderName = try container.sdkDecodeIfPresent(.jfrogOidcProviderName)
-        self.audience = try container.sdkDecodeIfPresent(.audience)
-        self.identityMappingName = try container.sdkDecodeIfPresent(.identityMappingName)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.serviceSlug = try container.sdkDecodeIfPresent(.serviceSlug)
-        self.apiHost = try container.sdkDecodeIfPresent(.apiHost)
-        self.workloadIdentityProvider = try container.sdkDecodeIfPresent(.workloadIdentityProvider)
-        self.serviceAccount = try container.sdkDecodeIfPresent(.serviceAccount)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.url {
+        name = try container.sdkDecodeRequired(.name)
+        registryType = try container.sdkDecodeRequired(.registryType)
+        visibility = try container.sdkDecodeRequired(.visibility)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        authType = try container.sdkDecodeIfPresent(.authType)
+        url = try container.sdkDecodeIfPresent(.url)
+        username = try container.sdkDecodeIfPresent(.username)
+        replacesBase = try container.sdkDecodeIfPresent(.replacesBase)
+        selectedRepositoryIds = try container.sdkDecodeIfPresent(.selectedRepositoryIds)
+        tenantId = try container.sdkDecodeIfPresent(.tenantId)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        awsRegion = try container.sdkDecodeIfPresent(.awsRegion)
+        accountId = try container.sdkDecodeIfPresent(.accountId)
+        roleName = try container.sdkDecodeIfPresent(.roleName)
+        domain = try container.sdkDecodeIfPresent(.domain)
+        domainOwner = try container.sdkDecodeIfPresent(.domainOwner)
+        jfrogOidcProviderName = try container.sdkDecodeIfPresent(.jfrogOidcProviderName)
+        audience = try container.sdkDecodeIfPresent(.audience)
+        identityMappingName = try container.sdkDecodeIfPresent(.identityMappingName)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        serviceSlug = try container.sdkDecodeIfPresent(.serviceSlug)
+        apiHost = try container.sdkDecodeIfPresent(.apiHost)
+        workloadIdentityProvider = try container.sdkDecodeIfPresent(.workloadIdentityProvider)
+        serviceAccount = try container.sdkDecodeIfPresent(.serviceAccount)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }

@@ -9,10 +9,10 @@ extension SdkMethodTests {
     func testReposDeleteDeploymentBranchPolicy() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteDeploymentBranchPolicy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    environmentName: "Example Name",
-                    branchPolicyId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            environmentName: "Example Name",
+            branchPolicyId: 1
+        )
     }
 }

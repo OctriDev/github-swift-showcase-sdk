@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Removes the related-issue relationship between two issues in a repository. Use `owner`, `repo`, `issue_number`,
     /// and `issue_id` to identify the issue pair whose relationship you want to remove.
     ///
@@ -28,7 +28,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - issueId: The id of the related issue to remove
-    public static func issuesRemoveRelatesTo(
+    static func issuesRemoveRelatesTo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,7 +46,7 @@ extension IssuesMethods {
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
                 "/relates_to/",
-                sdkPathParameter("issue_id", issueId)
+                sdkPathParameter("issue_id", issueId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -57,7 +57,7 @@ extension IssuesMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "410": BasicError.self
+                "410": BasicError.self,
             ]
         )
         return responseEnvelope.sdkResource()

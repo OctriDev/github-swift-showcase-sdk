@@ -11,14 +11,11 @@ public indirect enum WebhookProjectsV2ItemEditedChanges {
 }
 
 extension WebhookProjectsV2ItemEditedChanges: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -39,11 +36,11 @@ extension WebhookProjectsV2ItemEditedChanges: Codable {
 extension WebhookProjectsV2ItemEditedChanges {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(WebhookProjectsV2ItemEditedChangesWithFieldValue.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .webhookProjectsV2ItemEditedChangesWithFieldValue(value)
         }
         if let value = try? container.decode(WebhookProjectsV2ItemEditedChangesWithBody.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .webhookProjectsV2ItemEditedChangesWithBody(value)
         }
         return nil
@@ -55,12 +52,12 @@ extension WebhookProjectsV2ItemEditedChanges {
         if let value = try? container.decode(
             WebhookProjectsV2ItemEditedChangesWithFieldValue.self
         ) {
-            return             .webhookProjectsV2ItemEditedChangesWithFieldValue(value)
+            return .webhookProjectsV2ItemEditedChangesWithFieldValue(value)
         }
         if let value = try? container.decode(
             WebhookProjectsV2ItemEditedChangesWithBody.self
         ) {
-            return             .webhookProjectsV2ItemEditedChangesWithBody(value)
+            return .webhookProjectsV2ItemEditedChangesWithBody(value)
         }
         return nil
     }
@@ -80,10 +77,10 @@ public struct WebhookProjectsV2ItemEditedChangesWithBody: Codable {
     }
 }
 
-extension WebhookProjectsV2ItemEditedChangesWithBody {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemEditedChangesWithBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.body = try container.sdkDecodeRequired(.body)
+        body = try container.sdkDecodeRequired(.body)
     }
 }
 
@@ -95,14 +92,11 @@ public indirect enum WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueT
 }
 
 extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -136,8 +130,12 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
 
 extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(Int.self) { return .intValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(Int.self) {
+            return .intValue(value)
+        }
         if let value = try? container.decode(ProjectsV2SingleSelectOption.self) {
             return .projectsV2SingleSelectOption(value)
         }
@@ -179,10 +177,10 @@ public struct WebhookProjectsV2ItemEditedChangesWithFieldValue: Codable {
     }
 }
 
-extension WebhookProjectsV2ItemEditedChangesWithFieldValue {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemEditedChangesWithFieldValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fieldValue = try container.sdkDecodeRequired(.fieldValue)
+        fieldValue = try container.sdkDecodeRequired(.fieldValue)
     }
 }
 
@@ -204,11 +202,11 @@ public struct WebhookProjectsV2ItemEditedChangesWithBodyBody: Codable {
     }
 }
 
-extension WebhookProjectsV2ItemEditedChangesWithBodyBody {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemEditedChangesWithBodyBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 
@@ -253,15 +251,15 @@ public struct WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue: Codabl
     }
 }
 
-extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fieldNodeId = try container.sdkDecodeIfPresent(.fieldNodeId)
-        self.fieldType = try container.sdkDecodeIfPresent(.fieldType)
-        self.fieldName = try container.sdkDecodeIfPresent(.fieldName)
-        self.projectNumber = try container.sdkDecodeIfPresent(.projectNumber)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        fieldNodeId = try container.sdkDecodeIfPresent(.fieldNodeId)
+        fieldType = try container.sdkDecodeIfPresent(.fieldType)
+        fieldName = try container.sdkDecodeIfPresent(.fieldName)
+        projectNumber = try container.sdkDecodeIfPresent(.projectNumber)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 
@@ -273,14 +271,11 @@ public indirect enum WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueF
 }
 
 extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -314,8 +309,12 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom {
 
 extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(Int.self) { return .intValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(Int.self) {
+            return .intValue(value)
+        }
         if let value = try? container.decode(ProjectsV2SingleSelectOption.self) {
             return .projectsV2SingleSelectOption(value)
         }

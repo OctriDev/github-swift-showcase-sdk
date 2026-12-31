@@ -44,7 +44,6 @@ public indirect enum TimelineIssueEvents {
 }
 
 extension TimelineIssueEvents: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -85,9 +84,15 @@ extension TimelineIssueEvents: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromLabeledIssueEvent(to: encoder) { return }
-        if try encodeBranchesFromConvertedNoteToIssueIssueEvent(to: encoder) { return }
-        if try encodeBranchesFromIssueTypeChangedIssueEvent(to: encoder) { return }
+        if try encodeBranchesFromLabeledIssueEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromConvertedNoteToIssueIssueEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromIssueTypeChangedIssueEvent(to: encoder) {
+            return
+        }
     }
 }
 
@@ -243,11 +248,21 @@ extension TimelineIssueEvents {
 
 extension TimelineIssueEvents {
     static func decodeBranchesFromLabeledIssueEvent(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(LabeledIssueEvent.self) { return .labeledIssueEvent(value) }
-        if let value = try? container.decode(UnlabeledIssueEvent.self) { return .unlabeledIssueEvent(value) }
-        if let value = try? container.decode(MilestonedIssueEvent.self) { return .milestonedIssueEvent(value) }
-        if let value = try? container.decode(DemilestonedIssueEvent.self) { return .demilestonedIssueEvent(value) }
-        if let value = try? container.decode(RenamedIssueEvent.self) { return .renamedIssueEvent(value) }
+        if let value = try? container.decode(LabeledIssueEvent.self) {
+            return .labeledIssueEvent(value)
+        }
+        if let value = try? container.decode(UnlabeledIssueEvent.self) {
+            return .unlabeledIssueEvent(value)
+        }
+        if let value = try? container.decode(MilestonedIssueEvent.self) {
+            return .milestonedIssueEvent(value)
+        }
+        if let value = try? container.decode(DemilestonedIssueEvent.self) {
+            return .demilestonedIssueEvent(value)
+        }
+        if let value = try? container.decode(RenamedIssueEvent.self) {
+            return .renamedIssueEvent(value)
+        }
         if let value = try? container.decode(ReviewRequestedIssueEvent.self) {
             return .reviewRequestedIssueEvent(value)
         }
@@ -257,8 +272,12 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(ReviewDismissedIssueEvent.self) {
             return .reviewDismissedIssueEvent(value)
         }
-        if let value = try? container.decode(LockedIssueEvent.self) { return .lockedIssueEvent(value) }
-        if let value = try? container.decode(AddedToProjectIssueEvent.self) { return .addedToProjectIssueEvent(value) }
+        if let value = try? container.decode(LockedIssueEvent.self) {
+            return .lockedIssueEvent(value)
+        }
+        if let value = try? container.decode(AddedToProjectIssueEvent.self) {
+            return .addedToProjectIssueEvent(value)
+        }
         if let value = try? container.decode(MovedColumnInProjectIssueEvent.self) {
             return .movedColumnInProjectIssueEvent(value)
         }
@@ -276,12 +295,18 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(ConvertedNoteToIssueIssueEvent.self) {
             return .convertedNoteToIssueIssueEvent(value)
         }
-        if let value = try? container.decode(TimelineCommentEvent.self) { return .timelineCommentEvent(value) }
+        if let value = try? container.decode(TimelineCommentEvent.self) {
+            return .timelineCommentEvent(value)
+        }
         if let value = try? container.decode(TimelineCrossReferencedEvent.self) {
             return .timelineCrossReferencedEvent(value)
         }
-        if let value = try? container.decode(TimelineCommittedEvent.self) { return .timelineCommittedEvent(value) }
-        if let value = try? container.decode(TimelineReviewedEvent.self) { return .timelineReviewedEvent(value) }
+        if let value = try? container.decode(TimelineCommittedEvent.self) {
+            return .timelineCommittedEvent(value)
+        }
+        if let value = try? container.decode(TimelineReviewedEvent.self) {
+            return .timelineReviewedEvent(value)
+        }
         if let value = try? container.decode(TimelineLineCommentedEvent.self) {
             return .timelineLineCommentedEvent(value)
         }
@@ -294,8 +319,12 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(TimelineUnassignedIssueEvent.self) {
             return .timelineUnassignedIssueEvent(value)
         }
-        if let value = try? container.decode(StateChangeIssueEvent.self) { return .stateChangeIssueEvent(value) }
-        if let value = try? container.decode(IssueTypeAddedIssueEvent.self) { return .issueTypeAddedIssueEvent(value) }
+        if let value = try? container.decode(StateChangeIssueEvent.self) {
+            return .stateChangeIssueEvent(value)
+        }
+        if let value = try? container.decode(IssueTypeAddedIssueEvent.self) {
+            return .issueTypeAddedIssueEvent(value)
+        }
         if let value = try? container.decode(IssueTypeRemovedIssueEvent.self) {
             return .issueTypeRemovedIssueEvent(value)
         }
@@ -308,7 +337,9 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(IssueTypeChangedIssueEvent.self) {
             return .issueTypeChangedIssueEvent(value)
         }
-        if let value = try? container.decode(SubIssueAddedIssueEvent.self) { return .subIssueAddedIssueEvent(value) }
+        if let value = try? container.decode(SubIssueAddedIssueEvent.self) {
+            return .subIssueAddedIssueEvent(value)
+        }
         if let value = try? container.decode(SubIssueRemovedIssueEvent.self) {
             return .subIssueRemovedIssueEvent(value)
         }
@@ -318,15 +349,21 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(ParentIssueRemovedIssueEvent.self) {
             return .parentIssueRemovedIssueEvent(value)
         }
-        if let value = try? container.decode(BlockedByAddedIssueEvent.self) { return .blockedByAddedIssueEvent(value) }
+        if let value = try? container.decode(BlockedByAddedIssueEvent.self) {
+            return .blockedByAddedIssueEvent(value)
+        }
         if let value = try? container.decode(BlockedByRemovedIssueEvent.self) {
             return .blockedByRemovedIssueEvent(value)
         }
-        if let value = try? container.decode(BlockingAddedIssueEvent.self) { return .blockingAddedIssueEvent(value) }
+        if let value = try? container.decode(BlockingAddedIssueEvent.self) {
+            return .blockingAddedIssueEvent(value)
+        }
         if let value = try? container.decode(BlockingRemovedIssueEvent.self) {
             return .blockingRemovedIssueEvent(value)
         }
-        if let value = try? container.decode(TimelineConnectedEvent.self) { return .timelineConnectedEvent(value) }
+        if let value = try? container.decode(TimelineConnectedEvent.self) {
+            return .timelineConnectedEvent(value)
+        }
         if let value = try? container.decode(TimelineDisconnectedEvent.self) {
             return .timelineDisconnectedEvent(value)
         }
@@ -454,18 +491,18 @@ public struct TimelineDisconnectedEvent: Codable {
     }
 }
 
-extension TimelineDisconnectedEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineDisconnectedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
     }
 }
 
@@ -483,9 +520,9 @@ public struct TimelineReviewedEventLinksPullRequest: Codable {
     }
 }
 
-extension TimelineReviewedEventLinksPullRequest {
-    public init(from decoder: Decoder) throws {
+public extension TimelineReviewedEventLinksPullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }

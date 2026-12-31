@@ -9,7 +9,7 @@ import Foundation
 
 public enum ActivityMethods {}
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
     ///
@@ -18,20 +18,25 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListPublicEvents(
+    static func activityListPublicEvents(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        let responseEnvelope: SdkResponse<[Event]> = try await sdkRequest("GET", "/events", config: config, query: [
-            SdkQueryParameter("per_page", value: perPage),
-            SdkQueryParameter("page", value: page),
-        ],
-        decoder: .json,
-        operationId: "activityListPublicEvents",
-        options: requestOptions,
-        errors: ["403": BasicError.self, "503": ServiceUnavailable.self])
+        let responseEnvelope: SdkResponse<[Event]> = try await sdkRequest(
+            "GET",
+            "/events",
+            config: config,
+            query: [
+                SdkQueryParameter("per_page", value: perPage),
+                SdkQueryParameter("page", value: page),
+            ],
+            decoder: .json,
+            operationId: "activityListPublicEvents",
+            options: requestOptions,
+            errors: ["403": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

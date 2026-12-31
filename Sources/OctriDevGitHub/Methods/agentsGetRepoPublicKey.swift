@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
     /// update secrets. Anyone with read access to the repository can use this endpoint. If the repository is private,
     /// OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -17,7 +17,7 @@ extension AgentsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func agentsGetRepoPublicKey(
+    static func agentsGetRepoPublicKey(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension AgentsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/agents/secrets/public-key"
+                "/agents/secrets/public-key",
             ].joined(),
             config: config,
             decoder: .json,
@@ -50,7 +50,7 @@ extension AgentsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func agentsGetRepoSecret(
+    static func agentsGetRepoSecret(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -65,7 +65,7 @@ extension AgentsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/agents/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

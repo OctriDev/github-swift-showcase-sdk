@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsSetWorkflowAccessToRepository")
         _ = try await client.actions.setWorkflowAccessToRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    accessLevel: example.argument("accessLevel")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            accessLevel: example.argument("accessLevel")
+        )
     }
 }

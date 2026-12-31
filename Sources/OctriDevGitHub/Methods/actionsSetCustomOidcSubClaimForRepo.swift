@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for a
     /// repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     ///
@@ -23,7 +23,7 @@ extension ActionsMethods {
     ///   - useImmutableSubject: Whether to opt in to the immutable OIDC subject claim
     ///     format for this repository. When `true`, OIDC tokens will use a stable,
     ///     repository-ID-based `sub` claim.
-    public static func actionsSetCustomOidcSubClaimForRepo(
+    static func actionsSetCustomOidcSubClaimForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/oidc/customization/sub"
+                "/actions/oidc/customization/sub",
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,8 +65,8 @@ struct ActionsSetCustomOidcSubClaimForRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.useDefault, forKey: SdkCodingKey("use_default"))
-        try keyedContainer.encodeIfPresent(self.includeClaimKeys, forKey: SdkCodingKey("include_claim_keys"))
-        try keyedContainer.encodeIfPresent(self.useImmutableSubject, forKey: SdkCodingKey("use_immutable_subject"))
+        try keyedContainer.encode(useDefault, forKey: SdkCodingKey("use_default"))
+        try keyedContainer.encodeIfPresent(includeClaimKeys, forKey: SdkCodingKey("include_claim_keys"))
+        try keyedContainer.encodeIfPresent(useImmutableSubject, forKey: SdkCodingKey("use_immutable_subject"))
     }
 }

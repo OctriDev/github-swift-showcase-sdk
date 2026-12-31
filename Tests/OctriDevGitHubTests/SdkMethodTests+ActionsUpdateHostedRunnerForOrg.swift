@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsUpdateHostedRunnerForOrg")
         let actual = try await client.actions.updateHostedRunnerForOrg(
-                    options: ActionsMethods.ActionsUpdateHostedRunnerForOrgOptions(
-                        org: "org",
-                        hostedRunnerId: 1,
-                        name: "My larger runner",
-                        runnerGroupId: 1,
-                        maximumRunners: 50,
-                        enableStaticIp: false,
-                        size: example.argument("size"),
-                        imageSource: example.argument("size"),
-                        imageId: example.argument("size"),
-                        imageVersion: example.argument("size"),
-                        imageGen: example.argument("size")
-                    )
-                )
+            options: ActionsMethods.ActionsUpdateHostedRunnerForOrgOptions(
+                org: "org",
+                hostedRunnerId: 1,
+                name: "My larger runner",
+                runnerGroupId: 1,
+                maximumRunners: 50,
+                enableStaticIp: false,
+                size: example.argument("size"),
+                imageSource: example.argument("size"),
+                imageId: example.argument("size"),
+                imageVersion: example.argument("size"),
+                imageGen: example.argument("size")
+            )
+        )
         try example.expect(actual)
     }
 }

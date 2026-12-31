@@ -19,10 +19,10 @@ public struct WebhookInstallationTargetRenamedChangesLogin: Codable {
     }
 }
 
-extension WebhookInstallationTargetRenamedChangesLogin {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationTargetRenamedChangesLogin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -222,46 +222,46 @@ public struct WebhookInstallationTargetRenamedAccount: Codable {
     }
 }
 
-extension WebhookInstallationTargetRenamedAccount {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationTargetRenamedAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followers = try container.sdkDecodeIfPresent(.followers)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.following = try container.sdkDecodeIfPresent(.following)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.hasOrganizationProjects = try container.sdkDecodeIfPresent(.hasOrganizationProjects)
-        self.hasRepositoryProjects = try container.sdkDecodeIfPresent(.hasRepositoryProjects)
-        self.hooksUrl = try container.sdkDecodeIfPresent(.hooksUrl)
-        self.isVerified = try container.sdkDecodeIfPresent(.isVerified)
-        self.issuesUrl = try container.sdkDecodeIfPresent(.issuesUrl)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.membersUrl = try container.sdkDecodeIfPresent(.membersUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.publicGists = try container.sdkDecodeIfPresent(.publicGists)
-        self.publicMembersUrl = try container.sdkDecodeIfPresent(.publicMembersUrl)
-        self.publicRepos = try container.sdkDecodeIfPresent(.publicRepos)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.websiteUrl = try container.sdkDecodeIfPresent(.websiteUrl)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followers = try container.sdkDecodeIfPresent(.followers)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        following = try container.sdkDecodeIfPresent(.following)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        hasOrganizationProjects = try container.sdkDecodeIfPresent(.hasOrganizationProjects)
+        hasRepositoryProjects = try container.sdkDecodeIfPresent(.hasRepositoryProjects)
+        hooksUrl = try container.sdkDecodeIfPresent(.hooksUrl)
+        isVerified = try container.sdkDecodeIfPresent(.isVerified)
+        issuesUrl = try container.sdkDecodeIfPresent(.issuesUrl)
+        login = try container.sdkDecodeIfPresent(.login)
+        membersUrl = try container.sdkDecodeIfPresent(.membersUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        publicGists = try container.sdkDecodeIfPresent(.publicGists)
+        publicMembersUrl = try container.sdkDecodeIfPresent(.publicMembersUrl)
+        publicRepos = try container.sdkDecodeIfPresent(.publicRepos)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        websiteUrl = try container.sdkDecodeIfPresent(.websiteUrl)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
     }
 }
 
@@ -326,18 +326,18 @@ public struct WebhookInstallationTargetRenamed: Codable {
     }
 }
 
-extension WebhookInstallationTargetRenamed {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationTargetRenamed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.account = try container.sdkDecodeRequired(.account)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.installation = try container.sdkDecodeRequired(.installation)
-        self.targetType = try container.sdkDecodeRequired(.targetType)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        account = try container.sdkDecodeRequired(.account)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        installation = try container.sdkDecodeRequired(.installation)
+        targetType = try container.sdkDecodeRequired(.targetType)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 
@@ -362,11 +362,11 @@ public struct WebhookInstallationTargetRenamedChanges: Codable {
     }
 }
 
-extension WebhookInstallationTargetRenamedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationTargetRenamedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
+        login = try container.sdkDecodeIfPresent(.login)
+        slug = try container.sdkDecodeIfPresent(.slug)
     }
 }
 
@@ -384,10 +384,10 @@ public struct WebhookInstallationTargetRenamedChangesSlug: Codable {
     }
 }
 
-extension WebhookInstallationTargetRenamedChangesSlug {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationTargetRenamedChangesSlug {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 

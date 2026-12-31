@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps installed on
     /// repositories in the organization. The authenticated user must be an organization owner to use this endpoint.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
@@ -18,7 +18,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListAppInstallations(
+    static func orgsListAppInstallations(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListAppInstallations", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListAppInstallations", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

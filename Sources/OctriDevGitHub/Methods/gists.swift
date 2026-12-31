@@ -9,7 +9,7 @@ import Foundation
 
 public enum GistsMethods {}
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
     ///
     /// - Parameters:
@@ -20,14 +20,14 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsList(
+    static func gistsList(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [BaseGist] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -48,7 +48,7 @@ extension GistsMethods {
     /// - Parameters:
     ///   - files: Names and content for the files that make up the gist
     ///   - description: Description of the gist
-    public static func gistsCreate(
+    static func gistsCreate(
         config: ClientConfig,
         files: [String: GistsCreateRequestBodyFilesValue],
         description: String? = nil,
@@ -78,8 +78,8 @@ struct GistsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.files, forKey: SdkCodingKey("files"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.`public`, forKey: SdkCodingKey("public"))
+        try keyedContainer.encode(files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(self.public, forKey: SdkCodingKey("public"))
     }
 }

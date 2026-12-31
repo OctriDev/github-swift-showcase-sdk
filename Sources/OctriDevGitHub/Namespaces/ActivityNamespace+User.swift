@@ -7,18 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityNamespace {
-/// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types. For
-/// more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when the star
-/// was created.
-    public func listReposStarredByAuthenticatedUser(
+public extension ActivityNamespace {
+    /// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types.
+    /// For
+    /// more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when the
+    /// star
+    /// was created.
+    func listReposStarredByAuthenticatedUser(
         sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Repository] {
-        return try await ActivityMethods.activityListReposStarredByAuthenticatedUser(
+        try await ActivityMethods.activityListReposStarredByAuthenticatedUser(
             config: config,
             sort: sort,
             direction: direction,
@@ -28,14 +30,14 @@ extension ActivityNamespace {
         )
     }
 
-/// Whether the authenticated user has starred the repository.
+    /// Whether the authenticated user has starred the repository.
     @discardableResult
-    public func checkRepoIsStarredByAuthenticatedUser(
+    func checkRepoIsStarredByAuthenticatedUser(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActivityMethods.activityCheckRepoIsStarredByAuthenticatedUser(
+        try await ActivityMethods.activityCheckRepoIsStarredByAuthenticatedUser(
             config: config,
             owner: owner,
             repo: repo,
@@ -43,15 +45,16 @@ extension ActivityNamespace {
         )
     }
 
-/// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
-/// "HTTP method."
+    /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
+    /// see
+    /// "HTTP method."
     @discardableResult
-    public func starRepoForAuthenticatedUser(
+    func starRepoForAuthenticatedUser(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActivityMethods.activityStarRepoForAuthenticatedUser(
+        try await ActivityMethods.activityStarRepoForAuthenticatedUser(
             config: config,
             owner: owner,
             repo: repo,
@@ -59,14 +62,14 @@ extension ActivityNamespace {
         )
     }
 
-/// Unstar a repository that the authenticated user has previously starred.
+    /// Unstar a repository that the authenticated user has previously starred.
     @discardableResult
-    public func unstarRepoForAuthenticatedUser(
+    func unstarRepoForAuthenticatedUser(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActivityMethods.activityUnstarRepoForAuthenticatedUser(
+        try await ActivityMethods.activityUnstarRepoForAuthenticatedUser(
             config: config,
             owner: owner,
             repo: repo,
@@ -74,13 +77,13 @@ extension ActivityNamespace {
         )
     }
 
-/// Lists repositories the authenticated user is watching.
-    public func listWatchedReposForAuthenticatedUser(
+    /// Lists repositories the authenticated user is watching.
+    func listWatchedReposForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await ActivityMethods.activityListWatchedReposForAuthenticatedUser(
+        try await ActivityMethods.activityListWatchedReposForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,

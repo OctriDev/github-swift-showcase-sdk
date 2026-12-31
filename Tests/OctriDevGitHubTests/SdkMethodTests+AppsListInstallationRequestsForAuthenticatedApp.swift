@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsListInstallationRequestsForAuthenticatedApp")
         await example.expectRefusal {
-        try await client.apps.listInstallationRequestsForAuthenticatedApp(
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.apps.listInstallationRequestsForAuthenticatedApp(
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -21,10 +21,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("appsListInstallationRequestsForAuthenticatedApp", "401")
         await example.expectError(401) {
-        try await client.apps.listInstallationRequestsForAuthenticatedApp(
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.apps.listInstallationRequestsForAuthenticatedApp(
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

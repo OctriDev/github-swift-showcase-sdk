@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetActionsCacheList")
         let actual = try await client.actions.getActionsCacheList(
-                    options: ActionsMethods.ActionsGetActionsCacheListOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        perPage: 30,
-                        page: 1,
-                        ref: "ref",
-                        key: "key",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction")
-                    )
-                )
+            options: ActionsMethods.ActionsGetActionsCacheListOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                perPage: 30,
+                page: 1,
+                ref: "ref",
+                key: "key",
+                sort: example.argument("sort"),
+                direction: example.argument("direction")
+            )
+        )
         try example.expect(actual)
     }
 }

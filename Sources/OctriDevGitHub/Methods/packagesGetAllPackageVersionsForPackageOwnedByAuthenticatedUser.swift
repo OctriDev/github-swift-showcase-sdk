@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists package versions for a package owned by the authenticated user. OAuth app tokens and personal access
     /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
     /// permissions for GitHub Packages."
@@ -25,7 +25,7 @@ extension PackagesMethods {
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - state: The state of the package, either active or deleted.
-    public static func packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
+    static func packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -41,7 +41,7 @@ extension PackagesMethods {
                 sdkPathParameter("package_type", packageType),
                 "/",
                 sdkPathParameter("package_name", packageName),
-                "/versions"
+                "/versions",
             ].joined(),
             config: config,
             query: [
@@ -52,7 +52,8 @@ extension PackagesMethods {
             decoder: .json,
             operationId: "packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

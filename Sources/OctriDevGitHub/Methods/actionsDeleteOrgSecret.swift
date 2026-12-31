@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Deletes a secret in an organization using the secret name. Authenticated users must have collaborator access to
     /// a repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need
     /// the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
@@ -16,7 +16,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func actionsDeleteOrgSecret(
+    static func actionsDeleteOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -28,7 +28,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -50,7 +50,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func actionsListSelectedReposForOrgSecret(
+    static func actionsListSelectedReposForOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -65,13 +65,14 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/secrets/",
                 sdkPathParameter("secret_name", secretName),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "actionsListSelectedReposForOrgSecret", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListSelectedReposForOrgSecret", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

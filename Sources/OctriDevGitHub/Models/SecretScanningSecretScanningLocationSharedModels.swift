@@ -23,20 +23,20 @@ public struct SecretScanningLocationPullRequestBody: Codable {
     public init(pullRequestBodyUrl: String, htmlUrl: String? = nil) throws {
         self.pullRequestBodyUrl = pullRequestBodyUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("pull_request_body_url", self.pullRequestBodyUrl)
+        try sdkValidateUri("pull_request_body_url", self.pullRequestBodyUrl)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension SecretScanningLocationPullRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationPullRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pullRequestBodyUrl = try container.sdkDecodeRequired(.pullRequestBodyUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("pull_request_body_url", self.pullRequestBodyUrl)
-        if let value = self.htmlUrl {
+        pullRequestBodyUrl = try container.sdkDecodeRequired(.pullRequestBodyUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("pull_request_body_url", pullRequestBodyUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -55,15 +55,15 @@ public struct SecretScanningLocationDiscussionComment: Codable {
 
     public init(discussionCommentUrl: String) throws {
         self.discussionCommentUrl = discussionCommentUrl
-            try sdkValidateUri("discussion_comment_url", self.discussionCommentUrl)
+        try sdkValidateUri("discussion_comment_url", self.discussionCommentUrl)
     }
 }
 
-extension SecretScanningLocationDiscussionComment {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationDiscussionComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.discussionCommentUrl = try container.sdkDecodeRequired(.discussionCommentUrl)
-            try sdkValidateUri("discussion_comment_url", self.discussionCommentUrl)
+        discussionCommentUrl = try container.sdkDecodeRequired(.discussionCommentUrl)
+        try sdkValidateUri("discussion_comment_url", discussionCommentUrl)
     }
 }
 
@@ -85,20 +85,20 @@ public struct SecretScanningLocationPullRequestTitle: Codable {
     public init(pullRequestTitleUrl: String, htmlUrl: String? = nil) throws {
         self.pullRequestTitleUrl = pullRequestTitleUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("pull_request_title_url", self.pullRequestTitleUrl)
+        try sdkValidateUri("pull_request_title_url", self.pullRequestTitleUrl)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension SecretScanningLocationPullRequestTitle {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationPullRequestTitle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pullRequestTitleUrl = try container.sdkDecodeRequired(.pullRequestTitleUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("pull_request_title_url", self.pullRequestTitleUrl)
-        if let value = self.htmlUrl {
+        pullRequestTitleUrl = try container.sdkDecodeRequired(.pullRequestTitleUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("pull_request_title_url", pullRequestTitleUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -173,20 +173,20 @@ public struct SecretScanningLocationCommit: Codable {
     }
 }
 
-extension SecretScanningLocationCommit {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.startLine = try container.sdkDecodeRequired(.startLine)
-        self.endLine = try container.sdkDecodeRequired(.endLine)
-        self.startColumn = try container.sdkDecodeRequired(.startColumn)
-        self.endColumn = try container.sdkDecodeRequired(.endColumn)
-        self.blobSha = try container.sdkDecodeRequired(.blobSha)
-        self.blobUrl = try container.sdkDecodeRequired(.blobUrl)
-        self.commitSha = try container.sdkDecodeRequired(.commitSha)
-        self.commitUrl = try container.sdkDecodeRequired(.commitUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        if let value = self.htmlUrl {
+        path = try container.sdkDecodeRequired(.path)
+        startLine = try container.sdkDecodeRequired(.startLine)
+        endLine = try container.sdkDecodeRequired(.endLine)
+        startColumn = try container.sdkDecodeRequired(.startColumn)
+        endColumn = try container.sdkDecodeRequired(.endColumn)
+        blobSha = try container.sdkDecodeRequired(.blobSha)
+        blobUrl = try container.sdkDecodeRequired(.blobUrl)
+        commitSha = try container.sdkDecodeRequired(.commitSha)
+        commitUrl = try container.sdkDecodeRequired(.commitUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -205,15 +205,15 @@ public struct SecretScanningLocationDiscussionBody: Codable {
 
     public init(discussionBodyUrl: String) throws {
         self.discussionBodyUrl = discussionBodyUrl
-            try sdkValidateUri("discussion_body_url", self.discussionBodyUrl)
+        try sdkValidateUri("discussion_body_url", self.discussionBodyUrl)
     }
 }
 
-extension SecretScanningLocationDiscussionBody {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationDiscussionBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.discussionBodyUrl = try container.sdkDecodeRequired(.discussionBodyUrl)
-            try sdkValidateUri("discussion_body_url", self.discussionBodyUrl)
+        discussionBodyUrl = try container.sdkDecodeRequired(.discussionBodyUrl)
+        try sdkValidateUri("discussion_body_url", discussionBodyUrl)
     }
 }
 
@@ -235,20 +235,20 @@ public struct SecretScanningLocationPullRequestReview: Codable {
     public init(pullRequestReviewUrl: String, htmlUrl: String? = nil) throws {
         self.pullRequestReviewUrl = pullRequestReviewUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("pull_request_review_url", self.pullRequestReviewUrl)
+        try sdkValidateUri("pull_request_review_url", self.pullRequestReviewUrl)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension SecretScanningLocationPullRequestReview {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationPullRequestReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pullRequestReviewUrl = try container.sdkDecodeRequired(.pullRequestReviewUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("pull_request_review_url", self.pullRequestReviewUrl)
-        if let value = self.htmlUrl {
+        pullRequestReviewUrl = try container.sdkDecodeRequired(.pullRequestReviewUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("pull_request_review_url", pullRequestReviewUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -272,20 +272,20 @@ public struct SecretScanningLocationPullRequestReviewComment: Codable {
     public init(pullRequestReviewCommentUrl: String, htmlUrl: String? = nil) throws {
         self.pullRequestReviewCommentUrl = pullRequestReviewCommentUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("pull_request_review_comment_url", self.pullRequestReviewCommentUrl)
+        try sdkValidateUri("pull_request_review_comment_url", self.pullRequestReviewCommentUrl)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension SecretScanningLocationPullRequestReviewComment {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationPullRequestReviewComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pullRequestReviewCommentUrl = try container.sdkDecodeRequired(.pullRequestReviewCommentUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("pull_request_review_comment_url", self.pullRequestReviewCommentUrl)
-        if let value = self.htmlUrl {
+        pullRequestReviewCommentUrl = try container.sdkDecodeRequired(.pullRequestReviewCommentUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("pull_request_review_comment_url", pullRequestReviewCommentUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -304,15 +304,15 @@ public struct SecretScanningLocationDiscussionTitle: Codable {
 
     public init(discussionTitleUrl: String) throws {
         self.discussionTitleUrl = discussionTitleUrl
-            try sdkValidateUri("discussion_title_url", self.discussionTitleUrl)
+        try sdkValidateUri("discussion_title_url", self.discussionTitleUrl)
     }
 }
 
-extension SecretScanningLocationDiscussionTitle {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationDiscussionTitle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.discussionTitleUrl = try container.sdkDecodeRequired(.discussionTitleUrl)
-            try sdkValidateUri("discussion_title_url", self.discussionTitleUrl)
+        discussionTitleUrl = try container.sdkDecodeRequired(.discussionTitleUrl)
+        try sdkValidateUri("discussion_title_url", discussionTitleUrl)
     }
 }
 
@@ -334,20 +334,20 @@ public struct SecretScanningLocationIssueTitle: Codable {
     public init(issueTitleUrl: String, htmlUrl: String? = nil) throws {
         self.issueTitleUrl = issueTitleUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("issue_title_url", self.issueTitleUrl)
+        try sdkValidateUri("issue_title_url", self.issueTitleUrl)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension SecretScanningLocationIssueTitle {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationIssueTitle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issueTitleUrl = try container.sdkDecodeRequired(.issueTitleUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("issue_title_url", self.issueTitleUrl)
-        if let value = self.htmlUrl {
+        issueTitleUrl = try container.sdkDecodeRequired(.issueTitleUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("issue_title_url", issueTitleUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -415,18 +415,18 @@ public struct SecretScanningLocationWikiCommit: Codable {
     }
 }
 
-extension SecretScanningLocationWikiCommit {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationWikiCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.startLine = try container.sdkDecodeRequired(.startLine)
-        self.endLine = try container.sdkDecodeRequired(.endLine)
-        self.startColumn = try container.sdkDecodeRequired(.startColumn)
-        self.endColumn = try container.sdkDecodeRequired(.endColumn)
-        self.blobSha = try container.sdkDecodeRequired(.blobSha)
-        self.pageUrl = try container.sdkDecodeRequired(.pageUrl)
-        self.commitSha = try container.sdkDecodeRequired(.commitSha)
-        self.commitUrl = try container.sdkDecodeRequired(.commitUrl)
+        path = try container.sdkDecodeRequired(.path)
+        startLine = try container.sdkDecodeRequired(.startLine)
+        endLine = try container.sdkDecodeRequired(.endLine)
+        startColumn = try container.sdkDecodeRequired(.startColumn)
+        endColumn = try container.sdkDecodeRequired(.endColumn)
+        blobSha = try container.sdkDecodeRequired(.blobSha)
+        pageUrl = try container.sdkDecodeRequired(.pageUrl)
+        commitSha = try container.sdkDecodeRequired(.commitSha)
+        commitUrl = try container.sdkDecodeRequired(.commitUrl)
     }
 }
 
@@ -448,20 +448,20 @@ public struct SecretScanningLocationIssueComment: Codable {
     public init(issueCommentUrl: String, htmlUrl: String? = nil) throws {
         self.issueCommentUrl = issueCommentUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("issue_comment_url", self.issueCommentUrl)
+        try sdkValidateUri("issue_comment_url", self.issueCommentUrl)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension SecretScanningLocationIssueComment {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationIssueComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issueCommentUrl = try container.sdkDecodeRequired(.issueCommentUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("issue_comment_url", self.issueCommentUrl)
-        if let value = self.htmlUrl {
+        issueCommentUrl = try container.sdkDecodeRequired(.issueCommentUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("issue_comment_url", issueCommentUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -485,20 +485,20 @@ public struct SecretScanningLocationIssueBody: Codable {
     public init(issueBodyUrl: String, htmlUrl: String? = nil) throws {
         self.issueBodyUrl = issueBodyUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("issue_body_url", self.issueBodyUrl)
+        try sdkValidateUri("issue_body_url", self.issueBodyUrl)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension SecretScanningLocationIssueBody {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationIssueBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issueBodyUrl = try container.sdkDecodeRequired(.issueBodyUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("issue_body_url", self.issueBodyUrl)
-        if let value = self.htmlUrl {
+        issueBodyUrl = try container.sdkDecodeRequired(.issueBodyUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("issue_body_url", issueBodyUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -522,20 +522,20 @@ public struct SecretScanningLocationPullRequestComment: Codable {
     public init(pullRequestCommentUrl: String, htmlUrl: String? = nil) throws {
         self.pullRequestCommentUrl = pullRequestCommentUrl
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("pull_request_comment_url", self.pullRequestCommentUrl)
+        try sdkValidateUri("pull_request_comment_url", self.pullRequestCommentUrl)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension SecretScanningLocationPullRequestComment {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningLocationPullRequestComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pullRequestCommentUrl = try container.sdkDecodeRequired(.pullRequestCommentUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("pull_request_comment_url", self.pullRequestCommentUrl)
-        if let value = self.htmlUrl {
+        pullRequestCommentUrl = try container.sdkDecodeRequired(.pullRequestCommentUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("pull_request_comment_url", pullRequestCommentUrl)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }

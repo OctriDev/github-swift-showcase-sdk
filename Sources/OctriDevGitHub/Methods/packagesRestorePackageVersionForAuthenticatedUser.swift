@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Restores a package version owned by the authenticated user. You can restore a deleted package version under the
     /// following conditions: - The package was deleted within the last 30 days. - The same package namespace and
     /// version is still available and not reused for a new package. If the same package namespace is not available, you
@@ -25,7 +25,7 @@ extension PackagesMethods {
     ///     Container registry.
     ///   - packageName: The name of the package.
     ///   - packageVersionId: Unique identifier of the package version.
-    public static func packagesRestorePackageVersionForAuthenticatedUser(
+    static func packagesRestorePackageVersionForAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -41,7 +41,7 @@ extension PackagesMethods {
                 sdkPathParameter("package_name", packageName),
                 "/versions/",
                 sdkPathParameter("package_version_id", packageVersionId),
-                "/restore"
+                "/restore",
             ].joined(),
             config: config,
             decoder: .empty,

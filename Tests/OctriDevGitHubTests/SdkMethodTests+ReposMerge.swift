@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposMerge")
         await example.expectRefusal {
-        try await client.repos.merge(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    base: "master",
-                    head: "cool_feature",
-                    commitMessage: "Shipped cool_feature!"
-                )
+            try await client.repos.merge(
+                owner: "octocat",
+                repo: "Hello-World",
+                base: "master",
+                head: "cool_feature",
+                commitMessage: "Shipped cool_feature!"
+            )
         }
     }
 
@@ -24,13 +24,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("reposMerge", "403")
         await example.expectError(403) {
-        try await client.repos.merge(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    base: "master",
-                    head: "cool_feature",
-                    commitMessage: "Shipped cool_feature!"
-                )
+            try await client.repos.merge(
+                owner: "octocat",
+                repo: "Hello-World",
+                base: "master",
+                head: "cool_feature",
+                commitMessage: "Shipped cool_feature!"
+            )
         }
     }
 }

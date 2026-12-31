@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the
     /// merge was requested. While the request's status is `pending`, the response includes the UUID, merge method,
     /// merge action, and expected head SHA of the request. Once the asynchronous request completes, its status is one
@@ -27,7 +27,7 @@ extension PullsMethods {
     ///   - pullNumber: The number that identifies the pull request.
     ///   - uuid: The UUID of the asynchronous merge request, as returned when the
     ///     merge was requested.
-    public static func pullsGetMergeAsyncResult(
+    static func pullsGetMergeAsyncResult(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension PullsMethods {
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
                 "/merge-async/",
-                sdkPathParameter("uuid", uuid)
+                sdkPathParameter("uuid", uuid),
             ].joined(),
             config: config,
             decoder: .json,

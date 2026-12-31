@@ -5,15 +5,15 @@ import Foundation
 
 // Search domain models
 
-extension RepoSearchResultItem {
+public extension RepoSearchResultItem {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         id: Int,
         nodeId: String,
         name: String,
         fullName: String,
         owner: NullableSimpleUser?,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -106,7 +106,7 @@ extension RepoSearchResultItem {
             name: name,
             fullName: fullName,
             owner: owner,
-            `private`: `private`,
+            private: `private`,
             htmlUrl: htmlUrl,
             description: description,
             fork: fork,
@@ -200,34 +200,34 @@ extension RepoSearchResultItem {
 
 extension RepoSearchResultItem {
     func sdkValidateConstraintsFromHtmlUrl() throws {
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("pushed_at", sdkWireString(self.pushedAt))
-        if let value = self.homepage {
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateDateTime("pushed_at", sdkWireString(pushedAt))
+        if let value = homepage {
             try sdkValidateUri("homepage", value)
         }
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
+        try sdkValidateUri("hooks_url", hooksUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("tags_url", tagsUrl)
+        try sdkValidateUri("languages_url", languagesUrl)
     }
 }
 
 extension RepoSearchResultItem {
     func sdkValidateConstraintsFromStargazersUrl() throws {
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("svn_url", self.svnUrl)
-        if let value = self.mirrorUrl {
+        try sdkValidateUri("stargazers_url", stargazersUrl)
+        try sdkValidateUri("contributors_url", contributorsUrl)
+        try sdkValidateUri("subscribers_url", subscribersUrl)
+        try sdkValidateUri("subscription_url", subscriptionUrl)
+        try sdkValidateUri("merges_url", mergesUrl)
+        try sdkValidateUri("downloads_url", downloadsUrl)
+        try sdkValidateUri("deployments_url", deploymentsUrl)
+        try sdkValidateUri("svn_url", svnUrl)
+        if let value = mirrorUrl {
             try sdkValidateUri("mirror_url", value)
         }
     }

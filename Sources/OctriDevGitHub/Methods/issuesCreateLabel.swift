@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Creates a label for the specified repository with the given name and color. The name and color parameters are
     /// required. The color must be a valid [hexadecimal color code](http://www.color-hex.com/).
     ///
@@ -26,7 +26,7 @@ extension IssuesMethods {
     ///     label, without the leading `#`.
     ///   - description: A short description of the label. Must be 100 characters or
     ///     fewer.
-    public static func issuesCreateLabel(
+    static func issuesCreateLabel(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -58,8 +58,8 @@ struct IssuesCreateLabelRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.color, forKey: SdkCodingKey("color"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(color, forKey: SdkCodingKey("color"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
     }
 }

@@ -17,14 +17,11 @@ public indirect enum CodespacesCreateForAuthenticatedUserRequestBody {
 }
 
 extension CodespacesCreateForAuthenticatedUserRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -61,12 +58,12 @@ extension CodespacesCreateForAuthenticatedUserRequestBody {
         if let value = try? container.decode(
             CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId.self
         ) {
-            return             .codespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId(value)
+            return .codespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId(value)
         }
         if let value = try? container.decode(
             CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequest.self
         ) {
-            return             .codespacesCreateForAuthenticatedUserRequestBodyWithPullRequest(value)
+            return .codespacesCreateForAuthenticatedUserRequestBodyWithPullRequest(value)
         }
         return nil
     }
@@ -90,11 +87,11 @@ public struct CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequestPull
     }
 }
 
-extension CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequestPullRequest {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequestPullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pullRequestNumber = try container.sdkDecodeRequired(.pullRequestNumber)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        pullRequestNumber = try container.sdkDecodeRequired(.pullRequestNumber)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
     }
 }
 
@@ -113,11 +110,11 @@ public struct CodespacesListOrgSecretsResponse: Codable {
     }
 }
 
-extension CodespacesListOrgSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListOrgSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -136,11 +133,11 @@ public struct CodespacesListRepoSecretsResponse: Codable {
     }
 }
 
-extension CodespacesListRepoSecretsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListRepoSecretsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -159,11 +156,11 @@ public struct CodespacesGetCodespacesForUserInOrgResponse: Codable {
     }
 }
 
-extension CodespacesGetCodespacesForUserInOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesGetCodespacesForUserInOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.codespaces = try container.sdkDecodeRequired(.codespaces)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        codespaces = try container.sdkDecodeRequired(.codespaces)
     }
 }
 
@@ -186,11 +183,11 @@ public struct CodespacesPreFlightWithRepoForAuthenticatedUserResponse: Codable {
     }
 }
 
-extension CodespacesPreFlightWithRepoForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesPreFlightWithRepoForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billableOwner = try container.sdkDecodeIfPresent(.billableOwner)
-        self.defaults = try container.sdkDecodeIfPresent(.defaults)
+        billableOwner = try container.sdkDecodeIfPresent(.billableOwner)
+        defaults = try container.sdkDecodeIfPresent(.defaults)
     }
 }
 
@@ -209,11 +206,11 @@ public struct CodespacesListRepositoriesForSecretForAuthenticatedUserResponse: C
     }
 }
 
-extension CodespacesListRepositoriesForSecretForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListRepositoriesForSecretForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -232,11 +229,11 @@ public struct CodespacesListSelectedReposForOrgSecretResponse: Codable {
     }
 }
 
-extension CodespacesListSelectedReposForOrgSecretResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListSelectedReposForOrgSecretResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -255,11 +252,11 @@ public struct CodespacesListInOrganizationResponse: Codable {
     }
 }
 
-extension CodespacesListInOrganizationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListInOrganizationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.codespaces = try container.sdkDecodeRequired(.codespaces)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        codespaces = try container.sdkDecodeRequired(.codespaces)
     }
 }
 
@@ -336,21 +333,21 @@ public struct CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId: C
     }
 }
 
-extension CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.location = try container.sdkDecodeIfPresent(.location)
-        self.geo = try container.sdkDecodeIfPresent(.geo)
-        self.clientIp = try container.sdkDecodeIfPresent(.clientIp)
-        self.machine = try container.sdkDecodeIfPresent(.machine)
-        self.devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
-        self.multiRepoPermissionsOptOut = try container.sdkDecodeIfPresent(.multiRepoPermissionsOptOut)
-        self.workingDirectory = try container.sdkDecodeIfPresent(.workingDirectory)
-        self.idleTimeoutMinutes = try container.sdkDecodeIfPresent(.idleTimeoutMinutes)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.retentionPeriodMinutes = try container.sdkDecodeIfPresent(.retentionPeriodMinutes)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        location = try container.sdkDecodeIfPresent(.location)
+        geo = try container.sdkDecodeIfPresent(.geo)
+        clientIp = try container.sdkDecodeIfPresent(.clientIp)
+        machine = try container.sdkDecodeIfPresent(.machine)
+        devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
+        multiRepoPermissionsOptOut = try container.sdkDecodeIfPresent(.multiRepoPermissionsOptOut)
+        workingDirectory = try container.sdkDecodeIfPresent(.workingDirectory)
+        idleTimeoutMinutes = try container.sdkDecodeIfPresent(.idleTimeoutMinutes)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        retentionPeriodMinutes = try container.sdkDecodeIfPresent(.retentionPeriodMinutes)
     }
 }
 
@@ -382,11 +379,11 @@ public struct CodespacesListSecretsForAuthenticatedUserResponse: Codable {
     }
 }
 
-extension CodespacesListSecretsForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListSecretsForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -437,16 +434,16 @@ public struct CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequest: Co
     }
 }
 
-extension CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequest {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
-        self.location = try container.sdkDecodeIfPresent(.location)
-        self.geo = try container.sdkDecodeIfPresent(.geo)
-        self.machine = try container.sdkDecodeIfPresent(.machine)
-        self.devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
-        self.workingDirectory = try container.sdkDecodeIfPresent(.workingDirectory)
-        self.idleTimeoutMinutes = try container.sdkDecodeIfPresent(.idleTimeoutMinutes)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        location = try container.sdkDecodeIfPresent(.location)
+        geo = try container.sdkDecodeIfPresent(.geo)
+        machine = try container.sdkDecodeIfPresent(.machine)
+        devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
+        workingDirectory = try container.sdkDecodeIfPresent(.workingDirectory)
+        idleTimeoutMinutes = try container.sdkDecodeIfPresent(.idleTimeoutMinutes)
     }
 }
 
@@ -478,11 +475,11 @@ public struct CodespacesRepoMachinesForAuthenticatedUserResponse: Codable {
     }
 }
 
-extension CodespacesRepoMachinesForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesRepoMachinesForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.machines = try container.sdkDecodeRequired(.machines)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        machines = try container.sdkDecodeRequired(.machines)
     }
 }
 
@@ -501,11 +498,11 @@ public struct CodespacesCodespaceMachinesForAuthenticatedUserResponse: Codable {
     }
 }
 
-extension CodespacesCodespaceMachinesForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesCodespaceMachinesForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.machines = try container.sdkDecodeRequired(.machines)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        machines = try container.sdkDecodeRequired(.machines)
     }
 }
 
@@ -524,11 +521,11 @@ public struct CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults: C
     }
 }
 
-extension CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.location = try container.sdkDecodeRequired(.location)
-        self.devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
+        location = try container.sdkDecodeRequired(.location)
+        devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
     }
 }
 
@@ -554,11 +551,11 @@ public struct CodespacesListDevcontainersInRepositoryForAuthenticatedUserRespons
     }
 }
 
-extension CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.devcontainers = try container.sdkDecodeRequired(.devcontainers)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        devcontainers = try container.sdkDecodeRequired(.devcontainers)
     }
 }
 
@@ -577,11 +574,11 @@ public struct CodespacesListForAuthenticatedUserResponse: Codable {
     }
 }
 
-extension CodespacesListForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.codespaces = try container.sdkDecodeRequired(.codespaces)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        codespaces = try container.sdkDecodeRequired(.codespaces)
     }
 }
 
@@ -600,10 +597,10 @@ public struct CodespacesListInRepositoryForAuthenticatedUserResponse: Codable {
     }
 }
 
-extension CodespacesListInRepositoryForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodespacesListInRepositoryForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.codespaces = try container.sdkDecodeRequired(.codespaces)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        codespaces = try container.sdkDecodeRequired(.codespaces)
     }
 }

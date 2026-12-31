@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
-    public struct ActionsListWorkflowRunsOptions: Codable {
+public extension ActionsMethods {
+    struct ActionsListWorkflowRunsOptions: Codable {
         public var owner: String
         public var repo: String
         public var workflowId: ActionsGetWorkflowWorkflowId
@@ -91,7 +91,7 @@ extension ActionsMethods {
     ///     specify.
     ///   - headSha: Only returns workflow runs that are associated with the specified
     ///     `head_sha`.
-    public static func actionsListWorkflowRuns(
+    static func actionsListWorkflowRuns(
         config: ClientConfig,
         options: ActionsListWorkflowRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -109,7 +109,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", options.repo),
                 "/actions/workflows/",
                 sdkPathParameter("workflow_id", options.workflowId),
-                "/runs"
+                "/runs",
             ].joined(),
             config: config,
             query: [
@@ -123,7 +123,8 @@ extension ActionsMethods {
                 SdkQueryParameter("exclude_pull_requests", value: options.excludePullRequests),
                 SdkQueryParameter("check_suite_id", value: options.checkSuiteId),
                 SdkQueryParameter("head_sha", value: options.headSha),
-            ], decoder: .json, operationId: "actionsListWorkflowRuns", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListWorkflowRuns", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

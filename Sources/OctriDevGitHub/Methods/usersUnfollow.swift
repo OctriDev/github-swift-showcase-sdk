@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersUnfollow(
+    static func usersUnfollow(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil
@@ -37,7 +37,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListGpgKeysForAuthenticatedUser(
+    static func usersListGpgKeysForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -54,7 +54,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListGpgKeysForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -64,7 +65,7 @@ extension UsersMethods {
     /// - Parameters:
     ///   - armoredPublicKey: A GPG key in ASCII-armored format.
     ///   - name: A descriptive name for the new key.
-    public static func usersCreateGpgKeyForAuthenticatedUser(
+    static func usersCreateGpgKeyForAuthenticatedUser(
         config: ClientConfig,
         armoredPublicKey: String,
         name: String? = nil,
@@ -87,7 +88,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -100,7 +101,7 @@ struct UsersCreateGpgKeyForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.armoredPublicKey, forKey: SdkCodingKey("armored_public_key"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(armoredPublicKey, forKey: SdkCodingKey("armored_public_key"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

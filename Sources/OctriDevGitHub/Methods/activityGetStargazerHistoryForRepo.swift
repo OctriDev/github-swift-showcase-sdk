@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Returns repository stars grouped by calendar weeks, most recent first. Pages move backward toward the
     /// repository's creation week, and weeks within a page are ordered newest to oldest, so concatenating pages
     /// produces one continuous series. Weeks without stars contain zero counts. Week and day boundaries are not
@@ -23,7 +23,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch (max 100). For more
     ///     information, see "Using pagination in the REST API."
-    public static func activityGetStargazerHistoryForRepo(
+    static func activityGetStargazerHistoryForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,11 +31,11 @@ extension ActivityMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [StargazerHistory] {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 30)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1, max: 100)
         }
 
@@ -46,7 +46,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/stargazers/history"
+                "/stargazers/history",
             ].joined(),
             config: config,
             query: [
@@ -56,7 +56,8 @@ extension ActivityMethods {
             decoder: .json,
             operationId: "activityGetStargazerHistoryForRepo",
             options: requestOptions,
-            errors: ["422": ValidationError.self])
+            errors: ["422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

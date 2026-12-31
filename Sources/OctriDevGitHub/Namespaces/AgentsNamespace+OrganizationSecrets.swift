@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsNamespace {
-/// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-/// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-/// personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func listRepoOrganizationSecrets(
+public extension AgentsNamespace {
+    /// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
+    /// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
+    /// personal access tokens (classic) need the `repo` scope to use this endpoint.
+    func listRepoOrganizationSecrets(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListRepoOrganizationSecretsResponse {
-        return try await AgentsMethods.agentsListRepoOrganizationSecrets(
+        try await AgentsMethods.agentsListRepoOrganizationSecrets(
             config: config,
             owner: owner,
             repo: repo,

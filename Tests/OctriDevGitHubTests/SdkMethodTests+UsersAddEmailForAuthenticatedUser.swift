@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersAddEmailForAuthenticatedUser")
         let actual = try await client.users.addEmailForAuthenticatedUser(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersAddEmailForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.addEmailForAuthenticatedUser(
-                    body: example.argument("body")
-                )
+            try await client.users.addEmailForAuthenticatedUser(
+                body: example.argument("body")
+            )
         }
     }
 }

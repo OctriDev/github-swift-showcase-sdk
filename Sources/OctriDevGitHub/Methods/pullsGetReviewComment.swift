@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Provides details for a specified review comment. This endpoint supports the following custom media types. For
     /// more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
     /// markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
@@ -23,7 +23,7 @@ extension PullsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
-    public static func pullsGetReviewComment(
+    static func pullsGetReviewComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension PullsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/pulls/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -65,7 +65,7 @@ extension PullsMethods {
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
     ///   - body: The text of the reply to the review comment.
-    public static func pullsUpdateReviewComment(
+    static func pullsUpdateReviewComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -83,7 +83,7 @@ extension PullsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/pulls/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -100,6 +100,6 @@ struct PullsUpdateReviewCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
     }
 }

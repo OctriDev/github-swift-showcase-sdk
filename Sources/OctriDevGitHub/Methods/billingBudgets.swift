@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
     /// Each page returns up to 100 budgets.
     ///
@@ -21,7 +21,7 @@ extension BillingMethods {
     ///     organization. - `user`: Budgets scoped to an individual user.
     ///   - user: Filter consumed amount details for budgets by the specified user
     ///     login.
-    public static func billingGetAllBudgetsOrg(
+    static func billingGetAllBudgetsOrg(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -43,7 +43,8 @@ extension BillingMethods {
             decoder: .json,
             operationId: "billingGetAllBudgetsOrg",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

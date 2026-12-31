@@ -19,10 +19,10 @@ public struct WebhooksPullRequest5LinksCommits: Codable {
     }
 }
 
-extension WebhooksPullRequest5LinksCommits {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksPullRequest5LinksCommits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 

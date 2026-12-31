@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Team members will include the members of child teams. To get a user's membership with a team, the team must be
     /// visible to the authenticated user. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the
     /// route `GET /organizations/{org_id}/team/{team_id}/memberships/{username}`. > [!NOTE] > The response contains the
@@ -19,7 +19,7 @@ extension TeamsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - teamSlug: The slug of the team name.
     ///   - username: The handle for the GitHub user account.
-    public static func teamsGetMembershipForUserInOrg(
+    static func teamsGetMembershipForUserInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -34,7 +34,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
                 "/memberships/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .json,
@@ -65,7 +65,7 @@ extension TeamsMethods {
     ///   - teamSlug: The slug of the team name.
     ///   - username: The handle for the GitHub user account.
     ///   - role: The role that this user should have in the team.
-    public static func teamsAddOrUpdateMembershipForUserInOrg(
+    static func teamsAddOrUpdateMembershipForUserInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -83,7 +83,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
                 "/memberships/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             body: requestBody,
@@ -110,6 +110,6 @@ struct TeamsAddOrUpdateMembershipForUserInOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(role, forKey: SdkCodingKey("role"))
     }
 }

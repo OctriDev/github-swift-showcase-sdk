@@ -7,16 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
-/// Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This endpoint
-/// supports the following custom media types. For more information, see "Media types." -
-/// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-/// This is the default if you do not pass any specific media type. -
-/// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
-/// from the body's markdown. Response will include `body_html`. - **`application/vnd.github-commitcomment.full+json`**:
-/// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listReviews(
+public extension PullsNamespace {
+    /// Lists all reviews for a specified pull request. The list of reviews returns in chronological order. This
+    /// endpoint
+    /// supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
+    /// `body`.
+    /// This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**:
+    /// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    func listReviews(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -24,7 +27,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PullRequestReview] {
-        return try await PullsMethods.pullsListReviews(
+        try await PullsMethods.pullsListReviews(
             config: config,
             owner: owner,
             repo: repo,
@@ -35,21 +38,30 @@ extension PullsNamespace {
         )
     }
 
-/// Creates a review on a specified pull request. This endpoint triggers notifications. Creating content too quickly
-/// using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and
-/// "Best practices for using the REST API." Pull request reviews created in the `PENDING` state are not submitted and
-/// therefore do not include the `submitted_at` property in the response. To create a pending review for a pull request,
-/// leave the `event` parameter blank. For more information about submitting a `PENDING` review, see "Submit a review
-/// for a pull request." > [!NOTE] > To comment on a specific line in a file, you need to first determine the position
-/// of that line in the diff. To see a pull request diff, add the `application/vnd.github.v3.diff` media type to the
-/// `Accept` header of a call to the [Get a pull request](https://docs.github.com/rest/pulls/pulls#get-a-pull-request)
-/// endpoint. The `position` value equals the number of lines down from the first "@@" hunk header in the file you want
-/// to add a comment. The line just below the "@@" line is position 1, the next line is position 2, and so on. The
-/// position in the diff continues to increase through lines of whitespace and additional hunks until the beginning of a
-/// new file. This endpoint supports the following custom media types. For more information, see "Media types." -
-/// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-/// This is the default if you do not pass any…
-    public func createReview(
+    /// Creates a review on a specified pull request. This endpoint triggers notifications. Creating content too quickly
+    /// using this endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API"
+    /// and
+    /// "Best practices for using the REST API." Pull request reviews created in the `PENDING` state are not submitted
+    /// and
+    /// therefore do not include the `submitted_at` property in the response. To create a pending review for a pull
+    /// request,
+    /// leave the `event` parameter blank. For more information about submitting a `PENDING` review, see "Submit a
+    /// review
+    /// for a pull request." > [!NOTE] > To comment on a specific line in a file, you need to first determine the
+    /// position
+    /// of that line in the diff. To see a pull request diff, add the `application/vnd.github.v3.diff` media type to the
+    /// `Accept` header of a call to the [Get a pull
+    /// request](https://docs.github.com/rest/pulls/pulls#get-a-pull-request)
+    /// endpoint. The `position` value equals the number of lines down from the first "@@" hunk header in the file you
+    /// want
+    /// to add a comment. The line just below the "@@" line is position 1, the next line is position 2, and so on. The
+    /// position in the diff continues to increase through lines of whitespace and additional hunks until the beginning
+    /// of a
+    /// new file. This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
+    /// `body`.
+    /// This is the default if you do not pass any…
+    func createReview(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -59,7 +71,7 @@ extension PullsNamespace {
         comments: [PullsCreateReviewRequestBodyCommentsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReview {
-        return try await PullsMethods.pullsCreateReview(
+        try await PullsMethods.pullsCreateReview(
             config: config,
             owner: owner,
             repo: repo,
@@ -72,21 +84,22 @@ extension PullsNamespace {
         )
     }
 
-/// Retrieves a pull request review by its ID. This endpoint supports the following custom media types. For more
-/// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
-/// body. Response will include `body`. This is the default if you do not pass any specific media type. -
-/// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
-/// from the body's markdown. Response will include `body_html`. - **`application/vnd.github-commitcomment.full+json`**:
-/// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func getReview(
+    /// Retrieves a pull request review by its ID. This endpoint supports the following custom media types. For more
+    /// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
+    /// body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**:
+    /// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    func getReview(
         owner: String,
         repo: String,
         pullNumber: Int,
         reviewId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReview {
-        return try await PullsMethods.pullsGetReview(
+        try await PullsMethods.pullsGetReview(
             config: config,
             owner: owner,
             repo: repo,
@@ -96,14 +109,16 @@ extension PullsNamespace {
         )
     }
 
-/// Updates the contents of a specified review summary comment. This endpoint supports the following custom media types.
-/// For more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
-/// markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
-/// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
-/// from the body's markdown. Response will include `body_html`. - **`application/vnd.github-commitcomment.full+json`**:
-/// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func updateReview(
+    /// Updates the contents of a specified review summary comment. This endpoint supports the following custom media
+    /// types.
+    /// For more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
+    /// markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**:
+    /// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    func updateReview(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -111,7 +126,7 @@ extension PullsNamespace {
         body: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReview {
-        return try await PullsMethods.pullsUpdateReview(
+        try await PullsMethods.pullsUpdateReview(
             config: config,
             owner: owner,
             repo: repo,
@@ -122,22 +137,24 @@ extension PullsNamespace {
         )
     }
 
-/// Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted. This endpoint
-/// supports the following custom media types. For more information, see "Media types." -
-/// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`.
-/// This is the default if you do not pass any specific media type. -
-/// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
-/// from the body's markdown. Response will include `body_html`. - **`application/vnd.github-commitcomment.full+json`**:
-/// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func deletePendingReview(
+    /// Deletes a pull request review that has not been submitted. Submitted reviews cannot be deleted. This endpoint
+    /// supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
+    /// `body`.
+    /// This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**:
+    /// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    func deletePendingReview(
         owner: String,
         repo: String,
         pullNumber: Int,
         reviewId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReview {
-        return try await PullsMethods.pullsDeletePendingReview(
+        try await PullsMethods.pullsDeletePendingReview(
             config: config,
             owner: owner,
             repo: repo,
@@ -147,14 +164,16 @@ extension PullsNamespace {
         )
     }
 
-/// Lists comments for a specific pull request review. This endpoint supports the following custom media types. For more
-/// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
-/// body. Response will include `body`. This is the default if you do not pass any specific media type. -
-/// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
-/// from the body's markdown. Response will include `body_html`. - **`application/vnd.github-commitcomment.full+json`**:
-/// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listCommentsForReview(
+    /// Lists comments for a specific pull request review. This endpoint supports the following custom media types. For
+    /// more
+    /// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
+    /// body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**:
+    /// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    func listCommentsForReview(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -163,7 +182,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ReviewComment] {
-        return try await PullsMethods.pullsListCommentsForReview(
+        try await PullsMethods.pullsListCommentsForReview(
             config: config,
             owner: owner,
             repo: repo,
@@ -175,9 +194,10 @@ extension PullsNamespace {
         )
     }
 
-/// Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
-/// `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator or be
-/// included in the people or teams allowed to dismiss reviews; a successful response returns the dismissed review.
+    /// Submits a dismissal for a specified review on a pull request in a repository. Provide the required `message`;
+    /// `event` can only be `DISMISS` and is optional. For protected branches, you must be a repository administrator or
+    /// be
+    /// included in the people or teams allowed to dismiss reviews; a successful response returns the dismissed review.
     ///
     /// Dismisses a specified review on a pull request. > [!NOTE] > To dismiss a pull request review on a [protected
     /// branch](https://docs.github.com/rest/branches/branch-protection), you must be a repository administrator or be
@@ -190,7 +210,7 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func dismissReview(
+    func dismissReview(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -199,7 +219,7 @@ extension PullsNamespace {
         event: PullsDismissReviewRequestBodyEvent? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReview {
-        return try await PullsMethods.pullsDismissReview(
+        try await PullsMethods.pullsDismissReview(
             config: config,
             owner: owner,
             repo: repo,
@@ -211,15 +231,17 @@ extension PullsNamespace {
         )
     }
 
-/// Submits a pending review for a pull request. For more information about creating a pending review for a pull
-/// request, see "Create a review for a pull request." This endpoint supports the following custom media types. For more
-/// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
-/// body. Response will include `body`. This is the default if you do not pass any specific media type. -
-/// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
-/// from the body's markdown. Response will include `body_html`. - **`application/vnd.github-commitcomment.full+json`**:
-/// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func submitReview(
+    /// Submits a pending review for a pull request. For more information about creating a pending review for a pull
+    /// request, see "Create a review for a pull request." This endpoint supports the following custom media types. For
+    /// more
+    /// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
+    /// body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**:
+    /// Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    func submitReview(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -228,7 +250,7 @@ extension PullsNamespace {
         body: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReview {
-        return try await PullsMethods.pullsSubmitReview(
+        try await PullsMethods.pullsSubmitReview(
             config: config,
             owner: owner,
             repo: repo,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Lists the people that have starred the repository. This endpoint supports the following custom media types. For
     /// more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when the
     /// star was created.
@@ -21,7 +21,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListStargazersForRepo(
+    static func activityListStargazersForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,8 @@ extension ActivityMethods {
             decoder: .json,
             operationId: "activityListStargazersForRepo",
             options: requestOptions,
-            errors: ["422": ValidationError.self])
+            errors: ["422": ValidationError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -52,7 +53,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityGetStargazerCountForRepo(
+    static func activityGetStargazerCountForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -65,7 +66,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/stargazers/count"
+                "/stargazers/count",
             ].joined(),
             config: config,
             decoder: .json,

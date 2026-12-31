@@ -25,7 +25,6 @@ public indirect enum EventPayload {
 }
 
 extension EventPayload: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -50,8 +49,12 @@ extension EventPayload: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromCreateEvent(to: encoder) { return }
-        if try encodeBranchesFromPullRequestReviewEvent(to: encoder) { return }
+        if try encodeBranchesFromCreateEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromPullRequestReviewEvent(to: encoder) {
+            return
+        }
     }
 }
 
@@ -117,17 +120,39 @@ extension EventPayload {
 
 extension EventPayload {
     static func decodeBranchesFromCreateEvent(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(CreateEvent.self) { return .createEvent(value) }
-        if let value = try? container.decode(DeleteEvent.self) { return .deleteEvent(value) }
-        if let value = try? container.decode(DiscussionEvent.self) { return .discussionEvent(value) }
-        if let value = try? container.decode(IssuesEvent.self) { return .issuesEvent(value) }
-        if let value = try? container.decode(IssueCommentEvent.self) { return .issueCommentEvent(value) }
-        if let value = try? container.decode(ForkEvent.self) { return .forkEvent(value) }
-        if let value = try? container.decode(GollumEvent.self) { return .gollumEvent(value) }
-        if let value = try? container.decode(MemberEvent.self) { return .memberEvent(value) }
-        if let value = try? container.decode(PublicEvent.self) { return .publicEvent(value) }
-        if let value = try? container.decode(PushEvent.self) { return .pushEvent(value) }
-        if let value = try? container.decode(PullRequestEvent.self) { return .pullRequestEvent(value) }
+        if let value = try? container.decode(CreateEvent.self) {
+            return .createEvent(value)
+        }
+        if let value = try? container.decode(DeleteEvent.self) {
+            return .deleteEvent(value)
+        }
+        if let value = try? container.decode(DiscussionEvent.self) {
+            return .discussionEvent(value)
+        }
+        if let value = try? container.decode(IssuesEvent.self) {
+            return .issuesEvent(value)
+        }
+        if let value = try? container.decode(IssueCommentEvent.self) {
+            return .issueCommentEvent(value)
+        }
+        if let value = try? container.decode(ForkEvent.self) {
+            return .forkEvent(value)
+        }
+        if let value = try? container.decode(GollumEvent.self) {
+            return .gollumEvent(value)
+        }
+        if let value = try? container.decode(MemberEvent.self) {
+            return .memberEvent(value)
+        }
+        if let value = try? container.decode(PublicEvent.self) {
+            return .publicEvent(value)
+        }
+        if let value = try? container.decode(PushEvent.self) {
+            return .pushEvent(value)
+        }
+        if let value = try? container.decode(PullRequestEvent.self) {
+            return .pullRequestEvent(value)
+        }
         if let value = try? container.decode(PullRequestReviewCommentEvent.self) {
             return .pullRequestReviewCommentEvent(value)
         }
@@ -137,10 +162,18 @@ extension EventPayload {
 
 extension EventPayload {
     static func decodeBranchesFromPullRequestReviewEvent(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(PullRequestReviewEvent.self) { return .pullRequestReviewEvent(value) }
-        if let value = try? container.decode(CommitCommentEvent.self) { return .commitCommentEvent(value) }
-        if let value = try? container.decode(ReleaseEvent.self) { return .releaseEvent(value) }
-        if let value = try? container.decode(WatchEvent.self) { return .watchEvent(value) }
+        if let value = try? container.decode(PullRequestReviewEvent.self) {
+            return .pullRequestReviewEvent(value)
+        }
+        if let value = try? container.decode(CommitCommentEvent.self) {
+            return .commitCommentEvent(value)
+        }
+        if let value = try? container.decode(ReleaseEvent.self) {
+            return .releaseEvent(value)
+        }
+        if let value = try? container.decode(WatchEvent.self) {
+            return .watchEvent(value)
+        }
         return nil
     }
 }
@@ -199,11 +232,11 @@ public struct CommitCommentEvent: Codable {
     }
 }
 
-extension CommitCommentEvent {
-    public init(from decoder: Decoder) throws {
+public extension CommitCommentEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.comment = try container.sdkDecodeRequired(.comment)
+        action = try container.sdkDecodeRequired(.action)
+        comment = try container.sdkDecodeRequired(.comment)
     }
 }
 
@@ -229,12 +262,12 @@ public struct PullRequestReviewCommentEvent: Codable {
     }
 }
 
-extension PullRequestReviewCommentEvent {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewCommentEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
-        self.comment = try container.sdkDecodeRequired(.comment)
+        action = try container.sdkDecodeRequired(.action)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        comment = try container.sdkDecodeRequired(.comment)
     }
 }
 
@@ -268,14 +301,14 @@ public struct PushEvent: Codable {
     }
 }
 
-extension PushEvent {
-    public init(from decoder: Decoder) throws {
+public extension PushEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.pushId = try container.sdkDecodeRequired(.pushId)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.head = try container.sdkDecodeRequired(.head)
-        self.before = try container.sdkDecodeRequired(.before)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        pushId = try container.sdkDecodeRequired(.pushId)
+        ref = try container.sdkDecodeRequired(.ref)
+        head = try container.sdkDecodeRequired(.head)
+        before = try container.sdkDecodeRequired(.before)
     }
 }
 
@@ -325,16 +358,16 @@ public struct PullRequestEvent: Codable {
     }
 }
 
-extension PullRequestEvent {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
-        self.assignee = try container.sdkDecodeIfPresent(.assignee)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
+        action = try container.sdkDecodeRequired(.action)
+        number = try container.sdkDecodeRequired(.number)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        assignee = try container.sdkDecodeIfPresent(.assignee)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        label = try container.sdkDecodeIfPresent(.label)
+        labels = try container.sdkDecodeIfPresent(.labels)
     }
 }
 
@@ -379,15 +412,15 @@ public struct IssuesEvent: Codable {
     }
 }
 
-extension IssuesEvent {
-    public init(from decoder: Decoder) throws {
+public extension IssuesEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.issue = try container.sdkDecodeRequired(.issue)
-        self.assignee = try container.sdkDecodeIfPresent(.assignee)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
+        action = try container.sdkDecodeRequired(.action)
+        issue = try container.sdkDecodeRequired(.issue)
+        assignee = try container.sdkDecodeIfPresent(.assignee)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        label = try container.sdkDecodeIfPresent(.label)
+        labels = try container.sdkDecodeIfPresent(.labels)
     }
 }
 
@@ -513,59 +546,59 @@ public struct DiscussionUser: Codable {
     }
 }
 
-extension DiscussionUser {
-    public init(from decoder: Decoder) throws {
+public extension DiscussionUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension DiscussionUser {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }

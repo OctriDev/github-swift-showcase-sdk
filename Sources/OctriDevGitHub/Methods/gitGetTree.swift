@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// Returns a single tree using the SHA1 value or ref name for that tree. If `truncated` is `true` in the response
     /// then the number of items in the `tree` array exceeded our maximum limit. If you need to fetch more items, use
     /// the non-recursive method of fetching trees, and fetch one sub-tree at a time. > [!NOTE] > The limit for the
@@ -24,7 +24,7 @@ extension GitMethods {
     ///     setting `recursive` to any of the following will enable returning objects or
     ///     subtrees: `0`, `1`, `"true"`, and `"false"`. Omit this parameter to prevent
     ///     recursively returning objects or subtrees.
-    public static func gitGetTree(
+    static func gitGetTree(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension GitMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/git/trees/",
-                sdkPathParameter("tree_sha", treeSha)
+                sdkPathParameter("tree_sha", treeSha),
             ].joined(),
             config: config,
             query: [
@@ -49,7 +49,8 @@ extension GitMethods {
             decoder: .json,
             operationId: "gitGetTree",
             options: requestOptions,
-            errors: ["404": BasicError.self, "409": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "409": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

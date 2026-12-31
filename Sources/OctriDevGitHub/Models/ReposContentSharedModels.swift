@@ -20,7 +20,7 @@ public struct ContentFileLinks: Codable {
         case `self`
     }
 
-    public init(git: String?, html: String?, `self` selfValue: String) throws {
+    public init(git: String?, html: String?, self selfValue: String) throws {
         self.git = git
         self.html = html
         self.`self` = selfValue
@@ -30,23 +30,23 @@ public struct ContentFileLinks: Codable {
         if let value = self.html {
             try sdkValidateUri("html", value)
         }
-            try sdkValidateUri("self", self.`self`)
+        try sdkValidateUri("self", self.`self`)
     }
 }
 
-extension ContentFileLinks {
-    public init(from decoder: Decoder) throws {
+public extension ContentFileLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.html = try container.sdkDecodeIfPresent(.html)
+        git = try container.sdkDecodeIfPresent(.git)
+        html = try container.sdkDecodeIfPresent(.html)
         self.`self` = try container.sdkDecodeRequired(.`self`)
-        if let value = self.git {
+        if let value = git {
             try sdkValidateUri("git", value)
         }
-        if let value = self.html {
+        if let value = html {
             try sdkValidateUri("html", value)
         }
-            try sdkValidateUri("self", self.`self`)
+        try sdkValidateUri("self", self.`self`)
     }
 }
 
@@ -131,8 +131,8 @@ public struct ContentFile: Codable, SdkResource {
         self.links = links
         self.target = target
         self.submoduleGitUrl = submoduleGitUrl
-            try sdkValidateRawEnum("type", self.type, ContentFileType.allCases.map(\.rawValue))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateRawEnum("type", self.type, ContentFileType.allCases.map(\.rawValue))
+        try sdkValidateUri("url", self.url)
         if let value = self.gitUrl {
             try sdkValidateUri("git_url", value)
         }
@@ -145,32 +145,32 @@ public struct ContentFile: Codable, SdkResource {
     }
 }
 
-extension ContentFile {
-    public init(from decoder: Decoder) throws {
+public extension ContentFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.gitUrl = try container.sdkDecodeIfPresent(.gitUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.submoduleGitUrl = try container.sdkDecodeIfPresent(.submoduleGitUrl)
-            try sdkValidateRawEnum("type", self.type, ContentFileType.allCases.map(\.rawValue))
-            try sdkValidateUri("url", self.url)
-        if let value = self.gitUrl {
+        type = try container.sdkDecodeRequired(.type)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        size = try container.sdkDecodeRequired(.size)
+        name = try container.sdkDecodeRequired(.name)
+        path = try container.sdkDecodeRequired(.path)
+        content = try container.sdkDecodeRequired(.content)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        gitUrl = try container.sdkDecodeIfPresent(.gitUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        links = try container.sdkDecodeRequired(.links)
+        target = try container.sdkDecodeIfPresent(.target)
+        submoduleGitUrl = try container.sdkDecodeIfPresent(.submoduleGitUrl)
+        try sdkValidateRawEnum("type", type, ContentFileType.allCases.map(\.rawValue))
+        try sdkValidateUri("url", url)
+        if let value = gitUrl {
             try sdkValidateUri("git_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.downloadUrl {
+        if let value = downloadUrl {
             try sdkValidateUri("download_url", value)
         }
     }

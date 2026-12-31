@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testReposRemoveStatusCheckProtection() async throws {
         let client = try mockClient()
         _ = try await client.repos.removeStatusCheckProtection(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "branch"
+        )
     }
 }

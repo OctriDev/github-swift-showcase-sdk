@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesNamespace {
-/// Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
-/// this endpoint.
-    public func startForAuthenticatedUser(
+public extension CodespacesNamespace {
+    /// Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
+    /// use
+    /// this endpoint.
+    func startForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Codespace {
-        return try await CodespacesMethods.codespacesStartForAuthenticatedUser(
+        try await CodespacesMethods.codespacesStartForAuthenticatedUser(
             config: config,
             codespaceName: codespaceName,
             requestOptions: requestOptions

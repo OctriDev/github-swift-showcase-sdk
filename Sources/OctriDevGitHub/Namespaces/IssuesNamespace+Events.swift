@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
-/// Lists issue events for a repository, including event details and associated issue information. Use `page` and
-/// `per_page` to paginate the results.
+public extension IssuesNamespace {
+    /// Lists issue events for a repository, including event details and associated issue information. Use `page` and
+    /// `per_page` to paginate the results.
     ///
     /// Lists events for a repository.
-    public func listEventsForRepo(
+    func listEventsForRepo(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueEvent] {
-        return try await IssuesMethods.issuesListEventsForRepo(
+        try await IssuesMethods.issuesListEventsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -29,17 +29,17 @@ extension IssuesNamespace {
         )
     }
 
-/// Retrieves a single issue event from a repository by its event identifier. Use `event_id` to select the event and
-/// `owner` and `repo` to identify the repository.
+    /// Retrieves a single issue event from a repository by its event identifier. Use `event_id` to select the event and
+    /// `owner` and `repo` to identify the repository.
     ///
     /// Gets a single event by the event id.
-    public func getEvent(
+    func getEvent(
         owner: String,
         repo: String,
         eventId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> IssueEvent {
-        return try await IssuesMethods.issuesGetEvent(
+        try await IssuesMethods.issuesGetEvent(
             config: config,
             owner: owner,
             repo: repo,
@@ -48,11 +48,12 @@ extension IssuesNamespace {
         )
     }
 
-/// Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
-/// and paginate the results with `page` and `per_page`.
+    /// Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
+    /// issue,
+    /// and paginate the results with `page` and `per_page`.
     ///
     /// Lists all events for an issue.
-    public func listEvents(
+    func listEvents(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -60,7 +61,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueEventForIssue] {
-        return try await IssuesMethods.issuesListEvents(
+        try await IssuesMethods.issuesListEvents(
             config: config,
             owner: owner,
             repo: repo,

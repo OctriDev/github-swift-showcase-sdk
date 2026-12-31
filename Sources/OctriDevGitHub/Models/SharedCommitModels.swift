@@ -11,14 +11,11 @@ public indirect enum CommitAuthor {
 }
 
 extension CommitAuthor: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension CommitAuthor {
 
 extension CommitAuthor {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SimpleUser.self) { return .simpleUser(value) }
-        if let value = try? container.decode(EmptyObject.self) { return .emptyObject(value) }
+        if let value = try? container.decode(SimpleUser.self) {
+            return .simpleUser(value)
+        }
+        if let value = try? container.decode(EmptyObject.self) {
+            return .emptyObject(value)
+        }
         return nil
     }
 }
@@ -62,14 +63,11 @@ public indirect enum CommitCommitter {
 }
 
 extension CommitCommitter: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -101,8 +99,12 @@ extension CommitCommitter {
 
 extension CommitCommitter {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SimpleUser.self) { return .simpleUser(value) }
-        if let value = try? container.decode(EmptyObject.self) { return .emptyObject(value) }
+        if let value = try? container.decode(SimpleUser.self) {
+            return .simpleUser(value)
+        }
+        if let value = try? container.decode(EmptyObject.self) {
+            return .emptyObject(value)
+        }
         return nil
     }
 }
@@ -130,21 +132,21 @@ public struct CommitParentsItem: Codable {
         self.sha = sha
         self.url = url
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension CommitParentsItem {
-    public init(from decoder: Decoder) throws {
+public extension CommitParentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("url", self.url)
-        if let value = self.htmlUrl {
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("url", url)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -172,12 +174,12 @@ public struct CommitStats: Codable {
     }
 }
 
-extension CommitStats {
-    public init(from decoder: Decoder) throws {
+public extension CommitStats {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.additions = try container.sdkDecodeIfPresent(.additions)
-        self.deletions = try container.sdkDecodeIfPresent(.deletions)
-        self.total = try container.sdkDecodeIfPresent(.total)
+        additions = try container.sdkDecodeIfPresent(.additions)
+        deletions = try container.sdkDecodeIfPresent(.deletions)
+        total = try container.sdkDecodeIfPresent(.total)
     }
 }
 
@@ -227,21 +229,21 @@ public struct CommitCommit: Codable {
         self.commentCount = commentCount
         self.tree = tree
         self.verification = verification
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension CommitCommit {
-    public init(from decoder: Decoder) throws {
+public extension CommitCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.committer = try container.sdkDecodeIfPresent(.committer)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.commentCount = try container.sdkDecodeRequired(.commentCount)
-        self.tree = try container.sdkDecodeRequired(.tree)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        author = try container.sdkDecodeIfPresent(.author)
+        committer = try container.sdkDecodeIfPresent(.committer)
+        message = try container.sdkDecodeRequired(.message)
+        commentCount = try container.sdkDecodeRequired(.commentCount)
+        tree = try container.sdkDecodeRequired(.tree)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -316,29 +318,29 @@ public struct Commit: Codable, SdkResource {
         self.parents = parents
         self.stats = stats
         self.files = files
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("comments_url", self.commentsUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("comments_url", self.commentsUrl)
     }
 }
 
-extension Commit {
-    public init(from decoder: Decoder) throws {
+public extension Commit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
-        self.commit = try container.sdkDecodeRequired(.commit)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.committer = try container.sdkDecodeIfPresent(.committer)
-        self.parents = try container.sdkDecodeRequired(.parents)
-        self.stats = try container.sdkDecodeIfPresent(.stats)
-        self.files = try container.sdkDecodeIfPresent(.files)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("comments_url", self.commentsUrl)
+        url = try container.sdkDecodeRequired(.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
+        commit = try container.sdkDecodeRequired(.commit)
+        author = try container.sdkDecodeIfPresent(.author)
+        committer = try container.sdkDecodeIfPresent(.committer)
+        parents = try container.sdkDecodeRequired(.parents)
+        stats = try container.sdkDecodeIfPresent(.stats)
+        files = try container.sdkDecodeIfPresent(.files)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("comments_url", commentsUrl)
     }
 }
 
@@ -359,16 +361,16 @@ public struct CommitCommitTree: Codable {
     public init(sha: String, url: String) throws {
         self.sha = sha
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension CommitCommitTree {
-    public init(from decoder: Decoder) throws {
+public extension CommitCommitTree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -452,33 +454,33 @@ public struct CommitComment: Codable, SdkResource {
         self.updatedAt = updatedAt
         self.authorAssociation = authorAssociation
         self.reactions = reactions
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension CommitComment {
-    public init(from decoder: Decoder) throws {
+public extension CommitComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.position = try container.sdkDecodeIfPresent(.position)
-        self.line = try container.sdkDecodeIfPresent(.line)
-        self.commitId = try container.sdkDecodeRequired(.commitId)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        url = try container.sdkDecodeRequired(.url)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        body = try container.sdkDecodeRequired(.body)
+        path = try container.sdkDecodeIfPresent(.path)
+        position = try container.sdkDecodeIfPresent(.position)
+        line = try container.sdkDecodeIfPresent(.line)
+        commitId = try container.sdkDecodeRequired(.commitId)
+        user = try container.sdkDecodeIfPresent(.user)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }

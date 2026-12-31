@@ -7,17 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityNamespace {
-/// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can be
-/// anywhere from 30s to 6h.
-    public func listRepoEvents(
+public extension ActivityNamespace {
+    /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
+    /// be
+    /// anywhere from 30s to 6h.
+    func listRepoEvents(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        return try await ActivityMethods.activityListRepoEvents(
+        try await ActivityMethods.activityListRepoEvents(
             config: config,
             owner: owner,
             repo: repo,
@@ -27,29 +28,32 @@ extension ActivityNamespace {
         )
     }
 
-/// Lists all notifications for the current user in the specified repository.
-    public func listRepoNotificationsForAuthenticatedUser(
+    /// Lists all notifications for the current user in the specified repository.
+    func listRepoNotificationsForAuthenticatedUser(
         options: ActivityMethods.ActivityListRepoNotificationsForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ThreadModel] {
-        return try await ActivityMethods.activityListRepoNotificationsForAuthenticatedUser(
+        try await ActivityMethods.activityListRepoNotificationsForAuthenticatedUser(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Marks all notifications in a repository as "read" for the current user. If the number of notifications is too large
-/// to complete in one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous process to
-/// mark notifications as "read." To check whether any "unread" notifications remain, you can use the List repository
-/// notifications for the authenticated user endpoint and pass the query parameter `all=false`.
-    public func markRepoNotificationsAsRead(
+    /// Marks all notifications in a repository as "read" for the current user. If the number of notifications is too
+    /// large
+    /// to complete in one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous process
+    /// to
+    /// mark notifications as "read." To check whether any "unread" notifications remain, you can use the List
+    /// repository
+    /// notifications for the authenticated user endpoint and pass the query parameter `all=false`.
+    func markRepoNotificationsAsRead(
         owner: String,
         repo: String,
         lastReadAt: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityMarkRepoNotificationsAsReadResponse {
-        return try await ActivityMethods.activityMarkRepoNotificationsAsRead(
+        try await ActivityMethods.activityMarkRepoNotificationsAsRead(
             config: config,
             owner: owner,
             repo: repo,
@@ -58,17 +62,19 @@ extension ActivityNamespace {
         )
     }
 
-/// Lists the people that have starred the repository. This endpoint supports the following custom media types. For more
-/// information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when the star was
-/// created.
-    public func listStargazersForRepo(
+    /// Lists the people that have starred the repository. This endpoint supports the following custom media types. For
+    /// more
+    /// information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when the star
+    /// was
+    /// created.
+    func listStargazersForRepo(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityListStargazersForRepoResponse {
-        return try await ActivityMethods.activityListStargazersForRepo(
+        try await ActivityMethods.activityListStargazersForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -78,14 +84,15 @@ extension ActivityNamespace {
         )
     }
 
-/// Gets the current number of users who have starred the repository. Users who previously starred the repository but
-/// later removed their star are not included.
-    public func getStargazerCountForRepo(
+    /// Gets the current number of users who have starred the repository. Users who previously starred the repository
+    /// but
+    /// later removed their star are not included.
+    func getStargazerCountForRepo(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityGetStargazerCountForRepoResponse {
-        return try await ActivityMethods.activityGetStargazerCountForRepo(
+        try await ActivityMethods.activityGetStargazerCountForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -93,18 +100,21 @@ extension ActivityNamespace {
         )
     }
 
-/// Returns repository stars grouped by calendar weeks, most recent first. Pages move backward toward the repository's
-/// creation week, and weeks within a page are ordered newest to oldest, so concatenating pages produces one continuous
-/// series. Weeks without stars contain zero counts. Week and day boundaries are not guaranteed to align with UTC. The
-/// `days` array contains the number of stars created on each day of the week, starting on Sunday.
-    public func getStargazerHistoryForRepo(
+    /// Returns repository stars grouped by calendar weeks, most recent first. Pages move backward toward the
+    /// repository's
+    /// creation week, and weeks within a page are ordered newest to oldest, so concatenating pages produces one
+    /// continuous
+    /// series. Weeks without stars contain zero counts. Week and day boundaries are not guaranteed to align with UTC.
+    /// The
+    /// `days` array contains the number of stars created on each day of the week, starting on Sunday.
+    func getStargazerHistoryForRepo(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [StargazerHistory] {
-        return try await ActivityMethods.activityGetStargazerHistoryForRepo(
+        try await ActivityMethods.activityGetStargazerHistoryForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -114,15 +124,15 @@ extension ActivityNamespace {
         )
     }
 
-/// Lists the people watching the specified repository.
-    public func listWatchersForRepo(
+    /// Lists the people watching the specified repository.
+    func listWatchersForRepo(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await ActivityMethods.activityListWatchersForRepo(
+        try await ActivityMethods.activityListWatchersForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -132,13 +142,13 @@ extension ActivityNamespace {
         )
     }
 
-/// Gets information about whether the authenticated user is subscribed to the repository.
-    public func getRepoSubscription(
+    /// Gets information about whether the authenticated user is subscribed to the repository.
+    func getRepoSubscription(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositorySubscription {
-        return try await ActivityMethods.activityGetRepoSubscription(
+        try await ActivityMethods.activityGetRepoSubscription(
             config: config,
             owner: owner,
             repo: repo,
@@ -147,18 +157,19 @@ extension ActivityNamespace {
     }
 }
 
-extension ActivityNamespace {
-/// If you would like to watch a repository, set `subscribed` to `true`. If you would like to ignore notifications made
-/// within a repository, set `ignored` to `true`. If you would like to stop watching a repository, delete the
-/// repository's subscription completely.
-    public func setRepoSubscription(
+public extension ActivityNamespace {
+    /// If you would like to watch a repository, set `subscribed` to `true`. If you would like to ignore notifications
+    /// made
+    /// within a repository, set `ignored` to `true`. If you would like to stop watching a repository, delete the
+    /// repository's subscription completely.
+    func setRepoSubscription(
         owner: String,
         repo: String,
         subscribed: Bool? = nil,
         ignored: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositorySubscription {
-        return try await ActivityMethods.activitySetRepoSubscription(
+        try await ActivityMethods.activitySetRepoSubscription(
             config: config,
             owner: owner,
             repo: repo,
@@ -168,15 +179,15 @@ extension ActivityNamespace {
         )
     }
 
-/// This endpoint should only be used to stop watching a repository. To control whether or not you wish to receive
-/// notifications from a repository, set the repository's subscription manually.
+    /// This endpoint should only be used to stop watching a repository. To control whether or not you wish to receive
+    /// notifications from a repository, set the repository's subscription manually.
     @discardableResult
-    public func deleteRepoSubscription(
+    func deleteRepoSubscription(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActivityMethods.activityDeleteRepoSubscription(
+        try await ActivityMethods.activityDeleteRepoSubscription(
             config: config,
             owner: owner,
             repo: repo,

@@ -11,7 +11,6 @@ public indirect enum WebhookPullRequestReviewDismissedPullRequestHeadRepoCreated
 }
 
 extension WebhookPullRequestReviewDismissedPullRequestHeadRepoCreatedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -61,10 +60,10 @@ public struct WebhookPullRequestReviewDismissedPullRequestLinksReviewComments: C
     }
 }
 
-extension WebhookPullRequestReviewDismissedPullRequestLinksReviewComments {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewDismissedPullRequestLinksReviewComments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -332,7 +331,7 @@ public struct WebhookPullRequestReviewDismissedPullRequestBaseRepo: Codable {
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestReviewDismissedPullRequestBaseRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestReviewDismissedPullRequestBaseRepoPushedAt?,
         releasesUrl: String,
@@ -408,7 +407,7 @@ public struct WebhookPullRequestReviewDismissedPullRequestBaseRepo: Codable {
         self.openIssues = openIssues
         self.openIssuesCount = openIssuesCount
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.pushedAt = pushedAt
         self.releasesUrl = releasesUrl

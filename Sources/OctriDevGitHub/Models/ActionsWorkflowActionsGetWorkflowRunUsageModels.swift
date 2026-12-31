@@ -23,11 +23,11 @@ public struct WorkflowRunUsageBillableWINDOWSJobRunsItem: Codable {
     }
 }
 
-extension WorkflowRunUsageBillableWINDOWSJobRunsItem {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRunUsageBillableWINDOWSJobRunsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobId = try container.sdkDecodeRequired(.jobId)
-        self.durationMs = try container.sdkDecodeRequired(.durationMs)
+        jobId = try container.sdkDecodeRequired(.jobId)
+        durationMs = try container.sdkDecodeRequired(.durationMs)
     }
 }
 
@@ -53,12 +53,12 @@ public struct WorkflowRunUsageBillableWINDOWS: Codable {
     }
 }
 
-extension WorkflowRunUsageBillableWINDOWS {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRunUsageBillableWINDOWS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalMs = try container.sdkDecodeRequired(.totalMs)
-        self.jobs = try container.sdkDecodeRequired(.jobs)
-        self.jobRuns = try container.sdkDecodeIfPresent(.jobRuns)
+        totalMs = try container.sdkDecodeRequired(.totalMs)
+        jobs = try container.sdkDecodeRequired(.jobs)
+        jobRuns = try container.sdkDecodeIfPresent(.jobRuns)
     }
 }
 
@@ -84,12 +84,12 @@ public struct WorkflowRunUsageBillableUBUNTU: Codable {
     }
 }
 
-extension WorkflowRunUsageBillableUBUNTU {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRunUsageBillableUBUNTU {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalMs = try container.sdkDecodeRequired(.totalMs)
-        self.jobs = try container.sdkDecodeRequired(.jobs)
-        self.jobRuns = try container.sdkDecodeIfPresent(.jobRuns)
+        totalMs = try container.sdkDecodeRequired(.totalMs)
+        jobs = try container.sdkDecodeRequired(.jobs)
+        jobRuns = try container.sdkDecodeIfPresent(.jobRuns)
     }
 }
 
@@ -115,12 +115,12 @@ public struct WorkflowRunUsageBillableMACOS: Codable {
     }
 }
 
-extension WorkflowRunUsageBillableMACOS {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRunUsageBillableMACOS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalMs = try container.sdkDecodeRequired(.totalMs)
-        self.jobs = try container.sdkDecodeRequired(.jobs)
-        self.jobRuns = try container.sdkDecodeIfPresent(.jobRuns)
+        totalMs = try container.sdkDecodeRequired(.totalMs)
+        jobs = try container.sdkDecodeRequired(.jobs)
+        jobRuns = try container.sdkDecodeIfPresent(.jobRuns)
     }
 }
 
@@ -142,11 +142,11 @@ public struct WorkflowRunUsageBillableUBUNTUJobRunsItem: Codable {
     }
 }
 
-extension WorkflowRunUsageBillableUBUNTUJobRunsItem {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRunUsageBillableUBUNTUJobRunsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobId = try container.sdkDecodeRequired(.jobId)
-        self.durationMs = try container.sdkDecodeRequired(.durationMs)
+        jobId = try container.sdkDecodeRequired(.jobId)
+        durationMs = try container.sdkDecodeRequired(.durationMs)
     }
 }
 
@@ -168,11 +168,11 @@ public struct WorkflowRunUsageBillableMACOSJobRunsItem: Codable {
     }
 }
 
-extension WorkflowRunUsageBillableMACOSJobRunsItem {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRunUsageBillableMACOSJobRunsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobId = try container.sdkDecodeRequired(.jobId)
-        self.durationMs = try container.sdkDecodeRequired(.durationMs)
+        jobId = try container.sdkDecodeRequired(.jobId)
+        durationMs = try container.sdkDecodeRequired(.durationMs)
     }
 }
 
@@ -202,12 +202,12 @@ public struct WorkflowRunUsageBillable: Codable {
     }
 }
 
-extension WorkflowRunUsageBillable {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRunUsageBillable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ubuntu = try container.sdkDecodeIfPresent(.ubuntu)
-        self.macos = try container.sdkDecodeIfPresent(.macos)
-        self.windows = try container.sdkDecodeIfPresent(.windows)
+        ubuntu = try container.sdkDecodeIfPresent(.ubuntu)
+        macos = try container.sdkDecodeIfPresent(.macos)
+        windows = try container.sdkDecodeIfPresent(.windows)
     }
 }
 
@@ -230,10 +230,10 @@ public struct WorkflowRunUsage: Codable, SdkResource {
     }
 }
 
-extension WorkflowRunUsage {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRunUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billable = try container.sdkDecodeRequired(.billable)
-        self.runDurationMs = try container.sdkDecodeIfPresent(.runDurationMs)
+        billable = try container.sdkDecodeRequired(.billable)
+        runDurationMs = try container.sdkDecodeIfPresent(.runDurationMs)
     }
 }

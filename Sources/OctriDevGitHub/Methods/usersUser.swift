@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// OAuth app tokens and personal access tokens (classic) need the `read:user` scope, or the broader `user` scope,
     /// for this endpoint to return the private user response. The private user response includes additional fields such
     /// as `private_gists`, `total_private_repos`, `owned_private_repos`, `disk_usage`, `collaborators`, and
@@ -15,7 +15,7 @@ extension UsersMethods {
     /// public user response types are unrelated to the private profile setting. A token without scopes still
     /// authenticates as the token's owner, so values subject to private profile visibility, such as `followers` and
     /// `following`, may differ from an unauthenticated response.
-    public static func usersGetAuthenticated(
+    static func usersGetAuthenticated(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsersGetAuthenticatedResponse {

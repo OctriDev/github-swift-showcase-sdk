@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Retrieves a delivery for a webhook configured in an organization. Use `hook_id` and `delivery_id` to identify
     /// the webhook and delivery whose details you need. You must be an organization owner, and OAuth app tokens and
     /// personal access tokens (classic) need the `admin:org_hook` scope.
@@ -21,7 +21,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func orgsGetWebhookDelivery(
+    static func orgsGetWebhookDelivery(
         config: ClientConfig,
         org: String,
         hookId: Int,
@@ -36,7 +36,7 @@ extension OrgsMethods {
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
                 "/deliveries/",
-                sdkPathParameter("delivery_id", deliveryId)
+                sdkPathParameter("delivery_id", deliveryId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -60,7 +60,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func orgsRedeliverWebhookDelivery(
+    static func orgsRedeliverWebhookDelivery(
         config: ClientConfig,
         org: String,
         hookId: Int,
@@ -76,7 +76,7 @@ extension OrgsMethods {
                 sdkPathParameter("hook_id", hookId),
                 "/deliveries/",
                 sdkPathParameter("delivery_id", deliveryId),
-                "/attempts"
+                "/attempts",
             ].joined(),
             config: config,
             decoder: .json,

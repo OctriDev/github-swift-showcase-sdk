@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Codespaces for the specified users will be billed to the organization. To use this endpoint, the access settings
     /// for the organization must be set to `selected_members`. For information on how to change this setting, see
     /// "Manage access control for organization codespaces." OAuth app tokens and personal access tokens (classic) need
@@ -19,7 +19,7 @@ extension CodespacesMethods {
     ///     collaborators whose codespaces should be billed to the organization.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func codespacesSetCodespacesAccessUsers(
+    static func codespacesSetCodespacesAccessUsers(
         config: ClientConfig,
         org: String,
         selectedUsernames: [String],
@@ -53,7 +53,7 @@ extension CodespacesMethods {
     ///     collaborators whose codespaces should not be billed to the organization.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func codespacesDeleteCodespacesAccessUsers(
+    static func codespacesDeleteCodespacesAccessUsers(
         config: ClientConfig,
         org: String,
         selectedUsernames: [String],
@@ -82,7 +82,7 @@ struct CodespacesSetCodespacesAccessUsersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
+        try keyedContainer.encode(selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
     }
 }
 
@@ -91,6 +91,6 @@ struct CodespacesDeleteCodespacesAccessUsersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
+        try keyedContainer.encode(selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
     }
 }

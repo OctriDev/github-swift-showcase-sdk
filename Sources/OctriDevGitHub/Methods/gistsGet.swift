@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Gets a specified gist. This endpoint supports the following custom media types. For more information, see "Media
     /// types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not
     /// pass any specific media type.
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsGet(
+    static func gistsGet(
         config: ClientConfig,
         gistId: String,
         requestOptions: RequestOptions? = nil
@@ -45,7 +45,7 @@ extension GistsMethods {
     ///     For example: `hello.py`. To delete a file, set the whole file to null. For
     ///     example: `hello.py : null`. The file will also be deleted if the specified
     ///     object does not contain at least one of `content` or `filename`.
-    public static func gistsUpdate(
+    static func gistsUpdate(
         config: ClientConfig,
         gistId: String,
         description: String? = nil,
@@ -74,7 +74,7 @@ struct GistsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
     }
 }

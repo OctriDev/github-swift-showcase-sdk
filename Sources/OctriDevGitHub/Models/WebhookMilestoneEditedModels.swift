@@ -31,12 +31,12 @@ public struct WebhookMilestoneEditedChanges: Codable {
     }
 }
 
-extension WebhookMilestoneEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMilestoneEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.dueOn = try container.sdkDecodeIfPresent(.dueOn)
-        self.title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        dueOn = try container.sdkDecodeIfPresent(.dueOn)
+        title = try container.sdkDecodeIfPresent(.title)
     }
 }
 
@@ -54,10 +54,10 @@ public struct WebhookMilestoneEditedChangesDescription: Codable {
     }
 }
 
-extension WebhookMilestoneEditedChangesDescription {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMilestoneEditedChangesDescription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -117,17 +117,17 @@ public struct WebhookMilestoneEdited: Codable {
     }
 }
 
-extension WebhookMilestoneEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMilestoneEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.milestone = try container.sdkDecodeRequired(.milestone)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        milestone = try container.sdkDecodeRequired(.milestone)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -145,10 +145,10 @@ public struct WebhookMilestoneEditedChangesTitle: Codable {
     }
 }
 
-extension WebhookMilestoneEditedChangesTitle {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMilestoneEditedChangesTitle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -166,10 +166,10 @@ public struct WebhookMilestoneEditedChangesDueOn: Codable {
     }
 }
 
-extension WebhookMilestoneEditedChangesDueOn {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMilestoneEditedChangesDueOn {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 

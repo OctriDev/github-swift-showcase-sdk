@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves a status record for a deployment in a repository. You must have pull access to the repository to view
     /// the deployment status.
     ///
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - deploymentId: deployment_id parameter
-    public static func reposGetDeploymentStatus(
+    static func reposGetDeploymentStatus(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension ReposMethods {
                 "/deployments/",
                 sdkPathParameter("deployment_id", deploymentId),
                 "/statuses/",
-                sdkPathParameter("status_id", statusId)
+                sdkPathParameter("status_id", statusId),
             ].joined(),
             config: config,
             decoder: .json,

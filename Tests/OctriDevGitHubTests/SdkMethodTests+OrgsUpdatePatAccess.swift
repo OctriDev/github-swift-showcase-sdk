@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsUpdatePatAccess")
         _ = try await client.orgs.updatePatAccess(
-                    org: "org",
-                    patId: 1,
-                    action: example.argument("action")
-                )
+            org: "org",
+            patId: 1,
+            action: example.argument("action")
+        )
     }
 
     func testOrgsUpdatePatAccess403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsUpdatePatAccess", "403")
         await example.expectError(403) {
-        try await client.orgs.updatePatAccess(
-                    org: "org",
-                    patId: 1,
-                    action: example.argument("action")
-                )
+            try await client.orgs.updatePatAccess(
+                org: "org",
+                patId: 1,
+                action: example.argument("action")
+            )
         }
     }
 }

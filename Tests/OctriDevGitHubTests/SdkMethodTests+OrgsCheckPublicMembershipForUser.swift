@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testOrgsCheckPublicMembershipForUser() async throws {
         let client = try mockClient()
         _ = try await client.orgs.checkPublicMembershipForUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            org: "org",
+            username: "Example Name"
+        )
     }
 }

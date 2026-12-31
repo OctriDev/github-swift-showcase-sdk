@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// To remove a membership between a user and a team, the authenticated user must have 'admin' permissions to the
     /// team or be an owner of the organization that the team is associated with. Removing team membership does not
     /// delete the user, it just removes their membership from the team. Team synchronization is available for
@@ -24,7 +24,7 @@ extension TeamsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - teamSlug: The slug of the team name.
     ///   - username: The handle for the GitHub user account.
-    public static func teamsRemoveMembershipForUserInOrg(
+    static func teamsRemoveMembershipForUserInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -39,7 +39,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
                 "/memberships/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -61,7 +61,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsGetMembershipForUserLegacy(
+    static func teamsGetMembershipForUserLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -73,7 +73,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/memberships/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Sets the policy for Copilot cloud agent usage across an enterprise. Enterprise owners can configure whether
     /// Copilot cloud agent is enabled for all organizations, disabled for all organizations, configured by individual
     /// organization admins, or enabled for selected organizations only. Only enterprise owners can set the coding agent
@@ -19,7 +19,7 @@ extension CopilotMethods {
     ///   - policyState: The policy state for Copilot cloud agent in the enterprise.
     ///     Can be one of `enabled_for_all_orgs`, `disabled_for_all_orgs`,
     ///     `enabled_for_selected_orgs`, or `configured_by_org_admins`.
-    public static func copilotSetEnterpriseCodingAgentPolicy(
+    static func copilotSetEnterpriseCodingAgentPolicy(
         config: ClientConfig,
         enterprise: String,
         policyState: CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState,
@@ -56,7 +56,7 @@ extension CopilotMethods {
     ///     be included. This is a one-time operation, setting the property on an
     ///     organization in the future will not automatically update its coding agent
     ///     policy.
-    public static func copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
+    static func copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
         config: ClientConfig,
         enterprise: String,
         organizations: [String]? = nil,
@@ -73,7 +73,7 @@ extension CopilotMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/copilot/policies/coding_agent/organizations"
+                "/copilot/policies/coding_agent/organizations",
             ].joined(),
             config: config,
             body: requestBody,
@@ -104,7 +104,7 @@ struct CopilotSetEnterpriseCodingAgentPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.policyState, forKey: SdkCodingKey("policy_state"))
+        try keyedContainer.encode(policyState, forKey: SdkCodingKey("policy_state"))
     }
 }
 
@@ -118,7 +118,7 @@ struct CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBody: Encodabl
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.organizations, forKey: SdkCodingKey("organizations"))
-        try keyedContainer.encodeIfPresent(self.customProperties, forKey: SdkCodingKey("custom_properties"))
+        try keyedContainer.encodeIfPresent(organizations, forKey: SdkCodingKey("organizations"))
+        try keyedContainer.encodeIfPresent(customProperties, forKey: SdkCodingKey("custom_properties"))
     }
 }

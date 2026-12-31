@@ -13,21 +13,25 @@ public class OrgsNamespace {
         self.config = config
     }
 
-/// Gets information about an organization. When the value of `two_factor_requirement_enabled` is `true`, the
-/// organization requires all members, billing managers, outside collaborators, guest collaborators, repository
-/// collaborators, or everyone with access to any repository within the organization to enable two-factor
-/// authentication. To see the full details about an organization, the authenticated user must be an organization owner.
-/// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to see the full details about an
-/// organization. To see information about an organization's GitHub plan, GitHub Apps need the `Organization plan`
-/// permission.
+    /// Gets information about an organization. When the value of `two_factor_requirement_enabled` is `true`, the
+    /// organization requires all members, billing managers, outside collaborators, guest collaborators, repository
+    /// collaborators, or everyone with access to any repository within the organization to enable two-factor
+    /// authentication. To see the full details about an organization, the authenticated user must be an organization
+    /// owner.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to see the full details about
+    /// an
+    /// organization. To see information about an organization's GitHub plan, GitHub Apps need the `Organization plan`
+    /// permission.
     public func get(org: String, requestOptions: RequestOptions? = nil) async throws -> OrganizationFull {
-        return try await OrgsMethods.orgsGet(config: config, org: org, requestOptions: requestOptions)
+        try await OrgsMethods.orgsGet(config: config, org: org, requestOptions: requestOptions)
     }
 
-/// Updates an organization's profile and member privileges. Use the profile fields and repository-creation settings to
-/// change organization details and member permissions; `members_allowed_repository_creation_type` is closing down in
-/// favor of more granular settings. The authenticated user must be an organization owner, and OAuth app tokens and
-/// personal access tokens (classic) must have the `admin:org` or `repo` scope.
+    /// Updates an organization's profile and member privileges. Use the profile fields and repository-creation settings
+    /// to
+    /// change organization details and member permissions; `members_allowed_repository_creation_type` is closing down
+    /// in
+    /// favor of more granular settings. The authenticated user must be an organization owner, and OAuth app tokens and
+    /// personal access tokens (classic) must have the `admin:org` or `repo` scope.
     ///
     /// > [!WARNING] > **Closing down notice:** GitHub will replace and discontinue
     /// `members_allowed_repository_creation_type` in favor of more granular permissions. The new input parameters are
@@ -43,23 +47,26 @@ public class OrgsNamespace {
         options: OrgsMethods.OrgsUpdateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationFull {
-        return try await OrgsMethods.orgsUpdate(config: config, options: options, requestOptions: requestOptions)
+        try await OrgsMethods.orgsUpdate(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Deletes an organization and all its repositories. The organization login will be unavailable for 90 days after
-/// deletion. Please review the Terms of Service regarding account deletion before using this endpoint:
-/// https://docs.github.com/site-policy/github-terms/github-terms-of-service
+    /// Deletes an organization and all its repositories. The organization login will be unavailable for 90 days after
+    /// deletion. Please review the Terms of Service regarding account deletion before using this endpoint:
+    /// https://docs.github.com/site-policy/github-terms/github-terms-of-service
     public func delete(org: String, requestOptions: RequestOptions? = nil) async throws -> [String: JSONValue] {
-        return try await OrgsMethods.orgsDelete(config: config, org: org, requestOptions: requestOptions)
+        try await OrgsMethods.orgsDelete(config: config, org: org, requestOptions: requestOptions)
     }
 
-/// > [!WARNING] > **Closing down notice:** The ability to enable or disable a security feature for all eligible
-/// repositories in an organization is closing down. Please use [code security
-/// configurations](https://docs.github.com/rest/code-security/configurations) instead. For more information, see the
-/// changelog. Enables or disables the specified security feature for all eligible repositories in an organization. For
-/// more information, see "Managing security managers in your organization." The authenticated user must be an
-/// organization owner or be member of a team with the security manager role to use this endpoint. OAuth app tokens and
-/// personal access tokens (classic) need the `admin:org`, `write:org`, or `repo` scopes to use this endpoint.
+    /// > [!WARNING] > **Closing down notice:** The ability to enable or disable a security feature for all eligible
+    /// repositories in an organization is closing down. Please use [code security
+    /// configurations](https://docs.github.com/rest/code-security/configurations) instead. For more information, see
+    /// the
+    /// changelog. Enables or disables the specified security feature for all eligible repositories in an organization.
+    /// For
+    /// more information, see "Managing security managers in your organization." The authenticated user must be an
+    /// organization owner or be member of a team with the security manager role to use this endpoint. OAuth app tokens
+    /// and
+    /// personal access tokens (classic) need the `admin:org`, `write:org`, or `repo` scopes to use this endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
@@ -70,7 +77,7 @@ public class OrgsNamespace {
         querySuite: OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsEnableOrDisableSecurityProductOnAllOrgRepos(
+        try await OrgsMethods.orgsEnableOrDisableSecurityProductOnAllOrgRepos(
             config: config,
             org: org,
             securityProduct: securityProduct,
@@ -80,14 +87,14 @@ public class OrgsNamespace {
         )
     }
 
-/// Lists all of the authenticated user's organization memberships.
+    /// Lists all of the authenticated user's organization memberships.
     public func listMembershipsForAuthenticatedUser(
         state: OrgsListMembershipsForAuthenticatedUserState? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrgMembership] {
-        return try await OrgsMethods.orgsListMembershipsForAuthenticatedUser(
+        try await OrgsMethods.orgsListMembershipsForAuthenticatedUser(
             config: config,
             state: state,
             perPage: perPage,
@@ -96,28 +103,31 @@ public class OrgsNamespace {
         )
     }
 
-/// If the authenticated user is an active or pending member of the organization, this endpoint will return the user's
-/// membership. If the authenticated user is not affiliated with the organization, a `404` is returned. This endpoint
-/// will return a `403` if the request is made by a GitHub App that is blocked by the organization.
+    /// If the authenticated user is an active or pending member of the organization, this endpoint will return the
+    /// user's
+    /// membership. If the authenticated user is not affiliated with the organization, a `404` is returned. This
+    /// endpoint
+    /// will return a `403` if the request is made by a GitHub App that is blocked by the organization.
     public func getMembershipForAuthenticatedUser(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgMembership {
-        return try await OrgsMethods.orgsGetMembershipForAuthenticatedUser(
+        try await OrgsMethods.orgsGetMembershipForAuthenticatedUser(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-/// Converts the authenticated user to an active member of the organization, if that user has a pending invitation from
-/// the organization.
+    /// Converts the authenticated user to an active member of the organization, if that user has a pending invitation
+    /// from
+    /// the organization.
     public func updateMembershipForAuthenticatedUser(
         org: String,
         state: OrgsUpdateMembershipForAuthenticatedUserRequestBodyState,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgMembership {
-        return try await OrgsMethods.orgsUpdateMembershipForAuthenticatedUser(
+        try await OrgsMethods.orgsUpdateMembershipForAuthenticatedUser(
             config: config,
             org: org,
             state: state,
@@ -125,18 +135,20 @@ public class OrgsNamespace {
         )
     }
 
-/// List organizations for the authenticated user. For OAuth app tokens and personal access tokens (classic), this
-/// endpoint only lists organizations that your authorization allows you to operate on in some way (e.g., you can list
-/// teams with `read:org` scope, you can publicize your organization membership with `user` scope, etc.). Therefore,
-/// this API requires at least `user` or `read:org` scope for OAuth app tokens and personal access tokens (classic).
-/// Requests with insufficient scope will receive a `403 Forbidden` response. > [!NOTE] > Requests using a fine-grained
-/// access token will receive a `200 Success` response with an empty list.
+    /// List organizations for the authenticated user. For OAuth app tokens and personal access tokens (classic), this
+    /// endpoint only lists organizations that your authorization allows you to operate on in some way (e.g., you can
+    /// list
+    /// teams with `read:org` scope, you can publicize your organization membership with `user` scope, etc.). Therefore,
+    /// this API requires at least `user` or `read:org` scope for OAuth app tokens and personal access tokens (classic).
+    /// Requests with insufficient scope will receive a `403 Forbidden` response. > [!NOTE] > Requests using a
+    /// fine-grained
+    /// access token will receive a `200 Success` response with an empty list.
     public func listForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationSimple] {
-        return try await OrgsMethods.orgsListForAuthenticatedUser(
+        try await OrgsMethods.orgsListForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -145,17 +157,18 @@ public class OrgsNamespace {
     }
 }
 
-extension OrgsNamespace {
-/// List public organization memberships for the specified user. This method only lists _public_ memberships, regardless
-/// of authentication. If you need to fetch all of the organization memberships (public and private) for the
-/// authenticated user, use the List organizations for the authenticated user API instead.
-    public func listForUser(
+public extension OrgsNamespace {
+    /// List public organization memberships for the specified user. This method only lists _public_ memberships,
+    /// regardless
+    /// of authentication. If you need to fetch all of the organization memberships (public and private) for the
+    /// authenticated user, use the List organizations for the authenticated user API instead.
+    func listForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationSimple] {
-        return try await OrgsMethods.orgsListForUser(
+        try await OrgsMethods.orgsListForUser(
             config: config,
             username: username,
             perPage: perPage,

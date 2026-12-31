@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). See "[Searching
     /// topics](https://docs.github.com/articles/searching-topics/)" for a detailed list of qualifiers. When searching
@@ -28,7 +28,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchTopics(
+    static func searchTopics(
         config: ClientConfig,
         q: String,
         perPage: Int? = nil,
@@ -43,7 +43,8 @@ extension SearchMethods {
                 SdkQueryParameter("q", value: q),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "searchTopics", options: requestOptions)
+            ], decoder: .json, operationId: "searchTopics", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

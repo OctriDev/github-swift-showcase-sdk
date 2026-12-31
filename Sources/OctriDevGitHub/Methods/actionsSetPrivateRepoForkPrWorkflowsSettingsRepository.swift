@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the settings for whether workflows from fork pull requests can run on a private repository. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     ///
@@ -25,7 +25,7 @@ extension ActionsMethods {
     ///     to workflows triggered by pull requests from forks.
     ///   - requireApprovalForForkPrWorkflows: Whether workflows triggered by pull
     ///     requests from forks require approval from a repository administrator to run.
-    public static func actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
+    static func actionsSetPrivateRepoForkPrWorkflowsSettingsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -49,7 +49,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/fork-pr-workflows-private-repos"
+                "/actions/permissions/fork-pr-workflows-private-repos",
             ].joined(),
             config: config,
             body: requestBody,
@@ -71,19 +71,19 @@ struct ActionsSetPrivateRepoForkPrWorkflowsSettingsRepositoryRequestBody: Encoda
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encode(
-            self.runWorkflowsFromForkPullRequests,
+            runWorkflowsFromForkPullRequests,
             forKey: SdkCodingKey("run_workflows_from_fork_pull_requests")
         )
         try keyedContainer.encodeIfPresent(
-            self.sendWriteTokensToWorkflows,
+            sendWriteTokensToWorkflows,
             forKey: SdkCodingKey("send_write_tokens_to_workflows")
         )
         try keyedContainer.encodeIfPresent(
-            self.sendSecretsAndVariables,
+            sendSecretsAndVariables,
             forKey: SdkCodingKey("send_secrets_and_variables")
         )
         try keyedContainer.encodeIfPresent(
-            self.requireApprovalForForkPrWorkflows,
+            requireApprovalForForkPrWorkflows,
             forKey: SdkCodingKey("require_approval_for_fork_pr_workflows")
         )
     }

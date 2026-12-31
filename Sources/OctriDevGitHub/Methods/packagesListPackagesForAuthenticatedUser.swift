@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens and personal access
     /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
     /// permissions for GitHub Packages."
@@ -29,7 +29,7 @@ extension PackagesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func packagesListPackagesForAuthenticatedUser(
+    static func packagesListPackagesForAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesListPackagesForAuthenticatedUserPackageType,
         visibility: PackagesListPackagesForOrganizationVisibility? = nil,
@@ -46,7 +46,8 @@ extension PackagesMethods {
                 SdkQueryParameter("visibility", value: visibility),
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "packagesListPackagesForAuthenticatedUser", options: requestOptions)
+            ], decoder: .json, operationId: "packagesListPackagesForAuthenticatedUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

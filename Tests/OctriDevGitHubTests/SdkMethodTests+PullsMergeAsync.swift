@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsMergeAsync")
         let actual = try await client.pulls.mergeAsync(
-                    options: PullsMethods.PullsMergeAsyncOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        commitTitle: "Fix race condition",
-                        commitMessage: example.argument("commitMessage"),
-                        sha: "6358cd125586d9def8c3e5943f23506202da81cc",
-                        mergeMethod: example.argument("mergeMethod"),
-                        mergeAction: example.argument("mergeAction"),
-                        bypassRules: example.argument("bypassRules")
-                    )
-                )
+            options: PullsMethods.PullsMergeAsyncOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                commitTitle: "Fix race condition",
+                commitMessage: example.argument("commitMessage"),
+                sha: "6358cd125586d9def8c3e5943f23506202da81cc",
+                mergeMethod: example.argument("mergeMethod"),
+                mergeAction: example.argument("mergeAction"),
+                bypassRules: example.argument("bypassRules")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("pullsMergeAsync", "400")
         await example.expectError(400) {
-        try await client.pulls.mergeAsync(
-                    options: PullsMethods.PullsMergeAsyncOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        commitTitle: "Fix race condition",
-                        commitMessage: example.argument("commitMessage"),
-                        sha: "6358cd125586d9def8c3e5943f23506202da81cc",
-                        mergeMethod: example.argument("mergeMethod"),
-                        mergeAction: example.argument("mergeAction"),
-                        bypassRules: example.argument("bypassRules")
-                    )
+            try await client.pulls.mergeAsync(
+                options: PullsMethods.PullsMergeAsyncOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    pullNumber: 1,
+                    commitTitle: "Fix race condition",
+                    commitMessage: example.argument("commitMessage"),
+                    sha: "6358cd125586d9def8c3e5943f23506202da81cc",
+                    mergeMethod: example.argument("mergeMethod"),
+                    mergeAction: example.argument("mergeAction"),
+                    bypassRules: example.argument("bypassRules")
                 )
+            )
         }
     }
 }

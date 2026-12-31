@@ -24,11 +24,11 @@ public struct ActionsRunnerJitconfig: Codable, SdkResource {
     }
 }
 
-extension ActionsRunnerJitconfig {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRunnerJitconfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runner = try container.sdkDecodeRequired(.runner)
-        self.encodedJitConfig = try container.sdkDecodeRequired(.encodedJitConfig)
+        runner = try container.sdkDecodeRequired(.runner)
+        encodedJitConfig = try container.sdkDecodeRequired(.encodedJitConfig)
     }
 }
 
@@ -51,11 +51,11 @@ public struct ActionsRunnerLabels: Codable, SdkResource {
     }
 }
 
-extension ActionsRunnerLabels {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRunnerLabels {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.labels = try container.sdkDecodeRequired(.labels)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        labels = try container.sdkDecodeRequired(.labels)
     }
 }
 
@@ -78,10 +78,10 @@ public struct ActionsRunnerLabelsReadonly: Codable, SdkResource {
     }
 }
 
-extension ActionsRunnerLabelsReadonly {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRunnerLabelsReadonly {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.labels = try container.sdkDecodeRequired(.labels)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        labels = try container.sdkDecodeRequired(.labels)
     }
 }

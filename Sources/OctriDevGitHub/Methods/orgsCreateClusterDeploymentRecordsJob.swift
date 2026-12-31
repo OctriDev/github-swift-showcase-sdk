@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Create a background job to set deployment records for a given cluster. Performs validation and permission checks
     /// synchronously, returning rejected deployments immediately, then enqueues a background job for the actual
     /// deployment updates. Use the companion GET endpoint to poll for job status.
@@ -18,7 +18,7 @@ extension OrgsMethods {
     ///   - logicalEnvironment: The stage of the deployment.
     ///   - deployments: The list of deployments to record.
     ///   - physicalEnvironment: The physical region of the deployment.
-    public static func orgsCreateClusterDeploymentRecordsJob(
+    static func orgsCreateClusterDeploymentRecordsJob(
         config: ClientConfig,
         org: String,
         cluster: String,
@@ -34,7 +34,7 @@ extension OrgsMethods {
 
         try validateItems("deployments", deployments, max: 5000)
 
-        if let physicalEnvironment = physicalEnvironment {
+        if let physicalEnvironment {
             try validateLength("physical_environment", physicalEnvironment, max: 128)
         }
 
@@ -51,7 +51,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/artifacts/metadata/deployment-record/cluster/",
                 sdkPathParameter("cluster", cluster),
-                "/jobs"
+                "/jobs",
             ].joined(),
             config: config,
             body: requestBody,
@@ -69,7 +69,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - cluster: The cluster name.
     ///   - jobId: The ID of the job.
-    public static func orgsGetClusterDeploymentRecordsJob(
+    static func orgsGetClusterDeploymentRecordsJob(
         config: ClientConfig,
         org: String,
         cluster: String,
@@ -87,7 +87,7 @@ extension OrgsMethods {
                 "/artifacts/metadata/deployment-record/cluster/",
                 sdkPathParameter("cluster", cluster),
                 "/jobs/",
-                sdkPathParameter("job_id", jobId)
+                sdkPathParameter("job_id", jobId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -110,8 +110,8 @@ struct OrgsCreateClusterDeploymentRecordsJobRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.logicalEnvironment, forKey: SdkCodingKey("logical_environment"))
-        try keyedContainer.encode(self.deployments, forKey: SdkCodingKey("deployments"))
-        try keyedContainer.encodeIfPresent(self.physicalEnvironment, forKey: SdkCodingKey("physical_environment"))
+        try keyedContainer.encode(logicalEnvironment, forKey: SdkCodingKey("logical_environment"))
+        try keyedContainer.encode(deployments, forKey: SdkCodingKey("deployments"))
+        try keyedContainer.encodeIfPresent(physicalEnvironment, forKey: SdkCodingKey("physical_environment"))
     }
 }

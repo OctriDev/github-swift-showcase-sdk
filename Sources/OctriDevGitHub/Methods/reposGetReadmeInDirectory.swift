@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets the README from a repository directory. This endpoint supports the following custom media types. For more
     /// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
     /// the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
@@ -22,7 +22,7 @@ extension ReposMethods {
     ///   - dir: The alternate path to look for a README file
     ///   - ref: The name of the commit/branch/tag. Default: the repository’s default
     ///     branch.
-    public static func reposGetReadmeInDirectory(
+    static func reposGetReadmeInDirectory(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/readme/",
-                sdkPathParameter("dir", dir)
+                sdkPathParameter("dir", dir),
             ].joined(),
             config: config,
             query: [
@@ -47,7 +47,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetReadmeInDirectory",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

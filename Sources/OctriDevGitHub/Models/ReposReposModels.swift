@@ -11,7 +11,6 @@ public indirect enum ReposCreateDeploymentRequestPayload {
 }
 
 extension ReposCreateDeploymentRequestPayload: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -44,14 +43,11 @@ public indirect enum ReposCreateOrUpdateFileContentsConflictError {
 }
 
 extension ReposCreateOrUpdateFileContentsConflictError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -83,7 +79,9 @@ extension ReposCreateOrUpdateFileContentsConflictError {
 
 extension ReposCreateOrUpdateFileContentsConflictError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BasicError.self) { return .basicError(value) }
+        if let value = try? container.decode(BasicError.self) {
+            return .basicError(value)
+        }
         if let value = try? container.decode(RepositoryRuleViolationError.self) {
             return .repositoryRuleViolationError(value)
         }
@@ -97,7 +95,6 @@ public indirect enum ReposGetPagesDeploymentPagesDeploymentId {
 }
 
 extension ReposGetPagesDeploymentPagesDeploymentId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -145,7 +142,6 @@ public indirect enum ReposUpdateInformationAboutPagesSiteRequestSource {
 }
 
 extension ReposUpdateInformationAboutPagesSiteRequestSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -190,11 +186,11 @@ public struct ReposDeletePermissionDeniedError: Codable {
     }
 }
 
-extension ReposDeletePermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension ReposDeletePermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
+        message = try container.sdkDecodeIfPresent(.message)
+        documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
     }
 }
 
@@ -217,11 +213,11 @@ public struct ReposUpdateInformationAboutPagesSiteRequestSourceObject: Codable {
     }
 }
 
-extension ReposUpdateInformationAboutPagesSiteRequestSourceObject {
-    public init(from decoder: Decoder) throws {
+public extension ReposUpdateInformationAboutPagesSiteRequestSourceObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.path = try container.sdkDecodeRequired(.path)
+        branch = try container.sdkDecodeRequired(.branch)
+        path = try container.sdkDecodeRequired(.path)
     }
 }
 

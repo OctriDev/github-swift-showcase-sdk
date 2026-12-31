@@ -32,12 +32,12 @@ public struct AgentTasksGetTaskByRepoAndIdNotFoundError: Codable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -59,11 +59,11 @@ public struct AgentTasksGetTaskByRepoAndIdBadRequestErrorErrorsItem: Codable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -98,12 +98,12 @@ public struct AgentTasksGetTaskByRepoAndIdUnprocessableEntityError: Codable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdUnprocessableEntityError {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdUnprocessableEntityError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -134,12 +134,12 @@ public struct AgentTasksGetTaskByRepoAndIdUnauthorizedError: Codable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -161,11 +161,11 @@ public struct AgentTasksGetTaskByRepoAndIdPermissionDeniedErrorErrorsItem: Codab
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdPermissionDeniedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdPermissionDeniedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -187,11 +187,11 @@ public struct AgentTasksGetTaskByRepoAndIdUnprocessableEntityErrorErrorsItem: Co
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdUnprocessableEntityErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdUnprocessableEntityErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -222,12 +222,12 @@ public struct AgentTasksGetTaskByRepoAndIdBadRequestError: Codable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -249,11 +249,11 @@ public struct AgentTasksGetTaskByRepoAndIdNotFoundErrorErrorsItem: Codable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -275,11 +275,11 @@ public struct AgentTasksGetTaskByRepoAndIdUnauthorizedErrorErrorsItem: Codable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdUnauthorizedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdUnauthorizedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -310,12 +310,12 @@ public struct AgentTasksGetTaskByRepoAndIdPermissionDeniedError: Codable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 

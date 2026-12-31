@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
     /// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
     /// [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
@@ -17,18 +17,18 @@ extension DependabotMethods {
     ///   - enterprise: The slug version of the enterprise name.
     ///   - page: The page number of results to fetch.
     ///   - perPage: Number of results per page.
-    public static func dependabotRepositoryAccessForEnterprise(
+    static func dependabotRepositoryAccessForEnterprise(
         config: ClientConfig,
         enterprise: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotRepositoryAccessDetails {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -43,7 +43,8 @@ extension DependabotMethods {
             decoder: .json,
             operationId: "dependabotRepositoryAccessForEnterprise",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension DependabotMethods {
     ///   - enterprise: The slug version of the enterprise name.
     ///   - repositoryIdsToAdd: List of repository IDs to add.
     ///   - repositoryIdsToRemove: List of repository IDs to remove.
-    public static func dependabotUpdateRepositoryAccessForEnterprise(
+    static func dependabotUpdateRepositoryAccessForEnterprise(
         config: ClientConfig,
         enterprise: String,
         repositoryIdsToAdd: [Int]? = nil,
@@ -89,7 +90,7 @@ struct DependabotUpdateRepositoryAccessForEnterpriseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.repositoryIdsToAdd, forKey: SdkCodingKey("repository_ids_to_add"))
-        try keyedContainer.encodeIfPresent(self.repositoryIdsToRemove, forKey: SdkCodingKey("repository_ids_to_remove"))
+        try keyedContainer.encodeIfPresent(repositoryIdsToAdd, forKey: SdkCodingKey("repository_ids_to_add"))
+        try keyedContainer.encodeIfPresent(repositoryIdsToRemove, forKey: SdkCodingKey("repository_ids_to_remove"))
     }
 }

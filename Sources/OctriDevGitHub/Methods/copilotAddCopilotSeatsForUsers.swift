@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Creates Copilot seats for organization members listed in `selected_usernames`. Submit at least one username; the
     /// organization must have a Copilot Business or Copilot Enterprise subscription, billing configured, and a
     /// suggestion matching policy set. The organization is billed for each seat, and only organization owners can
@@ -28,7 +28,7 @@ extension CopilotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - selectedUsernames: The usernames of the organization members to be granted
     ///     access to GitHub Copilot.
-    public static func copilotAddCopilotSeatsForUsers(
+    static func copilotAddCopilotSeatsForUsers(
         config: ClientConfig,
         org: String,
         selectedUsernames: [String],
@@ -67,7 +67,7 @@ extension CopilotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - selectedUsernames: The usernames of the organization members for which to
     ///     revoke access to GitHub Copilot.
-    public static func copilotCancelCopilotSeatAssignmentForUsers(
+    static func copilotCancelCopilotSeatAssignmentForUsers(
         config: ClientConfig,
         org: String,
         selectedUsernames: [String],
@@ -96,7 +96,7 @@ struct CopilotAddCopilotSeatsForUsersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
+        try keyedContainer.encode(selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
     }
 }
 
@@ -105,6 +105,6 @@ struct CopilotCancelCopilotSeatAssignmentForUsersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
+        try keyedContainer.encode(selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
     }
 }

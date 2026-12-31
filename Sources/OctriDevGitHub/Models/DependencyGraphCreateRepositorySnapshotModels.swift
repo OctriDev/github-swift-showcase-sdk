@@ -39,13 +39,13 @@ public struct Manifest: Codable {
     }
 }
 
-extension Manifest {
-    public init(from decoder: Decoder) throws {
+public extension Manifest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.file = try container.sdkDecodeIfPresent(.file)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.resolved = try container.sdkDecodeIfPresent(.resolved)
+        name = try container.sdkDecodeRequired(.name)
+        file = try container.sdkDecodeIfPresent(.file)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        resolved = try container.sdkDecodeIfPresent(.resolved)
     }
 }
 
@@ -74,12 +74,12 @@ public struct SnapshotDetector: Codable {
     }
 }
 
-extension SnapshotDetector {
-    public init(from decoder: Decoder) throws {
+public extension SnapshotDetector {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.url = try container.sdkDecodeRequired(.url)
+        name = try container.sdkDecodeRequired(.name)
+        version = try container.sdkDecodeRequired(.version)
+        url = try container.sdkDecodeRequired(.url)
     }
 }
 
@@ -98,10 +98,10 @@ public struct ManifestFile: Codable {
     }
 }
 
-extension ManifestFile {
-    public init(from decoder: Decoder) throws {
+public extension ManifestFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sourceLocation = try container.sdkDecodeIfPresent(.sourceLocation)
+        sourceLocation = try container.sdkDecodeIfPresent(.sourceLocation)
     }
 }
 
@@ -150,15 +150,15 @@ public struct Dependency: Codable {
     }
 }
 
-extension Dependency {
-    public init(from decoder: Decoder) throws {
+public extension Dependency {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.packageUrl = try container.sdkDecodeIfPresent(.packageUrl)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.relationship = try container.sdkDecodeIfPresent(.relationship)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.dependencies = try container.sdkDecodeIfPresent(.dependencies)
-        if let value = self.packageUrl {
+        packageUrl = try container.sdkDecodeIfPresent(.packageUrl)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        relationship = try container.sdkDecodeIfPresent(.relationship)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        dependencies = try container.sdkDecodeIfPresent(.dependencies)
+        if let value = packageUrl {
             try sdkValidatePattern("package_url", value, #"^pkg"#)
         }
     }
@@ -171,7 +171,6 @@ public indirect enum MetadataValue {
 }
 
 extension MetadataValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -264,26 +263,26 @@ public struct Snapshot: Codable {
         self.scanned = scanned
         self.metadata = metadata
         self.manifests = manifests
-            try validateLength("sha", self.sha, min: 40, max: 64)
-            try sdkValidatePattern("ref", self.ref, #"^refs/"#)
-            try sdkValidateDateTime("scanned", sdkWireString(self.scanned))
+        try validateLength("sha", self.sha, min: 40, max: 64)
+        try sdkValidatePattern("ref", self.ref, #"^refs/"#)
+        try sdkValidateDateTime("scanned", sdkWireString(self.scanned))
     }
 }
 
-extension Snapshot {
-    public init(from decoder: Decoder) throws {
+public extension Snapshot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.job = try container.sdkDecodeRequired(.job)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.detector = try container.sdkDecodeRequired(.detector)
-        self.scanned = try container.sdkDecodeRequired(.scanned)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.manifests = try container.sdkDecodeIfPresent(.manifests)
-            try validateLength("sha", self.sha, min: 40, max: 64)
-            try sdkValidatePattern("ref", self.ref, #"^refs/"#)
-            try sdkValidateDateTime("scanned", sdkWireString(self.scanned))
+        version = try container.sdkDecodeRequired(.version)
+        job = try container.sdkDecodeRequired(.job)
+        sha = try container.sdkDecodeRequired(.sha)
+        ref = try container.sdkDecodeRequired(.ref)
+        detector = try container.sdkDecodeRequired(.detector)
+        scanned = try container.sdkDecodeRequired(.scanned)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        manifests = try container.sdkDecodeIfPresent(.manifests)
+        try validateLength("sha", sha, min: 40, max: 64)
+        try sdkValidatePattern("ref", ref, #"^refs/"#)
+        try sdkValidateDateTime("scanned", sdkWireString(scanned))
     }
 }
 
@@ -316,12 +315,12 @@ public struct SnapshotJob: Codable {
     }
 }
 
-extension SnapshotJob {
-    public init(from decoder: Decoder) throws {
+public extension SnapshotJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.correlator = try container.sdkDecodeRequired(.correlator)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        correlator = try container.sdkDecodeRequired(.correlator)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
     }
 }
 

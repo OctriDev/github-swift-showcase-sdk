@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentAutomationsMethods {
+public extension AgentAutomationsMethods {
     /// Returns a paginated list of the authenticated user's automations for a repository, together with every
     /// repository-owned automation in it. `total_count` is the number of caller-visible automations matching the
     /// supplied filters across all pages. Repository-owned automations are visible to anyone with read access to the
@@ -28,7 +28,7 @@ extension AgentAutomationsMethods {
     ///   - ownerType: Filter automations by owner type. `user` returns automations
     ///     owned by their creator, `repository` returns automations owned by the
     ///     repository. Omit to return both.
-    public static func agentAutomationsListRepoAutomations(
+    static func agentAutomationsListRepoAutomations(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,11 +37,11 @@ extension AgentAutomationsMethods {
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsListRepoAutomationsResponse {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -52,7 +52,7 @@ extension AgentAutomationsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/automations"
+                "/automations",
             ].joined(),
             config: config,
             query: [
@@ -66,8 +66,9 @@ extension AgentAutomationsMethods {
             errors: [
                 "400": AgentAutomationsListRepoAutomationsBadRequestError.self,
                 "401": AgentAutomationsListRepoAutomationsUnauthorizedError.self,
-                "404": AgentAutomationsListRepoAutomationsNotFoundError.self
-            ])
+                "404": AgentAutomationsListRepoAutomationsNotFoundError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

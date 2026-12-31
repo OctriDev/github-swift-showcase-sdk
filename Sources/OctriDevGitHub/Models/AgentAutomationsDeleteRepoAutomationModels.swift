@@ -23,11 +23,11 @@ public struct AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem: Cod
     }
 }
 
-extension AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -62,12 +62,12 @@ public struct AgentAutomationsDeleteRepoAutomationUnauthorizedError: Codable {
     }
 }
 
-extension AgentAutomationsDeleteRepoAutomationUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsDeleteRepoAutomationUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -102,12 +102,12 @@ public struct AgentAutomationsDeleteRepoAutomationBadRequestError: Codable {
     }
 }
 
-extension AgentAutomationsDeleteRepoAutomationBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsDeleteRepoAutomationBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -129,11 +129,11 @@ public struct AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem: C
     }
 }
 
-extension AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -155,11 +155,11 @@ public struct AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem: Codab
     }
 }
 
-extension AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -190,12 +190,12 @@ public struct AgentAutomationsDeleteRepoAutomationNotFoundError: Codable {
     }
 }
 
-extension AgentAutomationsDeleteRepoAutomationNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsDeleteRepoAutomationNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 

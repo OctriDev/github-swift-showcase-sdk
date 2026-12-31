@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
     /// days.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListWebhooks(
+    static func reposListWebhooks(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListWebhooks",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

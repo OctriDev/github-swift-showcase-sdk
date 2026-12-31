@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Updates the configuration used to deliver an organization webhook's payloads. Set `url`, `content_type`,
     /// `secret`, or `insecure_ssl` without changing the webhook's active state or subscribed events. You must be an
     /// organization owner, and OAuth app tokens and personal access tokens (classic) need the `admin:org_hook` scope.
@@ -28,7 +28,7 @@ extension OrgsMethods {
     ///   - secret: If provided, the `secret` will be used as the `key` to generate
     ///     the HMAC hex digest value for [delivery signature
     ///     headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
-    public static func orgsUpdateWebhookConfigForOrg(
+    static func orgsUpdateWebhookConfigForOrg(
         config: ClientConfig,
         org: String,
         hookId: Int,
@@ -38,7 +38,7 @@ extension OrgsMethods {
         insecureSsl: WebhookConfigInsecureSsl? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
-        if let url = url {
+        if let url {
             try sdkValidateUri("url", url)
         }
 
@@ -56,7 +56,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
-                "/config"
+                "/config",
             ].joined(),
             config: config,
             body: requestBody,
@@ -76,9 +76,9 @@ struct OrgsUpdateWebhookConfigForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.url, forKey: SdkCodingKey("url"))
-        try keyedContainer.encodeIfPresent(self.contentType, forKey: SdkCodingKey("content_type"))
-        try keyedContainer.encodeIfPresent(self.secret, forKey: SdkCodingKey("secret"))
-        try keyedContainer.encodeIfPresent(self.insecureSsl, forKey: SdkCodingKey("insecure_ssl"))
+        try keyedContainer.encodeIfPresent(url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encodeIfPresent(contentType, forKey: SdkCodingKey("content_type"))
+        try keyedContainer.encodeIfPresent(secret, forKey: SdkCodingKey("secret"))
+        try keyedContainer.encodeIfPresent(insecureSsl, forKey: SdkCodingKey("insecure_ssl"))
     }
 }

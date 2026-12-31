@@ -37,14 +37,14 @@ public struct OrganizationFullPlan: Codable {
     }
 }
 
-extension OrganizationFullPlan {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationFullPlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.space = try container.sdkDecodeRequired(.space)
-        self.privateRepos = try container.sdkDecodeRequired(.privateRepos)
-        self.filledSeats = try container.sdkDecodeIfPresent(.filledSeats)
-        self.seats = try container.sdkDecodeIfPresent(.seats)
+        name = try container.sdkDecodeRequired(.name)
+        space = try container.sdkDecodeRequired(.space)
+        privateRepos = try container.sdkDecodeRequired(.privateRepos)
+        filledSeats = try container.sdkDecodeIfPresent(.filledSeats)
+        seats = try container.sdkDecodeIfPresent(.seats)
     }
 }
 
@@ -102,25 +102,25 @@ public struct OrganizationRole: Codable, SdkResource {
         self.description = description
         self.baseRole = baseRole
         self.source = source
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension OrganizationRole {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationRole {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.baseRole = try container.sdkDecodeIfPresent(.baseRole)
-        self.source = try container.sdkDecodeIfPresent(.source)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        baseRole = try container.sdkDecodeIfPresent(.baseRole)
+        source = try container.sdkDecodeIfPresent(.source)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -130,7 +130,6 @@ public indirect enum CustomPropertyDefaultValue {
 }
 
 extension CustomPropertyDefaultValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -181,11 +180,11 @@ public struct OrganizationExternalPropertyInstallation: Codable, SdkResource {
     }
 }
 
-extension OrganizationExternalPropertyInstallation {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationExternalPropertyInstallation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.installation = try container.sdkDecodeRequired(.installation)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        installation = try container.sdkDecodeRequired(.installation)
     }
 }
 
@@ -203,10 +202,10 @@ public struct OrganizationExternalPropertyInstallationInstallation: Codable {
     }
 }
 
-extension OrganizationExternalPropertyInstallationInstallation {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationExternalPropertyInstallationInstallation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -229,11 +228,11 @@ public struct ApiInsightsSummaryStats: Codable, SdkResource {
     }
 }
 
-extension ApiInsightsSummaryStats {
-    public init(from decoder: Decoder) throws {
+public extension ApiInsightsSummaryStats {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
-        self.rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
+        totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
+        rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
     }
 }
 
@@ -289,20 +288,20 @@ public struct IssueFieldOptionsItem: Codable {
     }
 }
 
-extension IssueFieldOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension IssueFieldOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        color = try container.sdkDecodeIfPresent(.color)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -326,11 +325,11 @@ public struct ApiInsightsTimeStatsItem: Codable {
     }
 }
 
-extension ApiInsightsTimeStatsItem {
-    public init(from decoder: Decoder) throws {
+public extension ApiInsightsTimeStatsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timestamp = try container.sdkDecodeIfPresent(.timestamp)
-        self.totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
-        self.rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
+        timestamp = try container.sdkDecodeIfPresent(.timestamp)
+        totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
+        rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
     }
 }

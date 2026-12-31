@@ -19,10 +19,10 @@ public struct WebhookOrganizationRenamedChangesLogin: Codable {
     }
 }
 
-extension WebhookOrganizationRenamedChangesLogin {
-    public init(from decoder: Decoder) throws {
+public extension WebhookOrganizationRenamedChangesLogin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -40,10 +40,10 @@ public struct WebhookOrganizationRenamedChanges: Codable {
     }
 }
 
-extension WebhookOrganizationRenamedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookOrganizationRenamedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
+        login = try container.sdkDecodeIfPresent(.login)
     }
 }
 
@@ -103,17 +103,17 @@ public struct WebhookOrganizationRenamed: Codable {
     }
 }
 
-extension WebhookOrganizationRenamed {
-    public init(from decoder: Decoder) throws {
+public extension WebhookOrganizationRenamed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.membership = try container.sdkDecodeIfPresent(.membership)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        organization = try container.sdkDecodeRequired(.organization)
+        sender = try container.sdkDecodeRequired(.sender)
+        changes = try container.sdkDecodeIfPresent(.changes)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        membership = try container.sdkDecodeIfPresent(.membership)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 
