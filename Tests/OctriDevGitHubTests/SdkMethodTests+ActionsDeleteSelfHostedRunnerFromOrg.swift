@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testActionsDeleteSelfHostedRunnerFromOrg() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteSelfHostedRunnerFromOrg(
-                    org: "org",
-                    runnerId: 1
-                )
+            org: "org",
+            runnerId: 1
+        )
     }
 
     func testActionsDeleteSelfHostedRunnerFromOrg422() async throws {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("actionsDeleteSelfHostedRunnerFromOrg", "422")
         await example.expectError(422) {
-        try await client.actions.deleteSelfHostedRunnerFromOrg(
-                    org: "org",
-                    runnerId: 1
-                )
+            try await client.actions.deleteSelfHostedRunnerFromOrg(
+                org: "org",
+                runnerId: 1
+            )
         }
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
-    public struct IssuesListForRepoOptions: Codable, Sendable {
+public extension IssuesMethods {
+    struct IssuesListForRepoOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var milestone: String?
@@ -108,7 +108,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListForRepo(
+    static func issuesListForRepo(
         config: ClientConfig,
         options: IssuesListForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -124,7 +124,7 @@ extension IssuesMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/issues"
+                "/issues",
             ].joined(),
             config: config,
             query: [
@@ -145,7 +145,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListForRepo",
             options: requestOptions,
-            errors: ["301": BasicError.self, "404": BasicError.self, "422": ValidationError.self])
+            errors: ["301": BasicError.self, "404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -197,7 +198,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListForRepoPaginated(
+    static func issuesListForRepoPaginated(
         config: ClientConfig,
         options: IssuesListForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -205,13 +206,13 @@ extension IssuesMethods {
         sdkItems(issuesListForRepoPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct IssuesListForRepoPage: Sendable {
+    struct IssuesListForRepoPage: Sendable {
         public let data: [Issue]
         public let items: [Issue]
         public let hasMore: Bool
     }
 
-    public static func issuesListForRepoPages(
+    static func issuesListForRepoPages(
         config: ClientConfig,
         options: IssuesListForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -227,7 +228,9 @@ extension IssuesMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(IssuesListForRepoPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

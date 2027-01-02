@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposRemoveAppAccessRestrictions")
         let actual = try await client.repos.removeAppAccessRestrictions(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    apps: ["my-app"]
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "branch",
+            apps: ["my-app"]
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposRemoveAppAccessRestrictions", "422")
         await example.expectError(422) {
-        try await client.repos.removeAppAccessRestrictions(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    apps: ["my-app"]
-                )
+            try await client.repos.removeAppAccessRestrictions(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                apps: ["my-app"]
+            )
         }
     }
 }

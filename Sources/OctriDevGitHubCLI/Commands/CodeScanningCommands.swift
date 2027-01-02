@@ -35,7 +35,7 @@ enum CodeScanningCommands: CommandGroup {
                 "--ref",
                 "--sarif-id",
                 "--direction",
-                "--sort"
+                "--sort",
             ],
             run: runCodeScanningListRecentAnalyses
         ),

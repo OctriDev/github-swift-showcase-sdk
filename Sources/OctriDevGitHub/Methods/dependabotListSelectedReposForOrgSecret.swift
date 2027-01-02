@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
     /// `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
@@ -19,7 +19,7 @@ extension DependabotMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func dependabotListSelectedReposForOrgSecret(
+    static func dependabotListSelectedReposForOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -34,13 +34,14 @@ extension DependabotMethods {
                 sdkPathParameter("org", org),
                 "/dependabot/secrets/",
                 sdkPathParameter("secret_name", secretName),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "dependabotListSelectedReposForOrgSecret", options: requestOptions)
+            ], decoder: .json, operationId: "dependabotListSelectedReposForOrgSecret", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -55,7 +56,7 @@ extension DependabotMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func dependabotListSelectedReposForOrgSecretPaginated(
+    static func dependabotListSelectedReposForOrgSecretPaginated(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -75,13 +76,13 @@ extension DependabotMethods {
         ) { $0.items }
     }
 
-    public struct DependabotListSelectedReposForOrgSecretPage: Sendable {
+    struct DependabotListSelectedReposForOrgSecretPage: Sendable {
         public let data: DependabotListSelectedReposForOrgSecretResponse
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func dependabotListSelectedReposForOrgSecretPages(
+    static func dependabotListSelectedReposForOrgSecretPages(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -89,7 +90,7 @@ extension DependabotMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DependabotListSelectedReposForOrgSecretPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await dependabotListSelectedReposForOrgSecret(
@@ -101,12 +102,16 @@ extension DependabotMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositories
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     DependabotListSelectedReposForOrgSecretPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

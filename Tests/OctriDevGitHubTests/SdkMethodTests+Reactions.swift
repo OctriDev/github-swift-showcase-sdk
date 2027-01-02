@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsCreateForCommitComment")
         let actual = try await client.reactions.createForCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            content: example.argument("content")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reactionsCreateForCommitComment", "422")
         await example.expectError(422) {
-        try await client.reactions.createForCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content")
-                )
+            try await client.reactions.createForCommitComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1,
+                content: example.argument("content")
+            )
         }
     }
 
@@ -35,11 +35,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsCreateForIssue")
         let actual = try await client.reactions.createForIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    content: example.argument("content")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            content: example.argument("content")
+        )
         try example.expect(actual)
     }
 
@@ -47,12 +47,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reactionsCreateForIssue", "422")
         await example.expectError(422) {
-        try await client.reactions.createForIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    content: example.argument("content")
-                )
+            try await client.reactions.createForIssue(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                content: example.argument("content")
+            )
         }
     }
 
@@ -60,11 +60,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsCreateForIssueComment")
         let actual = try await client.reactions.createForIssueComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            content: example.argument("content")
+        )
         try example.expect(actual)
     }
 
@@ -72,12 +72,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reactionsCreateForIssueComment", "422")
         await example.expectError(422) {
-        try await client.reactions.createForIssueComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content")
-                )
+            try await client.reactions.createForIssueComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1,
+                content: example.argument("content")
+            )
         }
     }
 
@@ -85,11 +85,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsCreateForPullRequestReviewComment")
         let actual = try await client.reactions.createForPullRequestReviewComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            content: example.argument("content")
+        )
         try example.expect(actual)
     }
 
@@ -97,12 +97,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reactionsCreateForPullRequestReviewComment", "422")
         await example.expectError(422) {
-        try await client.reactions.createForPullRequestReviewComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content")
-                )
+            try await client.reactions.createForPullRequestReviewComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1,
+                content: example.argument("content")
+            )
         }
     }
 
@@ -110,11 +110,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsCreateForRelease")
         let actual = try await client.reactions.createForRelease(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    releaseId: 1,
-                    content: example.argument("content")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            releaseId: 1,
+            content: example.argument("content")
+        )
         try example.expect(actual)
     }
 
@@ -122,76 +122,76 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reactionsCreateForRelease", "422")
         await example.expectError(422) {
-        try await client.reactions.createForRelease(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    releaseId: 1,
-                    content: example.argument("content")
-                )
+            try await client.reactions.createForRelease(
+                owner: "octocat",
+                repo: "Hello-World",
+                releaseId: 1,
+                content: example.argument("content")
+            )
         }
     }
 
     func testReactionsDeleteForCommitComment() async throws {
         let client = try mockClient()
         _ = try await client.reactions.deleteForCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    reactionId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            reactionId: 1
+        )
     }
 
     func testReactionsDeleteForIssue() async throws {
         let client = try mockClient()
         _ = try await client.reactions.deleteForIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    reactionId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            reactionId: 1
+        )
     }
 
     func testReactionsDeleteForIssueComment() async throws {
         let client = try mockClient()
         _ = try await client.reactions.deleteForIssueComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    reactionId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            reactionId: 1
+        )
     }
 
     func testReactionsDeleteForPullRequestComment() async throws {
         let client = try mockClient()
         _ = try await client.reactions.deleteForPullRequestComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    reactionId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            reactionId: 1
+        )
     }
 
     func testReactionsDeleteForRelease() async throws {
         let client = try mockClient()
         _ = try await client.reactions.deleteForRelease(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    releaseId: 1,
-                    reactionId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            releaseId: 1,
+            reactionId: 1
+        )
     }
 
     func testReactionsListForCommitComment() async throws {
         let client = try mockClient()
         let example = try MethodExample("reactionsListForCommitComment")
         let actual = try await client.reactions.listForCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            content: example.argument("content"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -199,14 +199,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reactionsListForCommitComment", "404")
         await example.expectError(404) {
-        try await client.reactions.listForCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.reactions.listForCommitComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1,
+                content: example.argument("content"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -214,13 +214,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsListForIssue")
         let actual = try await client.reactions.listForIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            content: example.argument("content"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -228,14 +228,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reactionsListForIssue", "404")
         await example.expectError(404) {
-        try await client.reactions.listForIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.reactions.listForIssue(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                content: example.argument("content"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -243,13 +243,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsListForIssueComment")
         let actual = try await client.reactions.listForIssueComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            content: example.argument("content"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -257,14 +257,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reactionsListForIssueComment", "404")
         await example.expectError(404) {
-        try await client.reactions.listForIssueComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.reactions.listForIssueComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1,
+                content: example.argument("content"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -272,13 +272,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsListForPullRequestReviewComment")
         let actual = try await client.reactions.listForPullRequestReviewComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            content: example.argument("content"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -286,14 +286,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reactionsListForPullRequestReviewComment", "404")
         await example.expectError(404) {
-        try await client.reactions.listForPullRequestReviewComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.reactions.listForPullRequestReviewComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1,
+                content: example.argument("content"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -301,13 +301,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reactionsListForRelease")
         let actual = try await client.reactions.listForRelease(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    releaseId: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            releaseId: 1,
+            content: example.argument("content"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -315,14 +315,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reactionsListForRelease", "404")
         await example.expectError(404) {
-        try await client.reactions.listForRelease(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    releaseId: 1,
-                    content: example.argument("content"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.reactions.listForRelease(
+                owner: "octocat",
+                repo: "Hello-World",
+                releaseId: 1,
+                content: example.argument("content"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

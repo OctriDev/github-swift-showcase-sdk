@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists all packages that are owned by the authenticated user within the user's namespace, and that encountered a
     /// conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the
     /// `read:packages` scope to use this endpoint.
-    public static func packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
+    static func packagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Package] {

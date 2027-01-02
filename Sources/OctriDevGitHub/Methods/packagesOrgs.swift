@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists all packages that are in a specific organization, are readable by the requesting user, and that
     /// encountered a conflict during a Docker migration. OAuth app tokens and personal access tokens (classic) need the
     /// `read:packages` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func packagesListDockerMigrationConflictingPackagesForOrganization(
+    static func packagesListDockerMigrationConflictingPackagesForOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

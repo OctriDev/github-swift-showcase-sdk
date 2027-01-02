@@ -9,8 +9,8 @@ import Foundation
 
 public enum PullsMethods {}
 
-extension PullsMethods {
-    public struct PullsListOptions: Codable, Sendable {
+public extension PullsMethods {
+    struct PullsListOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var state: PullsListState?
@@ -75,7 +75,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsList(
+    static func pullsList(
         config: ClientConfig,
         options: PullsListOptions,
         requestOptions: RequestOptions? = nil
@@ -87,7 +87,7 @@ extension PullsMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/pulls"
+                "/pulls",
             ].joined(),
             config: config,
             query: [
@@ -98,7 +98,8 @@ extension PullsMethods {
                 SdkQueryParameter("direction", value: options.direction),
                 SdkQueryParameter("per_page", value: options.perPage),
                 SdkQueryParameter("page", value: options.page),
-            ], decoder: .json, operationId: "pullsList", options: requestOptions, errors: ["422": ValidationError.self])
+            ], decoder: .json, operationId: "pullsList", options: requestOptions, errors: ["422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -133,7 +134,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListPaginated(
+    static func pullsListPaginated(
         config: ClientConfig,
         options: PullsListOptions,
         requestOptions: RequestOptions? = nil
@@ -141,13 +142,13 @@ extension PullsMethods {
         sdkItems(pullsListPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct PullsListPage: Sendable {
+    struct PullsListPage: Sendable {
         public let data: [PullRequestSimple]
         public let items: [PullRequestSimple]
         public let hasMore: Bool
     }
 
-    public static func pullsListPages(
+    static func pullsListPages(
         config: ClientConfig,
         options: PullsListOptions,
         requestOptions: RequestOptions? = nil
@@ -163,7 +164,9 @@ extension PullsMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(PullsListPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

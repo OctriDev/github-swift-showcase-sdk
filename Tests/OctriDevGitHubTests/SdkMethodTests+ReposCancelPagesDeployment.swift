@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCancelPagesDeployment")
         _ = try await client.repos.cancelPagesDeployment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pagesDeploymentId: example.argument("pagesDeploymentId")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            pagesDeploymentId: example.argument("pagesDeploymentId")
+        )
     }
 
     func testReposCancelPagesDeployment404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposCancelPagesDeployment", "404")
         await example.expectError(404) {
-        try await client.repos.cancelPagesDeployment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pagesDeploymentId: example.argument("pagesDeploymentId")
-                )
+            try await client.repos.cancelPagesDeployment(
+                owner: "octocat",
+                repo: "Hello-World",
+                pagesDeploymentId: example.argument("pagesDeploymentId")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Replaces the list of selected
     /// repositories that are enabled for Copilot cloud agent in an organization. This method can only be called when
     /// the cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic)
@@ -17,7 +17,7 @@ extension CopilotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - selectedRepositoryIds: List of repository IDs to enable for Copilot cloud
     ///     agent.
-    public static func copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
+    static func copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
         config: ClientConfig,
         org: String,
         selectedRepositoryIds: [Int],
@@ -41,7 +41,7 @@ extension CopilotMethods {
                 "404": BasicError.self,
                 "409": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data
@@ -55,7 +55,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func copilotEnableCopilotCodingAgentForRepositoryInOrganization(
+    static func copilotEnableCopilotCodingAgentForRepositoryInOrganization(
         config: ClientConfig,
         org: String,
         repositoryId: Int,
@@ -67,7 +67,7 @@ extension CopilotMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/copilot/coding-agent/permissions/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -79,7 +79,7 @@ extension CopilotMethods {
                 "404": BasicError.self,
                 "409": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data
@@ -91,6 +91,6 @@ struct CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequestBod
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

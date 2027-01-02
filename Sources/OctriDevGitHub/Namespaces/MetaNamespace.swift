@@ -15,7 +15,7 @@ public final class MetaNamespace: Sendable {
 
     /// Get Hypermedia links to resources accessible in GitHub's REST API
     public func root(requestOptions: RequestOptions? = nil) async throws -> Root {
-        return try await MetaMethods.metaRoot(config: config, requestOptions: requestOptions)
+        try await MetaMethods.metaRoot(config: config, requestOptions: requestOptions)
     }
 
     /// Returns meta information about GitHub, including a list of GitHub's IP addresses. For more information, see
@@ -26,7 +26,7 @@ public final class MetaNamespace: Sendable {
     /// However, not all features support IPv6. You should refer to the specific documentation for each feature to
     /// determine if IPv6 is supported.
     public func get(requestOptions: RequestOptions? = nil) async throws -> ApiOverview {
-        return try await MetaMethods.metaGet(config: config, requestOptions: requestOptions)
+        try await MetaMethods.metaGet(config: config, requestOptions: requestOptions)
     }
 
     /// Returns Octocat as ASCII art. Supply the optional `s` query parameter to set the words in Octocat's speech
@@ -34,7 +34,7 @@ public final class MetaNamespace: Sendable {
     ///
     /// Get the octocat as ASCII art
     public func getOctocat(s: String? = nil, requestOptions: RequestOptions? = nil) async throws -> String {
-        return try await MetaMethods.metaGetOctocat(config: config, s: s, requestOptions: requestOptions)
+        try await MetaMethods.metaGetOctocat(config: config, s: s, requestOptions: requestOptions)
     }
 
     /// Lists the API versions supported by the service. Use this endpoint to discover the version strings available for
@@ -42,7 +42,7 @@ public final class MetaNamespace: Sendable {
     ///
     /// Get all supported GitHub API versions.
     public func getAllVersions(requestOptions: RequestOptions? = nil) async throws -> [String] {
-        return try await MetaMethods.metaGetAllVersions(config: config, requestOptions: requestOptions)
+        try await MetaMethods.metaGetAllVersions(config: config, requestOptions: requestOptions)
     }
 
     /// Returns a random sentence from the Zen of GitHub. Use it when you want a brief, randomly selected phrase; the
@@ -50,6 +50,6 @@ public final class MetaNamespace: Sendable {
     ///
     /// Get a random sentence from the Zen of GitHub
     public func getZen(requestOptions: RequestOptions? = nil) async throws -> String {
-        return try await MetaMethods.metaGetZen(config: config, requestOptions: requestOptions)
+        try await MetaMethods.metaGetZen(config: config, requestOptions: requestOptions)
     }
 }

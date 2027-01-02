@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Whether the authenticated user has starred the repository.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityCheckRepoIsStarredByAuthenticatedUser(
+    static func activityCheckRepoIsStarredByAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityStarRepoForAuthenticatedUser(
+    static func activityStarRepoForAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,

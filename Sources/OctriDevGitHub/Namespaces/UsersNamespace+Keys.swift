@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
-    public func listPublicKeysForUser(
+    func listPublicKeysForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [KeySimple] {
-        return try await UsersMethods.usersListPublicKeysForUser(
+        try await UsersMethods.usersListPublicKeysForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -25,13 +25,13 @@ extension UsersNamespace {
     }
 
     /// Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
-    public func listPublicKeysForUserPaginated(
+    func listPublicKeysForUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<KeySimple, Swift.Error> {
-        return UsersMethods.usersListPublicKeysForUserPaginated(
+        UsersMethods.usersListPublicKeysForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,

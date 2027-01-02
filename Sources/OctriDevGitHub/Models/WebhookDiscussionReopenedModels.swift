@@ -52,16 +52,16 @@ public struct WebhookDiscussionReopened: Codable, Sendable {
     }
 }
 
-extension WebhookDiscussionReopened {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionReopened {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.discussion = try container.sdkDecodeRequired(.discussion)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        discussion = try container.sdkDecodeRequired(.discussion)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 

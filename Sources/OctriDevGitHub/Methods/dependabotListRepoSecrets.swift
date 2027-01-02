@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Lists all secrets available in a repository without revealing their encrypted values. OAuth app tokens and
     /// personal access tokens (classic) need the `repo` scope to use this endpoint.
     ///
@@ -20,7 +20,7 @@ extension DependabotMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func dependabotListRepoSecrets(
+    static func dependabotListRepoSecrets(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,13 +35,14 @@ extension DependabotMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/dependabot/secrets"
+                "/dependabot/secrets",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "dependabotListRepoSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "dependabotListRepoSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension DependabotMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func dependabotListRepoSecretsPaginated(
+    static func dependabotListRepoSecretsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -77,13 +78,13 @@ extension DependabotMethods {
         ) { $0.items }
     }
 
-    public struct DependabotListRepoSecretsPage: Sendable {
+    struct DependabotListRepoSecretsPage: Sendable {
         public let data: DependabotListRepoSecretsResponse
         public let items: [DependabotSecret]
         public let hasMore: Bool
     }
 
-    public static func dependabotListRepoSecretsPages(
+    static func dependabotListRepoSecretsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -91,7 +92,7 @@ extension DependabotMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DependabotListRepoSecretsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await dependabotListRepoSecrets(
@@ -103,12 +104,16 @@ extension DependabotMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.secrets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     DependabotListRepoSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

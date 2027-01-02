@@ -24,12 +24,12 @@ public struct ReviewCustomGatesStateRequired: Codable, Sendable {
     }
 }
 
-extension ReviewCustomGatesStateRequired {
-    public init(from decoder: Decoder) throws {
+public extension ReviewCustomGatesStateRequired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environmentName = try container.sdkDecodeRequired(.environmentName)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
+        environmentName = try container.sdkDecodeRequired(.environmentName)
+        state = try container.sdkDecodeRequired(.state)
+        comment = try container.sdkDecodeIfPresent(.comment)
     }
 }
 
@@ -50,11 +50,11 @@ public struct ReviewCustomGatesCommentRequired: Codable, Sendable {
     }
 }
 
-extension ReviewCustomGatesCommentRequired {
-    public init(from decoder: Decoder) throws {
+public extension ReviewCustomGatesCommentRequired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environmentName = try container.sdkDecodeRequired(.environmentName)
-        self.comment = try container.sdkDecodeRequired(.comment)
+        environmentName = try container.sdkDecodeRequired(.environmentName)
+        comment = try container.sdkDecodeRequired(.comment)
     }
 }
 

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
-    public struct SecurityAdvisoriesCreateRepositoryAdvisoryOptions: Codable, Sendable {
+public extension SecurityAdvisoriesMethods {
+    struct SecurityAdvisoriesCreateRepositoryAdvisoryOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var summary: String
@@ -71,7 +71,7 @@ extension SecurityAdvisoriesMethods {
     ///     advisory. You must choose between setting this field or `severity`.
     ///   - startPrivateFork: Whether to create a temporary private fork of the
     ///     repository to collaborate on a fix.
-    public static func securityAdvisoriesCreateRepositoryAdvisory(
+    static func securityAdvisoriesCreateRepositoryAdvisory(
         config: ClientConfig,
         options: SecurityAdvisoriesCreateRepositoryAdvisoryOptions,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,7 @@ extension SecurityAdvisoriesMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/security-advisories"
+                "/security-advisories",
             ].joined(),
             config: config,
             body: requestBody,
@@ -99,7 +99,7 @@ extension SecurityAdvisoriesMethods {
             errors: [
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": RepositoryAdvisoryDescriptionValidationError.self
+                "422": RepositoryAdvisoryDescriptionValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -126,27 +126,27 @@ extension SecurityAdvisoriesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.summary, forKey: SdkCodingKey("summary"))
-            try keyedContainer.encode(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encode(self.vulnerabilities, forKey: SdkCodingKey("vulnerabilities"))
-            try keyedContainer.encodeIfPresent(self.cveId, forKey: SdkCodingKey("cve_id"))
-            try keyedContainer.encodeIfPresent(self.cweIds, forKey: SdkCodingKey("cwe_ids"))
-            try keyedContainer.encodeIfPresent(self.credits, forKey: SdkCodingKey("credits"))
-            try keyedContainer.encodeIfPresent(self.severity, forKey: SdkCodingKey("severity"))
-            try keyedContainer.encodeIfPresent(self.cvssVectorString, forKey: SdkCodingKey("cvss_vector_string"))
-            try keyedContainer.encodeIfPresent(self.startPrivateFork, forKey: SdkCodingKey("start_private_fork"))
+            try keyedContainer.encode(summary, forKey: SdkCodingKey("summary"))
+            try keyedContainer.encode(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encode(vulnerabilities, forKey: SdkCodingKey("vulnerabilities"))
+            try keyedContainer.encodeIfPresent(cveId, forKey: SdkCodingKey("cve_id"))
+            try keyedContainer.encodeIfPresent(cweIds, forKey: SdkCodingKey("cwe_ids"))
+            try keyedContainer.encodeIfPresent(credits, forKey: SdkCodingKey("credits"))
+            try keyedContainer.encodeIfPresent(severity, forKey: SdkCodingKey("severity"))
+            try keyedContainer.encodeIfPresent(cvssVectorString, forKey: SdkCodingKey("cvss_vector_string"))
+            try keyedContainer.encodeIfPresent(startPrivateFork, forKey: SdkCodingKey("start_private_fork"))
         }
 
         init(options: SecurityAdvisoriesCreateRepositoryAdvisoryOptions) {
-            self.summary = options.summary
-            self.description = options.description
-            self.vulnerabilities = options.vulnerabilities
-            self.cveId = options.cveId
-            self.cweIds = options.cweIds
-            self.credits = options.credits
-            self.severity = options.severity
-            self.cvssVectorString = options.cvssVectorString
-            self.startPrivateFork = options.startPrivateFork
+            summary = options.summary
+            description = options.description
+            vulnerabilities = options.vulnerabilities
+            cveId = options.cveId
+            cweIds = options.cweIds
+            credits = options.credits
+            severity = options.severity
+            cvssVectorString = options.cvssVectorString
+            startPrivateFork = options.startPrivateFork
         }
     }
 }

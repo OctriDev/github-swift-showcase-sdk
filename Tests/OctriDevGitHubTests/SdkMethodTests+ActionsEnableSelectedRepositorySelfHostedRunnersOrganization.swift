@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testActionsEnableSelectedRepositorySelfHostedRunnersOrganization() async throws {
         let client = try mockClient()
         _ = try await client.actions.enableSelectedRepositorySelfHostedRunnersOrganization(
-                    org: "org",
-                    repositoryId: 1
-                )
+            org: "org",
+            repositoryId: 1
+        )
     }
 
     func testActionsEnableSelectedRepositorySelfHostedRunnersOrganization403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsEnableSelectedRepositorySelfHostedRunnersOrganization", "403")
         await example.expectError(403) {
-        try await client.actions.enableSelectedRepositorySelfHostedRunnersOrganization(
-                    org: "org",
-                    repositoryId: 1
-                )
+            try await client.actions.enableSelectedRepositorySelfHostedRunnersOrganization(
+                org: "org",
+                repositoryId: 1
+            )
         }
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsConvertMemberToOutsideCollaborator")
         let actual = try await client.orgs.convertMemberToOutsideCollaborator(
-                    org: "org",
-                    username: "Example Name",
-                    async: true
-                )
+            org: "org",
+            username: "Example Name",
+            async: true
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsConvertMemberToOutsideCollaborator", "404")
         await example.expectError(404) {
-        try await client.orgs.convertMemberToOutsideCollaborator(
-                    org: "org",
-                    username: "Example Name",
-                    async: true
-                )
+            try await client.orgs.convertMemberToOutsideCollaborator(
+                org: "org",
+                username: "Example Name",
+                async: true
+            )
         }
     }
 }

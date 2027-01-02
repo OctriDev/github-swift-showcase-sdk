@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
-    public struct SecurityAdvisoriesUpdateRepositoryAdvisoryOptions: Codable, Sendable {
+public extension SecurityAdvisoriesMethods {
+    struct SecurityAdvisoriesUpdateRepositoryAdvisoryOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var ghsaId: String
@@ -85,7 +85,7 @@ extension SecurityAdvisoriesMethods {
     ///     to the advisory.
     ///   - collaboratingTeams: A list of team slugs which have been granted write
     ///     access to the advisory.
-    public static func securityAdvisoriesUpdateRepositoryAdvisory(
+    static func securityAdvisoriesUpdateRepositoryAdvisory(
         config: ClientConfig,
         options: SecurityAdvisoriesUpdateRepositoryAdvisoryOptions,
         requestOptions: RequestOptions? = nil
@@ -108,7 +108,7 @@ extension SecurityAdvisoriesMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/security-advisories/",
-                sdkPathParameter("ghsa_id", options.ghsaId)
+                sdkPathParameter("ghsa_id", options.ghsaId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -145,31 +145,31 @@ extension SecurityAdvisoriesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.summary, forKey: SdkCodingKey("summary"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.cveId, forKey: SdkCodingKey("cve_id"))
-            try keyedContainer.encodeIfPresent(self.vulnerabilities, forKey: SdkCodingKey("vulnerabilities"))
-            try keyedContainer.encodeIfPresent(self.cweIds, forKey: SdkCodingKey("cwe_ids"))
-            try keyedContainer.encodeIfPresent(self.credits, forKey: SdkCodingKey("credits"))
-            try keyedContainer.encodeIfPresent(self.severity, forKey: SdkCodingKey("severity"))
-            try keyedContainer.encodeIfPresent(self.cvssVectorString, forKey: SdkCodingKey("cvss_vector_string"))
-            try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-            try keyedContainer.encodeIfPresent(self.collaboratingUsers, forKey: SdkCodingKey("collaborating_users"))
-            try keyedContainer.encodeIfPresent(self.collaboratingTeams, forKey: SdkCodingKey("collaborating_teams"))
+            try keyedContainer.encodeIfPresent(summary, forKey: SdkCodingKey("summary"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(cveId, forKey: SdkCodingKey("cve_id"))
+            try keyedContainer.encodeIfPresent(vulnerabilities, forKey: SdkCodingKey("vulnerabilities"))
+            try keyedContainer.encodeIfPresent(cweIds, forKey: SdkCodingKey("cwe_ids"))
+            try keyedContainer.encodeIfPresent(credits, forKey: SdkCodingKey("credits"))
+            try keyedContainer.encodeIfPresent(severity, forKey: SdkCodingKey("severity"))
+            try keyedContainer.encodeIfPresent(cvssVectorString, forKey: SdkCodingKey("cvss_vector_string"))
+            try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(collaboratingUsers, forKey: SdkCodingKey("collaborating_users"))
+            try keyedContainer.encodeIfPresent(collaboratingTeams, forKey: SdkCodingKey("collaborating_teams"))
         }
 
         init(options: SecurityAdvisoriesUpdateRepositoryAdvisoryOptions) {
-            self.summary = options.summary
-            self.description = options.description
-            self.cveId = options.cveId
-            self.vulnerabilities = options.vulnerabilities
-            self.cweIds = options.cweIds
-            self.credits = options.credits
-            self.severity = options.severity
-            self.cvssVectorString = options.cvssVectorString
-            self.state = options.state
-            self.collaboratingUsers = options.collaboratingUsers
-            self.collaboratingTeams = options.collaboratingTeams
+            summary = options.summary
+            description = options.description
+            cveId = options.cveId
+            vulnerabilities = options.vulnerabilities
+            cweIds = options.cweIds
+            credits = options.credits
+            severity = options.severity
+            cvssVectorString = options.cvssVectorString
+            state = options.state
+            collaboratingUsers = options.collaboratingUsers
+            collaboratingTeams = options.collaboratingTeams
         }
     }
 }

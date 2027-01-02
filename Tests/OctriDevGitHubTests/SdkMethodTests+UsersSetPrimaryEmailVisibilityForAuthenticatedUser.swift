@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersSetPrimaryEmailVisibilityForAuthenticatedUser")
         let actual = try await client.users.setPrimaryEmailVisibilityForAuthenticatedUser(
-                    visibility: example.argument("visibility")
-                )
+            visibility: example.argument("visibility")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersSetPrimaryEmailVisibilityForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.setPrimaryEmailVisibilityForAuthenticatedUser(
-                    visibility: example.argument("visibility")
-                )
+            try await client.users.setPrimaryEmailVisibilityForAuthenticatedUser(
+                visibility: example.argument("visibility")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
+public extension SecurityAdvisoriesMethods {
     /// Create a temporary private fork to collaborate on fixing a security vulnerability in a repository. Repository
     /// administrators, organization owners, and security managers can create a temporary private fork. The original
     /// reporter of a privately reported vulnerability can also create one while they remain a collaborator on the
@@ -20,7 +20,7 @@ extension SecurityAdvisoriesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - ghsaId: The GHSA (GitHub Security Advisory) identifier of the advisory.
-    public static func securityAdvisoriesCreateFork(
+    static func securityAdvisoriesCreateFork(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension SecurityAdvisoriesMethods {
                 sdkPathParameter("repo", repo),
                 "/security-advisories/",
                 sdkPathParameter("ghsa_id", ghsaId),
-                "/forks"
+                "/forks",
             ].joined(),
             config: config,
             decoder: .json,
@@ -46,7 +46,7 @@ extension SecurityAdvisoriesMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()

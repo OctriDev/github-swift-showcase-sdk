@@ -17,10 +17,10 @@ public struct CodeownersErrors: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeownersErrors {
-    public init(from decoder: Decoder) throws {
+public extension CodeownersErrors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -77,15 +77,15 @@ public struct CodeownersErrorsErrorsItem: Codable, Sendable {
     }
 }
 
-extension CodeownersErrorsErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension CodeownersErrorsErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.line = try container.sdkDecodeRequired(.line)
-        self.column = try container.sdkDecodeRequired(.column)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.suggestion = try container.sdkDecodeIfPresent(.suggestion)
+        line = try container.sdkDecodeRequired(.line)
+        column = try container.sdkDecodeRequired(.column)
+        kind = try container.sdkDecodeRequired(.kind)
+        message = try container.sdkDecodeRequired(.message)
+        path = try container.sdkDecodeRequired(.path)
+        source = try container.sdkDecodeIfPresent(.source)
+        suggestion = try container.sdkDecodeIfPresent(.suggestion)
     }
 }

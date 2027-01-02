@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets all custom deployment protection rule integrations that are available for an environment. The authenticated
     /// user must have admin or owner permissions to the repository to use this endpoint. For more information about
     /// environments, see "Using environments for deployment." For more information about the app that is providing this
@@ -25,7 +25,7 @@ extension ReposMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func reposListCustomDeploymentRuleIntegrations(
+    static func reposListCustomDeploymentRuleIntegrations(
         config: ClientConfig,
         environmentName: String,
         repo: String,
@@ -43,13 +43,14 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
-                "/deployment_protection_rules/apps"
+                "/deployment_protection_rules/apps",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "reposListCustomDeploymentRuleIntegrations", options: requestOptions)
+            ], decoder: .json, operationId: "reposListCustomDeploymentRuleIntegrations", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

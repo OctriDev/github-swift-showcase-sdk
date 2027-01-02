@@ -7,21 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InteractionsMethods {
+public extension InteractionsMethods {
     /// Shows which type of GitHub user can interact with your public repositories and when the restriction expires.
-    public static func interactionsGetRestrictionsForAuthenticatedUser(
+    static func interactionsGetRestrictionsForAuthenticatedUser(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsGetRestrictionsForAuthenticatedUserResponse {
         let responseEnvelope: SdkResponse<InteractionsGetRestrictionsForAuthenticatedUserResponse> =
             try await sdkRequest(
-            "GET",
-            "/user/interaction-limits",
-            config: config,
-            decoder: .json,
-            operationId: "interactionsGetRestrictionsForAuthenticatedUser",
-            options: requestOptions
-        )
+                "GET",
+                "/user/interaction-limits",
+                config: config,
+                decoder: .json,
+                operationId: "interactionsGetRestrictionsForAuthenticatedUser",
+                options: requestOptions
+            )
         return responseEnvelope.data
     }
 
@@ -33,7 +33,7 @@ extension InteractionsMethods {
     ///   - limit: The type of GitHub user that can comment, open issues, or create
     ///     pull requests while the interaction limit is in effect.
     ///   - expiry: The duration of the interaction restriction. Default: `one_day`.
-    public static func interactionsSetRestrictionsForAuthenticatedUser(
+    static func interactionsSetRestrictionsForAuthenticatedUser(
         config: ClientConfig,
         limit: InteractionGroup,
         expiry: InteractionExpiry? = nil,
@@ -55,7 +55,7 @@ extension InteractionsMethods {
     }
 
     /// Removes any interaction restrictions from your public repositories.
-    public static func interactionsRemoveRestrictionsForAuthenticatedUser(
+    static func interactionsRemoveRestrictionsForAuthenticatedUser(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
@@ -77,7 +77,7 @@ struct InteractionsSetRestrictionsForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.limit, forKey: SdkCodingKey("limit"))
-        try keyedContainer.encodeIfPresent(self.expiry, forKey: SdkCodingKey("expiry"))
+        try keyedContainer.encode(limit, forKey: SdkCodingKey("limit"))
+        try keyedContainer.encodeIfPresent(expiry, forKey: SdkCodingKey("expiry"))
     }
 }

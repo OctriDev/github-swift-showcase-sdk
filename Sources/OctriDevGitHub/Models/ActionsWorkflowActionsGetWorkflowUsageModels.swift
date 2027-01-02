@@ -17,10 +17,10 @@ public struct WorkflowUsage: Codable, Sendable, SdkResource {
     }
 }
 
-extension WorkflowUsage {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billable = try container.sdkDecodeRequired(.billable)
+        billable = try container.sdkDecodeRequired(.billable)
     }
 }
 
@@ -36,10 +36,10 @@ public struct WorkflowUsageBillableMACOS: Codable, Sendable {
     }
 }
 
-extension WorkflowUsageBillableMACOS {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowUsageBillableMACOS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalMs = try container.sdkDecodeIfPresent(.totalMs)
+        totalMs = try container.sdkDecodeIfPresent(.totalMs)
     }
 }
 
@@ -55,10 +55,10 @@ public struct WorkflowUsageBillableUBUNTU: Codable, Sendable {
     }
 }
 
-extension WorkflowUsageBillableUBUNTU {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowUsageBillableUBUNTU {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalMs = try container.sdkDecodeIfPresent(.totalMs)
+        totalMs = try container.sdkDecodeIfPresent(.totalMs)
     }
 }
 
@@ -74,10 +74,10 @@ public struct WorkflowUsageBillableWINDOWS: Codable, Sendable {
     }
 }
 
-extension WorkflowUsageBillableWINDOWS {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowUsageBillableWINDOWS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalMs = try container.sdkDecodeIfPresent(.totalMs)
+        totalMs = try container.sdkDecodeIfPresent(.totalMs)
     }
 }
 
@@ -103,11 +103,11 @@ public struct WorkflowUsageBillable: Codable, Sendable {
     }
 }
 
-extension WorkflowUsageBillable {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowUsageBillable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ubuntu = try container.sdkDecodeIfPresent(.ubuntu)
-        self.macos = try container.sdkDecodeIfPresent(.macos)
-        self.windows = try container.sdkDecodeIfPresent(.windows)
+        ubuntu = try container.sdkDecodeIfPresent(.ubuntu)
+        macos = try container.sdkDecodeIfPresent(.macos)
+        windows = try container.sdkDecodeIfPresent(.windows)
     }
 }

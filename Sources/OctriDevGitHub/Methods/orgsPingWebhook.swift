@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// This will trigger a [ping event](https://docs.github.com/webhooks/#ping-event) to be sent to the hook. You must
     /// be an organization owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need
     /// `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not create and users cannot
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func orgsPingWebhook(
+    static func orgsPingWebhook(
         config: ClientConfig,
         org: String,
         hookId: Int,

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Add one or more social accounts to the authenticated user's profile. OAuth app tokens and personal access tokens
     /// (classic) need the `user` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - accountUrls: Full URLs for the social media profiles to add.
-    public static func usersAddSocialAccountForAuthenticatedUser(
+    static func usersAddSocialAccountForAuthenticatedUser(
         config: ClientConfig,
         accountUrls: [String],
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResources()
@@ -43,7 +43,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - accountUrls: Full URLs for the social media profiles to delete.
-    public static func usersDeleteSocialAccountForAuthenticatedUser(
+    static func usersDeleteSocialAccountForAuthenticatedUser(
         config: ClientConfig,
         accountUrls: [String],
         requestOptions: RequestOptions? = nil
@@ -62,7 +62,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -74,7 +74,7 @@ struct UsersAddSocialAccountForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.accountUrls, forKey: SdkCodingKey("account_urls"))
+        try keyedContainer.encode(accountUrls, forKey: SdkCodingKey("account_urls"))
     }
 }
 
@@ -83,6 +83,6 @@ struct UsersDeleteSocialAccountForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.accountUrls, forKey: SdkCodingKey("account_urls"))
+        try keyedContainer.encode(accountUrls, forKey: SdkCodingKey("account_urls"))
     }
 }

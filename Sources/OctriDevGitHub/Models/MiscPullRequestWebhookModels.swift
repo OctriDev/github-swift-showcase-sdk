@@ -274,77 +274,77 @@ extension PullRequestWebhook {
     }
 }
 
-extension PullRequestWebhook {
+public extension PullRequestWebhook {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.url),
-            id: try container.sdkDecodeRequired(.id),
-            nodeId: try container.sdkDecodeRequired(.nodeId),
-            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
-            diffUrl: try container.sdkDecodeRequired(.diffUrl),
-            patchUrl: try container.sdkDecodeRequired(.patchUrl),
-            issueUrl: try container.sdkDecodeRequired(.issueUrl),
-            commitsUrl: try container.sdkDecodeRequired(.commitsUrl),
-            reviewCommentsUrl: try container.sdkDecodeRequired(.reviewCommentsUrl),
-            reviewCommentUrl: try container.sdkDecodeRequired(.reviewCommentUrl),
-            commentsUrl: try container.sdkDecodeRequired(.commentsUrl),
-            statusesUrl: try container.sdkDecodeRequired(.statusesUrl),
-            number: try container.sdkDecodeRequired(.number),
-            state: try container.sdkDecodeRequired(.state),
-            locked: try container.sdkDecodeRequired(.locked),
-            title: try container.sdkDecodeRequired(.title),
-            user: try container.sdkDecodeRequired(.user),
-            body: try container.sdkDecodeIfPresent(.body),
-            labels: try container.sdkDecodeRequired(.labels),
-            milestone: try container.sdkDecodeIfPresent(.milestone),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            updatedAt: try container.sdkDecodeRequired(.updatedAt),
-            closedAt: try container.sdkDecodeIfPresent(.closedAt),
-            mergedAt: try container.sdkDecodeIfPresent(.mergedAt),
-            mergeCommitSha: try container.sdkDecodeIfPresent(.mergeCommitSha),
-            assignee: try container.sdkDecodeIfPresent(.assignee),
-            head: try container.sdkDecodeRequired(.head),
-            base: try container.sdkDecodeRequired(.base),
-            links: try container.sdkDecodeRequired(.links),
-            authorAssociation: try container.sdkDecodeRequired(.authorAssociation),
-            autoMerge: try container.sdkDecodeIfPresent(.autoMerge),
-            merged: try container.sdkDecodeRequired(.merged),
-            mergeable: try container.sdkDecodeIfPresent(.mergeable),
-            mergeableState: try container.sdkDecodeRequired(.mergeableState),
-            mergedBy: try container.sdkDecodeIfPresent(.mergedBy),
-            comments: try container.sdkDecodeRequired(.comments),
-            reviewComments: try container.sdkDecodeRequired(.reviewComments),
-            maintainerCanModify: try container.sdkDecodeRequired(.maintainerCanModify),
-            commits: try container.sdkDecodeRequired(.commits),
-            additions: try container.sdkDecodeRequired(.additions),
-            deletions: try container.sdkDecodeRequired(.deletions),
-            changedFiles: try container.sdkDecodeRequired(.changedFiles)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.url),
+            id: container.sdkDecodeRequired(.id),
+            nodeId: container.sdkDecodeRequired(.nodeId),
+            htmlUrl: container.sdkDecodeRequired(.htmlUrl),
+            diffUrl: container.sdkDecodeRequired(.diffUrl),
+            patchUrl: container.sdkDecodeRequired(.patchUrl),
+            issueUrl: container.sdkDecodeRequired(.issueUrl),
+            commitsUrl: container.sdkDecodeRequired(.commitsUrl),
+            reviewCommentsUrl: container.sdkDecodeRequired(.reviewCommentsUrl),
+            reviewCommentUrl: container.sdkDecodeRequired(.reviewCommentUrl),
+            commentsUrl: container.sdkDecodeRequired(.commentsUrl),
+            statusesUrl: container.sdkDecodeRequired(.statusesUrl),
+            number: container.sdkDecodeRequired(.number),
+            state: container.sdkDecodeRequired(.state),
+            locked: container.sdkDecodeRequired(.locked),
+            title: container.sdkDecodeRequired(.title),
+            user: container.sdkDecodeRequired(.user),
+            body: container.sdkDecodeIfPresent(.body),
+            labels: container.sdkDecodeRequired(.labels),
+            milestone: container.sdkDecodeIfPresent(.milestone),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            updatedAt: container.sdkDecodeRequired(.updatedAt),
+            closedAt: container.sdkDecodeIfPresent(.closedAt),
+            mergedAt: container.sdkDecodeIfPresent(.mergedAt),
+            mergeCommitSha: container.sdkDecodeIfPresent(.mergeCommitSha),
+            assignee: container.sdkDecodeIfPresent(.assignee),
+            head: container.sdkDecodeRequired(.head),
+            base: container.sdkDecodeRequired(.base),
+            links: container.sdkDecodeRequired(.links),
+            authorAssociation: container.sdkDecodeRequired(.authorAssociation),
+            autoMerge: container.sdkDecodeIfPresent(.autoMerge),
+            merged: container.sdkDecodeRequired(.merged),
+            mergeable: container.sdkDecodeIfPresent(.mergeable),
+            mergeableState: container.sdkDecodeRequired(.mergeableState),
+            mergedBy: container.sdkDecodeIfPresent(.mergedBy),
+            comments: container.sdkDecodeRequired(.comments),
+            reviewComments: container.sdkDecodeRequired(.reviewComments),
+            maintainerCanModify: container.sdkDecodeRequired(.maintainerCanModify),
+            commits: container.sdkDecodeRequired(.commits),
+            additions: container.sdkDecodeRequired(.additions),
+            deletions: container.sdkDecodeRequired(.deletions),
+            changedFiles: container.sdkDecodeRequired(.changedFiles)
         )
-        self.activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.requestedReviewers = try container.sdkDecodeIfPresent(.requestedReviewers)
-        self.requestedTeams = try container.sdkDecodeIfPresent(.requestedTeams)
-        self.stack = try container.sdkDecodeIfPresent(.stack)
-        self.draft = try container.sdkDecodeIfPresent(.draft)
-        self.rebaseable = try container.sdkDecodeIfPresent(.rebaseable)
-        self.allowAutoMerge = try container.sdkDecodeIfPresent(.allowAutoMerge)
-        self.allowUpdateBranch = try container.sdkDecodeIfPresent(.allowUpdateBranch)
-        self.deleteBranchOnMerge = try container.sdkDecodeIfPresent(.deleteBranchOnMerge)
-        self.mergeCommitMessage = try container.sdkDecodeIfPresent(.mergeCommitMessage)
-        self.mergeCommitTitle = try container.sdkDecodeIfPresent(.mergeCommitTitle)
-        self.squashMergeCommitMessage = try container.sdkDecodeIfPresent(.squashMergeCommitMessage)
-        self.squashMergeCommitTitle = try container.sdkDecodeIfPresent(.squashMergeCommitTitle)
-        self.useSquashPrTitleAsDefault = try container.sdkDecodeIfPresent(.useSquashPrTitleAsDefault)
+        activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        requestedReviewers = try container.sdkDecodeIfPresent(.requestedReviewers)
+        requestedTeams = try container.sdkDecodeIfPresent(.requestedTeams)
+        stack = try container.sdkDecodeIfPresent(.stack)
+        draft = try container.sdkDecodeIfPresent(.draft)
+        rebaseable = try container.sdkDecodeIfPresent(.rebaseable)
+        allowAutoMerge = try container.sdkDecodeIfPresent(.allowAutoMerge)
+        allowUpdateBranch = try container.sdkDecodeIfPresent(.allowUpdateBranch)
+        deleteBranchOnMerge = try container.sdkDecodeIfPresent(.deleteBranchOnMerge)
+        mergeCommitMessage = try container.sdkDecodeIfPresent(.mergeCommitMessage)
+        mergeCommitTitle = try container.sdkDecodeIfPresent(.mergeCommitTitle)
+        squashMergeCommitMessage = try container.sdkDecodeIfPresent(.squashMergeCommitMessage)
+        squashMergeCommitTitle = try container.sdkDecodeIfPresent(.squashMergeCommitTitle)
+        useSquashPrTitleAsDefault = try container.sdkDecodeIfPresent(.useSquashPrTitleAsDefault)
         try sdkValidateConstraintsFromUrl()
         try sdkValidateConstraintsFromMergedAt()
     }
 }
 
-extension PullRequestWebhook {
+public extension PullRequestWebhook {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         url: String,
         id: Int,
         nodeId: String,
@@ -469,18 +469,18 @@ extension PullRequestWebhook {
 
 extension PullRequestWebhook {
     func sdkValidateConstraintsFromUrl() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("diff_url", self.diffUrl)
-            try sdkValidateUri("patch_url", self.patchUrl)
-            try sdkValidateUri("issue_url", self.issueUrl)
-            try sdkValidateUri("commits_url", self.commitsUrl)
-            try sdkValidateUri("review_comments_url", self.reviewCommentsUrl)
-            try sdkValidateUri("comments_url", self.commentsUrl)
-            try sdkValidateUri("statuses_url", self.statusesUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.closedAt {
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("diff_url", diffUrl)
+        try sdkValidateUri("patch_url", patchUrl)
+        try sdkValidateUri("issue_url", issueUrl)
+        try sdkValidateUri("commits_url", commitsUrl)
+        try sdkValidateUri("review_comments_url", reviewCommentsUrl)
+        try sdkValidateUri("comments_url", commentsUrl)
+        try sdkValidateUri("statuses_url", statusesUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
     }
@@ -488,7 +488,7 @@ extension PullRequestWebhook {
 
 extension PullRequestWebhook {
     func sdkValidateConstraintsFromMergedAt() throws {
-        if let value = self.mergedAt {
+        if let value = mergedAt {
             try sdkValidateDateTime("merged_at", sdkWireString(value))
         }
     }
@@ -520,13 +520,13 @@ public struct IssueReferenceIssueType: Codable, Sendable {
     }
 }
 
-extension IssueReferenceIssueType {
-    public init(from decoder: Decoder) throws {
+public extension IssueReferenceIssueType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeIfPresent(.color)
     }
 }
 
@@ -560,13 +560,13 @@ public struct MergeGroup: Codable, Sendable {
     }
 }
 
-extension MergeGroup {
-    public init(from decoder: Decoder) throws {
+public extension MergeGroup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.headSha = try container.sdkDecodeRequired(.headSha)
-        self.headRef = try container.sdkDecodeRequired(.headRef)
-        self.baseSha = try container.sdkDecodeRequired(.baseSha)
-        self.baseRef = try container.sdkDecodeRequired(.baseRef)
-        self.headCommit = try container.sdkDecodeRequired(.headCommit)
+        headSha = try container.sdkDecodeRequired(.headSha)
+        headRef = try container.sdkDecodeRequired(.headRef)
+        baseSha = try container.sdkDecodeRequired(.baseSha)
+        baseRef = try container.sdkDecodeRequired(.baseRef)
+        headCommit = try container.sdkDecodeRequired(.headCommit)
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposUpdateOrgRulesetOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposUpdateOrgRulesetOptions: Codable, Sendable {
         public var org: String
         public var rulesetId: Int
         public var name: String?
@@ -62,7 +62,7 @@ extension ReposMethods {
     ///     policy rulesets, the conditions object should only contain the
     ///     `repository_name`, the `repository_id`, or the `repository_property`.
     ///   - rules: An array of rules within the ruleset.
-    public static func reposUpdateOrgRuleset(
+    static func reposUpdateOrgRuleset(
         config: ClientConfig,
         options: ReposUpdateOrgRulesetOptions,
         requestOptions: RequestOptions? = nil
@@ -75,7 +75,7 @@ extension ReposMethods {
                 "/orgs/",
                 sdkPathParameter("org", options.org),
                 "/rulesets/",
-                sdkPathParameter("ruleset_id", options.rulesetId)
+                sdkPathParameter("ruleset_id", options.rulesetId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -110,20 +110,20 @@ struct ReposUpdateOrgRulesetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
-        try keyedContainer.encodeIfPresent(self.enforcement, forKey: SdkCodingKey("enforcement"))
-        try keyedContainer.encodeIfPresent(self.bypassActors, forKey: SdkCodingKey("bypass_actors"))
-        try keyedContainer.encodeIfPresent(self.conditions, forKey: SdkCodingKey("conditions"))
-        try keyedContainer.encodeIfPresent(self.rules, forKey: SdkCodingKey("rules"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
+        try keyedContainer.encodeIfPresent(enforcement, forKey: SdkCodingKey("enforcement"))
+        try keyedContainer.encodeIfPresent(bypassActors, forKey: SdkCodingKey("bypass_actors"))
+        try keyedContainer.encodeIfPresent(conditions, forKey: SdkCodingKey("conditions"))
+        try keyedContainer.encodeIfPresent(rules, forKey: SdkCodingKey("rules"))
     }
 
     init(options: ReposMethods.ReposUpdateOrgRulesetOptions) {
-        self.name = options.name
-        self.target = options.target
-        self.enforcement = options.enforcement
-        self.bypassActors = options.bypassActors
-        self.conditions = options.conditions
-        self.rules = options.rules
+        name = options.name
+        target = options.target
+        enforcement = options.enforcement
+        bypassActors = options.bypassActors
+        conditions = options.conditions
+        rules = options.rules
     }
 }

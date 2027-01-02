@@ -18,7 +18,7 @@ enum ActionsRunsCommands: CommandGroup {
                 "--created",
                 "--exclude-pull-requests",
                 "--check-suite-id",
-                "--head-sha"
+                "--head-sha",
             ],
             run: runActionsListWorkflowRunsForRepo
         ),

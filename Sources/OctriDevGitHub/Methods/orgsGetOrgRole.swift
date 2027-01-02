@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Gets an organization role that is available to this organization. For more information on organization roles,
     /// see "Using organization roles." To use this endpoint, the authenticated user must be one of: - An administrator
     /// for the organization. - An organization member (or a member of a team) assigned a custom organization role that
@@ -18,7 +18,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - roleId: The unique identifier of the role.
-    public static func orgsGetOrgRole(
+    static func orgsGetOrgRole(
         config: ClientConfig,
         org: String,
         roleId: Int,
@@ -30,7 +30,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/organization-roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,

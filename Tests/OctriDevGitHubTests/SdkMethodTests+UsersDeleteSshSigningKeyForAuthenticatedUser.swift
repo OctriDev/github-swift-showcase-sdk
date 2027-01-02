@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testUsersDeleteSshSigningKeyForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.users.deleteSshSigningKeyForAuthenticatedUser(
-                    sshSigningKeyId: 1
-                )
+            sshSigningKeyId: 1
+        )
     }
 
     func testUsersDeleteSshSigningKeyForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersDeleteSshSigningKeyForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.deleteSshSigningKeyForAuthenticatedUser(
-                    sshSigningKeyId: 1
-                )
+            try await client.users.deleteSshSigningKeyForAuthenticatedUser(
+                sshSigningKeyId: 1
+            )
         }
     }
 }

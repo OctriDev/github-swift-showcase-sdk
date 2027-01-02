@@ -23,11 +23,11 @@ public struct ActionsPolicyWorkflowPathConditionWorkflowPath: Codable, Sendable 
     }
 }
 
-extension ActionsPolicyWorkflowPathConditionWorkflowPath {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyWorkflowPathConditionWorkflowPath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.include = try container.sdkDecodeRequired(.include)
-        self.exclude = try container.sdkDecodeRequired(.exclude)
+        include = try container.sdkDecodeRequired(.include)
+        exclude = try container.sdkDecodeRequired(.exclude)
     }
 }
 
@@ -44,10 +44,10 @@ public struct ActionsPolicyLinksHtml: Codable, Sendable {
     }
 }
 
-extension ActionsPolicyLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeIfPresent(.href)
+        href = try container.sdkDecodeIfPresent(.href)
     }
 }
 
@@ -74,12 +74,12 @@ public struct ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepository
     }
 }
 
-extension ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationProperty = try container.sdkDecodeRequired(.organizationProperty)
-        self.repositoryName = try container.sdkDecodeRequired(.repositoryName)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        organizationProperty = try container.sdkDecodeRequired(.organizationProperty)
+        repositoryName = try container.sdkDecodeRequired(.repositoryName)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 
@@ -101,11 +101,11 @@ public struct ActionsPolicyOrgConditionsWithRepositoryName: Codable, Sendable {
     }
 }
 
-extension ActionsPolicyOrgConditionsWithRepositoryName {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyOrgConditionsWithRepositoryName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryName = try container.sdkDecodeRequired(.repositoryName)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        repositoryName = try container.sdkDecodeRequired(.repositoryName)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 

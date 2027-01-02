@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apiInsightsGetTimeStatsByActor")
         let actual = try await client.orgs.apiInsightsGetTimeStatsByActor(
-                    org: "org",
-                    actorType: example.argument("actorType"),
-                    actorId: 1,
-                    minTimestamp: "2024-01-01T00:00:00Z",
-                    timestampIncrement: "2024-01-01T00:00:00Z",
-                    maxTimestamp: "2024-01-01T00:00:00Z"
-                )
+            org: "org",
+            actorType: example.argument("actorType"),
+            actorId: 1,
+            minTimestamp: "2024-01-01T00:00:00Z",
+            timestampIncrement: "2024-01-01T00:00:00Z",
+            maxTimestamp: "2024-01-01T00:00:00Z"
+        )
         try example.expect(actual)
     }
 }

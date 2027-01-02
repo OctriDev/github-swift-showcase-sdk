@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningListRecentAnalyses")
         let actual = try await client.codeScanning.listRecentAnalyses(
-                    options: CodeScanningMethods.CodeScanningListRecentAnalysesOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        toolName: example.argument("toolName"),
-                        toolGuid: example.argument("toolGuid"),
-                        page: 1,
-                        perPage: 30,
-                        pr: 1,
-                        ref: example.argument("ref"),
-                        sarifId: example.argument("sarifId"),
-                        direction: example.argument("direction"),
-                        sort: example.argument("sort")
-                    )
-                )
+            options: CodeScanningMethods.CodeScanningListRecentAnalysesOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                toolName: example.argument("toolName"),
+                toolGuid: example.argument("toolGuid"),
+                page: 1,
+                perPage: 30,
+                pr: 1,
+                ref: example.argument("ref"),
+                sarifId: example.argument("sarifId"),
+                direction: example.argument("direction"),
+                sort: example.argument("sort")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningListRecentAnalyses", "403")
         await example.expectError(403) {
-        try await client.codeScanning.listRecentAnalyses(
-                    options: CodeScanningMethods.CodeScanningListRecentAnalysesOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        toolName: example.argument("toolName"),
-                        toolGuid: example.argument("toolGuid"),
-                        page: 1,
-                        perPage: 30,
-                        pr: 1,
-                        ref: example.argument("ref"),
-                        sarifId: example.argument("sarifId"),
-                        direction: example.argument("direction"),
-                        sort: example.argument("sort")
-                    )
+            try await client.codeScanning.listRecentAnalyses(
+                options: CodeScanningMethods.CodeScanningListRecentAnalysesOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    toolName: example.argument("toolName"),
+                    toolGuid: example.argument("toolGuid"),
+                    page: 1,
+                    perPage: 30,
+                    pr: 1,
+                    ref: example.argument("ref"),
+                    sarifId: example.argument("sarifId"),
+                    direction: example.argument("direction"),
+                    sort: example.argument("sort")
                 )
+            )
         }
     }
 }

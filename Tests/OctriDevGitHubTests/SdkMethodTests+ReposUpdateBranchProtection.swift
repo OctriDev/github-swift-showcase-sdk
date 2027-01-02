@@ -10,23 +10,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdateBranchProtection")
         let actual = try await client.repos.updateBranchProtection(
-                    options: ReposMethods.ReposUpdateBranchProtectionOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        branch: "branch",
-                        requiredStatusChecks: example.argument("requiredStatusChecks"),
-                        enforceAdmins: true,
-                        requiredPullRequestReviews: example.argument("requiredPullRequestReviews"),
-                        restrictions: example.argument("restrictions"),
-                        requiredLinearHistory: true,
-                        allowForcePushes: true,
-                        allowDeletions: true,
-                        blockCreations: true,
-                        requiredConversationResolution: true,
-                        lockBranch: true,
-                        allowForkSyncing: true
-                    )
-                )
+            options: ReposMethods.ReposUpdateBranchProtectionOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                requiredStatusChecks: example.argument("requiredStatusChecks"),
+                enforceAdmins: true,
+                requiredPullRequestReviews: example.argument("requiredPullRequestReviews"),
+                restrictions: example.argument("restrictions"),
+                requiredLinearHistory: true,
+                allowForcePushes: true,
+                allowDeletions: true,
+                blockCreations: true,
+                requiredConversationResolution: true,
+                lockBranch: true,
+                allowForkSyncing: true
+            )
+        )
         try example.expect(actual)
     }
 
@@ -34,24 +34,24 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("reposUpdateBranchProtection", "403")
         await example.expectError(403) {
-        try await client.repos.updateBranchProtection(
-                    options: ReposMethods.ReposUpdateBranchProtectionOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        branch: "branch",
-                        requiredStatusChecks: example.argument("requiredStatusChecks"),
-                        enforceAdmins: true,
-                        requiredPullRequestReviews: example.argument("requiredPullRequestReviews"),
-                        restrictions: example.argument("restrictions"),
-                        requiredLinearHistory: true,
-                        allowForcePushes: true,
-                        allowDeletions: true,
-                        blockCreations: true,
-                        requiredConversationResolution: true,
-                        lockBranch: true,
-                        allowForkSyncing: true
-                    )
+            try await client.repos.updateBranchProtection(
+                options: ReposMethods.ReposUpdateBranchProtectionOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    branch: "branch",
+                    requiredStatusChecks: example.argument("requiredStatusChecks"),
+                    enforceAdmins: true,
+                    requiredPullRequestReviews: example.argument("requiredPullRequestReviews"),
+                    restrictions: example.argument("restrictions"),
+                    requiredLinearHistory: true,
+                    allowForcePushes: true,
+                    allowDeletions: true,
+                    blockCreations: true,
+                    requiredConversationResolution: true,
+                    lockBranch: true,
+                    allowForkSyncing: true
                 )
+            )
         }
     }
 }

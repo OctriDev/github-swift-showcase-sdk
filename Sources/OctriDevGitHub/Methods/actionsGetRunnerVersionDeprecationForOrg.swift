@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version and
     /// the dates when registration and runtime support will end. Authenticated users must have admin access to the
     /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
@@ -16,7 +16,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - version: The runner version to look up.
-    public static func actionsGetRunnerVersionDeprecationForOrg(
+    static func actionsGetRunnerVersionDeprecationForOrg(
         config: ClientConfig,
         org: String,
         version: String,
@@ -28,7 +28,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/runners/deprecations/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .json,
@@ -44,7 +44,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsListRunnerApplicationsForOrg(
+    static func actionsListRunnerApplicationsForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

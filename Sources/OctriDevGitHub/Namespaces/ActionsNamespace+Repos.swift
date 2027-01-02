@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
     /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func listEnvironmentSecrets(
+    func listEnvironmentSecrets(
         owner: String,
         repo: String,
         environmentName: String,
@@ -19,7 +19,7 @@ extension ActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListEnvironmentSecretsResponse {
-        return try await ActionsMethods.actionsListEnvironmentSecrets(
+        try await ActionsMethods.actionsListEnvironmentSecrets(
             config: config,
             owner: owner,
             repo: repo,
@@ -33,7 +33,7 @@ extension ActionsNamespace {
     /// Lists all secrets available in an environment without revealing their encrypted values. Authenticated users must
     /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func listEnvironmentSecretsPaginated(
+    func listEnvironmentSecretsPaginated(
         owner: String,
         repo: String,
         environmentName: String,
@@ -41,7 +41,7 @@ extension ActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsSecret, Swift.Error> {
-        return ActionsMethods.actionsListEnvironmentSecretsPaginated(
+        ActionsMethods.actionsListEnvironmentSecretsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -56,13 +56,13 @@ extension ActionsNamespace {
     /// secret before you can create or update secrets. Anyone with read access to the repository can use this endpoint.
     /// If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
-    public func getEnvironmentPublicKey(
+    func getEnvironmentPublicKey(
         owner: String,
         repo: String,
         environmentName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsPublicKey {
-        return try await ActionsMethods.actionsGetEnvironmentPublicKey(
+        try await ActionsMethods.actionsGetEnvironmentPublicKey(
             config: config,
             owner: owner,
             repo: repo,
@@ -74,14 +74,14 @@ extension ActionsNamespace {
     /// Gets a single environment secret without revealing its encrypted value. Authenticated users must have
     /// collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
-    public func getEnvironmentSecret(
+    func getEnvironmentSecret(
         owner: String,
         repo: String,
         environmentName: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsSecret {
-        return try await ActionsMethods.actionsGetEnvironmentSecret(
+        try await ActionsMethods.actionsGetEnvironmentSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -96,7 +96,7 @@ extension ActionsNamespace {
     /// "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a repository to
     /// create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
-    public func createOrUpdateEnvironmentSecret(
+    func createOrUpdateEnvironmentSecret(
         owner: String,
         repo: String,
         environmentName: String,
@@ -105,7 +105,7 @@ extension ActionsNamespace {
         keyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsCreateOrUpdateEnvironmentSecret(
+        try await ActionsMethods.actionsCreateOrUpdateEnvironmentSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -121,14 +121,14 @@ extension ActionsNamespace {
     /// repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint.
     @discardableResult
-    public func deleteEnvironmentSecret(
+    func deleteEnvironmentSecret(
         owner: String,
         repo: String,
         environmentName: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteEnvironmentSecret(
+        try await ActionsMethods.actionsDeleteEnvironmentSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -141,7 +141,7 @@ extension ActionsNamespace {
     /// Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
     /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
-    public func listEnvironmentVariables(
+    func listEnvironmentVariables(
         owner: String,
         repo: String,
         environmentName: String,
@@ -149,7 +149,7 @@ extension ActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListEnvironmentVariablesResponse {
-        return try await ActionsMethods.actionsListEnvironmentVariables(
+        try await ActionsMethods.actionsListEnvironmentVariables(
             config: config,
             owner: owner,
             repo: repo,
@@ -163,7 +163,7 @@ extension ActionsNamespace {
     /// Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
     /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
-    public func listEnvironmentVariablesPaginated(
+    func listEnvironmentVariablesPaginated(
         owner: String,
         repo: String,
         environmentName: String,
@@ -171,7 +171,7 @@ extension ActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsVariable, Swift.Error> {
-        return ActionsMethods.actionsListEnvironmentVariablesPaginated(
+        ActionsMethods.actionsListEnvironmentVariablesPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -183,11 +183,11 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Create an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must
     /// have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint.
-    public func createEnvironmentVariable(
+    func createEnvironmentVariable(
         owner: String,
         repo: String,
         environmentName: String,
@@ -195,7 +195,7 @@ extension ActionsNamespace {
         value: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsCreateEnvironmentVariable(
+        try await ActionsMethods.actionsCreateEnvironmentVariable(
             config: config,
             owner: owner,
             repo: repo,
@@ -209,14 +209,14 @@ extension ActionsNamespace {
     /// Gets a specific variable in an environment. Authenticated users must have collaborator access to a repository to
     /// create, update, or read variables. OAuth tokens and personal access tokens (classic) need the `repo` scope to
     /// use this endpoint.
-    public func getEnvironmentVariable(
+    func getEnvironmentVariable(
         owner: String,
         repo: String,
         environmentName: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsVariable {
-        return try await ActionsMethods.actionsGetEnvironmentVariable(
+        try await ActionsMethods.actionsGetEnvironmentVariable(
             config: config,
             owner: owner,
             repo: repo,
@@ -230,7 +230,7 @@ extension ActionsNamespace {
     /// have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func updateEnvironmentVariable(
+    func updateEnvironmentVariable(
         owner: String,
         repo: String,
         name: String,
@@ -239,7 +239,7 @@ extension ActionsNamespace {
         value: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsUpdateEnvironmentVariable(
+        try await ActionsMethods.actionsUpdateEnvironmentVariable(
             config: config,
             owner: owner,
             repo: repo,
@@ -255,14 +255,14 @@ extension ActionsNamespace {
     /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint.
     @discardableResult
-    public func deleteEnvironmentVariable(
+    func deleteEnvironmentVariable(
         owner: String,
         repo: String,
         name: String,
         environmentName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteEnvironmentVariable(
+        try await ActionsMethods.actionsDeleteEnvironmentVariable(
             config: config,
             owner: owner,
             repo: repo,

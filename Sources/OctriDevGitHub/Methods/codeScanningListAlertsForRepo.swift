@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
-    public struct CodeScanningListAlertsForRepoOptions: Codable, Sendable {
+public extension CodeScanningMethods {
+    struct CodeScanningListAlertsForRepoOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var toolName: CodeScanningAnalysisToolName?
@@ -101,7 +101,7 @@ extension CodeScanningMethods {
     ///   - assignees: Filter alerts by assignees. Provide a comma-separated list of
     ///     user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts
     ///     with at least one assignee or `none` to list alerts with no assignees.
-    public static func codeScanningListAlertsForRepo(
+    static func codeScanningListAlertsForRepo(
         config: ClientConfig,
         options: CodeScanningListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -113,7 +113,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/code-scanning/alerts"
+                "/code-scanning/alerts",
             ].joined(),
             config: config,
             query: [
@@ -134,7 +134,8 @@ extension CodeScanningMethods {
             decoder: .json,
             operationId: "codeScanningListAlertsForRepo",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -179,7 +180,7 @@ extension CodeScanningMethods {
     ///   - assignees: Filter alerts by assignees. Provide a comma-separated list of
     ///     user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts
     ///     with at least one assignee or `none` to list alerts with no assignees.
-    public static func codeScanningListAlertsForRepoPaginated(
+    static func codeScanningListAlertsForRepoPaginated(
         config: ClientConfig,
         options: CodeScanningListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -189,13 +190,13 @@ extension CodeScanningMethods {
         ) { $0.items }
     }
 
-    public struct CodeScanningListAlertsForRepoPage: Sendable {
+    struct CodeScanningListAlertsForRepoPage: Sendable {
         public let data: [CodeScanningAlertItems]
         public let items: [CodeScanningAlertItems]
         public let hasMore: Bool
     }
 
-    public static func codeScanningListAlertsForRepoPages(
+    static func codeScanningListAlertsForRepoPages(
         config: ClientConfig,
         options: CodeScanningListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -211,7 +212,9 @@ extension CodeScanningMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     CodeScanningListAlertsForRepoPage(data: pageItems, items: pageItems, hasMore: true)
                 )

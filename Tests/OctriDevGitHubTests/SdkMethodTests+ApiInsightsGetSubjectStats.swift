@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apiInsightsGetSubjectStats")
         let actual = try await client.orgs.apiInsightsGetSubjectStats(
-                    options: OrgsMethods.ApiInsightsGetSubjectStatsOptions(
-                        org: "org",
-                        minTimestamp: "2024-01-01T00:00:00Z",
-                        maxTimestamp: "2024-01-01T00:00:00Z",
-                        page: 1,
-                        perPage: 30,
-                        direction: example.argument("direction"),
-                        sort: example.argument("sort"),
-                        subjectNameSubstring: "Example Name"
-                    )
-                )
+            options: OrgsMethods.ApiInsightsGetSubjectStatsOptions(
+                org: "org",
+                minTimestamp: "2024-01-01T00:00:00Z",
+                maxTimestamp: "2024-01-01T00:00:00Z",
+                page: 1,
+                perPage: 30,
+                direction: example.argument("direction"),
+                sort: example.argument("sort"),
+                subjectNameSubstring: "Example Name"
+            )
+        )
         try example.expect(actual)
     }
 }

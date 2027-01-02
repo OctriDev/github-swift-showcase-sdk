@@ -26,7 +26,7 @@ public final class CodeQualityNamespace: Sendable {
         state: CodeQualityListFindingsForRepoState? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeQualityFinding] {
-        return try await CodeQualityMethods.codeQualityListFindingsForRepo(
+        try await CodeQualityMethods.codeQualityListFindingsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -48,7 +48,7 @@ public final class CodeQualityNamespace: Sendable {
         findingNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeQualityFinding {
-        return try await CodeQualityMethods.codeQualityGetFinding(
+        try await CodeQualityMethods.codeQualityGetFinding(
             config: config,
             owner: owner,
             repo: repo,
@@ -65,7 +65,7 @@ public final class CodeQualityNamespace: Sendable {
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeQualitySetup {
-        return try await CodeQualityMethods.codeQualityGetSetup(
+        try await CodeQualityMethods.codeQualityGetSetup(
             config: config,
             owner: owner,
             repo: repo,
@@ -86,7 +86,7 @@ public final class CodeQualityNamespace: Sendable {
         aiFindingsOption: CodeQualitySetupUpdateAiFindingsOption? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await CodeQualityMethods.codeQualityUpdateSetup(
+        try await CodeQualityMethods.codeQualityUpdateSetup(
             config: config,
             owner: owner,
             repo: repo,

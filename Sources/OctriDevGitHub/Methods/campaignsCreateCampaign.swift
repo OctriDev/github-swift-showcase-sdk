@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CampaignsMethods {
-    public struct CampaignsCreateCampaignOptions: Codable, Sendable {
+public extension CampaignsMethods {
+    struct CampaignsCreateCampaignOptions: Codable, Sendable {
         public var org: String
         public var name: String
         public var description: String
@@ -60,7 +60,7 @@ extension CampaignsMethods {
     ///   - codeScanningAlerts: The code scanning alerts to include in this campaign
     ///   - generateIssues: If true, will automatically generate issues for the
     ///     campaign. The default is false.
-    public static func campaignsCreateCampaign(
+    static func campaignsCreateCampaign(
         config: ClientConfig,
         options: CampaignsCreateCampaignOptions,
         requestOptions: RequestOptions? = nil
@@ -101,7 +101,7 @@ extension CampaignsMethods {
                 "400": BasicError.self,
                 "404": BasicError.self,
                 "422": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -124,25 +124,25 @@ extension CampaignsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encode(self.endsAt, forKey: SdkCodingKey("ends_at"))
-            try keyedContainer.encodeIfPresent(self.managers, forKey: SdkCodingKey("managers"))
-            try keyedContainer.encodeIfPresent(self.teamManagers, forKey: SdkCodingKey("team_managers"))
-            try keyedContainer.encodeIfPresent(self.contactLink, forKey: SdkCodingKey("contact_link"))
-            try keyedContainer.encodeIfPresent(self.codeScanningAlerts, forKey: SdkCodingKey("code_scanning_alerts"))
-            try keyedContainer.encodeIfPresent(self.generateIssues, forKey: SdkCodingKey("generate_issues"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encode(endsAt, forKey: SdkCodingKey("ends_at"))
+            try keyedContainer.encodeIfPresent(managers, forKey: SdkCodingKey("managers"))
+            try keyedContainer.encodeIfPresent(teamManagers, forKey: SdkCodingKey("team_managers"))
+            try keyedContainer.encodeIfPresent(contactLink, forKey: SdkCodingKey("contact_link"))
+            try keyedContainer.encodeIfPresent(codeScanningAlerts, forKey: SdkCodingKey("code_scanning_alerts"))
+            try keyedContainer.encodeIfPresent(generateIssues, forKey: SdkCodingKey("generate_issues"))
         }
 
         init(options: CampaignsCreateCampaignOptions) {
-            self.name = options.name
-            self.description = options.description
-            self.endsAt = options.endsAt
-            self.managers = options.managers
-            self.teamManagers = options.teamManagers
-            self.contactLink = options.contactLink
-            self.codeScanningAlerts = options.codeScanningAlerts
-            self.generateIssues = options.generateIssues
+            name = options.name
+            description = options.description
+            endsAt = options.endsAt
+            managers = options.managers
+            teamManagers = options.teamManagers
+            contactLink = options.contactLink
+            codeScanningAlerts = options.codeScanningAlerts
+            generateIssues = options.generateIssues
         }
     }
 }

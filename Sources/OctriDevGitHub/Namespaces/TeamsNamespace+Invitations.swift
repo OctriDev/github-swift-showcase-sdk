@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsNamespace {
+public extension TeamsNamespace {
     /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
     /// following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
     /// is not a GitHub member, the `login` field in the return hash will be `null`. > [!NOTE] > You can also specify a
     /// team by `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/invitations`.
-    public func listPendingInvitationsInOrg(
+    func listPendingInvitationsInOrg(
         org: String,
         teamSlug: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationInvitation] {
-        return try await TeamsMethods.teamsListPendingInvitationsInOrg(
+        try await TeamsMethods.teamsListPendingInvitationsInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -33,14 +33,14 @@ extension TeamsNamespace {
     /// following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
     /// is not a GitHub member, the `login` field in the return hash will be `null`. > [!NOTE] > You can also specify a
     /// team by `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/invitations`.
-    public func listPendingInvitationsInOrgPaginated(
+    func listPendingInvitationsInOrgPaginated(
         org: String,
         teamSlug: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationInvitation, Swift.Error> {
-        return TeamsMethods.teamsListPendingInvitationsInOrgPaginated(
+        TeamsMethods.teamsListPendingInvitationsInOrgPaginated(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -58,13 +58,13 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func listPendingInvitationsLegacy(
+    func listPendingInvitationsLegacy(
         teamId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationInvitation] {
-        return try await TeamsMethods.teamsListPendingInvitationsLegacy(
+        try await TeamsMethods.teamsListPendingInvitationsLegacy(
             config: config,
             teamId: teamId,
             perPage: perPage,
@@ -81,13 +81,13 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func listPendingInvitationsLegacyPaginated(
+    func listPendingInvitationsLegacyPaginated(
         teamId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationInvitation, Swift.Error> {
-        return TeamsMethods.teamsListPendingInvitationsLegacyPaginated(
+        TeamsMethods.teamsListPendingInvitationsLegacyPaginated(
             config: config,
             teamId: teamId,
             perPage: perPage,

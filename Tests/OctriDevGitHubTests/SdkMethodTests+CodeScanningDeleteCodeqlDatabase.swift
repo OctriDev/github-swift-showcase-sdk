@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testCodeScanningDeleteCodeqlDatabase() async throws {
         let client = try mockClient()
         _ = try await client.codeScanning.deleteCodeqlDatabase(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    language: "language"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            language: "language"
+        )
     }
 
     func testCodeScanningDeleteCodeqlDatabase403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningDeleteCodeqlDatabase", "403")
         await example.expectError(403) {
-        try await client.codeScanning.deleteCodeqlDatabase(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    language: "language"
-                )
+            try await client.codeScanning.deleteCodeqlDatabase(
+                owner: "octocat",
+                repo: "Hello-World",
+                language: "language"
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Disables a custom deployment protection rule for an environment. The authenticated user must have admin or owner
     /// permissions to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint.
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///   - owner: The account owner of the repository. The name is not case
     ///     sensitive.
     ///   - protectionRuleId: The unique identifier of the protection rule.
-    public static func reposDisableDeploymentProtectionRule(
+    static func reposDisableDeploymentProtectionRule(
         config: ClientConfig,
         environmentName: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/deployment_protection_rules/",
-                sdkPathParameter("protection_rule_id", protectionRuleId)
+                sdkPathParameter("protection_rule_id", protectionRuleId),
             ].joined(),
             config: config,
             decoder: .empty,

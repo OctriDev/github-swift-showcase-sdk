@@ -9,7 +9,7 @@ import Foundation
 
 public enum UsersMethods {}
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
     /// organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the Link header to
     /// get the URL for the next page of users.
@@ -18,7 +18,7 @@ extension UsersMethods {
     ///   - since: A user ID. Only return users with an ID greater than this ID.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func usersList(
+    static func usersList(
         config: ClientConfig,
         since: Int? = nil,
         perPage: Int? = nil,
@@ -39,7 +39,7 @@ extension UsersMethods {
     ///   - since: A user ID. Only return users with an ID greater than this ID.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func usersListPaginated(
+    static func usersListPaginated(
         config: ClientConfig,
         since: Int? = nil,
         perPage: Int? = nil,
@@ -50,19 +50,19 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListPage: Sendable {
+    struct UsersListPage: Sendable {
         public let data: [SimpleUser]
         public let items: [SimpleUser]
         public let hasMore: Bool
     }
 
-    public static func usersListPages(
+    static func usersListPages(
         config: ClientConfig,
         since: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = since
             while true {
                 let pageItems = try await usersList(
@@ -71,7 +71,9 @@ extension UsersMethods {
                     perPage: perPage,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(UsersListPage(data: pageItems, items: pageItems, hasMore: true))
                 pageCursor = pageItems[pageItems.count - 1].id
             }

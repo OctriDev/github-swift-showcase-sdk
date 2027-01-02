@@ -20,7 +20,7 @@ enum ActionsRunnerGroupsCommands: CommandGroup {
                 "--allows-public-repositories",
                 "--restricted-to-workflows",
                 "--selected-workflows",
-                "--network-configuration-id"
+                "--network-configuration-id",
             ],
             run: runActionsCreateSelfHostedRunnerGroupForOrg
         ),
@@ -35,7 +35,7 @@ enum ActionsRunnerGroupsCommands: CommandGroup {
                 "--allows-public-repositories",
                 "--restricted-to-workflows",
                 "--selected-workflows",
-                "--network-configuration-id"
+                "--network-configuration-id",
             ],
             run: runActionsUpdateSelfHostedRunnerGroupForOrg
         ),

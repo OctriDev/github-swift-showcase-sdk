@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the _verified_ public SSH keys for a user. This is accessible by anyone.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListPublicKeysForUser(
+    static func usersListPublicKeysForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -30,7 +30,8 @@ extension UsersMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "usersListPublicKeysForUser", options: requestOptions)
+            ], decoder: .json, operationId: "usersListPublicKeysForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -42,7 +43,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListPublicKeysForUserPaginated(
+    static func usersListPublicKeysForUserPaginated(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -60,20 +61,20 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListPublicKeysForUserPage: Sendable {
+    struct UsersListPublicKeysForUserPage: Sendable {
         public let data: [KeySimple]
         public let items: [KeySimple]
         public let hasMore: Bool
     }
 
-    public static func usersListPublicKeysForUserPages(
+    static func usersListPublicKeysForUserPages(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListPublicKeysForUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListPublicKeysForUser(
@@ -83,7 +84,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(UsersListPublicKeysForUserPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

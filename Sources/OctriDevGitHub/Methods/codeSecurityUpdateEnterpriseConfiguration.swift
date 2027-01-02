@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
-    public struct CodeSecurityUpdateEnterpriseConfigurationOptions: Codable, Sendable {
+public extension CodeSecurityMethods {
+    struct CodeSecurityUpdateEnterpriseConfigurationOptions: Codable, Sendable {
         public var enterprise: String
         public var configurationId: Int
         public var name: String?
@@ -152,7 +152,7 @@ extension CodeSecurityMethods {
     ///   - privateVulnerabilityReporting: The enablement status of private
     ///     vulnerability reporting
     ///   - enforcement: The enforcement status for a security configuration
-    public static func codeSecurityUpdateEnterpriseConfiguration(
+    static func codeSecurityUpdateEnterpriseConfiguration(
         config: ClientConfig,
         options: CodeSecurityUpdateEnterpriseConfigurationOptions,
         requestOptions: RequestOptions? = nil
@@ -169,7 +169,7 @@ extension CodeSecurityMethods {
                 "/enterprises/",
                 sdkPathParameter("enterprise", options.enterprise),
                 "/code-security/configurations/",
-                sdkPathParameter("configuration_id", options.configurationId)
+                sdkPathParameter("configuration_id", options.configurationId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -181,7 +181,7 @@ extension CodeSecurityMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": ValidationErrorSimple.self
+                "422": ValidationErrorSimple.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -219,94 +219,94 @@ extension CodeSecurityMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.advancedSecurity, forKey: SdkCodingKey("advanced_security"))
-            try keyedContainer.encodeIfPresent(self.codeSecurity, forKey: SdkCodingKey("code_security"))
-            try keyedContainer.encodeIfPresent(self.dependencyGraph, forKey: SdkCodingKey("dependency_graph"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(advancedSecurity, forKey: SdkCodingKey("advanced_security"))
+            try keyedContainer.encodeIfPresent(codeSecurity, forKey: SdkCodingKey("code_security"))
+            try keyedContainer.encodeIfPresent(dependencyGraph, forKey: SdkCodingKey("dependency_graph"))
             try keyedContainer.encodeIfPresent(
-                self.dependencyGraphAutosubmitAction,
+                dependencyGraphAutosubmitAction,
                 forKey: SdkCodingKey("dependency_graph_autosubmit_action")
             )
             try keyedContainer.encodeIfPresent(
-                self.dependencyGraphAutosubmitActionOptions,
+                dependencyGraphAutosubmitActionOptions,
                 forKey: SdkCodingKey("dependency_graph_autosubmit_action_options")
             )
-            try keyedContainer.encodeIfPresent(self.dependabotAlerts, forKey: SdkCodingKey("dependabot_alerts"))
+            try keyedContainer.encodeIfPresent(dependabotAlerts, forKey: SdkCodingKey("dependabot_alerts"))
             try keyedContainer.encodeIfPresent(
-                self.dependabotSecurityUpdates,
+                dependabotSecurityUpdates,
                 forKey: SdkCodingKey("dependabot_security_updates")
             )
             try keyedContainer.encodeIfPresent(
-                self.codeScanningDefaultSetup,
+                codeScanningDefaultSetup,
                 forKey: SdkCodingKey("code_scanning_default_setup")
             )
             try keyedContainer.encodeIfPresent(
-                self.codeScanningDefaultSetupOptions,
+                codeScanningDefaultSetupOptions,
                 forKey: SdkCodingKey("code_scanning_default_setup_options")
             )
-            try keyedContainer.encodeIfPresent(self.codeScanningOptions, forKey: SdkCodingKey("code_scanning_options"))
+            try keyedContainer.encodeIfPresent(codeScanningOptions, forKey: SdkCodingKey("code_scanning_options"))
             try keyedContainer.encodeIfPresent(
-                self.codeScanningDelegatedAlertDismissal,
+                codeScanningDelegatedAlertDismissal,
                 forKey: SdkCodingKey("code_scanning_delegated_alert_dismissal")
             )
-            try keyedContainer.encodeIfPresent(self.secretProtection, forKey: SdkCodingKey("secret_protection"))
-            try keyedContainer.encodeIfPresent(self.secretScanning, forKey: SdkCodingKey("secret_scanning"))
+            try keyedContainer.encodeIfPresent(secretProtection, forKey: SdkCodingKey("secret_protection"))
+            try keyedContainer.encodeIfPresent(secretScanning, forKey: SdkCodingKey("secret_scanning"))
             try keyedContainer.encodeIfPresent(
-                self.secretScanningPushProtection,
+                secretScanningPushProtection,
                 forKey: SdkCodingKey("secret_scanning_push_protection")
             )
             try keyedContainer.encodeIfPresent(
-                self.secretScanningValidityChecks,
+                secretScanningValidityChecks,
                 forKey: SdkCodingKey("secret_scanning_validity_checks")
             )
             try keyedContainer.encodeIfPresent(
-                self.secretScanningNonProviderPatterns,
+                secretScanningNonProviderPatterns,
                 forKey: SdkCodingKey("secret_scanning_non_provider_patterns")
             )
             try keyedContainer.encodeIfPresent(
-                self.secretScanningGenericSecrets,
+                secretScanningGenericSecrets,
                 forKey: SdkCodingKey("secret_scanning_generic_secrets")
             )
             try keyedContainer.encodeIfPresent(
-                self.secretScanningDelegatedAlertDismissal,
+                secretScanningDelegatedAlertDismissal,
                 forKey: SdkCodingKey("secret_scanning_delegated_alert_dismissal")
             )
             try keyedContainer.encodeIfPresent(
-                self.secretScanningExtendedMetadata,
+                secretScanningExtendedMetadata,
                 forKey: SdkCodingKey("secret_scanning_extended_metadata")
             )
             try keyedContainer.encodeIfPresent(
-                self.privateVulnerabilityReporting,
+                privateVulnerabilityReporting,
                 forKey: SdkCodingKey("private_vulnerability_reporting")
             )
-            try keyedContainer.encodeIfPresent(self.enforcement, forKey: SdkCodingKey("enforcement"))
+            try keyedContainer.encodeIfPresent(enforcement, forKey: SdkCodingKey("enforcement"))
         }
 
         init(options: CodeSecurityUpdateEnterpriseConfigurationOptions) {
-            self.name = options.name
-            self.description = options.description
-            self.advancedSecurity = options.advancedSecurity
-            self.codeSecurity = options.codeSecurity
-            self.dependencyGraph = options.dependencyGraph
-            self.dependencyGraphAutosubmitAction = options.dependencyGraphAutosubmitAction
-            self.dependencyGraphAutosubmitActionOptions = options.dependencyGraphAutosubmitActionOptions
-            self.dependabotAlerts = options.dependabotAlerts
-            self.dependabotSecurityUpdates = options.dependabotSecurityUpdates
-            self.codeScanningDefaultSetup = options.codeScanningDefaultSetup
-            self.codeScanningDefaultSetupOptions = options.codeScanningDefaultSetupOptions
-            self.codeScanningOptions = options.codeScanningOptions
-            self.codeScanningDelegatedAlertDismissal = options.codeScanningDelegatedAlertDismissal
-            self.secretProtection = options.secretProtection
-            self.secretScanning = options.secretScanning
-            self.secretScanningPushProtection = options.secretScanningPushProtection
-            self.secretScanningValidityChecks = options.secretScanningValidityChecks
-            self.secretScanningNonProviderPatterns = options.secretScanningNonProviderPatterns
-            self.secretScanningGenericSecrets = options.secretScanningGenericSecrets
-            self.secretScanningDelegatedAlertDismissal = options.secretScanningDelegatedAlertDismissal
-            self.secretScanningExtendedMetadata = options.secretScanningExtendedMetadata
-            self.privateVulnerabilityReporting = options.privateVulnerabilityReporting
-            self.enforcement = options.enforcement
+            name = options.name
+            description = options.description
+            advancedSecurity = options.advancedSecurity
+            codeSecurity = options.codeSecurity
+            dependencyGraph = options.dependencyGraph
+            dependencyGraphAutosubmitAction = options.dependencyGraphAutosubmitAction
+            dependencyGraphAutosubmitActionOptions = options.dependencyGraphAutosubmitActionOptions
+            dependabotAlerts = options.dependabotAlerts
+            dependabotSecurityUpdates = options.dependabotSecurityUpdates
+            codeScanningDefaultSetup = options.codeScanningDefaultSetup
+            codeScanningDefaultSetupOptions = options.codeScanningDefaultSetupOptions
+            codeScanningOptions = options.codeScanningOptions
+            codeScanningDelegatedAlertDismissal = options.codeScanningDelegatedAlertDismissal
+            secretProtection = options.secretProtection
+            secretScanning = options.secretScanning
+            secretScanningPushProtection = options.secretScanningPushProtection
+            secretScanningValidityChecks = options.secretScanningValidityChecks
+            secretScanningNonProviderPatterns = options.secretScanningNonProviderPatterns
+            secretScanningGenericSecrets = options.secretScanningGenericSecrets
+            secretScanningDelegatedAlertDismissal = options.secretScanningDelegatedAlertDismissal
+            secretScanningExtendedMetadata = options.secretScanningExtendedMetadata
+            privateVulnerabilityReporting = options.privateVulnerabilityReporting
+            enforcement = options.enforcement
         }
     }
 }

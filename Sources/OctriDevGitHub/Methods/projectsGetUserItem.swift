@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
     /// values; when omitted, the response includes the title field. The item response also identifies its content type
     /// and includes item and project details.
@@ -21,7 +21,7 @@ extension ProjectsMethods {
     ///   - fields: Limit results to specific fields, by their IDs. If not specified,
     ///     the title field will be returned. Example:
     ///     fields[]=123&fields[]=456&fields[]=789 or fields=123,456,789
-    public static func projectsGetUserItem(
+    static func projectsGetUserItem(
         config: ClientConfig,
         projectNumber: Int,
         username: String,
@@ -37,7 +37,7 @@ extension ProjectsMethods {
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
                 "/items/",
-                sdkPathParameter("item_id", itemId)
+                sdkPathParameter("item_id", itemId),
             ].joined(),
             config: config,
             query: [
@@ -46,7 +46,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projectsGetUserItem",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

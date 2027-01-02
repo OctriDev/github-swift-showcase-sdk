@@ -22,11 +22,11 @@ public struct CodeScanningDefaultSetupUpdateResponse: Codable, Sendable {
     }
 }
 
-extension CodeScanningDefaultSetupUpdateResponse {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningDefaultSetupUpdateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runId = try container.sdkDecodeIfPresent(.runId)
-        self.runUrl = try container.sdkDecodeIfPresent(.runUrl)
+        runId = try container.sdkDecodeIfPresent(.runId)
+        runUrl = try container.sdkDecodeIfPresent(.runUrl)
     }
 }
 
@@ -83,20 +83,20 @@ public struct CodeScanningDefaultSetupUpdate: Codable, Sendable {
     }
 }
 
-extension CodeScanningDefaultSetupUpdate {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningDefaultSetupUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.runnerType = try container.sdkDecodeIfPresent(.runnerType)
-        self.runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
-        self.querySuite = try container.sdkDecodeIfPresent(.querySuite)
-        self.threatModel = try container.sdkDecodeIfPresent(.threatModel)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
+        state = try container.sdkDecodeIfPresent(.state)
+        runnerType = try container.sdkDecodeIfPresent(.runnerType)
+        runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
+        querySuite = try container.sdkDecodeIfPresent(.querySuite)
+        threatModel = try container.sdkDecodeIfPresent(.threatModel)
+        languages = try container.sdkDecodeIfPresent(.languages)
     }
 }
 
-extension CodeScanningDefaultSetupUpdate {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeScanningDefaultSetupUpdate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(state, forKey: .state)
         try container.encodeIfPresent(runnerType, forKey: .runnerType)
@@ -167,18 +167,18 @@ public struct CodeScanningDefaultSetup: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeScanningDefaultSetup {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningDefaultSetup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
-        self.runnerType = try container.sdkDecodeIfPresent(.runnerType)
-        self.runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
-        self.querySuite = try container.sdkDecodeIfPresent(.querySuite)
-        self.threatModel = try container.sdkDecodeIfPresent(.threatModel)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.schedule = try container.sdkDecodeIfPresent(.schedule)
-        if let value = self.updatedAt {
+        state = try container.sdkDecodeIfPresent(.state)
+        languages = try container.sdkDecodeIfPresent(.languages)
+        runnerType = try container.sdkDecodeIfPresent(.runnerType)
+        runnerLabel = try container.sdkDecodeIfPresent(.runnerLabel)
+        querySuite = try container.sdkDecodeIfPresent(.querySuite)
+        threatModel = try container.sdkDecodeIfPresent(.threatModel)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        schedule = try container.sdkDecodeIfPresent(.schedule)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

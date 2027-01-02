@@ -38,15 +38,15 @@ public struct ProtectedBranchRequiredStatusCheck: Codable, Sendable {
     }
 }
 
-extension ProtectedBranchRequiredStatusCheck {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchRequiredStatusCheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contexts = try container.sdkDecodeRequired(.contexts)
-        self.checks = try container.sdkDecodeRequired(.checks)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.enforcementLevel = try container.sdkDecodeIfPresent(.enforcementLevel)
-        self.contextsUrl = try container.sdkDecodeIfPresent(.contextsUrl)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
+        contexts = try container.sdkDecodeRequired(.contexts)
+        checks = try container.sdkDecodeRequired(.checks)
+        url = try container.sdkDecodeIfPresent(.url)
+        enforcementLevel = try container.sdkDecodeIfPresent(.enforcementLevel)
+        contextsUrl = try container.sdkDecodeIfPresent(.contextsUrl)
+        strict = try container.sdkDecodeIfPresent(.strict)
     }
 }
 
@@ -72,12 +72,12 @@ public struct ProtectedBranchPullRequestReviewBypassPullRequestAllowances: Codab
     }
 }
 
-extension ProtectedBranchPullRequestReviewBypassPullRequestAllowances {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchPullRequestReviewBypassPullRequestAllowances {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.users = try container.sdkDecodeIfPresent(.users)
-        self.teams = try container.sdkDecodeIfPresent(.teams)
-        self.apps = try container.sdkDecodeIfPresent(.apps)
+        users = try container.sdkDecodeIfPresent(.users)
+        teams = try container.sdkDecodeIfPresent(.teams)
+        apps = try container.sdkDecodeIfPresent(.apps)
     }
 }
 
@@ -97,16 +97,16 @@ public struct ProtectedBranchAdminEnforced: Codable, Sendable, SdkResource {
     public init(url: String, enabled: Bool) throws {
         self.url = url
         self.enabled = enabled
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension ProtectedBranchAdminEnforced {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchAdminEnforced {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -125,11 +125,11 @@ public struct ProtectedBranchRequiredStatusCheckChecksItem: Codable, Sendable {
     }
 }
 
-extension ProtectedBranchRequiredStatusCheckChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchRequiredStatusCheckChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.context = try container.sdkDecodeRequired(.context)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
+        context = try container.sdkDecodeRequired(.context)
+        appId = try container.sdkDecodeIfPresent(.appId)
     }
 }
 
@@ -176,15 +176,15 @@ public struct ProtectedBranchPullRequestReviewDismissalRestrictions: Codable, Se
     }
 }
 
-extension ProtectedBranchPullRequestReviewDismissalRestrictions {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchPullRequestReviewDismissalRestrictions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.users = try container.sdkDecodeIfPresent(.users)
-        self.teams = try container.sdkDecodeIfPresent(.teams)
-        self.apps = try container.sdkDecodeIfPresent(.apps)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.usersUrl = try container.sdkDecodeIfPresent(.usersUrl)
-        self.teamsUrl = try container.sdkDecodeIfPresent(.teamsUrl)
+        users = try container.sdkDecodeIfPresent(.users)
+        teams = try container.sdkDecodeIfPresent(.teams)
+        apps = try container.sdkDecodeIfPresent(.apps)
+        url = try container.sdkDecodeIfPresent(.url)
+        usersUrl = try container.sdkDecodeIfPresent(.usersUrl)
+        teamsUrl = try container.sdkDecodeIfPresent(.teamsUrl)
     }
 }
 
@@ -250,20 +250,20 @@ public struct ProtectedBranchPullRequestReview: Codable, Sendable, SdkResource {
     }
 }
 
-extension ProtectedBranchPullRequestReview {
-    public init(from decoder: Decoder) throws {
+public extension ProtectedBranchPullRequestReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dismissStaleReviews = try container.sdkDecodeRequired(.dismissStaleReviews)
-        self.requireCodeOwnerReviews = try container.sdkDecodeRequired(.requireCodeOwnerReviews)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.dismissalRestrictions = try container.sdkDecodeIfPresent(.dismissalRestrictions)
-        self.bypassPullRequestAllowances = try container.sdkDecodeIfPresent(.bypassPullRequestAllowances)
-        self.requiredApprovingReviewCount = try container.sdkDecodeIfPresent(.requiredApprovingReviewCount)
-        self.requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
-        if let value = self.url {
+        dismissStaleReviews = try container.sdkDecodeRequired(.dismissStaleReviews)
+        requireCodeOwnerReviews = try container.sdkDecodeRequired(.requireCodeOwnerReviews)
+        url = try container.sdkDecodeIfPresent(.url)
+        dismissalRestrictions = try container.sdkDecodeIfPresent(.dismissalRestrictions)
+        bypassPullRequestAllowances = try container.sdkDecodeIfPresent(.bypassPullRequestAllowances)
+        requiredApprovingReviewCount = try container.sdkDecodeIfPresent(.requiredApprovingReviewCount)
+        requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
-        if let value = self.requiredApprovingReviewCount {
+        if let value = requiredApprovingReviewCount {
             try validateRange(
                 "required_approving_review_count",
                 Double(value),

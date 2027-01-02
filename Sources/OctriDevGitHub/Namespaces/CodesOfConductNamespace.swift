@@ -18,7 +18,7 @@ public final class CodesOfConductNamespace: Sendable {
     ///
     /// Returns array of all GitHub's codes of conduct.
     public func getAllCodesOfConduct(requestOptions: RequestOptions? = nil) async throws -> [CodeOfConduct] {
-        return try await CodesOfConductMethods.codesOfConductGetAllCodesOfConduct(
+        try await CodesOfConductMethods.codesOfConductGetAllCodesOfConduct(
             config: config,
             requestOptions: requestOptions
         )
@@ -29,7 +29,7 @@ public final class CodesOfConductNamespace: Sendable {
     ///
     /// Returns information about the specified GitHub code of conduct.
     public func getConductCode(key: String, requestOptions: RequestOptions? = nil) async throws -> CodeOfConduct {
-        return try await CodesOfConductMethods.codesOfConductGetConductCode(
+        try await CodesOfConductMethods.codesOfConductGetConductCode(
             config: config,
             key: key,
             requestOptions: requestOptions

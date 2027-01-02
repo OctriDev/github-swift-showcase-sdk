@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposSetTeamAccessRestrictions")
         await example.expectRefusal {
-        try await client.repos.setTeamAccessRestrictions(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    body: example.argument("body")
-                )
+            try await client.repos.setTeamAccessRestrictions(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                body: example.argument("body")
+            )
         }
     }
 
@@ -23,12 +23,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposSetTeamAccessRestrictions", "422")
         await example.expectError(422) {
-        try await client.repos.setTeamAccessRestrictions(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    body: example.argument("body")
-                )
+            try await client.repos.setTeamAccessRestrictions(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                body: example.argument("body")
+            )
         }
     }
 }

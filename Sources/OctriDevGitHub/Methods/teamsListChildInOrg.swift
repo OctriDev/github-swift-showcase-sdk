@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Lists the child teams of the team specified by `{team_slug}`. > [!NOTE] > You can also specify a team by
     /// `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/teams`.
     ///
@@ -18,7 +18,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListChildInOrg(
+    static func teamsListChildInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -33,13 +33,14 @@ extension TeamsMethods {
                 sdkPathParameter("org", org),
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
-                "/teams"
+                "/teams",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListChildInOrg", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListChildInOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -53,7 +54,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListChildInOrgPaginated(
+    static func teamsListChildInOrgPaginated(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -73,13 +74,13 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct TeamsListChildInOrgPage: Sendable {
+    struct TeamsListChildInOrgPage: Sendable {
         public let data: [Team]
         public let items: [Team]
         public let hasMore: Bool
     }
 
-    public static func teamsListChildInOrgPages(
+    static func teamsListChildInOrgPages(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -87,7 +88,7 @@ extension TeamsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamsListChildInOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await teamsListChildInOrg(
@@ -98,7 +99,9 @@ extension TeamsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(TeamsListChildInOrgPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

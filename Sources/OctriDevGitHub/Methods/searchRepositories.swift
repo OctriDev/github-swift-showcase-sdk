@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find repositories via various criteria. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for repositories,
     /// you can get text match metadata for the **name** and **description** fields when you pass the `text-match` media
@@ -38,7 +38,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchRepos(
+    static func searchRepos(
         config: ClientConfig,
         q: String,
         sort: SearchReposSort? = nil,
@@ -61,7 +61,8 @@ extension SearchMethods {
             decoder: .json,
             operationId: "searchRepos",
             options: requestOptions,
-            errors: ["422": ValidationError.self, "503": ServiceUnavailable.self])
+            errors: ["422": ValidationError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.data
     }
 
@@ -95,7 +96,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchReposPaginated(
+    static func searchReposPaginated(
         config: ClientConfig,
         q: String,
         sort: SearchReposSort? = nil,
@@ -117,13 +118,13 @@ extension SearchMethods {
         ) { $0.items }
     }
 
-    public struct SearchReposPage: Sendable {
+    struct SearchReposPage: Sendable {
         public let data: SearchReposResponse
         public let items: [RepoSearchResultItem]
         public let hasMore: Bool
     }
 
-    public static func searchReposPages(
+    static func searchReposPages(
         config: ClientConfig,
         q: String,
         sort: SearchReposSort? = nil,
@@ -132,7 +133,7 @@ extension SearchMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SearchReposPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await searchRepos(
@@ -145,10 +146,14 @@ extension SearchMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.items
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(SearchReposPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

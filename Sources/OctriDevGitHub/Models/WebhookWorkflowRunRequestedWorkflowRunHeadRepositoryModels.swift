@@ -91,7 +91,7 @@ public struct WebhookWorkflowRunRequestedWorkflowRunHeadRepository: Codable, Sen
         nodeId: String,
         notificationsUrl: String,
         owner: WebhookWorkflowRunRequestedWorkflowRunHeadRepositoryOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         releasesUrl: String,
         stargazersUrl: String,
@@ -138,7 +138,7 @@ public struct WebhookWorkflowRunRequestedWorkflowRunHeadRepository: Codable, Sen
         self.nodeId = nodeId
         self.notificationsUrl = notificationsUrl
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.releasesUrl = releasesUrl
         self.stargazersUrl = stargazersUrl
@@ -203,66 +203,66 @@ extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
     }
 }
 
-extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
+public extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.archiveUrl),
-            assigneesUrl: try container.sdkDecodeRequired(.assigneesUrl),
-            blobsUrl: try container.sdkDecodeRequired(.blobsUrl),
-            branchesUrl: try container.sdkDecodeRequired(.branchesUrl),
-            collaboratorsUrl: try container.sdkDecodeRequired(.collaboratorsUrl),
-            commentsUrl: try container.sdkDecodeRequired(.commentsUrl),
-            commitsUrl: try container.sdkDecodeRequired(.commitsUrl),
-            compareUrl: try container.sdkDecodeRequired(.compareUrl),
-            contentsUrl: try container.sdkDecodeRequired(.contentsUrl),
-            contributorsUrl: try container.sdkDecodeRequired(.contributorsUrl),
-            deploymentsUrl: try container.sdkDecodeRequired(.deploymentsUrl),
-            description: try container.sdkDecodeIfPresent(.description),
-            downloadsUrl: try container.sdkDecodeRequired(.downloadsUrl),
-            eventsUrl: try container.sdkDecodeRequired(.eventsUrl),
-            fork: try container.sdkDecodeRequired(.fork),
-            forksUrl: try container.sdkDecodeRequired(.forksUrl),
-            fullName: try container.sdkDecodeRequired(.fullName),
-            gitCommitsUrl: try container.sdkDecodeRequired(.gitCommitsUrl),
-            gitRefsUrl: try container.sdkDecodeRequired(.gitRefsUrl),
-            gitTagsUrl: try container.sdkDecodeRequired(.gitTagsUrl),
-            hooksUrl: try container.sdkDecodeRequired(.hooksUrl),
-            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
-            id: try container.sdkDecodeRequired(.id),
-            issueCommentUrl: try container.sdkDecodeRequired(.issueCommentUrl),
-            issueEventsUrl: try container.sdkDecodeRequired(.issueEventsUrl),
-            issuesUrl: try container.sdkDecodeRequired(.issuesUrl),
-            keysUrl: try container.sdkDecodeRequired(.keysUrl),
-            labelsUrl: try container.sdkDecodeRequired(.labelsUrl),
-            languagesUrl: try container.sdkDecodeRequired(.languagesUrl),
-            mergesUrl: try container.sdkDecodeRequired(.mergesUrl),
-            milestonesUrl: try container.sdkDecodeRequired(.milestonesUrl),
-            name: try container.sdkDecodeRequired(.name),
-            nodeId: try container.sdkDecodeRequired(.nodeId),
-            notificationsUrl: try container.sdkDecodeRequired(.notificationsUrl),
-            owner: try container.sdkDecodeIfPresent(.owner),
-            `private`: try container.sdkDecodeRequired(.`private`),
-            pullsUrl: try container.sdkDecodeRequired(.pullsUrl),
-            releasesUrl: try container.sdkDecodeRequired(.releasesUrl),
-            stargazersUrl: try container.sdkDecodeRequired(.stargazersUrl),
-            statusesUrl: try container.sdkDecodeRequired(.statusesUrl),
-            subscribersUrl: try container.sdkDecodeRequired(.subscribersUrl),
-            subscriptionUrl: try container.sdkDecodeRequired(.subscriptionUrl),
-            tagsUrl: try container.sdkDecodeRequired(.tagsUrl),
-            teamsUrl: try container.sdkDecodeRequired(.teamsUrl),
-            treesUrl: try container.sdkDecodeRequired(.treesUrl),
-            url: try container.sdkDecodeRequired(.url)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.archiveUrl),
+            assigneesUrl: container.sdkDecodeRequired(.assigneesUrl),
+            blobsUrl: container.sdkDecodeRequired(.blobsUrl),
+            branchesUrl: container.sdkDecodeRequired(.branchesUrl),
+            collaboratorsUrl: container.sdkDecodeRequired(.collaboratorsUrl),
+            commentsUrl: container.sdkDecodeRequired(.commentsUrl),
+            commitsUrl: container.sdkDecodeRequired(.commitsUrl),
+            compareUrl: container.sdkDecodeRequired(.compareUrl),
+            contentsUrl: container.sdkDecodeRequired(.contentsUrl),
+            contributorsUrl: container.sdkDecodeRequired(.contributorsUrl),
+            deploymentsUrl: container.sdkDecodeRequired(.deploymentsUrl),
+            description: container.sdkDecodeIfPresent(.description),
+            downloadsUrl: container.sdkDecodeRequired(.downloadsUrl),
+            eventsUrl: container.sdkDecodeRequired(.eventsUrl),
+            fork: container.sdkDecodeRequired(.fork),
+            forksUrl: container.sdkDecodeRequired(.forksUrl),
+            fullName: container.sdkDecodeRequired(.fullName),
+            gitCommitsUrl: container.sdkDecodeRequired(.gitCommitsUrl),
+            gitRefsUrl: container.sdkDecodeRequired(.gitRefsUrl),
+            gitTagsUrl: container.sdkDecodeRequired(.gitTagsUrl),
+            hooksUrl: container.sdkDecodeRequired(.hooksUrl),
+            htmlUrl: container.sdkDecodeRequired(.htmlUrl),
+            id: container.sdkDecodeRequired(.id),
+            issueCommentUrl: container.sdkDecodeRequired(.issueCommentUrl),
+            issueEventsUrl: container.sdkDecodeRequired(.issueEventsUrl),
+            issuesUrl: container.sdkDecodeRequired(.issuesUrl),
+            keysUrl: container.sdkDecodeRequired(.keysUrl),
+            labelsUrl: container.sdkDecodeRequired(.labelsUrl),
+            languagesUrl: container.sdkDecodeRequired(.languagesUrl),
+            mergesUrl: container.sdkDecodeRequired(.mergesUrl),
+            milestonesUrl: container.sdkDecodeRequired(.milestonesUrl),
+            name: container.sdkDecodeRequired(.name),
+            nodeId: container.sdkDecodeRequired(.nodeId),
+            notificationsUrl: container.sdkDecodeRequired(.notificationsUrl),
+            owner: container.sdkDecodeIfPresent(.owner),
+            private: container.sdkDecodeRequired(.private),
+            pullsUrl: container.sdkDecodeRequired(.pullsUrl),
+            releasesUrl: container.sdkDecodeRequired(.releasesUrl),
+            stargazersUrl: container.sdkDecodeRequired(.stargazersUrl),
+            statusesUrl: container.sdkDecodeRequired(.statusesUrl),
+            subscribersUrl: container.sdkDecodeRequired(.subscribersUrl),
+            subscriptionUrl: container.sdkDecodeRequired(.subscriptionUrl),
+            tagsUrl: container.sdkDecodeRequired(.tagsUrl),
+            teamsUrl: container.sdkDecodeRequired(.teamsUrl),
+            treesUrl: container.sdkDecodeRequired(.treesUrl),
+            url: container.sdkDecodeRequired(.url)
         )
         try sdkValidateConstraintsFromContributorsUrl()
         try sdkValidateConstraintsFromTagsUrl()
     }
 }
 
-extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
+public extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         archiveUrl: String,
         assigneesUrl: String,
         blobsUrl: String,
@@ -298,7 +298,7 @@ extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
         nodeId: String,
         notificationsUrl: String,
         owner: WebhookWorkflowRunRequestedWorkflowRunHeadRepositoryOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         releasesUrl: String,
         stargazersUrl: String,
@@ -346,7 +346,7 @@ extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
             nodeId: nodeId,
             notificationsUrl: notificationsUrl,
             owner: owner,
-            `private`: `private`,
+            private: `private`,
             pullsUrl: pullsUrl,
             releasesUrl: releasesUrl,
             stargazersUrl: stargazersUrl,
@@ -365,26 +365,26 @@ extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
 
 extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
     func sdkValidateConstraintsFromContributorsUrl() throws {
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
+        try sdkValidateUri("contributors_url", contributorsUrl)
+        try sdkValidateUri("deployments_url", deploymentsUrl)
+        try sdkValidateUri("downloads_url", downloadsUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("hooks_url", hooksUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("languages_url", languagesUrl)
+        try sdkValidateUri("merges_url", mergesUrl)
+        try sdkValidateUri("stargazers_url", stargazersUrl)
+        try sdkValidateUri("subscribers_url", subscribersUrl)
+        try sdkValidateUri("subscription_url", subscriptionUrl)
     }
 }
 
 extension WebhookWorkflowRunRequestedWorkflowRunHeadRepository {
     func sdkValidateConstraintsFromTagsUrl() throws {
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("tags_url", tagsUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -487,59 +487,59 @@ public struct WebhookWorkflowRunRequestedWorkflowRunTriggeringActor: Codable, Se
     }
 }
 
-extension WebhookWorkflowRunRequestedWorkflowRunTriggeringActor {
-    public init(from decoder: Decoder) throws {
+public extension WebhookWorkflowRunRequestedWorkflowRunTriggeringActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension WebhookWorkflowRunRequestedWorkflowRunTriggeringActor {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -560,16 +560,16 @@ public struct WebhookWorkflowRunRequestedWorkflowRunPullRequestsItemBaseRepo: Co
         self.id = id
         self.name = name
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookWorkflowRunRequestedWorkflowRunPullRequestsItemBaseRepo {
-    public init(from decoder: Decoder) throws {
+public extension WebhookWorkflowRunRequestedWorkflowRunPullRequestsItemBaseRepo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }

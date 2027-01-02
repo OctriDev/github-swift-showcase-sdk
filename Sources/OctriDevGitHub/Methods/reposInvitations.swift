@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
     /// repository invitations.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListInvitations(
+    static func reposListInvitations(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,8 @@ extension ReposMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListInvitations", options: requestOptions)
+            ], decoder: .json, operationId: "reposListInvitations", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -51,7 +52,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListInvitationsPaginated(
+    static func reposListInvitationsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,13 +72,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListInvitationsPage: Sendable {
+    struct ReposListInvitationsPage: Sendable {
         public let data: [RepositoryInvitation]
         public let items: [RepositoryInvitation]
         public let hasMore: Bool
     }
 
-    public static func reposListInvitationsPages(
+    static func reposListInvitationsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -85,7 +86,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListInvitationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListInvitations(
@@ -96,7 +97,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListInvitationsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

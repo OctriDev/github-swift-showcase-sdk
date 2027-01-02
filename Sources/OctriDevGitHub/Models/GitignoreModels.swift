@@ -23,10 +23,10 @@ public struct GitignoreTemplate: Codable, Sendable, SdkResource {
     }
 }
 
-extension GitignoreTemplate {
-    public init(from decoder: Decoder) throws {
+public extension GitignoreTemplate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeRequired(.source)
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeRequired(.source)
     }
 }

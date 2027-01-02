@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Returns a list of webhook deliveries for a webhook configured in an organization. You must be an organization
     /// owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope.
     /// OAuth apps cannot list, view, or edit webhooks that they did not create and users cannot list, view, or edit
@@ -27,7 +27,7 @@ extension OrgsMethods {
     ///     deliveries with a `status_code` in the 200-399 range (inclusive). A `status`
     ///     of `failure` returns deliveries with a `status_code` in the 400-599 range
     ///     (inclusive).
-    public static func orgsListWebhookDeliveries(
+    static func orgsListWebhookDeliveries(
         config: ClientConfig,
         org: String,
         hookId: Int,
@@ -43,7 +43,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/hooks/",
                 sdkPathParameter("hook_id", hookId),
-                "/deliveries"
+                "/deliveries",
             ].joined(),
             config: config,
             query: [
@@ -54,7 +54,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListWebhookDeliveries",
             options: requestOptions,
-            errors: ["400": BasicError.self, "422": ValidationError.self])
+            errors: ["400": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsNamespace {
+public extension MigrationsNamespace {
     /// Retrieves the download URL for an organization's migration archive. Identify the migration with `org` and
     /// `migration_id`; the response redirects to the archive URL.
     ///
     /// Fetches the URL to a migration archive.
     @discardableResult
-    public func downloadArchiveForOrg(
+    func downloadArchiveForOrg(
         org: String,
         migrationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MigrationsMethods.migrationsDownloadArchiveForOrg(
+        try await MigrationsMethods.migrationsDownloadArchiveForOrg(
             config: config,
             org: org,
             migrationId: migrationId,
@@ -28,12 +28,12 @@ extension MigrationsNamespace {
 
     /// Deletes a previous migration archive. Migration archives are automatically deleted after seven days.
     @discardableResult
-    public func deleteArchiveForOrg(
+    func deleteArchiveForOrg(
         org: String,
         migrationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MigrationsMethods.migrationsDeleteArchiveForOrg(
+        try await MigrationsMethods.migrationsDeleteArchiveForOrg(
             config: config,
             org: org,
             migrationId: migrationId,
@@ -48,11 +48,11 @@ extension MigrationsNamespace {
     /// schema * users The archive will also contain an `attachments` directory that includes all attachment files
     /// uploaded to GitHub.com and a `repositories` directory that contains the repository's Git data.
     @discardableResult
-    public func getArchiveForAuthenticatedUser(
+    func getArchiveForAuthenticatedUser(
         migrationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MigrationsMethods.migrationsGetArchiveForAuthenticatedUser(
+        try await MigrationsMethods.migrationsGetArchiveForAuthenticatedUser(
             config: config,
             migrationId: migrationId,
             requestOptions: requestOptions
@@ -64,11 +64,11 @@ extension MigrationsNamespace {
     /// migrations](https://docs.github.com/rest/migrations/users#list-user-migrations) and Get a user migration status
     /// endpoints, will continue to be available even after an archive is deleted.
     @discardableResult
-    public func deleteArchiveForAuthenticatedUser(
+    func deleteArchiveForAuthenticatedUser(
         migrationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MigrationsMethods.migrationsDeleteArchiveForAuthenticatedUser(
+        try await MigrationsMethods.migrationsDeleteArchiveForAuthenticatedUser(
             config: config,
             migrationId: migrationId,
             requestOptions: requestOptions

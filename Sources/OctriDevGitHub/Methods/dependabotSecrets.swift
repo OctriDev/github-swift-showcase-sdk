@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -17,7 +17,7 @@ extension DependabotMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func dependabotListOrgSecrets(
+    static func dependabotListOrgSecrets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -31,7 +31,8 @@ extension DependabotMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "dependabotListOrgSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "dependabotListOrgSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -44,7 +45,7 @@ extension DependabotMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func dependabotListOrgSecretsPaginated(
+    static func dependabotListOrgSecretsPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -62,20 +63,20 @@ extension DependabotMethods {
         ) { $0.items }
     }
 
-    public struct DependabotListOrgSecretsPage: Sendable {
+    struct DependabotListOrgSecretsPage: Sendable {
         public let data: DependabotListOrgSecretsResponse
         public let items: [OrganizationDependabotSecret]
         public let hasMore: Bool
     }
 
-    public static func dependabotListOrgSecretsPages(
+    static func dependabotListOrgSecretsPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DependabotListOrgSecretsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await dependabotListOrgSecrets(
@@ -86,12 +87,16 @@ extension DependabotMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.secrets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     DependabotListOrgSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Enables a workflow and sets the `state` of the workflow to `active`. You can replace `workflow_id` with the
     /// workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic)
     /// need the `repo` scope to use this endpoint.
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - workflowId: The ID of the workflow. You can also pass the workflow file
     ///     name as a string.
-    public static func actionsEnableWorkflow(
+    static func actionsEnableWorkflow(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/workflows/",
                 sdkPathParameter("workflow_id", workflowId),
-                "/enable"
+                "/enable",
             ].joined(),
             config: config,
             decoder: .empty,

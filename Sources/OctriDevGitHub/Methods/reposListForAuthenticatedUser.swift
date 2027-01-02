@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposListForAuthenticatedUserOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposListForAuthenticatedUserOptions: Codable, Sendable {
         public var visibility: ReposListForAuthenticatedUserVisibility?
         public var affiliation: String?
         public var type: ReposListForAuthenticatedUserType?
@@ -70,7 +70,7 @@ extension ReposMethods {
     ///   - before: Only show repositories updated before the given time. This is a
     ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func reposListForAuthenticatedUser(
+    static func reposListForAuthenticatedUser(
         config: ClientConfig,
         options: ReposListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -101,7 +101,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -133,7 +134,7 @@ extension ReposMethods {
     ///   - before: Only show repositories updated before the given time. This is a
     ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func reposListForAuthenticatedUserPaginated(
+    static func reposListForAuthenticatedUserPaginated(
         config: ClientConfig,
         options: ReposListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -143,13 +144,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListForAuthenticatedUserPage: Sendable {
+    struct ReposListForAuthenticatedUserPage: Sendable {
         public let data: [Repository]
         public let items: [Repository]
         public let hasMore: Bool
     }
 
-    public static func reposListForAuthenticatedUserPages(
+    static func reposListForAuthenticatedUserPages(
         config: ClientConfig,
         options: ReposListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -165,7 +166,9 @@ extension ReposMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ReposListForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

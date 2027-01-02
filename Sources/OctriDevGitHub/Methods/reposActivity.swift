@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposListActivitiesOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposListActivitiesOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var direction: SecurityAdvisoriesListGlobalAdvisoriesDirection?
@@ -73,7 +73,7 @@ extension ReposMethods {
     ///     activity that occurred in the past 7 days (168 hours).
     ///   - activityType: The activity type to filter by. For example, you can choose
     ///     to filter by "force_push", to see all force pushes to the repository.
-    public static func reposListActivities(
+    static func reposListActivities(
         config: ClientConfig,
         options: ReposListActivitiesOptions,
         requestOptions: RequestOptions? = nil
@@ -85,7 +85,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/activity"
+                "/activity",
             ].joined(),
             config: config,
             query: [
@@ -101,7 +101,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListActivities",
             options: requestOptions,
-            errors: ["422": ValidationErrorSimple.self])
+            errors: ["422": ValidationErrorSimple.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

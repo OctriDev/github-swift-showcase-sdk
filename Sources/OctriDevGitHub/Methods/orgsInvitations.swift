@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
     /// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a
     /// GitHub member, the `login` field in the return hash will be `null`.
@@ -20,7 +20,7 @@ extension OrgsMethods {
     ///     "Using pagination in the REST API."
     ///   - role: Filter invitations by their member role.
     ///   - invitationSource: Filter invitations by their invitation source.
-    public static func orgsListPendingInvitations(
+    static func orgsListPendingInvitations(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -42,7 +42,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListPendingInvitations",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -58,7 +59,7 @@ extension OrgsMethods {
     ///     "Using pagination in the REST API."
     ///   - role: Filter invitations by their member role.
     ///   - invitationSource: Filter invitations by their invitation source.
-    public static func orgsListPendingInvitationsPaginated(
+    static func orgsListPendingInvitationsPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -80,13 +81,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListPendingInvitationsPage: Sendable {
+    struct OrgsListPendingInvitationsPage: Sendable {
         public let data: [OrganizationInvitation]
         public let items: [OrganizationInvitation]
         public let hasMore: Bool
     }
 
-    public static func orgsListPendingInvitationsPages(
+    static func orgsListPendingInvitationsPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -95,7 +96,7 @@ extension OrgsMethods {
         invitationSource: OrgsListPendingInvitationsInvitationSource? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListPendingInvitationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListPendingInvitations(
@@ -107,7 +108,9 @@ extension OrgsMethods {
                     invitationSource: invitationSource,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsListPendingInvitationsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

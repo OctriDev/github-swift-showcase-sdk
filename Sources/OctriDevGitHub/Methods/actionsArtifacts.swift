@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
@@ -23,7 +23,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - name: The name field of an artifact. When specified, only artifacts with
     ///     this name will be returned.
-    public static func actionsListArtifactsForRepo(
+    static func actionsListArtifactsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,14 +39,15 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/artifacts"
+                "/actions/artifacts",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("name", value: name),
-            ], decoder: .json, operationId: "actionsListArtifactsForRepo", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListArtifactsForRepo", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -65,7 +66,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - name: The name field of an artifact. When specified, only artifacts with
     ///     this name will be returned.
-    public static func actionsListArtifactsForRepoPaginated(
+    static func actionsListArtifactsForRepoPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -87,13 +88,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListArtifactsForRepoPage: Sendable {
+    struct ActionsListArtifactsForRepoPage: Sendable {
         public let data: ActionsListArtifactsForRepoResponse
         public let items: [Artifact]
         public let hasMore: Bool
     }
 
-    public static func actionsListArtifactsForRepoPages(
+    static func actionsListArtifactsForRepoPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -102,7 +103,7 @@ extension ActionsMethods {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListArtifactsForRepoPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListArtifactsForRepo(
@@ -115,12 +116,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.artifacts
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListArtifactsForRepoPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

@@ -50,24 +50,24 @@ public struct WebhookDiscussionCategoryChangedChangesCategoryFrom: Codable, Send
         self.slug = slug
         self.updatedAt = updatedAt
         self.nodeId = nodeId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension WebhookDiscussionCategoryChangedChangesCategoryFrom {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionCategoryChangedChangesCategoryFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.emoji = try container.sdkDecodeRequired(.emoji)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.isAnswerable = try container.sdkDecodeRequired(.isAnswerable)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeRequired(.description)
+        emoji = try container.sdkDecodeRequired(.emoji)
+        id = try container.sdkDecodeRequired(.id)
+        isAnswerable = try container.sdkDecodeRequired(.isAnswerable)
+        name = try container.sdkDecodeRequired(.name)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        slug = try container.sdkDecodeRequired(.slug)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -124,17 +124,17 @@ public struct WebhookDiscussionCategoryChanged: Codable, Sendable {
     }
 }
 
-extension WebhookDiscussionCategoryChanged {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionCategoryChanged {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.discussion = try container.sdkDecodeRequired(.discussion)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        discussion = try container.sdkDecodeRequired(.discussion)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -150,10 +150,10 @@ public struct WebhookDiscussionCategoryChangedChangesCategory: Codable, Sendable
     }
 }
 
-extension WebhookDiscussionCategoryChangedChangesCategory {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionCategoryChangedChangesCategory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -169,10 +169,10 @@ public struct WebhookDiscussionCategoryChangedChanges: Codable, Sendable {
     }
 }
 
-extension WebhookDiscussionCategoryChangedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionCategoryChangedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category = try container.sdkDecodeRequired(.category)
+        category = try container.sdkDecodeRequired(.category)
     }
 }
 

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Add a single repository to an installation. The authenticated user must have admin access to the repository.
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func appsAddRepoToInstallationForAuthenticatedUser(
+    static func appsAddRepoToInstallationForAuthenticatedUser(
         config: ClientConfig,
         installationId: Int,
         repositoryId: Int,
@@ -25,7 +25,7 @@ extension AppsMethods {
                 "/user/installations/",
                 sdkPathParameter("installation_id", installationId),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -43,7 +43,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func appsRemoveRepoFromInstallationForAuthenticatedUser(
+    static func appsRemoveRepoFromInstallationForAuthenticatedUser(
         config: ClientConfig,
         installationId: Int,
         repositoryId: Int,
@@ -55,7 +55,7 @@ extension AppsMethods {
                 "/user/installations/",
                 sdkPathParameter("installation_id", installationId),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,

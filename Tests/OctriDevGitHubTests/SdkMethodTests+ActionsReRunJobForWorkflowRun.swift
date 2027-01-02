@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsReRunJobForWorkflowRun")
         let actual = try await client.actions.reRunJobForWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    jobId: 1,
-                    enableDebugLogging: example.argument("enableDebugLogging"),
-                    enableDebugger: example.argument("enableDebugLogging")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            jobId: 1,
+            enableDebugLogging: example.argument("enableDebugLogging"),
+            enableDebugger: example.argument("enableDebugLogging")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsReRunJobForWorkflowRun", "403")
         await example.expectError(403) {
-        try await client.actions.reRunJobForWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    jobId: 1,
-                    enableDebugLogging: example.argument("enableDebugLogging"),
-                    enableDebugger: example.argument("enableDebugLogging")
-                )
+            try await client.actions.reRunJobForWorkflowRun(
+                owner: "octocat",
+                repo: "Hello-World",
+                jobId: 1,
+                enableDebugLogging: example.argument("enableDebugLogging"),
+                enableDebugger: example.argument("enableDebugLogging")
+            )
         }
     }
 }

@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposDeleteFile")
         let actual = try await client.repos.deleteFile(
-                    options: ReposMethods.ReposDeleteFileOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        path: "path",
-                        message: "my commit message",
-                        sha: "329688480d39049927147c162b9d2deaf885005f",
-                        branch: example.argument("branch"),
-                        committer: example.argument("committer"),
-                        author: example.argument("branch")
-                    )
-                )
+            options: ReposMethods.ReposDeleteFileOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                path: "path",
+                message: "my commit message",
+                sha: "329688480d39049927147c162b9d2deaf885005f",
+                branch: example.argument("branch"),
+                committer: example.argument("committer"),
+                author: example.argument("branch")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposDeleteFile", "404")
         await example.expectError(404) {
-        try await client.repos.deleteFile(
-                    options: ReposMethods.ReposDeleteFileOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        path: "path",
-                        message: "my commit message",
-                        sha: "329688480d39049927147c162b9d2deaf885005f",
-                        branch: example.argument("branch"),
-                        committer: example.argument("committer"),
-                        author: example.argument("branch")
-                    )
+            try await client.repos.deleteFile(
+                options: ReposMethods.ReposDeleteFileOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    path: "path",
+                    message: "my commit message",
+                    sha: "329688480d39049927147c162b9d2deaf885005f",
+                    branch: example.argument("branch"),
+                    committer: example.argument("committer"),
+                    author: example.argument("branch")
                 )
+            )
         }
     }
 }

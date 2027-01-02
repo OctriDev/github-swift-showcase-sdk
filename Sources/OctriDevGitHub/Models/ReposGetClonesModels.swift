@@ -25,11 +25,11 @@ public struct CloneTraffic: Codable, Sendable, SdkResource {
     }
 }
 
-extension CloneTraffic {
-    public init(from decoder: Decoder) throws {
+public extension CloneTraffic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.uniques = try container.sdkDecodeRequired(.uniques)
-        self.clones = try container.sdkDecodeRequired(.clones)
+        count = try container.sdkDecodeRequired(.count)
+        uniques = try container.sdkDecodeRequired(.uniques)
+        clones = try container.sdkDecodeRequired(.clones)
     }
 }

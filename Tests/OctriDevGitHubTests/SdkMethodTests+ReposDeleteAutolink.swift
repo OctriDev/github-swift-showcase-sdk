@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testReposDeleteAutolink() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteAutolink(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    autolinkId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            autolinkId: 1
+        )
     }
 
     func testReposDeleteAutolink404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposDeleteAutolink", "404")
         await example.expectError(404) {
-        try await client.repos.deleteAutolink(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    autolinkId: 1
-                )
+            try await client.repos.deleteAutolink(
+                owner: "octocat",
+                repo: "Hello-World",
+                autolinkId: 1
+            )
         }
     }
 }

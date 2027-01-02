@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
     /// app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetAllEnvironments(
+    static func reposGetAllEnvironments(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,13 +36,14 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/environments"
+                "/environments",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposGetAllEnvironments", options: requestOptions)
+            ], decoder: .json, operationId: "reposGetAllEnvironments", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -59,7 +60,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetAllEnvironmentsPaginated(
+    static func reposGetAllEnvironmentsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -79,13 +80,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposGetAllEnvironmentsPage: Sendable {
+    struct ReposGetAllEnvironmentsPage: Sendable {
         public let data: ReposGetAllEnvironmentsResponse
         public let items: [Environment]
         public let hasMore: Bool
     }
 
-    public static func reposGetAllEnvironmentsPages(
+    static func reposGetAllEnvironmentsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -93,7 +94,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposGetAllEnvironmentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await reposGetAllEnvironments(
@@ -105,12 +106,16 @@ extension ReposMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.environments ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ReposGetAllEnvironmentsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

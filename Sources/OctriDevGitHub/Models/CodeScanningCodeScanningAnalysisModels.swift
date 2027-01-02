@@ -50,12 +50,12 @@ public struct CodeScanningAnalysisTool: Codable, Sendable {
     }
 }
 
-extension CodeScanningAnalysisTool {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAnalysisTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.guid = try container.sdkDecodeIfPresent(.guid)
+        name = try container.sdkDecodeIfPresent(.name)
+        version = try container.sdkDecodeIfPresent(.version)
+        guid = try container.sdkDecodeIfPresent(.guid)
     }
 }
 
@@ -84,15 +84,15 @@ public struct CodeScanningAnalysisDeletion: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeScanningAnalysisDeletion {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAnalysisDeletion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.nextAnalysisUrl = try container.sdkDecodeIfPresent(.nextAnalysisUrl)
-        self.confirmDeleteUrl = try container.sdkDecodeIfPresent(.confirmDeleteUrl)
-        if let value = self.nextAnalysisUrl {
+        nextAnalysisUrl = try container.sdkDecodeIfPresent(.nextAnalysisUrl)
+        confirmDeleteUrl = try container.sdkDecodeIfPresent(.confirmDeleteUrl)
+        if let value = nextAnalysisUrl {
             try sdkValidateUri("next_analysis_url", value)
         }
-        if let value = self.confirmDeleteUrl {
+        if let value = confirmDeleteUrl {
             try sdkValidateUri("confirm_delete_url", value)
         }
     }
@@ -184,42 +184,42 @@ public struct CodeScanningAnalysis: Codable, Sendable, SdkResource {
         self.deletable = deletable
         self.warning = warning
         self.category = category
-            try validateLength("commit_sha", sdkWireString(self.commitSha), min: 40, max: 64)
-            try sdkValidatePattern(
-                "commit_sha",
-                sdkWireString(self.commitSha),
-                #"^([0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?)$"#
-            )
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", sdkWireString(self.url))
+        try validateLength("commit_sha", sdkWireString(self.commitSha), min: 40, max: 64)
+        try sdkValidatePattern(
+            "commit_sha",
+            sdkWireString(self.commitSha),
+            #"^([0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?)$"#
+        )
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", sdkWireString(self.url))
     }
 }
 
-extension CodeScanningAnalysis {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAnalysis {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.commitSha = try container.sdkDecodeRequired(.commitSha)
-        self.analysisKey = try container.sdkDecodeRequired(.analysisKey)
-        self.environment = try container.sdkDecodeRequired(.environment)
+        ref = try container.sdkDecodeRequired(.ref)
+        commitSha = try container.sdkDecodeRequired(.commitSha)
+        analysisKey = try container.sdkDecodeRequired(.analysisKey)
+        environment = try container.sdkDecodeRequired(.environment)
         self.error = try container.sdkDecodeRequired(.error)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.resultsCount = try container.sdkDecodeRequired(.resultsCount)
-        self.rulesCount = try container.sdkDecodeRequired(.rulesCount)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.sarifId = try container.sdkDecodeRequired(.sarifId)
-        self.tool = try container.sdkDecodeRequired(.tool)
-        self.deletable = try container.sdkDecodeRequired(.deletable)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        resultsCount = try container.sdkDecodeRequired(.resultsCount)
+        rulesCount = try container.sdkDecodeRequired(.rulesCount)
+        id = try container.sdkDecodeRequired(.id)
+        url = try container.sdkDecodeRequired(.url)
+        sarifId = try container.sdkDecodeRequired(.sarifId)
+        tool = try container.sdkDecodeRequired(.tool)
+        deletable = try container.sdkDecodeRequired(.deletable)
         self.warning = try container.sdkDecodeRequired(.warning)
-        self.category = try container.sdkDecodeIfPresent(.category)
-            try validateLength("commit_sha", sdkWireString(self.commitSha), min: 40, max: 64)
-            try sdkValidatePattern(
-                "commit_sha",
-                sdkWireString(self.commitSha),
-                #"^([0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?)$"#
-            )
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", sdkWireString(self.url))
+        category = try container.sdkDecodeIfPresent(.category)
+        try validateLength("commit_sha", sdkWireString(commitSha), min: 40, max: 64)
+        try sdkValidatePattern(
+            "commit_sha",
+            sdkWireString(commitSha),
+            #"^([0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?)$"#
+        )
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUri("url", sdkWireString(url))
     }
 }

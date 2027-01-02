@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Get overall statistics of API requests made within an organization by all users and apps within a specified time
     /// frame. Under normal conditions, you can expect API data to appear within 4–6 hours after making a request.
     /// During incidents or periods of unusually high volume, it may take longer to show up.
@@ -21,7 +21,7 @@ extension OrgsMethods {
     ///     time 30 days ago. This is a timestamp in [ISO
     ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func apiInsightsGetSummaryStats(
+    static func apiInsightsGetSummaryStats(
         config: ClientConfig,
         org: String,
         minTimestamp: String,
@@ -35,7 +35,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("min_timestamp", value: minTimestamp),
                 SdkQueryParameter("max_timestamp", value: maxTimestamp),
-            ], decoder: .json, operationId: "apiInsightsGetSummaryStats", options: requestOptions)
+            ], decoder: .json, operationId: "apiInsightsGetSummaryStats", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

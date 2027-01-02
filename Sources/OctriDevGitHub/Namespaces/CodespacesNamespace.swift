@@ -21,7 +21,7 @@ public final class CodespacesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListInOrganizationResponse {
-        return try await CodespacesMethods.codespacesListInOrganization(
+        try await CodespacesMethods.codespacesListInOrganization(
             config: config,
             org: org,
             perPage: perPage,
@@ -38,7 +38,7 @@ public final class CodespacesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Codespace, Swift.Error> {
-        return CodespacesMethods.codespacesListInOrganizationPaginated(
+        CodespacesMethods.codespacesListInOrganizationPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -56,7 +56,7 @@ public final class CodespacesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesGetCodespacesForUserInOrgResponse {
-        return try await CodespacesMethods.codespacesGetCodespacesForUserInOrg(
+        try await CodespacesMethods.codespacesGetCodespacesForUserInOrg(
             config: config,
             org: org,
             username: username,
@@ -75,7 +75,7 @@ public final class CodespacesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Codespace, Swift.Error> {
-        return CodespacesMethods.codespacesGetCodespacesForUserInOrgPaginated(
+        CodespacesMethods.codespacesGetCodespacesForUserInOrgPaginated(
             config: config,
             org: org,
             username: username,
@@ -93,7 +93,7 @@ public final class CodespacesNamespace: Sendable {
         codespaceName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await CodespacesMethods.codespacesDeleteFromOrganization(
+        try await CodespacesMethods.codespacesDeleteFromOrganization(
             config: config,
             org: org,
             username: username,
@@ -111,7 +111,7 @@ public final class CodespacesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListInRepositoryForAuthenticatedUserResponse {
-        return try await CodespacesMethods.codespacesListInRepositoryForAuthenticatedUser(
+        try await CodespacesMethods.codespacesListInRepositoryForAuthenticatedUser(
             config: config,
             owner: owner,
             repo: repo,
@@ -130,7 +130,7 @@ public final class CodespacesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Codespace, Swift.Error> {
-        return CodespacesMethods.codespacesListInRepositoryForAuthenticatedUserPaginated(
+        CodespacesMethods.codespacesListInRepositoryForAuthenticatedUserPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -146,7 +146,7 @@ public final class CodespacesNamespace: Sendable {
         options: CodespacesMethods.CodespacesCreateWithRepoForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Codespace {
-        return try await CodespacesMethods.codespacesCreateWithRepoForAuthenticatedUser(
+        try await CodespacesMethods.codespacesCreateWithRepoForAuthenticatedUser(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -154,14 +154,14 @@ public final class CodespacesNamespace: Sendable {
     }
 }
 
-extension CodespacesNamespace {
+public extension CodespacesNamespace {
     /// Creates a codespace owned by the authenticated user for the specified pull request. OAuth app tokens and
     /// personal access tokens (classic) need the `codespace` scope to use this endpoint.
-    public func createWithPrForAuthenticatedUser(
+    func createWithPrForAuthenticatedUser(
         options: CodespacesMethods.CodespacesCreateWithPrForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Codespace {
-        return try await CodespacesMethods.codespacesCreateWithPrForAuthenticatedUser(
+        try await CodespacesMethods.codespacesCreateWithPrForAuthenticatedUser(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -170,13 +170,13 @@ extension CodespacesNamespace {
 
     /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` scope to use this endpoint.
-    public func listForAuthenticatedUser(
+    func listForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         repositoryId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListForAuthenticatedUserResponse {
-        return try await CodespacesMethods.codespacesListForAuthenticatedUser(
+        try await CodespacesMethods.codespacesListForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -187,13 +187,13 @@ extension CodespacesNamespace {
 
     /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` scope to use this endpoint.
-    public func listForAuthenticatedUserPaginated(
+    func listForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         repositoryId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Codespace, Swift.Error> {
-        return CodespacesMethods.codespacesListForAuthenticatedUserPaginated(
+        CodespacesMethods.codespacesListForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -209,11 +209,11 @@ extension CodespacesNamespace {
     /// Creates a new codespace, owned by the authenticated user. This endpoint requires either a `repository_id` OR a
     /// `pull_request` but not both. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
     /// use this endpoint.
-    public func createForAuthenticatedUser(
+    func createForAuthenticatedUser(
         body: CodespacesCreateForAuthenticatedUserRequestBody,
         requestOptions: RequestOptions? = nil
     ) async throws -> Codespace {
-        return try await CodespacesMethods.codespacesCreateForAuthenticatedUser(
+        try await CodespacesMethods.codespacesCreateForAuthenticatedUser(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -222,11 +222,11 @@ extension CodespacesNamespace {
 
     /// Gets information about a user's codespace. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` scope to use this endpoint.
-    public func getForAuthenticatedUser(
+    func getForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Codespace {
-        return try await CodespacesMethods.codespacesGetForAuthenticatedUser(
+        try await CodespacesMethods.codespacesGetForAuthenticatedUser(
             config: config,
             codespaceName: codespaceName,
             requestOptions: requestOptions
@@ -237,14 +237,14 @@ extension CodespacesNamespace {
     /// folders can be modified using this endpoint. If you specify a new machine type it will be applied the next time
     /// your codespace is started. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
     /// use this endpoint.
-    public func updateForAuthenticatedUser(
+    func updateForAuthenticatedUser(
         codespaceName: String,
         machine: String? = nil,
         displayName: String? = nil,
         recentFolders: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Codespace {
-        return try await CodespacesMethods.codespacesUpdateForAuthenticatedUser(
+        try await CodespacesMethods.codespacesUpdateForAuthenticatedUser(
             config: config,
             codespaceName: codespaceName,
             machine: machine,
@@ -256,11 +256,11 @@ extension CodespacesNamespace {
 
     /// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
     /// use this endpoint.
-    public func deleteForAuthenticatedUser(
+    func deleteForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await CodespacesMethods.codespacesDeleteForAuthenticatedUser(
+        try await CodespacesMethods.codespacesDeleteForAuthenticatedUser(
             config: config,
             codespaceName: codespaceName,
             requestOptions: requestOptions

@@ -104,43 +104,43 @@ public struct AppsCreateFromManifestResponse: Codable, Sendable {
         self.pem = pem
         self.slug = slug
         self.installationsCount = installationsCount
-            try sdkValidateUri("external_url", self.externalUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("external_url", self.externalUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension AppsCreateFromManifestResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsCreateFromManifestResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.externalUrl = try container.sdkDecodeRequired(.externalUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-        self.webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
-        self.pem = try container.sdkDecodeRequired(.pem)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.installationsCount = try container.sdkDecodeIfPresent(.installationsCount)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        owner = try container.sdkDecodeRequired(.owner)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        externalUrl = try container.sdkDecodeRequired(.externalUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        events = try container.sdkDecodeRequired(.events)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
+        pem = try container.sdkDecodeRequired(.pem)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        installationsCount = try container.sdkDecodeIfPresent(.installationsCount)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
-            try sdkValidateUri("external_url", self.externalUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("external_url", externalUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
-extension AppsCreateFromManifestResponse {
-    public func encode(to encoder: Encoder) throws {
+public extension AppsCreateFromManifestResponse {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
@@ -190,12 +190,12 @@ public struct AppsListReposAccessibleToInstallationResponse: Codable, Sendable {
     }
 }
 
-extension AppsListReposAccessibleToInstallationResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsListReposAccessibleToInstallationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
-        self.repositorySelection = try container.sdkDecodeIfPresent(.repositorySelection)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
+        repositorySelection = try container.sdkDecodeIfPresent(.repositorySelection)
     }
 }
 
@@ -216,11 +216,11 @@ public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesI
     }
 }
 
-extension AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus {
-    public init(from decoder: Decoder) throws {
+public extension AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.lexicalSearchOk = try container.sdkDecodeIfPresent(.lexicalSearchOk)
-        self.lexicalCommitSha = try container.sdkDecodeIfPresent(.lexicalCommitSha)
+        lexicalSearchOk = try container.sdkDecodeIfPresent(.lexicalSearchOk)
+        lexicalCommitSha = try container.sdkDecodeIfPresent(.lexicalCommitSha)
     }
 }
 
@@ -239,11 +239,11 @@ public struct AppsListInstallationsForAuthenticatedUserResponse: Codable, Sendab
     }
 }
 
-extension AppsListInstallationsForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsListInstallationsForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.installations = try container.sdkDecodeRequired(.installations)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        installations = try container.sdkDecodeRequired(.installations)
     }
 }
 
@@ -271,14 +271,14 @@ public struct AppsListReposAccessibleToInstallationResponseRepositoriesItemPermi
     }
 }
 
-extension AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions {
-    public init(from decoder: Decoder) throws {
+public extension AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
+        admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        push = try container.sdkDecodeRequired(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
     }
 }
 
@@ -306,14 +306,14 @@ public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesI
     }
 }
 
-extension AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions {
-    public init(from decoder: Decoder) throws {
+public extension AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
+        admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        push = try container.sdkDecodeRequired(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
     }
 }
 
@@ -333,11 +333,11 @@ public struct AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeS
     }
 }
 
-extension AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus {
-    public init(from decoder: Decoder) throws {
+public extension AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.lexicalSearchOk = try container.sdkDecodeIfPresent(.lexicalSearchOk)
-        self.lexicalCommitSha = try container.sdkDecodeIfPresent(.lexicalCommitSha)
+        lexicalSearchOk = try container.sdkDecodeIfPresent(.lexicalSearchOk)
+        lexicalCommitSha = try container.sdkDecodeIfPresent(.lexicalCommitSha)
     }
 }
 
@@ -367,11 +367,11 @@ public struct AppsListInstallationReposForAuthenticatedUserResponse: Codable, Se
     }
 }
 
-extension AppsListInstallationReposForAuthenticatedUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsListInstallationReposForAuthenticatedUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
-        self.repositorySelection = try container.sdkDecodeIfPresent(.repositorySelection)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
+        repositorySelection = try container.sdkDecodeIfPresent(.repositorySelection)
     }
 }

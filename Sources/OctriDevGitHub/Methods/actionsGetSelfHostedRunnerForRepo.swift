@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a specific self-hosted runner configured in a repository. Authenticated users must have admin access to the
     /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
     /// use this endpoint.
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsGetSelfHostedRunnerForRepo(
+    static func actionsGetSelfHostedRunnerForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/runners/",
-                sdkPathParameter("runner_id", runnerId)
+                sdkPathParameter("runner_id", runnerId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -54,7 +54,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsDeleteSelfHostedRunnerFromRepo(
+    static func actionsDeleteSelfHostedRunnerFromRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,7 +69,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/runners/",
-                sdkPathParameter("runner_id", runnerId)
+                sdkPathParameter("runner_id", runnerId),
             ].joined(),
             config: config,
             decoder: .empty,

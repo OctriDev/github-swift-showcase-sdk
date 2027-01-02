@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsCreateClusterDeploymentRecordsJob")
         let actual = try await client.orgs.createClusterDeploymentRecordsJob(
-                    org: "org",
-                    cluster: "a",
-                    logicalEnvironment: "prod",
-                    deployments: example.argument("deployments"),
-                    physicalEnvironment: "pacific-east"
-                )
+            org: "org",
+            cluster: "a",
+            logicalEnvironment: "prod",
+            deployments: example.argument("deployments"),
+            physicalEnvironment: "pacific-east"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("orgsCreateClusterDeploymentRecordsJob", "400")
         await example.expectError(400) {
-        try await client.orgs.createClusterDeploymentRecordsJob(
-                    org: "org",
-                    cluster: "a",
-                    logicalEnvironment: "prod",
-                    deployments: example.argument("deployments"),
-                    physicalEnvironment: "pacific-east"
-                )
+            try await client.orgs.createClusterDeploymentRecordsJob(
+                org: "org",
+                cluster: "a",
+                logicalEnvironment: "prod",
+                deployments: example.argument("deployments"),
+                physicalEnvironment: "pacific-east"
+            )
         }
     }
 }

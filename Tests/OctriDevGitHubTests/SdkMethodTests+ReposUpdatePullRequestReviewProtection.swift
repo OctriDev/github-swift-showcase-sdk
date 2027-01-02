@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdatePullRequestReviewProtection")
         await example.expectRefusal {
-        try await client.repos.updatePullRequestReviewProtection(
-                    options: ReposMethods.ReposUpdatePullRequestReviewProtectionOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        branch: "branch",
-                        dismissalRestrictions: example.argument("dismissalRestrictions"),
-                        dismissStaleReviews: true,
-                        requireCodeOwnerReviews: true,
-                        requiredApprovingReviewCount: 2,
-                        requireLastPushApproval: true,
-                        bypassPullRequestAllowances: example.argument("bypassPullRequestAllowances")
-                    )
+            try await client.repos.updatePullRequestReviewProtection(
+                options: ReposMethods.ReposUpdatePullRequestReviewProtectionOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    branch: "branch",
+                    dismissalRestrictions: example.argument("dismissalRestrictions"),
+                    dismissStaleReviews: true,
+                    requireCodeOwnerReviews: true,
+                    requiredApprovingReviewCount: 2,
+                    requireLastPushApproval: true,
+                    bypassPullRequestAllowances: example.argument("bypassPullRequestAllowances")
                 )
+            )
         }
     }
 
@@ -30,19 +30,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposUpdatePullRequestReviewProtection", "422")
         await example.expectError(422) {
-        try await client.repos.updatePullRequestReviewProtection(
-                    options: ReposMethods.ReposUpdatePullRequestReviewProtectionOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        branch: "branch",
-                        dismissalRestrictions: example.argument("dismissalRestrictions"),
-                        dismissStaleReviews: true,
-                        requireCodeOwnerReviews: true,
-                        requiredApprovingReviewCount: 2,
-                        requireLastPushApproval: true,
-                        bypassPullRequestAllowances: example.argument("bypassPullRequestAllowances")
-                    )
+            try await client.repos.updatePullRequestReviewProtection(
+                options: ReposMethods.ReposUpdatePullRequestReviewProtectionOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    branch: "branch",
+                    dismissalRestrictions: example.argument("dismissalRestrictions"),
+                    dismissStaleReviews: true,
+                    requireCodeOwnerReviews: true,
+                    requiredApprovingReviewCount: 2,
+                    requireLastPushApproval: true,
+                    bypassPullRequestAllowances: example.argument("bypassPullRequestAllowances")
                 )
+            )
         }
     }
 }

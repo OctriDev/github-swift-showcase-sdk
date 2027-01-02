@@ -20,10 +20,10 @@ public struct CodeScanningAiScanOrgEnablementUpdate: Codable, Sendable {
     }
 }
 
-extension CodeScanningAiScanOrgEnablementUpdate {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAiScanOrgEnablementUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prScan = try container.sdkDecodeIfPresent(.prScan)
+        prScan = try container.sdkDecodeIfPresent(.prScan)
     }
 }
 
@@ -42,10 +42,10 @@ public struct CodeScanningAiScanEnablement: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeScanningAiScanEnablement {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAiScanEnablement {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prScan = try container.sdkDecodeRequired(.prScan)
+        prScan = try container.sdkDecodeRequired(.prScan)
     }
 }
 
@@ -67,10 +67,10 @@ public struct CodeScanningAiScanOrgSettings: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeScanningAiScanOrgSettings {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAiScanOrgSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prScan = try container.sdkDecodeRequired(.prScan)
+        prScan = try container.sdkDecodeRequired(.prScan)
     }
 }
 
@@ -88,10 +88,10 @@ public struct CodeScanningAiScanEnablementUpdate: Codable, Sendable {
     }
 }
 
-extension CodeScanningAiScanEnablementUpdate {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAiScanEnablementUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prScan = try container.sdkDecodeIfPresent(.prScan)
+        prScan = try container.sdkDecodeIfPresent(.prScan)
     }
 }
 

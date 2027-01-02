@@ -51,7 +51,7 @@ enum OrgsPropertiesCommands: CommandGroup {
                 "--description",
                 "--allowed-values",
                 "--values-editable-by",
-                "--require-explicit-values"
+                "--require-explicit-values",
             ],
             run: runOrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition
         ),

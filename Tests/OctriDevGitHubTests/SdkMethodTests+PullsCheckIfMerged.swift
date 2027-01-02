@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testPullsCheckIfMerged() async throws {
         let client = try mockClient()
         _ = try await client.pulls.checkIfMerged(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            pullNumber: 1
+        )
     }
 }

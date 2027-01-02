@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
-    public struct ActivityListRepoNotificationsForAuthenticatedUserOptions: Codable, Sendable {
+public extension ActivityMethods {
+    struct ActivityListRepoNotificationsForAuthenticatedUserOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var all: Bool?
@@ -59,7 +59,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListRepoNotificationsForAuthenticatedUser(
+    static func activityListRepoNotificationsForAuthenticatedUser(
         config: ClientConfig,
         options: ActivityListRepoNotificationsForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/notifications"
+                "/notifications",
             ].joined(),
             config: config,
             query: [
@@ -92,7 +92,8 @@ extension ActivityMethods {
             ],
             decoder: .json,
             operationId: "activityListRepoNotificationsForAuthenticatedUser",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -116,7 +117,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListRepoNotificationsForAuthenticatedUserPaginated(
+    static func activityListRepoNotificationsForAuthenticatedUserPaginated(
         config: ClientConfig,
         options: ActivityListRepoNotificationsForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -130,13 +131,13 @@ extension ActivityMethods {
         ) { $0.items }
     }
 
-    public struct ActivityListRepoNotificationsForAuthenticatedUserPage: Sendable {
+    struct ActivityListRepoNotificationsForAuthenticatedUserPage: Sendable {
         public let data: [ThreadModel]
         public let items: [ThreadModel]
         public let hasMore: Bool
     }
 
-    public static func activityListRepoNotificationsForAuthenticatedUserPages(
+    static func activityListRepoNotificationsForAuthenticatedUserPages(
         config: ClientConfig,
         options: ActivityListRepoNotificationsForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -152,7 +153,9 @@ extension ActivityMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ActivityListRepoNotificationsForAuthenticatedUserPage(
                         data: pageItems,

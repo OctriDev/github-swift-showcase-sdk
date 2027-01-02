@@ -7,21 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesNamespace {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension CodespacesNamespace {
     /// Sets which users can access codespaces in an organization. This is synonymous with granting or revoking
     /// codespaces access permissions for users according to the visibility. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func setCodespacesAccess(
+    func setCodespacesAccess(
         org: String,
         visibility: CodespacesSetCodespacesAccessRequestBodyVisibility,
         selectedUsernames: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesSetCodespacesAccess(
+        try await CodespacesMethods.codespacesSetCodespacesAccess(
             config: config,
             org: org,
             visibility: visibility,
@@ -36,14 +36,13 @@ extension CodespacesNamespace {
     /// the `admin:org` scope to use this endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func setCodespacesAccessUsers(
+    func setCodespacesAccessUsers(
         org: String,
         selectedUsernames: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesSetCodespacesAccessUsers(
+        try await CodespacesMethods.codespacesSetCodespacesAccessUsers(
             config: config,
             org: org,
             selectedUsernames: selectedUsernames,
@@ -57,14 +56,13 @@ extension CodespacesNamespace {
     /// (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func deleteCodespacesAccessUsers(
+    func deleteCodespacesAccessUsers(
         org: String,
         selectedUsernames: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesDeleteCodespacesAccessUsers(
+        try await CodespacesMethods.codespacesDeleteCodespacesAccessUsers(
             config: config,
             org: org,
             selectedUsernames: selectedUsernames,

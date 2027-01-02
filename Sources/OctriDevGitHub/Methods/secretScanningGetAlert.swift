@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Gets a single secret scanning alert detected in an eligible repository. The authenticated user must be an
     /// administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
     /// app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
@@ -24,7 +24,7 @@ extension SecretScanningMethods {
     ///     /repos/{owner}/{repo}/code-scanning/alerts` operation.
     ///   - hideSecret: A boolean value representing whether or not to hide literal
     ///     secrets in the results.
-    public static func secretScanningGetAlert(
+    static func secretScanningGetAlert(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension SecretScanningMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/secret-scanning/alerts/",
-                sdkPathParameter("alert_number", alertNumber)
+                sdkPathParameter("alert_number", alertNumber),
             ].joined(),
             config: config,
             query: [
@@ -49,7 +49,8 @@ extension SecretScanningMethods {
             decoder: .json,
             operationId: "secretScanningGetAlert",
             options: requestOptions,
-            errors: ["503": ServiceUnavailable.self])
+            errors: ["503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -33,7 +33,6 @@ public indirect enum IssueEventForIssue: Sendable {
 }
 
 extension IssueEventForIssue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -62,67 +61,87 @@ extension IssueEventForIssue: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromLabeledIssueEvent(to: encoder) { return }
-        if try encodeBranchesFromMovedColumnInProjectIssueEvent(to: encoder) { return }
-        if try encodeBranchesFromBlockingAddedIssueEvent(to: encoder) { return }
+        if try encodeBranchesFromLabeledIssueEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromMovedColumnInProjectIssueEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBlockingAddedIssueEvent(to: encoder) {
+            return
+        }
     }
 }
 
 extension IssueEventForIssue {
     static func offerMembersFromLabeledIssueEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(LabeledIssueEvent.self, as: Self.labeledIssueEvent)
-        closest.offer(UnlabeledIssueEvent.self, as: Self.unlabeledIssueEvent)
-        closest.offer(AssignedIssueEvent.self, as: Self.assignedIssueEvent)
-        closest.offer(UnassignedIssueEvent.self, as: Self.unassignedIssueEvent)
-        closest.offer(MilestonedIssueEvent.self, as: Self.milestonedIssueEvent)
-        closest.offer(DemilestonedIssueEvent.self, as: Self.demilestonedIssueEvent)
-        closest.offer(RenamedIssueEvent.self, as: Self.renamedIssueEvent)
-        closest.offer(ReviewRequestedIssueEvent.self, as: Self.reviewRequestedIssueEvent)
+        closest.offer(LabeledIssueEvent.self, as: labeledIssueEvent)
+        closest.offer(UnlabeledIssueEvent.self, as: unlabeledIssueEvent)
+        closest.offer(AssignedIssueEvent.self, as: assignedIssueEvent)
+        closest.offer(UnassignedIssueEvent.self, as: unassignedIssueEvent)
+        closest.offer(MilestonedIssueEvent.self, as: milestonedIssueEvent)
+        closest.offer(DemilestonedIssueEvent.self, as: demilestonedIssueEvent)
+        closest.offer(RenamedIssueEvent.self, as: renamedIssueEvent)
+        closest.offer(ReviewRequestedIssueEvent.self, as: reviewRequestedIssueEvent)
     }
 }
 
 extension IssueEventForIssue {
     static func offerMembersFromReviewRequestRemovedIssueEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ReviewRequestRemovedIssueEvent.self, as: Self.reviewRequestRemovedIssueEvent)
-        closest.offer(ReviewDismissedIssueEvent.self, as: Self.reviewDismissedIssueEvent)
-        closest.offer(LockedIssueEvent.self, as: Self.lockedIssueEvent)
-        closest.offer(AddedToProjectIssueEvent.self, as: Self.addedToProjectIssueEvent)
-        closest.offer(MovedColumnInProjectIssueEvent.self, as: Self.movedColumnInProjectIssueEvent)
-        closest.offer(RemovedFromProjectIssueEvent.self, as: Self.removedFromProjectIssueEvent)
-        closest.offer(ConvertedNoteToIssueIssueEvent.self, as: Self.convertedNoteToIssueIssueEvent)
-        closest.offer(IssueTypeAddedIssueEvent.self, as: Self.issueTypeAddedIssueEvent)
+        closest.offer(ReviewRequestRemovedIssueEvent.self, as: reviewRequestRemovedIssueEvent)
+        closest.offer(ReviewDismissedIssueEvent.self, as: reviewDismissedIssueEvent)
+        closest.offer(LockedIssueEvent.self, as: lockedIssueEvent)
+        closest.offer(AddedToProjectIssueEvent.self, as: addedToProjectIssueEvent)
+        closest.offer(MovedColumnInProjectIssueEvent.self, as: movedColumnInProjectIssueEvent)
+        closest.offer(RemovedFromProjectIssueEvent.self, as: removedFromProjectIssueEvent)
+        closest.offer(ConvertedNoteToIssueIssueEvent.self, as: convertedNoteToIssueIssueEvent)
+        closest.offer(IssueTypeAddedIssueEvent.self, as: issueTypeAddedIssueEvent)
     }
 }
 
 extension IssueEventForIssue {
     static func offerMembersFromIssueTypeRemovedIssueEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(IssueTypeRemovedIssueEvent.self, as: Self.issueTypeRemovedIssueEvent)
-        closest.offer(IssueTypeChangedIssueEvent.self, as: Self.issueTypeChangedIssueEvent)
-        closest.offer(SubIssueAddedIssueEvent.self, as: Self.subIssueAddedIssueEvent)
-        closest.offer(SubIssueRemovedIssueEvent.self, as: Self.subIssueRemovedIssueEvent)
-        closest.offer(ParentIssueAddedIssueEvent.self, as: Self.parentIssueAddedIssueEvent)
-        closest.offer(ParentIssueRemovedIssueEvent.self, as: Self.parentIssueRemovedIssueEvent)
-        closest.offer(BlockedByAddedIssueEvent.self, as: Self.blockedByAddedIssueEvent)
-        closest.offer(BlockedByRemovedIssueEvent.self, as: Self.blockedByRemovedIssueEvent)
+        closest.offer(IssueTypeRemovedIssueEvent.self, as: issueTypeRemovedIssueEvent)
+        closest.offer(IssueTypeChangedIssueEvent.self, as: issueTypeChangedIssueEvent)
+        closest.offer(SubIssueAddedIssueEvent.self, as: subIssueAddedIssueEvent)
+        closest.offer(SubIssueRemovedIssueEvent.self, as: subIssueRemovedIssueEvent)
+        closest.offer(ParentIssueAddedIssueEvent.self, as: parentIssueAddedIssueEvent)
+        closest.offer(ParentIssueRemovedIssueEvent.self, as: parentIssueRemovedIssueEvent)
+        closest.offer(BlockedByAddedIssueEvent.self, as: blockedByAddedIssueEvent)
+        closest.offer(BlockedByRemovedIssueEvent.self, as: blockedByRemovedIssueEvent)
     }
 }
 
 extension IssueEventForIssue {
     static func offerMembersFromBlockingAddedIssueEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BlockingAddedIssueEvent.self, as: Self.blockingAddedIssueEvent)
-        closest.offer(BlockingRemovedIssueEvent.self, as: Self.blockingRemovedIssueEvent)
+        closest.offer(BlockingAddedIssueEvent.self, as: blockingAddedIssueEvent)
+        closest.offer(BlockingRemovedIssueEvent.self, as: blockingRemovedIssueEvent)
     }
 }
 
 extension IssueEventForIssue {
     static func decodeBranchesFromLabeledIssueEvent(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(LabeledIssueEvent.self) { return .labeledIssueEvent(value) }
-        if let value = try? container.decode(UnlabeledIssueEvent.self) { return .unlabeledIssueEvent(value) }
-        if let value = try? container.decode(AssignedIssueEvent.self) { return .assignedIssueEvent(value) }
-        if let value = try? container.decode(UnassignedIssueEvent.self) { return .unassignedIssueEvent(value) }
-        if let value = try? container.decode(MilestonedIssueEvent.self) { return .milestonedIssueEvent(value) }
-        if let value = try? container.decode(DemilestonedIssueEvent.self) { return .demilestonedIssueEvent(value) }
-        if let value = try? container.decode(RenamedIssueEvent.self) { return .renamedIssueEvent(value) }
+        if let value = try? container.decode(LabeledIssueEvent.self) {
+            return .labeledIssueEvent(value)
+        }
+        if let value = try? container.decode(UnlabeledIssueEvent.self) {
+            return .unlabeledIssueEvent(value)
+        }
+        if let value = try? container.decode(AssignedIssueEvent.self) {
+            return .assignedIssueEvent(value)
+        }
+        if let value = try? container.decode(UnassignedIssueEvent.self) {
+            return .unassignedIssueEvent(value)
+        }
+        if let value = try? container.decode(MilestonedIssueEvent.self) {
+            return .milestonedIssueEvent(value)
+        }
+        if let value = try? container.decode(DemilestonedIssueEvent.self) {
+            return .demilestonedIssueEvent(value)
+        }
+        if let value = try? container.decode(RenamedIssueEvent.self) {
+            return .renamedIssueEvent(value)
+        }
         if let value = try? container.decode(ReviewRequestedIssueEvent.self) {
             return .reviewRequestedIssueEvent(value)
         }
@@ -132,8 +151,12 @@ extension IssueEventForIssue {
         if let value = try? container.decode(ReviewDismissedIssueEvent.self) {
             return .reviewDismissedIssueEvent(value)
         }
-        if let value = try? container.decode(LockedIssueEvent.self) { return .lockedIssueEvent(value) }
-        if let value = try? container.decode(AddedToProjectIssueEvent.self) { return .addedToProjectIssueEvent(value) }
+        if let value = try? container.decode(LockedIssueEvent.self) {
+            return .lockedIssueEvent(value)
+        }
+        if let value = try? container.decode(AddedToProjectIssueEvent.self) {
+            return .addedToProjectIssueEvent(value)
+        }
         return nil
     }
 }
@@ -151,14 +174,18 @@ extension IssueEventForIssue {
         if let value = try? container.decode(ConvertedNoteToIssueIssueEvent.self) {
             return .convertedNoteToIssueIssueEvent(value)
         }
-        if let value = try? container.decode(IssueTypeAddedIssueEvent.self) { return .issueTypeAddedIssueEvent(value) }
+        if let value = try? container.decode(IssueTypeAddedIssueEvent.self) {
+            return .issueTypeAddedIssueEvent(value)
+        }
         if let value = try? container.decode(IssueTypeRemovedIssueEvent.self) {
             return .issueTypeRemovedIssueEvent(value)
         }
         if let value = try? container.decode(IssueTypeChangedIssueEvent.self) {
             return .issueTypeChangedIssueEvent(value)
         }
-        if let value = try? container.decode(SubIssueAddedIssueEvent.self) { return .subIssueAddedIssueEvent(value) }
+        if let value = try? container.decode(SubIssueAddedIssueEvent.self) {
+            return .subIssueAddedIssueEvent(value)
+        }
         if let value = try? container.decode(SubIssueRemovedIssueEvent.self) {
             return .subIssueRemovedIssueEvent(value)
         }
@@ -168,7 +195,9 @@ extension IssueEventForIssue {
         if let value = try? container.decode(ParentIssueRemovedIssueEvent.self) {
             return .parentIssueRemovedIssueEvent(value)
         }
-        if let value = try? container.decode(BlockedByAddedIssueEvent.self) { return .blockedByAddedIssueEvent(value) }
+        if let value = try? container.decode(BlockedByAddedIssueEvent.self) {
+            return .blockedByAddedIssueEvent(value)
+        }
         if let value = try? container.decode(BlockedByRemovedIssueEvent.self) {
             return .blockedByRemovedIssueEvent(value)
         }
@@ -178,7 +207,9 @@ extension IssueEventForIssue {
 
 extension IssueEventForIssue {
     static func decodeBranchesFromBlockingAddedIssueEvent(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BlockingAddedIssueEvent.self) { return .blockingAddedIssueEvent(value) }
+        if let value = try? container.decode(BlockingAddedIssueEvent.self) {
+            return .blockingAddedIssueEvent(value)
+        }
         if let value = try? container.decode(BlockingRemovedIssueEvent.self) {
             return .blockingRemovedIssueEvent(value)
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns the `total` number of commits authored by the contributor. In addition, the response includes a Weekly
     /// Hash (`weeks` array) with the following information: * `w` - Start of the week, given as a [Unix
     /// timestamp](https://en.wikipedia.org/wiki/Unix_time). * `a` - Number of additions * `d` - Number of deletions *
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetContributorsStats(
+    static func reposGetContributorsStats(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/stats/contributors"
+                "/stats/contributors",
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetParticipationStats(
+    static func reposGetParticipationStats(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -65,7 +65,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/stats/participation"
+                "/stats/participation",
             ].joined(),
             config: config,
             decoder: .json,

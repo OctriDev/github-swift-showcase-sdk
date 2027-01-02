@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
     /// the issue, and paginate the results with `page` and `per_page`.
     ///
@@ -23,7 +23,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListIssueFieldValuesForIssue(
+    static func issuesListIssueFieldValuesForIssue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/issue-field-values"
+                "/issue-field-values",
             ].joined(),
             config: config,
             query: [
@@ -51,7 +51,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListIssueFieldValuesForIssue",
             options: requestOptions,
-            errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self])
+            errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -70,7 +71,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListIssueFieldValuesForIssuePaginated(
+    static func issuesListIssueFieldValuesForIssuePaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -92,13 +93,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListIssueFieldValuesForIssuePage: Sendable {
+    struct IssuesListIssueFieldValuesForIssuePage: Sendable {
         public let data: [IssueFieldValue]
         public let items: [IssueFieldValue]
         public let hasMore: Bool
     }
 
-    public static func issuesListIssueFieldValuesForIssuePages(
+    static func issuesListIssueFieldValuesForIssuePages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -107,7 +108,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListIssueFieldValuesForIssuePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListIssueFieldValuesForIssue(
@@ -119,7 +120,9 @@ extension IssuesMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     IssuesListIssueFieldValuesForIssuePage(data: pageItems, items: pageItems, hasMore: true)
                 )

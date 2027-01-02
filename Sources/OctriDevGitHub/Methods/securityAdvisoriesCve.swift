@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
+public extension SecurityAdvisoriesMethods {
     /// If you want a CVE identification number for the security vulnerability in your project, and don't already have
     /// one, you can request a CVE identification number from GitHub. For more information see "Requesting a CVE
     /// identification number." You may request a CVE for public repositories, but cannot do so for private
@@ -21,7 +21,7 @@ extension SecurityAdvisoriesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - ghsaId: The GHSA (GitHub Security Advisory) identifier of the advisory.
-    public static func securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
+    static func securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension SecurityAdvisoriesMethods {
                 sdkPathParameter("repo", repo),
                 "/security-advisories/",
                 sdkPathParameter("ghsa_id", ghsaId),
-                "/cve"
+                "/cve",
             ].joined(),
             config: config,
             decoder: .json,
@@ -47,7 +47,7 @@ extension SecurityAdvisoriesMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data

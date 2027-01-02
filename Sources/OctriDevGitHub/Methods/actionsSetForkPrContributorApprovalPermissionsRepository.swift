@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the fork PR contributor approval policy for a repository. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     ///
@@ -18,14 +18,15 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - approvalPolicy: The policy that controls when fork PR workflows require
     ///     approval from a maintainer.
-    public static func actionsSetForkPrContributorApprovalPermissionsRepository(
+    static func actionsSetForkPrContributorApprovalPermissionsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        let requestBody = ActionsSetForkPrContributorApprovalPermissionsRepositoryRequestBody(approvalPolicy: approvalPolicy)
+        let requestBody =
+            ActionsSetForkPrContributorApprovalPermissionsRepositoryRequestBody(approvalPolicy: approvalPolicy)
 
         let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
             "PUT",
@@ -34,7 +35,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/fork-pr-contributor-approval"
+                "/actions/permissions/fork-pr-contributor-approval",
             ].joined(),
             config: config,
             body: requestBody,
@@ -54,7 +55,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
+    static func actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -67,7 +68,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/fork-pr-workflows-private-repos"
+                "/actions/permissions/fork-pr-workflows-private-repos",
             ].joined(),
             config: config,
             decoder: .json,
@@ -84,6 +85,6 @@ struct ActionsSetForkPrContributorApprovalPermissionsRepositoryRequestBody: Enco
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.approvalPolicy, forKey: SdkCodingKey("approval_policy"))
+        try keyedContainer.encode(approvalPolicy, forKey: SdkCodingKey("approval_policy"))
     }
 }

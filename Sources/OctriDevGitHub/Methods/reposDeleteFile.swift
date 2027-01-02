@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposDeleteFileOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposDeleteFileOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var path: String
@@ -59,7 +59,7 @@ extension ReposMethods {
     ///   - branch: The branch name. Default: the repository’s default branch
     ///   - committer: object containing information about the committer.
     ///   - author: object containing information about the author.
-    public static func reposDeleteFile(
+    static func reposDeleteFile(
         config: ClientConfig,
         options: ReposDeleteFileOptions,
         requestOptions: RequestOptions? = nil
@@ -74,7 +74,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/contents/",
-                sdkPathParameter("path", options.path)
+                sdkPathParameter("path", options.path),
             ].joined(),
             config: config,
             body: requestBody,
@@ -85,7 +85,7 @@ extension ReposMethods {
                 "404": BasicError.self,
                 "409": BasicError.self,
                 "422": ValidationError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -101,18 +101,18 @@ struct ReposDeleteFileRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encode(self.sha, forKey: SdkCodingKey("sha"))
-        try keyedContainer.encodeIfPresent(self.branch, forKey: SdkCodingKey("branch"))
-        try keyedContainer.encodeIfPresent(self.committer, forKey: SdkCodingKey("committer"))
-        try keyedContainer.encodeIfPresent(self.author, forKey: SdkCodingKey("author"))
+        try keyedContainer.encode(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encode(sha, forKey: SdkCodingKey("sha"))
+        try keyedContainer.encodeIfPresent(branch, forKey: SdkCodingKey("branch"))
+        try keyedContainer.encodeIfPresent(committer, forKey: SdkCodingKey("committer"))
+        try keyedContainer.encodeIfPresent(author, forKey: SdkCodingKey("author"))
     }
 
     init(options: ReposMethods.ReposDeleteFileOptions) {
-        self.message = options.message
-        self.sha = options.sha
-        self.branch = options.branch
-        self.committer = options.committer
-        self.author = options.author
+        message = options.message
+        sha = options.sha
+        branch = options.branch
+        committer = options.committer
+        author = options.author
     }
 }

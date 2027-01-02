@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Removes a blocking dependency from an issue in a repository. Specify the issue being blocked with `issue_number`
     /// and the blocking issue with `issue_id`; removing content too quickly may result in secondary rate limiting.
     ///
@@ -28,7 +28,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - issueId: The id of the blocking issue to remove as a dependency
-    public static func issuesRemoveDependencyBlockedBy(
+    static func issuesRemoveDependencyBlockedBy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,7 +46,7 @@ extension IssuesMethods {
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
                 "/dependencies/blocked_by/",
-                sdkPathParameter("issue_id", issueId)
+                sdkPathParameter("issue_id", issueId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -58,7 +58,7 @@ extension IssuesMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "410": BasicError.self
+                "410": BasicError.self,
             ]
         )
         return responseEnvelope.sdkResource()

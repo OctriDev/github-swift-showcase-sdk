@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at
     /// higher levels that apply to the organization, and use `page` and `per_page` to paginate the results.
     ///
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - hasParents: Include policies configured at higher levels that apply to
     ///     this organization
-    public static func actionsGetOrgActionsPolicies(
+    static func actionsGetOrgActionsPolicies(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -41,7 +41,8 @@ extension ActionsMethods {
             decoder: .json,
             operationId: "actionsGetOrgActionsPolicies",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -58,7 +59,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - hasParents: Include policies configured at higher levels that apply to
     ///     this organization
-    public static func actionsGetOrgActionsPoliciesPaginated(
+    static func actionsGetOrgActionsPoliciesPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -78,13 +79,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsGetOrgActionsPoliciesPage: Sendable {
+    struct ActionsGetOrgActionsPoliciesPage: Sendable {
         public let data: ActionsGetOrgActionsPoliciesResponse
         public let items: [ActionsPolicy]
         public let hasMore: Bool
     }
 
-    public static func actionsGetOrgActionsPoliciesPages(
+    static func actionsGetOrgActionsPoliciesPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -92,7 +93,7 @@ extension ActionsMethods {
         hasParents: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsGetOrgActionsPoliciesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsGetOrgActionsPolicies(
@@ -104,12 +105,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.policies
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsGetOrgActionsPoliciesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

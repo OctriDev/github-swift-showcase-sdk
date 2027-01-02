@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetGithubActionsDefaultWorkflowPermissionsOrganization")
         let actual = try await client.actions.getGithubActionsDefaultWorkflowPermissionsOrganization(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 }

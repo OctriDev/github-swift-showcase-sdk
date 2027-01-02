@@ -54,7 +54,7 @@ enum PullsCommands: CommandGroup {
                 "--sha",
                 "--merge-method",
                 "--merge-action",
-                "--bypass-rules"
+                "--bypass-rules",
             ],
             run: runPullsMergeAsync
         ),

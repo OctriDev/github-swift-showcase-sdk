@@ -15,18 +15,16 @@ public indirect enum UsersGetByUsernameResponse: Sendable {
 }
 
 extension UsersGetByUsernameResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "user_view_type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -54,17 +52,21 @@ extension UsersGetByUsernameResponse: Codable {
 extension UsersGetByUsernameResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "private": return .privateUser(try PrivateUser(from: decoder))
-        case "public": return .publicUser(try PublicUser(from: decoder))
-        default: return nil
+        case "private": try .privateUser(PrivateUser(from: decoder))
+        case "public": try .publicUser(PublicUser(from: decoder))
+        default: nil
         }
     }
 }
 
 extension UsersGetByUsernameResponse {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(PrivateUser.self) { return .privateUser(value) }
-        if let value = try? container.decode(PublicUser.self) { return .publicUser(value) }
+        if let value = try? container.decode(PrivateUser.self) {
+            return .privateUser(value)
+        }
+        if let value = try? container.decode(PublicUser.self) {
+            return .publicUser(value)
+        }
         return nil
     }
 }
@@ -82,15 +84,15 @@ public struct UsersDeleteEmailForAuthenticatedUserRequestBodyObject: Codable, Se
 
     public init(emails: [String]) throws {
         self.emails = emails
-            try validateItems("emails", self.emails, min: 1, max: nil)
+        try validateItems("emails", self.emails, min: 1, max: nil)
     }
 }
 
-extension UsersDeleteEmailForAuthenticatedUserRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension UsersDeleteEmailForAuthenticatedUserRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emails = try container.sdkDecodeRequired(.emails)
-            try validateItems("emails", self.emails, min: 1, max: nil)
+        emails = try container.sdkDecodeRequired(.emails)
+        try validateItems("emails", emails, min: 1, max: nil)
     }
 }
 
@@ -104,7 +106,6 @@ public indirect enum UsersDeleteAttestationsBulkRequestBody: Sendable {
 }
 
 extension UsersDeleteAttestationsBulkRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -134,11 +135,11 @@ extension UsersDeleteAttestationsBulkRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests.self,
-            as: Self.usersDeleteAttestationsBulkRequestBodyWithSubjectDigests
+            as: usersDeleteAttestationsBulkRequestBodyWithSubjectDigests
         )
         closest.offer(
             UsersDeleteAttestationsBulkRequestBodyWithAttestationIds.self,
-            as: Self.usersDeleteAttestationsBulkRequestBodyWithAttestationIds
+            as: usersDeleteAttestationsBulkRequestBodyWithAttestationIds
         )
     }
 }
@@ -148,12 +149,12 @@ extension UsersDeleteAttestationsBulkRequestBody {
         if let value = try? container.decode(
             UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests.self
         ) {
-            return             .usersDeleteAttestationsBulkRequestBodyWithSubjectDigests(value)
+            return .usersDeleteAttestationsBulkRequestBodyWithSubjectDigests(value)
         }
         if let value = try? container.decode(
             UsersDeleteAttestationsBulkRequestBodyWithAttestationIds.self
         ) {
-            return             .usersDeleteAttestationsBulkRequestBodyWithAttestationIds(value)
+            return .usersDeleteAttestationsBulkRequestBodyWithAttestationIds(value)
         }
         return nil
     }
@@ -171,10 +172,10 @@ public struct UsersListAttestationsResponse: Codable, Sendable {
     }
 }
 
-extension UsersListAttestationsResponse {
-    public init(from decoder: Decoder) throws {
+public extension UsersListAttestationsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attestations = try container.sdkDecodeIfPresent(.attestations)
+        attestations = try container.sdkDecodeIfPresent(.attestations)
     }
 }
 
@@ -201,12 +202,12 @@ public struct UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueIt
     }
 }
 
-extension UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle {
-    public init(from decoder: Decoder) throws {
+public extension UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mediaType = try container.sdkDecodeIfPresent(.mediaType)
-        self.verificationMaterial = try container.sdkDecodeIfPresent(.verificationMaterial)
-        self.dsseEnvelope = try container.sdkDecodeIfPresent(.dsseEnvelope)
+        mediaType = try container.sdkDecodeIfPresent(.mediaType)
+        verificationMaterial = try container.sdkDecodeIfPresent(.verificationMaterial)
+        dsseEnvelope = try container.sdkDecodeIfPresent(.dsseEnvelope)
     }
 }
 
@@ -236,13 +237,13 @@ public struct UsersListAttestationsBulkResponsePageInfo: Codable, Sendable {
     }
 }
 
-extension UsersListAttestationsBulkResponsePageInfo {
-    public init(from decoder: Decoder) throws {
+public extension UsersListAttestationsBulkResponsePageInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hasNext = try container.sdkDecodeIfPresent(.hasNext)
-        self.hasPrevious = try container.sdkDecodeIfPresent(.hasPrevious)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.previous = try container.sdkDecodeIfPresent(.previous)
+        hasNext = try container.sdkDecodeIfPresent(.hasNext)
+        hasPrevious = try container.sdkDecodeIfPresent(.hasPrevious)
+        next = try container.sdkDecodeIfPresent(.next)
+        previous = try container.sdkDecodeIfPresent(.previous)
     }
 }
 
@@ -259,8 +260,8 @@ public struct UsersListAttestationsBulkResponse: Codable, Sendable {
     }
 
     public init(
-        attestationsSubjectDigests:
-            [String: [UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem]?]? = nil,
+        attestationsSubjectDigests: [String: [UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem]?]? =
+            nil,
         pageInfo: UsersListAttestationsBulkResponsePageInfo? = nil
     ) {
         self.attestationsSubjectDigests = attestationsSubjectDigests
@@ -268,11 +269,11 @@ public struct UsersListAttestationsBulkResponse: Codable, Sendable {
     }
 }
 
-extension UsersListAttestationsBulkResponse {
-    public init(from decoder: Decoder) throws {
+public extension UsersListAttestationsBulkResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attestationsSubjectDigests = try container.sdkDecodeIfPresent(.attestationsSubjectDigests)
-        self.pageInfo = try container.sdkDecodeIfPresent(.pageInfo)
+        attestationsSubjectDigests = try container.sdkDecodeIfPresent(.attestationsSubjectDigests)
+        pageInfo = try container.sdkDecodeIfPresent(.pageInfo)
     }
 }
 
@@ -299,12 +300,12 @@ public struct UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueIt
     }
 }
 
-extension UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem {
-    public init(from decoder: Decoder) throws {
+public extension UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bundle = try container.sdkDecodeIfPresent(.bundle)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.bundleUrl = try container.sdkDecodeIfPresent(.bundleUrl)
+        bundle = try container.sdkDecodeIfPresent(.bundle)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        bundleUrl = try container.sdkDecodeIfPresent(.bundleUrl)
     }
 }
 
@@ -316,18 +317,16 @@ public indirect enum UsersGetByIdResponse: Sendable {
 }
 
 extension UsersGetByIdResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "user_view_type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -355,17 +354,21 @@ extension UsersGetByIdResponse: Codable {
 extension UsersGetByIdResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "private": return .privateUser(try PrivateUser(from: decoder))
-        case "public": return .publicUser(try PublicUser(from: decoder))
-        default: return nil
+        case "private": try .privateUser(PrivateUser(from: decoder))
+        case "public": try .publicUser(PublicUser(from: decoder))
+        default: nil
         }
     }
 }
 
 extension UsersGetByIdResponse {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(PrivateUser.self) { return .privateUser(value) }
-        if let value = try? container.decode(PublicUser.self) { return .publicUser(value) }
+        if let value = try? container.decode(PrivateUser.self) {
+            return .privateUser(value)
+        }
+        if let value = try? container.decode(PublicUser.self) {
+            return .publicUser(value)
+        }
         return nil
     }
 }
@@ -393,12 +396,12 @@ public struct UsersListAttestationsResponseAttestationsItemBundle: Codable, Send
     }
 }
 
-extension UsersListAttestationsResponseAttestationsItemBundle {
-    public init(from decoder: Decoder) throws {
+public extension UsersListAttestationsResponseAttestationsItemBundle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mediaType = try container.sdkDecodeIfPresent(.mediaType)
-        self.verificationMaterial = try container.sdkDecodeIfPresent(.verificationMaterial)
-        self.dsseEnvelope = try container.sdkDecodeIfPresent(.dsseEnvelope)
+        mediaType = try container.sdkDecodeIfPresent(.mediaType)
+        verificationMaterial = try container.sdkDecodeIfPresent(.verificationMaterial)
+        dsseEnvelope = try container.sdkDecodeIfPresent(.dsseEnvelope)
     }
 }
 
@@ -409,7 +412,6 @@ public indirect enum UsersAddEmailForAuthenticatedUserRequestBody: Sendable {
 }
 
 extension UsersAddEmailForAuthenticatedUserRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(UsersAddEmailForAuthenticatedUserRequestBodyObject.self) {
@@ -472,13 +474,13 @@ public struct UsersListAttestationsResponseAttestationsItem: Codable, Sendable {
     }
 }
 
-extension UsersListAttestationsResponseAttestationsItem {
-    public init(from decoder: Decoder) throws {
+public extension UsersListAttestationsResponseAttestationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bundle = try container.sdkDecodeIfPresent(.bundle)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.bundleUrl = try container.sdkDecodeIfPresent(.bundleUrl)
-        self.initiator = try container.sdkDecodeIfPresent(.initiator)
+        bundle = try container.sdkDecodeIfPresent(.bundle)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        bundleUrl = try container.sdkDecodeIfPresent(.bundleUrl)
+        initiator = try container.sdkDecodeIfPresent(.initiator)
     }
 }
 
@@ -489,7 +491,6 @@ public indirect enum UsersDeleteEmailForAuthenticatedUserRequestBody: Sendable {
 }
 
 extension UsersDeleteEmailForAuthenticatedUserRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(UsersDeleteEmailForAuthenticatedUserRequestBodyObject.self) {
@@ -535,15 +536,15 @@ public struct UsersDeleteAttestationsBulkRequestBodyWithAttestationIds: Codable,
 
     public init(attestationIds: [Int]) throws {
         self.attestationIds = attestationIds
-            try validateItems("attestation_ids", self.attestationIds, min: 1, max: 1024)
+        try validateItems("attestation_ids", self.attestationIds, min: 1, max: 1024)
     }
 }
 
-extension UsersDeleteAttestationsBulkRequestBodyWithAttestationIds {
-    public init(from decoder: Decoder) throws {
+public extension UsersDeleteAttestationsBulkRequestBodyWithAttestationIds {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attestationIds = try container.sdkDecodeRequired(.attestationIds)
-            try validateItems("attestation_ids", self.attestationIds, min: 1, max: 1024)
+        attestationIds = try container.sdkDecodeRequired(.attestationIds)
+        try validateItems("attestation_ids", attestationIds, min: 1, max: 1024)
     }
 }
 
@@ -557,14 +558,14 @@ public struct UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests: Codable,
 
     public init(subjectDigests: [String]) throws {
         self.subjectDigests = subjectDigests
-            try validateItems("subject_digests", self.subjectDigests, min: 1, max: 1024)
+        try validateItems("subject_digests", self.subjectDigests, min: 1, max: 1024)
     }
 }
 
-extension UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests {
-    public init(from decoder: Decoder) throws {
+public extension UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subjectDigests = try container.sdkDecodeRequired(.subjectDigests)
-            try validateItems("subject_digests", self.subjectDigests, min: 1, max: 1024)
+        subjectDigests = try container.sdkDecodeRequired(.subjectDigests)
+        try validateItems("subject_digests", subjectDigests, min: 1, max: 1024)
     }
 }

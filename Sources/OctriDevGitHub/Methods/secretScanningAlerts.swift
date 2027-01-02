@@ -9,8 +9,8 @@ import Foundation
 
 public enum SecretScanningMethods {}
 
-extension SecretScanningMethods {
-    public struct SecretScanningListAlertsForOrgOptions: Codable, Sendable {
+public extension SecretScanningMethods {
+    struct SecretScanningListAlertsForOrgOptions: Codable, Sendable {
         public var org: String
         public var state: SecretScanningListAlertsForOrgState?
         public var secretType: String?
@@ -152,7 +152,7 @@ extension SecretScanningMethods {
     ///     hex-encoded SHA-256 hash of the email address to match (for example, the
     ///     SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
     ///     metadata value whose SHA-256 hash equals this parameter are returned.
-    public static func secretScanningListAlertsForOrg(
+    static func secretScanningListAlertsForOrg(
         config: ClientConfig,
         options: SecretScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -186,7 +186,8 @@ extension SecretScanningMethods {
             decoder: .json,
             operationId: "secretScanningListAlertsForOrg",
             options: requestOptions,
-            errors: ["404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -262,7 +263,7 @@ extension SecretScanningMethods {
     ///     hex-encoded SHA-256 hash of the email address to match (for example, the
     ///     SHA-256 of `user@example.com`). Only alerts that have an `owner_email`
     ///     metadata value whose SHA-256 hash equals this parameter are returned.
-    public static func secretScanningListAlertsForOrgPaginated(
+    static func secretScanningListAlertsForOrgPaginated(
         config: ClientConfig,
         options: SecretScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -272,13 +273,13 @@ extension SecretScanningMethods {
         ) { $0.items }
     }
 
-    public struct SecretScanningListAlertsForOrgPage: Sendable {
+    struct SecretScanningListAlertsForOrgPage: Sendable {
         public let data: [OrganizationSecretScanningAlert]
         public let items: [OrganizationSecretScanningAlert]
         public let hasMore: Bool
     }
 
-    public static func secretScanningListAlertsForOrgPages(
+    static func secretScanningListAlertsForOrgPages(
         config: ClientConfig,
         options: SecretScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -294,7 +295,9 @@ extension SecretScanningMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     SecretScanningListAlertsForOrgPage(data: pageItems, items: pageItems, hasMore: true)
                 )

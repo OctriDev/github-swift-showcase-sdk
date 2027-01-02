@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// Create a reaction to a pull request review comment. A response with an HTTP `200` status means that you already
     /// added the reaction type to this pull request review comment.
     ///
@@ -20,7 +20,7 @@ extension ReactionsMethods {
     ///   - content: The [reaction
     ///     type](https://docs.github.com/rest/reactions/reactions#about-reactions) to
     ///     add to the pull request review comment.
-    public static func reactionsCreateForPullRequestReviewComment(
+    static func reactionsCreateForPullRequestReviewComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension ReactionsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/comments/",
                 sdkPathParameter("comment_id", commentId),
-                "/reactions"
+                "/reactions",
             ].joined(),
             config: config,
             body: requestBody,
@@ -73,6 +73,6 @@ struct ReactionsCreateForPullRequestReviewCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.content, forKey: SdkCodingKey("content"))
+        try keyedContainer.encode(content, forKey: SdkCodingKey("content"))
     }
 }

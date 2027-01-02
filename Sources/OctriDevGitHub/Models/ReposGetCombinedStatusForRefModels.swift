@@ -41,23 +41,23 @@ public struct CombinedCommitStatus: Codable, Sendable, SdkResource {
         self.repository = repository
         self.commitUrl = commitUrl
         self.url = url
-            try sdkValidateUri("commit_url", self.commitUrl)
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("commit_url", self.commitUrl)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension CombinedCommitStatus {
-    public init(from decoder: Decoder) throws {
+public extension CombinedCommitStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.statuses = try container.sdkDecodeRequired(.statuses)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.commitUrl = try container.sdkDecodeRequired(.commitUrl)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("commit_url", self.commitUrl)
-            try sdkValidateUri("url", self.url)
+        state = try container.sdkDecodeRequired(.state)
+        statuses = try container.sdkDecodeRequired(.statuses)
+        sha = try container.sdkDecodeRequired(.sha)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repository = try container.sdkDecodeRequired(.repository)
+        commitUrl = try container.sdkDecodeRequired(.commitUrl)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("commit_url", commitUrl)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -118,34 +118,34 @@ public struct SimpleCommitStatus: Codable, Sendable {
         if let value = self.avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension SimpleCommitStatus {
-    public init(from decoder: Decoder) throws {
+public extension SimpleCommitStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.context = try container.sdkDecodeRequired(.context)
-        self.targetUrl = try container.sdkDecodeIfPresent(.targetUrl)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        if let value = self.targetUrl {
+        description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        state = try container.sdkDecodeRequired(.state)
+        context = try container.sdkDecodeRequired(.context)
+        targetUrl = try container.sdkDecodeIfPresent(.targetUrl)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        required = try container.sdkDecodeIfPresent(.required)
+        if let value = targetUrl {
             try sdkValidateUri("target_url", value)
         }
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }

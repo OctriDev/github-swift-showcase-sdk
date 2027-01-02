@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Use this endpoint to retrieve download links for the Copilot organization user usage metrics report for a
     /// specific day. The report provides detailed user-level usage data and engagement metrics for Copilot features
     /// across the organization. The report contains user-specific metrics for the specified day, including individual
@@ -24,7 +24,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - day: The day to request data for, in `YYYY-MM-DD` format.
-    public static func copilotCopilotOrganizationUsersOneDayUsageMetrics(
+    static func copilotCopilotOrganizationUsersOneDayUsageMetrics(
         config: ClientConfig,
         org: String,
         day: String,
@@ -42,7 +42,8 @@ extension CopilotMethods {
             decoder: .json,
             operationId: "copilotCopilotOrganizationUsersOneDayUsageMetrics",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension CopilotMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func copilotCopilotOrganizationUsersUsageMetrics(
+    static func copilotCopilotOrganizationUsersUsageMetrics(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

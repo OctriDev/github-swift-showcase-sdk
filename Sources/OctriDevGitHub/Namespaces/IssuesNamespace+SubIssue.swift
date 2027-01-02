@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// You can use the REST API to remove a sub-issue from an issue. Removing content too quickly using this endpoint
     /// may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best practices
     /// for using the REST API." This endpoint supports the following custom media types. For more information, see
@@ -17,14 +17,14 @@ extension IssuesNamespace {
     /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
     /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
     /// will include `body`, `body_text`, and `body_html`.
-    public func removeSubIssue(
+    func removeSubIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
         subIssueId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesRemoveSubIssue(
+        try await IssuesMethods.issuesRemoveSubIssue(
             config: config,
             owner: owner,
             repo: repo,

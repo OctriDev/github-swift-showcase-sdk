@@ -10,23 +10,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesLock")
         _ = try await client.issues.lock(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    lockReason: example.argument("lockReason")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            lockReason: example.argument("lockReason")
+        )
     }
 
     func testIssuesLock403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("issuesLock", "403")
         await example.expectError(403) {
-        try await client.issues.lock(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    lockReason: example.argument("lockReason")
-                )
+            try await client.issues.lock(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                lockReason: example.argument("lockReason")
+            )
         }
     }
 }

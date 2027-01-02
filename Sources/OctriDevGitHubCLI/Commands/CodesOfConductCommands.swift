@@ -11,7 +11,7 @@ enum CodesOfConductCommands: CommandGroup {
     ]
 
     private static func runCodesOfConductGetAllCodesOfConduct(
-        _ arguments: CLIArguments,
+        _: CLIArguments,
         config: ClientConfig
     ) async throws {
         try await printAnswer(CodesOfConductMethods.codesOfConductGetAllCodesOfConduct(config: config))

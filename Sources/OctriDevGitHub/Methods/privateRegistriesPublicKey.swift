@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PrivateRegistriesMethods {
+public extension PrivateRegistriesMethods {
     /// Gets the org public key, which is needed to encrypt private registry secrets. You need to encrypt a secret
     /// before you can create or update secrets. OAuth tokens and personal access tokens (classic) need the `admin:org`
     /// scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func privateRegistriesGetOrgPublicKey(
+    static func privateRegistriesGetOrgPublicKey(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

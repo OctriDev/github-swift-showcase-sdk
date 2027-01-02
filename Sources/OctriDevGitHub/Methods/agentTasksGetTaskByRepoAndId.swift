@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentTasksMethods {
+public extension AgentTasksMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID scoped to an
     /// owner/repo path **Fine-grained access tokens for "Get a task by repo"** This endpoint works with the following
     /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
@@ -19,7 +19,7 @@ extension AgentTasksMethods {
     ///     sensitive.
     ///   - repo: The name of the repository. The name is not case sensitive.
     ///   - taskId: The unique identifier of the task.
-    public static func agentTasksGetTaskByRepoAndId(
+    static func agentTasksGetTaskByRepoAndId(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension AgentTasksMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/tasks/",
-                sdkPathParameter("task_id", taskId)
+                sdkPathParameter("task_id", taskId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -45,7 +45,7 @@ extension AgentTasksMethods {
                 "401": AgentTasksGetTaskByRepoAndIdUnauthorizedError.self,
                 "403": AgentTasksGetTaskByRepoAndIdPermissionDeniedError.self,
                 "404": AgentTasksGetTaskByRepoAndIdNotFoundError.self,
-                "422": AgentTasksGetTaskByRepoAndIdUnprocessableEntityError.self
+                "422": AgentTasksGetTaskByRepoAndIdUnprocessableEntityError.self,
             ]
         )
         return responseEnvelope.data

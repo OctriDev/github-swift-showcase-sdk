@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns a webhook configured in a repository. To get only the webhook `config` properties, see "Get a webhook
     /// configuration for a repository."
     ///
@@ -18,7 +18,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func reposGetWebhook(
+    static func reposGetWebhook(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/hooks/",
-                sdkPathParameter("hook_id", hookId)
+                sdkPathParameter("hook_id", hookId),
             ].joined(),
             config: config,
             decoder: .json,

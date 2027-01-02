@@ -7,24 +7,24 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
     /// endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
     /// exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
-    public func listPublic(
+    func listPublic(
         since: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await ReposMethods.reposListPublic(config: config, since: since, requestOptions: requestOptions)
+        try await ReposMethods.reposListPublic(config: config, since: since, requestOptions: requestOptions)
     }
 
     /// Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
     /// endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
     /// exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
-    public func listPublicPaginated(
+    func listPublicPaginated(
         since: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return ReposMethods.reposListPublicPaginated(config: config, since: since, requestOptions: requestOptions)
+        ReposMethods.reposListPublicPaginated(config: config, since: since, requestOptions: requestOptions)
     }
 }

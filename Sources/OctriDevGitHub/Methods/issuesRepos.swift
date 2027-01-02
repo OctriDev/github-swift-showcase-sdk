@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the available assignees for issues in a repository.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListAssignees(
+    static func issuesListAssignees(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListAssignees",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -53,7 +54,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListAssigneesPaginated(
+    static func issuesListAssigneesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -73,13 +74,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListAssigneesPage: Sendable {
+    struct IssuesListAssigneesPage: Sendable {
         public let data: [SimpleUser]
         public let items: [SimpleUser]
         public let hasMore: Bool
     }
 
-    public static func issuesListAssigneesPages(
+    static func issuesListAssigneesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -87,7 +88,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListAssigneesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListAssignees(
@@ -98,7 +99,9 @@ extension IssuesMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(IssuesListAssigneesPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

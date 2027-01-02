@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists jobs for a specific workflow run attempt. You can use parameters to narrow the list of results. For more
     /// information about using parameters, see Parameters. Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
@@ -24,7 +24,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListJobsForWorkflowRunAttempt(
+    static func actionsListJobsForWorkflowRunAttempt(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension ActionsMethods {
                 sdkPathParameter("run_id", runId),
                 "/attempts/",
                 sdkPathParameter("attempt_number", attemptNumber),
-                "/jobs"
+                "/jobs",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension ActionsMethods {
             decoder: .json,
             operationId: "actionsListJobsForWorkflowRunAttempt",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -75,7 +76,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListJobsForWorkflowRunAttemptPaginated(
+    static func actionsListJobsForWorkflowRunAttemptPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -99,13 +100,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListJobsForWorkflowRunAttemptPage: Sendable {
+    struct ActionsListJobsForWorkflowRunAttemptPage: Sendable {
         public let data: ActionsListJobsForWorkflowRunAttemptResponse
         public let items: [Job]
         public let hasMore: Bool
     }
 
-    public static func actionsListJobsForWorkflowRunAttemptPages(
+    static func actionsListJobsForWorkflowRunAttemptPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -115,7 +116,7 @@ extension ActionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListJobsForWorkflowRunAttemptPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListJobsForWorkflowRunAttempt(
@@ -129,12 +130,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.jobs
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListJobsForWorkflowRunAttemptPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

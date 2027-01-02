@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// Updates the provided reference to point to a new SHA. For more information, see "[Git
     /// References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.
     ///
@@ -23,7 +23,7 @@ extension GitMethods {
     ///   - force: Indicates whether to force the update or to make sure the update is
     ///     a fast-forward update. Leaving this out or setting it to `false` will make
     ///     sure you're not overwriting work.
-    public static func gitUpdateRef(
+    static func gitUpdateRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension GitMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/git/refs/",
-                sdkPathParameter("ref", ref)
+                sdkPathParameter("ref", ref),
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,7 +61,7 @@ struct GitUpdateRefRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.sha, forKey: SdkCodingKey("sha"))
-        try keyedContainer.encodeIfPresent(self.force, forKey: SdkCodingKey("force"))
+        try keyedContainer.encode(sha, forKey: SdkCodingKey("sha"))
+        try keyedContainer.encodeIfPresent(force, forKey: SdkCodingKey("force"))
     }
 }

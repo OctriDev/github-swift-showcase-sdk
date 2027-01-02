@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Remove a custom label from a self-hosted runner configured in an organization. Returns the remaining labels from
     /// the runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
     /// Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens and
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
     ///   - name: The name of a self-hosted runner's custom label.
-    public static func actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
+    static func actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -33,7 +33,7 @@ extension ActionsMethods {
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
                 "/labels/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             decoder: .json,

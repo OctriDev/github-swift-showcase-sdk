@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Users with pull access in a repository can view commit statuses for a given ref. The ref can be a SHA, a branch
     /// name, or a tag name. Statuses are returned in reverse chronological order. The first status in the list will be
     /// the latest one. This resource is also available via a legacy route: `GET /repos/:owner/:repo/statuses/:ref`.
@@ -26,7 +26,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListCommitStatusesForRef(
+    static func reposListCommitStatusesForRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/commits/",
                 sdkPathParameter("ref", ref),
-                "/statuses"
+                "/statuses",
             ].joined(),
             config: config,
             query: [
@@ -54,7 +54,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListCommitStatusesForRef",
             options: requestOptions,
-            errors: ["301": BasicError.self])
+            errors: ["301": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -76,7 +77,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListCommitStatusesForRefPaginated(
+    static func reposListCommitStatusesForRefPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -98,13 +99,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListCommitStatusesForRefPage: Sendable {
+    struct ReposListCommitStatusesForRefPage: Sendable {
         public let data: [Status]
         public let items: [Status]
         public let hasMore: Bool
     }
 
-    public static func reposListCommitStatusesForRefPages(
+    static func reposListCommitStatusesForRefPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -113,7 +114,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListCommitStatusesForRefPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListCommitStatusesForRef(
@@ -125,7 +126,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ReposListCommitStatusesForRefPage(data: pageItems, items: pageItems, hasMore: true)
                 )

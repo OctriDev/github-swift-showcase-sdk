@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Creates or updates an organization secret with an encrypted value. Encrypt your secret using
     /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
     /// "Encrypting secrets for the REST API." OAuth app tokens and personal access tokens (classic) need the
@@ -30,7 +30,7 @@ extension DependabotMethods {
     ///     repositories using the List selected repositories for an organization
     ///     secret, Set selected repositories for an organization secret, and Remove
     ///     selected repository from an organization secret endpoints.
-    public static func dependabotCreateOrUpdateOrgSecret(
+    static func dependabotCreateOrUpdateOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -40,7 +40,7 @@ extension DependabotMethods {
         selectedRepositoryIds: [DependabotCreateOrUpdateOrgSecretRequestBodySelectedRepositoryIdsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        if let encryptedValue = encryptedValue {
+        if let encryptedValue {
             try sdkValidatePattern(
                 "encrypted_value",
                 encryptedValue,
@@ -61,7 +61,7 @@ extension DependabotMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/dependabot/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -93,9 +93,9 @@ struct DependabotCreateOrUpdateOrgSecretRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.visibility, forKey: SdkCodingKey("visibility"))
-        try keyedContainer.encodeIfPresent(self.encryptedValue, forKey: SdkCodingKey("encrypted_value"))
-        try keyedContainer.encodeIfPresent(self.keyId, forKey: SdkCodingKey("key_id"))
-        try keyedContainer.encodeIfPresent(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encodeIfPresent(encryptedValue, forKey: SdkCodingKey("encrypted_value"))
+        try keyedContainer.encodeIfPresent(keyId, forKey: SdkCodingKey("key_id"))
+        try keyedContainer.encodeIfPresent(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

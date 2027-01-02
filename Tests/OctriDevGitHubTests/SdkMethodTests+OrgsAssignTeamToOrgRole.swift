@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testOrgsAssignTeamToOrgRole() async throws {
         let client = try mockClient()
         _ = try await client.orgs.assignTeamToOrgRole(
-                    org: "org",
-                    teamSlug: "team_slug",
-                    roleId: 1
-                )
+            org: "org",
+            teamSlug: "team_slug",
+            roleId: 1
+        )
     }
 }

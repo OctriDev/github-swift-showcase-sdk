@@ -83,42 +83,42 @@ public struct WebhookPullRequestReviewEditedPullRequestMilestone: Codable, Senda
     }
 }
 
-extension WebhookPullRequestReviewEditedPullRequestMilestone {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewEditedPullRequestMilestone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.closedAt = try container.sdkDecodeIfPresent(.closedAt)
-        self.closedIssues = try container.sdkDecodeRequired(.closedIssues)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.dueOn = try container.sdkDecodeIfPresent(.dueOn)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.labelsUrl = try container.sdkDecodeRequired(.labelsUrl)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.openIssues = try container.sdkDecodeRequired(.openIssues)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
+        closedAt = try container.sdkDecodeIfPresent(.closedAt)
+        closedIssues = try container.sdkDecodeRequired(.closedIssues)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        description = try container.sdkDecodeIfPresent(.description)
+        dueOn = try container.sdkDecodeIfPresent(.dueOn)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        labelsUrl = try container.sdkDecodeRequired(.labelsUrl)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        number = try container.sdkDecodeRequired(.number)
+        openIssues = try container.sdkDecodeRequired(.openIssues)
+        state = try container.sdkDecodeRequired(.state)
+        title = try container.sdkDecodeRequired(.title)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
         try sdkValidateConstraints()
     }
 }
 
 extension WebhookPullRequestReviewEditedPullRequestMilestone {
     func sdkValidateConstraints() throws {
-        if let value = self.closedAt {
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.dueOn {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = dueOn {
             try sdkValidateDateTime("due_on", sdkWireString(value))
         }
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("labels_url", self.labelsUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("labels_url", labelsUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -134,10 +134,10 @@ public struct WebhookPullRequestReviewEditedPullRequestLinksComments: Codable, S
     }
 }
 
-extension WebhookPullRequestReviewEditedPullRequestLinksComments {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewEditedPullRequestLinksComments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -177,7 +177,7 @@ public struct WebhookPullRequestReviewEditedPullRequestLinks: Codable, Sendable 
         issue: WebhookPullRequestReviewEditedPullRequestLinksIssue,
         reviewComment: WebhookPullRequestReviewEditedPullRequestLinksReviewComment,
         reviewComments: WebhookPullRequestReviewEditedPullRequestLinksReviewComments,
-        `self` selfValue: WebhookPullRequestReviewEditedPullRequestLinksSelf,
+        self selfValue: WebhookPullRequestReviewEditedPullRequestLinksSelf,
         statuses: WebhookPullRequestReviewEditedPullRequestLinksStatuses
     ) {
         self.comments = comments
@@ -191,17 +191,17 @@ public struct WebhookPullRequestReviewEditedPullRequestLinks: Codable, Sendable 
     }
 }
 
-extension WebhookPullRequestReviewEditedPullRequestLinks {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewEditedPullRequestLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.comments = try container.sdkDecodeRequired(.comments)
-        self.commits = try container.sdkDecodeRequired(.commits)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.issue = try container.sdkDecodeRequired(.issue)
-        self.reviewComment = try container.sdkDecodeRequired(.reviewComment)
-        self.reviewComments = try container.sdkDecodeRequired(.reviewComments)
+        comments = try container.sdkDecodeRequired(.comments)
+        commits = try container.sdkDecodeRequired(.commits)
+        html = try container.sdkDecodeRequired(.html)
+        issue = try container.sdkDecodeRequired(.issue)
+        reviewComment = try container.sdkDecodeRequired(.reviewComment)
+        reviewComments = try container.sdkDecodeRequired(.reviewComments)
         self.`self` = try container.sdkDecodeRequired(.`self`)
-        self.statuses = try container.sdkDecodeRequired(.statuses)
+        statuses = try container.sdkDecodeRequired(.statuses)
     }
 }
 
@@ -369,7 +369,7 @@ public struct WebhookPullRequestReviewEditedPullRequestBaseRepo: Codable, Sendab
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestReviewEditedPullRequestBaseRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestReviewEditedPullRequestBaseRepoPushedAt?,
         releasesUrl: String,
@@ -444,7 +444,7 @@ public struct WebhookPullRequestReviewEditedPullRequestBaseRepo: Codable, Sendab
         self.openIssues = openIssues
         self.openIssuesCount = openIssuesCount
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.pushedAt = pushedAt
         self.releasesUrl = releasesUrl

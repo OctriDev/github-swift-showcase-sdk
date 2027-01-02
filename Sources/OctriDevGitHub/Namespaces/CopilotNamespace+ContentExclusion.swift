@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotNamespace {
+public extension CopilotNamespace {
     /// Retrieves the Copilot content exclusion rules configured for an organization. Use this endpoint to view the
     /// organization's path rules; organization owners can view these details. The response does not include comments,
     /// and duplicate keys are represented by their last occurrence.
@@ -21,11 +21,11 @@ extension CopilotNamespace {
     /// At this time, the API does not support duplicate keys. If your content exclusion configuration contains
     /// duplicate keys, the API will return only the last occurrence of that key. For example, if duplicate entries are
     /// present, only the final value will be included in the response.
-    public func copilotContentExclusionForOrganization(
+    func copilotContentExclusionForOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotOrganizationContentExclusionDetails {
-        return try await CopilotMethods.copilotCopilotContentExclusionForOrganization(
+        try await CopilotMethods.copilotCopilotContentExclusionForOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -44,12 +44,12 @@ extension CopilotNamespace {
     /// any existing comments in your rules will be deleted. > * At this time, the API does not support duplicate keys.
     /// If you submit content exclusions through the API with duplicate keys, only the last occurrence will be saved.
     /// Earlier entries with the same key will be overwritten.
-    public func setCopilotContentExclusionForOrganization(
+    func setCopilotContentExclusionForOrganization(
         org: String,
         body: SdkMap<[CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem]>,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSetCopilotContentExclusionForOrganizationResponse {
-        return try await CopilotMethods.copilotSetCopilotContentExclusionForOrganization(
+        try await CopilotMethods.copilotSetCopilotContentExclusionForOrganization(
             config: config,
             org: org,
             body: body,

@@ -34,16 +34,16 @@ public struct SecretScanningCustomPatternToDelete: Codable, Sendable {
     }
 }
 
-extension SecretScanningCustomPatternToDelete {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningCustomPatternToDelete {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.patternId = try container.sdkDecodeRequired(.patternId)
-        self.customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
+        patternId = try container.sdkDecodeRequired(.patternId)
+        customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
     }
 }
 
-extension SecretScanningCustomPatternToDelete {
-    public func encode(to encoder: Encoder) throws {
+public extension SecretScanningCustomPatternToDelete {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(patternId, forKey: .patternId)
         try container.encodeIfPresent(customPatternVersion, forKey: .customPatternVersion)
@@ -94,20 +94,20 @@ public struct SecretScanningCustomPatternToUpdate: Codable, Sendable {
     }
 }
 
-extension SecretScanningCustomPatternToUpdate {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningCustomPatternToUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
-        self.pattern = try container.sdkDecodeIfPresent(.pattern)
-        self.startDelimiter = try container.sdkDecodeIfPresent(.startDelimiter)
-        self.endDelimiter = try container.sdkDecodeIfPresent(.endDelimiter)
-        self.mustMatch = try container.sdkDecodeIfPresent(.mustMatch)
-        self.mustNotMatch = try container.sdkDecodeIfPresent(.mustNotMatch)
+        customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
+        pattern = try container.sdkDecodeIfPresent(.pattern)
+        startDelimiter = try container.sdkDecodeIfPresent(.startDelimiter)
+        endDelimiter = try container.sdkDecodeIfPresent(.endDelimiter)
+        mustMatch = try container.sdkDecodeIfPresent(.mustMatch)
+        mustNotMatch = try container.sdkDecodeIfPresent(.mustNotMatch)
     }
 }
 
-extension SecretScanningCustomPatternToUpdate {
-    public func encode(to encoder: Encoder) throws {
+public extension SecretScanningCustomPatternToUpdate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(customPatternVersion, forKey: .customPatternVersion)
         try container.encodeIfPresent(pattern, forKey: .pattern)
@@ -202,26 +202,26 @@ public struct SecretScanningCustomPattern: Codable, Sendable, SdkResource {
     }
 }
 
-extension SecretScanningCustomPattern {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningCustomPattern {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.pushProtectionEnabled = try container.sdkDecodeRequired(.pushProtectionEnabled)
-        self.startDelimiter = try container.sdkDecodeIfPresent(.startDelimiter)
-        self.endDelimiter = try container.sdkDecodeIfPresent(.endDelimiter)
-        self.mustMatch = try container.sdkDecodeIfPresent(.mustMatch)
-        self.mustNotMatch = try container.sdkDecodeIfPresent(.mustNotMatch)
-        self.customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        slug = try container.sdkDecodeRequired(.slug)
+        state = try container.sdkDecodeRequired(.state)
+        pushProtectionEnabled = try container.sdkDecodeRequired(.pushProtectionEnabled)
+        startDelimiter = try container.sdkDecodeIfPresent(.startDelimiter)
+        endDelimiter = try container.sdkDecodeIfPresent(.endDelimiter)
+        mustMatch = try container.sdkDecodeIfPresent(.mustMatch)
+        mustNotMatch = try container.sdkDecodeIfPresent(.mustNotMatch)
+        customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -245,11 +245,11 @@ public struct SecretScanningCustomPatternValidationError: Codable, Sendable {
     }
 }
 
-extension SecretScanningCustomPatternValidationError {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningCustomPatternValidationError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -294,15 +294,15 @@ public struct SecretScanningCustomPatternToCreate: Codable, Sendable {
     }
 }
 
-extension SecretScanningCustomPatternToCreate {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningCustomPatternToCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.startDelimiter = try container.sdkDecodeIfPresent(.startDelimiter)
-        self.endDelimiter = try container.sdkDecodeIfPresent(.endDelimiter)
-        self.mustMatch = try container.sdkDecodeIfPresent(.mustMatch)
-        self.mustNotMatch = try container.sdkDecodeIfPresent(.mustNotMatch)
+        name = try container.sdkDecodeRequired(.name)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        startDelimiter = try container.sdkDecodeIfPresent(.startDelimiter)
+        endDelimiter = try container.sdkDecodeIfPresent(.endDelimiter)
+        mustMatch = try container.sdkDecodeIfPresent(.mustMatch)
+        mustNotMatch = try container.sdkDecodeIfPresent(.mustNotMatch)
     }
 }
 

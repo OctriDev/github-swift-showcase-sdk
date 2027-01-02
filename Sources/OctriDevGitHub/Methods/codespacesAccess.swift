@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension CodespacesMethods {
     /// Sets which users can access codespaces in an organization. This is synonymous with granting or revoking
     /// codespaces access permissions for users according to the visibility. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint.
@@ -22,15 +23,14 @@ extension CodespacesMethods {
     ///     value.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func codespacesSetCodespacesAccess(
+    static func codespacesSetCodespacesAccess(
         config: ClientConfig,
         org: String,
         visibility: CodespacesSetCodespacesAccessRequestBodyVisibility,
         selectedUsernames: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        if let selectedUsernames = selectedUsernames {
+        if let selectedUsernames {
             try validateItems("selected_usernames", selectedUsernames, max: 100)
         }
 
@@ -72,7 +72,7 @@ struct CodespacesSetCodespacesAccessRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.visibility, forKey: SdkCodingKey("visibility"))
-        try keyedContainer.encodeIfPresent(self.selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
+        try keyedContainer.encode(visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encodeIfPresent(selectedUsernames, forKey: SdkCodingKey("selected_usernames"))
     }
 }

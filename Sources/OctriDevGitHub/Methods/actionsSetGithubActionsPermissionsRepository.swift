@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the GitHub Actions permissions policy for enabling GitHub Actions and allowed actions and reusable
     /// workflows in the repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
@@ -22,7 +22,7 @@ extension ActionsMethods {
     ///     reusable workflows that are allowed to run.
     ///   - shaPinningRequired: Whether actions must be pinned to a full-length commit
     ///     SHA.
-    public static func actionsSetGithubActionsPermissionsRepository(
+    static func actionsSetGithubActionsPermissionsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions"
+                "/actions/permissions",
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,7 +65,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetWorkflowAccessToRepository(
+    static func actionsGetWorkflowAccessToRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -78,7 +78,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/access"
+                "/actions/permissions/access",
             ].joined(),
             config: config,
             decoder: .json,
@@ -96,8 +96,8 @@ struct ActionsSetGithubActionsPermissionsRepositoryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.allowedActions, forKey: SdkCodingKey("allowed_actions"))
-        try keyedContainer.encodeIfPresent(self.shaPinningRequired, forKey: SdkCodingKey("sha_pinning_required"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(allowedActions, forKey: SdkCodingKey("allowed_actions"))
+        try keyedContainer.encodeIfPresent(shaPinningRequired, forKey: SdkCodingKey("sha_pinning_required"))
     }
 }

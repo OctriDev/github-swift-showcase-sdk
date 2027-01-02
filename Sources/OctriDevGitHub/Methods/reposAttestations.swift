@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Store an artifact attestation and associate it with a repository. The authenticated user must have write
     /// permission to the repository and, if using a fine-grained access token, the `attestations:write` permission is
     /// required. Artifact attestations are meant to be created using the [attest
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - bundle: The attestation's Sigstore Bundle. Refer to the Sigstore Bundle
     ///     Specification for more information.
-    public static func reposCreateAttestation(
+    static func reposCreateAttestation(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/attestations"
+                "/attestations",
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,6 +55,6 @@ struct ReposCreateAttestationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.bundle, forKey: SdkCodingKey("bundle"))
+        try keyedContainer.encode(bundle, forKey: SdkCodingKey("bundle"))
     }
 }

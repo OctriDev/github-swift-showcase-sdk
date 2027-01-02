@@ -9,9 +9,9 @@ import Foundation
 
 public enum MetaMethods {}
 
-extension MetaMethods {
+public extension MetaMethods {
     /// Get Hypermedia links to resources accessible in GitHub's REST API
-    public static func metaRoot(config: ClientConfig, requestOptions: RequestOptions? = nil) async throws -> Root {
+    static func metaRoot(config: ClientConfig, requestOptions: RequestOptions? = nil) async throws -> Root {
         let responseEnvelope: SdkResponse<Root> = try await sdkRequest(
             "GET",
             "/",
@@ -30,7 +30,7 @@ extension MetaMethods {
     /// the API directly to get the latest values. > [!NOTE] > This endpoint returns both IPv4 and IPv6 addresses.
     /// However, not all features support IPv6. You should refer to the specific documentation for each feature to
     /// determine if IPv6 is supported.
-    public static func metaGet(
+    static func metaGet(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiOverview {

@@ -52,16 +52,16 @@ public struct WebhookCheckRunRerequested: Codable, Sendable {
     }
 }
 
-extension WebhookCheckRunRerequested {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCheckRunRerequested {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkRun = try container.sdkDecodeRequired(.checkRun)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        checkRun = try container.sdkDecodeRequired(.checkRun)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        action = try container.sdkDecodeIfPresent(.action)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 

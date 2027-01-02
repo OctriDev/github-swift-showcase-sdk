@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves a branch and its protection details from a repository. Use `branch` to identify the branch; its name
     /// cannot contain wildcard characters.
     ///
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - branch: The name of the branch. Cannot contain wildcard characters. To use
     ///     wildcard characters in branch names, use [the GraphQL
     ///     API](https://docs.github.com/graphql).
-    public static func reposGetBranch(
+    static func reposGetBranch(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/branches/",
-                sdkPathParameter("branch", branch)
+                sdkPathParameter("branch", branch),
             ].joined(),
             config: config,
             decoder: .json,

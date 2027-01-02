@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Enables an authenticated GitHub App to find the user’s installation information. You must use a JWT to access
     /// this endpoint.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func appsGetUserInstallation(
+    static func appsGetUserInstallation(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil

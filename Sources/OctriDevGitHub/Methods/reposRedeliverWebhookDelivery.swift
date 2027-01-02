@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Submits a redelivery attempt for a delivery made by a webhook configured in a repository. Use the repository
     /// owner, repository name, hook ID, and delivery ID to identify the delivery to retry. A 202 response confirms that
     /// the redelivery request was accepted.
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - hookId: The unique identifier of the hook. You can find this value in the
     ///     `X-GitHub-Hook-ID` header of a webhook delivery.
-    public static func reposRedeliverWebhookDelivery(
+    static func reposRedeliverWebhookDelivery(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension ReposMethods {
                 sdkPathParameter("hook_id", hookId),
                 "/deliveries/",
                 sdkPathParameter("delivery_id", deliveryId),
-                "/attempts"
+                "/attempts",
             ].joined(),
             config: config,
             decoder: .json,

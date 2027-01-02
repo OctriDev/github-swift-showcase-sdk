@@ -37,7 +37,7 @@ enum ReposCommands: CommandGroup {
                 "--squash-merge-commit-message",
                 "--merge-commit-title",
                 "--merge-commit-message",
-                "--custom-properties"
+                "--custom-properties",
             ],
             run: runReposCreateInOrg
         ),
@@ -71,7 +71,7 @@ enum ReposCommands: CommandGroup {
                 "--merge-commit-message",
                 "--archived",
                 "--allow-forking",
-                "--web-commit-signoff-required"
+                "--web-commit-signoff-required",
             ],
             run: runReposUpdate
         ),
@@ -86,7 +86,7 @@ enum ReposCommands: CommandGroup {
                 "--per-page",
                 "--page",
                 "--since",
-                "--before"
+                "--before",
             ],
             run: runReposListForAuthenticatedUser
         ),
@@ -114,7 +114,7 @@ enum ReposCommands: CommandGroup {
                 "--merge-commit-title",
                 "--merge-commit-message",
                 "--has-downloads",
-                "--is-template"
+                "--is-template",
             ],
             run: runReposCreateForAuthenticatedUser
         ),
@@ -133,7 +133,7 @@ enum ReposCommands: CommandGroup {
                 "--ref",
                 "--actor",
                 "--time-period",
-                "--activity-type"
+                "--activity-type",
             ],
             run: runReposListActivities
         ),

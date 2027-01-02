@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetEnvironmentPublicKey")
         let actual = try await client.actions.getEnvironmentPublicKey(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    environmentName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            environmentName: "Example Name"
+        )
         try example.expect(actual)
     }
 }

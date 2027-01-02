@@ -15,10 +15,10 @@ public struct WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforc
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -34,10 +34,10 @@ public struct WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcem
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -53,10 +53,10 @@ public struct WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync: Codabl
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -72,10 +72,10 @@ public struct WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames: Coda
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -91,10 +91,10 @@ public struct WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -110,10 +110,10 @@ public struct WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval: C
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -129,10 +129,10 @@ public struct WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks: Coda
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -148,10 +148,10 @@ public struct WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsO
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -167,10 +167,10 @@ public struct WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly: Coda
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -230,17 +230,17 @@ public struct WebhookBranchProtectionRuleEdited: Codable, Sendable {
     }
 }
 
-extension WebhookBranchProtectionRuleEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.rule = try container.sdkDecodeRequired(.rule)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        repository = try container.sdkDecodeRequired(.repository)
+        rule = try container.sdkDecodeRequired(.rule)
+        sender = try container.sdkDecodeRequired(.sender)
+        changes = try container.sdkDecodeIfPresent(.changes)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 
@@ -280,46 +280,47 @@ public struct WebhookBranchProtectionRuleEditedChanges: Codable, Sendable {
         authorizedActorNames: WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames? = nil,
         authorizedActorsOnly: WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly? = nil,
         authorizedDismissalActorsOnly: WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly? = nil,
-        linearHistoryRequirementEnforcementLevel:
-                WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel? = nil,
-                lockBranchEnforcementLevel: WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel? = nil,
-                lockAllowsForkSync: WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync? = nil,
-                pullRequestReviewsEnforcementLevel: WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel? =
-                    nil,
-                requireLastPushApproval: WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval? = nil,
-                requiredStatusChecks: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks? = nil,
-                requiredStatusChecksEnforcementLevel: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel? =
-                    nil) {
-            self.adminEnforced = adminEnforced
-            self.authorizedActorNames = authorizedActorNames
-            self.authorizedActorsOnly = authorizedActorsOnly
-            self.authorizedDismissalActorsOnly = authorizedDismissalActorsOnly
-            self.linearHistoryRequirementEnforcementLevel = linearHistoryRequirementEnforcementLevel
-            self.lockBranchEnforcementLevel = lockBranchEnforcementLevel
-            self.lockAllowsForkSync = lockAllowsForkSync
-            self.pullRequestReviewsEnforcementLevel = pullRequestReviewsEnforcementLevel
-            self.requireLastPushApproval = requireLastPushApproval
-            self.requiredStatusChecks = requiredStatusChecks
-            self.requiredStatusChecksEnforcementLevel = requiredStatusChecksEnforcementLevel
-        }
+        linearHistoryRequirementEnforcementLevel: WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel? =
+            nil,
+        lockBranchEnforcementLevel: WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel? = nil,
+        lockAllowsForkSync: WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync? = nil,
+        pullRequestReviewsEnforcementLevel: WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel? =
+            nil,
+        requireLastPushApproval: WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval? = nil,
+        requiredStatusChecks: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks? = nil,
+        requiredStatusChecksEnforcementLevel: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel? =
+            nil
+    ) {
+        self.adminEnforced = adminEnforced
+        self.authorizedActorNames = authorizedActorNames
+        self.authorizedActorsOnly = authorizedActorsOnly
+        self.authorizedDismissalActorsOnly = authorizedDismissalActorsOnly
+        self.linearHistoryRequirementEnforcementLevel = linearHistoryRequirementEnforcementLevel
+        self.lockBranchEnforcementLevel = lockBranchEnforcementLevel
+        self.lockAllowsForkSync = lockAllowsForkSync
+        self.pullRequestReviewsEnforcementLevel = pullRequestReviewsEnforcementLevel
+        self.requireLastPushApproval = requireLastPushApproval
+        self.requiredStatusChecks = requiredStatusChecks
+        self.requiredStatusChecksEnforcementLevel = requiredStatusChecksEnforcementLevel
+    }
 }
 
-extension WebhookBranchProtectionRuleEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adminEnforced = try container.sdkDecodeIfPresent(.adminEnforced)
-        self.authorizedActorNames = try container.sdkDecodeIfPresent(.authorizedActorNames)
-        self.authorizedActorsOnly = try container.sdkDecodeIfPresent(.authorizedActorsOnly)
-        self.authorizedDismissalActorsOnly = try container.sdkDecodeIfPresent(.authorizedDismissalActorsOnly)
-        self.linearHistoryRequirementEnforcementLevel = try container.sdkDecodeIfPresent(
+        adminEnforced = try container.sdkDecodeIfPresent(.adminEnforced)
+        authorizedActorNames = try container.sdkDecodeIfPresent(.authorizedActorNames)
+        authorizedActorsOnly = try container.sdkDecodeIfPresent(.authorizedActorsOnly)
+        authorizedDismissalActorsOnly = try container.sdkDecodeIfPresent(.authorizedDismissalActorsOnly)
+        linearHistoryRequirementEnforcementLevel = try container.sdkDecodeIfPresent(
             .linearHistoryRequirementEnforcementLevel
         )
-        self.lockBranchEnforcementLevel = try container.sdkDecodeIfPresent(.lockBranchEnforcementLevel)
-        self.lockAllowsForkSync = try container.sdkDecodeIfPresent(.lockAllowsForkSync)
-        self.pullRequestReviewsEnforcementLevel = try container.sdkDecodeIfPresent(.pullRequestReviewsEnforcementLevel)
-        self.requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
-        self.requiredStatusChecks = try container.sdkDecodeIfPresent(.requiredStatusChecks)
-        self.requiredStatusChecksEnforcementLevel =
+        lockBranchEnforcementLevel = try container.sdkDecodeIfPresent(.lockBranchEnforcementLevel)
+        lockAllowsForkSync = try container.sdkDecodeIfPresent(.lockAllowsForkSync)
+        pullRequestReviewsEnforcementLevel = try container.sdkDecodeIfPresent(.pullRequestReviewsEnforcementLevel)
+        requireLastPushApproval = try container.sdkDecodeIfPresent(.requireLastPushApproval)
+        requiredStatusChecks = try container.sdkDecodeIfPresent(.requiredStatusChecks)
+        requiredStatusChecksEnforcementLevel =
             try container.sdkDecodeIfPresent(.requiredStatusChecksEnforcementLevel)
     }
 }
@@ -336,10 +337,10 @@ public struct WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEn
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -355,10 +356,10 @@ public struct WebhookBranchProtectionRuleEditedChangesAdminEnforced: Codable, Se
     }
 }
 
-extension WebhookBranchProtectionRuleEditedChangesAdminEnforced {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBranchProtectionRuleEditedChangesAdminEnforced {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsListCustomImagesForOrg")
         await example.expectRefusal {
-        try await client.actions.listCustomImagesForOrg(
-                    org: "org"
-                )
+            try await client.actions.listCustomImagesForOrg(
+                org: "org"
+            )
         }
     }
 }

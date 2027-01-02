@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by a
     /// user. The collection of attestations returned by this endpoint is filtered according to the authenticated user's
     /// permissions; if the authenticated user cannot read a repository, the attestations associated with that
@@ -17,7 +17,7 @@ extension UsersNamespace {
     /// attestation signer **must** be validated. Attestations can be verified using the [GitHub CLI `attestation
     /// verify` command](https://cli.github.com/manual/gh_attestation_verify). For more information, see our guide on
     /// how to use artifact attestations to establish a build's provenance.
-    public func listAttestationsBulk(
+    func listAttestationsBulk(
         username: String,
         subjectDigests: [String],
         perPage: Int? = nil,
@@ -26,7 +26,7 @@ extension UsersNamespace {
         predicateType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsersListAttestationsBulkResponse {
-        return try await UsersMethods.usersListAttestationsBulk(
+        try await UsersMethods.usersListAttestationsBulk(
             config: config,
             username: username,
             subjectDigests: subjectDigests,
@@ -44,12 +44,12 @@ extension UsersNamespace {
     ///
     /// Delete artifact attestations in bulk by either subject digests or unique ID.
     @discardableResult
-    public func deleteAttestationsBulk(
+    func deleteAttestationsBulk(
         username: String,
         body: [String: JSONValue],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteAttestationsBulk(
+        try await UsersMethods.usersDeleteAttestationsBulk(
             config: config,
             username: username,
             body: body,
@@ -63,12 +63,12 @@ extension UsersNamespace {
     ///
     /// Delete an artifact attestation by subject digest.
     @discardableResult
-    public func deleteAttestationsBySubjectDigest(
+    func deleteAttestationsBySubjectDigest(
         username: String,
         subjectDigest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteAttestationsBySubjectDigest(
+        try await UsersMethods.usersDeleteAttestationsBySubjectDigest(
             config: config,
             username: username,
             subjectDigest: subjectDigest,
@@ -78,12 +78,12 @@ extension UsersNamespace {
 
     /// Delete an artifact attestation by unique ID that is associated with a repository owned by a user.
     @discardableResult
-    public func deleteAttestationsById(
+    func deleteAttestationsById(
         username: String,
         attestationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteAttestationsById(
+        try await UsersMethods.usersDeleteAttestationsById(
             config: config,
             username: username,
             attestationId: attestationId,
@@ -100,7 +100,7 @@ extension UsersNamespace {
     /// identity of the attestation signer **must** be validated. Attestations can be verified using the [GitHub CLI
     /// `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify). For more information, see
     /// our guide on how to use artifact attestations to establish a build's provenance.
-    public func listAttestations(
+    func listAttestations(
         username: String,
         subjectDigest: String,
         perPage: Int? = nil,
@@ -109,7 +109,7 @@ extension UsersNamespace {
         predicateType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsersListAttestationsResponse {
-        return try await UsersMethods.usersListAttestations(
+        try await UsersMethods.usersListAttestations(
             config: config,
             username: username,
             subjectDigest: subjectDigest,

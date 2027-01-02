@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Approve or reject pending deployments that are waiting on approval by a required reviewer. Required reviewers
     /// with read access to the repository contents and deployments can use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
@@ -22,7 +22,7 @@ extension ActionsMethods {
     ///   - state: Whether to approve or reject deployment to the specified
     ///     environments.
     ///   - comment: A comment to accompany the deployment review
-    public static func actionsReviewPendingDeploymentsForRun(
+    static func actionsReviewPendingDeploymentsForRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +47,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/pending_deployments"
+                "/pending_deployments",
             ].joined(),
             config: config,
             body: requestBody,
@@ -76,8 +76,8 @@ struct ActionsReviewPendingDeploymentsForRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.environmentIds, forKey: SdkCodingKey("environment_ids"))
-        try keyedContainer.encode(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encode(self.comment, forKey: SdkCodingKey("comment"))
+        try keyedContainer.encode(environmentIds, forKey: SdkCodingKey("environment_ids"))
+        try keyedContainer.encode(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encode(comment, forKey: SdkCodingKey("comment"))
     }
 }

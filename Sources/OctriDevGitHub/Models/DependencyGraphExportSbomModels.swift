@@ -17,10 +17,10 @@ public struct DependencyGraphSpdxSbom: Codable, Sendable, SdkResource {
     }
 }
 
-extension DependencyGraphSpdxSbom {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphSpdxSbom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sbom = try container.sdkDecodeRequired(.sbom)
+        sbom = try container.sdkDecodeRequired(.sbom)
     }
 }
 
@@ -93,19 +93,19 @@ public struct DependencyGraphSpdxSbomSbomPackagesItem: Codable, Sendable {
     }
 }
 
-extension DependencyGraphSpdxSbomSbomPackagesItem {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphSpdxSbomSbomPackagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spdxid = try container.sdkDecodeIfPresent(.spdxid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.versionInfo = try container.sdkDecodeIfPresent(.versionInfo)
-        self.downloadLocation = try container.sdkDecodeIfPresent(.downloadLocation)
-        self.filesAnalyzed = try container.sdkDecodeIfPresent(.filesAnalyzed)
-        self.licenseConcluded = try container.sdkDecodeIfPresent(.licenseConcluded)
-        self.licenseDeclared = try container.sdkDecodeIfPresent(.licenseDeclared)
-        self.supplier = try container.sdkDecodeIfPresent(.supplier)
-        self.copyrightText = try container.sdkDecodeIfPresent(.copyrightText)
-        self.externalRefs = try container.sdkDecodeIfPresent(.externalRefs)
+        spdxid = try container.sdkDecodeIfPresent(.spdxid)
+        name = try container.sdkDecodeIfPresent(.name)
+        versionInfo = try container.sdkDecodeIfPresent(.versionInfo)
+        downloadLocation = try container.sdkDecodeIfPresent(.downloadLocation)
+        filesAnalyzed = try container.sdkDecodeIfPresent(.filesAnalyzed)
+        licenseConcluded = try container.sdkDecodeIfPresent(.licenseConcluded)
+        licenseDeclared = try container.sdkDecodeIfPresent(.licenseDeclared)
+        supplier = try container.sdkDecodeIfPresent(.supplier)
+        copyrightText = try container.sdkDecodeIfPresent(.copyrightText)
+        externalRefs = try container.sdkDecodeIfPresent(.externalRefs)
     }
 }
 
@@ -131,12 +131,12 @@ public struct DependencyGraphSpdxSbomSbomRelationshipsItem: Codable, Sendable {
     }
 }
 
-extension DependencyGraphSpdxSbomSbomRelationshipsItem {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphSpdxSbomSbomRelationshipsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.relationshipType = try container.sdkDecodeIfPresent(.relationshipType)
-        self.spdxElementId = try container.sdkDecodeIfPresent(.spdxElementId)
-        self.relatedSpdxElement = try container.sdkDecodeIfPresent(.relatedSpdxElement)
+        relationshipType = try container.sdkDecodeIfPresent(.relationshipType)
+        spdxElementId = try container.sdkDecodeIfPresent(.spdxElementId)
+        relatedSpdxElement = try container.sdkDecodeIfPresent(.relatedSpdxElement)
     }
 }
 
@@ -164,12 +164,12 @@ public struct DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem: Codable, 
     }
 }
 
-extension DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.referenceCategory = try container.sdkDecodeRequired(.referenceCategory)
-        self.referenceLocator = try container.sdkDecodeRequired(.referenceLocator)
-        self.referenceType = try container.sdkDecodeRequired(.referenceType)
+        referenceCategory = try container.sdkDecodeRequired(.referenceCategory)
+        referenceLocator = try container.sdkDecodeRequired(.referenceLocator)
+        referenceType = try container.sdkDecodeRequired(.referenceType)
     }
 }
 
@@ -232,18 +232,18 @@ public struct DependencyGraphSpdxSbomSbom: Codable, Sendable {
     }
 }
 
-extension DependencyGraphSpdxSbomSbom {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphSpdxSbomSbom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spdxid = try container.sdkDecodeRequired(.spdxid)
-        self.spdxVersion = try container.sdkDecodeRequired(.spdxVersion)
-        self.creationInfo = try container.sdkDecodeRequired(.creationInfo)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataLicense = try container.sdkDecodeRequired(.dataLicense)
-        self.documentNamespace = try container.sdkDecodeRequired(.documentNamespace)
-        self.packages = try container.sdkDecodeRequired(.packages)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-        self.relationships = try container.sdkDecodeIfPresent(.relationships)
+        spdxid = try container.sdkDecodeRequired(.spdxid)
+        spdxVersion = try container.sdkDecodeRequired(.spdxVersion)
+        creationInfo = try container.sdkDecodeRequired(.creationInfo)
+        name = try container.sdkDecodeRequired(.name)
+        dataLicense = try container.sdkDecodeRequired(.dataLicense)
+        documentNamespace = try container.sdkDecodeRequired(.documentNamespace)
+        packages = try container.sdkDecodeRequired(.packages)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        relationships = try container.sdkDecodeIfPresent(.relationships)
     }
 }
 
@@ -265,10 +265,10 @@ public struct DependencyGraphSpdxSbomSbomCreationInfo: Codable, Sendable {
     }
 }
 
-extension DependencyGraphSpdxSbomSbomCreationInfo {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphSpdxSbomSbomCreationInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.creators = try container.sdkDecodeRequired(.creators)
+        created = try container.sdkDecodeRequired(.created)
+        creators = try container.sdkDecodeRequired(.creators)
     }
 }

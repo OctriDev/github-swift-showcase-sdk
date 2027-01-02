@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Provides publicly available information about someone with a GitHub account. This method takes their durable
     /// user `ID` instead of their `login`, which can change over time. If you are requesting information about an
     /// Enterprise Managed User, or a GitHub App bot that is installed in an organization that uses Enterprise Managed
@@ -23,7 +23,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - accountId: account_id parameter
-    public static func usersGetById(
+    static func usersGetById(
         config: ClientConfig,
         accountId: Int,
         requestOptions: RequestOptions? = nil

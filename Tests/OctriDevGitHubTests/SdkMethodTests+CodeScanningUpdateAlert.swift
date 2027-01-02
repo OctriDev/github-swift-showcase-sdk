@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningUpdateAlert")
         let actual = try await client.codeScanning.updateAlert(
-                    options: CodeScanningMethods.CodeScanningUpdateAlertOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        alertNumber: example.argument("alertNumber"),
-                        state: example.argument("state"),
-                        dismissedReason: example.argument("dismissedReason"),
-                        dismissedComment: example.argument("dismissedComment"),
-                        createRequest: example.argument("createRequest"),
-                        assignees: example.argument("assignees")
-                    )
-                )
+            options: CodeScanningMethods.CodeScanningUpdateAlertOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                alertNumber: example.argument("alertNumber"),
+                state: example.argument("state"),
+                dismissedReason: example.argument("dismissedReason"),
+                dismissedComment: example.argument("dismissedComment"),
+                createRequest: example.argument("createRequest"),
+                assignees: example.argument("assignees")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeScanningUpdateAlert", "400")
         await example.expectError(400) {
-        try await client.codeScanning.updateAlert(
-                    options: CodeScanningMethods.CodeScanningUpdateAlertOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        alertNumber: example.argument("alertNumber"),
-                        state: example.argument("state"),
-                        dismissedReason: example.argument("dismissedReason"),
-                        dismissedComment: example.argument("dismissedComment"),
-                        createRequest: example.argument("createRequest"),
-                        assignees: example.argument("assignees")
-                    )
+            try await client.codeScanning.updateAlert(
+                options: CodeScanningMethods.CodeScanningUpdateAlertOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    alertNumber: example.argument("alertNumber"),
+                    state: example.argument("state"),
+                    dismissedReason: example.argument("dismissedReason"),
+                    dismissedComment: example.argument("dismissedComment"),
+                    createRequest: example.argument("createRequest"),
+                    assignees: example.argument("assignees")
                 )
+            )
         }
     }
 }

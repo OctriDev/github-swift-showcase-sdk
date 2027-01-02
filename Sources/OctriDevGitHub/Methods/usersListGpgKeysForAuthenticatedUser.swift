@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
     /// scope to use this endpoint.
     ///
@@ -16,7 +16,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListGpgKeysForAuthenticatedUser(
+    static func usersListGpgKeysForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -33,7 +33,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListGpgKeysForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -45,7 +46,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListGpgKeysForAuthenticatedUserPaginated(
+    static func usersListGpgKeysForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -61,19 +62,19 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListGpgKeysForAuthenticatedUserPage: Sendable {
+    struct UsersListGpgKeysForAuthenticatedUserPage: Sendable {
         public let data: [GpgKey]
         public let items: [GpgKey]
         public let hasMore: Bool
     }
 
-    public static func usersListGpgKeysForAuthenticatedUserPages(
+    static func usersListGpgKeysForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListGpgKeysForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListGpgKeysForAuthenticatedUser(
@@ -82,7 +83,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     UsersListGpgKeysForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

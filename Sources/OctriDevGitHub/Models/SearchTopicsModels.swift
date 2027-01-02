@@ -24,13 +24,13 @@ public struct TopicSearchResultItemRelatedItemTopicRelation: Codable, Sendable {
     }
 }
 
-extension TopicSearchResultItemRelatedItemTopicRelation {
-    public init(from decoder: Decoder) throws {
+public extension TopicSearchResultItemRelatedItemTopicRelation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.topicId = try container.sdkDecodeIfPresent(.topicId)
-        self.relationType = try container.sdkDecodeIfPresent(.relationType)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        topicId = try container.sdkDecodeIfPresent(.topicId)
+        relationType = try container.sdkDecodeIfPresent(.relationType)
     }
 }
 
@@ -107,36 +107,36 @@ public struct TopicSearchResultItem: Codable, Sendable {
         self.textMatches = textMatches
         self.related = related
         self.aliases = aliases
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.logoUrl {
             try sdkValidateUri("logo_url", value)
         }
     }
 }
 
-extension TopicSearchResultItem {
-    public init(from decoder: Decoder) throws {
+public extension TopicSearchResultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.released = try container.sdkDecodeIfPresent(.released)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.featured = try container.sdkDecodeRequired(.featured)
-        self.curated = try container.sdkDecodeRequired(.curated)
-        self.score = try container.sdkDecodeRequired(.score)
-        self.repositoryCount = try container.sdkDecodeIfPresent(.repositoryCount)
-        self.logoUrl = try container.sdkDecodeIfPresent(.logoUrl)
-        self.textMatches = try container.sdkDecodeIfPresent(.textMatches)
-        self.related = try container.sdkDecodeIfPresent(.related)
-        self.aliases = try container.sdkDecodeIfPresent(.aliases)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.logoUrl {
+        name = try container.sdkDecodeRequired(.name)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
+        description = try container.sdkDecodeIfPresent(.description)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        released = try container.sdkDecodeIfPresent(.released)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        featured = try container.sdkDecodeRequired(.featured)
+        curated = try container.sdkDecodeRequired(.curated)
+        score = try container.sdkDecodeRequired(.score)
+        repositoryCount = try container.sdkDecodeIfPresent(.repositoryCount)
+        logoUrl = try container.sdkDecodeIfPresent(.logoUrl)
+        textMatches = try container.sdkDecodeIfPresent(.textMatches)
+        related = try container.sdkDecodeIfPresent(.related)
+        aliases = try container.sdkDecodeIfPresent(.aliases)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = logoUrl {
             try sdkValidateUri("logo_url", value)
         }
     }
@@ -154,10 +154,10 @@ public struct TopicSearchResultItemRelatedItem: Codable, Sendable {
     }
 }
 
-extension TopicSearchResultItemRelatedItem {
-    public init(from decoder: Decoder) throws {
+public extension TopicSearchResultItemRelatedItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topicRelation = try container.sdkDecodeIfPresent(.topicRelation)
+        topicRelation = try container.sdkDecodeIfPresent(.topicRelation)
     }
 }
 
@@ -173,10 +173,10 @@ public struct TopicSearchResultItemAliasesItem: Codable, Sendable {
     }
 }
 
-extension TopicSearchResultItemAliasesItem {
-    public init(from decoder: Decoder) throws {
+public extension TopicSearchResultItemAliasesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topicRelation = try container.sdkDecodeIfPresent(.topicRelation)
+        topicRelation = try container.sdkDecodeIfPresent(.topicRelation)
     }
 }
 
@@ -201,12 +201,12 @@ public struct TopicSearchResultItemAliasesItemTopicRelation: Codable, Sendable {
     }
 }
 
-extension TopicSearchResultItemAliasesItemTopicRelation {
-    public init(from decoder: Decoder) throws {
+public extension TopicSearchResultItemAliasesItemTopicRelation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.topicId = try container.sdkDecodeIfPresent(.topicId)
-        self.relationType = try container.sdkDecodeIfPresent(.relationType)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        topicId = try container.sdkDecodeIfPresent(.topicId)
+        relationType = try container.sdkDecodeIfPresent(.relationType)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
     /// request, and use `page` and `per_page` to paginate the results.
     ///
@@ -24,7 +24,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullRequestStacksList(
+    static func pullRequestStacksList(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,8 @@ extension PullsMethods {
             decoder: .json,
             operationId: "pullRequestStacksList",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -65,7 +66,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullRequestStacksListPaginated(
+    static func pullRequestStacksListPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -87,13 +88,13 @@ extension PullsMethods {
         ) { $0.items }
     }
 
-    public struct PullRequestStacksListPage: Sendable {
+    struct PullRequestStacksListPage: Sendable {
         public let data: [PullRequestStackMinimal]
         public let items: [PullRequestStackMinimal]
         public let hasMore: Bool
     }
 
-    public static func pullRequestStacksListPages(
+    static func pullRequestStacksListPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -102,7 +103,7 @@ extension PullsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PullRequestStacksListPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await pullRequestStacksList(
@@ -114,7 +115,9 @@ extension PullsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(PullRequestStacksListPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

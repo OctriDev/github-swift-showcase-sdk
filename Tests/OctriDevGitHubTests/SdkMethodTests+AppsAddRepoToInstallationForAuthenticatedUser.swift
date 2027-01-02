@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testAppsAddRepoToInstallationForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.apps.addRepoToInstallationForAuthenticatedUser(
-                    installationId: 1,
-                    repositoryId: 1
-                )
+            installationId: 1,
+            repositoryId: 1
+        )
     }
 
     func testAppsAddRepoToInstallationForAuthenticatedUser403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("appsAddRepoToInstallationForAuthenticatedUser", "403")
         await example.expectError(403) {
-        try await client.apps.addRepoToInstallationForAuthenticatedUser(
-                    installationId: 1,
-                    repositoryId: 1
-                )
+            try await client.apps.addRepoToInstallationForAuthenticatedUser(
+                installationId: 1,
+                repositoryId: 1
+            )
         }
     }
 }

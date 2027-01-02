@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new Add or update team membership for a user
     /// endpoint. Team synchronization is available for organizations using GitHub Enterprise Cloud. For more
@@ -31,8 +32,7 @@ extension TeamsMethods {
     ///   - role: The role that this user should have in the team.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsAddOrUpdateMembershipForUserLegacy(
+    static func teamsAddOrUpdateMembershipForUserLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -47,7 +47,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/memberships/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             body: requestBody,
@@ -76,8 +76,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsRemoveMembershipForUserLegacy(
+    static func teamsRemoveMembershipForUserLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -89,7 +88,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/memberships/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -115,6 +114,6 @@ struct TeamsAddOrUpdateMembershipForUserLegacyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(role, forKey: SdkCodingKey("role"))
     }
 }

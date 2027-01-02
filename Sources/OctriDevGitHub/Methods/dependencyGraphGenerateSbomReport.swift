@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependencyGraphMethods {
+public extension DependencyGraphMethods {
     /// Triggers a job to generate a software bill of materials (SBOM) for a repository in SPDX JSON format.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension DependencyGraphMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func dependencyGraphGenerateSbomReport(
+    static func dependencyGraphGenerateSbomReport(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -28,7 +28,7 @@ extension DependencyGraphMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/dependency-graph/sbom/generate-report"
+                "/dependency-graph/sbom/generate-report",
             ].joined(),
             config: config,
             decoder: .json,

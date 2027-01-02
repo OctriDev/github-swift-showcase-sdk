@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Retrieves the Copilot content exclusion rules configured for an organization. Use this endpoint to view the
     /// organization's path rules; organization owners can view these details. The response does not include comments,
     /// and duplicate keys are represented by their last occurrence.
@@ -24,7 +24,7 @@ extension CopilotMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func copilotCopilotContentExclusionForOrganization(
+    static func copilotCopilotContentExclusionForOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension CopilotMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func copilotSetCopilotContentExclusionForOrganization(
+    static func copilotSetCopilotContentExclusionForOrganization(
         config: ClientConfig,
         org: String,
         body: SdkMap<[CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem]>,
@@ -64,22 +64,22 @@ extension CopilotMethods {
     ) async throws -> CopilotSetCopilotContentExclusionForOrganizationResponse {
         let responseEnvelope: SdkResponse<CopilotSetCopilotContentExclusionForOrganizationResponse> =
             try await sdkRequest(
-            "PUT",
-            ["/orgs/", sdkPathParameter("org", org), "/copilot/content_exclusion"].joined(),
-            config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
-            decoder: .json,
-            operationId: "copilotSetCopilotContentExclusionForOrganization",
-            options: requestOptions,
-            errors: [
-                "401": BasicError.self,
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "413": BasicError.self,
-                "422": ValidationErrorSimple.self,
-                "500": BasicError.self
-            ]
-        )
+                "PUT",
+                ["/orgs/", sdkPathParameter("org", org), "/copilot/content_exclusion"].joined(),
+                config: config,
+                rawBody: sdkEncodeBody(body, contentType: "application/json"),
+                decoder: .json,
+                operationId: "copilotSetCopilotContentExclusionForOrganization",
+                options: requestOptions,
+                errors: [
+                    "401": BasicError.self,
+                    "403": BasicError.self,
+                    "404": BasicError.self,
+                    "413": BasicError.self,
+                    "422": ValidationErrorSimple.self,
+                    "500": BasicError.self,
+                ]
+            )
         return responseEnvelope.data
     }
 }

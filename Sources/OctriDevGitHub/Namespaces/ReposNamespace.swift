@@ -26,7 +26,7 @@ public final class ReposNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await ReposMethods.reposListForOrg(
+        try await ReposMethods.reposListForOrg(
             config: config,
             org: org,
             type: type,
@@ -51,7 +51,7 @@ public final class ReposNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return ReposMethods.reposListForOrgPaginated(
+        ReposMethods.reposListForOrgPaginated(
             config: config,
             org: org,
             type: type,
@@ -70,7 +70,7 @@ public final class ReposNamespace: Sendable {
         options: ReposMethods.ReposCreateInOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FullRepository {
-        return try await ReposMethods.reposCreateInOrg(config: config, options: options, requestOptions: requestOptions)
+        try await ReposMethods.reposCreateInOrg(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this
@@ -80,7 +80,7 @@ public final class ReposNamespace: Sendable {
     /// managers in your organization." > - To view merge-related settings, you must have the `contents:read` and
     /// `contents:write` permissions.
     public func get(owner: String, repo: String, requestOptions: RequestOptions? = nil) async throws -> FullRepository {
-        return try await ReposMethods.reposGet(config: config, owner: owner, repo: repo, requestOptions: requestOptions)
+        try await ReposMethods.reposGet(config: config, owner: owner, repo: repo, requestOptions: requestOptions)
     }
 
     /// **Note**: To edit a repository's topics, use the Replace all repository topics endpoint.
@@ -88,7 +88,7 @@ public final class ReposNamespace: Sendable {
         options: ReposMethods.ReposUpdateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FullRepository {
-        return try await ReposMethods.reposUpdate(config: config, options: options, requestOptions: requestOptions)
+        try await ReposMethods.reposUpdate(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deleting a repository requires admin access. If an organization owner has configured the organization to prevent
@@ -100,7 +100,7 @@ public final class ReposNamespace: Sendable {
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDelete(
+        try await ReposMethods.reposDelete(
             config: config,
             owner: owner,
             repo: repo,
@@ -115,7 +115,7 @@ public final class ReposNamespace: Sendable {
         options: ReposMethods.ReposListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Repository] {
-        return try await ReposMethods.reposListForAuthenticatedUser(
+        try await ReposMethods.reposListForAuthenticatedUser(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -129,7 +129,7 @@ public final class ReposNamespace: Sendable {
         options: ReposMethods.ReposListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Repository, Swift.Error> {
-        return ReposMethods.reposListForAuthenticatedUserPaginated(
+        ReposMethods.reposListForAuthenticatedUserPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -137,15 +137,15 @@ public final class ReposNamespace: Sendable {
     }
 }
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Creates a new repository for the authenticated user. OAuth app tokens and personal access tokens (classic) need
     /// the `public_repo` or `repo` scope to create a public repository, and `repo` scope to create a private
     /// repository.
-    public func createForAuthenticatedUser(
+    func createForAuthenticatedUser(
         options: ReposMethods.ReposCreateForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FullRepository {
-        return try await ReposMethods.reposCreateForAuthenticatedUser(
+        try await ReposMethods.reposCreateForAuthenticatedUser(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -156,7 +156,7 @@ extension ReposNamespace {
     /// `direction`; use `page` and `per_page` to paginate the results.
     ///
     /// Lists public repositories for the specified user.
-    public func listForUser(
+    func listForUser(
         username: String,
         type: ReposListForUserType? = nil,
         sort: ReposListForUserSort? = nil,
@@ -165,7 +165,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await ReposMethods.reposListForUser(
+        try await ReposMethods.reposListForUser(
             config: config,
             username: username,
             type: type,
@@ -181,7 +181,7 @@ extension ReposNamespace {
     /// `direction`; use `page` and `per_page` to paginate the results.
     ///
     /// Lists public repositories for the specified user.
-    public func listForUserPaginated(
+    func listForUserPaginated(
         username: String,
         type: ReposListForUserType? = nil,
         sort: ReposListForUserSort? = nil,
@@ -190,7 +190,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return ReposMethods.reposListForUserPaginated(
+        ReposMethods.reposListForUserPaginated(
             config: config,
             username: username,
             type: type,

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
-    public struct PullsMergeAsyncOptions: Codable, Sendable {
+public extension PullsMethods {
+    struct PullsMergeAsyncOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var pullNumber: Int
@@ -77,7 +77,7 @@ extension PullsMethods {
     ///     otherwise. If omitted, defaults to `default`.
     ///   - bypassRules: Whether to bypass repository rules that the authenticated
     ///     actor is permitted to bypass.
-    public static func pullsMergeAsync(
+    static func pullsMergeAsync(
         config: ClientConfig,
         options: PullsMergeAsyncOptions,
         requestOptions: RequestOptions? = nil
@@ -93,7 +93,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", options.repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", options.pullNumber),
-                "/merge-async"
+                "/merge-async",
             ].joined(),
             config: config,
             body: requestBody,
@@ -105,7 +105,7 @@ extension PullsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": PullRequestMergeAsyncResult.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -147,20 +147,20 @@ struct PullsMergeAsyncRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.commitTitle, forKey: SdkCodingKey("commit_title"))
-        try keyedContainer.encodeIfPresent(self.commitMessage, forKey: SdkCodingKey("commit_message"))
-        try keyedContainer.encodeIfPresent(self.sha, forKey: SdkCodingKey("sha"))
-        try keyedContainer.encodeIfPresent(self.mergeMethod, forKey: SdkCodingKey("merge_method"))
-        try keyedContainer.encodeIfPresent(self.mergeAction, forKey: SdkCodingKey("merge_action"))
-        try keyedContainer.encodeIfPresent(self.bypassRules, forKey: SdkCodingKey("bypass_rules"))
+        try keyedContainer.encodeIfPresent(commitTitle, forKey: SdkCodingKey("commit_title"))
+        try keyedContainer.encodeIfPresent(commitMessage, forKey: SdkCodingKey("commit_message"))
+        try keyedContainer.encodeIfPresent(sha, forKey: SdkCodingKey("sha"))
+        try keyedContainer.encodeIfPresent(mergeMethod, forKey: SdkCodingKey("merge_method"))
+        try keyedContainer.encodeIfPresent(mergeAction, forKey: SdkCodingKey("merge_action"))
+        try keyedContainer.encodeIfPresent(bypassRules, forKey: SdkCodingKey("bypass_rules"))
     }
 
     init(options: PullsMethods.PullsMergeAsyncOptions) {
-        self.commitTitle = options.commitTitle
-        self.commitMessage = options.commitMessage
-        self.sha = options.sha
-        self.mergeMethod = options.mergeMethod
-        self.mergeAction = options.mergeAction
-        self.bypassRules = options.bypassRules
+        commitTitle = options.commitTitle
+        commitMessage = options.commitMessage
+        sha = options.sha
+        mergeMethod = options.mergeMethod
+        mergeAction = options.mergeAction
+        bypassRules = options.bypassRules
     }
 }

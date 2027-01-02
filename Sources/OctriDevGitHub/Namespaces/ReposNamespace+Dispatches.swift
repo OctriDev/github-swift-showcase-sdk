@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// You can use this endpoint to trigger a webhook event called `repository_dispatch` when you want activity that
     /// happens outside of GitHub to trigger a GitHub Actions workflow or GitHub App webhook. You must configure your
     /// GitHub Actions workflow or GitHub App to run when the `repository_dispatch` event occurs. For an example
@@ -20,14 +20,14 @@ extension ReposNamespace {
     /// test to debug your workflow. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
     @discardableResult
-    public func createDispatchEvent(
+    func createDispatchEvent(
         owner: String,
         repo: String,
         eventType: String,
         clientPayload: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposCreateDispatchEvent(
+        try await ReposMethods.reposCreateDispatchEvent(
             config: config,
             owner: owner,
             repo: repo,

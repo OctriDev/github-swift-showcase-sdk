@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per
     /// page.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListTags(
+    static func reposListTags(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,8 @@ extension ReposMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListTags", options: requestOptions)
+            ], decoder: .json, operationId: "reposListTags", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -51,7 +52,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListTagsPaginated(
+    static func reposListTagsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,13 +72,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListTagsPage: Sendable {
+    struct ReposListTagsPage: Sendable {
         public let data: [Tag]
         public let items: [Tag]
         public let hasMore: Bool
     }
 
-    public static func reposListTagsPages(
+    static func reposListTagsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -85,7 +86,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListTagsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListTags(
@@ -96,7 +97,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListTagsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

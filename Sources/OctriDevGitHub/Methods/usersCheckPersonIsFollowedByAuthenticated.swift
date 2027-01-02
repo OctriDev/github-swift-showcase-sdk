@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Verifies whether the authenticated user follows a specified GitHub user account. Use `username` to identify the
     /// account whose follow status you want to check; the response distinguishes followed from not followed.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersCheckPersonIsFollowedByAuthenticated(
+    static func usersCheckPersonIsFollowedByAuthenticated(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersFollow(
+    static func usersFollow(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil
@@ -52,7 +52,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -62,7 +62,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersUnfollow(
+    static func usersUnfollow(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil

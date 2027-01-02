@@ -180,113 +180,113 @@ extension ForkEventForkee {
     }
 }
 
-extension ForkEventForkee {
+public extension ForkEventForkee {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(sdkDefaults: ())
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.fullName = try container.sdkDecodeIfPresent(.fullName)
-        self.`private` = try container.sdkDecodeIfPresent(.`private`)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.fork = try container.sdkDecodeIfPresent(.fork)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.forksUrl = try container.sdkDecodeIfPresent(.forksUrl)
-        self.keysUrl = try container.sdkDecodeIfPresent(.keysUrl)
-        self.collaboratorsUrl = try container.sdkDecodeIfPresent(.collaboratorsUrl)
-        self.teamsUrl = try container.sdkDecodeIfPresent(.teamsUrl)
-        self.hooksUrl = try container.sdkDecodeIfPresent(.hooksUrl)
-        self.issueEventsUrl = try container.sdkDecodeIfPresent(.issueEventsUrl)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.assigneesUrl = try container.sdkDecodeIfPresent(.assigneesUrl)
-        self.branchesUrl = try container.sdkDecodeIfPresent(.branchesUrl)
-        self.tagsUrl = try container.sdkDecodeIfPresent(.tagsUrl)
-        self.blobsUrl = try container.sdkDecodeIfPresent(.blobsUrl)
-        self.gitTagsUrl = try container.sdkDecodeIfPresent(.gitTagsUrl)
-        self.gitRefsUrl = try container.sdkDecodeIfPresent(.gitRefsUrl)
-        self.treesUrl = try container.sdkDecodeIfPresent(.treesUrl)
-        self.statusesUrl = try container.sdkDecodeIfPresent(.statusesUrl)
-        self.languagesUrl = try container.sdkDecodeIfPresent(.languagesUrl)
-        self.stargazersUrl = try container.sdkDecodeIfPresent(.stargazersUrl)
-        self.contributorsUrl = try container.sdkDecodeIfPresent(.contributorsUrl)
-        self.subscribersUrl = try container.sdkDecodeIfPresent(.subscribersUrl)
-        self.subscriptionUrl = try container.sdkDecodeIfPresent(.subscriptionUrl)
-        self.commitsUrl = try container.sdkDecodeIfPresent(.commitsUrl)
-        self.gitCommitsUrl = try container.sdkDecodeIfPresent(.gitCommitsUrl)
-        self.commentsUrl = try container.sdkDecodeIfPresent(.commentsUrl)
-        self.issueCommentUrl = try container.sdkDecodeIfPresent(.issueCommentUrl)
-        self.contentsUrl = try container.sdkDecodeIfPresent(.contentsUrl)
-        self.compareUrl = try container.sdkDecodeIfPresent(.compareUrl)
-        self.mergesUrl = try container.sdkDecodeIfPresent(.mergesUrl)
-        self.archiveUrl = try container.sdkDecodeIfPresent(.archiveUrl)
-        self.downloadsUrl = try container.sdkDecodeIfPresent(.downloadsUrl)
-        self.issuesUrl = try container.sdkDecodeIfPresent(.issuesUrl)
-        self.pullsUrl = try container.sdkDecodeIfPresent(.pullsUrl)
-        self.milestonesUrl = try container.sdkDecodeIfPresent(.milestonesUrl)
-        self.notificationsUrl = try container.sdkDecodeIfPresent(.notificationsUrl)
-        self.labelsUrl = try container.sdkDecodeIfPresent(.labelsUrl)
-        self.releasesUrl = try container.sdkDecodeIfPresent(.releasesUrl)
-        self.deploymentsUrl = try container.sdkDecodeIfPresent(.deploymentsUrl)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.pushedAt = try container.sdkDecodeIfPresent(.pushedAt)
-        self.gitUrl = try container.sdkDecodeIfPresent(.gitUrl)
-        self.sshUrl = try container.sdkDecodeIfPresent(.sshUrl)
-        self.cloneUrl = try container.sdkDecodeIfPresent(.cloneUrl)
-        self.svnUrl = try container.sdkDecodeIfPresent(.svnUrl)
-        self.homepage = try container.sdkDecodeIfPresent(.homepage)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.stargazersCount = try container.sdkDecodeIfPresent(.stargazersCount)
-        self.watchersCount = try container.sdkDecodeIfPresent(.watchersCount)
-        self.language = try container.sdkDecodeIfPresent(.language)
-        self.hasIssues = try container.sdkDecodeIfPresent(.hasIssues)
-        self.hasProjects = try container.sdkDecodeIfPresent(.hasProjects)
-        self.hasDownloads = try container.sdkDecodeIfPresent(.hasDownloads)
-        self.hasWiki = try container.sdkDecodeIfPresent(.hasWiki)
-        self.hasPages = try container.sdkDecodeIfPresent(.hasPages)
-        self.hasDiscussions = try container.sdkDecodeIfPresent(.hasDiscussions)
-        self.hasPullRequests = try container.sdkDecodeIfPresent(.hasPullRequests)
-        self.pullRequestCreationPolicy = try container.sdkDecodeIfPresent(.pullRequestCreationPolicy)
-        self.forksCount = try container.sdkDecodeIfPresent(.forksCount)
-        self.mirrorUrl = try container.sdkDecodeIfPresent(.mirrorUrl)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
-        self.disabled = try container.sdkDecodeIfPresent(.disabled)
-        self.openIssuesCount = try container.sdkDecodeIfPresent(.openIssuesCount)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.allowForking = try container.sdkDecodeIfPresent(.allowForking)
-        self.isTemplate = try container.sdkDecodeIfPresent(.isTemplate)
-        self.webCommitSignoffRequired = try container.sdkDecodeIfPresent(.webCommitSignoffRequired)
-        self.topics = try container.sdkDecodeIfPresent(.topics)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-        self.forks = try container.sdkDecodeIfPresent(.forks)
-        self.openIssues = try container.sdkDecodeIfPresent(.openIssues)
-        self.watchers = try container.sdkDecodeIfPresent(.watchers)
-        self.defaultBranch = try container.sdkDecodeIfPresent(.defaultBranch)
-        self.`public` = try container.sdkDecodeIfPresent(.`public`)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        name = try container.sdkDecodeIfPresent(.name)
+        fullName = try container.sdkDecodeIfPresent(.fullName)
+        self.private = try container.sdkDecodeIfPresent(.private)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        fork = try container.sdkDecodeIfPresent(.fork)
+        url = try container.sdkDecodeIfPresent(.url)
+        forksUrl = try container.sdkDecodeIfPresent(.forksUrl)
+        keysUrl = try container.sdkDecodeIfPresent(.keysUrl)
+        collaboratorsUrl = try container.sdkDecodeIfPresent(.collaboratorsUrl)
+        teamsUrl = try container.sdkDecodeIfPresent(.teamsUrl)
+        hooksUrl = try container.sdkDecodeIfPresent(.hooksUrl)
+        issueEventsUrl = try container.sdkDecodeIfPresent(.issueEventsUrl)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        assigneesUrl = try container.sdkDecodeIfPresent(.assigneesUrl)
+        branchesUrl = try container.sdkDecodeIfPresent(.branchesUrl)
+        tagsUrl = try container.sdkDecodeIfPresent(.tagsUrl)
+        blobsUrl = try container.sdkDecodeIfPresent(.blobsUrl)
+        gitTagsUrl = try container.sdkDecodeIfPresent(.gitTagsUrl)
+        gitRefsUrl = try container.sdkDecodeIfPresent(.gitRefsUrl)
+        treesUrl = try container.sdkDecodeIfPresent(.treesUrl)
+        statusesUrl = try container.sdkDecodeIfPresent(.statusesUrl)
+        languagesUrl = try container.sdkDecodeIfPresent(.languagesUrl)
+        stargazersUrl = try container.sdkDecodeIfPresent(.stargazersUrl)
+        contributorsUrl = try container.sdkDecodeIfPresent(.contributorsUrl)
+        subscribersUrl = try container.sdkDecodeIfPresent(.subscribersUrl)
+        subscriptionUrl = try container.sdkDecodeIfPresent(.subscriptionUrl)
+        commitsUrl = try container.sdkDecodeIfPresent(.commitsUrl)
+        gitCommitsUrl = try container.sdkDecodeIfPresent(.gitCommitsUrl)
+        commentsUrl = try container.sdkDecodeIfPresent(.commentsUrl)
+        issueCommentUrl = try container.sdkDecodeIfPresent(.issueCommentUrl)
+        contentsUrl = try container.sdkDecodeIfPresent(.contentsUrl)
+        compareUrl = try container.sdkDecodeIfPresent(.compareUrl)
+        mergesUrl = try container.sdkDecodeIfPresent(.mergesUrl)
+        archiveUrl = try container.sdkDecodeIfPresent(.archiveUrl)
+        downloadsUrl = try container.sdkDecodeIfPresent(.downloadsUrl)
+        issuesUrl = try container.sdkDecodeIfPresent(.issuesUrl)
+        pullsUrl = try container.sdkDecodeIfPresent(.pullsUrl)
+        milestonesUrl = try container.sdkDecodeIfPresent(.milestonesUrl)
+        notificationsUrl = try container.sdkDecodeIfPresent(.notificationsUrl)
+        labelsUrl = try container.sdkDecodeIfPresent(.labelsUrl)
+        releasesUrl = try container.sdkDecodeIfPresent(.releasesUrl)
+        deploymentsUrl = try container.sdkDecodeIfPresent(.deploymentsUrl)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        pushedAt = try container.sdkDecodeIfPresent(.pushedAt)
+        gitUrl = try container.sdkDecodeIfPresent(.gitUrl)
+        sshUrl = try container.sdkDecodeIfPresent(.sshUrl)
+        cloneUrl = try container.sdkDecodeIfPresent(.cloneUrl)
+        svnUrl = try container.sdkDecodeIfPresent(.svnUrl)
+        homepage = try container.sdkDecodeIfPresent(.homepage)
+        size = try container.sdkDecodeIfPresent(.size)
+        stargazersCount = try container.sdkDecodeIfPresent(.stargazersCount)
+        watchersCount = try container.sdkDecodeIfPresent(.watchersCount)
+        language = try container.sdkDecodeIfPresent(.language)
+        hasIssues = try container.sdkDecodeIfPresent(.hasIssues)
+        hasProjects = try container.sdkDecodeIfPresent(.hasProjects)
+        hasDownloads = try container.sdkDecodeIfPresent(.hasDownloads)
+        hasWiki = try container.sdkDecodeIfPresent(.hasWiki)
+        hasPages = try container.sdkDecodeIfPresent(.hasPages)
+        hasDiscussions = try container.sdkDecodeIfPresent(.hasDiscussions)
+        hasPullRequests = try container.sdkDecodeIfPresent(.hasPullRequests)
+        pullRequestCreationPolicy = try container.sdkDecodeIfPresent(.pullRequestCreationPolicy)
+        forksCount = try container.sdkDecodeIfPresent(.forksCount)
+        mirrorUrl = try container.sdkDecodeIfPresent(.mirrorUrl)
+        archived = try container.sdkDecodeIfPresent(.archived)
+        disabled = try container.sdkDecodeIfPresent(.disabled)
+        openIssuesCount = try container.sdkDecodeIfPresent(.openIssuesCount)
+        license = try container.sdkDecodeIfPresent(.license)
+        allowForking = try container.sdkDecodeIfPresent(.allowForking)
+        isTemplate = try container.sdkDecodeIfPresent(.isTemplate)
+        webCommitSignoffRequired = try container.sdkDecodeIfPresent(.webCommitSignoffRequired)
+        topics = try container.sdkDecodeIfPresent(.topics)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        forks = try container.sdkDecodeIfPresent(.forks)
+        openIssues = try container.sdkDecodeIfPresent(.openIssues)
+        watchers = try container.sdkDecodeIfPresent(.watchers)
+        defaultBranch = try container.sdkDecodeIfPresent(.defaultBranch)
+        self.public = try container.sdkDecodeIfPresent(.public)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-        if let value = self.pushedAt {
+        if let value = pushedAt {
             try sdkValidateDateTime("pushed_at", sdkWireString(value))
         }
     }
 }
 
-extension ForkEventForkee {
+public extension ForkEventForkee {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         id: Int? = nil,
         nodeId: String? = nil,
         name: String? = nil,
         fullName: String? = nil,
-        `private`: Bool? = nil,
+        private: Bool? = nil,
         owner: SimpleUser? = nil,
         htmlUrl: String? = nil,
         description: String? = nil,
@@ -363,14 +363,14 @@ extension ForkEventForkee {
         openIssues: Int? = nil,
         watchers: Int? = nil,
         defaultBranch: String? = nil,
-        `public`: Bool? = nil
+        public: Bool? = nil
     ) throws {
         self.init(sdkDefaults: ())
         self.id = id
         self.nodeId = nodeId
         self.name = name
         self.fullName = fullName
-        self.`private` = `private`
+        self.private = `private`
         self.owner = owner
         self.htmlUrl = htmlUrl
         self.description = description
@@ -447,7 +447,7 @@ extension ForkEventForkee {
         self.openIssues = openIssues
         self.watchers = watchers
         self.defaultBranch = defaultBranch
-        self.`public` = `public`
+        self.public = `public`
         if let value = self.createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
@@ -549,42 +549,42 @@ public struct PullRequestReviewCommentEventComment: Codable, Sendable {
         self.reactions = reactions
         self.subjectType = subjectType
         self.inReplyToId = inReplyToId
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("pull_request_url", self.pullRequestUrl)
     }
 }
 
-extension PullRequestReviewCommentEventComment {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewCommentEventComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.pullRequestReviewId = try container.sdkDecodeIfPresent(.pullRequestReviewId)
-        self.diffHunk = try container.sdkDecodeRequired(.diffHunk)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.position = try container.sdkDecodeIfPresent(.position)
-        self.originalPosition = try container.sdkDecodeRequired(.originalPosition)
-        self.commitId = try container.sdkDecodeRequired(.commitId)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.originalCommitId = try container.sdkDecodeRequired(.originalCommitId)
-        self.reactions = try container.sdkDecodeRequired(.reactions)
-        self.subjectType = try container.sdkDecodeIfPresent(.subjectType)
-        self.inReplyToId = try container.sdkDecodeIfPresent(.inReplyToId)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        pullRequestReviewId = try container.sdkDecodeIfPresent(.pullRequestReviewId)
+        diffHunk = try container.sdkDecodeRequired(.diffHunk)
+        path = try container.sdkDecodeRequired(.path)
+        position = try container.sdkDecodeIfPresent(.position)
+        originalPosition = try container.sdkDecodeRequired(.originalPosition)
+        commitId = try container.sdkDecodeRequired(.commitId)
+        user = try container.sdkDecodeIfPresent(.user)
+        body = try container.sdkDecodeRequired(.body)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
+        links = try container.sdkDecodeRequired(.links)
+        originalCommitId = try container.sdkDecodeRequired(.originalCommitId)
+        reactions = try container.sdkDecodeRequired(.reactions)
+        subjectType = try container.sdkDecodeIfPresent(.subjectType)
+        inReplyToId = try container.sdkDecodeIfPresent(.inReplyToId)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("pull_request_url", pullRequestUrl)
     }
 }
 
@@ -600,9 +600,9 @@ public struct WatchEvent: Codable, Sendable {
     }
 }
 
-extension WatchEvent {
-    public init(from decoder: Decoder) throws {
+public extension WatchEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
+        action = try container.sdkDecodeRequired(.action)
     }
 }

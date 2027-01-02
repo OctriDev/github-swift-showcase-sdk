@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the given user is not
     /// blocked by the authenticated user, or if the given user account has been identified as spam by GitHub.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersCheckBlocked(
+    static func usersCheckBlocked(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersBlock(
+    static func usersBlock(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil
@@ -51,7 +51,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -64,7 +64,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersUnblock(
+    static func usersUnblock(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil

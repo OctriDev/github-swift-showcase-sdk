@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Deletes a release asset from a repository. Use this operation when you no longer want the asset associated with
     /// the repository's release. The authenticated user must have permission to modify the repository.
     ///
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - assetId: The unique identifier of the asset.
-    public static func reposDeleteReleaseAsset(
+    static func reposDeleteReleaseAsset(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/releases/assets/",
-                sdkPathParameter("asset_id", assetId)
+                sdkPathParameter("asset_id", assetId),
             ].joined(),
             config: config,
             decoder: .empty,

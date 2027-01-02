@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OidcMethods {
+public extension OidcMethods {
     /// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and personal access
     /// tokens (classic) need the `read:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func oidcGetOidcCustomSubTemplateForOrg(
+    static func oidcGetOidcCustomSubTemplateForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension OidcMethods {
     ///   - useImmutableSubject: Whether to opt in to the immutable OIDC subject claim
     ///     format for the organization. When `true`, new OIDC tokens will use a stable,
     ///     repository-ID-based `sub` claim instead of the name-based format.
-    public static func oidcUpdateOidcCustomSubTemplateForOrg(
+    static func oidcUpdateOidcCustomSubTemplateForOrg(
         config: ClientConfig,
         org: String,
         includeClaimKeys: [String]? = nil,
@@ -71,7 +71,7 @@ struct OidcUpdateOidcCustomSubTemplateForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.includeClaimKeys, forKey: SdkCodingKey("include_claim_keys"))
-        try keyedContainer.encodeIfPresent(self.useImmutableSubject, forKey: SdkCodingKey("use_immutable_subject"))
+        try keyedContainer.encodeIfPresent(includeClaimKeys, forKey: SdkCodingKey("include_claim_keys"))
+        try keyedContainer.encodeIfPresent(useImmutableSubject, forKey: SdkCodingKey("use_immutable_subject"))
     }
 }

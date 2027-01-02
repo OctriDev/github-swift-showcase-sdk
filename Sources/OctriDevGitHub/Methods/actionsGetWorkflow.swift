@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could use
     /// `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - workflowId: The ID of the workflow. You can also pass the workflow file
     ///     name as a string.
-    public static func actionsGetWorkflow(
+    static func actionsGetWorkflow(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/workflows/",
-                sdkPathParameter("workflow_id", workflowId)
+                sdkPathParameter("workflow_id", workflowId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -55,7 +55,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - workflowId: The ID of the workflow. You can also pass the workflow file
     ///     name as a string.
-    public static func actionsDisableWorkflow(
+    static func actionsDisableWorkflow(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,7 +71,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/workflows/",
                 sdkPathParameter("workflow_id", workflowId),
-                "/disable"
+                "/disable",
             ].joined(),
             config: config,
             decoder: .empty,

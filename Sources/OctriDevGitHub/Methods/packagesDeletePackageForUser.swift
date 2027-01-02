@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Deletes an entire package for a user. You cannot delete a public package if any version of the package has more
     /// than 5,000 downloads. In this scenario, contact GitHub support for further assistance. If the `package_type`
     /// belongs to a GitHub Packages registry that supports granular permissions, the authenticated user must have admin
@@ -24,7 +24,7 @@ extension PackagesMethods {
     ///     Container registry.
     ///   - packageName: The name of the package.
     ///   - username: The handle for the GitHub user account.
-    public static func packagesDeletePackageForUser(
+    static func packagesDeletePackageForUser(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -39,7 +39,7 @@ extension PackagesMethods {
                 "/packages/",
                 sdkPathParameter("package_type", packageType),
                 "/",
-                sdkPathParameter("package_name", packageName)
+                sdkPathParameter("package_name", packageName),
             ].joined(),
             config: config,
             decoder: .empty,

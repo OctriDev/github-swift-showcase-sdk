@@ -107,30 +107,30 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggers: Codable, Sen
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationResponseTriggers {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationResponseTriggers {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.interval = try container.sdkDecodeIfPresent(.interval)
-        self.issueOpened = try container.sdkDecodeIfPresent(.issueOpened)
-        self.issueLabeled = try container.sdkDecodeIfPresent(.issueLabeled)
-        self.workflowRun = try container.sdkDecodeIfPresent(.workflowRun)
-        self.pullRequestOpened = try container.sdkDecodeIfPresent(.pullRequestOpened)
-        self.pullRequestSynchronize = try container.sdkDecodeIfPresent(.pullRequestSynchronize)
-        self.pullRequestMerged = try container.sdkDecodeIfPresent(.pullRequestMerged)
-        self.issueComment = try container.sdkDecodeIfPresent(.issueComment)
-        self.pullRequestComment = try container.sdkDecodeIfPresent(.pullRequestComment)
-        self.discussionOpened = try container.sdkDecodeIfPresent(.discussionOpened)
-        self.discussionUpdated = try container.sdkDecodeIfPresent(.discussionUpdated)
-        self.discussionComment = try container.sdkDecodeIfPresent(.discussionComment)
-        self.issueAssigned = try container.sdkDecodeIfPresent(.issueAssigned)
-        self.pullRequestAssigned = try container.sdkDecodeIfPresent(.pullRequestAssigned)
-        self.subIssueAdded = try container.sdkDecodeIfPresent(.subIssueAdded)
-        self.pullRequestReadyForReview = try container.sdkDecodeIfPresent(.pullRequestReadyForReview)
-        self.pullRequestLabeled = try container.sdkDecodeIfPresent(.pullRequestLabeled)
-        self.pullRequestMergeConflict = try container.sdkDecodeIfPresent(.pullRequestMergeConflict)
-        self.pullRequestReviewSubmitted = try container.sdkDecodeIfPresent(.pullRequestReviewSubmitted)
-        self.pullRequestReviewRequested = try container.sdkDecodeIfPresent(.pullRequestReviewRequested)
-        self.automationCompleted = try container.sdkDecodeIfPresent(.automationCompleted)
+        interval = try container.sdkDecodeIfPresent(.interval)
+        issueOpened = try container.sdkDecodeIfPresent(.issueOpened)
+        issueLabeled = try container.sdkDecodeIfPresent(.issueLabeled)
+        workflowRun = try container.sdkDecodeIfPresent(.workflowRun)
+        pullRequestOpened = try container.sdkDecodeIfPresent(.pullRequestOpened)
+        pullRequestSynchronize = try container.sdkDecodeIfPresent(.pullRequestSynchronize)
+        pullRequestMerged = try container.sdkDecodeIfPresent(.pullRequestMerged)
+        issueComment = try container.sdkDecodeIfPresent(.issueComment)
+        pullRequestComment = try container.sdkDecodeIfPresent(.pullRequestComment)
+        discussionOpened = try container.sdkDecodeIfPresent(.discussionOpened)
+        discussionUpdated = try container.sdkDecodeIfPresent(.discussionUpdated)
+        discussionComment = try container.sdkDecodeIfPresent(.discussionComment)
+        issueAssigned = try container.sdkDecodeIfPresent(.issueAssigned)
+        pullRequestAssigned = try container.sdkDecodeIfPresent(.pullRequestAssigned)
+        subIssueAdded = try container.sdkDecodeIfPresent(.subIssueAdded)
+        pullRequestReadyForReview = try container.sdkDecodeIfPresent(.pullRequestReadyForReview)
+        pullRequestLabeled = try container.sdkDecodeIfPresent(.pullRequestLabeled)
+        pullRequestMergeConflict = try container.sdkDecodeIfPresent(.pullRequestMergeConflict)
+        pullRequestReviewSubmitted = try container.sdkDecodeIfPresent(.pullRequestReviewSubmitted)
+        pullRequestReviewRequested = try container.sdkDecodeIfPresent(.pullRequestReviewRequested)
+        automationCompleted = try container.sdkDecodeIfPresent(.automationCompleted)
     }
 }
 
@@ -166,16 +166,16 @@ public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReview
     }
 }
 
-extension AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequested {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequested {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.paths = try container.sdkDecodeIfPresent(.paths)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        paths = try container.sdkDecodeIfPresent(.paths)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.paths {
+        if let value = paths {
             try validateItems("paths", value, min: 1, max: nil)
         }
     }
@@ -224,16 +224,16 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestRe
     }
 }
 
-extension AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.paths = try container.sdkDecodeIfPresent(.paths)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        paths = try container.sdkDecodeIfPresent(.paths)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.paths {
+        if let value = paths {
             try validateItems("paths", value, min: 1, max: nil)
         }
     }
@@ -282,16 +282,16 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned:
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.assignees {
+        if let value = assignees {
             try validateItems("assignees", value, min: 1, max: nil)
         }
     }
@@ -348,20 +348,20 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAss
     }
 }
 
-extension AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.paths = try container.sdkDecodeIfPresent(.paths)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.query {
+        query = try container.sdkDecodeIfPresent(.query)
+        paths = try container.sdkDecodeIfPresent(.paths)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = query {
             try validateLength("query", value, min: 1, max: nil)
         }
-        if let value = self.paths {
+        if let value = paths {
             try validateItems("paths", value, min: 1, max: nil)
         }
-        if let value = self.assignees {
+        if let value = assignees {
             try validateItems("assignees", value, min: 1, max: nil)
         }
     }
@@ -428,17 +428,17 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionComme
     }
 }
 
-extension AgentAutomationsListAutomationsResponseItemTriggersDiscussionComment {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationsResponseItemTriggersDiscussionComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.commentTypes = try container.sdkDecodeIfPresent(.commentTypes)
-        self.categories = try container.sdkDecodeIfPresent(.categories)
-        self.bodySubstring = try container.sdkDecodeIfPresent(.bodySubstring)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        if let value = self.commentTypes {
+        commentTypes = try container.sdkDecodeIfPresent(.commentTypes)
+        categories = try container.sdkDecodeIfPresent(.categories)
+        bodySubstring = try container.sdkDecodeIfPresent(.bodySubstring)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        if let value = commentTypes {
             try validateItems("comment_types", value, min: 1, max: 2)
         }
-        if let value = self.categories {
+        if let value = categories {
             try validateItems("categories", value, min: 1, max: nil)
         }
     }
@@ -469,10 +469,10 @@ public struct AgentAutomationsListAutomationTasksResponseTasksItemUserCollaborat
     }
 }
 
-extension AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -567,31 +567,31 @@ public struct AgentAutomationsEditRepoAutomationResponse: Codable, Sendable {
         self.allowedCustomAgents = allowedCustomAgents
         self.model = model
         self.reasoningEffort = reasoningEffort
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension AgentAutomationsEditRepoAutomationResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsEditRepoAutomationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.ownerType = try container.sdkDecodeIfPresent(.ownerType)
-        self.writeScope = try container.sdkDecodeIfPresent(.writeScope)
-        self.requireActorWritePermission = try container.sdkDecodeIfPresent(.requireActorWritePermission)
-        self.triggers = try container.sdkDecodeIfPresent(.triggers)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.allowedCustomAgents = try container.sdkDecodeIfPresent(.allowedCustomAgents)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        ownerType = try container.sdkDecodeIfPresent(.ownerType)
+        writeScope = try container.sdkDecodeIfPresent(.writeScope)
+        requireActorWritePermission = try container.sdkDecodeIfPresent(.requireActorWritePermission)
+        triggers = try container.sdkDecodeIfPresent(.triggers)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        allowedCustomAgents = try container.sdkDecodeIfPresent(.allowedCustomAgents)
+        model = try container.sdkDecodeIfPresent(.model)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

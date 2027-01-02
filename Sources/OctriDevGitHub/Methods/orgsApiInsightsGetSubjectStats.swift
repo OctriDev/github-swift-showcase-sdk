@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct ApiInsightsGetSubjectStatsOptions: Codable, Sendable {
+public extension OrgsMethods {
+    struct ApiInsightsGetSubjectStatsOptions: Codable, Sendable {
         public var org: String
         public var minTimestamp: String
         public var maxTimestamp: String?
@@ -60,7 +60,7 @@ extension OrgsMethods {
     ///   - sort: The property to sort the results by.
     ///   - subjectNameSubstring: Providing a substring will filter results where the
     ///     subject name contains the substring. This is a case-insensitive search.
-    public static func apiInsightsGetSubjectStats(
+    static func apiInsightsGetSubjectStats(
         config: ClientConfig,
         options: ApiInsightsGetSubjectStatsOptions,
         requestOptions: RequestOptions? = nil
@@ -77,7 +77,8 @@ extension OrgsMethods {
                 SdkQueryParameter("direction", value: options.direction),
                 SdkQueryParameter("sort", values: options.sort, style: "form", explode: true),
                 SdkQueryParameter("subject_name_substring", value: options.subjectNameSubstring),
-            ], decoder: .json, operationId: "apiInsightsGetSubjectStats", options: requestOptions)
+            ], decoder: .json, operationId: "apiInsightsGetSubjectStats", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -102,7 +103,7 @@ extension OrgsMethods {
     ///   - sort: The property to sort the results by.
     ///   - subjectNameSubstring: Providing a substring will filter results where the
     ///     subject name contains the substring. This is a case-insensitive search.
-    public static func apiInsightsGetSubjectStatsPaginated(
+    static func apiInsightsGetSubjectStatsPaginated(
         config: ClientConfig,
         options: ApiInsightsGetSubjectStatsOptions,
         requestOptions: RequestOptions? = nil
@@ -112,13 +113,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct ApiInsightsGetSubjectStatsPage: Sendable {
+    struct ApiInsightsGetSubjectStatsPage: Sendable {
         public let data: ApiInsightsSubjectStats
         public let items: [ApiInsightsSubjectStatsItem]
         public let hasMore: Bool
     }
 
-    public static func apiInsightsGetSubjectStatsPages(
+    static func apiInsightsGetSubjectStatsPages(
         config: ClientConfig,
         options: ApiInsightsGetSubjectStatsOptions,
         requestOptions: RequestOptions? = nil
@@ -134,7 +135,9 @@ extension OrgsMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ApiInsightsGetSubjectStatsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

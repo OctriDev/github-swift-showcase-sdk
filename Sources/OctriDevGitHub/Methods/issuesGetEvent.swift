@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Retrieves a single issue event from a repository by its event identifier. Use `event_id` to select the event and
     /// `owner` and `repo` to identify the repository.
     ///
@@ -18,7 +18,7 @@ extension IssuesMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func issuesGetEvent(
+    static func issuesGetEvent(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/issues/events/",
-                sdkPathParameter("event_id", eventId)
+                sdkPathParameter("event_id", eventId),
             ].joined(),
             config: config,
             decoder: .json,

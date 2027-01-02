@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningNamespace {
+public extension CodeScanningNamespace {
     /// Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo`
     /// scope to use this endpoint with only public repositories.
-    public func listCodeqlDatabases(
+    func listCodeqlDatabases(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningCodeqlDatabase] {
-        return try await CodeScanningMethods.codeScanningListCodeqlDatabases(
+        try await CodeScanningMethods.codeScanningListCodeqlDatabases(
             config: config,
             owner: owner,
             repo: repo,
@@ -30,13 +30,13 @@ extension CodeScanningNamespace {
     /// to make a second request to get the redirect URL. OAuth app tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
     /// endpoint with only public repositories.
-    public func getCodeqlDatabase(
+    func getCodeqlDatabase(
         owner: String,
         repo: String,
         language: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningCodeqlDatabase {
-        return try await CodeScanningMethods.codeScanningGetCodeqlDatabase(
+        try await CodeScanningMethods.codeScanningGetCodeqlDatabase(
             config: config,
             owner: owner,
             repo: repo,
@@ -49,13 +49,13 @@ extension CodeScanningNamespace {
     /// need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
     /// use this endpoint with only public repositories.
     @discardableResult
-    public func deleteCodeqlDatabase(
+    func deleteCodeqlDatabase(
         owner: String,
         repo: String,
         language: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodeScanningMethods.codeScanningDeleteCodeqlDatabase(
+        try await CodeScanningMethods.codeScanningDeleteCodeqlDatabase(
             config: config,
             owner: owner,
             repo: repo,
@@ -69,7 +69,7 @@ extension CodeScanningNamespace {
     /// `owner` and `repo` parameters in the URL to specify the controller repository that will be used for running
     /// GitHub Actions workflows and storing the results of the CodeQL variant analysis. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func createVariantAnalysis(
+    func createVariantAnalysis(
         owner: String,
         repo: String,
         language: CodeScanningVariantAnalysisLanguage,
@@ -79,7 +79,7 @@ extension CodeScanningNamespace {
         repositoryOwners: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningVariantAnalysis {
-        return try await CodeScanningMethods.codeScanningCreateVariantAnalysis(
+        try await CodeScanningMethods.codeScanningCreateVariantAnalysis(
             config: config,
             owner: owner,
             repo: repo,
@@ -95,13 +95,13 @@ extension CodeScanningNamespace {
     /// Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
     /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
     /// use this endpoint with only public repositories.
-    public func getVariantAnalysis(
+    func getVariantAnalysis(
         owner: String,
         repo: String,
         codeqlVariantAnalysisId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningVariantAnalysis {
-        return try await CodeScanningMethods.codeScanningGetVariantAnalysis(
+        try await CodeScanningMethods.codeScanningGetVariantAnalysis(
             config: config,
             owner: owner,
             repo: repo,
@@ -113,7 +113,7 @@ extension CodeScanningNamespace {
     /// Gets the analysis status of a repository in a CodeQL variant analysis. OAuth app tokens and personal access
     /// tokens (classic) need the `security_events` scope to use this endpoint with private or public repositories, or
     /// the `public_repo` scope to use this endpoint with only public repositories.
-    public func getVariantAnalysisRepoTask(
+    func getVariantAnalysisRepoTask(
         owner: String,
         repo: String,
         codeqlVariantAnalysisId: Int,
@@ -121,7 +121,7 @@ extension CodeScanningNamespace {
         repoName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningVariantAnalysisRepoTask {
-        return try await CodeScanningMethods.codeScanningGetVariantAnalysisRepoTask(
+        try await CodeScanningMethods.codeScanningGetVariantAnalysisRepoTask(
             config: config,
             owner: owner,
             repo: repo,

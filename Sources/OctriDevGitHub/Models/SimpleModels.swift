@@ -24,11 +24,11 @@ public struct SimpleInstallation: Codable, Sendable {
     }
 }
 
-extension SimpleInstallation {
-    public init(from decoder: Decoder) throws {
+public extension SimpleInstallation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
     }
 }
 
@@ -119,27 +119,27 @@ public struct SimpleCheckSuite: Codable, Sendable {
     }
 }
 
-extension SimpleCheckSuite {
-    public init(from decoder: Decoder) throws {
+public extension SimpleCheckSuite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.after = try container.sdkDecodeIfPresent(.after)
-        self.app = try container.sdkDecodeIfPresent(.app)
-        self.before = try container.sdkDecodeIfPresent(.before)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.headBranch = try container.sdkDecodeIfPresent(.headBranch)
-        self.headSha = try container.sdkDecodeIfPresent(.headSha)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.createdAt {
+        after = try container.sdkDecodeIfPresent(.after)
+        app = try container.sdkDecodeIfPresent(.app)
+        before = try container.sdkDecodeIfPresent(.before)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        headBranch = try container.sdkDecodeIfPresent(.headBranch)
+        headSha = try container.sdkDecodeIfPresent(.headSha)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        status = try container.sdkDecodeIfPresent(.status)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

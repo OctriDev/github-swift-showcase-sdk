@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposListCommitsOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposListCommitsOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var sha: String?
@@ -46,7 +46,8 @@ extension ReposMethods {
     }
 
     /// **Signature verification object** The response will include a `verification` object that describes the result of
-    /// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
+    /// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type
+    /// |
     /// Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
     /// signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible
     /// values and their meanings are enumerated in table below. | | `signature` | `string` | The signature that was
@@ -55,9 +56,11 @@ extension ReposMethods {
     /// `verification` object: | Value | Description | | ----- | ----------- | | `expired_key` | The key that made the
     /// signature is expired. | | `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key
     /// that made the signature. | | `gpgverify_error` | There was an error communicating with the signature
-    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable. | |
+    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable.
+    /// | |
     /// `unsigned` | The object does not include a signature. | | `unknown_signature_type` | A non-PGP signature was
-    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. | |
+    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. |
+    /// |
     /// `unverified_email` | The `committer` email address in the commit was associated with a user, but the email
     /// address is not verified on their account. | | `bad_email` | The `committer` email address in the commit is not
     /// included in the identities of the PGP key that made the signature. | | `unknown_key` | The key that made the
@@ -91,7 +94,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListCommits(
+    static func reposListCommits(
         config: ClientConfig,
         options: ReposListCommitsOptions,
         requestOptions: RequestOptions? = nil
@@ -111,7 +114,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/commits"
+                "/commits",
             ].joined(),
             config: config,
             query: [
@@ -133,13 +136,15 @@ extension ReposMethods {
                 "409": BasicError.self,
                 "422": ValidationError.self,
                 "429": BasicError.self,
-                "500": BasicError.self
-            ])
+                "500": BasicError.self,
+            ]
+        )
         return responseEnvelope.sdkResources()
     }
 
     /// **Signature verification object** The response will include a `verification` object that describes the result of
-    /// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
+    /// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type
+    /// |
     /// Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
     /// signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible
     /// values and their meanings are enumerated in table below. | | `signature` | `string` | The signature that was
@@ -148,9 +153,11 @@ extension ReposMethods {
     /// `verification` object: | Value | Description | | ----- | ----------- | | `expired_key` | The key that made the
     /// signature is expired. | | `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key
     /// that made the signature. | | `gpgverify_error` | There was an error communicating with the signature
-    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable. | |
+    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable.
+    /// | |
     /// `unsigned` | The object does not include a signature. | | `unknown_signature_type` | A non-PGP signature was
-    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. | |
+    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. |
+    /// |
     /// `unverified_email` | The `committer` email address in the commit was associated with a user, but the email
     /// address is not verified on their account. | | `bad_email` | The `committer` email address in the commit is not
     /// included in the identities of the PGP key that made the signature. | | `unknown_key` | The key that made the
@@ -184,7 +191,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListCommitsPaginated(
+    static func reposListCommitsPaginated(
         config: ClientConfig,
         options: ReposListCommitsOptions,
         requestOptions: RequestOptions? = nil
@@ -192,13 +199,13 @@ extension ReposMethods {
         sdkItems(reposListCommitsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ReposListCommitsPage: Sendable {
+    struct ReposListCommitsPage: Sendable {
         public let data: [Commit]
         public let items: [Commit]
         public let hasMore: Bool
     }
 
-    public static func reposListCommitsPages(
+    static func reposListCommitsPages(
         config: ClientConfig,
         options: ReposListCommitsOptions,
         requestOptions: RequestOptions? = nil
@@ -214,7 +221,9 @@ extension ReposMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListCommitsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

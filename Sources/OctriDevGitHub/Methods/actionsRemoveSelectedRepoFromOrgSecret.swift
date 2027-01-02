@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Removes a repository from an organization secret's selected repository list. Use this operation when the
     /// secret's `visibility` is set to `selected`; the authenticated user must have collaborator access to the
     /// repository. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope, plus the `repo`
@@ -22,7 +22,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func actionsRemoveSelectedRepoFromOrgSecret(
+    static func actionsRemoveSelectedRepoFromOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -37,7 +37,7 @@ extension ActionsMethods {
                 "/actions/secrets/",
                 sdkPathParameter("secret_name", secretName),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,

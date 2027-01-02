@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
-    public struct ActionsUpdateSelfHostedRunnerGroupForOrgOptions: Codable, Sendable {
+public extension ActionsMethods {
+    struct ActionsUpdateSelfHostedRunnerGroupForOrgOptions: Codable, Sendable {
         public var org: String
         public var runnerGroupId: Int
         public var name: String
@@ -57,7 +57,7 @@ extension ActionsMethods {
     ///     `true`.
     ///   - networkConfigurationId: The identifier of a hosted compute network
     ///     configuration.
-    public static func actionsUpdateSelfHostedRunnerGroupForOrg(
+    static func actionsUpdateSelfHostedRunnerGroupForOrg(
         config: ClientConfig,
         options: ActionsUpdateSelfHostedRunnerGroupForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -70,7 +70,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", options.org),
                 "/actions/runner-groups/",
-                sdkPathParameter("runner_group_id", options.runnerGroupId)
+                sdkPathParameter("runner_group_id", options.runnerGroupId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -95,30 +95,30 @@ extension ActionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
             try keyedContainer.encodeIfPresent(
-                self.allowsPublicRepositories,
+                allowsPublicRepositories,
                 forKey: SdkCodingKey("allows_public_repositories")
             )
             try keyedContainer.encodeIfPresent(
-                self.restrictedToWorkflows,
+                restrictedToWorkflows,
                 forKey: SdkCodingKey("restricted_to_workflows")
             )
-            try keyedContainer.encodeIfPresent(self.selectedWorkflows, forKey: SdkCodingKey("selected_workflows"))
+            try keyedContainer.encodeIfPresent(selectedWorkflows, forKey: SdkCodingKey("selected_workflows"))
             try keyedContainer.encodeIfPresent(
-                self.networkConfigurationId,
+                networkConfigurationId,
                 forKey: SdkCodingKey("network_configuration_id")
             )
         }
 
         init(options: ActionsUpdateSelfHostedRunnerGroupForOrgOptions) {
-            self.name = options.name
-            self.visibility = options.visibility
-            self.allowsPublicRepositories = options.allowsPublicRepositories
-            self.restrictedToWorkflows = options.restrictedToWorkflows
-            self.selectedWorkflows = options.selectedWorkflows
-            self.networkConfigurationId = options.networkConfigurationId
+            name = options.name
+            visibility = options.visibility
+            allowsPublicRepositories = options.allowsPublicRepositories
+            restrictedToWorkflows = options.restrictedToWorkflows
+            selectedWorkflows = options.selectedWorkflows
+            networkConfigurationId = options.networkConfigurationId
         }
     }
 }

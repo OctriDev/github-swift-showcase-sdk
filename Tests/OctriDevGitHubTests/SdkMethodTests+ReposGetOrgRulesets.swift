@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetOrgRulesets")
         let actual = try await client.repos.getOrgRulesets(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    targets: "branch,tag,push"
-                )
+            org: "org",
+            perPage: 30,
+            page: 1,
+            targets: "branch,tag,push"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetOrgRulesets", "404")
         await example.expectError(404) {
-        try await client.repos.getOrgRulesets(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    targets: "branch,tag,push"
-                )
+            try await client.repos.getOrgRulesets(
+                org: "org",
+                perPage: 30,
+                page: 1,
+                targets: "branch,tag,push"
+            )
         }
     }
 }

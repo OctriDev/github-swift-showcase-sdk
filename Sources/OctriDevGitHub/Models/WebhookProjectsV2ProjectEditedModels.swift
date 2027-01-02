@@ -18,11 +18,11 @@ public struct WebhookProjectsV2ProjectEditedChangesPublic: Codable, Sendable {
     }
 }
 
-extension WebhookProjectsV2ProjectEditedChangesPublic {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ProjectEditedChangesPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 
@@ -66,15 +66,15 @@ public struct WebhookProjectsV2ProjectEdited: Codable, Sendable {
     }
 }
 
-extension WebhookProjectsV2ProjectEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ProjectEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.projectsV2 = try container.sdkDecodeRequired(.projectsV2)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        organization = try container.sdkDecodeRequired(.organization)
+        projectsV2 = try container.sdkDecodeRequired(.projectsV2)
+        sender = try container.sdkDecodeRequired(.sender)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 
@@ -93,11 +93,11 @@ public struct WebhookProjectsV2ProjectEditedChangesDescription: Codable, Sendabl
     }
 }
 
-extension WebhookProjectsV2ProjectEditedChangesDescription {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ProjectEditedChangesDescription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 
@@ -116,24 +116,24 @@ public struct WebhookProjectsV2ProjectEditedChanges: Codable, Sendable {
 
     public init(
         description: WebhookProjectsV2ProjectEditedChangesDescription? = nil,
-        `public`: WebhookProjectsV2ProjectEditedChangesPublic? = nil,
+        public: WebhookProjectsV2ProjectEditedChangesPublic? = nil,
         shortDescription: WebhookProjectsV2ProjectEditedChangesShortDescription? = nil,
         title: WebhookProjectsV2ProjectEditedChangesTitle? = nil
     ) {
         self.description = description
-        self.`public` = `public`
+        self.public = `public`
         self.shortDescription = shortDescription
         self.title = title
     }
 }
 
-extension WebhookProjectsV2ProjectEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ProjectEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.`public` = try container.sdkDecodeIfPresent(.`public`)
-        self.shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
-        self.title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        self.public = try container.sdkDecodeIfPresent(.public)
+        shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
+        title = try container.sdkDecodeIfPresent(.title)
     }
 }
 
@@ -152,11 +152,11 @@ public struct WebhookProjectsV2ProjectEditedChangesTitle: Codable, Sendable {
     }
 }
 
-extension WebhookProjectsV2ProjectEditedChangesTitle {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ProjectEditedChangesTitle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 
@@ -175,11 +175,11 @@ public struct WebhookProjectsV2ProjectEditedChangesShortDescription: Codable, Se
     }
 }
 
-extension WebhookProjectsV2ProjectEditedChangesShortDescription {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ProjectEditedChangesShortDescription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 

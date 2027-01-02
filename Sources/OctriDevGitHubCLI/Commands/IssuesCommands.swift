@@ -19,7 +19,7 @@ enum IssuesCommands: CommandGroup {
                 "--owned",
                 "--pulls",
                 "--per-page",
-                "--page"
+                "--page",
             ],
             run: runIssuesList
         ),
@@ -34,7 +34,7 @@ enum IssuesCommands: CommandGroup {
                 "--direction",
                 "--since",
                 "--per-page",
-                "--page"
+                "--page",
             ],
             run: runIssuesListForOrg
         ),
@@ -53,7 +53,7 @@ enum IssuesCommands: CommandGroup {
                 "--direction",
                 "--since",
                 "--per-page",
-                "--page"
+                "--page",
             ],
             run: runIssuesListForRepo
         ),
@@ -67,7 +67,7 @@ enum IssuesCommands: CommandGroup {
                 "--assignees",
                 "--issue-field-values",
                 "--type",
-                "--parent-issue-id"
+                "--parent-issue-id",
             ],
             run: runIssuesCreate
         ),
@@ -85,7 +85,7 @@ enum IssuesCommands: CommandGroup {
                 "--labels",
                 "--assignees",
                 "--issue-field-values",
-                "--type"
+                "--type",
             ],
             run: runIssuesUpdate
         ),

@@ -88,36 +88,36 @@ public struct DeploymentSimple: Codable, Sendable {
         self.transientEnvironment = transientEnvironment
         self.productionEnvironment = productionEnvironment
         self.performedViaGithubApp = performedViaGithubApp
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("statuses_url", self.statusesUrl)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("statuses_url", self.statusesUrl)
+        try sdkValidateUri("repository_url", self.repositoryUrl)
     }
 }
 
-extension DeploymentSimple {
-    public init(from decoder: Decoder) throws {
+public extension DeploymentSimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.task = try container.sdkDecodeRequired(.task)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.statusesUrl = try container.sdkDecodeRequired(.statusesUrl)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-        self.originalEnvironment = try container.sdkDecodeIfPresent(.originalEnvironment)
-        self.transientEnvironment = try container.sdkDecodeIfPresent(.transientEnvironment)
-        self.productionEnvironment = try container.sdkDecodeIfPresent(.productionEnvironment)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("statuses_url", self.statusesUrl)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        url = try container.sdkDecodeRequired(.url)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        task = try container.sdkDecodeRequired(.task)
+        environment = try container.sdkDecodeRequired(.environment)
+        description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        statusesUrl = try container.sdkDecodeRequired(.statusesUrl)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        originalEnvironment = try container.sdkDecodeIfPresent(.originalEnvironment)
+        transientEnvironment = try container.sdkDecodeIfPresent(.transientEnvironment)
+        productionEnvironment = try container.sdkDecodeIfPresent(.productionEnvironment)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("statuses_url", statusesUrl)
+        try sdkValidateUri("repository_url", repositoryUrl)
     }
 }
 
@@ -133,10 +133,10 @@ public struct CheckRunCheckSuite: Codable, Sendable {
     }
 }
 
-extension CheckRunCheckSuite {
-    public init(from decoder: Decoder) throws {
+public extension CheckRunCheckSuite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -251,32 +251,32 @@ public struct CheckSuite: Codable, Sendable, SdkResource {
     }
 }
 
-extension CheckSuite {
-    public init(from decoder: Decoder) throws {
+public extension CheckSuite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.headBranch = try container.sdkDecodeIfPresent(.headBranch)
-        self.headSha = try container.sdkDecodeRequired(.headSha)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.before = try container.sdkDecodeIfPresent(.before)
-        self.after = try container.sdkDecodeIfPresent(.after)
-        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
-        self.app = try container.sdkDecodeIfPresent(.app)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.headCommit = try container.sdkDecodeRequired(.headCommit)
-        self.latestCheckRunsCount = try container.sdkDecodeRequired(.latestCheckRunsCount)
-        self.checkRunsUrl = try container.sdkDecodeRequired(.checkRunsUrl)
-        self.rerequestable = try container.sdkDecodeIfPresent(.rerequestable)
-        self.runsRerequestable = try container.sdkDecodeIfPresent(.runsRerequestable)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        headBranch = try container.sdkDecodeIfPresent(.headBranch)
+        headSha = try container.sdkDecodeRequired(.headSha)
+        status = try container.sdkDecodeIfPresent(.status)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        url = try container.sdkDecodeIfPresent(.url)
+        before = try container.sdkDecodeIfPresent(.before)
+        after = try container.sdkDecodeIfPresent(.after)
+        pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        app = try container.sdkDecodeIfPresent(.app)
+        repository = try container.sdkDecodeRequired(.repository)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        headCommit = try container.sdkDecodeRequired(.headCommit)
+        latestCheckRunsCount = try container.sdkDecodeRequired(.latestCheckRunsCount)
+        checkRunsUrl = try container.sdkDecodeRequired(.checkRunsUrl)
+        rerequestable = try container.sdkDecodeIfPresent(.rerequestable)
+        runsRerequestable = try container.sdkDecodeIfPresent(.runsRerequestable)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -391,30 +391,30 @@ public struct CheckRun: Codable, Sendable, SdkResource {
     }
 }
 
-extension CheckRun {
-    public init(from decoder: Decoder) throws {
+public extension CheckRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.headSha = try container.sdkDecodeRequired(.headSha)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.detailsUrl = try container.sdkDecodeIfPresent(.detailsUrl)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.checkSuite = try container.sdkDecodeIfPresent(.checkSuite)
-        self.app = try container.sdkDecodeIfPresent(.app)
-        self.pullRequests = try container.sdkDecodeRequired(.pullRequests)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        if let value = self.startedAt {
+        id = try container.sdkDecodeRequired(.id)
+        headSha = try container.sdkDecodeRequired(.headSha)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        detailsUrl = try container.sdkDecodeIfPresent(.detailsUrl)
+        status = try container.sdkDecodeRequired(.status)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        output = try container.sdkDecodeRequired(.output)
+        name = try container.sdkDecodeRequired(.name)
+        checkSuite = try container.sdkDecodeIfPresent(.checkSuite)
+        app = try container.sdkDecodeIfPresent(.app)
+        pullRequests = try container.sdkDecodeRequired(.pullRequests)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -461,20 +461,20 @@ public struct SimpleCommit: Codable, Sendable {
         self.timestamp = timestamp
         self.author = author
         self.committer = committer
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension SimpleCommit {
-    public init(from decoder: Decoder) throws {
+public extension SimpleCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.treeId = try container.sdkDecodeRequired(.treeId)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.committer = try container.sdkDecodeIfPresent(.committer)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        id = try container.sdkDecodeRequired(.id)
+        treeId = try container.sdkDecodeRequired(.treeId)
+        message = try container.sdkDecodeRequired(.message)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        author = try container.sdkDecodeIfPresent(.author)
+        committer = try container.sdkDecodeIfPresent(.committer)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
 
@@ -495,16 +495,16 @@ public struct SimpleCommitAuthor: Codable, Sendable {
     public init(name: String, email: String) throws {
         self.name = name
         self.email = email
-            try sdkValidateEmail("email", self.email)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension SimpleCommitAuthor {
-    public init(from decoder: Decoder) throws {
+public extension SimpleCommitAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-            try sdkValidateEmail("email", self.email)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -529,19 +529,19 @@ public struct CheckRunOutput: Codable, Sendable {
         self.text = text
         self.annotationsCount = annotationsCount
         self.annotationsUrl = annotationsUrl
-            try sdkValidateUri("annotations_url", self.annotationsUrl)
+        try sdkValidateUri("annotations_url", self.annotationsUrl)
     }
 }
 
-extension CheckRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension CheckRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.annotationsCount = try container.sdkDecodeRequired(.annotationsCount)
-        self.annotationsUrl = try container.sdkDecodeRequired(.annotationsUrl)
-            try sdkValidateUri("annotations_url", self.annotationsUrl)
+        title = try container.sdkDecodeIfPresent(.title)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        text = try container.sdkDecodeIfPresent(.text)
+        annotationsCount = try container.sdkDecodeRequired(.annotationsCount)
+        annotationsUrl = try container.sdkDecodeRequired(.annotationsUrl)
+        try sdkValidateUri("annotations_url", annotationsUrl)
     }
 }
 
@@ -562,16 +562,16 @@ public struct SimpleCommitCommitter: Codable, Sendable {
     public init(name: String, email: String) throws {
         self.name = name
         self.email = email
-            try sdkValidateEmail("email", self.email)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension SimpleCommitCommitter {
-    public init(from decoder: Decoder) throws {
+public extension SimpleCommitCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-            try sdkValidateEmail("email", self.email)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        try sdkValidateEmail("email", email)
     }
 }
 

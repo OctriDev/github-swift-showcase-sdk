@@ -15,7 +15,7 @@ public final class GitignoreNamespace: Sendable {
 
     /// List all templates available to pass as an option when creating a repository.
     public func listTemplates(requestOptions: RequestOptions? = nil) async throws -> [String] {
-        return try await GitignoreMethods.listTemplates(config: config, requestOptions: requestOptions)
+        try await GitignoreMethods.listTemplates(config: config, requestOptions: requestOptions)
     }
 
     /// Retrieves the content of a gitignore template by name. The `application/vnd.github.raw+json` media type returns
@@ -24,7 +24,7 @@ public final class GitignoreNamespace: Sendable {
     /// Get the content of a gitignore template. This endpoint supports the following custom media types. For more
     /// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw .gitignore contents.
     public func getTemplate(name: String, requestOptions: RequestOptions? = nil) async throws -> GitignoreTemplate {
-        return try await GitignoreMethods.gitignoreGetTemplate(
+        try await GitignoreMethods.gitignoreGetTemplate(
             config: config,
             name: name,
             requestOptions: requestOptions

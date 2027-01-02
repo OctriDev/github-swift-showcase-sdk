@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Creates Copilot seats for users in the specified organization teams. Supply `selected_teams` with at least one
     /// team name; the organization must have a Copilot Business or Copilot Enterprise subscription and a configured
     /// public code suggestions policy. The organization is billed for each seat according to its Copilot plan.
@@ -27,7 +27,7 @@ extension CopilotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - selectedTeams: List of team names within the organization to which to
     ///     grant access to GitHub Copilot.
-    public static func copilotAddCopilotSeatsForTeams(
+    static func copilotAddCopilotSeatsForTeams(
         config: ClientConfig,
         org: String,
         selectedTeams: [String],
@@ -67,7 +67,7 @@ extension CopilotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - selectedTeams: The names of teams from which to revoke access to GitHub
     ///     Copilot.
-    public static func copilotCancelCopilotSeatAssignmentForTeams(
+    static func copilotCancelCopilotSeatAssignmentForTeams(
         config: ClientConfig,
         org: String,
         selectedTeams: [String],
@@ -96,7 +96,7 @@ struct CopilotAddCopilotSeatsForTeamsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedTeams, forKey: SdkCodingKey("selected_teams"))
+        try keyedContainer.encode(selectedTeams, forKey: SdkCodingKey("selected_teams"))
     }
 }
 
@@ -105,6 +105,6 @@ struct CopilotCancelCopilotSeatAssignmentForTeamsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedTeams, forKey: SdkCodingKey("selected_teams"))
+        try keyedContainer.encode(selectedTeams, forKey: SdkCodingKey("selected_teams"))
     }
 }

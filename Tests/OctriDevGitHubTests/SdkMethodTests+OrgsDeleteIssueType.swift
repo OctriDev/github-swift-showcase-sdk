@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testOrgsDeleteIssueType() async throws {
         let client = try mockClient()
         _ = try await client.orgs.deleteIssueType(
-                    org: "org",
-                    issueTypeId: 1
-                )
+            org: "org",
+            issueTypeId: 1
+        )
     }
 
     func testOrgsDeleteIssueType404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsDeleteIssueType", "404")
         await example.expectError(404) {
-        try await client.orgs.deleteIssueType(
-                    org: "org",
-                    issueTypeId: 1
-                )
+            try await client.orgs.deleteIssueType(
+                org: "org",
+                issueTypeId: 1
+            )
         }
     }
 }

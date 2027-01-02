@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Replaces the list of teams that have push access to a protected branch, including access for child teams.
     /// Provide the complete list in `teams`; teams not included in the new list lose push access.
     ///
@@ -25,7 +25,7 @@ extension ReposMethods {
     ///   - branch: The name of the branch. Cannot contain wildcard characters. To use
     ///     wildcard characters in branch names, use [the GraphQL
     ///     API](https://docs.github.com/graphql).
-    public static func reposSetTeamAccessRestrictions(
+    static func reposSetTeamAccessRestrictions(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,10 +42,10 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/branches/",
                 sdkPathParameter("branch", branch),
-                "/protection/restrictions/teams"
+                "/protection/restrictions/teams",
             ].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "reposSetTeamAccessRestrictions",
             options: requestOptions,

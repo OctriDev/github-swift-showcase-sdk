@@ -110,7 +110,7 @@ enum AppsCommands: CommandGroup {
         "apps-get-user-installation": CommandHandler(required: ["--username"], run: runAppsGetUserInstallation),
     ]
 
-    private static func runAppsGetAuthenticated(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runAppsGetAuthenticated(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(AppsMethods.appsGetAuthenticated(config: config))
     }
 
@@ -120,7 +120,7 @@ enum AppsCommands: CommandGroup {
         )
     }
 
-    private static func runAppsGetWebhookConfigForApp(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runAppsGetWebhookConfigForApp(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(AppsMethods.appsGetWebhookConfigForApp(config: config))
     }
 
@@ -297,7 +297,7 @@ enum AppsCommands: CommandGroup {
     }
 
     private static func runAppsRevokeInstallationAccessToken(
-        _ arguments: CLIArguments,
+        _: CLIArguments,
         config: ClientConfig
     ) async throws {
         _ = try await AppsMethods.appsRevokeInstallationAccessToken(config: config)

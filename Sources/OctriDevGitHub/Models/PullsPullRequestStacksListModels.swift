@@ -44,24 +44,24 @@ public struct PullRequestStackMinimal: Codable, Sendable, SdkResource {
         self.open = open
         self.createdAt = createdAt
         self.pullRequests = pullRequests
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension PullRequestStackMinimal {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStackMinimal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.open = try container.sdkDecodeRequired(.open)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.pullRequests = try container.sdkDecodeRequired(.pullRequests)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        number = try container.sdkDecodeRequired(.number)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        base = try container.sdkDecodeRequired(.base)
+        open = try container.sdkDecodeRequired(.open)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        pullRequests = try container.sdkDecodeRequired(.pullRequests)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -77,10 +77,10 @@ public struct PullRequestStackMinimalBase: Codable, Sendable {
     }
 }
 
-extension PullRequestStackMinimalBase {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStackMinimalBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
+        ref = try container.sdkDecodeRequired(.ref)
     }
 }
 
@@ -99,11 +99,11 @@ public struct PullRequestStackMinimalPullRequestsItemHead: Codable, Sendable {
     }
 }
 
-extension PullRequestStackMinimalPullRequestsItemHead {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStackMinimalPullRequestsItemHead {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.sha = try container.sdkDecodeRequired(.sha)
+        ref = try container.sdkDecodeRequired(.ref)
+        sha = try container.sdkDecodeRequired(.sha)
     }
 }
 
@@ -140,15 +140,15 @@ public struct PullRequestStackMinimalPullRequestsItem: Codable, Sendable {
     }
 }
 
-extension PullRequestStackMinimalPullRequestsItem {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestStackMinimalPullRequestsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.draft = try container.sdkDecodeRequired(.draft)
-        self.mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
-        self.head = try container.sdkDecodeRequired(.head)
-        if let value = self.mergedAt {
+        number = try container.sdkDecodeRequired(.number)
+        state = try container.sdkDecodeRequired(.state)
+        draft = try container.sdkDecodeRequired(.draft)
+        mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
+        head = try container.sdkDecodeRequired(.head)
+        if let value = mergedAt {
             try sdkValidateDateTime("merged_at", sdkWireString(value))
         }
     }

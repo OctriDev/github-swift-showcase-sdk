@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesNamespace {
+public extension CodespacesNamespace {
     /// List the machine types available for a given repository based on its configuration. OAuth app tokens and
     /// personal access tokens (classic) need the `codespace` scope to use this endpoint.
-    public func repoMachinesForAuthenticatedUser(
+    func repoMachinesForAuthenticatedUser(
         owner: String,
         repo: String,
         location: String? = nil,
@@ -18,7 +18,7 @@ extension CodespacesNamespace {
         ref: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesRepoMachinesForAuthenticatedUserResponse {
-        return try await CodespacesMethods.codespacesRepoMachinesForAuthenticatedUser(
+        try await CodespacesMethods.codespacesRepoMachinesForAuthenticatedUser(
             config: config,
             owner: owner,
             repo: repo,
@@ -31,11 +31,11 @@ extension CodespacesNamespace {
 
     /// List the machine types a codespace can transition to use. OAuth app tokens and personal access tokens (classic)
     /// need the `codespace` scope to use this endpoint.
-    public func codespaceMachinesForAuthenticatedUser(
+    func codespaceMachinesForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesCodespaceMachinesForAuthenticatedUserResponse {
-        return try await CodespacesMethods.codespacesCodespaceMachinesForAuthenticatedUser(
+        try await CodespacesMethods.codespacesCodespaceMachinesForAuthenticatedUser(
             config: config,
             codespaceName: codespaceName,
             requestOptions: requestOptions

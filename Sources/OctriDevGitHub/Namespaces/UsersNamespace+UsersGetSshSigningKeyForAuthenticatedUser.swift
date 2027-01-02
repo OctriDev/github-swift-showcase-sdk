@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Gets extended details for an SSH signing key. OAuth app tokens and personal access tokens (classic) need the
     /// `read:ssh_signing_key` scope to use this endpoint.
-    public func getSshSigningKeyForAuthenticatedUser(
+    func getSshSigningKeyForAuthenticatedUser(
         sshSigningKeyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SshSigningKey {
-        return try await UsersMethods.usersGetSshSigningKeyForAuthenticatedUser(
+        try await UsersMethods.usersGetSshSigningKeyForAuthenticatedUser(
             config: config,
             sshSigningKeyId: sshSigningKeyId,
             requestOptions: requestOptions
@@ -24,11 +24,11 @@ extension UsersNamespace {
     /// Deletes an SSH signing key from the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `admin:ssh_signing_key` scope to use this endpoint.
     @discardableResult
-    public func deleteSshSigningKeyForAuthenticatedUser(
+    func deleteSshSigningKeyForAuthenticatedUser(
         sshSigningKeyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteSshSigningKeyForAuthenticatedUser(
+        try await UsersMethods.usersDeleteSshSigningKeyForAuthenticatedUser(
             config: config,
             sshSigningKeyId: sshSigningKeyId,
             requestOptions: requestOptions
@@ -47,7 +47,7 @@ extension UsersNamespace {
     /// with GitHub. For more information, see Authentication. The Emails API enables you to list all of your email
     /// addresses, and toggle a primary email to be visible publicly. For more information, see [Emails
     /// API](https://docs.github.com/rest/users/emails).
-    public func getById(accountId: Int, requestOptions: RequestOptions? = nil) async throws -> UsersGetByIdResponse {
-        return try await UsersMethods.usersGetById(config: config, accountId: accountId, requestOptions: requestOptions)
+    func getById(accountId: Int, requestOptions: RequestOptions? = nil) async throws -> UsersGetByIdResponse {
+        try await UsersMethods.usersGetById(config: config, accountId: accountId, requestOptions: requestOptions)
     }
 }

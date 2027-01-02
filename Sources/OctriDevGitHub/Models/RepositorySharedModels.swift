@@ -27,14 +27,14 @@ public struct RepositoryWebhooksTemplateRepositoryPermissions: Codable, Sendable
     }
 }
 
-extension RepositoryWebhooksTemplateRepositoryPermissions {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryWebhooksTemplateRepositoryPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeIfPresent(.admin)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
-        self.push = try container.sdkDecodeIfPresent(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.pull = try container.sdkDecodeIfPresent(.pull)
+        admin = try container.sdkDecodeIfPresent(.admin)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
+        push = try container.sdkDecodeIfPresent(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        pull = try container.sdkDecodeIfPresent(.pull)
     }
 }
 
@@ -264,7 +264,7 @@ public struct RepositoryWebhooks: Codable, Sendable {
         license: NullableLicenseSimple?,
         forks: Int,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -338,7 +338,7 @@ public struct RepositoryWebhooks: Codable, Sendable {
         self.license = license
         self.forks = forks
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.htmlUrl = htmlUrl
         self.description = description
         self.fork = fork

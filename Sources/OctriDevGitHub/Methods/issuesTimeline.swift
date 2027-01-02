@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page`
     /// and `per_page` to paginate the results.
     ///
@@ -25,7 +25,7 @@ extension IssuesMethods {
     ///     "Using pagination in the REST API."
     ///   - exclude: A comma-separated list of timeline event names to exclude from
     ///     the response.
-    public static func issuesListEventsForTimeline(
+    static func issuesListEventsForTimeline(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/timeline"
+                "/timeline",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListEventsForTimeline",
             options: requestOptions,
-            errors: ["400": BasicError.self, "404": BasicError.self, "410": BasicError.self])
+            errors: ["400": BasicError.self, "404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -76,7 +77,7 @@ extension IssuesMethods {
     ///     "Using pagination in the REST API."
     ///   - exclude: A comma-separated list of timeline event names to exclude from
     ///     the response.
-    public static func issuesListEventsForTimelinePaginated(
+    static func issuesListEventsForTimelinePaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -100,13 +101,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListEventsForTimelinePage: Sendable {
+    struct IssuesListEventsForTimelinePage: Sendable {
         public let data: [TimelineIssueEvents]
         public let items: [TimelineIssueEvents]
         public let hasMore: Bool
     }
 
-    public static func issuesListEventsForTimelinePages(
+    static func issuesListEventsForTimelinePages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -116,7 +117,7 @@ extension IssuesMethods {
         exclude: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListEventsForTimelinePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListEventsForTimeline(
@@ -129,7 +130,9 @@ extension IssuesMethods {
                     exclude: exclude,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     IssuesListEventsForTimelinePage(data: pageItems, items: pageItems, hasMore: true)
                 )

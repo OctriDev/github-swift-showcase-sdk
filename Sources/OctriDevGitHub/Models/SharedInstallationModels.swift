@@ -9,7 +9,6 @@ public indirect enum InstallationAccount: Sendable {
 }
 
 extension InstallationAccount: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,15 +36,19 @@ extension InstallationAccount: Codable {
 
 extension InstallationAccount {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SimpleUser.self, as: Self.simpleUser)
-        closest.offer(Enterprise.self, as: Self.enterprise)
+        closest.offer(SimpleUser.self, as: simpleUser)
+        closest.offer(Enterprise.self, as: enterprise)
     }
 }
 
 extension InstallationAccount {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SimpleUser.self) { return .simpleUser(value) }
-        if let value = try? container.decode(Enterprise.self) { return .enterprise(value) }
+        if let value = try? container.decode(SimpleUser.self) {
+            return .simpleUser(value)
+        }
+        if let value = try? container.decode(Enterprise.self) {
+            return .enterprise(value)
+        }
         return nil
     }
 }
@@ -161,47 +164,47 @@ public struct Installation: Codable, Sendable, SdkResource {
         self.hasMultipleSingleFiles = hasMultipleSingleFiles
         self.singleFilePaths = singleFilePaths
         self.contactEmail = contactEmail
-            try sdkValidateUri("access_tokens_url", self.accessTokensUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("access_tokens_url", self.accessTokensUrl)
+        try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.suspendedAt {
             try sdkValidateDateTime("suspended_at", sdkWireString(value))
         }
     }
 }
 
-extension Installation {
-    public init(from decoder: Decoder) throws {
+public extension Installation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.account = try container.sdkDecodeIfPresent(.account)
-        self.repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
-        self.accessTokensUrl = try container.sdkDecodeRequired(.accessTokensUrl)
-        self.repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.appId = try container.sdkDecodeRequired(.appId)
-        self.targetId = try container.sdkDecodeRequired(.targetId)
-        self.targetType = try container.sdkDecodeRequired(.targetType)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.singleFileName = try container.sdkDecodeIfPresent(.singleFileName)
-        self.appSlug = try container.sdkDecodeRequired(.appSlug)
-        self.suspendedBy = try container.sdkDecodeIfPresent(.suspendedBy)
-        self.suspendedAt = try container.sdkDecodeIfPresent(.suspendedAt)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.hasMultipleSingleFiles = try container.sdkDecodeIfPresent(.hasMultipleSingleFiles)
-        self.singleFilePaths = try container.sdkDecodeIfPresent(.singleFilePaths)
-        self.contactEmail = try container.sdkDecodeIfPresent(.contactEmail)
-            try sdkValidateUri("access_tokens_url", self.accessTokensUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.suspendedAt {
+        id = try container.sdkDecodeRequired(.id)
+        account = try container.sdkDecodeIfPresent(.account)
+        repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
+        accessTokensUrl = try container.sdkDecodeRequired(.accessTokensUrl)
+        repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        appId = try container.sdkDecodeRequired(.appId)
+        targetId = try container.sdkDecodeRequired(.targetId)
+        targetType = try container.sdkDecodeRequired(.targetType)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        events = try container.sdkDecodeRequired(.events)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        singleFileName = try container.sdkDecodeIfPresent(.singleFileName)
+        appSlug = try container.sdkDecodeRequired(.appSlug)
+        suspendedBy = try container.sdkDecodeIfPresent(.suspendedBy)
+        suspendedAt = try container.sdkDecodeIfPresent(.suspendedAt)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        hasMultipleSingleFiles = try container.sdkDecodeIfPresent(.hasMultipleSingleFiles)
+        singleFilePaths = try container.sdkDecodeIfPresent(.singleFilePaths)
+        contactEmail = try container.sdkDecodeIfPresent(.contactEmail)
+        try sdkValidateUri("access_tokens_url", accessTokensUrl)
+        try sdkValidateUri("repositories_url", repositoriesUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = suspendedAt {
             try sdkValidateDateTime("suspended_at", sdkWireString(value))
         }
     }

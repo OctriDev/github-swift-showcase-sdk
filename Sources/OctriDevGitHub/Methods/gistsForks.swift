@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListForks(
+    static func gistsListForks(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
@@ -34,7 +34,8 @@ extension GistsMethods {
             decoder: .json,
             operationId: "gistsListForks",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -46,7 +47,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListForksPaginated(
+    static func gistsListForksPaginated(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension GistsMethods {
         ) { $0.items }
     }
 
-    public struct GistsListForksPage: Sendable {
+    struct GistsListForksPage: Sendable {
         public let data: [GistSimple]
         public let items: [GistSimple]
         public let hasMore: Bool
     }
 
-    public static func gistsListForksPages(
+    static func gistsListForksPages(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GistsListForksPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await gistsListForks(
@@ -87,7 +88,9 @@ extension GistsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(GistsListForksPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

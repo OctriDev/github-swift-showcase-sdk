@@ -57,17 +57,17 @@ public struct WebhookCustomPropertyValuesUpdated: Codable, Sendable {
     }
 }
 
-extension WebhookCustomPropertyValuesUpdated {
-    public init(from decoder: Decoder) throws {
+public extension WebhookCustomPropertyValuesUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.newPropertyValues = try container.sdkDecodeRequired(.newPropertyValues)
-        self.oldPropertyValues = try container.sdkDecodeRequired(.oldPropertyValues)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        repository = try container.sdkDecodeRequired(.repository)
+        organization = try container.sdkDecodeRequired(.organization)
+        newPropertyValues = try container.sdkDecodeRequired(.newPropertyValues)
+        oldPropertyValues = try container.sdkDecodeRequired(.oldPropertyValues)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 

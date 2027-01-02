@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
     /// parent issue, and `page` and `per_page` to paginate the results.
     ///
@@ -18,7 +18,7 @@ extension IssuesNamespace {
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
     /// representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listSubIssues(
+    func listSubIssues(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -26,7 +26,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Issue] {
-        return try await IssuesMethods.issuesListSubIssues(
+        try await IssuesMethods.issuesListSubIssues(
             config: config,
             owner: owner,
             repo: repo,
@@ -47,7 +47,7 @@ extension IssuesNamespace {
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
     /// representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listSubIssuesPaginated(
+    func listSubIssuesPaginated(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -55,7 +55,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Issue, Swift.Error> {
-        return IssuesMethods.issuesListSubIssuesPaginated(
+        IssuesMethods.issuesListSubIssuesPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -79,7 +79,7 @@ extension IssuesNamespace {
     /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
     /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
     /// will include `body`, `body_text`, and `body_html`.
-    public func addSubIssue(
+    func addSubIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -87,7 +87,7 @@ extension IssuesNamespace {
         replaceParent: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesAddSubIssue(
+        try await IssuesMethods.issuesAddSubIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -99,7 +99,7 @@ extension IssuesNamespace {
     }
 
     /// You can use the REST API to reprioritize a sub-issue to a different position in the parent list.
-    public func reprioritizeSubIssue(
+    func reprioritizeSubIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -108,7 +108,7 @@ extension IssuesNamespace {
         beforeId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesReprioritizeSubIssue(
+        try await IssuesMethods.issuesReprioritizeSubIssue(
             config: config,
             owner: owner,
             repo: repo,

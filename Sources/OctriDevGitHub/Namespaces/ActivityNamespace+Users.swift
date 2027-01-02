@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityNamespace {
+public extension ActivityNamespace {
     /// If you are authenticated as the given user, you will see your private events. Otherwise, you'll only see public
     /// events. _Optional_: use the fine-grained token with following permission set to view private events: "Events"
     /// user permissions (read). > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time
     /// of day, event latency can be anywhere from 30s to 6h.
-    public func listEventsForAuthenticatedUser(
+    func listEventsForAuthenticatedUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        return try await ActivityMethods.activityListEventsForAuthenticatedUser(
+        try await ActivityMethods.activityListEventsForAuthenticatedUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -31,13 +31,13 @@ extension ActivityNamespace {
     /// events. _Optional_: use the fine-grained token with following permission set to view private events: "Events"
     /// user permissions (read). > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time
     /// of day, event latency can be anywhere from 30s to 6h.
-    public func listEventsForAuthenticatedUserPaginated(
+    func listEventsForAuthenticatedUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Event, Swift.Error> {
-        return ActivityMethods.activityListEventsForAuthenticatedUserPaginated(
+        ActivityMethods.activityListEventsForAuthenticatedUserPaginated(
             config: config,
             username: username,
             perPage: perPage,
@@ -49,14 +49,14 @@ extension ActivityNamespace {
     /// This is the user's organization dashboard. You must be authenticated as the user to view this. > [!NOTE] > This
     /// API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from
     /// 30s to 6h.
-    public func listOrgEventsForAuthenticatedUser(
+    func listOrgEventsForAuthenticatedUser(
         username: String,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        return try await ActivityMethods.activityListOrgEventsForAuthenticatedUser(
+        try await ActivityMethods.activityListOrgEventsForAuthenticatedUser(
             config: config,
             username: username,
             org: org,
@@ -69,14 +69,14 @@ extension ActivityNamespace {
     /// This is the user's organization dashboard. You must be authenticated as the user to view this. > [!NOTE] > This
     /// API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from
     /// 30s to 6h.
-    public func listOrgEventsForAuthenticatedUserPaginated(
+    func listOrgEventsForAuthenticatedUserPaginated(
         username: String,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Event, Swift.Error> {
-        return ActivityMethods.activityListOrgEventsForAuthenticatedUserPaginated(
+        ActivityMethods.activityListOrgEventsForAuthenticatedUserPaginated(
             config: config,
             username: username,
             org: org,
@@ -88,13 +88,13 @@ extension ActivityNamespace {
 
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
-    public func listPublicEventsForUser(
+    func listPublicEventsForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        return try await ActivityMethods.activityListPublicEventsForUser(
+        try await ActivityMethods.activityListPublicEventsForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -105,13 +105,13 @@ extension ActivityNamespace {
 
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
-    public func listPublicEventsForUserPaginated(
+    func listPublicEventsForUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Event, Swift.Error> {
-        return ActivityMethods.activityListPublicEventsForUserPaginated(
+        ActivityMethods.activityListPublicEventsForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,
@@ -124,13 +124,13 @@ extension ActivityNamespace {
     /// the given user, you will see private events. Otherwise, you'll only see public events. > [!NOTE] > This API is
     /// not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to
     /// 6h.
-    public func listReceivedEventsForUser(
+    func listReceivedEventsForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        return try await ActivityMethods.activityListReceivedEventsForUser(
+        try await ActivityMethods.activityListReceivedEventsForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -143,13 +143,13 @@ extension ActivityNamespace {
     /// the given user, you will see private events. Otherwise, you'll only see public events. > [!NOTE] > This API is
     /// not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to
     /// 6h.
-    public func listReceivedEventsForUserPaginated(
+    func listReceivedEventsForUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Event, Swift.Error> {
-        return ActivityMethods.activityListReceivedEventsForUserPaginated(
+        ActivityMethods.activityListReceivedEventsForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,
@@ -159,16 +159,16 @@ extension ActivityNamespace {
     }
 }
 
-extension ActivityNamespace {
+public extension ActivityNamespace {
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
-    public func listReceivedPublicEventsForUser(
+    func listReceivedPublicEventsForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        return try await ActivityMethods.activityListReceivedPublicEventsForUser(
+        try await ActivityMethods.activityListReceivedPublicEventsForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -179,13 +179,13 @@ extension ActivityNamespace {
 
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
-    public func listReceivedPublicEventsForUserPaginated(
+    func listReceivedPublicEventsForUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Event, Swift.Error> {
-        return ActivityMethods.activityListReceivedPublicEventsForUserPaginated(
+        ActivityMethods.activityListReceivedPublicEventsForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,
@@ -199,7 +199,7 @@ extension ActivityNamespace {
     /// returns starred repositories visible to the token even if the token has no OAuth scopes. This endpoint supports
     /// the following custom media types. For more information, see "Media types." -
     /// **`application/vnd.github.star+json`**: Includes a timestamp of when the star was created.
-    public func listReposStarredByUser(
+    func listReposStarredByUser(
         username: String,
         sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
@@ -207,7 +207,7 @@ extension ActivityNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityListReposStarredByUserResponse {
-        return try await ActivityMethods.activityListReposStarredByUser(
+        try await ActivityMethods.activityListReposStarredByUser(
             config: config,
             username: username,
             sort: sort,
@@ -221,13 +221,13 @@ extension ActivityNamespace {
     /// Lists repositories that a specified GitHub user is watching. Use `page` and `per_page` to paginate the results.
     ///
     /// Lists repositories a user is watching.
-    public func listReposWatchedByUser(
+    func listReposWatchedByUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await ActivityMethods.activityListReposWatchedByUser(
+        try await ActivityMethods.activityListReposWatchedByUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -239,13 +239,13 @@ extension ActivityNamespace {
     /// Lists repositories that a specified GitHub user is watching. Use `page` and `per_page` to paginate the results.
     ///
     /// Lists repositories a user is watching.
-    public func listReposWatchedByUserPaginated(
+    func listReposWatchedByUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return ActivityMethods.activityListReposWatchedByUserPaginated(
+        ActivityMethods.activityListReposWatchedByUserPaginated(
             config: config,
             username: username,
             perPage: perPage,

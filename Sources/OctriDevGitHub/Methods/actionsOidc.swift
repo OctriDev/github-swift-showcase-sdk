@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint.
     ///
@@ -16,7 +16,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetCustomOidcSubClaimForRepo(
+    static func actionsGetCustomOidcSubClaimForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -29,7 +29,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/oidc/customization/sub"
+                "/actions/oidc/customization/sub",
             ].joined(),
             config: config,
             decoder: .json,

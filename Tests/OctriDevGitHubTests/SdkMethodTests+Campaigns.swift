@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("campaignsCreateCampaign")
         let actual = try await client.campaigns.createCampaign(
-                    options: CampaignsMethods.CampaignsCreateCampaignOptions(
-                        org: "org",
-                        name: "Critical CodeQL alerts",
-                        description: example.argument("description"),
-                        endsAt: example.argument("endsAt"),
-                        managers: ["octocat"],
-                        teamManagers: example.argument("teamManagers"),
-                        contactLink: example.argument("teamManagers"),
-                        codeScanningAlerts: example.argument("codeScanningAlerts"),
-                        generateIssues: example.argument("teamManagers")
-                    )
-                )
+            options: CampaignsMethods.CampaignsCreateCampaignOptions(
+                org: "org",
+                name: "Critical CodeQL alerts",
+                description: example.argument("description"),
+                endsAt: example.argument("endsAt"),
+                managers: ["octocat"],
+                teamManagers: example.argument("teamManagers"),
+                contactLink: example.argument("teamManagers"),
+                codeScanningAlerts: example.argument("codeScanningAlerts"),
+                generateIssues: example.argument("teamManagers")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,38 +29,38 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("campaignsCreateCampaign", "400")
         await example.expectError(400) {
-        try await client.campaigns.createCampaign(
-                    options: CampaignsMethods.CampaignsCreateCampaignOptions(
-                        org: "org",
-                        name: "Critical CodeQL alerts",
-                        description: example.argument("description"),
-                        endsAt: example.argument("endsAt"),
-                        managers: ["octocat"],
-                        teamManagers: example.argument("teamManagers"),
-                        contactLink: example.argument("teamManagers"),
-                        codeScanningAlerts: example.argument("codeScanningAlerts"),
-                        generateIssues: example.argument("teamManagers")
-                    )
+            try await client.campaigns.createCampaign(
+                options: CampaignsMethods.CampaignsCreateCampaignOptions(
+                    org: "org",
+                    name: "Critical CodeQL alerts",
+                    description: example.argument("description"),
+                    endsAt: example.argument("endsAt"),
+                    managers: ["octocat"],
+                    teamManagers: example.argument("teamManagers"),
+                    contactLink: example.argument("teamManagers"),
+                    codeScanningAlerts: example.argument("codeScanningAlerts"),
+                    generateIssues: example.argument("teamManagers")
                 )
+            )
         }
     }
 
     func testCampaignsDeleteCampaign() async throws {
         let client = try mockClient()
         _ = try await client.campaigns.deleteCampaign(
-                    org: "org",
-                    campaignNumber: 1
-                )
+            org: "org",
+            campaignNumber: 1
+        )
     }
 
     func testCampaignsDeleteCampaign404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("campaignsDeleteCampaign", "404")
         await example.expectError(404) {
-        try await client.campaigns.deleteCampaign(
-                    org: "org",
-                    campaignNumber: 1
-                )
+            try await client.campaigns.deleteCampaign(
+                org: "org",
+                campaignNumber: 1
+            )
         }
     }
 
@@ -68,9 +68,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("campaignsGetCampaignSummary")
         let actual = try await client.campaigns.getCampaignSummary(
-                    org: "org",
-                    campaignNumber: 1
-                )
+            org: "org",
+            campaignNumber: 1
+        )
         try example.expect(actual)
     }
 
@@ -78,10 +78,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("campaignsGetCampaignSummary", "404")
         await example.expectError(404) {
-        try await client.campaigns.getCampaignSummary(
-                    org: "org",
-                    campaignNumber: 1
-                )
+            try await client.campaigns.getCampaignSummary(
+                org: "org",
+                campaignNumber: 1
+            )
         }
     }
 
@@ -89,13 +89,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("campaignsListOrgCampaigns")
         let actual = try await client.campaigns.listOrgCampaigns(
-                    org: "org",
-                    page: 1,
-                    perPage: 30,
-                    direction: example.argument("direction"),
-                    state: example.argument("state"),
-                    sort: example.argument("sort")
-                )
+            org: "org",
+            page: 1,
+            perPage: 30,
+            direction: example.argument("direction"),
+            state: example.argument("state"),
+            sort: example.argument("sort")
+        )
         try example.expect(actual)
     }
 
@@ -103,14 +103,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("campaignsListOrgCampaigns", "404")
         await example.expectError(404) {
-        try await client.campaigns.listOrgCampaigns(
-                    org: "org",
-                    page: 1,
-                    perPage: 30,
-                    direction: example.argument("direction"),
-                    state: example.argument("state"),
-                    sort: example.argument("sort")
-                )
+            try await client.campaigns.listOrgCampaigns(
+                org: "org",
+                page: 1,
+                perPage: 30,
+                direction: example.argument("direction"),
+                state: example.argument("state"),
+                sort: example.argument("sort")
+            )
         }
     }
 
@@ -118,18 +118,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("campaignsUpdateCampaign")
         let actual = try await client.campaigns.updateCampaign(
-                    options: CampaignsMethods.CampaignsUpdateCampaignOptions(
-                        org: "org",
-                        campaignNumber: 1,
-                        name: "Critical CodeQL alerts",
-                        description: example.argument("description"),
-                        managers: example.argument("description"),
-                        teamManagers: example.argument("description"),
-                        endsAt: example.argument("description"),
-                        contactLink: example.argument("description"),
-                        state: example.argument("description")
-                    )
-                )
+            options: CampaignsMethods.CampaignsUpdateCampaignOptions(
+                org: "org",
+                campaignNumber: 1,
+                name: "Critical CodeQL alerts",
+                description: example.argument("description"),
+                managers: example.argument("description"),
+                teamManagers: example.argument("description"),
+                endsAt: example.argument("description"),
+                contactLink: example.argument("description"),
+                state: example.argument("description")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -137,19 +137,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("campaignsUpdateCampaign", "400")
         await example.expectError(400) {
-        try await client.campaigns.updateCampaign(
-                    options: CampaignsMethods.CampaignsUpdateCampaignOptions(
-                        org: "org",
-                        campaignNumber: 1,
-                        name: "Critical CodeQL alerts",
-                        description: example.argument("description"),
-                        managers: example.argument("description"),
-                        teamManagers: example.argument("description"),
-                        endsAt: example.argument("description"),
-                        contactLink: example.argument("description"),
-                        state: example.argument("description")
-                    )
+            try await client.campaigns.updateCampaign(
+                options: CampaignsMethods.CampaignsUpdateCampaignOptions(
+                    org: "org",
+                    campaignNumber: 1,
+                    name: "Critical CodeQL alerts",
+                    description: example.argument("description"),
+                    managers: example.argument("description"),
+                    teamManagers: example.argument("description"),
+                    endsAt: example.argument("description"),
+                    contactLink: example.argument("description"),
+                    state: example.argument("description")
                 )
+            )
         }
     }
 }

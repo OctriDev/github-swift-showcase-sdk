@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeQualityGetFinding")
         let actual = try await client.codeQuality.getFinding(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    findingNumber: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            findingNumber: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeQualityGetFinding", "403")
         await example.expectError(403) {
-        try await client.codeQuality.getFinding(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    findingNumber: 1
-                )
+            try await client.codeQuality.getFinding(
+                owner: "octocat",
+                repo: "Hello-World",
+                findingNumber: 1
+            )
         }
     }
 
@@ -33,9 +33,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeQualityGetSetup")
         let actual = try await client.codeQuality.getSetup(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeQualityGetSetup", "403")
         await example.expectError(403) {
-        try await client.codeQuality.getSetup(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.codeQuality.getSetup(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
@@ -54,14 +54,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeQualityListFindingsForRepo")
         let actual = try await client.codeQuality.listFindingsForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    direction: example.argument("direction"),
-                    before: "before",
-                    after: "after",
-                    state: example.argument("state")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            direction: example.argument("direction"),
+            before: "before",
+            after: "after",
+            state: example.argument("state")
+        )
         try example.expect(actual)
     }
 
@@ -69,15 +69,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeQualityListFindingsForRepo", "403")
         await example.expectError(403) {
-        try await client.codeQuality.listFindingsForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    direction: example.argument("direction"),
-                    before: "before",
-                    after: "after",
-                    state: example.argument("state")
-                )
+            try await client.codeQuality.listFindingsForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                perPage: 30,
+                direction: example.argument("direction"),
+                before: "before",
+                after: "after",
+                state: example.argument("state")
+            )
         }
     }
 
@@ -85,14 +85,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeQualityUpdateSetup")
         let actual = try await client.codeQuality.updateSetup(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    state: example.argument("state"),
-                    runnerType: example.argument("runnerType"),
-                    runnerLabel: example.argument("runnerType"),
-                    languages: example.argument("languages"),
-                    aiFindingsOption: example.argument("runnerType")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            state: example.argument("state"),
+            runnerType: example.argument("runnerType"),
+            runnerLabel: example.argument("runnerType"),
+            languages: example.argument("languages"),
+            aiFindingsOption: example.argument("runnerType")
+        )
         try example.expect(actual)
     }
 
@@ -100,15 +100,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeQualityUpdateSetup", "403")
         await example.expectError(403) {
-        try await client.codeQuality.updateSetup(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    state: example.argument("state"),
-                    runnerType: example.argument("runnerType"),
-                    runnerLabel: example.argument("runnerType"),
-                    languages: example.argument("languages"),
-                    aiFindingsOption: example.argument("runnerType")
-                )
+            try await client.codeQuality.updateSetup(
+                owner: "octocat",
+                repo: "Hello-World",
+                state: example.argument("state"),
+                runnerType: example.argument("runnerType"),
+                runnerLabel: example.argument("runnerType"),
+                languages: example.argument("languages"),
+                aiFindingsOption: example.argument("runnerType")
+            )
         }
     }
 }

@@ -10,15 +10,15 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningCreateVariantAnalysis")
         await example.expectRefusal {
-        try await client.codeScanning.createVariantAnalysis(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    language: example.argument("language"),
-                    queryPack: "aGVsbG8=",
-                    repositories: ["octocat/Hello-World", "octocat/example"],
-                    repositoryLists: example.argument("repositoryLists"),
-                    repositoryOwners: example.argument("repositoryLists")
-                )
+            try await client.codeScanning.createVariantAnalysis(
+                owner: "octocat",
+                repo: "Hello-World",
+                language: example.argument("language"),
+                queryPack: "aGVsbG8=",
+                repositories: ["octocat/Hello-World", "octocat/example"],
+                repositoryLists: example.argument("repositoryLists"),
+                repositoryOwners: example.argument("repositoryLists")
+            )
         }
     }
 
@@ -26,15 +26,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codeScanningCreateVariantAnalysis", "404")
         await example.expectError(404) {
-        try await client.codeScanning.createVariantAnalysis(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    language: example.argument("language"),
-                    queryPack: "aGVsbG8=",
-                    repositories: ["octocat/Hello-World", "octocat/example"],
-                    repositoryLists: example.argument("repositoryLists"),
-                    repositoryOwners: example.argument("repositoryLists")
-                )
+            try await client.codeScanning.createVariantAnalysis(
+                owner: "octocat",
+                repo: "Hello-World",
+                language: example.argument("language"),
+                queryPack: "aGVsbG8=",
+                repositories: ["octocat/Hello-World", "octocat/example"],
+                repositoryLists: example.argument("repositoryLists"),
+                repositoryOwners: example.argument("repositoryLists")
+            )
         }
     }
 }

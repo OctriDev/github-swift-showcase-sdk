@@ -9,7 +9,7 @@ import Foundation
 
 public enum GistsMethods {}
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
     ///
     /// - Parameters:
@@ -20,14 +20,14 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsList(
+    static func gistsList(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [BaseGist] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -49,7 +49,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListPaginated(
+    static func gistsListPaginated(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
@@ -61,20 +61,20 @@ extension GistsMethods {
         ) { $0.items }
     }
 
-    public struct GistsListPage: Sendable {
+    struct GistsListPage: Sendable {
         public let data: [BaseGist]
         public let items: [BaseGist]
         public let hasMore: Bool
     }
 
-    public static func gistsListPages(
+    static func gistsListPages(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GistsListPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await gistsList(
@@ -84,7 +84,9 @@ extension GistsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(GistsListPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` scope to use this endpoint.
     ///
@@ -17,7 +17,7 @@ extension CodespacesMethods {
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
     ///   - repositoryId: ID of the Repository to filter on
-    public static func codespacesListForAuthenticatedUser(
+    static func codespacesListForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -36,7 +36,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -49,7 +50,7 @@ extension CodespacesMethods {
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
     ///   - repositoryId: ID of the Repository to filter on
-    public static func codespacesListForAuthenticatedUserPaginated(
+    static func codespacesListForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -67,20 +68,20 @@ extension CodespacesMethods {
         ) { $0.items }
     }
 
-    public struct CodespacesListForAuthenticatedUserPage: Sendable {
+    struct CodespacesListForAuthenticatedUserPage: Sendable {
         public let data: CodespacesListForAuthenticatedUserResponse
         public let items: [Codespace]
         public let hasMore: Bool
     }
 
-    public static func codespacesListForAuthenticatedUserPages(
+    static func codespacesListForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         repositoryId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesListForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await codespacesListForAuthenticatedUser(
@@ -91,12 +92,16 @@ extension CodespacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.codespaces
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     CodespacesListForAuthenticatedUserPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

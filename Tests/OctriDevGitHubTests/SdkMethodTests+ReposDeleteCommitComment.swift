@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testReposDeleteCommitComment() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1
+        )
     }
 
     func testReposDeleteCommitComment404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposDeleteCommitComment", "404")
         await example.expectError(404) {
-        try await client.repos.deleteCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1
-                )
+            try await client.repos.deleteCommitComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1
+            )
         }
     }
 }

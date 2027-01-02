@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotNamespace {
+public extension DependabotNamespace {
     /// Lists Dependabot alerts for repositories that are owned by the specified enterprise. The authenticated user must
     /// be a member of the enterprise to use this endpoint. Alerts are only returned for organizations in the enterprise
     /// for which you are an organization owner or a security manager. For more information about security managers, see
     /// "Managing security managers in your organization." OAuth app tokens and personal access tokens (classic) need
     /// the `repo` or `security_events` scope to use this endpoint.
-    public func listAlertsForEnterprise(
+    func listAlertsForEnterprise(
         options: DependabotMethods.DependabotListAlertsForEnterpriseOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DependabotAlertWithRepository] {
-        return try await DependabotMethods.dependabotListAlertsForEnterprise(
+        try await DependabotMethods.dependabotListAlertsForEnterprise(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -28,11 +28,11 @@ extension DependabotNamespace {
     /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
     /// `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token
     /// can use the `public_repo` scope instead.
-    public func listAlertsForOrg(
+    func listAlertsForOrg(
         options: DependabotMethods.DependabotListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DependabotAlertWithRepository] {
-        return try await DependabotMethods.dependabotListAlertsForOrg(
+        try await DependabotMethods.dependabotListAlertsForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -41,11 +41,11 @@ extension DependabotNamespace {
 
     /// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint. If
     /// this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
-    public func listAlertsForRepo(
+    func listAlertsForRepo(
         options: DependabotMethods.DependabotListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DependabotAlert] {
-        return try await DependabotMethods.dependabotListAlertsForRepo(
+        try await DependabotMethods.dependabotListAlertsForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -58,13 +58,13 @@ extension DependabotNamespace {
     ///
     /// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint. If
     /// this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
-    public func getAlert(
+    func getAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotAlert {
-        return try await DependabotMethods.dependabotGetAlert(
+        try await DependabotMethods.dependabotGetAlert(
             config: config,
             owner: owner,
             repo: repo,
@@ -83,11 +83,11 @@ extension DependabotNamespace {
     /// information, see "Granting access to security alerts." OAuth app tokens and personal access tokens (classic)
     /// need the `security_events` scope to use this endpoint. If this endpoint is only used with public repositories,
     /// the token can use the `public_repo` scope instead.
-    public func updateAlert(
+    func updateAlert(
         options: DependabotMethods.DependabotUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotAlert {
-        return try await DependabotMethods.dependabotUpdateAlert(
+        try await DependabotMethods.dependabotUpdateAlert(
             config: config,
             options: options,
             requestOptions: requestOptions

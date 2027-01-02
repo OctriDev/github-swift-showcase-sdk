@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access
     /// for an installation. The authenticated user has explicit permission to access repositories they own,
     /// repositories where they are a collaborator, and repositories that they can access through an organization
@@ -19,7 +19,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListInstallationReposForAuthenticatedUser(
+    static func appsListInstallationReposForAuthenticatedUser(
         config: ClientConfig,
         installationId: Int,
         perPage: Int? = nil,
@@ -37,7 +37,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListInstallationReposForAuthenticatedUser",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -52,7 +53,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListInstallationReposForAuthenticatedUserPaginated(
+    static func appsListInstallationReposForAuthenticatedUserPaginated(
         config: ClientConfig,
         installationId: Int,
         perPage: Int? = nil,
@@ -70,20 +71,20 @@ extension AppsMethods {
         ) { $0.items }
     }
 
-    public struct AppsListInstallationReposForAuthenticatedUserPage: Sendable {
+    struct AppsListInstallationReposForAuthenticatedUserPage: Sendable {
         public let data: AppsListInstallationReposForAuthenticatedUserResponse
         public let items: [AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem]
         public let hasMore: Bool
     }
 
-    public static func appsListInstallationReposForAuthenticatedUserPages(
+    static func appsListInstallationReposForAuthenticatedUserPages(
         config: ClientConfig,
         installationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AppsListInstallationReposForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await appsListInstallationReposForAuthenticatedUser(
@@ -94,7 +95,9 @@ extension AppsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositories
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     AppsListInstallationReposForAuthenticatedUserPage(
@@ -103,7 +106,9 @@ extension AppsMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testOrgsRemovePublicMembershipForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.orgs.removePublicMembershipForAuthenticatedUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            org: "org",
+            username: "Example Name"
+        )
     }
 }

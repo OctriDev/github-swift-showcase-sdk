@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
-    public struct PullsListReviewCommentsOptions: Codable, Sendable {
+public extension PullsMethods {
+    struct PullsListReviewCommentsOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var pullNumber: Int
@@ -65,7 +65,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListReviewComments(
+    static func pullsListReviewComments(
         config: ClientConfig,
         options: PullsListReviewCommentsOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", options.repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", options.pullNumber),
-                "/comments"
+                "/comments",
             ].joined(),
             config: config,
             query: [
@@ -92,7 +92,8 @@ extension PullsMethods {
                 SdkQueryParameter("since", value: options.since),
                 SdkQueryParameter("per_page", value: options.perPage),
                 SdkQueryParameter("page", value: options.page),
-            ], decoder: .json, operationId: "pullsListReviewComments", options: requestOptions)
+            ], decoder: .json, operationId: "pullsListReviewComments", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -122,7 +123,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListReviewCommentsPaginated(
+    static func pullsListReviewCommentsPaginated(
         config: ClientConfig,
         options: PullsListReviewCommentsOptions,
         requestOptions: RequestOptions? = nil
@@ -132,13 +133,13 @@ extension PullsMethods {
         ) { $0.items }
     }
 
-    public struct PullsListReviewCommentsPage: Sendable {
+    struct PullsListReviewCommentsPage: Sendable {
         public let data: [PullRequestReviewComment]
         public let items: [PullRequestReviewComment]
         public let hasMore: Bool
     }
 
-    public static func pullsListReviewCommentsPages(
+    static func pullsListReviewCommentsPages(
         config: ClientConfig,
         options: PullsListReviewCommentsOptions,
         requestOptions: RequestOptions? = nil
@@ -154,7 +155,9 @@ extension PullsMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(PullsListReviewCommentsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

@@ -21,12 +21,12 @@ public struct GistHistoryChangeStatus: Codable, Sendable {
     }
 }
 
-extension GistHistoryChangeStatus {
-    public init(from decoder: Decoder) throws {
+public extension GistHistoryChangeStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeIfPresent(.total)
-        self.additions = try container.sdkDecodeIfPresent(.additions)
-        self.deletions = try container.sdkDecodeIfPresent(.deletions)
+        total = try container.sdkDecodeIfPresent(.total)
+        additions = try container.sdkDecodeIfPresent(.additions)
+        deletions = try container.sdkDecodeIfPresent(.deletions)
     }
 }
 
@@ -73,17 +73,17 @@ public struct GistSimpleFilesValue: Codable, Sendable {
     }
 }
 
-extension GistSimpleFilesValue {
-    public init(from decoder: Decoder) throws {
+public extension GistSimpleFilesValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.language = try container.sdkDecodeIfPresent(.language)
-        self.rawUrl = try container.sdkDecodeIfPresent(.rawUrl)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.truncated = try container.sdkDecodeIfPresent(.truncated)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.encoding = try container.sdkDecodeIfPresent(.encoding)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        type = try container.sdkDecodeIfPresent(.type)
+        language = try container.sdkDecodeIfPresent(.language)
+        rawUrl = try container.sdkDecodeIfPresent(.rawUrl)
+        size = try container.sdkDecodeIfPresent(.size)
+        truncated = try container.sdkDecodeIfPresent(.truncated)
+        content = try container.sdkDecodeIfPresent(.content)
+        encoding = try container.sdkDecodeIfPresent(.encoding)
     }
 }
 
@@ -105,12 +105,12 @@ public struct ForbiddenGistBlock: Codable, Sendable {
     }
 }
 
-extension ForbiddenGistBlock {
-    public init(from decoder: Decoder) throws {
+public extension ForbiddenGistBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
     }
 }
 
@@ -180,7 +180,7 @@ public struct GistSimple: Codable, Sendable, SdkResource {
         gitPushUrl: String? = nil,
         htmlUrl: String? = nil,
         files: [String: GistSimpleFilesValue?]? = nil,
-        `public`: Bool? = nil,
+        public: Bool? = nil,
         createdAt: String? = nil,
         updatedAt: String? = nil,
         description: String? = nil,
@@ -203,7 +203,7 @@ public struct GistSimple: Codable, Sendable, SdkResource {
         self.gitPushUrl = gitPushUrl
         self.htmlUrl = htmlUrl
         self.files = files
-        self.`public` = `public`
+        self.public = `public`
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
@@ -216,31 +216,31 @@ public struct GistSimple: Codable, Sendable, SdkResource {
     }
 }
 
-extension GistSimple {
-    public init(from decoder: Decoder) throws {
+public extension GistSimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.forks = try container.sdkDecodeIfPresent(.forks)
-        self.history = try container.sdkDecodeIfPresent(.history)
-        self.forkOf = try container.sdkDecodeIfPresent(.forkOf)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.forksUrl = try container.sdkDecodeIfPresent(.forksUrl)
-        self.commitsUrl = try container.sdkDecodeIfPresent(.commitsUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.gitPullUrl = try container.sdkDecodeIfPresent(.gitPullUrl)
-        self.gitPushUrl = try container.sdkDecodeIfPresent(.gitPushUrl)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.files = try container.sdkDecodeIfPresent(.files)
-        self.`public` = try container.sdkDecodeIfPresent(.`public`)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.comments = try container.sdkDecodeIfPresent(.comments)
-        self.commentsEnabled = try container.sdkDecodeIfPresent(.commentsEnabled)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.commentsUrl = try container.sdkDecodeIfPresent(.commentsUrl)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.truncated = try container.sdkDecodeIfPresent(.truncated)
+        forks = try container.sdkDecodeIfPresent(.forks)
+        history = try container.sdkDecodeIfPresent(.history)
+        forkOf = try container.sdkDecodeIfPresent(.forkOf)
+        url = try container.sdkDecodeIfPresent(.url)
+        forksUrl = try container.sdkDecodeIfPresent(.forksUrl)
+        commitsUrl = try container.sdkDecodeIfPresent(.commitsUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        gitPullUrl = try container.sdkDecodeIfPresent(.gitPullUrl)
+        gitPushUrl = try container.sdkDecodeIfPresent(.gitPushUrl)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        files = try container.sdkDecodeIfPresent(.files)
+        self.public = try container.sdkDecodeIfPresent(.public)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        comments = try container.sdkDecodeIfPresent(.comments)
+        commentsEnabled = try container.sdkDecodeIfPresent(.commentsEnabled)
+        user = try container.sdkDecodeIfPresent(.user)
+        commentsUrl = try container.sdkDecodeIfPresent(.commentsUrl)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        truncated = try container.sdkDecodeIfPresent(.truncated)
     }
 }
 
@@ -284,21 +284,21 @@ public struct GistSimpleForksItem: Codable, Sendable {
     }
 }
 
-extension GistSimpleForksItem {
-    public init(from decoder: Decoder) throws {
+public extension GistSimpleForksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.url {
+        id = try container.sdkDecodeIfPresent(.id)
+        url = try container.sdkDecodeIfPresent(.url)
+        user = try container.sdkDecodeIfPresent(.user)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -365,7 +365,7 @@ public struct BaseGist: Codable, Sendable, SdkResource {
         gitPushUrl: String,
         htmlUrl: String,
         files: [String: BaseGistFilesValue],
-        `public`: Bool,
+        public: Bool,
         createdAt: Date,
         updatedAt: Date,
         description: String?,
@@ -387,7 +387,7 @@ public struct BaseGist: Codable, Sendable, SdkResource {
         self.gitPushUrl = gitPushUrl
         self.htmlUrl = htmlUrl
         self.files = files
-        self.`public` = `public`
+        self.public = `public`
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
@@ -403,45 +403,45 @@ public struct BaseGist: Codable, Sendable, SdkResource {
     }
 }
 
-extension BaseGist {
-    public init(from decoder: Decoder) throws {
+public extension BaseGist {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.forksUrl = try container.sdkDecodeRequired(.forksUrl)
-        self.commitsUrl = try container.sdkDecodeRequired(.commitsUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.gitPullUrl = try container.sdkDecodeRequired(.gitPullUrl)
-        self.gitPushUrl = try container.sdkDecodeRequired(.gitPushUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.files = try container.sdkDecodeRequired(.files)
-        self.`public` = try container.sdkDecodeRequired(.`public`)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.comments = try container.sdkDecodeRequired(.comments)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
-        self.commentsEnabled = try container.sdkDecodeIfPresent(.commentsEnabled)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.truncated = try container.sdkDecodeIfPresent(.truncated)
-        self.forks = try container.sdkDecodeIfPresent(.forks)
-        self.history = try container.sdkDecodeIfPresent(.history)
+        url = try container.sdkDecodeRequired(.url)
+        forksUrl = try container.sdkDecodeRequired(.forksUrl)
+        commitsUrl = try container.sdkDecodeRequired(.commitsUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        gitPullUrl = try container.sdkDecodeRequired(.gitPullUrl)
+        gitPushUrl = try container.sdkDecodeRequired(.gitPushUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        files = try container.sdkDecodeRequired(.files)
+        self.public = try container.sdkDecodeRequired(.public)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        comments = try container.sdkDecodeRequired(.comments)
+        user = try container.sdkDecodeIfPresent(.user)
+        commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
+        commentsEnabled = try container.sdkDecodeIfPresent(.commentsEnabled)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        truncated = try container.sdkDecodeIfPresent(.truncated)
+        forks = try container.sdkDecodeIfPresent(.forks)
+        history = try container.sdkDecodeIfPresent(.history)
         try sdkValidateConstraints()
     }
 }
 
 extension BaseGist {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("commits_url", self.commitsUrl)
-            try sdkValidateUri("git_pull_url", self.gitPullUrl)
-            try sdkValidateUri("git_push_url", self.gitPushUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("comments_url", self.commentsUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("commits_url", commitsUrl)
+        try sdkValidateUri("git_pull_url", gitPullUrl)
+        try sdkValidateUri("git_push_url", gitPushUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("comments_url", commentsUrl)
     }
 }
 
@@ -496,28 +496,28 @@ public struct GistComment: Codable, Sendable, SdkResource {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.authorAssociation = authorAssociation
-            try sdkValidateUri("url", self.url)
-            try validateLength("body", self.body, min: nil, max: 65535)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", self.url)
+        try validateLength("body", self.body, min: nil, max: 65535)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension GistComment {
-    public init(from decoder: Decoder) throws {
+public extension GistComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-            try sdkValidateUri("url", self.url)
-            try validateLength("body", self.body, min: nil, max: 65535)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        body = try container.sdkDecodeRequired(.body)
+        user = try container.sdkDecodeIfPresent(.user)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        try sdkValidateUri("url", url)
+        try validateLength("body", body, min: nil, max: 65535)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -559,18 +559,18 @@ public struct GistHistory: Codable, Sendable {
     }
 }
 
-extension GistHistory {
-    public init(from decoder: Decoder) throws {
+public extension GistHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.committedAt = try container.sdkDecodeIfPresent(.committedAt)
-        self.changeStatus = try container.sdkDecodeIfPresent(.changeStatus)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.committedAt {
+        user = try container.sdkDecodeIfPresent(.user)
+        version = try container.sdkDecodeIfPresent(.version)
+        committedAt = try container.sdkDecodeIfPresent(.committedAt)
+        changeStatus = try container.sdkDecodeIfPresent(.changeStatus)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = committedAt {
             try sdkValidateDateTime("committed_at", sdkWireString(value))
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }

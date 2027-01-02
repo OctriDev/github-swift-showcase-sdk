@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List all users who are outside collaborators of an organization.
     ///
     /// - Parameters:
@@ -21,7 +21,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListOutsideCollaborators(
+    static func orgsListOutsideCollaborators(
         config: ClientConfig,
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = nil,
@@ -37,7 +37,8 @@ extension OrgsMethods {
                 SdkQueryParameter("filter", value: filter),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListOutsideCollaborators", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListOutsideCollaborators", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -54,7 +55,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListOutsideCollaboratorsPaginated(
+    static func orgsListOutsideCollaboratorsPaginated(
         config: ClientConfig,
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = nil,
@@ -74,13 +75,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListOutsideCollaboratorsPage: Sendable {
+    struct OrgsListOutsideCollaboratorsPage: Sendable {
         public let data: [SimpleUser]
         public let items: [SimpleUser]
         public let hasMore: Bool
     }
 
-    public static func orgsListOutsideCollaboratorsPages(
+    static func orgsListOutsideCollaboratorsPages(
         config: ClientConfig,
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = nil,
@@ -88,7 +89,7 @@ extension OrgsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListOutsideCollaboratorsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListOutsideCollaborators(
@@ -99,7 +100,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     OrgsListOutsideCollaboratorsPage(data: pageItems, items: pageItems, hasMore: true)
                 )

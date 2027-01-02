@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Retrieves a file or directory from a repository at the specified `path`. Use `ref` to select a commit, branch,
     /// or tag; it defaults to the repository's default branch when omitted. Directory responses are limited to 1,000
     /// items, and files larger than 100 MB are not supported.
@@ -30,14 +30,14 @@ extension ReposNamespace {
     /// location of the submodule repository, and the `sha` identifies a specific commit within the submodule
     /// repository. Git uses the given URL when cloning the submodule repository, and checks out the submodule at that
     /// specific commit. If the submodule repository is not hosted on github.com, the Git URLs…
-    public func getContent(
+    func getContent(
         owner: String,
         repo: String,
         path: String,
         ref: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentTree {
-        return try await ReposMethods.reposGetContent(
+        try await ReposMethods.reposGetContent(
             config: config,
             owner: owner,
             repo: repo,
@@ -52,11 +52,11 @@ extension ReposNamespace {
     /// concurrent requests will conflict and you will receive errors. You must use these endpoints serially instead.
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. The `workflow`
     /// scope is also required in order to modify files in the `.github/workflows` directory.
-    public func createOrUpdateFileContents(
+    func createOrUpdateFileContents(
         options: ReposMethods.ReposCreateOrUpdateFileContentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileCommit {
-        return try await ReposMethods.reposCreateOrUpdateFileContents(
+        try await ReposMethods.reposCreateOrUpdateFileContents(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -71,10 +71,10 @@ extension ReposNamespace {
     /// Otherwise, you'll receive a `422` status code. > [!NOTE] > If you use this endpoint and the "Create or update
     /// file contents" endpoint in parallel, the concurrent requests will conflict and you will receive errors. You must
     /// use these endpoints serially instead.
-    public func deleteFile(
+    func deleteFile(
         options: ReposMethods.ReposDeleteFileOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileCommit {
-        return try await ReposMethods.reposDeleteFile(config: config, options: options, requestOptions: requestOptions)
+        try await ReposMethods.reposDeleteFile(config: config, options: options, requestOptions: requestOptions)
     }
 }

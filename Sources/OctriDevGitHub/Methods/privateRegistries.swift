@@ -9,7 +9,7 @@ import Foundation
 
 public enum PrivateRegistriesMethods {}
 
-extension PrivateRegistriesMethods {
+public extension PrivateRegistriesMethods {
     /// Lists all private registry configurations available at the organization-level without revealing their encrypted
     /// values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension PrivateRegistriesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func privateRegistriesListOrgPrivateRegistries(
+    static func privateRegistriesListOrgPrivateRegistries(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -37,7 +37,8 @@ extension PrivateRegistriesMethods {
             decoder: .json,
             operationId: "privateRegistriesListOrgPrivateRegistries",
             options: requestOptions,
-            errors: ["400": BasicError.self, "404": BasicError.self])
+            errors: ["400": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension PrivateRegistriesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func privateRegistriesListOrgPrivateRegistriesPaginated(
+    static func privateRegistriesListOrgPrivateRegistriesPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -68,20 +69,20 @@ extension PrivateRegistriesMethods {
         ) { $0.items }
     }
 
-    public struct PrivateRegistriesListOrgPrivateRegistriesPage: Sendable {
+    struct PrivateRegistriesListOrgPrivateRegistriesPage: Sendable {
         public let data: PrivateRegistriesListOrgPrivateRegistriesResponse
         public let items: [OrgPrivateRegistryConfiguration]
         public let hasMore: Bool
     }
 
-    public static func privateRegistriesListOrgPrivateRegistriesPages(
+    static func privateRegistriesListOrgPrivateRegistriesPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PrivateRegistriesListOrgPrivateRegistriesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await privateRegistriesListOrgPrivateRegistries(
@@ -92,7 +93,9 @@ extension PrivateRegistriesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.configurations
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     PrivateRegistriesListOrgPrivateRegistriesPage(
@@ -101,7 +104,9 @@ extension PrivateRegistriesMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

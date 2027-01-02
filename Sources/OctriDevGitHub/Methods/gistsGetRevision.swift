@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and revision; the
     /// `application/vnd.github.raw+json` media type returns the raw Markdown and is the default when you do not specify
     /// a media type.
@@ -18,7 +18,7 @@ extension GistsMethods {
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsGetRevision(
+    static func gistsGetRevision(
         config: ClientConfig,
         gistId: String,
         sha: String,

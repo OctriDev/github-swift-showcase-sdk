@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Returns a redirect to a tar archive for a repository. Use `ref` to select a branch, tag, or commit; if you omit
     /// it, the repository's default branch is used. Follow the redirect or use its `Location` header to make a second
     /// GET request; download links for private repositories expire after five minutes.
@@ -17,13 +17,13 @@ extension ReposNamespace {
     /// you will need to use the `Location` header to make a second `GET` request. > [!NOTE] > For private repositories,
     /// these links are temporary and expire after five minutes.
     @discardableResult
-    public func downloadTarballArchive(
+    func downloadTarballArchive(
         owner: String,
         repo: String,
         ref: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDownloadTarballArchive(
+        try await ReposMethods.reposDownloadTarballArchive(
             config: config,
             owner: owner,
             repo: repo,

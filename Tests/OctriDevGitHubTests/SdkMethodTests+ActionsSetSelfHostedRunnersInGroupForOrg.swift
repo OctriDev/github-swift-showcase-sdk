@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testActionsSetSelfHostedRunnersInGroupForOrg() async throws {
         let client = try mockClient()
         _ = try await client.actions.setSelfHostedRunnersInGroupForOrg(
-                    org: "org",
-                    runnerGroupId: 1,
-                    runners: [9, 2]
-                )
+            org: "org",
+            runnerGroupId: 1,
+            runners: [9, 2]
+        )
     }
 }

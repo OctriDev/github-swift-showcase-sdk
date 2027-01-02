@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Deletes an organization-level Actions policy. Use `org` and `policy_id` to identify the organization and policy
     /// to remove; the policy must belong to that organization.
     ///
@@ -16,7 +16,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - policyId: The ID of the policy.
-    public static func actionsDeleteOrgActionsPolicy(
+    static func actionsDeleteOrgActionsPolicy(
         config: ClientConfig,
         org: String,
         policyId: Int,
@@ -28,7 +28,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/policies/",
-                sdkPathParameter("policy_id", policyId)
+                sdkPathParameter("policy_id", policyId),
             ].joined(),
             config: config,
             decoder: .empty,

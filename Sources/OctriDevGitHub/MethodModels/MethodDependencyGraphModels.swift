@@ -35,13 +35,13 @@ public struct DependencyGraphCreateRepositorySnapshotResponse: Codable, Sendable
     }
 }
 
-extension DependencyGraphCreateRepositorySnapshotResponse {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphCreateRepositorySnapshotResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.message = try container.sdkDecodeRequired(.message)
+        id = try container.sdkDecodeRequired(.id)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        result = try container.sdkDecodeRequired(.result)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -58,9 +58,9 @@ public struct DependencyGraphGenerateSbomReportResponse: Codable, Sendable {
     }
 }
 
-extension DependencyGraphGenerateSbomReportResponse {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphGenerateSbomReportResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sbomUrl = try container.sdkDecodeIfPresent(.sbomUrl)
+        sbomUrl = try container.sdkDecodeIfPresent(.sbomUrl)
     }
 }

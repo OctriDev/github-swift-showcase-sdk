@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testReposDeclineInvitationForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.repos.declineInvitationForAuthenticatedUser(
-                    invitationId: 1
-                )
+            invitationId: 1
+        )
     }
 
     func testReposDeclineInvitationForAuthenticatedUser403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("reposDeclineInvitationForAuthenticatedUser", "403")
         await example.expectError(403) {
-        try await client.repos.declineInvitationForAuthenticatedUser(
-                    invitationId: 1
-                )
+            try await client.repos.declineInvitationForAuthenticatedUser(
+                invitationId: 1
+            )
         }
     }
 }

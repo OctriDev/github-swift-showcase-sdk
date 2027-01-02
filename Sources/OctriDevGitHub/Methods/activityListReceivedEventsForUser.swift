@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// These are events that you've received by watching repositories and following users. If you are authenticated as
     /// the given user, you will see private events. Otherwise, you'll only see public events. > [!NOTE] > This API is
     /// not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to
@@ -19,7 +19,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReceivedEventsForUser(
+    static func activityListReceivedEventsForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -33,7 +33,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListReceivedEventsForUser", options: requestOptions)
+            ], decoder: .json, operationId: "activityListReceivedEventsForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -48,7 +49,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReceivedEventsForUserPaginated(
+    static func activityListReceivedEventsForUserPaginated(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -66,20 +67,20 @@ extension ActivityMethods {
         ) { $0.items }
     }
 
-    public struct ActivityListReceivedEventsForUserPage: Sendable {
+    struct ActivityListReceivedEventsForUserPage: Sendable {
         public let data: [Event]
         public let items: [Event]
         public let hasMore: Bool
     }
 
-    public static func activityListReceivedEventsForUserPages(
+    static func activityListReceivedEventsForUserPages(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActivityListReceivedEventsForUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await activityListReceivedEventsForUser(
@@ -89,7 +90,9 @@ extension ActivityMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ActivityListReceivedEventsForUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

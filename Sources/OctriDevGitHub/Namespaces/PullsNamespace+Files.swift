@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
+public extension PullsNamespace {
     /// Lists the files in a specified pull request. > [!NOTE] > Responses include a maximum of 3000 files. The
     /// paginated response returns 30 files per page by default. This endpoint supports the following custom media
     /// types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
@@ -16,7 +16,7 @@ extension PullsNamespace {
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
     /// representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listFiles(
+    func listFiles(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -24,7 +24,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DiffEntry] {
-        return try await PullsMethods.pullsListFiles(
+        try await PullsMethods.pullsListFiles(
             config: config,
             owner: owner,
             repo: repo,
@@ -43,7 +43,7 @@ extension PullsNamespace {
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
     /// representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listFilesPaginated(
+    func listFilesPaginated(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -51,7 +51,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DiffEntry, Swift.Error> {
-        return PullsMethods.pullsListFilesPaginated(
+        PullsMethods.pullsListFilesPaginated(
             config: config,
             owner: owner,
             repo: repo,

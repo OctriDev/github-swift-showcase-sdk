@@ -21,11 +21,11 @@ public struct RepositoryRuleParamsRestrictedCommits: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleParamsRestrictedCommits {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleParamsRestrictedCommits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.oid = try container.sdkDecodeRequired(.oid)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        oid = try container.sdkDecodeRequired(.oid)
+        reason = try container.sdkDecodeIfPresent(.reason)
     }
 }
 
@@ -43,10 +43,10 @@ public struct RepositoryRuleParamsProofOfPresence: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleParamsProofOfPresence {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleParamsProofOfPresence {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requiredAuthenticationLevel = try container.sdkDecodeRequired(.requiredAuthenticationLevel)
+        requiredAuthenticationLevel = try container.sdkDecodeRequired(.requiredAuthenticationLevel)
     }
 }
 

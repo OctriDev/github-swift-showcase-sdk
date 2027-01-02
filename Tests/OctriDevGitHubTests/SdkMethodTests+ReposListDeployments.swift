@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListDeployments")
         let actual = try await client.repos.listDeployments(
-                    options: ReposMethods.ReposListDeploymentsOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        sha: "none",
-                        ref: "none",
-                        task: "none",
-                        environment: "none",
-                        perPage: 30,
-                        page: 1
-                    )
-                )
+            options: ReposMethods.ReposListDeploymentsOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                sha: "none",
+                ref: "none",
+                task: "none",
+                environment: "none",
+                perPage: 30,
+                page: 1
+            )
+        )
         try example.expect(actual)
     }
 }

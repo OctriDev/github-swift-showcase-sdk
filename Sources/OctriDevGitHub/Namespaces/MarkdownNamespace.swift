@@ -21,7 +21,7 @@ public final class MarkdownNamespace: Sendable {
         context: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> String {
-        return try await MarkdownMethods.markdownRender(
+        try await MarkdownMethods.markdownRender(
             config: config,
             text: text,
             mode: mode,
@@ -43,7 +43,7 @@ public final class MarkdownNamespace: Sendable {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> String {
-        return try await MarkdownMethods.markdownRenderRaw(
+        try await MarkdownMethods.markdownRenderRaw(
             config: config,
             body: body,
             contentType: contentType,

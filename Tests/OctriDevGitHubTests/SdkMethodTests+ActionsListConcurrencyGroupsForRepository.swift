@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsListConcurrencyGroupsForRepository")
         let actual = try await client.actions.listConcurrencyGroupsForRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    after: "after"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("actionsListConcurrencyGroupsForRepository", "422")
         await example.expectError(422) {
-        try await client.actions.listConcurrencyGroupsForRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    after: "after"
-                )
+            try await client.actions.listConcurrencyGroupsForRepository(
+                owner: "octocat",
+                repo: "Hello-World",
+                perPage: 30,
+                after: "after"
+            )
         }
     }
 }

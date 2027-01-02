@@ -25,7 +25,7 @@ enum ReposRulesetsCommands: CommandGroup {
                 "--rule-suite-result",
                 "--evaluate-status",
                 "--per-page",
-                "--page"
+                "--page",
             ],
             run: runReposGetRepoRuleSuites
         ),

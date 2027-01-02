@@ -21,7 +21,7 @@ enum ReposReleasesCommands: CommandGroup {
                 "--prerelease",
                 "--discussion-category-name",
                 "--generate-release-notes",
-                "--make-latest"
+                "--make-latest",
             ],
             run: runReposCreateRelease
         ),
@@ -59,7 +59,7 @@ enum ReposReleasesCommands: CommandGroup {
                 "--draft",
                 "--prerelease",
                 "--make-latest",
-                "--discussion-category-name"
+                "--discussion-category-name",
             ],
             run: runReposUpdateRelease
         ),

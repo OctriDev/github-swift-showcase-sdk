@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
     /// levels, and `page` and `per_page` to paginate the results.
     ///
@@ -24,7 +24,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - hasParents: Include policies configured at higher levels that apply to
     ///     this repository
-    public static func actionsGetRepoActionsPolicies(
+    static func actionsGetRepoActionsPolicies(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/policies"
+                "/actions/policies",
             ].joined(),
             config: config,
             query: [
@@ -51,7 +51,8 @@ extension ActionsMethods {
             decoder: .json,
             operationId: "actionsGetRepoActionsPolicies",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -71,7 +72,7 @@ extension ActionsMethods {
     ///     "Using pagination in the REST API."
     ///   - hasParents: Include policies configured at higher levels that apply to
     ///     this repository
-    public static func actionsGetRepoActionsPoliciesPaginated(
+    static func actionsGetRepoActionsPoliciesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -93,13 +94,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsGetRepoActionsPoliciesPage: Sendable {
+    struct ActionsGetRepoActionsPoliciesPage: Sendable {
         public let data: ActionsGetRepoActionsPoliciesResponse
         public let items: [ActionsPolicy]
         public let hasMore: Bool
     }
 
-    public static func actionsGetRepoActionsPoliciesPages(
+    static func actionsGetRepoActionsPoliciesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -108,7 +109,7 @@ extension ActionsMethods {
         hasParents: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsGetRepoActionsPoliciesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsGetRepoActionsPolicies(
@@ -121,12 +122,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.policies
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsGetRepoActionsPoliciesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Lists all code security configurations available in an organization. The authenticated user must be an
     /// administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `read:org` scope to use this endpoint.
@@ -23,7 +23,7 @@ extension CodeSecurityMethods {
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor. For more information, see "Using
     ///     pagination in the REST API."
-    public static func codeSecurityGetConfigurationsForOrg(
+    static func codeSecurityGetConfigurationsForOrg(
         config: ClientConfig,
         org: String,
         targetType: CodeSecurityGetConfigurationsForOrgTargetType? = nil,
@@ -45,7 +45,8 @@ extension CodeSecurityMethods {
             decoder: .json,
             operationId: "codeSecurityGetConfigurationsForOrg",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

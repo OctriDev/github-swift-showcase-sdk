@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets information about which
     /// repositories in an organization have been enabled or disabled for the Copilot cloud agent. Organization owners
     /// can configure whether Copilot cloud agent is enabled for all repositories, selected repositories, or no
@@ -16,21 +16,21 @@ extension CopilotMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func copilotGetCopilotCodingAgentPermissionsOrganization(
+    static func copilotGetCopilotCodingAgentPermissionsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotGetCopilotCodingAgentPermissionsOrganizationResponse {
         let responseEnvelope: SdkResponse<CopilotGetCopilotCodingAgentPermissionsOrganizationResponse> =
             try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/copilot/coding-agent/permissions"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "copilotGetCopilotCodingAgentPermissionsOrganization",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
-        )
+                "GET",
+                ["/orgs/", sdkPathParameter("org", org), "/copilot/coding-agent/permissions"].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "copilotGetCopilotCodingAgentPermissionsOrganization",
+                options: requestOptions,
+                errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+            )
         return responseEnvelope.data
     }
 
@@ -43,7 +43,7 @@ extension CopilotMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - enabledRepositories: The policy for which repositories can use Copilot
     ///     cloud agent. Can be one of `all`, `selected`, or `none`.
-    public static func copilotSetCopilotCodingAgentPermissionsOrganization(
+    static func copilotSetCopilotCodingAgentPermissionsOrganization(
         config: ClientConfig,
         org: String,
         enabledRepositories: CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBodyEnabledRepositories,
@@ -66,7 +66,7 @@ extension CopilotMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data
@@ -89,6 +89,6 @@ struct CopilotSetCopilotCodingAgentPermissionsOrganizationRequestBody: Encodable
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabledRepositories, forKey: SdkCodingKey("enabled_repositories"))
+        try keyedContainer.encode(enabledRepositories, forKey: SdkCodingKey("enabled_repositories"))
     }
 }

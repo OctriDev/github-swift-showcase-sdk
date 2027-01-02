@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation. Lists the people who have
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///   - branch: The name of the branch. Cannot contain wildcard characters. To use
     ///     wildcard characters in branch names, use [the GraphQL
     ///     API](https://docs.github.com/graphql).
-    public static func reposGetUsersWithAccessToProtectedBranch(
+    static func reposGetUsersWithAccessToProtectedBranch(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/branches/",
                 sdkPathParameter("branch", branch),
-                "/protection/restrictions/users"
+                "/protection/restrictions/users",
             ].joined(),
             config: config,
             decoder: .json,

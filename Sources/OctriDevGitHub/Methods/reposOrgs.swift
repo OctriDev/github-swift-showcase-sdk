@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Get all the repository rulesets for an organization.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - targets: A comma-separated list of rule targets to filter by. If provided,
     ///     only rulesets that apply to the specified targets will be returned. For
     ///     example, `branch,tag,push`.
-    public static func reposGetOrgRulesets(
+    static func reposGetOrgRulesets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -39,7 +39,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetOrgRulesets",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -54,7 +55,7 @@ extension ReposMethods {
     ///   - targets: A comma-separated list of rule targets to filter by. If provided,
     ///     only rulesets that apply to the specified targets will be returned. For
     ///     example, `branch,tag,push`.
-    public static func reposGetOrgRulesetsPaginated(
+    static func reposGetOrgRulesetsPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -74,13 +75,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposGetOrgRulesetsPage: Sendable {
+    struct ReposGetOrgRulesetsPage: Sendable {
         public let data: [RepositoryRuleset]
         public let items: [RepositoryRuleset]
         public let hasMore: Bool
     }
 
-    public static func reposGetOrgRulesetsPages(
+    static func reposGetOrgRulesetsPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -88,7 +89,7 @@ extension ReposMethods {
         targets: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposGetOrgRulesetsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposGetOrgRulesets(
@@ -99,7 +100,9 @@ extension ReposMethods {
                     targets: targets,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposGetOrgRulesetsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

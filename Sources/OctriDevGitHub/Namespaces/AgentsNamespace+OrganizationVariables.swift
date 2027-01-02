@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsNamespace {
+public extension AgentsNamespace {
     /// Lists all organization variables shared with a repository. Authenticated users must have collaborator access to
     /// a repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint.
-    public func listRepoOrganizationVariables(
+    func listRepoOrganizationVariables(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListRepoOrganizationVariablesResponse {
-        return try await AgentsMethods.agentsListRepoOrganizationVariables(
+        try await AgentsMethods.agentsListRepoOrganizationVariables(
             config: config,
             owner: owner,
             repo: repo,
@@ -31,14 +31,14 @@ extension AgentsNamespace {
     /// Lists all organization variables shared with a repository. Authenticated users must have collaborator access to
     /// a repository to create, update, or read variables. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint.
-    public func listRepoOrganizationVariablesPaginated(
+    func listRepoOrganizationVariablesPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsVariable, Swift.Error> {
-        return AgentsMethods.agentsListRepoOrganizationVariablesPaginated(
+        AgentsMethods.agentsListRepoOrganizationVariablesPaginated(
             config: config,
             owner: owner,
             repo: repo,

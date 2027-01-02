@@ -244,7 +244,7 @@ enum InteractionsCommands: CommandGroup {
     }
 
     private static func runInteractionsGetRestrictionsForAuthenticatedUser(
-        _ arguments: CLIArguments,
+        _: CLIArguments,
         config: ClientConfig
     ) async throws {
         try await printAnswer(InteractionsMethods.interactionsGetRestrictionsForAuthenticatedUser(config: config))
@@ -264,7 +264,7 @@ enum InteractionsCommands: CommandGroup {
     }
 
     private static func runInteractionsRemoveRestrictionsForAuthenticatedUser(
-        _ arguments: CLIArguments,
+        _: CLIArguments,
         config: ClientConfig
     ) async throws {
         _ = try await InteractionsMethods.interactionsRemoveRestrictionsForAuthenticatedUser(config: config)

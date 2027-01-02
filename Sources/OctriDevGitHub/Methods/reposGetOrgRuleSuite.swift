@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets information about a suite of rule evaluations from within an organization. For more information, see
     /// "Managing rulesets for repositories in your organization."
     ///
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - includeMetadata: When set to `true`, the response will include additional
     ///     metadata for pull request and required status check rule evaluation. Results
     ///     are capped at 50 entries.
-    public static func reposGetOrgRuleSuite(
+    static func reposGetOrgRuleSuite(
         config: ClientConfig,
         org: String,
         ruleSuiteId: Int,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/rulesets/rule-suites/",
-                sdkPathParameter("rule_suite_id", ruleSuiteId)
+                sdkPathParameter("rule_suite_id", ruleSuiteId),
             ].joined(),
             config: config,
             query: [
@@ -41,7 +41,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetOrgRuleSuite",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension ReposMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - rulesetId: The ID of the ruleset.
-    public static func reposGetOrgRuleset(
+    static func reposGetOrgRuleset(
         config: ClientConfig,
         org: String,
         rulesetId: Int,

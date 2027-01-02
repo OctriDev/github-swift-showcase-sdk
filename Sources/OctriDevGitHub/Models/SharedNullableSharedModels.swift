@@ -9,7 +9,6 @@ public indirect enum NullableIntegrationOwner: Sendable {
 }
 
 extension NullableIntegrationOwner: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,15 +36,19 @@ extension NullableIntegrationOwner: Codable {
 
 extension NullableIntegrationOwner {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SimpleUser.self, as: Self.simpleUser)
-        closest.offer(Enterprise.self, as: Self.enterprise)
+        closest.offer(SimpleUser.self, as: simpleUser)
+        closest.offer(Enterprise.self, as: enterprise)
     }
 }
 
 extension NullableIntegrationOwner {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SimpleUser.self) { return .simpleUser(value) }
-        if let value = try? container.decode(Enterprise.self) { return .enterprise(value) }
+        if let value = try? container.decode(SimpleUser.self) {
+            return .simpleUser(value)
+        }
+        if let value = try? container.decode(Enterprise.self) {
+            return .enterprise(value)
+        }
         return nil
     }
 }
@@ -83,20 +86,20 @@ public struct NullableIntegrationPermissions: Codable, Sendable {
     }
 }
 
-extension NullableIntegrationPermissions {
-    public init(from decoder: Decoder) throws {
+public extension NullableIntegrationPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issues = try container.sdkDecodeIfPresent(.issues)
-        self.checks = try container.sdkDecodeIfPresent(.checks)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.contents = try container.sdkDecodeIfPresent(.contents)
-        self.deployments = try container.sdkDecodeIfPresent(.deployments)
+        issues = try container.sdkDecodeIfPresent(.issues)
+        checks = try container.sdkDecodeIfPresent(.checks)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        contents = try container.sdkDecodeIfPresent(.contents)
+        deployments = try container.sdkDecodeIfPresent(.deployments)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension NullableIntegrationPermissions {
-    public func encode(to encoder: Encoder) throws {
+public extension NullableIntegrationPermissions {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(issues, forKey: .issues)
@@ -327,7 +330,7 @@ public struct NullableRepository: Codable, Sendable {
         license: NullableLicenseSimple?,
         forks: Int,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -401,7 +404,7 @@ public struct NullableRepository: Codable, Sendable {
         self.license = license
         self.forks = forks
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.htmlUrl = htmlUrl
         self.description = description
         self.fork = fork

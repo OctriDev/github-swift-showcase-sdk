@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsUpdateOrgVariable")
         _ = try await client.actions.updateOrgVariable(
-                    org: "org",
-                    name: "Example Name",
-                    name2: "USERNAME",
-                    value: "octocat",
-                    visibility: example.argument("visibility"),
-                    selectedRepositoryIds: [1296269, 1296280]
-                )
+            org: "org",
+            name: "Example Name",
+            name2: "USERNAME",
+            value: "octocat",
+            visibility: example.argument("visibility"),
+            selectedRepositoryIds: [1_296_269, 1_296_280]
+        )
     }
 }

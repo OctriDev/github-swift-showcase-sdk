@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HostedComputeMethods {
+public extension HostedComputeMethods {
     /// Updates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `write:network_configurations` scope to use this endpoint.
     ///
@@ -28,7 +28,7 @@ extension HostedComputeMethods {
     ///     resource identifier must be specified in the list.
     ///   - failoverNetworkEnabled: Indicates whether the failover network resource is
     ///     enabled.
-    public static func hostedComputeUpdateNetworkConfigurationForOrg(
+    static func hostedComputeUpdateNetworkConfigurationForOrg(
         config: ClientConfig,
         org: String,
         networkConfigurationId: String,
@@ -39,11 +39,11 @@ extension HostedComputeMethods {
         failoverNetworkEnabled: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NetworkConfiguration {
-        if let networkSettingsIds = networkSettingsIds {
+        if let networkSettingsIds {
             try validateItems("network_settings_ids", networkSettingsIds, min: 0, max: 1)
         }
 
-        if let failoverNetworkSettingsIds = failoverNetworkSettingsIds {
+        if let failoverNetworkSettingsIds {
             try validateItems("failover_network_settings_ids", failoverNetworkSettingsIds, min: 0, max: 1)
         }
 
@@ -61,7 +61,7 @@ extension HostedComputeMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/settings/network-configurations/",
-                sdkPathParameter("network_configuration_id", networkConfigurationId)
+                sdkPathParameter("network_configuration_id", networkConfigurationId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -92,15 +92,15 @@ struct HostedComputeUpdateNetworkConfigurationForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.computeService, forKey: SdkCodingKey("compute_service"))
-        try keyedContainer.encodeIfPresent(self.networkSettingsIds, forKey: SdkCodingKey("network_settings_ids"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(computeService, forKey: SdkCodingKey("compute_service"))
+        try keyedContainer.encodeIfPresent(networkSettingsIds, forKey: SdkCodingKey("network_settings_ids"))
         try keyedContainer.encodeIfPresent(
-            self.failoverNetworkSettingsIds,
+            failoverNetworkSettingsIds,
             forKey: SdkCodingKey("failover_network_settings_ids")
         )
         try keyedContainer.encodeIfPresent(
-            self.failoverNetworkEnabled,
+            failoverNetworkEnabled,
             forKey: SdkCodingKey("failover_network_enabled")
         )
     }

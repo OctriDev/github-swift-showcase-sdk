@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InteractionsMethods {
+public extension InteractionsMethods {
     /// Updates the pull request creation cap for a repository. The cap limits the number of open pull requests a user
     /// can have at one time. Only users with admin access to the repository can configure the cap.
     ///
@@ -21,7 +21,7 @@ extension InteractionsMethods {
     ///     have at one time
     ///   - includeDrafts: Whether draft pull requests count toward the pull request
     ///     creation cap
-    public static func interactionsUpdatePullRequestCreationCapForRepo(
+    static func interactionsUpdatePullRequestCreationCapForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension InteractionsMethods {
         includeDrafts: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsUpdatePullRequestCreationCapForRepoResponse {
-        if let maxOpenPullRequests = maxOpenPullRequests {
+        if let maxOpenPullRequests {
             try validateRange("max_open_pull_requests", Double(maxOpenPullRequests), min: 1, max: 1000)
         }
 
@@ -42,26 +42,26 @@ extension InteractionsMethods {
 
         let responseEnvelope: SdkResponse<InteractionsUpdatePullRequestCreationCapForRepoResponse> =
             try await sdkRequest(
-            "PATCH",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/interaction-limits/pulls/creation-cap"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: "interactionsUpdatePullRequestCreationCapForRepo",
-            options: requestOptions,
-            errors: [
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "405": BasicError.self,
-                "422": ValidationError.self
-            ]
-        )
+                "PATCH",
+                [
+                    "/repos/",
+                    sdkPathParameter("owner", owner),
+                    "/",
+                    sdkPathParameter("repo", repo),
+                    "/interaction-limits/pulls/creation-cap",
+                ].joined(),
+                config: config,
+                body: requestBody,
+                decoder: .json,
+                operationId: "interactionsUpdatePullRequestCreationCapForRepo",
+                options: requestOptions,
+                errors: [
+                    "403": BasicError.self,
+                    "404": BasicError.self,
+                    "405": BasicError.self,
+                    "422": ValidationError.self,
+                ]
+            )
         return responseEnvelope.data
     }
 }
@@ -73,8 +73,8 @@ struct InteractionsUpdatePullRequestCreationCapForRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.maxOpenPullRequests, forKey: SdkCodingKey("max_open_pull_requests"))
-        try keyedContainer.encodeIfPresent(self.includeDrafts, forKey: SdkCodingKey("include_drafts"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(maxOpenPullRequests, forKey: SdkCodingKey("max_open_pull_requests"))
+        try keyedContainer.encodeIfPresent(includeDrafts, forKey: SdkCodingKey("include_drafts"))
     }
 }

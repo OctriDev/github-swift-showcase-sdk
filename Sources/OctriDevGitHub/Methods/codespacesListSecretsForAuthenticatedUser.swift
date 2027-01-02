@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists all development environment secrets available for a user's codespaces without revealing their encrypted
     /// values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
@@ -17,7 +17,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListSecretsForAuthenticatedUser(
+    static func codespacesListSecretsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -30,7 +30,8 @@ extension CodespacesMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "codespacesListSecretsForAuthenticatedUser", options: requestOptions)
+            ], decoder: .json, operationId: "codespacesListSecretsForAuthenticatedUser", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -43,7 +44,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListSecretsForAuthenticatedUserPaginated(
+    static func codespacesListSecretsForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -59,19 +60,19 @@ extension CodespacesMethods {
         ) { $0.items }
     }
 
-    public struct CodespacesListSecretsForAuthenticatedUserPage: Sendable {
+    struct CodespacesListSecretsForAuthenticatedUserPage: Sendable {
         public let data: CodespacesListSecretsForAuthenticatedUserResponse
         public let items: [CodespacesSecret]
         public let hasMore: Bool
     }
 
-    public static func codespacesListSecretsForAuthenticatedUserPages(
+    static func codespacesListSecretsForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesListSecretsForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await codespacesListSecretsForAuthenticatedUser(
@@ -81,7 +82,9 @@ extension CodespacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.secrets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     CodespacesListSecretsForAuthenticatedUserPage(
@@ -90,7 +93,9 @@ extension CodespacesMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingCreateOrganizationBudget")
         let actual = try await client.billing.createOrganizationBudget(
-                    options: BillingMethods.BillingCreateOrganizationBudgetOptions(
-                        org: "org",
-                        budgetAmount: 500,
-                        preventFurtherUsage: true,
-                        budgetAlerting: example.argument("budgetAlerting"),
-                        budgetScope: example.argument("budgetScope"),
-                        budgetEntityName: "",
-                        budgetType: example.argument("budgetType"),
-                        budgetProductSku: "actions",
-                        user: example.argument("user"),
-                        expiresAt: example.argument("user")
-                    )
-                )
+            options: BillingMethods.BillingCreateOrganizationBudgetOptions(
+                org: "org",
+                budgetAmount: 500,
+                preventFurtherUsage: true,
+                budgetAlerting: example.argument("budgetAlerting"),
+                budgetScope: example.argument("budgetScope"),
+                budgetEntityName: "",
+                budgetType: example.argument("budgetType"),
+                budgetProductSku: "actions",
+                user: example.argument("user"),
+                expiresAt: example.argument("user")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingCreateOrganizationBudget", "400")
         await example.expectError(400) {
-        try await client.billing.createOrganizationBudget(
-                    options: BillingMethods.BillingCreateOrganizationBudgetOptions(
-                        org: "org",
-                        budgetAmount: 500,
-                        preventFurtherUsage: true,
-                        budgetAlerting: example.argument("budgetAlerting"),
-                        budgetScope: example.argument("budgetScope"),
-                        budgetEntityName: "",
-                        budgetType: example.argument("budgetType"),
-                        budgetProductSku: "actions",
-                        user: example.argument("user"),
-                        expiresAt: example.argument("user")
-                    )
+            try await client.billing.createOrganizationBudget(
+                options: BillingMethods.BillingCreateOrganizationBudgetOptions(
+                    org: "org",
+                    budgetAmount: 500,
+                    preventFurtherUsage: true,
+                    budgetAlerting: example.argument("budgetAlerting"),
+                    budgetScope: example.argument("budgetScope"),
+                    budgetEntityName: "",
+                    budgetType: example.argument("budgetType"),
+                    budgetProductSku: "actions",
+                    user: example.argument("user"),
+                    expiresAt: example.argument("user")
                 )
+            )
         }
     }
 
@@ -51,10 +51,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingDeleteBudgetOrg")
         await example.expectRefusal {
-        try await client.billing.deleteBudgetOrg(
-                    org: "org",
-                    budgetId: "budget-1"
-                )
+            try await client.billing.deleteBudgetOrg(
+                org: "org",
+                budgetId: "budget-1"
+            )
         }
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingDeleteBudgetOrg", "400")
         await example.expectError(400) {
-        try await client.billing.deleteBudgetOrg(
-                    org: "org",
-                    budgetId: "budget-1"
-                )
+            try await client.billing.deleteBudgetOrg(
+                org: "org",
+                budgetId: "budget-1"
+            )
         }
     }
 
@@ -73,13 +73,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetAllBudgetsOrg")
         await example.expectRefusal {
-        try await client.billing.getAllBudgetsOrg(
-                    org: "org",
-                    page: 1,
-                    perPage: 10,
-                    scope: example.argument("scope"),
-                    user: "user"
-                )
+            try await client.billing.getAllBudgetsOrg(
+                org: "org",
+                page: 1,
+                perPage: 10,
+                scope: example.argument("scope"),
+                user: "user"
+            )
         }
     }
 
@@ -87,13 +87,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("billingGetAllBudgetsOrg", "403")
         await example.expectError(403) {
-        try await client.billing.getAllBudgetsOrg(
-                    org: "org",
-                    page: 1,
-                    perPage: 10,
-                    scope: example.argument("scope"),
-                    user: "user"
-                )
+            try await client.billing.getAllBudgetsOrg(
+                org: "org",
+                page: 1,
+                perPage: 10,
+                scope: example.argument("scope"),
+                user: "user"
+            )
         }
     }
 
@@ -101,9 +101,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetBudgetOrg")
         let actual = try await client.billing.getBudgetOrg(
-                    org: "org",
-                    budgetId: "budget-1"
-                )
+            org: "org",
+            budgetId: "budget-1"
+        )
         try example.expect(actual)
     }
 
@@ -111,10 +111,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetBudgetOrg", "400")
         await example.expectError(400) {
-        try await client.billing.getBudgetOrg(
-                    org: "org",
-                    budgetId: "budget-1"
-                )
+            try await client.billing.getBudgetOrg(
+                org: "org",
+                budgetId: "budget-1"
+            )
         }
     }
 
@@ -122,14 +122,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetGithubBillingAiCreditUsageReportOrg")
         let actual = try await client.billing.getGithubBillingAiCreditUsageReportOrg(
-                    org: "org",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    user: "user",
-                    model: "model",
-                    product: "product"
-                )
+            org: "org",
+            year: 1,
+            month: 1,
+            day: 1,
+            user: "user",
+            model: "model",
+            product: "product"
+        )
         try example.expect(actual)
     }
 
@@ -137,15 +137,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetGithubBillingAiCreditUsageReportOrg", "400")
         await example.expectError(400) {
-        try await client.billing.getGithubBillingAiCreditUsageReportOrg(
-                    org: "org",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    user: "user",
-                    model: "model",
-                    product: "product"
-                )
+            try await client.billing.getGithubBillingAiCreditUsageReportOrg(
+                org: "org",
+                year: 1,
+                month: 1,
+                day: 1,
+                user: "user",
+                model: "model",
+                product: "product"
+            )
         }
     }
 
@@ -153,13 +153,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetGithubBillingAiCreditUsageReportUser")
         let actual = try await client.billing.getGithubBillingAiCreditUsageReportUser(
-                    username: "Example Name",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    model: "model",
-                    product: "product"
-                )
+            username: "Example Name",
+            year: 1,
+            month: 1,
+            day: 1,
+            model: "model",
+            product: "product"
+        )
         try example.expect(actual)
     }
 
@@ -167,14 +167,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetGithubBillingAiCreditUsageReportUser", "400")
         await example.expectError(400) {
-        try await client.billing.getGithubBillingAiCreditUsageReportUser(
-                    username: "Example Name",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    model: "model",
-                    product: "product"
-                )
+            try await client.billing.getGithubBillingAiCreditUsageReportUser(
+                username: "Example Name",
+                year: 1,
+                month: 1,
+                day: 1,
+                model: "model",
+                product: "product"
+            )
         }
     }
 
@@ -182,14 +182,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetGithubBillingPremiumRequestUsageReportOrg")
         let actual = try await client.billing.getGithubBillingPremiumRequestUsageReportOrg(
-                    org: "org",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    user: "user",
-                    model: "model",
-                    product: "product"
-                )
+            org: "org",
+            year: 1,
+            month: 1,
+            day: 1,
+            user: "user",
+            model: "model",
+            product: "product"
+        )
         try example.expect(actual)
     }
 
@@ -197,15 +197,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetGithubBillingPremiumRequestUsageReportOrg", "400")
         await example.expectError(400) {
-        try await client.billing.getGithubBillingPremiumRequestUsageReportOrg(
-                    org: "org",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    user: "user",
-                    model: "model",
-                    product: "product"
-                )
+            try await client.billing.getGithubBillingPremiumRequestUsageReportOrg(
+                org: "org",
+                year: 1,
+                month: 1,
+                day: 1,
+                user: "user",
+                model: "model",
+                product: "product"
+            )
         }
     }
 
@@ -213,13 +213,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetGithubBillingPremiumRequestUsageReportUser")
         let actual = try await client.billing.getGithubBillingPremiumRequestUsageReportUser(
-                    username: "Example Name",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    model: "model",
-                    product: "product"
-                )
+            username: "Example Name",
+            year: 1,
+            month: 1,
+            day: 1,
+            model: "model",
+            product: "product"
+        )
         try example.expect(actual)
     }
 
@@ -227,14 +227,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetGithubBillingPremiumRequestUsageReportUser", "400")
         await example.expectError(400) {
-        try await client.billing.getGithubBillingPremiumRequestUsageReportUser(
-                    username: "Example Name",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    model: "model",
-                    product: "product"
-                )
+            try await client.billing.getGithubBillingPremiumRequestUsageReportUser(
+                username: "Example Name",
+                year: 1,
+                month: 1,
+                day: 1,
+                model: "model",
+                product: "product"
+            )
         }
     }
 
@@ -242,11 +242,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetGithubBillingUsageReportOrg")
         let actual = try await client.billing.getGithubBillingUsageReportOrg(
-                    org: "org",
-                    year: 1,
-                    month: 1,
-                    day: 1
-                )
+            org: "org",
+            year: 1,
+            month: 1,
+            day: 1
+        )
         try example.expect(actual)
     }
 
@@ -254,12 +254,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetGithubBillingUsageReportOrg", "400")
         await example.expectError(400) {
-        try await client.billing.getGithubBillingUsageReportOrg(
-                    org: "org",
-                    year: 1,
-                    month: 1,
-                    day: 1
-                )
+            try await client.billing.getGithubBillingUsageReportOrg(
+                org: "org",
+                year: 1,
+                month: 1,
+                day: 1
+            )
         }
     }
 
@@ -267,11 +267,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetGithubBillingUsageReportUser")
         let actual = try await client.billing.getGithubBillingUsageReportUser(
-                    username: "Example Name",
-                    year: 1,
-                    month: 1,
-                    day: 1
-                )
+            username: "Example Name",
+            year: 1,
+            month: 1,
+            day: 1
+        )
         try example.expect(actual)
     }
 
@@ -279,12 +279,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetGithubBillingUsageReportUser", "400")
         await example.expectError(400) {
-        try await client.billing.getGithubBillingUsageReportUser(
-                    username: "Example Name",
-                    year: 1,
-                    month: 1,
-                    day: 1
-                )
+            try await client.billing.getGithubBillingUsageReportUser(
+                username: "Example Name",
+                year: 1,
+                month: 1,
+                day: 1
+            )
         }
     }
 
@@ -292,14 +292,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetGithubBillingUsageSummaryReportOrg")
         let actual = try await client.billing.getGithubBillingUsageSummaryReportOrg(
-                    org: "org",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    repository: "repository",
-                    product: "product",
-                    sku: "sku"
-                )
+            org: "org",
+            year: 1,
+            month: 1,
+            day: 1,
+            repository: "repository",
+            product: "product",
+            sku: "sku"
+        )
         try example.expect(actual)
     }
 
@@ -307,15 +307,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetGithubBillingUsageSummaryReportOrg", "400")
         await example.expectError(400) {
-        try await client.billing.getGithubBillingUsageSummaryReportOrg(
-                    org: "org",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    repository: "repository",
-                    product: "product",
-                    sku: "sku"
-                )
+            try await client.billing.getGithubBillingUsageSummaryReportOrg(
+                org: "org",
+                year: 1,
+                month: 1,
+                day: 1,
+                repository: "repository",
+                product: "product",
+                sku: "sku"
+            )
         }
     }
 
@@ -323,14 +323,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingGetGithubBillingUsageSummaryReportUser")
         let actual = try await client.billing.getGithubBillingUsageSummaryReportUser(
-                    username: "Example Name",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    repository: "repository",
-                    product: "product",
-                    sku: "sku"
-                )
+            username: "Example Name",
+            year: 1,
+            month: 1,
+            day: 1,
+            repository: "repository",
+            product: "product",
+            sku: "sku"
+        )
         try example.expect(actual)
     }
 
@@ -338,15 +338,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingGetGithubBillingUsageSummaryReportUser", "400")
         await example.expectError(400) {
-        try await client.billing.getGithubBillingUsageSummaryReportUser(
-                    username: "Example Name",
-                    year: 1,
-                    month: 1,
-                    day: 1,
-                    repository: "repository",
-                    product: "product",
-                    sku: "sku"
-                )
+            try await client.billing.getGithubBillingUsageSummaryReportUser(
+                username: "Example Name",
+                year: 1,
+                month: 1,
+                day: 1,
+                repository: "repository",
+                product: "product",
+                sku: "sku"
+            )
         }
     }
 
@@ -354,13 +354,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingUpdateBudgetOrg")
         let actual = try await client.billing.updateBudgetOrg(
-                    org: "org",
-                    budgetId: "budget-1",
-                    budgetAmount: 10,
-                    preventFurtherUsage: false,
-                    budgetAlerting: example.argument("budgetAlerting"),
-                    expiresAt: example.argument("expiresAt")
-                )
+            org: "org",
+            budgetId: "budget-1",
+            budgetAmount: 10,
+            preventFurtherUsage: false,
+            budgetAlerting: example.argument("budgetAlerting"),
+            expiresAt: example.argument("expiresAt")
+        )
         try example.expect(actual)
     }
 
@@ -368,14 +368,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("billingUpdateBudgetOrg", "400")
         await example.expectError(400) {
-        try await client.billing.updateBudgetOrg(
-                    org: "org",
-                    budgetId: "budget-1",
-                    budgetAmount: 10,
-                    preventFurtherUsage: false,
-                    budgetAlerting: example.argument("budgetAlerting"),
-                    expiresAt: example.argument("expiresAt")
-                )
+            try await client.billing.updateBudgetOrg(
+                org: "org",
+                budgetId: "budget-1",
+                budgetAmount: 10,
+                preventFurtherUsage: false,
+                budgetAlerting: example.argument("budgetAlerting"),
+                expiresAt: example.argument("expiresAt")
+            )
         }
     }
 }

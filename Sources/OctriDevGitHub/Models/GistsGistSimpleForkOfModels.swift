@@ -63,7 +63,7 @@ public struct GistSimpleForkOf: Codable, Sendable {
         gitPushUrl: String,
         htmlUrl: String,
         files: [String: GistSimpleForkOfFilesValue],
-        `public`: Bool,
+        public: Bool,
         createdAt: Date,
         updatedAt: Date,
         description: String?,
@@ -85,7 +85,7 @@ public struct GistSimpleForkOf: Codable, Sendable {
         self.gitPushUrl = gitPushUrl
         self.htmlUrl = htmlUrl
         self.files = files
-        self.`public` = `public`
+        self.public = `public`
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
@@ -101,45 +101,45 @@ public struct GistSimpleForkOf: Codable, Sendable {
     }
 }
 
-extension GistSimpleForkOf {
-    public init(from decoder: Decoder) throws {
+public extension GistSimpleForkOf {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.forksUrl = try container.sdkDecodeRequired(.forksUrl)
-        self.commitsUrl = try container.sdkDecodeRequired(.commitsUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.gitPullUrl = try container.sdkDecodeRequired(.gitPullUrl)
-        self.gitPushUrl = try container.sdkDecodeRequired(.gitPushUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.files = try container.sdkDecodeRequired(.files)
-        self.`public` = try container.sdkDecodeRequired(.`public`)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.comments = try container.sdkDecodeRequired(.comments)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
-        self.commentsEnabled = try container.sdkDecodeIfPresent(.commentsEnabled)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.truncated = try container.sdkDecodeIfPresent(.truncated)
-        self.forks = try container.sdkDecodeIfPresent(.forks)
-        self.history = try container.sdkDecodeIfPresent(.history)
+        url = try container.sdkDecodeRequired(.url)
+        forksUrl = try container.sdkDecodeRequired(.forksUrl)
+        commitsUrl = try container.sdkDecodeRequired(.commitsUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        gitPullUrl = try container.sdkDecodeRequired(.gitPullUrl)
+        gitPushUrl = try container.sdkDecodeRequired(.gitPushUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        files = try container.sdkDecodeRequired(.files)
+        self.public = try container.sdkDecodeRequired(.public)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        comments = try container.sdkDecodeRequired(.comments)
+        user = try container.sdkDecodeIfPresent(.user)
+        commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
+        commentsEnabled = try container.sdkDecodeIfPresent(.commentsEnabled)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        truncated = try container.sdkDecodeIfPresent(.truncated)
+        forks = try container.sdkDecodeIfPresent(.forks)
+        history = try container.sdkDecodeIfPresent(.history)
         try sdkValidateConstraints()
     }
 }
 
 extension GistSimpleForkOf {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("commits_url", self.commitsUrl)
-            try sdkValidateUri("git_pull_url", self.gitPullUrl)
-            try sdkValidateUri("git_push_url", self.gitPushUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("comments_url", self.commentsUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("commits_url", commitsUrl)
+        try sdkValidateUri("git_pull_url", gitPullUrl)
+        try sdkValidateUri("git_push_url", gitPushUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("comments_url", commentsUrl)
     }
 }
 
@@ -178,15 +178,15 @@ public struct BaseGistFilesValue: Codable, Sendable {
     }
 }
 
-extension BaseGistFilesValue {
-    public init(from decoder: Decoder) throws {
+public extension BaseGistFilesValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.language = try container.sdkDecodeIfPresent(.language)
-        self.rawUrl = try container.sdkDecodeIfPresent(.rawUrl)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.encoding = try container.sdkDecodeIfPresent(.encoding)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        type = try container.sdkDecodeIfPresent(.type)
+        language = try container.sdkDecodeIfPresent(.language)
+        rawUrl = try container.sdkDecodeIfPresent(.rawUrl)
+        size = try container.sdkDecodeIfPresent(.size)
+        encoding = try container.sdkDecodeIfPresent(.encoding)
     }
 }
 
@@ -220,14 +220,14 @@ public struct GistSimpleForkOfFilesValue: Codable, Sendable {
     }
 }
 
-extension GistSimpleForkOfFilesValue {
-    public init(from decoder: Decoder) throws {
+public extension GistSimpleForkOfFilesValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.language = try container.sdkDecodeIfPresent(.language)
-        self.rawUrl = try container.sdkDecodeIfPresent(.rawUrl)
-        self.size = try container.sdkDecodeIfPresent(.size)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        type = try container.sdkDecodeIfPresent(.type)
+        language = try container.sdkDecodeIfPresent(.language)
+        rawUrl = try container.sdkDecodeIfPresent(.rawUrl)
+        size = try container.sdkDecodeIfPresent(.size)
     }
 }
 
@@ -249,11 +249,11 @@ public struct ForbiddenGist: Codable, Sendable {
     }
 }
 
-extension ForbiddenGist {
-    public init(from decoder: Decoder) throws {
+public extension ForbiddenGist {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.block = try container.sdkDecodeIfPresent(.block)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
+        block = try container.sdkDecodeIfPresent(.block)
+        message = try container.sdkDecodeIfPresent(.message)
+        documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
     }
 }

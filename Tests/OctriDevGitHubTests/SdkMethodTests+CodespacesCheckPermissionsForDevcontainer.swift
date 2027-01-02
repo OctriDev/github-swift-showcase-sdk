@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesCheckPermissionsForDevcontainer")
         let actual = try await client.codespaces.checkPermissionsForDevcontainer(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "master",
-                    devcontainerPath: ".devcontainer/example/devcontainer.json"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "master",
+            devcontainerPath: ".devcontainer/example/devcontainer.json"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesCheckPermissionsForDevcontainer", "401")
         await example.expectError(401) {
-        try await client.codespaces.checkPermissionsForDevcontainer(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "master",
-                    devcontainerPath: ".devcontainer/example/devcontainer.json"
-                )
+            try await client.codespaces.checkPermissionsForDevcontainer(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "master",
+                devcontainerPath: ".devcontainer/example/devcontainer.json"
+            )
         }
     }
 }

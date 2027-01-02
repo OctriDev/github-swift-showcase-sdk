@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
     /// identify the organization, ruleset, and version to retrieve.
     ///
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - rulesetId: The ID of the ruleset.
     ///   - versionId: The ID of the version
-    public static func orgsGetOrgRulesetVersion(
+    static func orgsGetOrgRulesetVersion(
         config: ClientConfig,
         org: String,
         rulesetId: Int,
@@ -32,7 +32,7 @@ extension OrgsMethods {
                 "/rulesets/",
                 sdkPathParameter("ruleset_id", rulesetId),
                 "/history/",
-                sdkPathParameter("version_id", versionId)
+                sdkPathParameter("version_id", versionId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetArtifactAndLogRetentionSettingsOrganization")
         let actual = try await client.actions.getArtifactAndLogRetentionSettingsOrganization(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsGetArtifactAndLogRetentionSettingsOrganization", "403")
         await example.expectError(403) {
-        try await client.actions.getArtifactAndLogRetentionSettingsOrganization(
-                    org: "org"
-                )
+            try await client.actions.getArtifactAndLogRetentionSettingsOrganization(
+                org: "org"
+            )
         }
     }
 }

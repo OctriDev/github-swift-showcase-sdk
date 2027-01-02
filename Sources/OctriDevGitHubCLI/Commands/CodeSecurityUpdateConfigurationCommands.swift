@@ -34,7 +34,7 @@ enum CodeSecurityUpdateConfigurationCommands: CommandGroup {
                 "--secret-scanning-delegated-alert-dismissal",
                 "--secret-scanning-extended-metadata",
                 "--private-vulnerability-reporting",
-                "--enforcement"
+                "--enforcement",
             ],
             run: runCodeSecurityUpdateConfiguration
         ),

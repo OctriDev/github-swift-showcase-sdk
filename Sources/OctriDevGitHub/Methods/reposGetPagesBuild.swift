@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves information about a GitHub Pages build in a repository. Use `owner`, `repo`, and `build_id` to
     /// identify the repository and build; the response includes the build status, commit, duration, timestamps, error
     /// details, and pusher.
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetPagesBuild(
+    static func reposGetPagesBuild(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/pages/builds/",
-                sdkPathParameter("build_id", buildId)
+                sdkPathParameter("build_id", buildId),
             ].joined(),
             config: config,
             decoder: .json,

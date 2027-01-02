@@ -14,7 +14,6 @@ public indirect enum IssuesUpdateRequestBodyIssueFieldValuesItemValue: Sendable 
 }
 
 extension IssuesUpdateRequestBodyIssueFieldValuesItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -76,11 +75,11 @@ public struct IssuesCreateRequestBodyIssueFieldValuesItem: Codable, Sendable {
     }
 }
 
-extension IssuesCreateRequestBodyIssueFieldValuesItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesCreateRequestBodyIssueFieldValuesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fieldId = try container.sdkDecodeRequired(.fieldId)
-        self.value = try container.sdkDecodeRequired(.value)
+        fieldId = try container.sdkDecodeRequired(.fieldId)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -90,7 +89,6 @@ public indirect enum IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItemVal
 }
 
 extension IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -159,14 +157,14 @@ public struct IssuesUpdateResponseSuggestions: Codable, Sendable {
     }
 }
 
-extension IssuesUpdateResponseSuggestions {
-    public init(from decoder: Decoder) throws {
+public extension IssuesUpdateResponseSuggestions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.issueFieldValues = try container.sdkDecodeIfPresent(.issueFieldValues)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
-        self.state = try container.sdkDecodeIfPresent(.state)
+        type = try container.sdkDecodeIfPresent(.type)
+        issueFieldValues = try container.sdkDecodeIfPresent(.issueFieldValues)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
+        state = try container.sdkDecodeIfPresent(.state)
     }
 }
 
@@ -208,16 +206,16 @@ public struct IssuesUpdateResponseSuggestionsIssueFieldValuesItem: Codable, Send
     }
 }
 
-extension IssuesUpdateResponseSuggestionsIssueFieldValuesItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesUpdateResponseSuggestionsIssueFieldValuesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fieldId = try container.sdkDecodeIfPresent(.fieldId)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
-        self.ignored = try container.sdkDecodeIfPresent(.ignored)
-        self.ignoredReason = try container.sdkDecodeIfPresent(.ignoredReason)
+        fieldId = try container.sdkDecodeIfPresent(.fieldId)
+        value = try container.sdkDecodeIfPresent(.value)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
+        ignored = try container.sdkDecodeIfPresent(.ignored)
+        ignoredReason = try container.sdkDecodeIfPresent(.ignoredReason)
     }
 }
 
@@ -249,7 +247,6 @@ public indirect enum IssuesSetLabelsRequestBody: Sendable {
 }
 
 extension IssuesSetLabelsRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -282,11 +279,11 @@ extension IssuesSetLabelsRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             IssuesSetLabelsRequestBodyWithStringListLabels.self,
-            as: Self.issuesSetLabelsRequestBodyWithStringListLabels
+            as: issuesSetLabelsRequestBodyWithStringListLabels
         )
         closest.offer(
             IssuesSetLabelsRequestBodyWithObjectListLabels.self,
-            as: Self.issuesSetLabelsRequestBodyWithObjectListLabels
+            as: issuesSetLabelsRequestBodyWithObjectListLabels
         )
     }
 }
@@ -296,20 +293,24 @@ extension IssuesSetLabelsRequestBody {
         if let value = try? container.decode(
             IssuesSetLabelsRequestBodyWithStringListLabels.self
         ) {
-            return             .issuesSetLabelsRequestBodyWithStringListLabels(value)
+            return .issuesSetLabelsRequestBodyWithStringListLabels(value)
         }
-        if let value = try? container.decode([String].self) { return .stringList(value) }
+        if let value = try? container.decode([String].self) {
+            return .stringList(value)
+        }
         if let value = try? container.decode(
             IssuesSetLabelsRequestBodyWithObjectListLabels.self
         ) {
-            return             .issuesSetLabelsRequestBodyWithObjectListLabels(value)
+            return .issuesSetLabelsRequestBodyWithObjectListLabels(value)
         }
         if let value = try? container.decode(
             [IssuesSetLabelsRequestBodyObjectListItem].self
         ) {
-            return             .issuesSetLabelsRequestBodyObjectListItemList(value)
+            return .issuesSetLabelsRequestBodyObjectListItemList(value)
         }
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
         return nil
     }
 }
@@ -328,7 +329,6 @@ public indirect enum IssuesUpdateRequestBodyTitle: Sendable {
 }
 
 extension IssuesUpdateRequestBodyTitle: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -397,13 +397,13 @@ public struct IssuesAddLabelsRequestBodyObjectListItem: Codable, Sendable {
     }
 }
 
-extension IssuesAddLabelsRequestBodyObjectListItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesAddLabelsRequestBodyObjectListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
+        name = try container.sdkDecodeRequired(.name)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
     }
 }
 
@@ -437,11 +437,11 @@ public struct IssuesSetLabelsRequestBodyWithStringListLabels: Codable, Sendable 
     }
 }
 
-extension IssuesSetLabelsRequestBodyWithStringListLabels {
-    public init(from decoder: Decoder) throws {
+public extension IssuesSetLabelsRequestBodyWithStringListLabels {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        if let value = self.labels {
+        labels = try container.sdkDecodeIfPresent(.labels)
+        if let value = labels {
             try validateItems("labels", value, min: 1, max: nil)
         }
     }
@@ -468,11 +468,11 @@ public struct IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem: Codable,
     }
 }
 
-extension IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fieldId = try container.sdkDecodeRequired(.fieldId)
-        self.value = try container.sdkDecodeRequired(.value)
+        fieldId = try container.sdkDecodeRequired(.fieldId)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -491,11 +491,11 @@ public struct IssuesSetLabelsRequestBodyWithObjectListLabels: Codable, Sendable 
     }
 }
 
-extension IssuesSetLabelsRequestBodyWithObjectListLabels {
-    public init(from decoder: Decoder) throws {
+public extension IssuesSetLabelsRequestBodyWithObjectListLabels {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        if let value = self.labels {
+        labels = try container.sdkDecodeIfPresent(.labels)
+        if let value = labels {
             try validateItems("labels", value, min: 1, max: nil)
         }
     }
@@ -531,13 +531,13 @@ public struct IssuesAddLabelsRequestBodyObjectLabelsItemObject: Codable, Sendabl
     }
 }
 
-extension IssuesAddLabelsRequestBodyObjectLabelsItemObject {
-    public init(from decoder: Decoder) throws {
+public extension IssuesAddLabelsRequestBodyObjectLabelsItemObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
+        name = try container.sdkDecodeRequired(.name)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
     }
 }
 
@@ -574,10 +574,10 @@ public struct IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem: Codable,
     }
 }
 
-extension IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fieldId = try container.sdkDecodeRequired(.fieldId)
-        self.value = try container.sdkDecodeRequired(.value)
+        fieldId = try container.sdkDecodeRequired(.fieldId)
+        value = try container.sdkDecodeRequired(.value)
     }
 }

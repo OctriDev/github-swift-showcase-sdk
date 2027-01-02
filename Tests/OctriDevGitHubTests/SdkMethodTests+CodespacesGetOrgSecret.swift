@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesGetOrgSecret")
         let actual = try await client.codespaces.getOrgSecret(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            org: "org",
+            secretName: "Example Name"
+        )
         try example.expect(actual)
     }
 }

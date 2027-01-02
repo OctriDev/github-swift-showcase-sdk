@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets the current status of a GitHub Pages deployment. The authenticated user must have read permission for the
     /// GitHub Pages site.
     ///
@@ -18,7 +18,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - pagesDeploymentId: The ID of the Pages deployment. You can also give the
     ///     commit SHA of the deployment.
-    public static func reposGetPagesDeployment(
+    static func reposGetPagesDeployment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/pages/deployments/",
-                sdkPathParameter("pages_deployment_id", pagesDeploymentId)
+                sdkPathParameter("pages_deployment_id", pagesDeploymentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,7 +53,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - pagesDeploymentId: The ID of the Pages deployment. You can also give the
     ///     commit SHA of the deployment.
-    public static func reposCancelPagesDeployment(
+    static func reposCancelPagesDeployment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,7 +69,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/pages/deployments/",
                 sdkPathParameter("pages_deployment_id", pagesDeploymentId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             decoder: .empty,

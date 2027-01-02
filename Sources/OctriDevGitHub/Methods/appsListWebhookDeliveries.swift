@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must use a JWT to access
     /// this endpoint.
     ///
@@ -22,7 +22,7 @@ extension AppsMethods {
     ///     deliveries with a `status_code` in the 200-399 range (inclusive). A `status`
     ///     of `failure` returns deliveries with a `status_code` in the 400-599 range
     ///     (inclusive).
-    public static func appsListWebhookDeliveries(
+    static func appsListWebhookDeliveries(
         config: ClientConfig,
         perPage: Int? = nil,
         cursor: String? = nil,
@@ -41,7 +41,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListWebhookDeliveries",
             options: requestOptions,
-            errors: ["400": BasicError.self, "422": ValidationError.self])
+            errors: ["400": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -50,7 +51,7 @@ extension AppsMethods {
     /// endpoint.
     ///
     /// Returns a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
-    public static func appsGetWebhookDelivery(
+    static func appsGetWebhookDelivery(
         config: ClientConfig,
         deliveryId: Int,
         requestOptions: RequestOptions? = nil

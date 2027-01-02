@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// Get API request count statistics for an actor broken down by route within a specified time frame. Under normal
     /// conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
     /// periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetRouteStatsByActor(
+    func apiInsightsGetRouteStatsByActor(
         options: OrgsMethods.ApiInsightsGetRouteStatsByActorOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsRouteStats {
-        return try await OrgsMethods.apiInsightsGetRouteStatsByActor(
+        try await OrgsMethods.apiInsightsGetRouteStatsByActor(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -25,11 +25,11 @@ extension OrgsNamespace {
     /// Get API request count statistics for an actor broken down by route within a specified time frame. Under normal
     /// conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
     /// periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetRouteStatsByActorPaginated(
+    func apiInsightsGetRouteStatsByActorPaginated(
         options: OrgsMethods.ApiInsightsGetRouteStatsByActorOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiInsightsRouteStatsItem, Swift.Error> {
-        return OrgsMethods.apiInsightsGetRouteStatsByActorPaginated(
+        OrgsMethods.apiInsightsGetRouteStatsByActorPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -39,11 +39,11 @@ extension OrgsNamespace {
     /// Get API request statistics for all subjects within an organization within a specified time frame. Subjects can
     /// be users or GitHub Apps. Under normal conditions, you can expect API data to appear within 4–6 hours after
     /// making a request. During incidents or periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetSubjectStats(
+    func apiInsightsGetSubjectStats(
         options: OrgsMethods.ApiInsightsGetSubjectStatsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsSubjectStats {
-        return try await OrgsMethods.apiInsightsGetSubjectStats(
+        try await OrgsMethods.apiInsightsGetSubjectStats(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -53,11 +53,11 @@ extension OrgsNamespace {
     /// Get API request statistics for all subjects within an organization within a specified time frame. Subjects can
     /// be users or GitHub Apps. Under normal conditions, you can expect API data to appear within 4–6 hours after
     /// making a request. During incidents or periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetSubjectStatsPaginated(
+    func apiInsightsGetSubjectStatsPaginated(
         options: OrgsMethods.ApiInsightsGetSubjectStatsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiInsightsSubjectStatsItem, Swift.Error> {
-        return OrgsMethods.apiInsightsGetSubjectStatsPaginated(
+        OrgsMethods.apiInsightsGetSubjectStatsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -67,13 +67,13 @@ extension OrgsNamespace {
     /// Get overall statistics of API requests made within an organization by all users and apps within a specified time
     /// frame. Under normal conditions, you can expect API data to appear within 4–6 hours after making a request.
     /// During incidents or periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetSummaryStats(
+    func apiInsightsGetSummaryStats(
         org: String,
         minTimestamp: String,
         maxTimestamp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsSummaryStats {
-        return try await OrgsMethods.apiInsightsGetSummaryStats(
+        try await OrgsMethods.apiInsightsGetSummaryStats(
             config: config,
             org: org,
             minTimestamp: minTimestamp,
@@ -85,14 +85,14 @@ extension OrgsNamespace {
     /// Get overall statistics of API requests within the organization for a user. Under normal conditions, you can
     /// expect API data to appear within 4–6 hours after making a request. During incidents or periods of unusually high
     /// volume, it may take longer to show up.
-    public func apiInsightsGetSummaryStatsByUser(
+    func apiInsightsGetSummaryStatsByUser(
         org: String,
         userId: String,
         minTimestamp: String,
         maxTimestamp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsSummaryStats {
-        return try await OrgsMethods.apiInsightsGetSummaryStatsByUser(
+        try await OrgsMethods.apiInsightsGetSummaryStatsByUser(
             config: config,
             org: org,
             userId: userId,
@@ -106,7 +106,7 @@ extension OrgsNamespace {
     /// App installations, OAuth apps or other tokens on behalf of a user. Under normal conditions, you can expect API
     /// data to appear within 4–6 hours after making a request. During incidents or periods of unusually high volume, it
     /// may take longer to show up.
-    public func apiInsightsGetSummaryStatsByActor(
+    func apiInsightsGetSummaryStatsByActor(
         org: String,
         actorType: ApiInsightsGetRouteStatsByActorActorType,
         actorId: Int,
@@ -114,7 +114,7 @@ extension OrgsNamespace {
         maxTimestamp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsSummaryStats {
-        return try await OrgsMethods.apiInsightsGetSummaryStatsByActor(
+        try await OrgsMethods.apiInsightsGetSummaryStatsByActor(
             config: config,
             org: org,
             actorType: actorType,
@@ -128,14 +128,14 @@ extension OrgsNamespace {
     /// Get the number of API requests and rate-limited requests made within an organization over a specified time
     /// period. Under normal conditions, you can expect API data to appear within 4–6 hours after making a request.
     /// During incidents or periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetTimeStats(
+    func apiInsightsGetTimeStats(
         org: String,
         minTimestamp: String,
         timestampIncrement: String,
         maxTimestamp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsTimeStats {
-        return try await OrgsMethods.apiInsightsGetTimeStats(
+        try await OrgsMethods.apiInsightsGetTimeStats(
             config: config,
             org: org,
             minTimestamp: minTimestamp,
@@ -146,11 +146,11 @@ extension OrgsNamespace {
     }
 }
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// Get the number of API requests and rate-limited requests made within an organization by a specific user over a
     /// specified time period. Under normal conditions, you can expect API data to appear within 4–6 hours after making
     /// a request. During incidents or periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetTimeStatsByUser(
+    func apiInsightsGetTimeStatsByUser(
         org: String,
         userId: String,
         minTimestamp: String,
@@ -158,7 +158,7 @@ extension OrgsNamespace {
         maxTimestamp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsTimeStats {
-        return try await OrgsMethods.apiInsightsGetTimeStatsByUser(
+        try await OrgsMethods.apiInsightsGetTimeStatsByUser(
             config: config,
             org: org,
             userId: userId,
@@ -172,7 +172,7 @@ extension OrgsNamespace {
     /// Get the number of API requests and rate-limited requests made within an organization by a specific actor within
     /// a specified time period. Under normal conditions, you can expect API data to appear within 4–6 hours after
     /// making a request. During incidents or periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetTimeStatsByActor(
+    func apiInsightsGetTimeStatsByActor(
         org: String,
         actorType: ApiInsightsGetRouteStatsByActorActorType,
         actorId: Int,
@@ -181,7 +181,7 @@ extension OrgsNamespace {
         maxTimestamp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsTimeStats {
-        return try await OrgsMethods.apiInsightsGetTimeStatsByActor(
+        try await OrgsMethods.apiInsightsGetTimeStatsByActor(
             config: config,
             org: org,
             actorType: actorType,
@@ -196,11 +196,11 @@ extension OrgsNamespace {
     /// Get API usage statistics within an organization for a user broken down by the type of access. Under normal
     /// conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
     /// periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetUserStats(
+    func apiInsightsGetUserStats(
         options: OrgsMethods.ApiInsightsGetUserStatsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiInsightsUserStats {
-        return try await OrgsMethods.apiInsightsGetUserStats(
+        try await OrgsMethods.apiInsightsGetUserStats(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -210,11 +210,11 @@ extension OrgsNamespace {
     /// Get API usage statistics within an organization for a user broken down by the type of access. Under normal
     /// conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
     /// periods of unusually high volume, it may take longer to show up.
-    public func apiInsightsGetUserStatsPaginated(
+    func apiInsightsGetUserStatsPaginated(
         options: OrgsMethods.ApiInsightsGetUserStatsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ApiInsightsUserStatsItem, Swift.Error> {
-        return OrgsMethods.apiInsightsGetUserStatsPaginated(
+        OrgsMethods.apiInsightsGetUserStatsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

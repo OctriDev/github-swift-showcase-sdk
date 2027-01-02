@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit
     /// it to list all reactions; use `page` and `per_page` to paginate the results.
     ///
@@ -26,7 +26,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForIssue(
+    static func reactionsListForIssue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension ReactionsMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/reactions"
+                "/reactions",
             ].joined(),
             config: config,
             query: [
@@ -56,7 +56,8 @@ extension ReactionsMethods {
             decoder: .json,
             operationId: "reactionsListForIssue",
             options: requestOptions,
-            errors: ["404": BasicError.self, "410": BasicError.self])
+            errors: ["404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -78,7 +79,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForIssuePaginated(
+    static func reactionsListForIssuePaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -102,13 +103,13 @@ extension ReactionsMethods {
         ) { $0.items }
     }
 
-    public struct ReactionsListForIssuePage: Sendable {
+    struct ReactionsListForIssuePage: Sendable {
         public let data: [Reaction]
         public let items: [Reaction]
         public let hasMore: Bool
     }
 
-    public static func reactionsListForIssuePages(
+    static func reactionsListForIssuePages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -118,7 +119,7 @@ extension ReactionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReactionsListForIssuePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reactionsListForIssue(
@@ -131,7 +132,9 @@ extension ReactionsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReactionsListForIssuePage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

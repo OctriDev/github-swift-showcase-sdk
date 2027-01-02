@@ -15,10 +15,10 @@ public struct WebhookSecurityAndAnalysisChanges: Codable, Sendable {
     }
 }
 
-extension WebhookSecurityAndAnalysisChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAndAnalysisChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 
@@ -65,15 +65,15 @@ public struct WebhookSecurityAndAnalysis: Codable, Sendable {
     }
 }
 
-extension WebhookSecurityAndAnalysis {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAndAnalysis {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        changes = try container.sdkDecodeRequired(.changes)
+        repository = try container.sdkDecodeRequired(.repository)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 
@@ -89,9 +89,9 @@ public struct WebhookSecurityAndAnalysisChangesFrom: Codable, Sendable {
     }
 }
 
-extension WebhookSecurityAndAnalysisChangesFrom {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAndAnalysisChangesFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.securityAndAnalysis = try container.sdkDecodeIfPresent(.securityAndAnalysis)
+        securityAndAnalysis = try container.sdkDecodeIfPresent(.securityAndAnalysis)
     }
 }

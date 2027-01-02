@@ -97,46 +97,46 @@ public struct CodeScanningAlertItems: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeScanningAlertItems {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAlertItems {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.instancesUrl = try container.sdkDecodeRequired(.instancesUrl)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.dismissedBy = try container.sdkDecodeIfPresent(.dismissedBy)
-        self.dismissedAt = try container.sdkDecodeIfPresent(.dismissedAt)
-        self.dismissedReason = try container.sdkDecodeIfPresent(.dismissedReason)
-        self.rule = try container.sdkDecodeRequired(.rule)
-        self.tool = try container.sdkDecodeRequired(.tool)
-        self.mostRecentInstance = try container.sdkDecodeRequired(.mostRecentInstance)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.fixedAt = try container.sdkDecodeIfPresent(.fixedAt)
-        self.dismissedComment = try container.sdkDecodeIfPresent(.dismissedComment)
-        self.dismissalApprovedBy = try container.sdkDecodeIfPresent(.dismissalApprovedBy)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
+        number = try container.sdkDecodeRequired(.number)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        instancesUrl = try container.sdkDecodeRequired(.instancesUrl)
+        state = try container.sdkDecodeIfPresent(.state)
+        dismissedBy = try container.sdkDecodeIfPresent(.dismissedBy)
+        dismissedAt = try container.sdkDecodeIfPresent(.dismissedAt)
+        dismissedReason = try container.sdkDecodeIfPresent(.dismissedReason)
+        rule = try container.sdkDecodeRequired(.rule)
+        tool = try container.sdkDecodeRequired(.tool)
+        mostRecentInstance = try container.sdkDecodeRequired(.mostRecentInstance)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        fixedAt = try container.sdkDecodeIfPresent(.fixedAt)
+        dismissedComment = try container.sdkDecodeIfPresent(.dismissedComment)
+        dismissalApprovedBy = try container.sdkDecodeIfPresent(.dismissalApprovedBy)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
         try sdkValidateConstraints()
     }
 }
 
 extension CodeScanningAlertItems {
     func sdkValidateConstraints() throws {
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", sdkWireString(self.url))
-            try sdkValidateUri("html_url", sdkWireString(self.htmlUrl))
-            try sdkValidateUri("instances_url", sdkWireString(self.instancesUrl))
-        if let value = self.dismissedAt {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUri("url", sdkWireString(url))
+        try sdkValidateUri("html_url", sdkWireString(htmlUrl))
+        try sdkValidateUri("instances_url", sdkWireString(instancesUrl))
+        if let value = dismissedAt {
             try sdkValidateDateTime("dismissed_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-        if let value = self.fixedAt {
+        if let value = fixedAt {
             try sdkValidateDateTime("fixed_at", sdkWireString(value))
         }
-        if let value = self.dismissedComment {
+        if let value = dismissedComment {
             try validateLength("dismissed_comment", sdkWireString(value), min: nil, max: 280)
         }
     }

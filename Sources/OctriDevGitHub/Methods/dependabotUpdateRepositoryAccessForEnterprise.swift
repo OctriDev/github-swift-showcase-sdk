@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Updates repositories according to the list of repositories that enterprise admins have given Dependabot access
     /// to when they've updated dependencies across organizations in the enterprise. The authenticated user must be an
     /// enterprise owner to use this endpoint. **Example request body:** ```json { "repository_ids_to_add": [123, 456],
@@ -18,7 +18,7 @@ extension DependabotMethods {
     ///   - enterprise: The slug version of the enterprise name.
     ///   - repositoryIdsToAdd: List of repository IDs to add.
     ///   - repositoryIdsToRemove: List of repository IDs to remove.
-    public static func dependabotUpdateRepositoryAccessForEnterprise(
+    static func dependabotUpdateRepositoryAccessForEnterprise(
         config: ClientConfig,
         enterprise: String,
         repositoryIdsToAdd: [Int]? = nil,
@@ -54,7 +54,7 @@ extension DependabotMethods {
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
     ///   - defaultLevel: The default repository access level for Dependabot updates.
-    public static func dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+    static func dependabotSetRepositoryAccessDefaultLevelForEnterprise(
         config: ClientConfig,
         enterprise: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel,
@@ -67,7 +67,7 @@ extension DependabotMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/dependabot/repository-access/default-level"
+                "/dependabot/repository-access/default-level",
             ].joined(),
             config: config,
             body: requestBody,
@@ -86,8 +86,8 @@ struct DependabotUpdateRepositoryAccessForEnterpriseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.repositoryIdsToAdd, forKey: SdkCodingKey("repository_ids_to_add"))
-        try keyedContainer.encodeIfPresent(self.repositoryIdsToRemove, forKey: SdkCodingKey("repository_ids_to_remove"))
+        try keyedContainer.encodeIfPresent(repositoryIdsToAdd, forKey: SdkCodingKey("repository_ids_to_add"))
+        try keyedContainer.encodeIfPresent(repositoryIdsToRemove, forKey: SdkCodingKey("repository_ids_to_remove"))
     }
 }
 
@@ -106,6 +106,6 @@ struct DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBody: Encoda
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.defaultLevel, forKey: SdkCodingKey("default_level"))
+        try keyedContainer.encode(defaultLevel, forKey: SdkCodingKey("default_level"))
     }
 }

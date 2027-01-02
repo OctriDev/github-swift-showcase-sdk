@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
+public extension PullsNamespace {
     /// Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
     /// than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint.
     /// This endpoint supports the following custom media types. For more information, see "Media types." -
@@ -17,7 +17,7 @@ extension PullsNamespace {
     /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
     /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
     /// will include `body`, `body_text`, and `body_html`.
-    public func listCommits(
+    func listCommits(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -25,7 +25,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Commit] {
-        return try await PullsMethods.pullsListCommits(
+        try await PullsMethods.pullsListCommits(
             config: config,
             owner: owner,
             repo: repo,
@@ -45,7 +45,7 @@ extension PullsNamespace {
     /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
     /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
     /// will include `body`, `body_text`, and `body_html`.
-    public func listCommitsPaginated(
+    func listCommitsPaginated(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -53,7 +53,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Commit, Swift.Error> {
-        return PullsMethods.pullsListCommitsPaginated(
+        PullsMethods.pullsListCommitsPaginated(
             config: config,
             owner: owner,
             repo: repo,

@@ -38,7 +38,7 @@ enum CodespacesCommands: CommandGroup {
                 "--working-directory",
                 "--idle-timeout-minutes",
                 "--display-name",
-                "--retention-period-minutes"
+                "--retention-period-minutes",
             ],
             run: runCodespacesCreateWithRepoForAuthenticatedUser
         ),
@@ -54,7 +54,7 @@ enum CodespacesCommands: CommandGroup {
                 "--working-directory",
                 "--idle-timeout-minutes",
                 "--display-name",
-                "--retention-period-minutes"
+                "--retention-period-minutes",
             ],
             run: runCodespacesCreateWithPrForAuthenticatedUser
         ),

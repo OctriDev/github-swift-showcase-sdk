@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsNamespace {
+public extension MigrationsNamespace {
     /// List all the repositories for this organization migration.
-    public func listReposForOrg(
+    func listReposForOrg(
         org: String,
         migrationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await MigrationsMethods.migrationsListReposForOrg(
+        try await MigrationsMethods.migrationsListReposForOrg(
             config: config,
             org: org,
             migrationId: migrationId,
@@ -27,14 +27,14 @@ extension MigrationsNamespace {
     }
 
     /// List all the repositories for this organization migration.
-    public func listReposForOrgPaginated(
+    func listReposForOrgPaginated(
         org: String,
         migrationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return MigrationsMethods.migrationsListReposForOrgPaginated(
+        MigrationsMethods.migrationsListReposForOrgPaginated(
             config: config,
             org: org,
             migrationId: migrationId,
@@ -45,13 +45,13 @@ extension MigrationsNamespace {
     }
 
     /// Lists all the repositories for this user migration.
-    public func listReposForAuthenticatedUser(
+    func listReposForAuthenticatedUser(
         migrationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await MigrationsMethods.migrationsListReposForAuthenticatedUser(
+        try await MigrationsMethods.migrationsListReposForAuthenticatedUser(
             config: config,
             migrationId: migrationId,
             perPage: perPage,
@@ -61,13 +61,13 @@ extension MigrationsNamespace {
     }
 
     /// Lists all the repositories for this user migration.
-    public func listReposForAuthenticatedUserPaginated(
+    func listReposForAuthenticatedUserPaginated(
         migrationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return MigrationsMethods.migrationsListReposForAuthenticatedUserPaginated(
+        MigrationsMethods.migrationsListReposForAuthenticatedUserPaginated(
             config: config,
             migrationId: migrationId,
             perPage: perPage,

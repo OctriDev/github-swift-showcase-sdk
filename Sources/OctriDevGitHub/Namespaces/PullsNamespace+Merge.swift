@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
+public extension PullsNamespace {
     /// Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether
     /// or not the pull request has been merged; the response body is empty.
     @discardableResult
-    public func checkIfMerged(
+    func checkIfMerged(
         owner: String,
         repo: String,
         pullNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PullsMethods.pullsCheckIfMerged(
+        try await PullsMethods.pullsCheckIfMerged(
             config: config,
             owner: owner,
             repo: repo,
@@ -30,7 +30,7 @@ extension PullsNamespace {
     /// requests or merging with a merge queue. Merges a pull request into the base branch. This endpoint triggers
     /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
     /// information, see "Rate limits for the API" and "Best practices for using the REST API."
-    public func merge(
+    func merge(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -40,7 +40,7 @@ extension PullsNamespace {
         mergeMethod: PullsMergeRequestBodyMergeMethod? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestMergeResult {
-        return try await PullsMethods.pullsMerge(
+        try await PullsMethods.pullsMerge(
             config: config,
             owner: owner,
             repo: repo,

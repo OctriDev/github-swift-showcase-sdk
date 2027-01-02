@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListPullRequestsAssociatedWithCommit")
         await example.expectRefusal {
-        try await client.repos.listPullRequestsAssociatedWithCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.repos.listPullRequestsAssociatedWithCommit(
+                owner: "octocat",
+                repo: "Hello-World",
+                commitSha: "commit_sha",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -24,13 +24,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("reposListPullRequestsAssociatedWithCommit", "409")
         await example.expectError(409) {
-        try await client.repos.listPullRequestsAssociatedWithCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.repos.listPullRequestsAssociatedWithCommit(
+                owner: "octocat",
+                repo: "Hello-World",
+                commitSha: "commit_sha",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

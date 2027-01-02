@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Lists the people following the specified user. If the specified user has a private profile, this endpoint
     /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
     /// user returns the list even if the token has no OAuth scopes.
-    public func listFollowersForUser(
+    func listFollowersForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await UsersMethods.usersListFollowersForUser(
+        try await UsersMethods.usersListFollowersForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -29,13 +29,13 @@ extension UsersNamespace {
     /// Lists the people following the specified user. If the specified user has a private profile, this endpoint
     /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
     /// user returns the list even if the token has no OAuth scopes.
-    public func listFollowersForUserPaginated(
+    func listFollowersForUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return UsersMethods.usersListFollowersForUserPaginated(
+        UsersMethods.usersListFollowersForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
     /// following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
     /// is not a GitHub member, the `login` field in the return hash will be `null`. > [!NOTE] > You can also specify a
@@ -20,7 +20,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListPendingInvitationsInOrg(
+    static func teamsListPendingInvitationsInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -35,13 +35,14 @@ extension TeamsMethods {
                 sdkPathParameter("org", org),
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
-                "/invitations"
+                "/invitations",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListPendingInvitationsInOrg", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListPendingInvitationsInOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -57,7 +58,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListPendingInvitationsInOrgPaginated(
+    static func teamsListPendingInvitationsInOrgPaginated(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -77,13 +78,13 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct TeamsListPendingInvitationsInOrgPage: Sendable {
+    struct TeamsListPendingInvitationsInOrgPage: Sendable {
         public let data: [OrganizationInvitation]
         public let items: [OrganizationInvitation]
         public let hasMore: Bool
     }
 
-    public static func teamsListPendingInvitationsInOrgPages(
+    static func teamsListPendingInvitationsInOrgPages(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -91,7 +92,7 @@ extension TeamsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamsListPendingInvitationsInOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await teamsListPendingInvitationsInOrg(
@@ -102,7 +103,9 @@ extension TeamsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     TeamsListPendingInvitationsInOrgPage(data: pageItems, items: pageItems, hasMore: true)
                 )

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
-    public struct IssuesListForOrgOptions: Codable, Sendable {
+public extension IssuesMethods {
+    struct IssuesListForOrgOptions: Codable, Sendable {
         public var org: String
         public var filter: IssuesListForOrgFilter?
         public var state: IssuesListForOrgState?
@@ -77,7 +77,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListForOrg(
+    static func issuesListForOrg(
         config: ClientConfig,
         options: IssuesListForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -104,7 +104,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListForOrg",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -140,7 +141,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListForOrgPaginated(
+    static func issuesListForOrgPaginated(
         config: ClientConfig,
         options: IssuesListForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -148,13 +149,13 @@ extension IssuesMethods {
         sdkItems(issuesListForOrgPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct IssuesListForOrgPage: Sendable {
+    struct IssuesListForOrgPage: Sendable {
         public let data: [Issue]
         public let items: [Issue]
         public let hasMore: Bool
     }
 
-    public static func issuesListForOrgPages(
+    static func issuesListForOrgPages(
         config: ClientConfig,
         options: IssuesListForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -170,7 +171,9 @@ extension IssuesMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(IssuesListForOrgPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

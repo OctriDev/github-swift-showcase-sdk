@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersAddSocialAccountForAuthenticatedUser")
         let actual = try await client.users.addSocialAccountForAuthenticatedUser(
-                    accountUrls: ["https://facebook.com/GitHub", "https://www.youtube.com/@GitHub"]
-                )
+            accountUrls: ["https://facebook.com/GitHub", "https://www.youtube.com/@GitHub"]
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersAddSocialAccountForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.addSocialAccountForAuthenticatedUser(
-                    accountUrls: ["https://facebook.com/GitHub", "https://www.youtube.com/@GitHub"]
-                )
+            try await client.users.addSocialAccountForAuthenticatedUser(
+                accountUrls: ["https://facebook.com/GitHub", "https://www.youtube.com/@GitHub"]
+            )
         }
     }
 }

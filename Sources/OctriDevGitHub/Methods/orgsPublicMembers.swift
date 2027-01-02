@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Members of an organization can choose to have their membership publicized or not.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListPublicMembers(
+    static func orgsListPublicMembers(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -30,7 +30,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListPublicMembers", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListPublicMembers", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -42,7 +43,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListPublicMembersPaginated(
+    static func orgsListPublicMembersPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -60,20 +61,20 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListPublicMembersPage: Sendable {
+    struct OrgsListPublicMembersPage: Sendable {
         public let data: [SimpleUser]
         public let items: [SimpleUser]
         public let hasMore: Bool
     }
 
-    public static func orgsListPublicMembersPages(
+    static func orgsListPublicMembersPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListPublicMembersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListPublicMembers(
@@ -83,7 +84,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsListPublicMembersPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

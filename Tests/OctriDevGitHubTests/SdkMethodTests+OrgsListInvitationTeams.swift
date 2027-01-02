@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListInvitationTeams")
         await example.expectRefusal {
-        try await client.orgs.listInvitationTeams(
-                    org: "org",
-                    invitationId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.orgs.listInvitationTeams(
+                org: "org",
+                invitationId: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -23,12 +23,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsListInvitationTeams", "404")
         await example.expectError(404) {
-        try await client.orgs.listInvitationTeams(
-                    org: "org",
-                    invitationId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.orgs.listInvitationTeams(
+                org: "org",
+                invitationId: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

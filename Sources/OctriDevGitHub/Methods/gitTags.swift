@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// Note that creating a tag object does not create the reference that makes a tag in Git. If you want to create an
     /// annotated tag in Git, you have to do this call to create the tag object, and then
     /// [create](https://docs.github.com/rest/git/refs#create-a-reference) the `refs/tags/[tag]` reference. If you want
     /// to create a lightweight tag, you only have to [create](https://docs.github.com/rest/git/refs#create-a-reference)
     /// the tag reference - this call would be unnecessary. **Signature verification object** The response will include
     /// a `verification` object that describes the result of verifying the commit's signature. The following fields are
-    /// included in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` |
+    /// included in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified`
+    /// |
     /// `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. | | `reason` |
     /// `string` | The reason for verified value. Possible values and their meanings are enumerated in table below. | |
     /// `signature` | `string` | The signature that was extracted from the commit. | | `payload` | `string` | The value
@@ -39,7 +40,7 @@ extension GitMethods {
     ///   - type: The type of the object we're tagging. Normally this is a `commit`
     ///     but it can also be a `tree` or a `blob`.
     ///   - tagger: An object with information about the individual creating the tag.
-    public static func gitCreateTag(
+    static func gitCreateTag(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -92,10 +93,10 @@ struct GitCreateTagRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tag, forKey: SdkCodingKey("tag"))
-        try keyedContainer.encode(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encode(self.object, forKey: SdkCodingKey("object"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encodeIfPresent(self.tagger, forKey: SdkCodingKey("tagger"))
+        try keyedContainer.encode(tag, forKey: SdkCodingKey("tag"))
+        try keyedContainer.encode(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encode(object, forKey: SdkCodingKey("object"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encodeIfPresent(tagger, forKey: SdkCodingKey("tagger"))
     }
 }

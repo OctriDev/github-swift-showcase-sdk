@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Users with push access to the repository can delete a release.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - releaseId: The unique identifier of the release.
-    public static func reposDeleteRelease(
+    static func reposDeleteRelease(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,7 +31,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/releases/",
-                sdkPathParameter("release_id", releaseId)
+                sdkPathParameter("release_id", releaseId),
             ].joined(),
             config: config,
             decoder: .empty,

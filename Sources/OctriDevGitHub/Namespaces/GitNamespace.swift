@@ -23,7 +23,7 @@ public final class GitNamespace: Sendable {
         encoding: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ShortBlob {
-        return try await GitMethods.gitCreateBlob(
+        try await GitMethods.gitCreateBlob(
             config: config,
             owner: owner,
             repo: repo,
@@ -47,7 +47,7 @@ public final class GitNamespace: Sendable {
         fileSha: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Blob {
-        return try await GitMethods.gitGetBlob(
+        try await GitMethods.gitGetBlob(
             config: config,
             owner: owner,
             repo: repo,
@@ -67,9 +67,11 @@ public final class GitNamespace: Sendable {
     /// `verification` object: | Value | Description | | ----- | ----------- | | `expired_key` | The key that made the
     /// signature is expired. | | `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key
     /// that made the signature. | | `gpgverify_error` | There was an error communicating with the signature
-    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable. | |
+    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable.
+    /// | |
     /// `unsigned` | The object does not include a signature. | | `unknown_signature_type` | A non-PGP signature was
-    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. | |
+    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. |
+    /// |
     /// `unverified_email` | The `committer` email address in the commit was associated with a user, but the email
     /// address is not verified on their account. | | `bad_email` | The `committer` email address in the commit is not
     /// included in the identities of the PGP key that made the signature. | | `unknown_key` | The key that made the
@@ -79,7 +81,7 @@ public final class GitNamespace: Sendable {
         options: GitMethods.GitCreateCommitOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitCommit {
-        return try await GitMethods.gitCreateCommit(config: config, options: options, requestOptions: requestOptions)
+        try await GitMethods.gitCreateCommit(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Gets a Git [commit object](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects). To get the contents of a
@@ -87,7 +89,8 @@ public final class GitNamespace: Sendable {
     /// that describes the result of verifying the commit's signature. The following fields are included in the
     /// `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` | `boolean` |
     /// Indicates whether GitHub considers the signature in this commit to be verified. | | `reason` | `string` | The
-    /// reason for verified value. Possible values and their meanings are enumerated in the table below. | | `signature` |
+    /// reason for verified value. Possible values and their meanings are enumerated in the table below. | | `signature`
+    /// |
     /// `string` | The signature that was extracted from the commit. | | `payload` | `string` | The value that was
     /// signed. | | `verified_at` | `string` | The date the signature was verified by GitHub. | These are the possible
     /// values for `reason` in the `verification` object: | Value | Description | | ----- | ----------- | |
@@ -99,7 +102,8 @@ public final class GitNamespace: Sendable {
     /// with the `committer` email address in the commit. | | `unverified_email` | The `committer` email address in the
     /// commit was associated with a user, but the email address is not verified on their account. | | `bad_email` | The
     /// `committer` email address in the commit is not included in the identities of the PGP key that made the
-    /// signature. | | `unknown_key` | The key that made the signature has not been registered with any user's account. | |
+    /// signature. | | `unknown_key` | The key that made the signature has not been registered with any user's account.
+    /// | |
     /// `malformed_signature` | There was an…
     public func getCommit(
         owner: String,
@@ -107,7 +111,7 @@ public final class GitNamespace: Sendable {
         commitSha: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitCommit {
-        return try await GitMethods.gitGetCommit(
+        try await GitMethods.gitGetCommit(
             config: config,
             owner: owner,
             repo: repo,
@@ -133,7 +137,7 @@ public final class GitNamespace: Sendable {
         ref: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GitRef] {
-        return try await GitMethods.gitListMatchingRefs(
+        try await GitMethods.gitListMatchingRefs(
             config: config,
             owner: owner,
             repo: repo,
@@ -153,7 +157,7 @@ public final class GitNamespace: Sendable {
         ref: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitRef {
-        return try await GitMethods.gitGetRef(
+        try await GitMethods.gitGetRef(
             config: config,
             owner: owner,
             repo: repo,
@@ -171,7 +175,7 @@ public final class GitNamespace: Sendable {
         sha: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitRef {
-        return try await GitMethods.gitCreateRef(
+        try await GitMethods.gitCreateRef(
             config: config,
             owner: owner,
             repo: repo,
@@ -191,7 +195,7 @@ public final class GitNamespace: Sendable {
         force: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitRef {
-        return try await GitMethods.gitUpdateRef(
+        try await GitMethods.gitUpdateRef(
             config: config,
             owner: owner,
             repo: repo,
@@ -203,19 +207,19 @@ public final class GitNamespace: Sendable {
     }
 }
 
-extension GitNamespace {
+public extension GitNamespace {
     /// Deletes a Git reference from a repository. Use `owner` and `repo` to identify the repository and `ref` to select
     /// the reference to remove. The default branch cannot be deleted.
     ///
     /// Deletes the provided reference.
     @discardableResult
-    public func deleteRef(
+    func deleteRef(
         owner: String,
         repo: String,
         ref: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await GitMethods.gitDeleteRef(
+        try await GitMethods.gitDeleteRef(
             config: config,
             owner: owner,
             repo: repo,
@@ -230,7 +234,8 @@ extension GitNamespace {
     /// to create a lightweight tag, you only have to [create](https://docs.github.com/rest/git/refs#create-a-reference)
     /// the tag reference - this call would be unnecessary. **Signature verification object** The response will include
     /// a `verification` object that describes the result of verifying the commit's signature. The following fields are
-    /// included in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` |
+    /// included in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified`
+    /// |
     /// `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. | | `reason` |
     /// `string` | The reason for verified value. Possible values and their meanings are enumerated in table below. | |
     /// `signature` | `string` | The signature that was extracted from the commit. | | `payload` | `string` | The value
@@ -243,7 +248,7 @@ extension GitNamespace {
     /// `unknown_signature_type` | A non-PGP signature was found in the commit. | | `no_user` | No user was associated
     /// with the `committer` email address in the commit. | | `unverified_email` | The `committer` email address in the
     /// commit was associated with a user, but the…
-    public func createTag(
+    func createTag(
         owner: String,
         repo: String,
         tag: String,
@@ -253,7 +258,7 @@ extension GitNamespace {
         tagger: GitCreateTagRequestBodyTagger? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitTag {
-        return try await GitMethods.gitCreateTag(
+        try await GitMethods.gitCreateTag(
             config: config,
             owner: owner,
             repo: repo,
@@ -271,7 +276,8 @@ extension GitNamespace {
     /// signature verified or unverified.
     ///
     /// **Signature verification object** The response will include a `verification` object that describes the result of
-    /// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
+    /// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type
+    /// |
     /// Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
     /// signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible
     /// values and their meanings are enumerated in table below. | | `signature` | `string` | The signature that was
@@ -280,22 +286,24 @@ extension GitNamespace {
     /// `verification` object: | Value | Description | | ----- | ----------- | | `expired_key` | The key that made the
     /// signature is expired. | | `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key
     /// that made the signature. | | `gpgverify_error` | There was an error communicating with the signature
-    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable. | |
+    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable.
+    /// | |
     /// `unsigned` | The object does not include a signature. | | `unknown_signature_type` | A non-PGP signature was
-    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. | |
+    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. |
+    /// |
     /// `unverified_email` | The `committer` email address in the commit was associated with a user, but the email
     /// address is not verified on their account. | | `bad_email` | The `committer` email address in the commit is not
     /// included in the identities of the PGP key that made the signature. | | `unknown_key` | The key that made the
     /// signature has not been registered with any user's account. | | `malformed_signature` | There was an error
     /// parsing the signature. | | `invalid` | The signature could not be cryptographically verified using the key whose
     /// key-id was found in the…
-    public func getTag(
+    func getTag(
         owner: String,
         repo: String,
         tagSha: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitTag {
-        return try await GitMethods.gitGetTag(
+        try await GitMethods.gitGetTag(
             config: config,
             owner: owner,
             repo: repo,
@@ -311,14 +319,14 @@ extension GitNamespace {
     /// commit](https://docs.github.com/rest/git/commits#create-a-commit)" and "[Update a
     /// reference](https://docs.github.com/rest/git/refs#update-a-reference)." Returns an error if you try to delete a
     /// file that does not exist.
-    public func createTree(
+    func createTree(
         owner: String,
         repo: String,
         tree: [GitCreateTreeRequestBodyTreeItem],
         baseTree: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitTree {
-        return try await GitMethods.gitCreateTree(
+        try await GitMethods.gitCreateTree(
             config: config,
             owner: owner,
             repo: repo,
@@ -332,14 +340,14 @@ extension GitNamespace {
     /// then the number of items in the `tree` array exceeded our maximum limit. If you need to fetch more items, use
     /// the non-recursive method of fetching trees, and fetch one sub-tree at a time. > [!NOTE] > The limit for the
     /// `tree` array is 100,000 entries with a maximum size of 7 MB when using the `recursive` parameter.
-    public func getTree(
+    func getTree(
         owner: String,
         repo: String,
         treeSha: String,
         recursive: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GitTree {
-        return try await GitMethods.gitGetTree(
+        try await GitMethods.gitGetTree(
             config: config,
             owner: owner,
             repo: repo,

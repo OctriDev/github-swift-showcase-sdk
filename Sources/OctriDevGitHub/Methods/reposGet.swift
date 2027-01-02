@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this
     /// repository was forked from, `source` is the ultimate source for the network. > [!NOTE] > - In order to see the
     /// `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGet(
+    static func reposGet(
         config: ClientConfig,
         owner: String,
         repo: String,

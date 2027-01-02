@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// List repositories that an app installation can access.
-    public func listReposAccessibleToInstallation(
+    func listReposAccessibleToInstallation(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsListReposAccessibleToInstallationResponse {
-        return try await AppsMethods.appsListReposAccessibleToInstallation(
+        try await AppsMethods.appsListReposAccessibleToInstallation(
             config: config,
             perPage: perPage,
             page: page,
@@ -23,12 +23,12 @@ extension AppsNamespace {
     }
 
     /// List repositories that an app installation can access.
-    public func listReposAccessibleToInstallationPaginated(
+    func listReposAccessibleToInstallationPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AppsListReposAccessibleToInstallationResponseRepositoriesItem, Swift.Error> {
-        return AppsMethods.appsListReposAccessibleToInstallationPaginated(
+        AppsMethods.appsListReposAccessibleToInstallationPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -41,7 +41,7 @@ extension AppsNamespace {
     /// revoked installation token must have a new installation token to work. You can create a new token using the
     /// "Create an installation access token for an app" endpoint.
     @discardableResult
-    public func revokeInstallationAccessToken(requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await AppsMethods.appsRevokeInstallationAccessToken(config: config, requestOptions: requestOptions)
+    func revokeInstallationAccessToken(requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
+        try await AppsMethods.appsRevokeInstallationAccessToken(config: config, requestOptions: requestOptions)
     }
 }

@@ -40,7 +40,7 @@ enum ActionsWorkflowsCommands: CommandGroup {
                 "--created",
                 "--exclude-pull-requests",
                 "--check-suite-id",
-                "--head-sha"
+                "--head-sha",
             ],
             run: runActionsListWorkflowRuns
         ),

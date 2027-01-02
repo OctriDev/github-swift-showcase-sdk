@@ -24,7 +24,7 @@ public final class PackagesNamespace: Sendable {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Package] {
-        return try await PackagesMethods.packagesListPackagesForOrganization(
+        try await PackagesMethods.packagesListPackagesForOrganization(
             config: config,
             org: org,
             packageType: packageType,
@@ -46,7 +46,7 @@ public final class PackagesNamespace: Sendable {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Package, Swift.Error> {
-        return PackagesMethods.packagesListPackagesForOrganizationPaginated(
+        PackagesMethods.packagesListPackagesForOrganizationPaginated(
             config: config,
             org: org,
             packageType: packageType,
@@ -65,7 +65,7 @@ public final class PackagesNamespace: Sendable {
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Package {
-        return try await PackagesMethods.packagesGetPackageForOrganization(
+        try await PackagesMethods.packagesGetPackageForOrganization(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -88,7 +88,7 @@ public final class PackagesNamespace: Sendable {
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesDeletePackageForOrg(
+        try await PackagesMethods.packagesDeletePackageForOrg(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -107,7 +107,7 @@ public final class PackagesNamespace: Sendable {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Package] {
-        return try await PackagesMethods.packagesListPackagesForAuthenticatedUser(
+        try await PackagesMethods.packagesListPackagesForAuthenticatedUser(
             config: config,
             packageType: packageType,
             visibility: visibility,
@@ -127,7 +127,7 @@ public final class PackagesNamespace: Sendable {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Package, Swift.Error> {
-        return PackagesMethods.packagesListPackagesForAuthenticatedUserPaginated(
+        PackagesMethods.packagesListPackagesForAuthenticatedUserPaginated(
             config: config,
             packageType: packageType,
             visibility: visibility,
@@ -145,7 +145,7 @@ public final class PackagesNamespace: Sendable {
         packageName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Package {
-        return try await PackagesMethods.packagesGetPackageForAuthenticatedUser(
+        try await PackagesMethods.packagesGetPackageForAuthenticatedUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -163,7 +163,7 @@ public final class PackagesNamespace: Sendable {
         packageName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesDeletePackageForAuthenticatedUser(
+        try await PackagesMethods.packagesDeletePackageForAuthenticatedUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -172,11 +172,11 @@ public final class PackagesNamespace: Sendable {
     }
 }
 
-extension PackagesNamespace {
+public extension PackagesNamespace {
     /// Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
     /// access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
     /// permissions for GitHub Packages."
-    public func listPackagesForUser(
+    func listPackagesForUser(
         username: String,
         packageType: PackagesListPackagesForUserPackageType,
         visibility: PackagesListPackagesForOrganizationVisibility? = nil,
@@ -184,7 +184,7 @@ extension PackagesNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Package] {
-        return try await PackagesMethods.packagesListPackagesForUser(
+        try await PackagesMethods.packagesListPackagesForUser(
             config: config,
             username: username,
             packageType: packageType,
@@ -198,7 +198,7 @@ extension PackagesNamespace {
     /// Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
     /// access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
     /// permissions for GitHub Packages."
-    public func listPackagesForUserPaginated(
+    func listPackagesForUserPaginated(
         username: String,
         packageType: PackagesListPackagesForUserPackageType,
         visibility: PackagesListPackagesForOrganizationVisibility? = nil,
@@ -206,7 +206,7 @@ extension PackagesNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Package, Swift.Error> {
-        return PackagesMethods.packagesListPackagesForUserPaginated(
+        PackagesMethods.packagesListPackagesForUserPaginated(
             config: config,
             username: username,
             packageType: packageType,
@@ -220,13 +220,13 @@ extension PackagesNamespace {
     /// Gets a specific package metadata for a public package owned by a user. OAuth app tokens and personal access
     /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
     /// permissions for GitHub Packages."
-    public func getPackageForUser(
+    func getPackageForUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Package {
-        return try await PackagesMethods.packagesGetPackageForUser(
+        try await PackagesMethods.packagesGetPackageForUser(
             config: config,
             packageType: packageType,
             packageName: packageName,
@@ -242,13 +242,13 @@ extension PackagesNamespace {
     /// app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to use
     /// this endpoint. For more information, see "About permissions for GitHub Packages."
     @discardableResult
-    public func deletePackageForUser(
+    func deletePackageForUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PackagesMethods.packagesDeletePackageForUser(
+        try await PackagesMethods.packagesDeletePackageForUser(
             config: config,
             packageType: packageType,
             packageName: packageName,

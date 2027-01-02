@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListAttestations")
         let actual = try await client.repos.listAttestations(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    subjectDigest: "subject_digest",
-                    perPage: 30,
-                    before: "before",
-                    after: "after",
-                    predicateType: "predicate_type"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            subjectDigest: "subject_digest",
+            perPage: 30,
+            before: "before",
+            after: "after",
+            predicateType: "predicate_type"
+        )
         try example.expect(actual)
     }
 }

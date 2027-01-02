@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
     /// `targets` to filter by a comma-separated list of rule targets.
     ///
     /// Get all the rulesets for a repository.
-    public func getRepoRulesets(
+    func getRepoRulesets(
         owner: String,
         repo: String,
         perPage: Int? = nil,
@@ -21,7 +21,7 @@ extension ReposNamespace {
         targets: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RepositoryRuleset] {
-        return try await ReposMethods.reposGetRepoRulesets(
+        try await ReposMethods.reposGetRepoRulesets(
             config: config,
             owner: owner,
             repo: repo,
@@ -37,7 +37,7 @@ extension ReposNamespace {
     /// `targets` to filter by a comma-separated list of rule targets.
     ///
     /// Get all the rulesets for a repository.
-    public func getRepoRulesetsPaginated(
+    func getRepoRulesetsPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
@@ -46,7 +46,7 @@ extension ReposNamespace {
         targets: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RepositoryRuleset, Swift.Error> {
-        return ReposMethods.reposGetRepoRulesetsPaginated(
+        ReposMethods.reposGetRepoRulesetsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -63,11 +63,11 @@ extension ReposNamespace {
     /// which rules it enforces. You can also configure actors that can bypass the ruleset with `bypass_actors`.
     ///
     /// Create a ruleset for a repository.
-    public func createRepoRuleset(
+    func createRepoRuleset(
         options: ReposMethods.ReposCreateRepoRulesetOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposCreateRepoRuleset(
+        try await ReposMethods.reposCreateRepoRuleset(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -76,11 +76,11 @@ extension ReposNamespace {
 
     /// Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
     /// repository."
-    public func getRepoRuleSuites(
+    func getRepoRuleSuites(
         options: ReposMethods.ReposGetRepoRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RuleSuites {
-        return try await ReposMethods.reposGetRepoRuleSuites(
+        try await ReposMethods.reposGetRepoRuleSuites(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -89,11 +89,11 @@ extension ReposNamespace {
 
     /// Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
     /// repository."
-    public func getRepoRuleSuitesPaginated(
+    func getRepoRuleSuitesPaginated(
         options: ReposMethods.ReposGetRepoRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RuleSuitesItem, Swift.Error> {
-        return ReposMethods.reposGetRepoRuleSuitesPaginated(
+        ReposMethods.reposGetRepoRuleSuitesPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -102,14 +102,14 @@ extension ReposNamespace {
 
     /// Gets information about a suite of rule evaluations from within a repository. For more information, see "Managing
     /// rulesets for a repository."
-    public func getRepoRuleSuite(
+    func getRepoRuleSuite(
         owner: String,
         repo: String,
         ruleSuiteId: Int,
         includeMetadata: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RuleSuite {
-        return try await ReposMethods.reposGetRepoRuleSuite(
+        try await ReposMethods.reposGetRepoRuleSuite(
             config: config,
             owner: owner,
             repo: repo,
@@ -121,14 +121,14 @@ extension ReposNamespace {
 
     /// Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors` property
     /// is only returned if the user making the API request has write access to the ruleset.
-    public func getRepoRuleset(
+    func getRepoRuleset(
         owner: String,
         repo: String,
         rulesetId: Int,
         includesParents: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposGetRepoRuleset(
+        try await ReposMethods.reposGetRepoRuleset(
             config: config,
             owner: owner,
             repo: repo,
@@ -143,11 +143,11 @@ extension ReposNamespace {
     /// before enforcement; this option is available only with GitHub Enterprise.
     ///
     /// Update a ruleset for a repository.
-    public func updateRepoRuleset(
+    func updateRepoRuleset(
         options: ReposMethods.ReposUpdateRepoRulesetOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryRuleset {
-        return try await ReposMethods.reposUpdateRepoRuleset(
+        try await ReposMethods.reposUpdateRepoRuleset(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -155,19 +155,19 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and specify the ruleset
     /// with `ruleset_id`. The operation returns no content when the ruleset is deleted.
     ///
     /// Delete a ruleset for a repository.
     @discardableResult
-    public func deleteRepoRuleset(
+    func deleteRepoRuleset(
         owner: String,
         repo: String,
         rulesetId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteRepoRuleset(
+        try await ReposMethods.reposDeleteRepoRuleset(
             config: config,
             owner: owner,
             repo: repo,
@@ -181,7 +181,7 @@ extension ReposNamespace {
     /// time.
     ///
     /// Get the history of a repository ruleset.
-    public func getRepoRulesetHistory(
+    func getRepoRulesetHistory(
         owner: String,
         repo: String,
         rulesetId: Int,
@@ -189,7 +189,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RulesetVersion] {
-        return try await ReposMethods.reposGetRepoRulesetHistory(
+        try await ReposMethods.reposGetRepoRulesetHistory(
             config: config,
             owner: owner,
             repo: repo,
@@ -205,7 +205,7 @@ extension ReposNamespace {
     /// time.
     ///
     /// Get the history of a repository ruleset.
-    public func getRepoRulesetHistoryPaginated(
+    func getRepoRulesetHistoryPaginated(
         owner: String,
         repo: String,
         rulesetId: Int,
@@ -213,7 +213,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RulesetVersion, Swift.Error> {
-        return ReposMethods.reposGetRepoRulesetHistoryPaginated(
+        ReposMethods.reposGetRepoRulesetHistoryPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -229,14 +229,14 @@ extension ReposNamespace {
     /// details and the ruleset state for that version.
     ///
     /// Get a version of a repository ruleset.
-    public func getRepoRulesetVersion(
+    func getRepoRulesetVersion(
         owner: String,
         repo: String,
         rulesetId: Int,
         versionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> RulesetVersionWithState {
-        return try await ReposMethods.reposGetRepoRulesetVersion(
+        try await ReposMethods.reposGetRepoRulesetVersion(
             config: config,
             owner: owner,
             repo: repo,

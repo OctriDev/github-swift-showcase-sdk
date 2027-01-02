@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Creates a codespace owned by the authenticated user for a repository or pull request. Provide either
     /// `repository_id` or `pull_request`, but not both, and use `geo` to select a region when needed. A 202 response
     /// indicates that creation partially failed and is being retried in the background.
@@ -15,7 +15,7 @@ extension CodespacesMethods {
     /// Creates a new codespace, owned by the authenticated user. This endpoint requires either a `repository_id` OR a
     /// `pull_request` but not both. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
     /// use this endpoint.
-    public static func codespacesCreateForAuthenticatedUser(
+    static func codespacesCreateForAuthenticatedUser(
         config: ClientConfig,
         body: CodespacesCreateForAuthenticatedUserRequestBody,
         requestOptions: RequestOptions? = nil
@@ -24,7 +24,7 @@ extension CodespacesMethods {
             "POST",
             "/user/codespaces",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "codespacesCreateForAuthenticatedUser",
             options: requestOptions,
@@ -32,7 +32,7 @@ extension CodespacesMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,7 +43,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesGetForAuthenticatedUser(
+    static func codespacesGetForAuthenticatedUser(
         config: ClientConfig,
         codespaceName: String,
         requestOptions: RequestOptions? = nil

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Replaces all topics associated with a repository. Supply `names` with the complete topic list; send an empty
     /// array to clear all topics, and note that topic names are saved as lowercase.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     topics to _replace_ the set of existing topics. Send an empty array (`[]`)
     ///     to clear all topics from the repository. **Note:** Topic `names` will be
     ///     saved as lowercase.
-    public static func reposReplaceAllTopics(
+    static func reposReplaceAllTopics(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -48,6 +48,6 @@ struct ReposReplaceAllTopicsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.names, forKey: SdkCodingKey("names"))
+        try keyedContainer.encode(names, forKey: SdkCodingKey("names"))
     }
 }

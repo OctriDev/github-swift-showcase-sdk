@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesListSecretsForAuthenticatedUser")
         await example.expectRefusal {
-        try await client.codespaces.listSecretsForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.codespaces.listSecretsForAuthenticatedUser(
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

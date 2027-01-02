@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesListSelectedReposForOrgSecret")
         let actual = try await client.codespaces.listSelectedReposForOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    page: 1,
-                    perPage: 30
-                )
+            org: "org",
+            secretName: "Example Name",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codespacesListSelectedReposForOrgSecret", "404")
         await example.expectError(404) {
-        try await client.codespaces.listSelectedReposForOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    page: 1,
-                    perPage: 30
-                )
+            try await client.codespaces.listSelectedReposForOrgSecret(
+                org: "org",
+                secretName: "Example Name",
+                page: 1,
+                perPage: 30
+            )
         }
     }
 }

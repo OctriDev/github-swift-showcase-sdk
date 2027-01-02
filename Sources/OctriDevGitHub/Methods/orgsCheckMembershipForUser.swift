@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Check if a user is, publicly or privately, a member of the organization.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckMembershipForUser(
+    static func orgsCheckMembershipForUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -38,7 +38,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsRemoveMember(
+    static func orgsRemoveMember(
         config: ClientConfig,
         org: String,
         username: String,

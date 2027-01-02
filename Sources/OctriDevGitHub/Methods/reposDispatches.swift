@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// You can use this endpoint to trigger a webhook event called `repository_dispatch` when you want activity that
     /// happens outside of GitHub to trigger a GitHub Actions workflow or GitHub App webhook. You must configure your
     /// GitHub Actions workflow or GitHub App to run when the `repository_dispatch` event occurs. For an example
@@ -29,7 +29,7 @@ extension ReposMethods {
     ///   - clientPayload: JSON payload with extra information about the webhook event
     ///     that your action or workflow may use. The maximum number of top-level
     ///     properties is 10. The total size of the JSON payload must be less than 64KB.
-    public static func reposCreateDispatchEvent(
+    static func reposCreateDispatchEvent(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -61,7 +61,7 @@ struct ReposCreateDispatchEventRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.eventType, forKey: SdkCodingKey("event_type"))
-        try keyedContainer.encodeIfPresent(self.clientPayload, forKey: SdkCodingKey("client_payload"))
+        try keyedContainer.encode(eventType, forKey: SdkCodingKey("event_type"))
+        try keyedContainer.encodeIfPresent(clientPayload, forKey: SdkCodingKey("client_payload"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Enable a custom deployment protection rule for an environment. The authenticated user must have admin or owner
     /// permissions to the repository to use this endpoint. For more information about the app that is providing this
     /// custom deployment rule, see the [documentation for the `GET /apps/{app_slug}`
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - integrationId: The ID of the custom app that will be enabled on the
     ///     environment.
-    public static func reposCreateDeploymentProtectionRule(
+    static func reposCreateDeploymentProtectionRule(
         config: ClientConfig,
         environmentName: String,
         repo: String,
@@ -43,7 +43,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
-                "/deployment_protection_rules"
+                "/deployment_protection_rules",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,6 +60,6 @@ struct ReposCreateDeploymentProtectionRuleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.integrationId, forKey: SdkCodingKey("integration_id"))
+        try keyedContainer.encodeIfPresent(integrationId, forKey: SdkCodingKey("integration_id"))
     }
 }

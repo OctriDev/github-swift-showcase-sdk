@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Updates an environment variable that you can reference in a GitHub Actions workflow. Authenticated users must
     /// have collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
@@ -22,7 +22,7 @@ extension ActionsMethods {
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
     ///   - name2: The name of the variable.
     ///   - value: The value of the variable.
-    public static func actionsUpdateEnvironmentVariable(
+    static func actionsUpdateEnvironmentVariable(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension ActionsMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/variables/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,7 +62,7 @@ struct ActionsUpdateEnvironmentVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name2, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.value, forKey: SdkCodingKey("value"))
+        try keyedContainer.encodeIfPresent(name2, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(value, forKey: SdkCodingKey("value"))
     }
 }

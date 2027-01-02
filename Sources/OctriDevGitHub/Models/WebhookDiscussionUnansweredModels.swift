@@ -43,15 +43,15 @@ public struct WebhookDiscussionUnanswered: Codable, Sendable {
     }
 }
 
-extension WebhookDiscussionUnanswered {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDiscussionUnanswered {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.discussion = try container.sdkDecodeRequired(.discussion)
-        self.oldAnswer = try container.sdkDecodeRequired(.oldAnswer)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        discussion = try container.sdkDecodeRequired(.discussion)
+        oldAnswer = try container.sdkDecodeRequired(.oldAnswer)
+        repository = try container.sdkDecodeRequired(.repository)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 

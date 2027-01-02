@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Sets the visibility for your primary email addresses.
     ///
     /// - Parameters:
     ///   - visibility: Denotes whether an email is publicly visible.
-    public static func usersSetPrimaryEmailVisibilityForAuthenticatedUser(
+    static func usersSetPrimaryEmailVisibilityForAuthenticatedUser(
         config: ClientConfig,
         visibility: UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResources()
@@ -53,6 +53,6 @@ struct UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBody: Encodable 
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encode(visibility, forKey: SdkCodingKey("visibility"))
     }
 }

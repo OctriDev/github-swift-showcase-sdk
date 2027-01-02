@@ -16,7 +16,7 @@ enum UsersUserCommands: CommandGroup {
                 "--company",
                 "--location",
                 "--hireable",
-                "--bio"
+                "--bio",
             ],
             run: runUsersUpdateAuthenticated
         ),
@@ -127,7 +127,7 @@ enum UsersUserCommands: CommandGroup {
         "users-get-by-id": CommandHandler(required: ["--account-id"], run: runUsersGetById),
     ]
 
-    private static func runUsersGetAuthenticated(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runUsersGetAuthenticated(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(UsersMethods.usersGetAuthenticated(config: config))
     }
 

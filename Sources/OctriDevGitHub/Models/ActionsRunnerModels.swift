@@ -25,12 +25,12 @@ public struct RunnerLabel: Codable, Sendable {
     }
 }
 
-extension RunnerLabel {
-    public init(from decoder: Decoder) throws {
+public extension RunnerLabel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeRequired(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -71,15 +71,15 @@ public struct RunnerApplication: Codable, Sendable, SdkResource {
     }
 }
 
-extension RunnerApplication {
-    public init(from decoder: Decoder) throws {
+public extension RunnerApplication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.os = try container.sdkDecodeRequired(.os)
-        self.architecture = try container.sdkDecodeRequired(.architecture)
-        self.downloadUrl = try container.sdkDecodeRequired(.downloadUrl)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.tempDownloadToken = try container.sdkDecodeIfPresent(.tempDownloadToken)
-        self.sha256Checksum = try container.sdkDecodeIfPresent(.sha256Checksum)
+        os = try container.sdkDecodeRequired(.os)
+        architecture = try container.sdkDecodeRequired(.architecture)
+        downloadUrl = try container.sdkDecodeRequired(.downloadUrl)
+        filename = try container.sdkDecodeRequired(.filename)
+        tempDownloadToken = try container.sdkDecodeIfPresent(.tempDownloadToken)
+        sha256Checksum = try container.sdkDecodeIfPresent(.sha256Checksum)
     }
 }
 
@@ -129,7 +129,7 @@ public struct RunnerGroupsOrg: Codable, Sendable, SdkResource {
         id: Double,
         name: String,
         visibility: String,
-        `default`: Bool,
+        default: Bool,
         runnersUrl: String,
         inherited: Bool,
         allowsPublicRepositories: Bool,
@@ -144,7 +144,7 @@ public struct RunnerGroupsOrg: Codable, Sendable, SdkResource {
         self.id = id
         self.name = name
         self.visibility = visibility
-        self.`default` = `default`
+        self.default = `default`
         self.runnersUrl = runnersUrl
         self.inherited = inherited
         self.allowsPublicRepositories = allowsPublicRepositories
@@ -158,23 +158,23 @@ public struct RunnerGroupsOrg: Codable, Sendable, SdkResource {
     }
 }
 
-extension RunnerGroupsOrg {
-    public init(from decoder: Decoder) throws {
+public extension RunnerGroupsOrg {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.visibility = try container.sdkDecodeRequired(.visibility)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.runnersUrl = try container.sdkDecodeRequired(.runnersUrl)
-        self.inherited = try container.sdkDecodeRequired(.inherited)
-        self.allowsPublicRepositories = try container.sdkDecodeRequired(.allowsPublicRepositories)
-        self.selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
-        self.hostedRunnersUrl = try container.sdkDecodeIfPresent(.hostedRunnersUrl)
-        self.networkConfigurationId = try container.sdkDecodeIfPresent(.networkConfigurationId)
-        self.inheritedAllowsPublicRepositories = try container.sdkDecodeIfPresent(.inheritedAllowsPublicRepositories)
-        self.workflowRestrictionsReadOnly = try container.sdkDecodeIfPresent(.workflowRestrictionsReadOnly)
-        self.restrictedToWorkflows = try container.sdkDecodeIfPresent(.restrictedToWorkflows)
-        self.selectedWorkflows = try container.sdkDecodeIfPresent(.selectedWorkflows)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        visibility = try container.sdkDecodeRequired(.visibility)
+        self.default = try container.sdkDecodeRequired(.default)
+        runnersUrl = try container.sdkDecodeRequired(.runnersUrl)
+        inherited = try container.sdkDecodeRequired(.inherited)
+        allowsPublicRepositories = try container.sdkDecodeRequired(.allowsPublicRepositories)
+        selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
+        hostedRunnersUrl = try container.sdkDecodeIfPresent(.hostedRunnersUrl)
+        networkConfigurationId = try container.sdkDecodeIfPresent(.networkConfigurationId)
+        inheritedAllowsPublicRepositories = try container.sdkDecodeIfPresent(.inheritedAllowsPublicRepositories)
+        workflowRestrictionsReadOnly = try container.sdkDecodeIfPresent(.workflowRestrictionsReadOnly)
+        restrictedToWorkflows = try container.sdkDecodeIfPresent(.restrictedToWorkflows)
+        selectedWorkflows = try container.sdkDecodeIfPresent(.selectedWorkflows)
     }
 }
 
@@ -239,18 +239,18 @@ public struct Runner: Codable, Sendable, SdkResource {
     }
 }
 
-extension Runner {
-    public init(from decoder: Decoder) throws {
+public extension Runner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.os = try container.sdkDecodeRequired(.os)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.busy = try container.sdkDecodeRequired(.busy)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.runnerGroupId = try container.sdkDecodeIfPresent(.runnerGroupId)
-        self.ephemeral = try container.sdkDecodeIfPresent(.ephemeral)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        os = try container.sdkDecodeRequired(.os)
+        status = try container.sdkDecodeRequired(.status)
+        busy = try container.sdkDecodeRequired(.busy)
+        labels = try container.sdkDecodeRequired(.labels)
+        runnerGroupId = try container.sdkDecodeIfPresent(.runnerGroupId)
+        ephemeral = try container.sdkDecodeIfPresent(.ephemeral)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 

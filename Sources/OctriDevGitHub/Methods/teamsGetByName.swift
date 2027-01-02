@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters in the `name`
     /// string, changes all words to lowercase, and replaces spaces with a `-` separator. For example, `"My TEam Näme"`
     /// would become `my-team-name`. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route
@@ -16,7 +16,7 @@ extension TeamsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - teamSlug: The slug of the team name.
-    public static func teamsGetByName(
+    static func teamsGetByName(
         config: ClientConfig,
         org: String,
         teamSlug: String,

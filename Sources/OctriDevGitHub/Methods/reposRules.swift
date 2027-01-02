@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that would
     /// apply to a branch with that name will be returned. All active rules that apply will be returned, regardless of
     /// the level at which they are configured (e.g. repository or organization). Rules in rulesets with "evaluate" or
@@ -25,7 +25,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetBranchRules(
+    static func reposGetBranchRules(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,13 +42,14 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/rules/branches/",
-                sdkPathParameter("branch", branch)
+                sdkPathParameter("branch", branch),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposGetBranchRules", options: requestOptions)
+            ], decoder: .json, operationId: "reposGetBranchRules", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -69,7 +70,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetBranchRulesPaginated(
+    static func reposGetBranchRulesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -91,13 +92,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposGetBranchRulesPage: Sendable {
+    struct ReposGetBranchRulesPage: Sendable {
         public let data: [RepositoryRuleDetailed]
         public let items: [RepositoryRuleDetailed]
         public let hasMore: Bool
     }
 
-    public static func reposGetBranchRulesPages(
+    static func reposGetBranchRulesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -106,7 +107,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposGetBranchRulesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposGetBranchRules(
@@ -118,7 +119,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposGetBranchRulesPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
     /// need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
     /// scope to use this endpoint with only public repositories.
@@ -29,7 +29,7 @@ extension CodeScanningMethods {
     ///     branch can be formatted either as `refs/heads/<branch name>` or simply
     ///     `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
     ///   - pr: The number of the pull request for the results you want to list.
-    public static func codeScanningListAlertInstances(
+    static func codeScanningListAlertInstances(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -49,7 +49,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("repo", repo),
                 "/code-scanning/alerts/",
                 sdkPathParameter("alert_number", alertNumber),
-                "/instances"
+                "/instances",
             ].joined(),
             config: config,
             query: [
@@ -61,7 +61,8 @@ extension CodeScanningMethods {
             decoder: .json,
             operationId: "codeScanningListAlertInstances",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -86,7 +87,7 @@ extension CodeScanningMethods {
     ///     branch can be formatted either as `refs/heads/<branch name>` or simply
     ///     `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
     ///   - pr: The number of the pull request for the results you want to list.
-    public static func codeScanningListAlertInstancesPaginated(
+    static func codeScanningListAlertInstancesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -112,13 +113,13 @@ extension CodeScanningMethods {
         ) { $0.items }
     }
 
-    public struct CodeScanningListAlertInstancesPage: Sendable {
+    struct CodeScanningListAlertInstancesPage: Sendable {
         public let data: [CodeScanningAlertInstanceList]
         public let items: [CodeScanningAlertInstanceList]
         public let hasMore: Bool
     }
 
-    public static func codeScanningListAlertInstancesPages(
+    static func codeScanningListAlertInstancesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -129,7 +130,7 @@ extension CodeScanningMethods {
         pr: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodeScanningListAlertInstancesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await codeScanningListAlertInstances(
@@ -143,7 +144,9 @@ extension CodeScanningMethods {
                     pr: pr,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     CodeScanningListAlertInstancesPage(data: pageItems, items: pageItems, hasMore: true)
                 )

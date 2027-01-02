@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace `workflow_id` with
     /// the workflow file name. For example, you could use `main.yaml`. You must configure your GitHub Actions workflow
     /// to run when the `workflow_dispatch` webhook event occurs. The `inputs` are configured in the workflow file. For
@@ -29,7 +29,7 @@ extension ActionsMethods {
     ///     workflow file will be used when `inputs` are omitted.
     ///   - returnRunDetails: Whether the response should include the workflow run ID
     ///     and URLs.
-    public static func actionsCreateWorkflowDispatch(
+    static func actionsCreateWorkflowDispatch(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -54,7 +54,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/workflows/",
                 sdkPathParameter("workflow_id", workflowId),
-                "/dispatches"
+                "/dispatches",
             ].joined(),
             config: config,
             body: requestBody,
@@ -73,8 +73,8 @@ struct ActionsCreateWorkflowDispatchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ref, forKey: SdkCodingKey("ref"))
-        try keyedContainer.encodeIfPresent(self.inputs, forKey: SdkCodingKey("inputs"))
-        try keyedContainer.encodeIfPresent(self.returnRunDetails, forKey: SdkCodingKey("return_run_details"))
+        try keyedContainer.encode(ref, forKey: SdkCodingKey("ref"))
+        try keyedContainer.encodeIfPresent(inputs, forKey: SdkCodingKey("inputs"))
+        try keyedContainer.encodeIfPresent(returnRunDetails, forKey: SdkCodingKey("return_run_details"))
     }
 }

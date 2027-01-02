@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
     /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
     /// use this endpoint with only public repositories.
@@ -17,7 +17,7 @@ extension CodeScanningMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func codeScanningGetAiScanEnablement(
+    static func codeScanningGetAiScanEnablement(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-scanning/ai-scan"
+                "/code-scanning/ai-scan",
             ].joined(),
             config: config,
             decoder: .json,
@@ -51,7 +51,7 @@ extension CodeScanningMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - prScan: Whether to enable or disable AI Scan for the repository.
-    public static func codeScanningUpdateAiScanEnablement(
+    static func codeScanningUpdateAiScanEnablement(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -67,7 +67,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-scanning/ai-scan"
+                "/code-scanning/ai-scan",
             ].joined(),
             config: config,
             body: requestBody,
@@ -85,6 +85,6 @@ struct CodeScanningUpdateAiScanEnablementRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.prScan, forKey: SdkCodingKey("pr_scan"))
+        try keyedContainer.encodeIfPresent(prScan, forKey: SdkCodingKey("pr_scan"))
     }
 }

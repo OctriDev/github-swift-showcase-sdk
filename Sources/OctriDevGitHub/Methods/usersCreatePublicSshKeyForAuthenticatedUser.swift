@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Adds a public SSH key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens
     /// (classic) need the `write:public_key` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - key: The public SSH key to add to your GitHub account.
     ///   - title: A descriptive name for the new key.
-    public static func usersCreatePublicSshKeyForAuthenticatedUser(
+    static func usersCreatePublicSshKeyForAuthenticatedUser(
         config: ClientConfig,
         key: String,
         title: String? = nil,
@@ -36,7 +36,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - keyId: The unique identifier of the key.
-    public static func usersGetPublicSshKeyForAuthenticatedUser(
+    static func usersGetPublicSshKeyForAuthenticatedUser(
         config: ClientConfig,
         keyId: Int,
         requestOptions: RequestOptions? = nil
@@ -69,7 +69,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - keyId: The unique identifier of the key.
-    public static func usersDeletePublicSshKeyForAuthenticatedUser(
+    static func usersDeletePublicSshKeyForAuthenticatedUser(
         config: ClientConfig,
         keyId: Int,
         requestOptions: RequestOptions? = nil
@@ -93,7 +93,7 @@ struct UsersCreatePublicSshKeyForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.key, forKey: SdkCodingKey("key"))
-        try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encode(key, forKey: SdkCodingKey("key"))
+        try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
     }
 }

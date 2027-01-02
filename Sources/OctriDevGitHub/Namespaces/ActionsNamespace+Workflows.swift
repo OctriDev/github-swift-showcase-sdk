@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func listRepoWorkflows(
+    func listRepoWorkflows(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListRepoWorkflowsResponse {
-        return try await ActionsMethods.actionsListRepoWorkflows(
+        try await ActionsMethods.actionsListRepoWorkflows(
             config: config,
             owner: owner,
             repo: repo,
@@ -31,14 +31,14 @@ extension ActionsNamespace {
     /// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func listRepoWorkflowsPaginated(
+    func listRepoWorkflowsPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Workflow, Swift.Error> {
-        return ActionsMethods.actionsListRepoWorkflowsPaginated(
+        ActionsMethods.actionsListRepoWorkflowsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -51,13 +51,13 @@ extension ActionsNamespace {
     /// Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could use
     /// `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
-    public func getWorkflow(
+    func getWorkflow(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
         requestOptions: RequestOptions? = nil
     ) async throws -> Workflow {
-        return try await ActionsMethods.actionsGetWorkflow(
+        try await ActionsMethods.actionsGetWorkflow(
             config: config,
             owner: owner,
             repo: repo,
@@ -70,13 +70,13 @@ extension ActionsNamespace {
     /// with the workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func disableWorkflow(
+    func disableWorkflow(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDisableWorkflow(
+        try await ActionsMethods.actionsDisableWorkflow(
             config: config,
             owner: owner,
             repo: repo,
@@ -91,7 +91,7 @@ extension ActionsNamespace {
     /// more information about how to configure the `workflow_dispatch` event in the workflow file, see "Events that
     /// trigger workflows." OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
-    public func createWorkflowDispatch(
+    func createWorkflowDispatch(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
@@ -100,7 +100,7 @@ extension ActionsNamespace {
         returnRunDetails: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkflowDispatchResponse {
-        return try await ActionsMethods.actionsCreateWorkflowDispatch(
+        try await ActionsMethods.actionsCreateWorkflowDispatch(
             config: config,
             owner: owner,
             repo: repo,
@@ -116,13 +116,13 @@ extension ActionsNamespace {
     /// workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic)
     /// need the `repo` scope to use this endpoint.
     @discardableResult
-    public func enableWorkflow(
+    func enableWorkflow(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsEnableWorkflow(
+        try await ActionsMethods.actionsEnableWorkflow(
             config: config,
             owner: owner,
             repo: repo,
@@ -137,11 +137,11 @@ extension ActionsNamespace {
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository. This endpoint will return up to 1,000 results for each search when using the following parameters:
     /// `actor`, `branch`, `check_suite_id`, `created`, `event`, `head_sha`, `status`.
-    public func listWorkflowRuns(
+    func listWorkflowRuns(
         options: ActionsMethods.ActionsListWorkflowRunsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListWorkflowRunsResponse {
-        return try await ActionsMethods.actionsListWorkflowRuns(
+        try await ActionsMethods.actionsListWorkflowRuns(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -154,11 +154,11 @@ extension ActionsNamespace {
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository. This endpoint will return up to 1,000 results for each search when using the following parameters:
     /// `actor`, `branch`, `check_suite_id`, `created`, `event`, `head_sha`, `status`.
-    public func listWorkflowRunsPaginated(
+    func listWorkflowRunsPaginated(
         options: ActionsMethods.ActionsListWorkflowRunsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<WorkflowRun, Swift.Error> {
-        return ActionsMethods.actionsListWorkflowRunsPaginated(
+        ActionsMethods.actionsListWorkflowRunsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -166,7 +166,7 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// > [!WARNING] > This endpoint is in the process of closing down. Refer to "Actions Get workflow usage and Get
     /// workflow run usage endpoints closing down" for more information. Gets the number of billable minutes used by a
     /// specific workflow during the current billing cycle. Billable minutes only apply to workflows in private
@@ -176,13 +176,13 @@ extension ActionsNamespace {
     /// billing for GitHub Actions". You can replace `workflow_id` with the workflow file name. For example, you could
     /// use `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
-    public func getWorkflowUsage(
+    func getWorkflowUsage(
         owner: String,
         repo: String,
         workflowId: ActionsGetWorkflowWorkflowId,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkflowUsage {
-        return try await ActionsMethods.actionsGetWorkflowUsage(
+        try await ActionsMethods.actionsGetWorkflowUsage(
             config: config,
             owner: owner,
             repo: repo,

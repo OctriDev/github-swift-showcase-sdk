@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find commits via various criteria on the default branch (usually `main`). This method returns up to 100 results
     /// [per page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for commits,
     /// you can get text match metadata for the **message** field when you provide the `text-match` media type. For more
@@ -32,7 +32,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchCommits(
+    static func searchCommits(
         config: ClientConfig,
         q: String,
         sort: SearchCommitsSort? = nil,
@@ -51,7 +51,8 @@ extension SearchMethods {
                 SdkQueryParameter("order", value: order),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "searchCommits", options: requestOptions)
+            ], decoder: .json, operationId: "searchCommits", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -79,7 +80,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchCommitsPaginated(
+    static func searchCommitsPaginated(
         config: ClientConfig,
         q: String,
         sort: SearchCommitsSort? = nil,
@@ -101,13 +102,13 @@ extension SearchMethods {
         ) { $0.items }
     }
 
-    public struct SearchCommitsPage: Sendable {
+    struct SearchCommitsPage: Sendable {
         public let data: SearchCommitsResponse
         public let items: [CommitSearchResultItem]
         public let hasMore: Bool
     }
 
-    public static func searchCommitsPages(
+    static func searchCommitsPages(
         config: ClientConfig,
         q: String,
         sort: SearchCommitsSort? = nil,
@@ -116,7 +117,7 @@ extension SearchMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SearchCommitsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await searchCommits(
@@ -129,10 +130,14 @@ extension SearchMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.items
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(SearchCommitsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

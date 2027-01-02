@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsNamespace {
+public extension TeamsNamespace {
     /// Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
     /// `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`)
     /// or is a direct membership (`false`). These fields let you read a member's role and direct/inherited status
     /// without additional requests. To list members in a team, the team must be visible to the authenticated user. >
     /// [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `GET
     /// /organizations/{org_id}/team/{team_id}/members`.
-    public func listMembersInOrg(
+    func listMembersInOrg(
         org: String,
         teamSlug: String,
         role: TeamsListMembersInOrgRole? = nil,
@@ -22,7 +22,7 @@ extension TeamsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [TeamMember] {
-        return try await TeamsMethods.teamsListMembersInOrg(
+        try await TeamsMethods.teamsListMembersInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -39,7 +39,7 @@ extension TeamsNamespace {
     /// without additional requests. To list members in a team, the team must be visible to the authenticated user. >
     /// [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `GET
     /// /organizations/{org_id}/team/{team_id}/members`.
-    public func listMembersInOrgPaginated(
+    func listMembersInOrgPaginated(
         org: String,
         teamSlug: String,
         role: TeamsListMembersInOrgRole? = nil,
@@ -47,7 +47,7 @@ extension TeamsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamMember, Swift.Error> {
-        return TeamsMethods.teamsListMembersInOrgPaginated(
+        TeamsMethods.teamsListMembersInOrgPaginated(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -67,14 +67,14 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func listMembersLegacy(
+    func listMembersLegacy(
         teamId: Int,
         role: TeamsListMembersLegacyRole? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [TeamMember] {
-        return try await TeamsMethods.teamsListMembersLegacy(
+        try await TeamsMethods.teamsListMembersLegacy(
             config: config,
             teamId: teamId,
             role: role,
@@ -93,14 +93,14 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func listMembersLegacyPaginated(
+    func listMembersLegacyPaginated(
         teamId: Int,
         role: TeamsListMembersLegacyRole? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamMember, Swift.Error> {
-        return TeamsMethods.teamsListMembersLegacyPaginated(
+        TeamsMethods.teamsListMembersLegacyPaginated(
             config: config,
             teamId: teamId,
             role: role,
@@ -117,12 +117,12 @@ extension TeamsNamespace {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func getMemberLegacy(
+    func getMemberLegacy(
         teamId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsGetMemberLegacy(
+        try await TeamsMethods.teamsGetMemberLegacy(
             config: config,
             teamId: teamId,
             username: username,
@@ -145,12 +145,12 @@ extension TeamsNamespace {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func addMemberLegacy(
+    func addMemberLegacy(
         teamId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsAddMemberLegacy(
+        try await TeamsMethods.teamsAddMemberLegacy(
             config: config,
             teamId: teamId,
             username: username,
@@ -172,12 +172,12 @@ extension TeamsNamespace {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func removeMemberLegacy(
+    func removeMemberLegacy(
         teamId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsRemoveMemberLegacy(
+        try await TeamsMethods.teamsRemoveMemberLegacy(
             config: config,
             teamId: teamId,
             username: username,

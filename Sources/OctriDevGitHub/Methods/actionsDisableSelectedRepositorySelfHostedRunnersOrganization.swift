@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Removes a repository from the list of repositories that are allowed to use self-hosted runners in an
     /// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
     /// policies" fine-grained permission to use this endpoint.
@@ -15,7 +15,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
+    static func actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
         config: ClientConfig,
         org: String,
         repositoryId: Int,
@@ -27,7 +27,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/permissions/self-hosted-runners/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -37,7 +37,7 @@ extension ActionsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -50,7 +50,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
+    static func actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersListGpgKeysForUser")
         let actual = try await client.users.listGpgKeysForUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 }

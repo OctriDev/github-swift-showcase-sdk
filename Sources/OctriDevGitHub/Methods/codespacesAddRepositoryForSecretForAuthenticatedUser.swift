@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Adds a repository to the selected repositories for an authenticated user's Codespaces secret. Use this operation
     /// to grant the secret access to a specific repository. The authenticated user must have Codespaces access, and
     /// OAuth app tokens and personal access tokens (classic) must include the `codespace` or `codespace:secrets` scope.
@@ -18,7 +18,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - secretName: The name of the secret.
-    public static func codespacesAddRepositoryForSecretForAuthenticatedUser(
+    static func codespacesAddRepositoryForSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         repositoryId: Int,
@@ -30,7 +30,7 @@ extension CodespacesMethods {
                 "/user/codespaces/secrets/",
                 sdkPathParameter("secret_name", secretName),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -52,7 +52,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - secretName: The name of the secret.
-    public static func codespacesRemoveRepositoryForSecretForAuthenticatedUser(
+    static func codespacesRemoveRepositoryForSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         repositoryId: Int,
@@ -64,7 +64,7 @@ extension CodespacesMethods {
                 "/user/codespaces/secrets/",
                 sdkPathParameter("secret_name", secretName),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,

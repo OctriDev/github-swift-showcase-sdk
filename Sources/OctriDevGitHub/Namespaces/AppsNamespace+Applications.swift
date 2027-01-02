@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must
     /// provide a valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted.
     /// Deleting an application's grant will also delete all OAuth tokens associated with the application for the user.
     /// Once deleted, the application will have no access to the user's account and will no longer be listed on [the
     /// application authorizations settings screen within GitHub](https://github.com/settings/applications#authorized).
     @discardableResult
-    public func deleteAuthorization(
+    func deleteAuthorization(
         clientId: String,
         accessToken: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AppsMethods.appsDeleteAuthorization(
+        try await AppsMethods.appsDeleteAuthorization(
             config: config,
             clientId: clientId,
             accessToken: accessToken,
@@ -30,12 +30,12 @@ extension AppsNamespace {
     /// OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth
     /// token validity without exceeding the normal rate limits for failed login attempts. Authentication works
     /// differently with this particular endpoint. Invalid tokens will return `404 NOT FOUND`.
-    public func checkToken(
+    func checkToken(
         clientId: String,
         accessToken: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Authorization {
-        return try await AppsMethods.appsCheckToken(
+        try await AppsMethods.appsCheckToken(
             config: config,
             clientId: clientId,
             accessToken: accessToken,
@@ -46,12 +46,12 @@ extension AppsNamespace {
     /// OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid
     /// OAuth token without end-user involvement. Applications must save the "token" property in the response because
     /// changes take effect immediately. Invalid tokens will return `404 NOT FOUND`.
-    public func resetToken(
+    func resetToken(
         clientId: String,
         accessToken: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Authorization {
-        return try await AppsMethods.appsResetToken(
+        try await AppsMethods.appsResetToken(
             config: config,
             clientId: clientId,
             accessToken: accessToken,
@@ -62,12 +62,12 @@ extension AppsNamespace {
     /// OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application
     /// with an OAuth authorization.
     @discardableResult
-    public func deleteToken(
+    func deleteToken(
         clientId: String,
         accessToken: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AppsMethods.appsDeleteToken(
+        try await AppsMethods.appsDeleteToken(
             config: config,
             clientId: clientId,
             accessToken: accessToken,
@@ -78,7 +78,7 @@ extension AppsNamespace {
     /// Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You
     /// can specify which repositories the token can access and which permissions are granted to the token. Invalid
     /// tokens will return `404 NOT FOUND`.
-    public func scopeToken(
+    func scopeToken(
         clientId: String,
         accessToken: String,
         target: String? = nil,
@@ -88,7 +88,7 @@ extension AppsNamespace {
         permissions: AppPermissions? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Authorization {
-        return try await AppsMethods.appsScopeToken(
+        try await AppsMethods.appsScopeToken(
             config: config,
             clientId: clientId,
             accessToken: accessToken,

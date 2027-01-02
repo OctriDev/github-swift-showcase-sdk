@@ -52,7 +52,7 @@ enum ClassroomCommands: CommandGroup {
     }
 
     @available(*, deprecated)
-    private static func runClassroomListClassrooms(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runClassroomListClassrooms(_: CLIArguments, config: ClientConfig) async throws {
         _ = try await ClassroomMethods.classroomListClassrooms(config: config)
     }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Users with admin access to the repository can create an autolink.
     ///
     /// - Parameters:
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///     characters. If true, the `<num>` parameter of the `url_template` matches
     ///     alphanumeric characters `A-Z` (case insensitive), `0-9`, and `-`. If false,
     ///     this autolink reference only matches numeric characters.
-    public static func reposCreateAutolink(
+    static func reposCreateAutolink(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -60,8 +60,8 @@ struct ReposCreateAutolinkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.keyPrefix, forKey: SdkCodingKey("key_prefix"))
-        try keyedContainer.encode(self.urlTemplate, forKey: SdkCodingKey("url_template"))
-        try keyedContainer.encodeIfPresent(self.isAlphanumeric, forKey: SdkCodingKey("is_alphanumeric"))
+        try keyedContainer.encode(keyPrefix, forKey: SdkCodingKey("key_prefix"))
+        try keyedContainer.encode(urlTemplate, forKey: SdkCodingKey("url_template"))
+        try keyedContainer.encodeIfPresent(isAlphanumeric, forKey: SdkCodingKey("is_alphanumeric"))
     }
 }

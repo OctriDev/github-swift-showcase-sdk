@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find issues by state and keyword. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for issues, you can
     /// get text match metadata for the issue **title**, issue **body**, and issue **comment body** fields when you pass
@@ -50,7 +50,7 @@ extension SearchMethods {
     ///     semantic search with lexical search for best results. Semantic and hybrid
     ///     search require authentication and are rate limited to 10 requests per
     ///     minute. Only applies to issue searches (`/search/issues`).
-    public static func searchIssuesAndPullRequests(
+    static func searchIssuesAndPullRequests(
         config: ClientConfig,
         q: String,
         sort: SearchIssuesAndPullRequestsSort? = nil,
@@ -81,8 +81,9 @@ extension SearchMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "422": ValidationError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -128,7 +129,7 @@ extension SearchMethods {
     ///     semantic search with lexical search for best results. Semantic and hybrid
     ///     search require authentication and are rate limited to 10 requests per
     ///     minute. Only applies to issue searches (`/search/issues`).
-    public static func searchIssuesAndPullRequestsPaginated(
+    static func searchIssuesAndPullRequestsPaginated(
         config: ClientConfig,
         q: String,
         sort: SearchIssuesAndPullRequestsSort? = nil,
@@ -154,13 +155,13 @@ extension SearchMethods {
         ) { $0.items }
     }
 
-    public struct SearchIssuesAndPullRequestsPage: Sendable {
+    struct SearchIssuesAndPullRequestsPage: Sendable {
         public let data: SearchIssuesAndPullRequestsResponse
         public let items: [IssueSearchResultItem]
         public let hasMore: Bool
     }
 
-    public static func searchIssuesAndPullRequestsPages(
+    static func searchIssuesAndPullRequestsPages(
         config: ClientConfig,
         q: String,
         sort: SearchIssuesAndPullRequestsSort? = nil,
@@ -171,7 +172,7 @@ extension SearchMethods {
         searchType: SearchIssuesAndPullRequestsSearchType? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SearchIssuesAndPullRequestsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await searchIssuesAndPullRequests(
@@ -186,12 +187,16 @@ extension SearchMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.items
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     SearchIssuesAndPullRequestsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

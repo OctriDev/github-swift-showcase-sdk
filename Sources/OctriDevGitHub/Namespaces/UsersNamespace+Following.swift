@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Lists the people who the specified user follows. If the specified user has a private profile, this endpoint
     /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
     /// user returns the list even if the token has no OAuth scopes.
-    public func listFollowingForUser(
+    func listFollowingForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await UsersMethods.usersListFollowingForUser(
+        try await UsersMethods.usersListFollowingForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -29,13 +29,13 @@ extension UsersNamespace {
     /// Lists the people who the specified user follows. If the specified user has a private profile, this endpoint
     /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
     /// user returns the list even if the token has no OAuth scopes.
-    public func listFollowingForUserPaginated(
+    func listFollowingForUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return UsersMethods.usersListFollowingForUserPaginated(
+        UsersMethods.usersListFollowingForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,
@@ -47,12 +47,12 @@ extension UsersNamespace {
     /// Checks whether one GitHub user follows another user. Use `username` and `target_user` to identify the follower
     /// and the account being checked.
     @discardableResult
-    public func checkFollowingForUser(
+    func checkFollowingForUser(
         username: String,
         targetUser: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersCheckFollowingForUser(
+        try await UsersMethods.usersCheckFollowingForUser(
             config: config,
             username: username,
             targetUser: targetUser,

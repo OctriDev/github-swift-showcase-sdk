@@ -27,14 +27,14 @@ public struct WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase
     }
 }
 
-extension WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchaseAccount {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchaseAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.organizationBillingEmail = try container.sdkDecodeIfPresent(.organizationBillingEmail)
-        self.type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        organizationBillingEmail = try container.sdkDecodeIfPresent(.organizationBillingEmail)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -76,16 +76,16 @@ public struct WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase
     }
 }
 
-extension WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.account = try container.sdkDecodeRequired(.account)
-        self.billingCycle = try container.sdkDecodeRequired(.billingCycle)
-        self.freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
-        self.onFreeTrial = try container.sdkDecodeRequired(.onFreeTrial)
-        self.plan = try container.sdkDecodeRequired(.plan)
-        self.unitCount = try container.sdkDecodeRequired(.unitCount)
-        self.nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
+        account = try container.sdkDecodeRequired(.account)
+        billingCycle = try container.sdkDecodeRequired(.billingCycle)
+        freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
+        onFreeTrial = try container.sdkDecodeRequired(.onFreeTrial)
+        plan = try container.sdkDecodeRequired(.plan)
+        unitCount = try container.sdkDecodeRequired(.unitCount)
+        nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
     }
 }
 
@@ -135,18 +135,18 @@ public struct WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchase
     }
 }
 
-extension WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlan {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMarketplacePurchasePendingChangePreviousMarketplacePurchasePlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bullets = try container.sdkDecodeRequired(.bullets)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.hasFreeTrial = try container.sdkDecodeRequired(.hasFreeTrial)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.monthlyPriceInCents = try container.sdkDecodeRequired(.monthlyPriceInCents)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.priceModel = try container.sdkDecodeRequired(.priceModel)
-        self.unitName = try container.sdkDecodeIfPresent(.unitName)
-        self.yearlyPriceInCents = try container.sdkDecodeRequired(.yearlyPriceInCents)
+        bullets = try container.sdkDecodeRequired(.bullets)
+        description = try container.sdkDecodeRequired(.description)
+        hasFreeTrial = try container.sdkDecodeRequired(.hasFreeTrial)
+        id = try container.sdkDecodeRequired(.id)
+        monthlyPriceInCents = try container.sdkDecodeRequired(.monthlyPriceInCents)
+        name = try container.sdkDecodeRequired(.name)
+        priceModel = try container.sdkDecodeRequired(.priceModel)
+        unitName = try container.sdkDecodeIfPresent(.unitName)
+        yearlyPriceInCents = try container.sdkDecodeRequired(.yearlyPriceInCents)
     }
 }
 
@@ -208,18 +208,18 @@ public struct WebhookMarketplacePurchasePendingChange: Codable, Sendable {
     }
 }
 
-extension WebhookMarketplacePurchasePendingChange {
-    public init(from decoder: Decoder) throws {
+public extension WebhookMarketplacePurchasePendingChange {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.effectiveDate = try container.sdkDecodeRequired(.effectiveDate)
-        self.marketplacePurchase = try container.sdkDecodeRequired(.marketplacePurchase)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.previousMarketplacePurchase = try container.sdkDecodeIfPresent(.previousMarketplacePurchase)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        effectiveDate = try container.sdkDecodeRequired(.effectiveDate)
+        marketplacePurchase = try container.sdkDecodeRequired(.marketplacePurchase)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        previousMarketplacePurchase = try container.sdkDecodeIfPresent(.previousMarketplacePurchase)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 

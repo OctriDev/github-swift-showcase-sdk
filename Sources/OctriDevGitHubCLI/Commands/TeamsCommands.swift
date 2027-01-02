@@ -22,7 +22,7 @@ enum TeamsCommands: CommandGroup {
                 "--notification-setting",
                 "--permission",
                 "--parent-team-id",
-                "--parent-team-slug"
+                "--parent-team-slug",
             ],
             run: runTeamsCreate
         ),
@@ -36,7 +36,7 @@ enum TeamsCommands: CommandGroup {
                 "--notification-setting",
                 "--permission",
                 "--parent-team-id",
-                "--parent-team-slug"
+                "--parent-team-slug",
             ],
             run: runTeamsUpdateInOrg
         ),
@@ -55,7 +55,7 @@ enum TeamsCommands: CommandGroup {
                 "--notification-setting",
                 "--permission",
                 "--parent-team-id",
-                "--parent-team-slug"
+                "--parent-team-slug",
             ],
             run: runTeamsUpdateLegacy
         ),

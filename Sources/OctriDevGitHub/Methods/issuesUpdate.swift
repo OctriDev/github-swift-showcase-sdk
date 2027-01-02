@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
-    public struct IssuesUpdateOptions: Codable, Sendable {
+public extension IssuesMethods {
+    struct IssuesUpdateOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var issueNumber: Int
@@ -102,7 +102,7 @@ extension IssuesMethods {
     ///   - type: The issue type to associate with this issue. Only users with push
     ///     access can set the type for issues. Without push access to the repository,
     ///     type changes are silently dropped.
-    public static func issuesUpdate(
+    static func issuesUpdate(
         config: ClientConfig,
         options: IssuesUpdateOptions,
         requestOptions: RequestOptions? = nil
@@ -117,7 +117,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/issues/",
-                sdkPathParameter("issue_number", options.issueNumber)
+                sdkPathParameter("issue_number", options.issueNumber),
             ].joined(),
             config: config,
             body: requestBody,
@@ -130,7 +130,7 @@ extension IssuesMethods {
                 "404": BasicError.self,
                 "410": BasicError.self,
                 "422": ValidationError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.data
@@ -160,31 +160,31 @@ extension IssuesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
-            try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-            try keyedContainer.encodeIfPresent(self.assignee, forKey: SdkCodingKey("assignee"))
-            try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-            try keyedContainer.encodeIfPresent(self.stateReason, forKey: SdkCodingKey("state_reason"))
-            try keyedContainer.encodeIfPresent(self.duplicateIssueId, forKey: SdkCodingKey("duplicate_issue_id"))
-            try keyedContainer.encodeIfPresent(self.milestone, forKey: SdkCodingKey("milestone"))
-            try keyedContainer.encodeIfPresent(self.labels, forKey: SdkCodingKey("labels"))
-            try keyedContainer.encodeIfPresent(self.assignees, forKey: SdkCodingKey("assignees"))
-            try keyedContainer.encodeIfPresent(self.issueFieldValues, forKey: SdkCodingKey("issue_field_values"))
-            try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
+            try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
+            try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+            try keyedContainer.encodeIfPresent(assignee, forKey: SdkCodingKey("assignee"))
+            try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(stateReason, forKey: SdkCodingKey("state_reason"))
+            try keyedContainer.encodeIfPresent(duplicateIssueId, forKey: SdkCodingKey("duplicate_issue_id"))
+            try keyedContainer.encodeIfPresent(milestone, forKey: SdkCodingKey("milestone"))
+            try keyedContainer.encodeIfPresent(labels, forKey: SdkCodingKey("labels"))
+            try keyedContainer.encodeIfPresent(assignees, forKey: SdkCodingKey("assignees"))
+            try keyedContainer.encodeIfPresent(issueFieldValues, forKey: SdkCodingKey("issue_field_values"))
+            try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
         }
 
         init(options: IssuesUpdateOptions) {
-            self.title = options.title
-            self.body = options.body
-            self.assignee = options.assignee
-            self.state = options.state
-            self.stateReason = options.stateReason
-            self.duplicateIssueId = options.duplicateIssueId
-            self.milestone = options.milestone
-            self.labels = options.labels
-            self.assignees = options.assignees
-            self.issueFieldValues = options.issueFieldValues
-            self.type = options.type
+            title = options.title
+            body = options.body
+            assignee = options.assignee
+            state = options.state
+            stateReason = options.stateReason
+            duplicateIssueId = options.duplicateIssueId
+            milestone = options.milestone
+            labels = options.labels
+            assignees = options.assignees
+            issueFieldValues = options.issueFieldValues
+            type = options.type
         }
     }
 }

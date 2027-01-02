@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsCreateOrUpdateRepoSecret")
         let actual = try await client.actions.createOrUpdateRepoSecret(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    secretName: "Example Name",
-                    encryptedValue: "c2VjcmV0",
-                    keyId: "012345678912345678"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            secretName: "Example Name",
+            encryptedValue: "c2VjcmV0",
+            keyId: "012345678912345678"
+        )
         try example.expect(actual)
     }
 }

@@ -27,7 +27,7 @@ public final class CopilotSpacesNamespace: Sendable {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpacesListForOrgResponse {
-        return try await CopilotSpacesMethods.copilotSpacesListForOrg(
+        try await CopilotSpacesMethods.copilotSpacesListForOrg(
             config: config,
             org: org,
             perPage: perPage,
@@ -52,7 +52,7 @@ public final class CopilotSpacesNamespace: Sendable {
         resourcesAttributes: [CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        return try await CopilotSpacesMethods.copilotSpacesCreateForOrg(
+        try await CopilotSpacesMethods.copilotSpacesCreateForOrg(
             config: config,
             org: org,
             name: name,
@@ -75,7 +75,7 @@ public final class CopilotSpacesNamespace: Sendable {
         spaceNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        return try await CopilotSpacesMethods.copilotSpacesGetForOrg(
+        try await CopilotSpacesMethods.copilotSpacesGetForOrg(
             config: config,
             org: org,
             spaceNumber: spaceNumber,
@@ -99,7 +99,7 @@ public final class CopilotSpacesNamespace: Sendable {
         resourcesAttributes: [CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        return try await CopilotSpacesMethods.copilotSpacesUpdateForOrg(
+        try await CopilotSpacesMethods.copilotSpacesUpdateForOrg(
             config: config,
             org: org,
             spaceNumber: spaceNumber,
@@ -125,7 +125,7 @@ public final class CopilotSpacesNamespace: Sendable {
         spaceNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotSpacesMethods.copilotSpacesDeleteForOrg(
+        try await CopilotSpacesMethods.copilotSpacesDeleteForOrg(
             config: config,
             org: org,
             spaceNumber: spaceNumber,
@@ -144,7 +144,7 @@ public final class CopilotSpacesNamespace: Sendable {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpacesListForUserResponse {
-        return try await CopilotSpacesMethods.copilotSpacesListForUser(
+        try await CopilotSpacesMethods.copilotSpacesListForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -166,7 +166,7 @@ public final class CopilotSpacesNamespace: Sendable {
         resourcesAttributes: [CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        return try await CopilotSpacesMethods.copilotSpacesCreateForUser(
+        try await CopilotSpacesMethods.copilotSpacesCreateForUser(
             config: config,
             username: username,
             name: name,
@@ -187,7 +187,7 @@ public final class CopilotSpacesNamespace: Sendable {
         spaceNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        return try await CopilotSpacesMethods.copilotSpacesGetForUser(
+        try await CopilotSpacesMethods.copilotSpacesGetForUser(
             config: config,
             username: username,
             spaceNumber: spaceNumber,
@@ -196,11 +196,11 @@ public final class CopilotSpacesNamespace: Sendable {
     }
 }
 
-extension CopilotSpacesNamespace {
+public extension CopilotSpacesNamespace {
     /// Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for their own account.
     /// Users can update their personal Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the
     /// `read:user` scope to use this endpoint.
-    public func updateForUser(
+    func updateForUser(
         username: String,
         spaceNumber: Int,
         name: String? = nil,
@@ -210,7 +210,7 @@ extension CopilotSpacesNamespace {
         resourcesAttributes: [CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        return try await CopilotSpacesMethods.copilotSpacesUpdateForUser(
+        try await CopilotSpacesMethods.copilotSpacesUpdateForUser(
             config: config,
             username: username,
             spaceNumber: spaceNumber,
@@ -228,12 +228,12 @@ extension CopilotSpacesNamespace {
     /// configurations. OAuth app tokens and personal access tokens (classic) need the `user` scope to use this
     /// endpoint.
     @discardableResult
-    public func deleteForUser(
+    func deleteForUser(
         username: String,
         spaceNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotSpacesMethods.copilotSpacesDeleteForUser(
+        try await CopilotSpacesMethods.copilotSpacesDeleteForUser(
             config: config,
             username: username,
             spaceNumber: spaceNumber,

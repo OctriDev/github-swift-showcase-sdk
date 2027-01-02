@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public`
     /// defaults to false when omitted. Avoid names that match Gist’s automatic `gistfile` numbering pattern.
     ///
@@ -17,7 +17,7 @@ extension GistsMethods {
     /// - Parameters:
     ///   - files: Names and content for the files that make up the gist
     ///   - description: Description of the gist
-    public static func gistsCreate(
+    static func gistsCreate(
         config: ClientConfig,
         files: [String: GistsCreateRequestBodyFilesValue],
         description: String? = nil,
@@ -45,7 +45,7 @@ extension GistsMethods {
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsGet(
+    static func gistsGet(
         config: ClientConfig,
         gistId: String,
         requestOptions: RequestOptions? = nil
@@ -70,8 +70,8 @@ struct GistsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.files, forKey: SdkCodingKey("files"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.`public`, forKey: SdkCodingKey("public"))
+        try keyedContainer.encode(files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(self.public, forKey: SdkCodingKey("public"))
     }
 }

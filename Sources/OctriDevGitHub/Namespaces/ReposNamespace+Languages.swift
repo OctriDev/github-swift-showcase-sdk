@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Lists languages for the specified repository. The value shown for each language is the number of bytes of code
     /// written in that language.
-    public func listLanguages(
+    func listLanguages(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Language {
-        return try await ReposMethods.reposListLanguages(
+        try await ReposMethods.reposListLanguages(
             config: config,
             owner: owner,
             repo: repo,

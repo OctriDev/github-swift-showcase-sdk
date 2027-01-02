@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSpacesGetResourceForUser")
         let actual = try await client.copilotSpaces.getResourceForUser(
-                    username: "Example Name",
-                    spaceNumber: 1,
-                    spaceResourceId: 1
-                )
+            username: "Example Name",
+            spaceNumber: 1,
+            spaceResourceId: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotSpacesGetResourceForUser", "403")
         await example.expectError(403) {
-        try await client.copilotSpaces.getResourceForUser(
-                    username: "Example Name",
-                    spaceNumber: 1,
-                    spaceResourceId: 1
-                )
+            try await client.copilotSpaces.getResourceForUser(
+                username: "Example Name",
+                spaceNumber: 1,
+                spaceResourceId: 1
+            )
         }
     }
 }

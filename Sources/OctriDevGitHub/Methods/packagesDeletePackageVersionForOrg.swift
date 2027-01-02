@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Deletes a specific package version in an organization. If the package is public and the package version has more
     /// than 5,000 downloads, you cannot delete the package version. In this scenario, contact GitHub support for
     /// further assistance. The authenticated user must have admin permissions in the organization to use this endpoint.
@@ -27,7 +27,7 @@ extension PackagesMethods {
     ///   - packageName: The name of the package.
     ///   - org: The organization name. The name is not case sensitive.
     ///   - packageVersionId: Unique identifier of the package version.
-    public static func packagesDeletePackageVersionForOrg(
+    static func packagesDeletePackageVersionForOrg(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -45,7 +45,7 @@ extension PackagesMethods {
                 "/",
                 sdkPathParameter("package_name", packageName),
                 "/versions/",
-                sdkPathParameter("package_version_id", packageVersionId)
+                sdkPathParameter("package_version_id", packageVersionId),
             ].joined(),
             config: config,
             decoder: .empty,

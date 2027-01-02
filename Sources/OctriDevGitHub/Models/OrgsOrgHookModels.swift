@@ -65,35 +65,35 @@ public struct OrgHook: Codable, Sendable, SdkResource {
         self.createdAt = createdAt
         self.type = type
         self.deliveriesUrl = deliveriesUrl
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("ping_url", self.pingUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("ping_url", self.pingUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.deliveriesUrl {
             try sdkValidateUri("deliveries_url", value)
         }
     }
 }
 
-extension OrgHook {
-    public init(from decoder: Decoder) throws {
+public extension OrgHook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.pingUrl = try container.sdkDecodeRequired(.pingUrl)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.deliveriesUrl = try container.sdkDecodeIfPresent(.deliveriesUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("ping_url", self.pingUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.deliveriesUrl {
+        id = try container.sdkDecodeRequired(.id)
+        url = try container.sdkDecodeRequired(.url)
+        pingUrl = try container.sdkDecodeRequired(.pingUrl)
+        name = try container.sdkDecodeRequired(.name)
+        events = try container.sdkDecodeRequired(.events)
+        active = try container.sdkDecodeRequired(.active)
+        config = try container.sdkDecodeRequired(.config)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        type = try container.sdkDecodeRequired(.type)
+        deliveriesUrl = try container.sdkDecodeIfPresent(.deliveriesUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("ping_url", pingUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = deliveriesUrl {
             try sdkValidateUri("deliveries_url", value)
         }
     }
@@ -111,10 +111,10 @@ public struct OrgMembershipPermissions: Codable, Sendable {
     }
 }
 
-extension OrgMembershipPermissions {
-    public init(from decoder: Decoder) throws {
+public extension OrgMembershipPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.canCreateRepository = try container.sdkDecodeRequired(.canCreateRepository)
+        canCreateRepository = try container.sdkDecodeRequired(.canCreateRepository)
     }
 }
 
@@ -198,27 +198,27 @@ public struct CustomProperty: Codable, Sendable, SdkResource {
     }
 }
 
-extension CustomProperty {
-    public init(from decoder: Decoder) throws {
+public extension CustomProperty {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.propertyName = try container.sdkDecodeRequired(.propertyName)
-        self.valueType = try container.sdkDecodeRequired(.valueType)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.sourceType = try container.sdkDecodeIfPresent(.sourceType)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.allowedValues = try container.sdkDecodeIfPresent(.allowedValues)
-        self.valuesEditableBy = try container.sdkDecodeIfPresent(.valuesEditableBy)
-        self.requireExplicitValues = try container.sdkDecodeIfPresent(.requireExplicitValues)
-        if let value = self.url {
+        propertyName = try container.sdkDecodeRequired(.propertyName)
+        valueType = try container.sdkDecodeRequired(.valueType)
+        url = try container.sdkDecodeIfPresent(.url)
+        sourceType = try container.sdkDecodeIfPresent(.sourceType)
+        required = try container.sdkDecodeIfPresent(.required)
+        defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
+        description = try container.sdkDecodeIfPresent(.description)
+        allowedValues = try container.sdkDecodeIfPresent(.allowedValues)
+        valuesEditableBy = try container.sdkDecodeIfPresent(.valuesEditableBy)
+        requireExplicitValues = try container.sdkDecodeIfPresent(.requireExplicitValues)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
 }
 
-extension CustomProperty {
-    public func encode(to encoder: Encoder) throws {
+public extension CustomProperty {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(propertyName, forKey: .propertyName)
         try container.encode(valueType, forKey: .valueType)
@@ -294,21 +294,21 @@ public struct ArtifactDeploymentRecord: Codable, Sendable {
     }
 }
 
-extension ArtifactDeploymentRecord {
-    public init(from decoder: Decoder) throws {
+public extension ArtifactDeploymentRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.logicalEnvironment = try container.sdkDecodeIfPresent(.logicalEnvironment)
-        self.physicalEnvironment = try container.sdkDecodeIfPresent(.physicalEnvironment)
-        self.cluster = try container.sdkDecodeIfPresent(.cluster)
-        self.deploymentName = try container.sdkDecodeIfPresent(.deploymentName)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.runtimeRisks = try container.sdkDecodeIfPresent(.runtimeRisks)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.attestationId = try container.sdkDecodeIfPresent(.attestationId)
-        if let value = self.runtimeRisks {
+        id = try container.sdkDecodeIfPresent(.id)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        logicalEnvironment = try container.sdkDecodeIfPresent(.logicalEnvironment)
+        physicalEnvironment = try container.sdkDecodeIfPresent(.physicalEnvironment)
+        cluster = try container.sdkDecodeIfPresent(.cluster)
+        deploymentName = try container.sdkDecodeIfPresent(.deploymentName)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        runtimeRisks = try container.sdkDecodeIfPresent(.runtimeRisks)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        attestationId = try container.sdkDecodeIfPresent(.attestationId)
+        if let value = runtimeRisks {
             try validateItems("runtime_risks", value, min: nil, max: 4)
         }
     }
@@ -373,31 +373,31 @@ public struct OrgMembership: Codable, Sendable, SdkResource {
         self.directMembership = directMembership
         self.enterpriseTeamsProvidingIndirectMembership = enterpriseTeamsProvidingIndirectMembership
         self.permissions = permissions
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("organization_url", self.organizationUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("organization_url", self.organizationUrl)
         if let value = self.enterpriseTeamsProvidingIndirectMembership {
             try validateItems("enterprise_teams_providing_indirect_membership", value, min: nil, max: 100)
         }
     }
 }
 
-extension OrgMembership {
-    public init(from decoder: Decoder) throws {
+public extension OrgMembership {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.organizationUrl = try container.sdkDecodeRequired(.organizationUrl)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.directMembership = try container.sdkDecodeIfPresent(.directMembership)
-        self.enterpriseTeamsProvidingIndirectMembership = try container.sdkDecodeIfPresent(
+        url = try container.sdkDecodeRequired(.url)
+        state = try container.sdkDecodeRequired(.state)
+        role = try container.sdkDecodeRequired(.role)
+        organizationUrl = try container.sdkDecodeRequired(.organizationUrl)
+        organization = try container.sdkDecodeRequired(.organization)
+        user = try container.sdkDecodeIfPresent(.user)
+        directMembership = try container.sdkDecodeIfPresent(.directMembership)
+        enterpriseTeamsProvidingIndirectMembership = try container.sdkDecodeIfPresent(
             .enterpriseTeamsProvidingIndirectMembership
         )
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("organization_url", self.organizationUrl)
-        if let value = self.enterpriseTeamsProvidingIndirectMembership {
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("organization_url", organizationUrl)
+        if let value = enterpriseTeamsProvidingIndirectMembership {
             try validateItems("enterprise_teams_providing_indirect_membership", value, min: nil, max: 100)
         }
     }
@@ -428,13 +428,13 @@ public struct OrgHookConfig: Codable, Sendable {
     }
 }
 
-extension OrgHookConfig {
-    public init(from decoder: Decoder) throws {
+public extension OrgHookConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.insecureSsl = try container.sdkDecodeIfPresent(.insecureSsl)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
+        url = try container.sdkDecodeIfPresent(.url)
+        insecureSsl = try container.sdkDecodeIfPresent(.insecureSsl)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        secret = try container.sdkDecodeIfPresent(.secret)
     }
 }
 
@@ -501,22 +501,22 @@ public struct IssueField: Codable, Sendable {
     }
 }
 
-extension IssueField {
-    public init(from decoder: Decoder) throws {
+public extension IssueField {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        options = try container.sdkDecodeIfPresent(.options)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

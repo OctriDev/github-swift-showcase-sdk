@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets GitHub Actions cache storage limit for a repository. This determines the maximum size of caches that can be
     /// stored before eviction occurs. OAuth tokens and personal access tokens (classic) need the `admin:repository`
     /// scope to use this endpoint.
@@ -17,7 +17,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetActionsCacheStorageLimitForRepository(
+    static func actionsGetActionsCacheStorageLimitForRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/cache/storage-limit"
+                "/actions/cache/storage-limit",
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - maxCacheSizeGb: The maximum total cache size for this repository, in
     ///     gigabytes.
-    public static func actionsSetActionsCacheStorageLimitForRepository(
+    static func actionsSetActionsCacheStorageLimitForRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -68,7 +68,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/cache/storage-limit"
+                "/actions/cache/storage-limit",
             ].joined(),
             config: config,
             body: requestBody,
@@ -86,6 +86,6 @@ struct ActionsSetActionsCacheStorageLimitForRepositoryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.maxCacheSizeGb, forKey: SdkCodingKey("max_cache_size_gb"))
+        try keyedContainer.encodeIfPresent(maxCacheSizeGb, forKey: SdkCodingKey("max_cache_size_gb"))
     }
 }

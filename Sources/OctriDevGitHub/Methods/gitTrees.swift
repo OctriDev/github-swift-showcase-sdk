@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// The tree creation API accepts nested entries. If you specify both a tree and a nested path modifying that tree,
     /// this endpoint will overwrite the contents of the tree with the new path contents, and create a new tree
     /// structure. If you use this endpoint to add, delete, or modify the file contents in a tree, you will need to
@@ -35,7 +35,7 @@ extension GitMethods {
     ///     a new commit pointing to such a tree, then all files which were a part of
     ///     the parent commit's tree and were not defined in the `tree` parameter will
     ///     be listed as deleted by the new commit.
-    public static func gitCreateTree(
+    static func gitCreateTree(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -57,7 +57,7 @@ extension GitMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -70,7 +70,7 @@ struct GitCreateTreeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tree, forKey: SdkCodingKey("tree"))
-        try keyedContainer.encodeIfPresent(self.baseTree, forKey: SdkCodingKey("base_tree"))
+        try keyedContainer.encode(tree, forKey: SdkCodingKey("tree"))
+        try keyedContainer.encodeIfPresent(baseTree, forKey: SdkCodingKey("base_tree"))
     }
 }

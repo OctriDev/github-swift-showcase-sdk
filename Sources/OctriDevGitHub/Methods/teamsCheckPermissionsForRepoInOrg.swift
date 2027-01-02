@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Checks whether a team has `admin`, `push`, `maintain`, `triage`, or `pull` permission for a repository.
     /// Repositories inherited through a parent team will also be checked. You can also get information about the
     /// specified repository, including what permissions the team grants on it, by passing the following custom media
@@ -24,7 +24,7 @@ extension TeamsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func teamsCheckPermissionsForRepoInOrg(
+    static func teamsCheckPermissionsForRepoInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -42,7 +42,7 @@ extension TeamsMethods {
                 "/repos/",
                 sdkPathParameter("owner", owner),
                 "/",
-                sdkPathParameter("repo", repo)
+                sdkPathParameter("repo", repo),
             ].joined(),
             config: config,
             decoder: .json,

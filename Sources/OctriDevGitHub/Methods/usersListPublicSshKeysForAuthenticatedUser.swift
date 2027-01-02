@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `read:public_key` scope to use this endpoint.
     ///
@@ -16,20 +16,25 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListPublicSshKeysForAuthenticatedUser(
+    static func usersListPublicSshKeysForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Key] {
-        let responseEnvelope: SdkResponse<[Key]> = try await sdkRequest("GET", "/user/keys", config: config, query: [
-            SdkQueryParameter("per_page", value: perPage),
-            SdkQueryParameter("page", value: page),
-        ],
-        decoder: .json,
-        operationId: "usersListPublicSshKeysForAuthenticatedUser",
-        options: requestOptions,
-        errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+        let responseEnvelope: SdkResponse<[Key]> = try await sdkRequest(
+            "GET",
+            "/user/keys",
+            config: config,
+            query: [
+                SdkQueryParameter("per_page", value: perPage),
+                SdkQueryParameter("page", value: page),
+            ],
+            decoder: .json,
+            operationId: "usersListPublicSshKeysForAuthenticatedUser",
+            options: requestOptions,
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -41,7 +46,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListPublicSshKeysForAuthenticatedUserPaginated(
+    static func usersListPublicSshKeysForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -57,19 +62,19 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListPublicSshKeysForAuthenticatedUserPage: Sendable {
+    struct UsersListPublicSshKeysForAuthenticatedUserPage: Sendable {
         public let data: [Key]
         public let items: [Key]
         public let hasMore: Bool
     }
 
-    public static func usersListPublicSshKeysForAuthenticatedUserPages(
+    static func usersListPublicSshKeysForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListPublicSshKeysForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListPublicSshKeysForAuthenticatedUser(
@@ -78,7 +83,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     UsersListPublicSshKeysForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

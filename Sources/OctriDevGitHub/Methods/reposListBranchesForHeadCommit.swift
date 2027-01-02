@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation. Returns all branches where
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commitSha: The SHA of the commit.
-    public static func reposListBranchesForHeadCommit(
+    static func reposListBranchesForHeadCommit(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/commits/",
                 sdkPathParameter("commit_sha", commitSha),
-                "/branches-where-head"
+                "/branches-where-head",
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposUpdateBranchProtectionOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposUpdateBranchProtectionOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var branch: String
@@ -110,7 +110,7 @@ extension ReposMethods {
     ///   - allowForkSyncing: Whether users can pull changes from upstream when the
     ///     branch is locked. Set to `true` to allow fork syncing. Set to `false` to
     ///     prevent fork syncing. Default: `false`.
-    public static func reposUpdateBranchProtection(
+    static func reposUpdateBranchProtection(
         config: ClientConfig,
         options: ReposUpdateBranchProtectionOptions,
         requestOptions: RequestOptions? = nil
@@ -126,7 +126,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", options.repo),
                 "/branches/",
                 sdkPathParameter("branch", options.branch),
-                "/protection"
+                "/protection",
             ].joined(),
             config: config,
             body: requestBody,
@@ -157,40 +157,40 @@ extension ReposMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.requiredStatusChecks, forKey: SdkCodingKey("required_status_checks"))
-            try keyedContainer.encode(self.enforceAdmins, forKey: SdkCodingKey("enforce_admins"))
+            try keyedContainer.encode(requiredStatusChecks, forKey: SdkCodingKey("required_status_checks"))
+            try keyedContainer.encode(enforceAdmins, forKey: SdkCodingKey("enforce_admins"))
             try keyedContainer.encode(
-                self.requiredPullRequestReviews,
+                requiredPullRequestReviews,
                 forKey: SdkCodingKey("required_pull_request_reviews")
             )
-            try keyedContainer.encode(self.restrictions, forKey: SdkCodingKey("restrictions"))
+            try keyedContainer.encode(restrictions, forKey: SdkCodingKey("restrictions"))
             try keyedContainer.encodeIfPresent(
-                self.requiredLinearHistory,
+                requiredLinearHistory,
                 forKey: SdkCodingKey("required_linear_history")
             )
-            try keyedContainer.encodeIfPresent(self.allowForcePushes, forKey: SdkCodingKey("allow_force_pushes"))
-            try keyedContainer.encodeIfPresent(self.allowDeletions, forKey: SdkCodingKey("allow_deletions"))
-            try keyedContainer.encodeIfPresent(self.blockCreations, forKey: SdkCodingKey("block_creations"))
+            try keyedContainer.encodeIfPresent(allowForcePushes, forKey: SdkCodingKey("allow_force_pushes"))
+            try keyedContainer.encodeIfPresent(allowDeletions, forKey: SdkCodingKey("allow_deletions"))
+            try keyedContainer.encodeIfPresent(blockCreations, forKey: SdkCodingKey("block_creations"))
             try keyedContainer.encodeIfPresent(
-                self.requiredConversationResolution,
+                requiredConversationResolution,
                 forKey: SdkCodingKey("required_conversation_resolution")
             )
-            try keyedContainer.encodeIfPresent(self.lockBranch, forKey: SdkCodingKey("lock_branch"))
-            try keyedContainer.encodeIfPresent(self.allowForkSyncing, forKey: SdkCodingKey("allow_fork_syncing"))
+            try keyedContainer.encodeIfPresent(lockBranch, forKey: SdkCodingKey("lock_branch"))
+            try keyedContainer.encodeIfPresent(allowForkSyncing, forKey: SdkCodingKey("allow_fork_syncing"))
         }
 
         init(options: ReposUpdateBranchProtectionOptions) {
-            self.requiredStatusChecks = options.requiredStatusChecks
-            self.enforceAdmins = options.enforceAdmins
-            self.requiredPullRequestReviews = options.requiredPullRequestReviews
-            self.restrictions = options.restrictions
-            self.requiredLinearHistory = options.requiredLinearHistory
-            self.allowForcePushes = options.allowForcePushes
-            self.allowDeletions = options.allowDeletions
-            self.blockCreations = options.blockCreations
-            self.requiredConversationResolution = options.requiredConversationResolution
-            self.lockBranch = options.lockBranch
-            self.allowForkSyncing = options.allowForkSyncing
+            requiredStatusChecks = options.requiredStatusChecks
+            enforceAdmins = options.enforceAdmins
+            requiredPullRequestReviews = options.requiredPullRequestReviews
+            restrictions = options.restrictions
+            requiredLinearHistory = options.requiredLinearHistory
+            allowForcePushes = options.allowForcePushes
+            allowDeletions = options.allowDeletions
+            blockCreations = options.blockCreations
+            requiredConversationResolution = options.requiredConversationResolution
+            lockBranch = options.lockBranch
+            allowForkSyncing = options.allowForkSyncing
         }
     }
 }

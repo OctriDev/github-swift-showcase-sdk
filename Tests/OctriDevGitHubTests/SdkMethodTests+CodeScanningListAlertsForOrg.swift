@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningListAlertsForOrg")
         let actual = try await client.codeScanning.listAlertsForOrg(
-                    options: CodeScanningMethods.CodeScanningListAlertsForOrgOptions(
-                        org: "org",
-                        toolName: example.argument("toolName"),
-                        toolGuid: example.argument("toolGuid"),
-                        before: "before",
-                        after: "after",
-                        page: 1,
-                        perPage: 30,
-                        direction: example.argument("direction"),
-                        state: example.argument("state"),
-                        sort: example.argument("sort"),
-                        severity: example.argument("severity"),
-                        assignees: "assignees"
-                    )
-                )
+            options: CodeScanningMethods.CodeScanningListAlertsForOrgOptions(
+                org: "org",
+                toolName: example.argument("toolName"),
+                toolGuid: example.argument("toolGuid"),
+                before: "before",
+                after: "after",
+                page: 1,
+                perPage: 30,
+                direction: example.argument("direction"),
+                state: example.argument("state"),
+                sort: example.argument("sort"),
+                severity: example.argument("severity"),
+                assignees: "assignees"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -32,22 +32,22 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codeScanningListAlertsForOrg", "404")
         await example.expectError(404) {
-        try await client.codeScanning.listAlertsForOrg(
-                    options: CodeScanningMethods.CodeScanningListAlertsForOrgOptions(
-                        org: "org",
-                        toolName: example.argument("toolName"),
-                        toolGuid: example.argument("toolGuid"),
-                        before: "before",
-                        after: "after",
-                        page: 1,
-                        perPage: 30,
-                        direction: example.argument("direction"),
-                        state: example.argument("state"),
-                        sort: example.argument("sort"),
-                        severity: example.argument("severity"),
-                        assignees: "assignees"
-                    )
+            try await client.codeScanning.listAlertsForOrg(
+                options: CodeScanningMethods.CodeScanningListAlertsForOrgOptions(
+                    org: "org",
+                    toolName: example.argument("toolName"),
+                    toolGuid: example.argument("toolGuid"),
+                    before: "before",
+                    after: "after",
+                    page: 1,
+                    perPage: 30,
+                    direction: example.argument("direction"),
+                    state: example.argument("state"),
+                    sort: example.argument("sort"),
+                    severity: example.argument("severity"),
+                    assignees: "assignees"
                 )
+            )
         }
     }
 }

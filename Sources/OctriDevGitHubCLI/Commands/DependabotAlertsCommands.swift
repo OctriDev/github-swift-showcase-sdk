@@ -23,7 +23,7 @@ enum DependabotAlertsCommands: CommandGroup {
                 "--direction",
                 "--before",
                 "--after",
-                "--per-page"
+                "--per-page",
             ],
             run: runDependabotListAlertsForEnterprise
         ),
@@ -47,7 +47,7 @@ enum DependabotAlertsCommands: CommandGroup {
                 "--direction",
                 "--before",
                 "--after",
-                "--per-page"
+                "--per-page",
             ],
             run: runDependabotListAlertsForOrg
         ),
@@ -69,7 +69,7 @@ enum DependabotAlertsCommands: CommandGroup {
                 "--direction",
                 "--before",
                 "--after",
-                "--per-page"
+                "--per-page",
             ],
             run: runDependabotListAlertsForRepo
         ),

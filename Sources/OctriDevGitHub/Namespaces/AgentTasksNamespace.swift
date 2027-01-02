@@ -22,7 +22,7 @@ public final class AgentTasksNamespace: Sendable {
         options: AgentTasksMethods.AgentTasksListTasksForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksListTasksForRepoResponse {
-        return try await AgentTasksMethods.agentTasksListTasksForRepo(
+        try await AgentTasksMethods.agentTasksListTasksForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -38,7 +38,7 @@ public final class AgentTasksNamespace: Sendable {
         options: AgentTasksMethods.AgentTasksListTasksForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentTasksListTasksForRepoResponseTasksItem, Swift.Error> {
-        return AgentTasksMethods.agentTasksListTasksForRepoPaginated(
+        AgentTasksMethods.agentTasksListTasksForRepoPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -55,7 +55,7 @@ public final class AgentTasksNamespace: Sendable {
         options: AgentTasksMethods.AgentTasksCreateTaskInRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksCreateTaskInRepoResponse {
-        return try await AgentTasksMethods.agentTasksCreateTaskInRepo(
+        try await AgentTasksMethods.agentTasksCreateTaskInRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -73,7 +73,7 @@ public final class AgentTasksNamespace: Sendable {
         taskId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksGetTaskByRepoAndIdResponse {
-        return try await AgentTasksMethods.agentTasksGetTaskByRepoAndId(
+        try await AgentTasksMethods.agentTasksGetTaskByRepoAndId(
             config: config,
             owner: owner,
             repo: repo,
@@ -97,7 +97,7 @@ public final class AgentTasksNamespace: Sendable {
         since: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksListTasksResponse {
-        return try await AgentTasksMethods.agentTasksListTasks(
+        try await AgentTasksMethods.agentTasksListTasks(
             config: config,
             perPage: perPage,
             page: page,
@@ -125,7 +125,7 @@ public final class AgentTasksNamespace: Sendable {
         since: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentTasksListTasksResponseTasksItem, Swift.Error> {
-        return AgentTasksMethods.agentTasksListTasksPaginated(
+        AgentTasksMethods.agentTasksListTasksPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -147,7 +147,7 @@ public final class AgentTasksNamespace: Sendable {
         taskId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTasksGetTaskByIdResponse {
-        return try await AgentTasksMethods.agentTasksGetTaskById(
+        try await AgentTasksMethods.agentTasksGetTaskById(
             config: config,
             taskId: taskId,
             requestOptions: requestOptions

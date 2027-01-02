@@ -28,22 +28,22 @@ public struct CodeOfConductSimple: Codable, Sendable {
         self.key = key
         self.name = name
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension CodeOfConductSimple {
-    public init(from decoder: Decoder) throws {
+public extension CodeOfConductSimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-            try sdkValidateUri("url", self.url)
-        if let value = self.htmlUrl {
+        url = try container.sdkDecodeRequired(.url)
+        key = try container.sdkDecodeRequired(.key)
+        name = try container.sdkDecodeRequired(.name)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        try sdkValidateUri("url", url)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
@@ -106,23 +106,23 @@ public struct CodeOfConduct: Codable, Sendable, SdkResource {
         self.url = url
         self.htmlUrl = htmlUrl
         self.body = body
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }
 }
 
-extension CodeOfConduct {
-    public init(from decoder: Decoder) throws {
+public extension CodeOfConduct {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.body = try container.sdkDecodeIfPresent(.body)
-            try sdkValidateUri("url", self.url)
-        if let value = self.htmlUrl {
+        key = try container.sdkDecodeRequired(.key)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        body = try container.sdkDecodeIfPresent(.body)
+        try sdkValidateUri("url", url)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
     }

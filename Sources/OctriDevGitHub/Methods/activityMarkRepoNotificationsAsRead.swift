@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Marks all notifications in a repository as "read" for the current user. If the number of notifications is too
     /// large to complete in one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous
     /// process to mark notifications as "read." To check whether any "unread" notifications remain, you can use the
@@ -23,14 +23,14 @@ extension ActivityMethods {
     ///     this parameter, all notifications are marked as read. This is a timestamp in
     ///     [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`. Default: The current timestamp.
-    public static func activityMarkRepoNotificationsAsRead(
+    static func activityMarkRepoNotificationsAsRead(
         config: ClientConfig,
         owner: String,
         repo: String,
         lastReadAt: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityMarkRepoNotificationsAsReadResponse {
-        if let lastReadAt = lastReadAt {
+        if let lastReadAt {
             try sdkValidateDateTime("last_read_at", lastReadAt)
         }
 
@@ -43,7 +43,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/notifications"
+                "/notifications",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,6 +60,6 @@ struct ActivityMarkRepoNotificationsAsReadRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.lastReadAt, forKey: SdkCodingKey("last_read_at"))
+        try keyedContainer.encodeIfPresent(lastReadAt, forKey: SdkCodingKey("last_read_at"))
     }
 }

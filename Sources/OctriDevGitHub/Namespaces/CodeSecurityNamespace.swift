@@ -23,7 +23,7 @@ public final class CodeSecurityNamespace: Sendable {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeSecurityConfiguration] {
-        return try await CodeSecurityMethods.codeSecurityGetConfigurationsForEnterprise(
+        try await CodeSecurityMethods.codeSecurityGetConfigurationsForEnterprise(
             config: config,
             enterprise: enterprise,
             perPage: perPage,
@@ -40,7 +40,7 @@ public final class CodeSecurityNamespace: Sendable {
         options: CodeSecurityMethods.CodeSecurityCreateConfigurationForEnterpriseOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityConfiguration {
-        return try await CodeSecurityMethods.codeSecurityCreateConfigurationForEnterprise(
+        try await CodeSecurityMethods.codeSecurityCreateConfigurationForEnterprise(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class CodeSecurityNamespace: Sendable {
         enterprise: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityDefaultConfigurations {
-        return try await CodeSecurityMethods.codeSecurityGetDefaultConfigurationsForEnterprise(
+        try await CodeSecurityMethods.codeSecurityGetDefaultConfigurationsForEnterprise(
             config: config,
             enterprise: enterprise,
             requestOptions: requestOptions
@@ -69,7 +69,7 @@ public final class CodeSecurityNamespace: Sendable {
         configurationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityConfiguration {
-        return try await CodeSecurityMethods.codeSecurityGetSingleConfigurationForEnterprise(
+        try await CodeSecurityMethods.codeSecurityGetSingleConfigurationForEnterprise(
             config: config,
             enterprise: enterprise,
             configurationId: configurationId,
@@ -84,7 +84,7 @@ public final class CodeSecurityNamespace: Sendable {
         options: CodeSecurityMethods.CodeSecurityUpdateEnterpriseConfigurationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityConfiguration {
-        return try await CodeSecurityMethods.codeSecurityUpdateEnterpriseConfiguration(
+        try await CodeSecurityMethods.codeSecurityUpdateEnterpriseConfiguration(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -101,7 +101,7 @@ public final class CodeSecurityNamespace: Sendable {
         configurationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodeSecurityMethods.codeSecurityDeleteConfigurationForEnterprise(
+        try await CodeSecurityMethods.codeSecurityDeleteConfigurationForEnterprise(
             config: config,
             enterprise: enterprise,
             configurationId: configurationId,
@@ -120,7 +120,7 @@ public final class CodeSecurityNamespace: Sendable {
         scope: CodeSecurityAttachEnterpriseConfigurationRequestBodyScope,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await CodeSecurityMethods.codeSecurityAttachEnterpriseConfiguration(
+        try await CodeSecurityMethods.codeSecurityAttachEnterpriseConfiguration(
             config: config,
             enterprise: enterprise,
             configurationId: configurationId,
@@ -140,7 +140,7 @@ public final class CodeSecurityNamespace: Sendable {
         defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse {
-        return try await CodeSecurityMethods.codeSecuritySetConfigurationAsDefaultForEnterprise(
+        try await CodeSecurityMethods.codeSecuritySetConfigurationAsDefaultForEnterprise(
             config: config,
             enterprise: enterprise,
             configurationId: configurationId,
@@ -150,11 +150,11 @@ public final class CodeSecurityNamespace: Sendable {
     }
 }
 
-extension CodeSecurityNamespace {
+public extension CodeSecurityNamespace {
     /// Lists the repositories associated with an enterprise code security configuration in an organization. The
     /// authenticated user must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens
     /// and personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
-    public func getRepositoriesForEnterpriseConfiguration(
+    func getRepositoriesForEnterpriseConfiguration(
         enterprise: String,
         configurationId: Int,
         perPage: Int? = nil,
@@ -163,7 +163,7 @@ extension CodeSecurityNamespace {
         status: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeSecurityConfigurationRepositories] {
-        return try await CodeSecurityMethods.codeSecurityGetRepositoriesForEnterpriseConfiguration(
+        try await CodeSecurityMethods.codeSecurityGetRepositoriesForEnterpriseConfiguration(
             config: config,
             enterprise: enterprise,
             configurationId: configurationId,
@@ -178,7 +178,7 @@ extension CodeSecurityNamespace {
     /// Lists all code security configurations available in an organization. The authenticated user must be an
     /// administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `read:org` scope to use this endpoint.
-    public func getConfigurationsForOrg(
+    func getConfigurationsForOrg(
         org: String,
         targetType: CodeSecurityGetConfigurationsForOrgTargetType? = nil,
         perPage: Int? = nil,
@@ -186,7 +186,7 @@ extension CodeSecurityNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeSecurityConfiguration] {
-        return try await CodeSecurityMethods.codeSecurityGetConfigurationsForOrg(
+        try await CodeSecurityMethods.codeSecurityGetConfigurationsForOrg(
             config: config,
             org: org,
             targetType: targetType,
@@ -200,11 +200,11 @@ extension CodeSecurityNamespace {
     /// Creates a code security configuration in an organization. The authenticated user must be an administrator or
     /// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `write:org` scope to use this endpoint.
-    public func createConfiguration(
+    func createConfiguration(
         options: CodeSecurityMethods.CodeSecurityCreateConfigurationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityConfiguration {
-        return try await CodeSecurityMethods.codeSecurityCreateConfiguration(
+        try await CodeSecurityMethods.codeSecurityCreateConfiguration(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -214,11 +214,11 @@ extension CodeSecurityNamespace {
     /// Lists the default code security configurations for an organization. The authenticated user must be an
     /// administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `read:org` scope to use this endpoint.
-    public func getDefaultConfigurations(
+    func getDefaultConfigurations(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityDefaultConfigurations {
-        return try await CodeSecurityMethods.codeSecurityGetDefaultConfigurations(
+        try await CodeSecurityMethods.codeSecurityGetDefaultConfigurations(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -234,12 +234,12 @@ extension CodeSecurityNamespace {
     /// enterprise-enforced configurations also requires `admin:enterprise` and is not supported by fine-grained PATs or
     /// GitHub App access tokens.
     @discardableResult
-    public func detachConfiguration(
+    func detachConfiguration(
         org: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodeSecurityMethods.codeSecurityDetachConfiguration(
+        try await CodeSecurityMethods.codeSecurityDetachConfiguration(
             config: config,
             org: org,
             selectedRepositoryIds: selectedRepositoryIds,
@@ -250,12 +250,12 @@ extension CodeSecurityNamespace {
     /// Gets a code security configuration available in an organization. The authenticated user must be an administrator
     /// or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `write:org` scope to use this endpoint.
-    public func getConfiguration(
+    func getConfiguration(
         org: String,
         configurationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityConfiguration {
-        return try await CodeSecurityMethods.codeSecurityGetConfiguration(
+        try await CodeSecurityMethods.codeSecurityGetConfiguration(
             config: config,
             org: org,
             configurationId: configurationId,
@@ -266,11 +266,11 @@ extension CodeSecurityNamespace {
     /// Updates a code security configuration in an organization. The authenticated user must be an administrator or
     /// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `write:org` scope to use this endpoint.
-    public func updateConfiguration(
+    func updateConfiguration(
         options: CodeSecurityMethods.CodeSecurityUpdateConfigurationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityConfiguration {
-        return try await CodeSecurityMethods.codeSecurityUpdateConfiguration(
+        try await CodeSecurityMethods.codeSecurityUpdateConfiguration(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -282,12 +282,12 @@ extension CodeSecurityNamespace {
     /// be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `write:org` scope to use this endpoint.
     @discardableResult
-    public func deleteConfiguration(
+    func deleteConfiguration(
         org: String,
         configurationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodeSecurityMethods.codeSecurityDeleteConfiguration(
+        try await CodeSecurityMethods.codeSecurityDeleteConfiguration(
             config: config,
             org: org,
             configurationId: configurationId,
@@ -296,7 +296,7 @@ extension CodeSecurityNamespace {
     }
 }
 
-extension CodeSecurityNamespace {
+public extension CodeSecurityNamespace {
     /// Attach a code security configuration to a set of repositories. If the repositories specified are already
     /// attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS
     /// licenses are available to attach the configuration to a repository, only free features will be enabled. The
@@ -308,14 +308,14 @@ extension CodeSecurityNamespace {
     /// still returns `202` if every repository is skipped. OAuth app tokens and classic PATs require the `write:org`
     /// scope. Directly applying an enterprise-enforced configuration also requires `admin:enterprise` and is not
     /// supported by fine-grained PATs or GitHub App access tokens.
-    public func attachConfiguration(
+    func attachConfiguration(
         org: String,
         configurationId: Int,
         scope: CodeSecurityAttachConfigurationRequestBodyScope,
         selectedRepositoryIds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await CodeSecurityMethods.codeSecurityAttachConfiguration(
+        try await CodeSecurityMethods.codeSecurityAttachConfiguration(
             config: config,
             org: org,
             configurationId: configurationId,
@@ -335,13 +335,13 @@ extension CodeSecurityNamespace {
     /// tokens and classic PATs require the `write:org` scope; setting an enterprise-enforced configuration as the
     /// default also requires `admin:enterprise`. Fine-grained PATs and GitHub App access tokens cannot perform that
     /// action.
-    public func setConfigurationAsDefault(
+    func setConfigurationAsDefault(
         org: String,
         configurationId: Int,
         defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultRequestBodyDefaultForNewRepos? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecuritySetConfigurationAsDefaultResponse {
-        return try await CodeSecurityMethods.codeSecuritySetConfigurationAsDefault(
+        try await CodeSecurityMethods.codeSecuritySetConfigurationAsDefault(
             config: config,
             org: org,
             configurationId: configurationId,
@@ -353,7 +353,7 @@ extension CodeSecurityNamespace {
     /// Lists the repositories associated with a code security configuration in an organization. The authenticated user
     /// must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
     /// personal access tokens (classic) need the `read:org` scope to use this endpoint.
-    public func getRepositoriesForConfiguration(
+    func getRepositoriesForConfiguration(
         org: String,
         configurationId: Int,
         perPage: Int? = nil,
@@ -362,7 +362,7 @@ extension CodeSecurityNamespace {
         status: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeSecurityConfigurationRepositories] {
-        return try await CodeSecurityMethods.codeSecurityGetRepositoriesForConfiguration(
+        try await CodeSecurityMethods.codeSecurityGetRepositoriesForConfiguration(
             config: config,
             org: org,
             configurationId: configurationId,
@@ -377,12 +377,12 @@ extension CodeSecurityNamespace {
     /// Get the code security configuration that manages a repository's code security settings. The authenticated user
     /// must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
     /// personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getConfigurationForRepository(
+    func getConfigurationForRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecurityConfigurationForRepository {
-        return try await CodeSecurityMethods.codeSecurityGetConfigurationForRepository(
+        try await CodeSecurityMethods.codeSecurityGetConfigurationForRepository(
             config: config,
             owner: owner,
             repo: repo,

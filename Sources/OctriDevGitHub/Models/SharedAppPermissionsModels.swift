@@ -209,79 +209,79 @@ extension AppPermissions {
     }
 }
 
-extension AppPermissions {
+public extension AppPermissions {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(sdkDefaults: ())
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.administration = try container.sdkDecodeIfPresent(.administration)
-        self.artifactMetadata = try container.sdkDecodeIfPresent(.artifactMetadata)
-        self.attestations = try container.sdkDecodeIfPresent(.attestations)
-        self.checks = try container.sdkDecodeIfPresent(.checks)
-        self.codeQuality = try container.sdkDecodeIfPresent(.codeQuality)
-        self.codespaces = try container.sdkDecodeIfPresent(.codespaces)
-        self.contents = try container.sdkDecodeIfPresent(.contents)
-        self.dependabotSecrets = try container.sdkDecodeIfPresent(.dependabotSecrets)
-        self.deployments = try container.sdkDecodeIfPresent(.deployments)
-        self.discussions = try container.sdkDecodeIfPresent(.discussions)
-        self.environments = try container.sdkDecodeIfPresent(.environments)
-        self.issues = try container.sdkDecodeIfPresent(.issues)
-        self.mergeQueues = try container.sdkDecodeIfPresent(.mergeQueues)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
-        self.repositoryCustomProperties = try container.sdkDecodeIfPresent(.repositoryCustomProperties)
-        self.repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
-        self.repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
-        self.secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
-        self.secrets = try container.sdkDecodeIfPresent(.secrets)
-        self.securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
-        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
-        self.statuses = try container.sdkDecodeIfPresent(.statuses)
-        self.vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
-        self.workflows = try container.sdkDecodeIfPresent(.workflows)
-        self.customPropertiesForOrganizations = try container.sdkDecodeIfPresent(.customPropertiesForOrganizations)
-        self.members = try container.sdkDecodeIfPresent(.members)
-        self.organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
-        self.organizationCustomRoles = try container.sdkDecodeIfPresent(.organizationCustomRoles)
-        self.organizationCustomOrgRoles = try container.sdkDecodeIfPresent(.organizationCustomOrgRoles)
-        self.organizationCustomProperties = try container.sdkDecodeIfPresent(.organizationCustomProperties)
-        self.organizationCopilotSeatManagement = try container.sdkDecodeIfPresent(.organizationCopilotSeatManagement)
-        self.organizationCopilotAgentSettings = try container.sdkDecodeIfPresent(.organizationCopilotAgentSettings)
-        self.organizationCopilotRequests = try container.sdkDecodeIfPresent(.organizationCopilotRequests)
-        self.organizationExternalPropertiesForRepos =
+        actions = try container.sdkDecodeIfPresent(.actions)
+        administration = try container.sdkDecodeIfPresent(.administration)
+        artifactMetadata = try container.sdkDecodeIfPresent(.artifactMetadata)
+        attestations = try container.sdkDecodeIfPresent(.attestations)
+        checks = try container.sdkDecodeIfPresent(.checks)
+        codeQuality = try container.sdkDecodeIfPresent(.codeQuality)
+        codespaces = try container.sdkDecodeIfPresent(.codespaces)
+        contents = try container.sdkDecodeIfPresent(.contents)
+        dependabotSecrets = try container.sdkDecodeIfPresent(.dependabotSecrets)
+        deployments = try container.sdkDecodeIfPresent(.deployments)
+        discussions = try container.sdkDecodeIfPresent(.discussions)
+        environments = try container.sdkDecodeIfPresent(.environments)
+        issues = try container.sdkDecodeIfPresent(.issues)
+        mergeQueues = try container.sdkDecodeIfPresent(.mergeQueues)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        repositoryCustomProperties = try container.sdkDecodeIfPresent(.repositoryCustomProperties)
+        repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
+        repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
+        secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
+        secrets = try container.sdkDecodeIfPresent(.secrets)
+        securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
+        singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        statuses = try container.sdkDecodeIfPresent(.statuses)
+        vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
+        workflows = try container.sdkDecodeIfPresent(.workflows)
+        customPropertiesForOrganizations = try container.sdkDecodeIfPresent(.customPropertiesForOrganizations)
+        members = try container.sdkDecodeIfPresent(.members)
+        organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
+        organizationCustomRoles = try container.sdkDecodeIfPresent(.organizationCustomRoles)
+        organizationCustomOrgRoles = try container.sdkDecodeIfPresent(.organizationCustomOrgRoles)
+        organizationCustomProperties = try container.sdkDecodeIfPresent(.organizationCustomProperties)
+        organizationCopilotSeatManagement = try container.sdkDecodeIfPresent(.organizationCopilotSeatManagement)
+        organizationCopilotAgentSettings = try container.sdkDecodeIfPresent(.organizationCopilotAgentSettings)
+        organizationCopilotRequests = try container.sdkDecodeIfPresent(.organizationCopilotRequests)
+        organizationExternalPropertiesForRepos =
             try container.sdkDecodeIfPresent(.organizationExternalPropertiesForRepos)
-        self.organizationAnnouncementBanners = try container.sdkDecodeIfPresent(.organizationAnnouncementBanners)
-        self.organizationEvents = try container.sdkDecodeIfPresent(.organizationEvents)
-        self.organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
-        self.organizationPersonalAccessTokens = try container.sdkDecodeIfPresent(.organizationPersonalAccessTokens)
-        self.organizationPersonalAccessTokenRequests = try container.sdkDecodeIfPresent(
+        organizationAnnouncementBanners = try container.sdkDecodeIfPresent(.organizationAnnouncementBanners)
+        organizationEvents = try container.sdkDecodeIfPresent(.organizationEvents)
+        organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
+        organizationPersonalAccessTokens = try container.sdkDecodeIfPresent(.organizationPersonalAccessTokens)
+        organizationPersonalAccessTokenRequests = try container.sdkDecodeIfPresent(
             .organizationPersonalAccessTokenRequests
         )
-        self.organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
-        self.organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
-        self.organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
-        self.organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
-        self.organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
-        self.organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
-        self.emailAddresses = try container.sdkDecodeIfPresent(.emailAddresses)
-        self.followers = try container.sdkDecodeIfPresent(.followers)
-        self.gitSshKeys = try container.sdkDecodeIfPresent(.gitSshKeys)
-        self.gpgKeys = try container.sdkDecodeIfPresent(.gpgKeys)
-        self.interactionLimits = try container.sdkDecodeIfPresent(.interactionLimits)
-        self.profile = try container.sdkDecodeIfPresent(.profile)
-        self.starring = try container.sdkDecodeIfPresent(.starring)
-        self.enterpriseCustomPropertiesForOrganizations = try container.sdkDecodeIfPresent(
+        organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
+        organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
+        organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
+        organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
+        organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
+        organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
+        emailAddresses = try container.sdkDecodeIfPresent(.emailAddresses)
+        followers = try container.sdkDecodeIfPresent(.followers)
+        gitSshKeys = try container.sdkDecodeIfPresent(.gitSshKeys)
+        gpgKeys = try container.sdkDecodeIfPresent(.gpgKeys)
+        interactionLimits = try container.sdkDecodeIfPresent(.interactionLimits)
+        profile = try container.sdkDecodeIfPresent(.profile)
+        starring = try container.sdkDecodeIfPresent(.starring)
+        enterpriseCustomPropertiesForOrganizations = try container.sdkDecodeIfPresent(
             .enterpriseCustomPropertiesForOrganizations
         )
     }
 }
 
-extension AppPermissions {
+public extension AppPermissions {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         actions: AppPermissionsActions? = nil,
         administration: AppPermissionsAdministration? = nil,
         artifactMetadata: AppPermissionsArtifactMetadata? = nil,
@@ -407,7 +407,6 @@ public indirect enum CustomPropertyValueValue: Sendable {
 }
 
 extension CustomPropertyValueValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -457,16 +456,16 @@ public struct CustomPropertyValue: Codable, Sendable, SdkResource {
     }
 }
 
-extension CustomPropertyValue {
-    public init(from decoder: Decoder) throws {
+public extension CustomPropertyValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.propertyName = try container.sdkDecodeRequired(.propertyName)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        propertyName = try container.sdkDecodeRequired(.propertyName)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
-extension CustomPropertyValue {
-    public func encode(to encoder: Encoder) throws {
+public extension CustomPropertyValue {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(propertyName, forKey: .propertyName)
         try container.encode(value, forKey: .value)
@@ -503,14 +502,14 @@ public struct MinimalRepositoryLicense: Codable, Sendable {
     }
 }
 
-extension MinimalRepositoryLicense {
-    public init(from decoder: Decoder) throws {
+public extension MinimalRepositoryLicense {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.spdxId = try container.sdkDecodeIfPresent(.spdxId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        key = try container.sdkDecodeIfPresent(.key)
+        name = try container.sdkDecodeIfPresent(.name)
+        spdxId = try container.sdkDecodeIfPresent(.spdxId)
+        url = try container.sdkDecodeIfPresent(.url)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
     }
 }
 
@@ -538,14 +537,14 @@ public struct Verification: Codable, Sendable {
     }
 }
 
-extension Verification {
-    public init(from decoder: Decoder) throws {
+public extension Verification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
-        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+        verified = try container.sdkDecodeRequired(.verified)
+        reason = try container.sdkDecodeRequired(.reason)
+        payload = try container.sdkDecodeIfPresent(.payload)
+        signature = try container.sdkDecodeIfPresent(.signature)
+        verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
     }
 }
 

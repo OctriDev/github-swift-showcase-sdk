@@ -9,44 +9,44 @@ extension SdkMethodTests {
     func testActivityCheckRepoIsStarredByAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.activity.checkRepoIsStarredByAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
     }
 
     func testActivityCheckRepoIsStarredByAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityCheckRepoIsStarredByAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.activity.checkRepoIsStarredByAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.activity.checkRepoIsStarredByAuthenticatedUser(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
     func testActivityDeleteRepoSubscription() async throws {
         let client = try mockClient()
         _ = try await client.activity.deleteRepoSubscription(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
     }
 
     func testActivityDeleteThreadSubscription() async throws {
         let client = try mockClient()
         _ = try await client.activity.deleteThreadSubscription(
-                    threadId: 1
-                )
+            threadId: 1
+        )
     }
 
     func testActivityDeleteThreadSubscription401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityDeleteThreadSubscription", "401")
         await example.expectError(401) {
-        try await client.activity.deleteThreadSubscription(
-                    threadId: 1
-                )
+            try await client.activity.deleteThreadSubscription(
+                threadId: 1
+            )
         }
     }
 
@@ -61,9 +61,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityGetRepoSubscription")
         let actual = try await client.activity.getRepoSubscription(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -71,10 +71,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("activityGetRepoSubscription", "403")
         await example.expectError(403) {
-        try await client.activity.getRepoSubscription(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.activity.getRepoSubscription(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
@@ -82,9 +82,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityGetStargazerCountForRepo")
         let actual = try await client.activity.getStargazerCountForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -92,10 +92,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("activityGetStargazerCountForRepo", "404")
         await example.expectError(404) {
-        try await client.activity.getStargazerCountForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.activity.getStargazerCountForRepo(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
@@ -103,11 +103,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityGetStargazerHistoryForRepo")
         let actual = try await client.activity.getStargazerHistoryForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -115,12 +115,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("activityGetStargazerHistoryForRepo", "422")
         await example.expectError(422) {
-        try await client.activity.getStargazerHistoryForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.activity.getStargazerHistoryForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -128,8 +128,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityGetThread")
         let actual = try await client.activity.getThread(
-                    threadId: 1
-                )
+            threadId: 1
+        )
         try example.expect(actual)
     }
 
@@ -137,9 +137,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityGetThread", "401")
         await example.expectError(401) {
-        try await client.activity.getThread(
-                    threadId: 1
-                )
+            try await client.activity.getThread(
+                threadId: 1
+            )
         }
     }
 
@@ -147,8 +147,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityGetThreadSubscriptionForAuthenticatedUser")
         let actual = try await client.activity.getThreadSubscriptionForAuthenticatedUser(
-                    threadId: 1
-                )
+            threadId: 1
+        )
         try example.expect(actual)
     }
 
@@ -156,9 +156,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityGetThreadSubscriptionForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.activity.getThreadSubscriptionForAuthenticatedUser(
-                    threadId: 1
-                )
+            try await client.activity.getThreadSubscriptionForAuthenticatedUser(
+                threadId: 1
+            )
         }
     }
 
@@ -166,10 +166,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListEventsForAuthenticatedUser")
         let actual = try await client.activity.listEventsForAuthenticatedUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -177,13 +177,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListNotificationsForAuthenticatedUser")
         let actual = try await client.activity.listNotificationsForAuthenticatedUser(
-                    all: false,
-                    participating: false,
-                    since: example.argument("since"),
-                    before: example.argument("since"),
-                    page: 1,
-                    perPage: 50
-                )
+            all: false,
+            participating: false,
+            since: example.argument("since"),
+            before: example.argument("since"),
+            page: 1,
+            perPage: 50
+        )
         try example.expect(actual)
     }
 
@@ -191,14 +191,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityListNotificationsForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.activity.listNotificationsForAuthenticatedUser(
-                    all: false,
-                    participating: false,
-                    since: example.argument("since"),
-                    before: example.argument("since"),
-                    page: 1,
-                    perPage: 50
-                )
+            try await client.activity.listNotificationsForAuthenticatedUser(
+                all: false,
+                participating: false,
+                since: example.argument("since"),
+                before: example.argument("since"),
+                page: 1,
+                perPage: 50
+            )
         }
     }
 
@@ -206,11 +206,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListOrgEventsForAuthenticatedUser")
         let actual = try await client.activity.listOrgEventsForAuthenticatedUser(
-                    username: "Example Name",
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            org: "org",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -218,9 +218,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListPublicEvents")
         let actual = try await client.activity.listPublicEvents(
-                    perPage: 15,
-                    page: 1
-                )
+            perPage: 15,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -228,10 +228,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("activityListPublicEvents", "403")
         await example.expectError(403) {
-        try await client.activity.listPublicEvents(
-                    perPage: 15,
-                    page: 1
-                )
+            try await client.activity.listPublicEvents(
+                perPage: 15,
+                page: 1
+            )
         }
     }
 
@@ -239,11 +239,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListPublicEventsForRepoNetwork")
         let actual = try await client.activity.listPublicEventsForRepoNetwork(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -251,12 +251,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 301)
         let example = try MethodExample("activityListPublicEventsForRepoNetwork", "301")
         await example.expectError(301) {
-        try await client.activity.listPublicEventsForRepoNetwork(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.activity.listPublicEventsForRepoNetwork(
+                owner: "octocat",
+                repo: "Hello-World",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -264,10 +264,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListPublicEventsForUser")
         let actual = try await client.activity.listPublicEventsForUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -275,10 +275,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListPublicOrgEvents")
         let actual = try await client.activity.listPublicOrgEvents(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -286,10 +286,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListReceivedEventsForUser")
         let actual = try await client.activity.listReceivedEventsForUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -297,10 +297,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListReceivedPublicEventsForUser")
         let actual = try await client.activity.listReceivedPublicEventsForUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -308,11 +308,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListRepoEvents")
         let actual = try await client.activity.listRepoEvents(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -320,17 +320,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListRepoNotificationsForAuthenticatedUser")
         let actual = try await client.activity.listRepoNotificationsForAuthenticatedUser(
-                    options: ActivityMethods.ActivityListRepoNotificationsForAuthenticatedUserOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        all: false,
-                        participating: false,
-                        since: example.argument("since"),
-                        before: example.argument("since"),
-                        perPage: 30,
-                        page: 1
-                    )
-                )
+            options: ActivityMethods.ActivityListRepoNotificationsForAuthenticatedUserOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                all: false,
+                participating: false,
+                since: example.argument("since"),
+                before: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -338,11 +338,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListReposStarredByAuthenticatedUser")
         let actual = try await client.activity.listReposStarredByAuthenticatedUser(
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    perPage: 30,
-                    page: 1
-                )
+            sort: example.argument("sort"),
+            direction: example.argument("direction"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -350,12 +350,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityListReposStarredByAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.activity.listReposStarredByAuthenticatedUser(
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.activity.listReposStarredByAuthenticatedUser(
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -363,12 +363,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListReposStarredByUser")
         let actual = try await client.activity.listReposStarredByUser(
-                    username: "Example Name",
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            sort: example.argument("sort"),
+            direction: example.argument("direction"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -376,10 +376,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListReposWatchedByUser")
         let actual = try await client.activity.listReposWatchedByUser(
-                    username: "Example Name",
-                    perPage: 30,
-                    page: 1
-                )
+            username: "Example Name",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -387,11 +387,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListStargazersForRepo")
         let actual = try await client.activity.listStargazersForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -399,12 +399,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("activityListStargazersForRepo", "422")
         await example.expectError(422) {
-        try await client.activity.listStargazersForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.activity.listStargazersForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -412,9 +412,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListWatchedReposForAuthenticatedUser")
         let actual = try await client.activity.listWatchedReposForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1
-                )
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -422,10 +422,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityListWatchedReposForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.activity.listWatchedReposForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.activity.listWatchedReposForAuthenticatedUser(
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -433,11 +433,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityListWatchersForRepo")
         let actual = try await client.activity.listWatchersForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -445,9 +445,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityMarkNotificationsAsRead")
         let actual = try await client.activity.markNotificationsAsRead(
-                    lastReadAt: example.argument("lastReadAt"),
-                    read: true
-                )
+            lastReadAt: example.argument("lastReadAt"),
+            read: true
+        )
         try example.expect(actual)
     }
 
@@ -455,10 +455,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityMarkNotificationsAsRead", "401")
         await example.expectError(401) {
-        try await client.activity.markNotificationsAsRead(
-                    lastReadAt: example.argument("lastReadAt"),
-                    read: true
-                )
+            try await client.activity.markNotificationsAsRead(
+                lastReadAt: example.argument("lastReadAt"),
+                read: true
+            )
         }
     }
 
@@ -466,34 +466,34 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activityMarkRepoNotificationsAsRead")
         let actual = try await client.activity.markRepoNotificationsAsRead(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    lastReadAt: example.argument("lastReadAt")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            lastReadAt: example.argument("lastReadAt")
+        )
         try example.expect(actual)
     }
 
     func testActivityMarkThreadAsDone() async throws {
         let client = try mockClient()
         _ = try await client.activity.markThreadAsDone(
-                    threadId: 1
-                )
+            threadId: 1
+        )
     }
 
     func testActivityMarkThreadAsRead() async throws {
         let client = try mockClient()
         _ = try await client.activity.markThreadAsRead(
-                    threadId: 1
-                )
+            threadId: 1
+        )
     }
 
     func testActivityMarkThreadAsRead403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("activityMarkThreadAsRead", "403")
         await example.expectError(403) {
-        try await client.activity.markThreadAsRead(
-                    threadId: 1
-                )
+            try await client.activity.markThreadAsRead(
+                threadId: 1
+            )
         }
     }
 
@@ -501,11 +501,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activitySetRepoSubscription")
         let actual = try await client.activity.setRepoSubscription(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    subscribed: true,
-                    ignored: false
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            subscribed: true,
+            ignored: false
+        )
         try example.expect(actual)
     }
 
@@ -513,9 +513,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activitySetThreadSubscription")
         let actual = try await client.activity.setThreadSubscription(
-                    threadId: 1,
-                    ignored: false
-                )
+            threadId: 1,
+            ignored: false
+        )
         try example.expect(actual)
     }
 
@@ -523,48 +523,48 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activitySetThreadSubscription", "401")
         await example.expectError(401) {
-        try await client.activity.setThreadSubscription(
-                    threadId: 1,
-                    ignored: false
-                )
+            try await client.activity.setThreadSubscription(
+                threadId: 1,
+                ignored: false
+            )
         }
     }
 
     func testActivityStarRepoForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.activity.starRepoForAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
     }
 
     func testActivityStarRepoForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityStarRepoForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.activity.starRepoForAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.activity.starRepoForAuthenticatedUser(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
     func testActivityUnstarRepoForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.activity.unstarRepoForAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
     }
 
     func testActivityUnstarRepoForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("activityUnstarRepoForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.activity.unstarRepoForAuthenticatedUser(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.activity.unstarRepoForAuthenticatedUser(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 }

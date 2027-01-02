@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Deletes a specified code scanning analysis from a repository. You can delete one analysis at a time. To delete a
     /// series of analyses, start with the most recent analysis and work backwards. Conceptually, the process is similar
     /// to the undo function in a text editor. When you list the analyses for a repository, one or more will be
@@ -40,7 +40,7 @@ extension CodeScanningMethods {
     ///     this parameter to `true`, you'll get a 400 response with the message:
     ///     `Analysis is last of its type and deletion may result in the loss of
     ///     historical alert data. Please specify confirm_delete.`
-    public static func codeScanningDeleteAnalysis(
+    static func codeScanningDeleteAnalysis(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -56,7 +56,7 @@ extension CodeScanningMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/code-scanning/analyses/",
-                sdkPathParameter("analysis_id", analysisId)
+                sdkPathParameter("analysis_id", analysisId),
             ].joined(),
             config: config,
             query: [
@@ -69,8 +69,9 @@ extension CodeScanningMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

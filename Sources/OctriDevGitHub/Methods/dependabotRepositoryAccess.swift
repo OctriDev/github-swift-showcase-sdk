@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
     /// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
     /// [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
@@ -17,18 +17,18 @@ extension DependabotMethods {
     ///   - enterprise: The slug version of the enterprise name.
     ///   - page: The page number of results to fetch.
     ///   - perPage: Number of results per page.
-    public static func dependabotRepositoryAccessForEnterprise(
+    static func dependabotRepositoryAccessForEnterprise(
         config: ClientConfig,
         enterprise: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotRepositoryAccessDetails {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -43,7 +43,8 @@ extension DependabotMethods {
             decoder: .json,
             operationId: "dependabotRepositoryAccessForEnterprise",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -56,7 +57,7 @@ extension DependabotMethods {
     ///   - enterprise: The slug version of the enterprise name.
     ///   - page: The page number of results to fetch.
     ///   - perPage: Number of results per page.
-    public static func dependabotRepositoryAccessForEnterprisePaginated(
+    static func dependabotRepositoryAccessForEnterprisePaginated(
         config: ClientConfig,
         enterprise: String,
         page: Int? = nil,
@@ -74,20 +75,20 @@ extension DependabotMethods {
         ) { $0.items }
     }
 
-    public struct DependabotRepositoryAccessForEnterprisePage: Sendable {
+    struct DependabotRepositoryAccessForEnterprisePage: Sendable {
         public let data: DependabotRepositoryAccessDetails
         public let items: [NullableSimpleRepository?]
         public let hasMore: Bool
     }
 
-    public static func dependabotRepositoryAccessForEnterprisePages(
+    static func dependabotRepositoryAccessForEnterprisePages(
         config: ClientConfig,
         enterprise: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DependabotRepositoryAccessForEnterprisePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await dependabotRepositoryAccessForEnterprise(
@@ -98,12 +99,16 @@ extension DependabotMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.accessibleRepositories ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     DependabotRepositoryAccessForEnterprisePage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

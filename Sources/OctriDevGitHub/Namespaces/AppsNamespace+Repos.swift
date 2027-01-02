@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// Enables an authenticated GitHub App to find the repository's installation information. The installation's
     /// account type will be either an organization or a user account, depending which account the repository belongs
     /// to. You must use a JWT to access this endpoint.
-    public func getRepoInstallation(
+    func getRepoInstallation(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Installation {
-        return try await AppsMethods.appsGetRepoInstallation(
+        try await AppsMethods.appsGetRepoInstallation(
             config: config,
             owner: owner,
             repo: repo,

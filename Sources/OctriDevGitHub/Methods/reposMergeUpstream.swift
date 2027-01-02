@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Sync a branch of a forked repository to keep it up-to-date with the upstream repository.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - branch: The name of the branch which should be updated to match upstream.
-    public static func reposMergeUpstream(
+    static func reposMergeUpstream(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/merge-upstream"
+                "/merge-upstream",
             ].joined(),
             config: config,
             body: requestBody,
@@ -49,6 +49,6 @@ struct ReposMergeUpstreamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.branch, forKey: SdkCodingKey("branch"))
+        try keyedContainer.encode(branch, forKey: SdkCodingKey("branch"))
     }
 }

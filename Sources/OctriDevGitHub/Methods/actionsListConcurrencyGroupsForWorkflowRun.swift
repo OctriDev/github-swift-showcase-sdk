@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all concurrency groups associated with a workflow run or its jobs. The set of groups is derived from the
     /// run's configuration, so a group is included even when the run no longer has any items currently holding or
     /// waiting in it. In that case the `group_members` array will be empty. `total_count` reflects the number of groups
@@ -33,7 +33,7 @@ extension ActionsMethods {
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor. For more information, see "Using
     ///     pagination in the REST API."
-    public static func actionsListConcurrencyGroupsForWorkflowRun(
+    static func actionsListConcurrencyGroupsForWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -52,7 +52,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/concurrency_groups"
+                "/concurrency_groups",
             ].joined(),
             config: config,
             query: [
@@ -63,7 +63,8 @@ extension ActionsMethods {
             decoder: .json,
             operationId: "actionsListConcurrencyGroupsForWorkflowRun",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

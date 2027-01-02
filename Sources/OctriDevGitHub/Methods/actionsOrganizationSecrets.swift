@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
     /// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
     /// personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListRepoOrganizationSecrets(
+    static func actionsListRepoOrganizationSecrets(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,13 +36,14 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/organization-secrets"
+                "/actions/organization-secrets",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListRepoOrganizationSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListRepoOrganizationSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -59,7 +60,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListRepoOrganizationSecretsPaginated(
+    static func actionsListRepoOrganizationSecretsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -79,13 +80,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListRepoOrganizationSecretsPage: Sendable {
+    struct ActionsListRepoOrganizationSecretsPage: Sendable {
         public let data: ActionsListRepoOrganizationSecretsResponse
         public let items: [ActionsSecret]
         public let hasMore: Bool
     }
 
-    public static func actionsListRepoOrganizationSecretsPages(
+    static func actionsListRepoOrganizationSecretsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -93,7 +94,7 @@ extension ActionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListRepoOrganizationSecretsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListRepoOrganizationSecrets(
@@ -105,12 +106,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.secrets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListRepoOrganizationSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

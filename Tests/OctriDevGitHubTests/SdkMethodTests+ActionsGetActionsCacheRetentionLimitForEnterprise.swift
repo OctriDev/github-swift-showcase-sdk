@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetActionsCacheRetentionLimitForEnterprise")
         let actual = try await client.actions.getActionsCacheRetentionLimitForEnterprise(
-                    enterprise: "enterprise"
-                )
+            enterprise: "enterprise"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsGetActionsCacheRetentionLimitForEnterprise", "403")
         await example.expectError(403) {
-        try await client.actions.getActionsCacheRetentionLimitForEnterprise(
-                    enterprise: "enterprise"
-                )
+            try await client.actions.getActionsCacheRetentionLimitForEnterprise(
+                enterprise: "enterprise"
+            )
         }
     }
 }

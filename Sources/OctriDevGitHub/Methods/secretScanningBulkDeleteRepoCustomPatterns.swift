@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Bulk deletes secret scanning custom patterns for a repository. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories,
     /// the token can use the `public_repo` scope instead. Fine-grained access tokens require the `administration:write`
@@ -23,7 +23,7 @@ extension SecretScanningMethods {
     ///     patterns. `delete_alerts` permanently removes the alerts. `resolve_alerts`
     ///     resolves the alerts as "pattern deleted". Defaults to `delete_alerts` when
     ///     not specified.
-    public static func secretScanningBulkDeleteRepoCustomPatterns(
+    static func secretScanningBulkDeleteRepoCustomPatterns(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension SecretScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/secret-scanning/custom-patterns"
+                "/secret-scanning/custom-patterns",
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,7 +75,7 @@ struct SecretScanningBulkDeleteRepoCustomPatternsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.patterns, forKey: SdkCodingKey("patterns"))
-        try keyedContainer.encodeIfPresent(self.postDeleteAction, forKey: SdkCodingKey("post_delete_action"))
+        try keyedContainer.encode(patterns, forKey: SdkCodingKey("patterns"))
+        try keyedContainer.encodeIfPresent(postDeleteAction, forKey: SdkCodingKey("post_delete_action"))
     }
 }

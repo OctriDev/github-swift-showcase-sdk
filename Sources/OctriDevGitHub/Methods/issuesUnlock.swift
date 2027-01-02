@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Users with push access can unlock an issue's conversation.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
-    public static func issuesUnlock(
+    static func issuesUnlock(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/lock"
+                "/lock",
             ].joined(),
             config: config,
             decoder: .empty,

@@ -30,12 +30,12 @@ public struct ContentTraffic: Codable, Sendable, SdkResource {
     }
 }
 
-extension ContentTraffic {
-    public init(from decoder: Decoder) throws {
+public extension ContentTraffic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.uniques = try container.sdkDecodeRequired(.uniques)
+        path = try container.sdkDecodeRequired(.path)
+        title = try container.sdkDecodeRequired(.title)
+        count = try container.sdkDecodeRequired(.count)
+        uniques = try container.sdkDecodeRequired(.uniques)
     }
 }

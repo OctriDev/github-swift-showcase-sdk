@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testActionsRemoveRepoAccessToSelfHostedRunnerGroupInOrg() async throws {
         let client = try mockClient()
         _ = try await client.actions.removeRepoAccessToSelfHostedRunnerGroupInOrg(
-                    org: "org",
-                    runnerGroupId: 1,
-                    repositoryId: 1
-                )
+            org: "org",
+            runnerGroupId: 1,
+            repositoryId: 1
+        )
     }
 }

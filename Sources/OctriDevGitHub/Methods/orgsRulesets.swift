@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset,
     /// and use `page` and `per_page` to paginate the results.
     ///
@@ -20,7 +20,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsGetOrgRulesetHistory(
+    static func orgsGetOrgRulesetHistory(
         config: ClientConfig,
         org: String,
         rulesetId: Int,
@@ -35,7 +35,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/rulesets/",
                 sdkPathParameter("ruleset_id", rulesetId),
-                "/history"
+                "/history",
             ].joined(),
             config: config,
             query: [
@@ -45,7 +45,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsGetOrgRulesetHistory",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -61,7 +62,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsGetOrgRulesetHistoryPaginated(
+    static func orgsGetOrgRulesetHistoryPaginated(
         config: ClientConfig,
         org: String,
         rulesetId: Int,
@@ -81,13 +82,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsGetOrgRulesetHistoryPage: Sendable {
+    struct OrgsGetOrgRulesetHistoryPage: Sendable {
         public let data: [RulesetVersion]
         public let items: [RulesetVersion]
         public let hasMore: Bool
     }
 
-    public static func orgsGetOrgRulesetHistoryPages(
+    static func orgsGetOrgRulesetHistoryPages(
         config: ClientConfig,
         org: String,
         rulesetId: Int,
@@ -95,7 +96,7 @@ extension OrgsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsGetOrgRulesetHistoryPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsGetOrgRulesetHistory(
@@ -106,7 +107,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsGetOrgRulesetHistoryPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

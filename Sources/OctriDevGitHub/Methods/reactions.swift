@@ -9,7 +9,7 @@ import Foundation
 
 public enum ReactionsMethods {}
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// List the reactions to a [commit comment](https://docs.github.com/rest/commits/comments#get-a-commit-comment).
     ///
     /// - Parameters:
@@ -25,7 +25,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForCommitComment(
+    static func reactionsListForCommitComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension ReactionsMethods {
                 sdkPathParameter("repo", repo),
                 "/comments/",
                 sdkPathParameter("comment_id", commentId),
-                "/reactions"
+                "/reactions",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension ReactionsMethods {
             decoder: .json,
             operationId: "reactionsListForCommitComment",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -74,7 +75,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForCommitCommentPaginated(
+    static func reactionsListForCommitCommentPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -98,13 +99,13 @@ extension ReactionsMethods {
         ) { $0.items }
     }
 
-    public struct ReactionsListForCommitCommentPage: Sendable {
+    struct ReactionsListForCommitCommentPage: Sendable {
         public let data: [Reaction]
         public let items: [Reaction]
         public let hasMore: Bool
     }
 
-    public static func reactionsListForCommitCommentPages(
+    static func reactionsListForCommitCommentPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -114,7 +115,7 @@ extension ReactionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReactionsListForCommitCommentPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reactionsListForCommitComment(
@@ -127,7 +128,9 @@ extension ReactionsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ReactionsListForCommitCommentPage(data: pageItems, items: pageItems, hasMore: true)
                 )

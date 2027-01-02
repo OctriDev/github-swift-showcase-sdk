@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListPatGrantRequests")
         let actual = try await client.orgs.listPatGrantRequests(
-                    options: OrgsMethods.OrgsListPatGrantRequestsOptions(
-                        org: "org",
-                        perPage: 30,
-                        page: 1,
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        owner: ["owner"],
-                        repository: "Hello-World",
-                        permission: "issues_read",
-                        lastUsedBefore: example.argument("lastUsedBefore"),
-                        lastUsedAfter: example.argument("lastUsedBefore"),
-                        tokenId: ["token-1"]
-                    )
-                )
+            options: OrgsMethods.OrgsListPatGrantRequestsOptions(
+                org: "org",
+                perPage: 30,
+                page: 1,
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                owner: ["owner"],
+                repository: "Hello-World",
+                permission: "issues_read",
+                lastUsedBefore: example.argument("lastUsedBefore"),
+                lastUsedAfter: example.argument("lastUsedBefore"),
+                tokenId: ["token-1"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsListPatGrantRequests", "403")
         await example.expectError(403) {
-        try await client.orgs.listPatGrantRequests(
-                    options: OrgsMethods.OrgsListPatGrantRequestsOptions(
-                        org: "org",
-                        perPage: 30,
-                        page: 1,
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        owner: ["owner"],
-                        repository: "Hello-World",
-                        permission: "issues_read",
-                        lastUsedBefore: example.argument("lastUsedBefore"),
-                        lastUsedAfter: example.argument("lastUsedBefore"),
-                        tokenId: ["token-1"]
-                    )
+            try await client.orgs.listPatGrantRequests(
+                options: OrgsMethods.OrgsListPatGrantRequestsOptions(
+                    org: "org",
+                    perPage: 30,
+                    page: 1,
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    owner: ["owner"],
+                    repository: "Hello-World",
+                    permission: "issues_read",
+                    lastUsedBefore: example.argument("lastUsedBefore"),
+                    lastUsedAfter: example.argument("lastUsedBefore"),
+                    tokenId: ["token-1"]
                 )
+            )
         }
     }
 }

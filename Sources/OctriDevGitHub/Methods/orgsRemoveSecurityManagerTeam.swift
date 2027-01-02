@@ -7,8 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension OrgsMethods {
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1,
+    /// 2026.
     /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Parameters:
@@ -16,8 +18,7 @@ extension OrgsMethods {
     ///   - teamSlug: The slug of the team name.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func orgsRemoveSecurityManagerTeam(
+    static func orgsRemoveSecurityManagerTeam(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -29,7 +30,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/security-managers/teams/",
-                sdkPathParameter("team_slug", teamSlug)
+                sdkPathParameter("team_slug", teamSlug),
             ].joined(),
             config: config,
             decoder: .empty,

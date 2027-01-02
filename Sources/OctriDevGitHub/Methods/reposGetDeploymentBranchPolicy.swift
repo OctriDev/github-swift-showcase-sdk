@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets a deployment branch or tag policy for an environment. Anyone with read access to the repository can use
     /// this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint
     /// with a private repository.
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
     ///   - branchPolicyId: The unique identifier of the branch policy.
-    public static func reposGetDeploymentBranchPolicy(
+    static func reposGetDeploymentBranchPolicy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/deployment-branch-policies/",
-                sdkPathParameter("branch_policy_id", branchPolicyId)
+                sdkPathParameter("branch_policy_id", branchPolicyId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -23,11 +23,11 @@ public struct CheckImmutableReleases: Codable, Sendable, SdkResource {
     }
 }
 
-extension CheckImmutableReleases {
-    public init(from decoder: Decoder) throws {
+public extension CheckImmutableReleases {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.enforcedByOwner = try container.sdkDecodeRequired(.enforcedByOwner)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        enforcedByOwner = try container.sdkDecodeRequired(.enforcedByOwner)
     }
 }
 
@@ -51,10 +51,10 @@ public struct CheckAutomatedSecurityFixes: Codable, Sendable, SdkResource {
     }
 }
 
-extension CheckAutomatedSecurityFixes {
-    public init(from decoder: Decoder) throws {
+public extension CheckAutomatedSecurityFixes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.paused = try container.sdkDecodeRequired(.paused)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        paused = try container.sdkDecodeRequired(.paused)
     }
 }

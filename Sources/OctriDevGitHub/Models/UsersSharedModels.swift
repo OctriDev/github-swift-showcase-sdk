@@ -23,18 +23,18 @@ public struct SshSigningKey: Codable, Sendable, SdkResource {
         self.id = id
         self.title = title
         self.createdAt = createdAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension SshSigningKey {
-    public init(from decoder: Decoder) throws {
+public extension SshSigningKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        key = try container.sdkDecodeRequired(.key)
+        id = try container.sdkDecodeRequired(.id)
+        title = try container.sdkDecodeRequired(.title)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -53,11 +53,11 @@ public struct GpgKeyEmailsItem: Codable, Sendable {
     }
 }
 
-extension GpgKeyEmailsItem {
-    public init(from decoder: Decoder) throws {
+public extension GpgKeyEmailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.verified = try container.sdkDecodeIfPresent(.verified)
+        email = try container.sdkDecodeIfPresent(.email)
+        verified = try container.sdkDecodeIfPresent(.verified)
     }
 }
 
@@ -102,26 +102,26 @@ public struct Key: Codable, Sendable, SdkResource {
         self.verified = verified
         self.readOnly = readOnly
         self.lastUsed = lastUsed
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.lastUsed {
             try sdkValidateDateTime("last_used", sdkWireString(value))
         }
     }
 }
 
-extension Key {
-    public init(from decoder: Decoder) throws {
+public extension Key {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.readOnly = try container.sdkDecodeRequired(.readOnly)
-        self.lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.lastUsed {
+        key = try container.sdkDecodeRequired(.key)
+        id = try container.sdkDecodeRequired(.id)
+        url = try container.sdkDecodeRequired(.url)
+        title = try container.sdkDecodeRequired(.title)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        verified = try container.sdkDecodeRequired(.verified)
+        readOnly = try container.sdkDecodeRequired(.readOnly)
+        lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = lastUsed {
             try sdkValidateDateTime("last_used", sdkWireString(value))
         }
     }
@@ -193,23 +193,23 @@ public struct GpgKeySubkeysItem: Codable, Sendable {
     }
 }
 
-extension GpgKeySubkeysItem {
-    public init(from decoder: Decoder) throws {
+public extension GpgKeySubkeysItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.primaryKeyId = try container.sdkDecodeIfPresent(.primaryKeyId)
-        self.keyId = try container.sdkDecodeIfPresent(.keyId)
-        self.publicKey = try container.sdkDecodeIfPresent(.publicKey)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.subkeys = try container.sdkDecodeIfPresent(.subkeys)
-        self.canSign = try container.sdkDecodeIfPresent(.canSign)
-        self.canEncryptComms = try container.sdkDecodeIfPresent(.canEncryptComms)
-        self.canEncryptStorage = try container.sdkDecodeIfPresent(.canEncryptStorage)
-        self.canCertify = try container.sdkDecodeIfPresent(.canCertify)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.rawKey = try container.sdkDecodeIfPresent(.rawKey)
-        self.revoked = try container.sdkDecodeIfPresent(.revoked)
+        id = try container.sdkDecodeIfPresent(.id)
+        primaryKeyId = try container.sdkDecodeIfPresent(.primaryKeyId)
+        keyId = try container.sdkDecodeIfPresent(.keyId)
+        publicKey = try container.sdkDecodeIfPresent(.publicKey)
+        emails = try container.sdkDecodeIfPresent(.emails)
+        subkeys = try container.sdkDecodeIfPresent(.subkeys)
+        canSign = try container.sdkDecodeIfPresent(.canSign)
+        canEncryptComms = try container.sdkDecodeIfPresent(.canEncryptComms)
+        canEncryptStorage = try container.sdkDecodeIfPresent(.canEncryptStorage)
+        canCertify = try container.sdkDecodeIfPresent(.canCertify)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        rawKey = try container.sdkDecodeIfPresent(.rawKey)
+        revoked = try container.sdkDecodeIfPresent(.revoked)
     }
 }
 
@@ -423,62 +423,62 @@ extension PrivateUser {
     }
 }
 
-extension PrivateUser {
+public extension PrivateUser {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.login),
-            id: try container.sdkDecodeRequired(.id),
-            nodeId: try container.sdkDecodeRequired(.nodeId),
-            avatarUrl: try container.sdkDecodeRequired(.avatarUrl),
-            gravatarId: try container.sdkDecodeIfPresent(.gravatarId),
-            url: try container.sdkDecodeRequired(.url),
-            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
-            followersUrl: try container.sdkDecodeRequired(.followersUrl),
-            followingUrl: try container.sdkDecodeRequired(.followingUrl),
-            gistsUrl: try container.sdkDecodeRequired(.gistsUrl),
-            starredUrl: try container.sdkDecodeRequired(.starredUrl),
-            subscriptionsUrl: try container.sdkDecodeRequired(.subscriptionsUrl),
-            organizationsUrl: try container.sdkDecodeRequired(.organizationsUrl),
-            reposUrl: try container.sdkDecodeRequired(.reposUrl),
-            eventsUrl: try container.sdkDecodeRequired(.eventsUrl),
-            receivedEventsUrl: try container.sdkDecodeRequired(.receivedEventsUrl),
-            type: try container.sdkDecodeRequired(.type),
-            siteAdmin: try container.sdkDecodeRequired(.siteAdmin),
-            name: try container.sdkDecodeIfPresent(.name),
-            company: try container.sdkDecodeIfPresent(.company),
-            blog: try container.sdkDecodeIfPresent(.blog),
-            location: try container.sdkDecodeIfPresent(.location),
-            email: try container.sdkDecodeIfPresent(.email),
-            hireable: try container.sdkDecodeIfPresent(.hireable),
-            bio: try container.sdkDecodeIfPresent(.bio),
-            publicRepos: try container.sdkDecodeRequired(.publicRepos),
-            publicGists: try container.sdkDecodeRequired(.publicGists),
-            followers: try container.sdkDecodeRequired(.followers),
-            following: try container.sdkDecodeRequired(.following),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            updatedAt: try container.sdkDecodeRequired(.updatedAt),
-            privateGists: try container.sdkDecodeRequired(.privateGists),
-            totalPrivateRepos: try container.sdkDecodeRequired(.totalPrivateRepos),
-            ownedPrivateRepos: try container.sdkDecodeRequired(.ownedPrivateRepos),
-            diskUsage: try container.sdkDecodeRequired(.diskUsage),
-            collaborators: try container.sdkDecodeRequired(.collaborators),
-            twoFactorAuthentication: try container.sdkDecodeRequired(.twoFactorAuthentication)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.login),
+            id: container.sdkDecodeRequired(.id),
+            nodeId: container.sdkDecodeRequired(.nodeId),
+            avatarUrl: container.sdkDecodeRequired(.avatarUrl),
+            gravatarId: container.sdkDecodeIfPresent(.gravatarId),
+            url: container.sdkDecodeRequired(.url),
+            htmlUrl: container.sdkDecodeRequired(.htmlUrl),
+            followersUrl: container.sdkDecodeRequired(.followersUrl),
+            followingUrl: container.sdkDecodeRequired(.followingUrl),
+            gistsUrl: container.sdkDecodeRequired(.gistsUrl),
+            starredUrl: container.sdkDecodeRequired(.starredUrl),
+            subscriptionsUrl: container.sdkDecodeRequired(.subscriptionsUrl),
+            organizationsUrl: container.sdkDecodeRequired(.organizationsUrl),
+            reposUrl: container.sdkDecodeRequired(.reposUrl),
+            eventsUrl: container.sdkDecodeRequired(.eventsUrl),
+            receivedEventsUrl: container.sdkDecodeRequired(.receivedEventsUrl),
+            type: container.sdkDecodeRequired(.type),
+            siteAdmin: container.sdkDecodeRequired(.siteAdmin),
+            name: container.sdkDecodeIfPresent(.name),
+            company: container.sdkDecodeIfPresent(.company),
+            blog: container.sdkDecodeIfPresent(.blog),
+            location: container.sdkDecodeIfPresent(.location),
+            email: container.sdkDecodeIfPresent(.email),
+            hireable: container.sdkDecodeIfPresent(.hireable),
+            bio: container.sdkDecodeIfPresent(.bio),
+            publicRepos: container.sdkDecodeRequired(.publicRepos),
+            publicGists: container.sdkDecodeRequired(.publicGists),
+            followers: container.sdkDecodeRequired(.followers),
+            following: container.sdkDecodeRequired(.following),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            updatedAt: container.sdkDecodeRequired(.updatedAt),
+            privateGists: container.sdkDecodeRequired(.privateGists),
+            totalPrivateRepos: container.sdkDecodeRequired(.totalPrivateRepos),
+            ownedPrivateRepos: container.sdkDecodeRequired(.ownedPrivateRepos),
+            diskUsage: container.sdkDecodeRequired(.diskUsage),
+            collaborators: container.sdkDecodeRequired(.collaborators),
+            twoFactorAuthentication: container.sdkDecodeRequired(.twoFactorAuthentication)
         )
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
-        self.notificationEmail = try container.sdkDecodeIfPresent(.notificationEmail)
-        self.twitterUsername = try container.sdkDecodeIfPresent(.twitterUsername)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
-        self.businessPlus = try container.sdkDecodeIfPresent(.businessPlus)
-        self.ldapDn = try container.sdkDecodeIfPresent(.ldapDn)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        notificationEmail = try container.sdkDecodeIfPresent(.notificationEmail)
+        twitterUsername = try container.sdkDecodeIfPresent(.twitterUsername)
+        plan = try container.sdkDecodeIfPresent(.plan)
+        businessPlus = try container.sdkDecodeIfPresent(.businessPlus)
+        ldapDn = try container.sdkDecodeIfPresent(.ldapDn)
         try sdkValidateConstraints()
     }
 }
 
-extension PrivateUser {
+public extension PrivateUser {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         login: String,
         id: Int,
         nodeId: String,
@@ -574,20 +574,20 @@ extension PrivateUser {
 
 extension PrivateUser {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("avatar_url", self.avatarUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("followers_url", self.followersUrl)
-            try sdkValidateUri("subscriptions_url", self.subscriptionsUrl)
-            try sdkValidateUri("organizations_url", self.organizationsUrl)
-            try sdkValidateUri("repos_url", self.reposUrl)
-            try sdkValidateUri("received_events_url", self.receivedEventsUrl)
-        if let value = self.email {
+        try sdkValidateUri("avatar_url", avatarUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("followers_url", followersUrl)
+        try sdkValidateUri("subscriptions_url", subscriptionsUrl)
+        try sdkValidateUri("organizations_url", organizationsUrl)
+        try sdkValidateUri("repos_url", reposUrl)
+        try sdkValidateUri("received_events_url", receivedEventsUrl)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.notificationEmail {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = notificationEmail {
             try sdkValidateEmail("notification_email", value)
         }
     }
@@ -614,12 +614,12 @@ public struct PrivateUserPlan: Codable, Sendable {
     }
 }
 
-extension PrivateUserPlan {
-    public init(from decoder: Decoder) throws {
+public extension PrivateUserPlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.collaborators = try container.sdkDecodeRequired(.collaborators)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.space = try container.sdkDecodeRequired(.space)
-        self.privateRepos = try container.sdkDecodeRequired(.privateRepos)
+        collaborators = try container.sdkDecodeRequired(.collaborators)
+        name = try container.sdkDecodeRequired(.name)
+        space = try container.sdkDecodeRequired(.space)
+        privateRepos = try container.sdkDecodeRequired(.privateRepos)
     }
 }

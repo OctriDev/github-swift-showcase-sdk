@@ -49,109 +49,109 @@ public struct RepositoryRuleMergeQueueParameters: Codable, Sendable {
         self.mergeMethod = mergeMethod
         self.minEntriesToMerge = minEntriesToMerge
         self.minEntriesToMergeWaitMinutes = minEntriesToMergeWaitMinutes
-            try validateRange(
-                "check_response_timeout_minutes",
-                Double(self.checkResponseTimeoutMinutes),
-                min: 1,
-                max: 360,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "max_entries_to_build",
-                Double(self.maxEntriesToBuild),
-                min: 0,
-                max: 100,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "max_entries_to_merge",
-                Double(self.maxEntriesToMerge),
-                min: 0,
-                max: 100,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "min_entries_to_merge",
-                Double(self.minEntriesToMerge),
-                min: 0,
-                max: 100,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "min_entries_to_merge_wait_minutes",
-                Double(self.minEntriesToMergeWaitMinutes),
-                min: 0,
-                max: 360,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "check_response_timeout_minutes",
+            Double(self.checkResponseTimeoutMinutes),
+            min: 1,
+            max: 360,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "max_entries_to_build",
+            Double(self.maxEntriesToBuild),
+            min: 0,
+            max: 100,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "max_entries_to_merge",
+            Double(self.maxEntriesToMerge),
+            min: 0,
+            max: 100,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "min_entries_to_merge",
+            Double(self.minEntriesToMerge),
+            min: 0,
+            max: 100,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "min_entries_to_merge_wait_minutes",
+            Double(self.minEntriesToMergeWaitMinutes),
+            min: 0,
+            max: 360,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension RepositoryRuleMergeQueueParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleMergeQueueParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkResponseTimeoutMinutes = try container.sdkDecodeRequired(.checkResponseTimeoutMinutes)
-        self.groupingStrategy = try container.sdkDecodeRequired(.groupingStrategy)
-        self.maxEntriesToBuild = try container.sdkDecodeRequired(.maxEntriesToBuild)
-        self.maxEntriesToMerge = try container.sdkDecodeRequired(.maxEntriesToMerge)
-        self.mergeMethod = try container.sdkDecodeRequired(.mergeMethod)
-        self.minEntriesToMerge = try container.sdkDecodeRequired(.minEntriesToMerge)
-        self.minEntriesToMergeWaitMinutes = try container.sdkDecodeRequired(.minEntriesToMergeWaitMinutes)
-            try validateRange(
-                "check_response_timeout_minutes",
-                Double(self.checkResponseTimeoutMinutes),
-                min: 1,
-                max: 360,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "max_entries_to_build",
-                Double(self.maxEntriesToBuild),
-                min: 0,
-                max: 100,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "max_entries_to_merge",
-                Double(self.maxEntriesToMerge),
-                min: 0,
-                max: 100,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "min_entries_to_merge",
-                Double(self.minEntriesToMerge),
-                min: 0,
-                max: 100,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "min_entries_to_merge_wait_minutes",
-                Double(self.minEntriesToMergeWaitMinutes),
-                min: 0,
-                max: 360,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        checkResponseTimeoutMinutes = try container.sdkDecodeRequired(.checkResponseTimeoutMinutes)
+        groupingStrategy = try container.sdkDecodeRequired(.groupingStrategy)
+        maxEntriesToBuild = try container.sdkDecodeRequired(.maxEntriesToBuild)
+        maxEntriesToMerge = try container.sdkDecodeRequired(.maxEntriesToMerge)
+        mergeMethod = try container.sdkDecodeRequired(.mergeMethod)
+        minEntriesToMerge = try container.sdkDecodeRequired(.minEntriesToMerge)
+        minEntriesToMergeWaitMinutes = try container.sdkDecodeRequired(.minEntriesToMergeWaitMinutes)
+        try validateRange(
+            "check_response_timeout_minutes",
+            Double(checkResponseTimeoutMinutes),
+            min: 1,
+            max: 360,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "max_entries_to_build",
+            Double(maxEntriesToBuild),
+            min: 0,
+            max: 100,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "max_entries_to_merge",
+            Double(maxEntriesToMerge),
+            min: 0,
+            max: 100,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "min_entries_to_merge",
+            Double(minEntriesToMerge),
+            min: 0,
+            max: 100,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "min_entries_to_merge_wait_minutes",
+            Double(minEntriesToMergeWaitMinutes),
+            min: 0,
+            max: 360,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -181,13 +181,13 @@ public struct RepositoryRuleParamsWorkflowFileReference: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleParamsWorkflowFileReference {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleParamsWorkflowFileReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
+        path = try container.sdkDecodeRequired(.path)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        sha = try container.sdkDecodeIfPresent(.sha)
     }
 }
 
@@ -209,25 +209,25 @@ public struct RepositoryRuleCommitMessagePatternParameters: Codable, Sendable {
     }
 
     public init(
-        `operator`: RepositoryRuleCommitMessagePatternParametersOperator,
+        operator: RepositoryRuleCommitMessagePatternParametersOperator,
         pattern: String,
         name: String? = nil,
         negate: Bool? = nil
     ) {
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.pattern = pattern
         self.name = name
         self.negate = negate
     }
 }
 
-extension RepositoryRuleCommitMessagePatternParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCommitMessagePatternParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`operator` = try container.sdkDecodeRequired(.`operator`)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.negate = try container.sdkDecodeIfPresent(.negate)
+        self.operator = try container.sdkDecodeRequired(.operator)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        name = try container.sdkDecodeIfPresent(.name)
+        negate = try container.sdkDecodeIfPresent(.negate)
     }
 }
 
@@ -244,10 +244,10 @@ public struct RepositoryRuleFilePathRestrictionParameters: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleFilePathRestrictionParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleFilePathRestrictionParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.restrictedFilePaths = try container.sdkDecodeRequired(.restrictedFilePaths)
+        restrictedFilePaths = try container.sdkDecodeRequired(.restrictedFilePaths)
     }
 }
 
@@ -269,11 +269,11 @@ public struct RepositoryRuleParamsReviewer: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleParamsReviewer {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleParamsReviewer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -290,10 +290,10 @@ public struct RepositoryRuleRequiredDeploymentsParameters: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleRequiredDeploymentsParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleRequiredDeploymentsParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requiredDeploymentEnvironments = try container.sdkDecodeRequired(.requiredDeploymentEnvironments)
+        requiredDeploymentEnvironments = try container.sdkDecodeRequired(.requiredDeploymentEnvironments)
     }
 }
 
@@ -314,16 +314,16 @@ public struct RepositoryRuleCopilotCodeReview: Codable, Sendable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCopilotCodeReviewType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleCopilotCodeReviewType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleCopilotCodeReview {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCopilotCodeReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCopilotCodeReviewType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleCopilotCodeReviewType.allCases.map(\.rawValue))
     }
 }
 
@@ -344,16 +344,16 @@ public struct RepositoryRuleRequiredStatusChecks: Codable, Sendable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredStatusChecksType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredStatusChecksType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleRequiredStatusChecks {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleRequiredStatusChecks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredStatusChecksType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleRequiredStatusChecksType.allCases.map(\.rawValue))
     }
 }
 
@@ -373,24 +373,24 @@ public struct RepositoryRuleFileExtensionRestriction: Codable, Sendable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RepositoryRuleFileExtensionRestriction {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleFileExtensionRestriction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -444,38 +444,38 @@ public struct RepositoryRulePullRequestParameters: Codable, Sendable {
         self.allowedMergeMethods = allowedMergeMethods
         self.dismissalRestriction = dismissalRestriction
         self.requiredReviewers = requiredReviewers
-            try validateRange(
-                "required_approving_review_count",
-                Double(self.requiredApprovingReviewCount),
-                min: 0,
-                max: 10,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "required_approving_review_count",
+            Double(self.requiredApprovingReviewCount),
+            min: 0,
+            max: 10,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension RepositoryRulePullRequestParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRulePullRequestParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dismissStaleReviewsOnPush = try container.sdkDecodeRequired(.dismissStaleReviewsOnPush)
-        self.requireCodeOwnerReview = try container.sdkDecodeRequired(.requireCodeOwnerReview)
-        self.requireLastPushApproval = try container.sdkDecodeRequired(.requireLastPushApproval)
-        self.requiredApprovingReviewCount = try container.sdkDecodeRequired(.requiredApprovingReviewCount)
-        self.requiredReviewThreadResolution = try container.sdkDecodeRequired(.requiredReviewThreadResolution)
-        self.allowedMergeMethods = try container.sdkDecodeIfPresent(.allowedMergeMethods)
-        self.dismissalRestriction = try container.sdkDecodeIfPresent(.dismissalRestriction)
-        self.requiredReviewers = try container.sdkDecodeIfPresent(.requiredReviewers)
-            try validateRange(
-                "required_approving_review_count",
-                Double(self.requiredApprovingReviewCount),
-                min: 0,
-                max: 10,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        dismissStaleReviewsOnPush = try container.sdkDecodeRequired(.dismissStaleReviewsOnPush)
+        requireCodeOwnerReview = try container.sdkDecodeRequired(.requireCodeOwnerReview)
+        requireLastPushApproval = try container.sdkDecodeRequired(.requireLastPushApproval)
+        requiredApprovingReviewCount = try container.sdkDecodeRequired(.requiredApprovingReviewCount)
+        requiredReviewThreadResolution = try container.sdkDecodeRequired(.requiredReviewThreadResolution)
+        allowedMergeMethods = try container.sdkDecodeIfPresent(.allowedMergeMethods)
+        dismissalRestriction = try container.sdkDecodeIfPresent(.dismissalRestriction)
+        requiredReviewers = try container.sdkDecodeIfPresent(.requiredReviewers)
+        try validateRange(
+            "required_approving_review_count",
+            Double(requiredApprovingReviewCount),
+            min: 0,
+            max: 10,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -497,11 +497,11 @@ public struct RepositoryRuleParamsDismissalRestriction: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleParamsDismissalRestriction {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleParamsDismissalRestriction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.allowedActors = try container.sdkDecodeIfPresent(.allowedActors)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        allowedActors = try container.sdkDecodeIfPresent(.allowedActors)
     }
 }
 
@@ -515,15 +515,15 @@ public struct RepositoryRuleDeletion: Codable, Sendable {
 
     public init(type: RepositoryRuleDeletionType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleDeletionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleDeletionType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleDeletion {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleDeletion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleDeletionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RepositoryRuleDeletionType.allCases.map(\.rawValue))
     }
 }
 
@@ -543,16 +543,16 @@ public struct RepositoryRuleBranchNamePattern: Codable, Sendable {
     ) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleBranchNamePatternType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleBranchNamePatternType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleBranchNamePattern {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleBranchNamePattern {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleBranchNamePatternType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleBranchNamePatternType.allCases.map(\.rawValue))
     }
 }
 
@@ -582,12 +582,12 @@ public struct RepositoryRuleRequiredStatusChecksParameters: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleRequiredStatusChecksParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleRequiredStatusChecksParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requiredStatusChecks = try container.sdkDecodeRequired(.requiredStatusChecks)
-        self.strictRequiredStatusChecksPolicy = try container.sdkDecodeRequired(.strictRequiredStatusChecksPolicy)
-        self.doNotEnforceOnCreate = try container.sdkDecodeIfPresent(.doNotEnforceOnCreate)
+        requiredStatusChecks = try container.sdkDecodeRequired(.requiredStatusChecks)
+        strictRequiredStatusChecksPolicy = try container.sdkDecodeRequired(.strictRequiredStatusChecksPolicy)
+        doNotEnforceOnCreate = try container.sdkDecodeIfPresent(.doNotEnforceOnCreate)
     }
 }
 
@@ -605,15 +605,15 @@ public struct RepositoryRuleCodeScanning: Codable, Sendable {
     public init(type: RepositoryRuleCodeScanningType, parameters: RepositoryRuleCodeScanningParameters? = nil) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeScanningType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeScanningType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleCodeScanning {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCodeScanning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeScanningType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleCodeScanningType.allCases.map(\.rawValue))
     }
 }

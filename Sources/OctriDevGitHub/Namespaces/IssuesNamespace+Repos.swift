@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Lists the available assignees for issues in a repository.
-    public func listAssignees(
+    func listAssignees(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await IssuesMethods.issuesListAssignees(
+        try await IssuesMethods.issuesListAssignees(
             config: config,
             owner: owner,
             repo: repo,
@@ -27,14 +27,14 @@ extension IssuesNamespace {
     }
 
     /// Lists the available assignees for issues in a repository.
-    public func listAssigneesPaginated(
+    func listAssigneesPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return IssuesMethods.issuesListAssigneesPaginated(
+        IssuesMethods.issuesListAssigneesPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -51,13 +51,13 @@ extension IssuesNamespace {
     /// to issues in the repository, a `204` header with no content is returned. Otherwise a `404` status code is
     /// returned.
     @discardableResult
-    public func checkUserCanBeAssigned(
+    func checkUserCanBeAssigned(
         owner: String,
         repo: String,
         assignee: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IssuesMethods.issuesCheckUserCanBeAssigned(
+        try await IssuesMethods.issuesCheckUserCanBeAssigned(
             config: config,
             owner: owner,
             repo: repo,
@@ -70,14 +70,14 @@ extension IssuesNamespace {
     /// to paginate the results.
     ///
     /// Lists all labels for a repository.
-    public func listLabelsForRepo(
+    func listLabelsForRepo(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Label] {
-        return try await IssuesMethods.issuesListLabelsForRepo(
+        try await IssuesMethods.issuesListLabelsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -91,14 +91,14 @@ extension IssuesNamespace {
     /// to paginate the results.
     ///
     /// Lists all labels for a repository.
-    public func listLabelsForRepoPaginated(
+    func listLabelsForRepoPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Label, Swift.Error> {
-        return IssuesMethods.issuesListLabelsForRepoPaginated(
+        IssuesMethods.issuesListLabelsForRepoPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -110,7 +110,7 @@ extension IssuesNamespace {
 
     /// Creates a label for the specified repository with the given name and color. The name and color parameters are
     /// required. The color must be a valid [hexadecimal color code](http://www.color-hex.com/).
-    public func createLabel(
+    func createLabel(
         owner: String,
         repo: String,
         name: String,
@@ -118,7 +118,7 @@ extension IssuesNamespace {
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Label {
-        return try await IssuesMethods.issuesCreateLabel(
+        try await IssuesMethods.issuesCreateLabel(
             config: config,
             owner: owner,
             repo: repo,
@@ -133,13 +133,13 @@ extension IssuesNamespace {
     /// specify the label.
     ///
     /// Gets a label using the given name.
-    public func getLabel(
+    func getLabel(
         owner: String,
         repo: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Label {
-        return try await IssuesMethods.issuesGetLabel(
+        try await IssuesMethods.issuesGetLabel(
             config: config,
             owner: owner,
             repo: repo,
@@ -153,7 +153,7 @@ extension IssuesNamespace {
     /// label.
     ///
     /// Updates a label using the given label name.
-    public func updateLabel(
+    func updateLabel(
         owner: String,
         repo: String,
         name: String,
@@ -163,7 +163,7 @@ extension IssuesNamespace {
         archived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Label {
-        return try await IssuesMethods.issuesUpdateLabel(
+        try await IssuesMethods.issuesUpdateLabel(
             config: config,
             owner: owner,
             repo: repo,
@@ -177,19 +177,19 @@ extension IssuesNamespace {
     }
 }
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Deletes a label from a repository using its name. Identify the repository with `owner` and `repo`, and specify
     /// the label to remove with `name`.
     ///
     /// Deletes a label using the given label name.
     @discardableResult
-    public func deleteLabel(
+    func deleteLabel(
         owner: String,
         repo: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IssuesMethods.issuesDeleteLabel(
+        try await IssuesMethods.issuesDeleteLabel(
             config: config,
             owner: owner,
             repo: repo,
@@ -202,7 +202,7 @@ extension IssuesNamespace {
     /// `page` and `per_page` to paginate the results.
     ///
     /// Lists milestones for a repository.
-    public func listMilestones(
+    func listMilestones(
         owner: String,
         repo: String,
         state: IssuesListMilestonesState? = nil,
@@ -212,7 +212,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Milestone] {
-        return try await IssuesMethods.issuesListMilestones(
+        try await IssuesMethods.issuesListMilestones(
             config: config,
             owner: owner,
             repo: repo,
@@ -229,7 +229,7 @@ extension IssuesNamespace {
     /// `page` and `per_page` to paginate the results.
     ///
     /// Lists milestones for a repository.
-    public func listMilestonesPaginated(
+    func listMilestonesPaginated(
         owner: String,
         repo: String,
         state: IssuesListMilestonesState? = nil,
@@ -239,7 +239,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Milestone, Swift.Error> {
-        return IssuesMethods.issuesListMilestonesPaginated(
+        IssuesMethods.issuesListMilestonesPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -256,7 +256,7 @@ extension IssuesNamespace {
     /// `due_on` date. A 201 response returns the created milestone with its generated identifier and milestone details.
     ///
     /// Creates a milestone.
-    public func createMilestone(
+    func createMilestone(
         owner: String,
         repo: String,
         title: String,
@@ -265,7 +265,7 @@ extension IssuesNamespace {
         dueOn: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Milestone {
-        return try await IssuesMethods.issuesCreateMilestone(
+        try await IssuesMethods.issuesCreateMilestone(
             config: config,
             owner: owner,
             repo: repo,
@@ -278,13 +278,13 @@ extension IssuesNamespace {
     }
 
     /// Gets a milestone using the given milestone number.
-    public func getMilestone(
+    func getMilestone(
         owner: String,
         repo: String,
         milestoneNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Milestone {
-        return try await IssuesMethods.issuesGetMilestone(
+        try await IssuesMethods.issuesGetMilestone(
             config: config,
             owner: owner,
             repo: repo,
@@ -295,7 +295,7 @@ extension IssuesNamespace {
 
     /// Updates an existing milestone in a repository. Identify it with `milestone_number` and provide only the
     /// milestone properties you want to change; `state` can be `open` or `closed`.
-    public func updateMilestone(
+    func updateMilestone(
         owner: String,
         repo: String,
         milestoneNumber: Int,
@@ -305,7 +305,7 @@ extension IssuesNamespace {
         dueOn: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Milestone {
-        return try await IssuesMethods.issuesUpdateMilestone(
+        try await IssuesMethods.issuesUpdateMilestone(
             config: config,
             owner: owner,
             repo: repo,
@@ -320,13 +320,13 @@ extension IssuesNamespace {
 
     /// Deletes a milestone using the given milestone number.
     @discardableResult
-    public func deleteMilestone(
+    func deleteMilestone(
         owner: String,
         repo: String,
         milestoneNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IssuesMethods.issuesDeleteMilestone(
+        try await IssuesMethods.issuesDeleteMilestone(
             config: config,
             owner: owner,
             repo: repo,
@@ -336,7 +336,7 @@ extension IssuesNamespace {
     }
 
     /// Lists labels for issues in a milestone.
-    public func listLabelsForMilestone(
+    func listLabelsForMilestone(
         owner: String,
         repo: String,
         milestoneNumber: Int,
@@ -344,7 +344,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Label] {
-        return try await IssuesMethods.issuesListLabelsForMilestone(
+        try await IssuesMethods.issuesListLabelsForMilestone(
             config: config,
             owner: owner,
             repo: repo,
@@ -356,9 +356,9 @@ extension IssuesNamespace {
     }
 }
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Lists labels for issues in a milestone.
-    public func listLabelsForMilestonePaginated(
+    func listLabelsForMilestonePaginated(
         owner: String,
         repo: String,
         milestoneNumber: Int,
@@ -366,7 +366,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Label, Swift.Error> {
-        return IssuesMethods.issuesListLabelsForMilestonePaginated(
+        IssuesMethods.issuesListLabelsForMilestonePaginated(
             config: config,
             owner: owner,
             repo: repo,

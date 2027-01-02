@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find users via various criteria. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for users, you can
     /// get text match metadata for the issue **login**, public **email**, and **name** fields when you pass the
@@ -38,7 +38,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchUsers(
+    static func searchUsers(
         config: ClientConfig,
         q: String,
         sort: SearchUsersSort? = nil,
@@ -61,7 +61,8 @@ extension SearchMethods {
             decoder: .json,
             operationId: "searchUsers",
             options: requestOptions,
-            errors: ["422": ValidationError.self, "503": ServiceUnavailable.self])
+            errors: ["422": ValidationError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.data
     }
 
@@ -95,7 +96,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchUsersPaginated(
+    static func searchUsersPaginated(
         config: ClientConfig,
         q: String,
         sort: SearchUsersSort? = nil,
@@ -117,13 +118,13 @@ extension SearchMethods {
         ) { $0.items }
     }
 
-    public struct SearchUsersPage: Sendable {
+    struct SearchUsersPage: Sendable {
         public let data: SearchUsersResponse
         public let items: [UserSearchResultItem]
         public let hasMore: Bool
     }
 
-    public static func searchUsersPages(
+    static func searchUsersPages(
         config: ClientConfig,
         q: String,
         sort: SearchUsersSort? = nil,
@@ -132,7 +133,7 @@ extension SearchMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SearchUsersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await searchUsers(
@@ -145,10 +146,14 @@ extension SearchMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.items
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(SearchUsersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

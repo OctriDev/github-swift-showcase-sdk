@@ -33,7 +33,7 @@ public struct WebhooksLabel: Codable, Sendable {
 
     public init(
         color: String,
-        `default`: Bool,
+        default: Bool,
         description: String?,
         archivedAt: Date?,
         archivedBy: SimpleUser?,
@@ -43,7 +43,7 @@ public struct WebhooksLabel: Codable, Sendable {
         url: String
     ) throws {
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.description = description
         self.archivedAt = archivedAt
         self.archivedBy = archivedBy
@@ -54,26 +54,26 @@ public struct WebhooksLabel: Codable, Sendable {
         if let value = self.archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhooksLabel {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksLabel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        if let value = self.archivedAt {
+        color = try container.sdkDecodeRequired(.color)
+        self.default = try container.sdkDecodeRequired(.default)
+        description = try container.sdkDecodeIfPresent(.description)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -107,7 +107,7 @@ public struct WebhooksLabelArchived: Codable, Sendable {
 
     public init(
         color: String,
-        `default`: Bool,
+        default: Bool,
         description: String?,
         archivedAt: Date,
         archivedBy: SimpleUser,
@@ -117,7 +117,7 @@ public struct WebhooksLabelArchived: Codable, Sendable {
         url: String
     ) throws {
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.description = description
         self.archivedAt = archivedAt
         self.archivedBy = archivedBy
@@ -125,25 +125,25 @@ public struct WebhooksLabelArchived: Codable, Sendable {
         self.name = name
         self.nodeId = nodeId
         self.url = url
-            try sdkValidateDateTime("archived_at", sdkWireString(self.archivedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("archived_at", sdkWireString(self.archivedAt))
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhooksLabelArchived {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksLabelArchived {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.archivedAt = try container.sdkDecodeRequired(.archivedAt)
-        self.archivedBy = try container.sdkDecodeRequired(.archivedBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateDateTime("archived_at", sdkWireString(self.archivedAt))
-            try sdkValidateUri("url", self.url)
+        color = try container.sdkDecodeRequired(.color)
+        self.default = try container.sdkDecodeRequired(.default)
+        description = try container.sdkDecodeIfPresent(.description)
+        archivedAt = try container.sdkDecodeRequired(.archivedAt)
+        archivedBy = try container.sdkDecodeRequired(.archivedBy)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateDateTime("archived_at", sdkWireString(archivedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -177,7 +177,7 @@ public struct WebhooksLabelUnarchived: Codable, Sendable {
 
     public init(
         color: String,
-        `default`: Bool,
+        default: Bool,
         description: String?,
         archivedAt: Date?,
         archivedBy: SimpleUser?,
@@ -187,7 +187,7 @@ public struct WebhooksLabelUnarchived: Codable, Sendable {
         url: String
     ) throws {
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.description = description
         self.archivedAt = archivedAt
         self.archivedBy = archivedBy
@@ -198,25 +198,25 @@ public struct WebhooksLabelUnarchived: Codable, Sendable {
         if let value = self.archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhooksLabelUnarchived {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksLabelUnarchived {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        if let value = self.archivedAt {
+        color = try container.sdkDecodeRequired(.color)
+        self.default = try container.sdkDecodeRequired(.default)
+        description = try container.sdkDecodeIfPresent(.description)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", url)
     }
 }

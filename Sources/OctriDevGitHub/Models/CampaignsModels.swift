@@ -77,9 +77,9 @@ public struct CampaignSummary: Codable, Sendable, SdkResource {
         self.publishedAt = publishedAt
         self.closedAt = closedAt
         self.alertStats = alertStats
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("ends_at", sdkWireString(self.endsAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("ends_at", sdkWireString(self.endsAt))
         if let value = self.contactLink {
             try sdkValidateUri("contact_link", value)
         }
@@ -92,32 +92,32 @@ public struct CampaignSummary: Codable, Sendable, SdkResource {
     }
 }
 
-extension CampaignSummary {
-    public init(from decoder: Decoder) throws {
+public extension CampaignSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.managers = try container.sdkDecodeRequired(.managers)
-        self.endsAt = try container.sdkDecodeRequired(.endsAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.contactLink = try container.sdkDecodeIfPresent(.contactLink)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.teamManagers = try container.sdkDecodeIfPresent(.teamManagers)
-        self.publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
-        self.closedAt = try container.sdkDecodeIfPresent(.closedAt)
-        self.alertStats = try container.sdkDecodeIfPresent(.alertStats)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("ends_at", sdkWireString(self.endsAt))
-        if let value = self.contactLink {
+        number = try container.sdkDecodeRequired(.number)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        description = try container.sdkDecodeRequired(.description)
+        managers = try container.sdkDecodeRequired(.managers)
+        endsAt = try container.sdkDecodeRequired(.endsAt)
+        state = try container.sdkDecodeRequired(.state)
+        contactLink = try container.sdkDecodeIfPresent(.contactLink)
+        name = try container.sdkDecodeIfPresent(.name)
+        teamManagers = try container.sdkDecodeIfPresent(.teamManagers)
+        publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
+        closedAt = try container.sdkDecodeIfPresent(.closedAt)
+        alertStats = try container.sdkDecodeIfPresent(.alertStats)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateDateTime("ends_at", sdkWireString(endsAt))
+        if let value = contactLink {
             try sdkValidateUri("contact_link", value)
         }
-        if let value = self.publishedAt {
+        if let value = publishedAt {
             try sdkValidateDateTime("published_at", sdkWireString(value))
         }
-        if let value = self.closedAt {
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
     }
@@ -144,12 +144,12 @@ public struct CampaignSummaryAlertStats: Codable, Sendable {
     }
 }
 
-extension CampaignSummaryAlertStats {
-    public init(from decoder: Decoder) throws {
+public extension CampaignSummaryAlertStats {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.openCount = try container.sdkDecodeRequired(.openCount)
-        self.closedCount = try container.sdkDecodeRequired(.closedCount)
-        self.inProgressCount = try container.sdkDecodeRequired(.inProgressCount)
+        openCount = try container.sdkDecodeRequired(.openCount)
+        closedCount = try container.sdkDecodeRequired(.closedCount)
+        inProgressCount = try container.sdkDecodeRequired(.inProgressCount)
     }
 }
 

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsCustomPropertiesForReposGetOrganizationValues")
         let actual = try await client.orgs.customPropertiesForReposGetOrganizationValues(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    repositoryQuery: "repository_query"
-                )
+            org: "org",
+            perPage: 30,
+            page: 1,
+            repositoryQuery: "repository_query"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsCustomPropertiesForReposGetOrganizationValues", "403")
         await example.expectError(403) {
-        try await client.orgs.customPropertiesForReposGetOrganizationValues(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    repositoryQuery: "repository_query"
-                )
+            try await client.orgs.customPropertiesForReposGetOrganizationValues(
+                org: "org",
+                perPage: 30,
+                page: 1,
+                repositoryQuery: "repository_query"
+            )
         }
     }
 }

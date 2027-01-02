@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
     /// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
     /// permissions; authenticate with a GitHub App JWT to access this endpoint.
@@ -23,7 +23,7 @@ extension AppsMethods {
     ///   - since: Only show results that were last updated after the given time. This
     ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func appsListInstallations(
+    static func appsListInstallations(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -31,7 +31,7 @@ extension AppsMethods {
         outdated: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Installation] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -44,7 +44,8 @@ extension AppsMethods {
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("since", value: since),
                 SdkQueryParameter("outdated", value: outdated),
-            ], decoder: .json, operationId: "appsListInstallations", options: requestOptions)
+            ], decoder: .json, operationId: "appsListInstallations", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -63,7 +64,7 @@ extension AppsMethods {
     ///   - since: Only show results that were last updated after the given time. This
     ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func appsListInstallationsPaginated(
+    static func appsListInstallationsPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -83,13 +84,13 @@ extension AppsMethods {
         ) { $0.items }
     }
 
-    public struct AppsListInstallationsPage: Sendable {
+    struct AppsListInstallationsPage: Sendable {
         public let data: [Installation]
         public let items: [Installation]
         public let hasMore: Bool
     }
 
-    public static func appsListInstallationsPages(
+    static func appsListInstallationsPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -97,7 +98,7 @@ extension AppsMethods {
         outdated: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AppsListInstallationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await appsListInstallations(
@@ -108,7 +109,9 @@ extension AppsMethods {
                     outdated: outdated,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(AppsListInstallationsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

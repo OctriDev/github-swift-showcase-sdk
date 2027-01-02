@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Publishes an unpublished codespace, creating a new repository and assigning it to the codespace. The codespace's
     /// token is granted write permissions to the repository, allowing the user to push their changes. This will fail
     /// for a codespace that is already published, meaning it has an associated repository. OAuth app tokens and
@@ -17,7 +17,7 @@ extension CodespacesMethods {
     ///   - codespaceName: The name of the codespace.
     ///   - name: A name for the new repository.
     ///   - `private`: Whether the new repository should be private.
-    public static func codespacesPublishForAuthenticatedUser(
+    static func codespacesPublishForAuthenticatedUser(
         config: ClientConfig,
         codespaceName: String,
         name: String? = nil,
@@ -38,7 +38,7 @@ extension CodespacesMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,7 +51,7 @@ struct CodespacesPublishForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.`private`, forKey: SdkCodingKey("private"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(self.private, forKey: SdkCodingKey("private"))
     }
 }

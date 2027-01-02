@@ -17,8 +17,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codesOfConductGetConductCode")
         let actual = try await client.codesOfConduct.getConductCode(
-                    key: "key"
-                )
+            key: "key"
+        )
         try example.expect(actual)
     }
 
@@ -26,9 +26,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codesOfConductGetConductCode", "404")
         await example.expectError(404) {
-        try await client.codesOfConduct.getConductCode(
-                    key: "key"
-                )
+            try await client.codesOfConduct.getConductCode(
+                key: "key"
+            )
         }
     }
 }

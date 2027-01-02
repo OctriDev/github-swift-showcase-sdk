@@ -34,7 +34,7 @@ enum PrivateRegistriesCommands: CommandGroup {
                 "--service-slug",
                 "--api-host",
                 "--workload-identity-provider",
-                "--service-account"
+                "--service-account",
             ],
             run: runPrivateRegistriesCreateOrgPrivateRegistry
         ),
@@ -72,7 +72,7 @@ enum PrivateRegistriesCommands: CommandGroup {
                 "--service-slug",
                 "--api-host",
                 "--workload-identity-provider",
-                "--service-account"
+                "--service-account",
             ],
             run: runPrivateRegistriesUpdateOrgPrivateRegistry
         ),

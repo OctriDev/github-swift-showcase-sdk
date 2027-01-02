@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List all of the repositories that have been selected for immutable releases enforcement in an organization.
     /// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func orgsGetImmutableReleasesSettingsRepositories(
+    static func orgsGetImmutableReleasesSettingsRepositories(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -31,7 +31,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "orgsGetImmutableReleasesSettingsRepositories", options: requestOptions)
+            ], decoder: .json, operationId: "orgsGetImmutableReleasesSettingsRepositories", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -44,7 +45,7 @@ extension OrgsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func orgsGetImmutableReleasesSettingsRepositoriesPaginated(
+    static func orgsGetImmutableReleasesSettingsRepositoriesPaginated(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -62,20 +63,20 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsGetImmutableReleasesSettingsRepositoriesPage: Sendable {
+    struct OrgsGetImmutableReleasesSettingsRepositoriesPage: Sendable {
         public let data: OrgsGetImmutableReleasesSettingsRepositoriesResponse
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func orgsGetImmutableReleasesSettingsRepositoriesPages(
+    static func orgsGetImmutableReleasesSettingsRepositoriesPages(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsGetImmutableReleasesSettingsRepositoriesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await orgsGetImmutableReleasesSettingsRepositories(
@@ -86,7 +87,9 @@ extension OrgsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositories
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     OrgsGetImmutableReleasesSettingsRepositoriesPage(
@@ -95,7 +98,9 @@ extension OrgsMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

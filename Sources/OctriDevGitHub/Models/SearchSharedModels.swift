@@ -35,14 +35,14 @@ public struct SearchResultTextMatchesItem: Codable, Sendable {
     }
 }
 
-extension SearchResultTextMatchesItem {
-    public init(from decoder: Decoder) throws {
+public extension SearchResultTextMatchesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.objectUrl = try container.sdkDecodeIfPresent(.objectUrl)
-        self.objectType = try container.sdkDecodeIfPresent(.objectType)
-        self.property = try container.sdkDecodeIfPresent(.property)
-        self.fragment = try container.sdkDecodeIfPresent(.fragment)
-        self.matches = try container.sdkDecodeIfPresent(.matches)
+        objectUrl = try container.sdkDecodeIfPresent(.objectUrl)
+        objectType = try container.sdkDecodeIfPresent(.objectType)
+        property = try container.sdkDecodeIfPresent(.property)
+        fragment = try container.sdkDecodeIfPresent(.fragment)
+        matches = try container.sdkDecodeIfPresent(.matches)
     }
 }
 
@@ -61,11 +61,11 @@ public struct SearchResultTextMatchesItemMatchesItem: Codable, Sendable {
     }
 }
 
-extension SearchResultTextMatchesItemMatchesItem {
-    public init(from decoder: Decoder) throws {
+public extension SearchResultTextMatchesItemMatchesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.indices = try container.sdkDecodeIfPresent(.indices)
+        text = try container.sdkDecodeIfPresent(.text)
+        indices = try container.sdkDecodeIfPresent(.indices)
     }
 }
 

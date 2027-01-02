@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
     /// assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
     /// returned. Use `state=all` to return suggestions in every state, or `state=<state>` to filter to a single state.
@@ -27,7 +27,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListSuggestions(
+    static func issuesListSuggestions(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +47,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/suggestions"
+                "/suggestions",
             ].joined(),
             config: config,
             query: [
@@ -59,7 +59,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListSuggestions",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -82,7 +83,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListSuggestionsPaginated(
+    static func issuesListSuggestionsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -108,13 +109,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListSuggestionsPage: Sendable {
+    struct IssuesListSuggestionsPage: Sendable {
         public let data: [IssueSuggestion]
         public let items: [IssueSuggestion]
         public let hasMore: Bool
     }
 
-    public static func issuesListSuggestionsPages(
+    static func issuesListSuggestionsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -125,7 +126,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListSuggestionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListSuggestions(
@@ -139,7 +140,9 @@ extension IssuesMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(IssuesListSuggestionsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

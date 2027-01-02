@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one of
     /// `subject_digests` or `attestation_ids` to identify the attestations to remove, but not both. A 200 response
     /// confirms the bulk deletion request was processed.
@@ -18,7 +18,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - body: The request body must include either `subject_digests` or
     ///     `attestation_ids`, but not both.
-    public static func orgsDeleteAttestationsBulk(
+    static func orgsDeleteAttestationsBulk(
         config: ClientConfig,
         org: String,
         body: [String: JSONValue],
@@ -28,7 +28,7 @@ extension OrgsMethods {
             "POST",
             ["/orgs/", sdkPathParameter("org", org), "/attestations/delete-request"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .empty,
             operationId: "orgsDeleteAttestationsBulk",
             options: requestOptions,
@@ -45,7 +45,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - subjectDigest: Subject Digest
-    public static func orgsDeleteAttestationsBySubjectDigest(
+    static func orgsDeleteAttestationsBySubjectDigest(
         config: ClientConfig,
         org: String,
         subjectDigest: String,
@@ -57,7 +57,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/attestations/digest/",
-                sdkPathParameter("subject_digest", subjectDigest)
+                sdkPathParameter("subject_digest", subjectDigest),
             ].joined(),
             config: config,
             decoder: .empty,

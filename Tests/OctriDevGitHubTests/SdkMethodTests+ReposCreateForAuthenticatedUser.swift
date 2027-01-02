@@ -10,33 +10,33 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateForAuthenticatedUser")
         await example.expectRefusal {
-        try await client.repos.createForAuthenticatedUser(
-                    options: ReposMethods.ReposCreateForAuthenticatedUserOptions(
-                        name: "Hello-World",
-                        description: "This is your first repo!",
-                        homepage: "https://github.com",
-                        private: false,
-                        hasIssues: example.argument("hasIssues"),
-                        hasProjects: example.argument("hasIssues"),
-                        hasWiki: example.argument("hasIssues"),
-                        hasDiscussions: example.argument("hasIssues"),
-                        teamId: example.argument("hasIssues"),
-                        autoInit: example.argument("hasIssues"),
-                        gitignoreTemplate: example.argument("hasIssues"),
-                        licenseTemplate: example.argument("hasIssues"),
-                        allowSquashMerge: example.argument("hasIssues"),
-                        allowMergeCommit: example.argument("hasIssues"),
-                        allowRebaseMerge: example.argument("hasIssues"),
-                        allowAutoMerge: example.argument("hasIssues"),
-                        deleteBranchOnMerge: example.argument("hasIssues"),
-                        squashMergeCommitTitle: example.argument("hasIssues"),
-                        squashMergeCommitMessage: example.argument("hasIssues"),
-                        mergeCommitTitle: example.argument("hasIssues"),
-                        mergeCommitMessage: example.argument("hasIssues"),
-                        hasDownloads: example.argument("hasIssues"),
-                        isTemplate: true
-                    )
+            try await client.repos.createForAuthenticatedUser(
+                options: ReposMethods.ReposCreateForAuthenticatedUserOptions(
+                    name: "Hello-World",
+                    description: "This is your first repo!",
+                    homepage: "https://github.com",
+                    private: false,
+                    hasIssues: example.argument("hasIssues"),
+                    hasProjects: example.argument("hasIssues"),
+                    hasWiki: example.argument("hasIssues"),
+                    hasDiscussions: example.argument("hasIssues"),
+                    teamId: example.argument("hasIssues"),
+                    autoInit: example.argument("hasIssues"),
+                    gitignoreTemplate: example.argument("hasIssues"),
+                    licenseTemplate: example.argument("hasIssues"),
+                    allowSquashMerge: example.argument("hasIssues"),
+                    allowMergeCommit: example.argument("hasIssues"),
+                    allowRebaseMerge: example.argument("hasIssues"),
+                    allowAutoMerge: example.argument("hasIssues"),
+                    deleteBranchOnMerge: example.argument("hasIssues"),
+                    squashMergeCommitTitle: example.argument("hasIssues"),
+                    squashMergeCommitMessage: example.argument("hasIssues"),
+                    mergeCommitTitle: example.argument("hasIssues"),
+                    mergeCommitMessage: example.argument("hasIssues"),
+                    hasDownloads: example.argument("hasIssues"),
+                    isTemplate: true
                 )
+            )
         }
     }
 
@@ -44,33 +44,33 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("reposCreateForAuthenticatedUser", "400")
         await example.expectError(400) {
-        try await client.repos.createForAuthenticatedUser(
-                    options: ReposMethods.ReposCreateForAuthenticatedUserOptions(
-                        name: "Hello-World",
-                        description: "This is your first repo!",
-                        homepage: "https://github.com",
-                        private: false,
-                        hasIssues: example.argument("hasIssues"),
-                        hasProjects: example.argument("hasIssues"),
-                        hasWiki: example.argument("hasIssues"),
-                        hasDiscussions: example.argument("hasIssues"),
-                        teamId: example.argument("hasIssues"),
-                        autoInit: example.argument("hasIssues"),
-                        gitignoreTemplate: example.argument("hasIssues"),
-                        licenseTemplate: example.argument("hasIssues"),
-                        allowSquashMerge: example.argument("hasIssues"),
-                        allowMergeCommit: example.argument("hasIssues"),
-                        allowRebaseMerge: example.argument("hasIssues"),
-                        allowAutoMerge: example.argument("hasIssues"),
-                        deleteBranchOnMerge: example.argument("hasIssues"),
-                        squashMergeCommitTitle: example.argument("hasIssues"),
-                        squashMergeCommitMessage: example.argument("hasIssues"),
-                        mergeCommitTitle: example.argument("hasIssues"),
-                        mergeCommitMessage: example.argument("hasIssues"),
-                        hasDownloads: example.argument("hasIssues"),
-                        isTemplate: true
-                    )
+            try await client.repos.createForAuthenticatedUser(
+                options: ReposMethods.ReposCreateForAuthenticatedUserOptions(
+                    name: "Hello-World",
+                    description: "This is your first repo!",
+                    homepage: "https://github.com",
+                    private: false,
+                    hasIssues: example.argument("hasIssues"),
+                    hasProjects: example.argument("hasIssues"),
+                    hasWiki: example.argument("hasIssues"),
+                    hasDiscussions: example.argument("hasIssues"),
+                    teamId: example.argument("hasIssues"),
+                    autoInit: example.argument("hasIssues"),
+                    gitignoreTemplate: example.argument("hasIssues"),
+                    licenseTemplate: example.argument("hasIssues"),
+                    allowSquashMerge: example.argument("hasIssues"),
+                    allowMergeCommit: example.argument("hasIssues"),
+                    allowRebaseMerge: example.argument("hasIssues"),
+                    allowAutoMerge: example.argument("hasIssues"),
+                    deleteBranchOnMerge: example.argument("hasIssues"),
+                    squashMergeCommitTitle: example.argument("hasIssues"),
+                    squashMergeCommitMessage: example.argument("hasIssues"),
+                    mergeCommitTitle: example.argument("hasIssues"),
+                    mergeCommitMessage: example.argument("hasIssues"),
+                    hasDownloads: example.argument("hasIssues"),
+                    isTemplate: true
                 )
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
     /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
     /// secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -20,7 +20,7 @@ extension AgentsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func agentsListSelectedReposForOrgSecret(
+    static func agentsListSelectedReposForOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -35,13 +35,14 @@ extension AgentsMethods {
                 sdkPathParameter("org", org),
                 "/agents/secrets/",
                 sdkPathParameter("secret_name", secretName),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "agentsListSelectedReposForOrgSecret", options: requestOptions)
+            ], decoder: .json, operationId: "agentsListSelectedReposForOrgSecret", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension AgentsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func agentsListSelectedReposForOrgSecretPaginated(
+    static func agentsListSelectedReposForOrgSecretPaginated(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -77,13 +78,13 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct AgentsListSelectedReposForOrgSecretPage: Sendable {
+    struct AgentsListSelectedReposForOrgSecretPage: Sendable {
         public let data: AgentsListSelectedReposForOrgSecretResponse
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func agentsListSelectedReposForOrgSecretPages(
+    static func agentsListSelectedReposForOrgSecretPages(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -91,7 +92,7 @@ extension AgentsMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentsListSelectedReposForOrgSecretPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await agentsListSelectedReposForOrgSecret(
@@ -103,12 +104,16 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositories
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     AgentsListSelectedReposForOrgSecretPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

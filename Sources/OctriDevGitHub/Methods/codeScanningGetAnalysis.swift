@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Gets a specified code scanning analysis for a repository. The default JSON response contains fields that
     /// describe the analysis. This includes the Git reference and commit SHA to which the analysis relates, the
     /// datetime of the analysis, the name of the code scanning tool, and the number of alerts. The `rules_count` field
@@ -27,7 +27,7 @@ extension CodeScanningMethods {
     ///     not case sensitive.
     ///   - analysisId: The ID of the analysis, as returned from the `GET
     ///     /repos/{owner}/{repo}/code-scanning/analyses` operation.
-    public static func codeScanningGetAnalysis(
+    static func codeScanningGetAnalysis(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension CodeScanningMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/code-scanning/analyses/",
-                sdkPathParameter("analysis_id", analysisId)
+                sdkPathParameter("analysis_id", analysisId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension CodeScanningMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()

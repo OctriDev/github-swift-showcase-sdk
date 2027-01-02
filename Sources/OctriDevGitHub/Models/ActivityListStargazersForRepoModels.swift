@@ -17,15 +17,15 @@ public struct Stargazer: Codable, Sendable {
     public init(starredAt: Date, user: NullableSimpleUser?) throws {
         self.starredAt = starredAt
         self.user = user
-            try sdkValidateDateTime("starred_at", sdkWireString(self.starredAt))
+        try sdkValidateDateTime("starred_at", sdkWireString(self.starredAt))
     }
 }
 
-extension Stargazer {
-    public init(from decoder: Decoder) throws {
+public extension Stargazer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.starredAt = try container.sdkDecodeRequired(.starredAt)
-        self.user = try container.sdkDecodeIfPresent(.user)
-            try sdkValidateDateTime("starred_at", sdkWireString(self.starredAt))
+        starredAt = try container.sdkDecodeRequired(.starredAt)
+        user = try container.sdkDecodeIfPresent(.user)
+        try sdkValidateDateTime("starred_at", sdkWireString(starredAt))
     }
 }

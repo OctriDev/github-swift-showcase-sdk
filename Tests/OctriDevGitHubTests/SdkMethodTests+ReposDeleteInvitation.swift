@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testReposDeleteInvitation() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteInvitation(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    invitationId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            invitationId: 1
+        )
     }
 }

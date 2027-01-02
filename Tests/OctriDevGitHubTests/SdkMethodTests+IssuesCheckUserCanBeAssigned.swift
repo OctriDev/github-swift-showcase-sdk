@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testIssuesCheckUserCanBeAssigned() async throws {
         let client = try mockClient()
         _ = try await client.issues.checkUserCanBeAssigned(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    assignee: "assignee"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            assignee: "assignee"
+        )
     }
 
     func testIssuesCheckUserCanBeAssigned404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("issuesCheckUserCanBeAssigned", "404")
         await example.expectError(404) {
-        try await client.issues.checkUserCanBeAssigned(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    assignee: "assignee"
-                )
+            try await client.issues.checkUserCanBeAssigned(
+                owner: "octocat",
+                repo: "Hello-World",
+                assignee: "assignee"
+            )
         }
     }
 }

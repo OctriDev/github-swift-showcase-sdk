@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the deployment branch policies for an environment. Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
     /// a private repository.
@@ -23,7 +23,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeploymentBranchPolicies(
+    static func reposListDeploymentBranchPolicies(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,13 +41,14 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
-                "/deployment-branch-policies"
+                "/deployment-branch-policies",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListDeploymentBranchPolicies", options: requestOptions)
+            ], decoder: .json, operationId: "reposListDeploymentBranchPolicies", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -66,7 +67,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeploymentBranchPoliciesPaginated(
+    static func reposListDeploymentBranchPoliciesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -88,13 +89,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListDeploymentBranchPoliciesPage: Sendable {
+    struct ReposListDeploymentBranchPoliciesPage: Sendable {
         public let data: ReposListDeploymentBranchPoliciesResponse
         public let items: [DeploymentBranchPolicy]
         public let hasMore: Bool
     }
 
-    public static func reposListDeploymentBranchPoliciesPages(
+    static func reposListDeploymentBranchPoliciesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -103,7 +104,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListDeploymentBranchPoliciesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await reposListDeploymentBranchPolicies(
@@ -116,12 +117,16 @@ extension ReposMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.branchPolicies
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ReposListDeploymentBranchPoliciesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

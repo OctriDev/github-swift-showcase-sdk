@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningNamespace {
+public extension CodeScanningNamespace {
     /// Uploads SARIF data containing the results of a code scanning analysis to make the results available in a
     /// repository. For troubleshooting information, see "Troubleshooting SARIF uploads." There are two places where you
     /// can upload code scanning results. - If you upload to a pull request, for example `--ref refs/pull/42/merge` or
@@ -22,13 +22,14 @@ extension CodeScanningNamespace {
     /// important entries whenever applicable. To get the most out of your analysis when it includes data above the
     /// supported limits, try to optimize the analysis configuration. For example, for the CodeQL tool, identify and
     /// remove the most noisy queries. For more information, see "SARIF results exceed one or more limits." | **SARIF
-    /// data** | **Maximum values** | **Additional limits** | |----------------------------------|:------------------:|----------------------------------------------------------------------------------| |
+    /// data** | **Maximum values** | **Additional limits** | |----------------------------------|:------------------:|----------------------------------------------------------------------------------|
+    /// |
     /// Runs per file | 20 | | | Results per run | 25,000 | Only the top 5,000 results will be included, prioritized by…
-    public func uploadSarif(
+    func uploadSarif(
         options: CodeScanningMethods.CodeScanningUploadSarifOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningSarifsReceipt {
-        return try await CodeScanningMethods.codeScanningUploadSarif(
+        try await CodeScanningMethods.codeScanningUploadSarif(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -40,13 +41,13 @@ extension CodeScanningNamespace {
     /// repository." OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
     /// endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public
     /// repositories.
-    public func getSarif(
+    func getSarif(
         owner: String,
         repo: String,
         sarifId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningSarifsStatus {
-        return try await CodeScanningMethods.codeScanningGetSarif(
+        try await CodeScanningMethods.codeScanningGetSarif(
             config: config,
             owner: owner,
             repo: repo,

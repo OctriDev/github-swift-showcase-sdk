@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
     /// update secrets. Authenticated users must have collaborator access to a repository to create, update, or read
     /// secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -15,7 +15,7 @@ extension AgentsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func agentsGetOrgPublicKey(
+    static func agentsGetOrgPublicKey(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension AgentsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func agentsGetOrgSecret(
+    static func agentsGetOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -51,7 +51,7 @@ extension AgentsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/agents/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

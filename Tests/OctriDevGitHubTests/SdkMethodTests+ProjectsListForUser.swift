@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projectsListForUser")
         let actual = try await client.projects.listForUser(
-                    username: "Example Name",
-                    q: "q",
-                    before: "before",
-                    after: "after",
-                    perPage: 30
-                )
+            username: "Example Name",
+            q: "q",
+            before: "before",
+            after: "after",
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projectsListForUser", "401")
         await example.expectError(401) {
-        try await client.projects.listForUser(
-                    username: "Example Name",
-                    q: "q",
-                    before: "before",
-                    after: "after",
-                    perPage: 30
-                )
+            try await client.projects.listForUser(
+                username: "Example Name",
+                q: "q",
+                before: "before",
+                after: "after",
+                perPage: 30
+            )
         }
     }
 }

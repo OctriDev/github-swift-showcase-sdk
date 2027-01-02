@@ -27,7 +27,7 @@ enum BillingCommands: CommandGroup {
                 "--budget-type",
                 "--budget-product-sku",
                 "--user",
-                "--expires-at"
+                "--expires-at",
             ],
             run: runBillingCreateOrganizationBudget
         ),

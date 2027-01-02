@@ -94,36 +94,36 @@ public struct Team: Codable, Sendable, SdkResource {
         self.accessSource = accessSource
         self.organizationId = organizationId
         self.enterpriseId = enterpriseId
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("repositories_url", self.repositoriesUrl)
     }
 }
 
-extension Team {
-    public init(from decoder: Decoder) throws {
+public extension Team {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.permission = try container.sdkDecodeRequired(.permission)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.membersUrl = try container.sdkDecodeRequired(.membersUrl)
-        self.repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parent = try container.sdkDecodeIfPresent(.parent)
-        self.privacy = try container.sdkDecodeIfPresent(.privacy)
-        self.notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.accessSource = try container.sdkDecodeIfPresent(.accessSource)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.enterpriseId = try container.sdkDecodeIfPresent(.enterpriseId)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        description = try container.sdkDecodeIfPresent(.description)
+        permission = try container.sdkDecodeRequired(.permission)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        membersUrl = try container.sdkDecodeRequired(.membersUrl)
+        repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
+        type = try container.sdkDecodeRequired(.type)
+        parent = try container.sdkDecodeIfPresent(.parent)
+        privacy = try container.sdkDecodeIfPresent(.privacy)
+        notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        accessSource = try container.sdkDecodeIfPresent(.accessSource)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        enterpriseId = try container.sdkDecodeIfPresent(.enterpriseId)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("repositories_url", repositoriesUrl)
     }
 }
 
@@ -151,14 +151,14 @@ public struct TeamPermissions: Codable, Sendable {
     }
 }
 
-extension TeamPermissions {
-    public init(from decoder: Decoder) throws {
+public extension TeamPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.triage = try container.sdkDecodeRequired(.triage)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.maintain = try container.sdkDecodeRequired(.maintain)
-        self.admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        triage = try container.sdkDecodeRequired(.triage)
+        push = try container.sdkDecodeRequired(.push)
+        maintain = try container.sdkDecodeRequired(.maintain)
+        admin = try container.sdkDecodeRequired(.admin)
     }
 }
 
@@ -261,34 +261,34 @@ public struct TeamSimple: Codable, Sendable, SdkResource {
         self.ldapDn = ldapDn
         self.organizationId = organizationId
         self.enterpriseId = enterpriseId
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("repositories_url", self.repositoriesUrl)
     }
 }
 
-extension TeamSimple {
-    public init(from decoder: Decoder) throws {
+public extension TeamSimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.membersUrl = try container.sdkDecodeRequired(.membersUrl)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.permission = try container.sdkDecodeRequired(.permission)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.privacy = try container.sdkDecodeIfPresent(.privacy)
-        self.notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
-        self.ldapDn = try container.sdkDecodeIfPresent(.ldapDn)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.enterpriseId = try container.sdkDecodeIfPresent(.enterpriseId)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        membersUrl = try container.sdkDecodeRequired(.membersUrl)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        permission = try container.sdkDecodeRequired(.permission)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        privacy = try container.sdkDecodeIfPresent(.privacy)
+        notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
+        ldapDn = try container.sdkDecodeIfPresent(.ldapDn)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        enterpriseId = try container.sdkDecodeIfPresent(.enterpriseId)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("repositories_url", repositoriesUrl)
     }
 }
 

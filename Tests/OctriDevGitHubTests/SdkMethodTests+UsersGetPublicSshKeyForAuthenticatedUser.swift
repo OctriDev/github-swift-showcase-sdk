@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersGetPublicSshKeyForAuthenticatedUser")
         let actual = try await client.users.getPublicSshKeyForAuthenticatedUser(
-                    keyId: 1
-                )
+            keyId: 1
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersGetPublicSshKeyForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.getPublicSshKeyForAuthenticatedUser(
-                    keyId: 1
-                )
+            try await client.users.getPublicSshKeyForAuthenticatedUser(
+                keyId: 1
+            )
         }
     }
 }

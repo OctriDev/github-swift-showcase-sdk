@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists the organization roles available in this organization. For more information on organization roles, see
     /// "Using organization roles." To use this endpoint, the authenticated user must be one of: - An administrator for
     /// the organization. - An organization member (or a member of a team) assigned a custom organization role that
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsListOrgRoles(
+    static func orgsListOrgRoles(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - teamSlug: The slug of the team name.
-    public static func orgsRevokeAllOrgRolesTeam(
+    static func orgsRevokeAllOrgRolesTeam(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -53,7 +53,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/organization-roles/teams/",
-                sdkPathParameter("team_slug", teamSlug)
+                sdkPathParameter("team_slug", teamSlug),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -71,7 +71,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - teamSlug: The slug of the team name.
     ///   - roleId: The unique identifier of the role.
-    public static func orgsAssignTeamToOrgRole(
+    static func orgsAssignTeamToOrgRole(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -86,7 +86,7 @@ extension OrgsMethods {
                 "/organization-roles/teams/",
                 sdkPathParameter("team_slug", teamSlug),
                 "/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .empty,

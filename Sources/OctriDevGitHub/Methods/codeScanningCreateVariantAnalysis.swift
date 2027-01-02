@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Creates a new CodeQL variant analysis, which will run a CodeQL query against one or more repositories. Get
     /// started by learning more about running CodeQL queries at scale with Multi-Repository Variant Analysis. Use the
     /// `owner` and `repo` parameters in the URL to specify the controller repository that will be used for running
@@ -31,7 +31,7 @@ extension CodeScanningMethods {
     ///   - repositoryOwners: List of organization or user names whose repositories
     ///     the query should be run against. Precisely one property from `repositories`,
     ///     `repository_lists` and `repository_owners` is required.
-    public static func codeScanningCreateVariantAnalysis(
+    static func codeScanningCreateVariantAnalysis(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,11 +42,11 @@ extension CodeScanningMethods {
         repositoryOwners: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningVariantAnalysis {
-        if let repositoryLists = repositoryLists {
+        if let repositoryLists {
             try validateItems("repository_lists", repositoryLists, max: 1)
         }
 
-        if let repositoryOwners = repositoryOwners {
+        if let repositoryOwners {
             try validateItems("repository_owners", repositoryOwners, max: 1)
         }
 
@@ -65,7 +65,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-scanning/codeql/variant-analyses"
+                "/code-scanning/codeql/variant-analyses",
             ].joined(),
             config: config,
             body: requestBody,
@@ -87,10 +87,10 @@ struct CodeScanningCreateVariantAnalysisRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.language, forKey: SdkCodingKey("language"))
-        try keyedContainer.encode(self.queryPack, forKey: SdkCodingKey("query_pack"))
-        try keyedContainer.encodeIfPresent(self.repositories, forKey: SdkCodingKey("repositories"))
-        try keyedContainer.encodeIfPresent(self.repositoryLists, forKey: SdkCodingKey("repository_lists"))
-        try keyedContainer.encodeIfPresent(self.repositoryOwners, forKey: SdkCodingKey("repository_owners"))
+        try keyedContainer.encode(language, forKey: SdkCodingKey("language"))
+        try keyedContainer.encode(queryPack, forKey: SdkCodingKey("query_pack"))
+        try keyedContainer.encodeIfPresent(repositories, forKey: SdkCodingKey("repositories"))
+        try keyedContainer.encodeIfPresent(repositoryLists, forKey: SdkCodingKey("repository_lists"))
+        try keyedContainer.encodeIfPresent(repositoryOwners, forKey: SdkCodingKey("repository_owners"))
     }
 }

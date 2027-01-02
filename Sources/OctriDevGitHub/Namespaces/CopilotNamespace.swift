@@ -25,7 +25,7 @@ public final class CopilotNamespace: Sendable {
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSeatDetails {
-        return try await CopilotMethods.copilotGetCopilotSeatDetailsForUser(
+        try await CopilotMethods.copilotGetCopilotSeatDetailsForUser(
             config: config,
             org: org,
             username: username,

@@ -15,16 +15,16 @@ public struct ShortBranchCommit: Codable, Sendable {
     public init(sha: String, url: String) throws {
         self.sha = sha
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension ShortBranchCommit {
-    public init(from decoder: Decoder) throws {
+public extension ShortBranchCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -64,15 +64,15 @@ public struct ShortBranch: Codable, Sendable, SdkResource {
     }
 }
 
-extension ShortBranch {
-    public init(from decoder: Decoder) throws {
+public extension ShortBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.commit = try container.sdkDecodeRequired(.commit)
-        self.protected = try container.sdkDecodeRequired(.protected)
-        self.protection = try container.sdkDecodeIfPresent(.protection)
-        self.protectionUrl = try container.sdkDecodeIfPresent(.protectionUrl)
-        if let value = self.protectionUrl {
+        name = try container.sdkDecodeRequired(.name)
+        commit = try container.sdkDecodeRequired(.commit)
+        protected = try container.sdkDecodeRequired(.protected)
+        protection = try container.sdkDecodeIfPresent(.protection)
+        protectionUrl = try container.sdkDecodeIfPresent(.protectionUrl)
+        if let value = protectionUrl {
             try sdkValidateUri("protection_url", value)
         }
     }

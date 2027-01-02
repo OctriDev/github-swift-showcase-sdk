@@ -27,14 +27,14 @@ public struct TeamRoleAssignmentPermissions: Codable, Sendable {
     }
 }
 
-extension TeamRoleAssignmentPermissions {
-    public init(from decoder: Decoder) throws {
+public extension TeamRoleAssignmentPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.triage = try container.sdkDecodeRequired(.triage)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.maintain = try container.sdkDecodeRequired(.maintain)
-        self.admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        triage = try container.sdkDecodeRequired(.triage)
+        push = try container.sdkDecodeRequired(.push)
+        maintain = try container.sdkDecodeRequired(.maintain)
+        admin = try container.sdkDecodeRequired(.admin)
     }
 }
 
@@ -128,36 +128,36 @@ public struct TeamRoleAssignment: Codable, Sendable, SdkResource {
         self.permissions = permissions
         self.organizationId = organizationId
         self.enterpriseId = enterpriseId
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("repositories_url", self.repositoriesUrl)
     }
 }
 
-extension TeamRoleAssignment {
-    public init(from decoder: Decoder) throws {
+public extension TeamRoleAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.permission = try container.sdkDecodeRequired(.permission)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.membersUrl = try container.sdkDecodeRequired(.membersUrl)
-        self.repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
-        self.parent = try container.sdkDecodeIfPresent(.parent)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.assignment = try container.sdkDecodeIfPresent(.assignment)
-        self.privacy = try container.sdkDecodeIfPresent(.privacy)
-        self.notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.enterpriseId = try container.sdkDecodeIfPresent(.enterpriseId)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("repositories_url", self.repositoriesUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        description = try container.sdkDecodeIfPresent(.description)
+        permission = try container.sdkDecodeRequired(.permission)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        membersUrl = try container.sdkDecodeRequired(.membersUrl)
+        repositoriesUrl = try container.sdkDecodeRequired(.repositoriesUrl)
+        parent = try container.sdkDecodeIfPresent(.parent)
+        type = try container.sdkDecodeRequired(.type)
+        assignment = try container.sdkDecodeIfPresent(.assignment)
+        privacy = try container.sdkDecodeIfPresent(.privacy)
+        notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        enterpriseId = try container.sdkDecodeIfPresent(.enterpriseId)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("repositories_url", repositoriesUrl)
     }
 }
 

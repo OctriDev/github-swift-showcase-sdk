@@ -5,16 +5,16 @@ import Foundation
 @testable import OctriDevGitHub
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testOrgsEnableOrDisableSecurityProductOnAllOrgRepos() async throws {
         let client = try mockClient()
         let example = try MethodExample("orgsEnableOrDisableSecurityProductOnAllOrgRepos")
         _ = try await client.orgs.enableOrDisableSecurityProductOnAllOrgRepos(
-                    org: "org",
-                    securityProduct: example.argument("securityProduct"),
-                    enablement: example.argument("enablement"),
-                    querySuite: example.argument("querySuite")
-                )
+            org: "org",
+            securityProduct: example.argument("securityProduct"),
+            enablement: example.argument("enablement"),
+            querySuite: example.argument("querySuite")
+        )
     }
 }

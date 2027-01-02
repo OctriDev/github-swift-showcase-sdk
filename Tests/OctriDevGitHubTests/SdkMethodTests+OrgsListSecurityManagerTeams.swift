@@ -5,14 +5,14 @@ import Foundation
 @testable import OctriDevGitHub
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testOrgsListSecurityManagerTeams() async throws {
         let client = try mockClient()
         let example = try MethodExample("orgsListSecurityManagerTeams")
         let actual = try await client.orgs.listSecurityManagerTeams(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 }

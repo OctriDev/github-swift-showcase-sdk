@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projectsAddFieldForOrg")
         let actual = try await client.projects.addFieldForOrg(
-                    projectNumber: 1,
-                    org: "org",
-                    body: example.argument("body")
-                )
+            projectNumber: 1,
+            org: "org",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projectsAddFieldForOrg", "401")
         await example.expectError(401) {
-        try await client.projects.addFieldForOrg(
-                    projectNumber: 1,
-                    org: "org",
-                    body: example.argument("body")
-                )
+            try await client.projects.addFieldForOrg(
+                projectNumber: 1,
+                org: "org",
+                body: example.argument("body")
+            )
         }
     }
 }

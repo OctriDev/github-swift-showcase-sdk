@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Removes a repository from an organization agent variable's selected repository access list. Use this operation
     /// when the variable's `visibility` is set to `selected`. The authenticated user needs collaborator access to the
     /// repository, and OAuth app tokens and personal access tokens (classic) need the `admin:org` scope; private
@@ -22,7 +22,7 @@ extension AgentsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - name: The name of the variable.
-    public static func agentsRemoveSelectedRepoFromOrgVariable(
+    static func agentsRemoveSelectedRepoFromOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -37,7 +37,7 @@ extension AgentsMethods {
                 "/agents/variables/",
                 sdkPathParameter("name", name),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,

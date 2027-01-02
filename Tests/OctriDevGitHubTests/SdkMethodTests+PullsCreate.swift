@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsCreate")
         await example.expectRefusal {
-        try await client.pulls.create(
-                    options: PullsMethods.PullsCreateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        head: "octocat:new-feature",
-                        base: "master",
-                        title: "Amazing new feature",
-                        headRepo: example.argument("headRepo"),
-                        body: "Please pull these awesome changes in!",
-                        maintainerCanModify: example.argument("headRepo"),
-                        draft: example.argument("headRepo"),
-                        issue: example.argument("headRepo")
-                    )
+            try await client.pulls.create(
+                options: PullsMethods.PullsCreateOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    head: "octocat:new-feature",
+                    base: "master",
+                    title: "Amazing new feature",
+                    headRepo: example.argument("headRepo"),
+                    body: "Please pull these awesome changes in!",
+                    maintainerCanModify: example.argument("headRepo"),
+                    draft: example.argument("headRepo"),
+                    issue: example.argument("headRepo")
                 )
+            )
         }
     }
 
@@ -31,20 +31,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("pullsCreate", "403")
         await example.expectError(403) {
-        try await client.pulls.create(
-                    options: PullsMethods.PullsCreateOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        head: "octocat:new-feature",
-                        base: "master",
-                        title: "Amazing new feature",
-                        headRepo: example.argument("headRepo"),
-                        body: "Please pull these awesome changes in!",
-                        maintainerCanModify: example.argument("headRepo"),
-                        draft: example.argument("headRepo"),
-                        issue: example.argument("headRepo")
-                    )
+            try await client.pulls.create(
+                options: PullsMethods.PullsCreateOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    head: "octocat:new-feature",
+                    base: "master",
+                    title: "Amazing new feature",
+                    headRepo: example.argument("headRepo"),
+                    body: "Please pull these awesome changes in!",
+                    maintainerCanModify: example.argument("headRepo"),
+                    draft: example.argument("headRepo"),
+                    issue: example.argument("headRepo")
                 )
+            )
         }
     }
 }

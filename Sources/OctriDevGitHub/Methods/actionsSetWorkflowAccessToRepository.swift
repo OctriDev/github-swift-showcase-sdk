@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the level of access that workflows outside of the repository have to actions and reusable workflows in the
     /// repository. This endpoint only applies to private repositories. For more information, see "Allowing access to
     /// components in a private repository". OAuth app tokens and personal access tokens (classic) need the `repo` scope
@@ -23,7 +23,7 @@ extension ActionsMethods {
     ///     `none` means the access is only possible from workflows in this repository.
     ///     `user` level access allows sharing across user owned private repositories
     ///     only. `organization` level access allows sharing across the organization.
-    public static func actionsSetWorkflowAccessToRepository(
+    static func actionsSetWorkflowAccessToRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/access"
+                "/actions/permissions/access",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,7 +60,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetArtifactAndLogRetentionSettingsRepository(
+    static func actionsGetArtifactAndLogRetentionSettingsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -73,7 +73,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/artifact-and-log-retention"
+                "/actions/permissions/artifact-and-log-retention",
             ].joined(),
             config: config,
             decoder: .json,
@@ -90,6 +90,6 @@ struct ActionsSetWorkflowAccessToRepositoryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.accessLevel, forKey: SdkCodingKey("access_level"))
+        try keyedContainer.encode(accessLevel, forKey: SdkCodingKey("access_level"))
     }
 }

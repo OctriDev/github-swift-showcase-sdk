@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testReposDeleteDeployKey() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteDeployKey(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    keyId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            keyId: 1
+        )
     }
 }

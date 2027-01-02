@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCustomPropertiesForReposCreateOrUpdateRepositoryValues")
         _ = try await client.repos.customPropertiesForReposCreateOrUpdateRepositoryValues(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    properties: example.argument("properties")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            properties: example.argument("properties")
+        )
     }
 
     func testReposCustomPropertiesForReposCreateOrUpdateRepositoryValues403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("reposCustomPropertiesForReposCreateOrUpdateRepositoryValues", "403")
         await example.expectError(403) {
-        try await client.repos.customPropertiesForReposCreateOrUpdateRepositoryValues(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    properties: example.argument("properties")
-                )
+            try await client.repos.customPropertiesForReposCreateOrUpdateRepositoryValues(
+                owner: "octocat",
+                repo: "Hello-World",
+                properties: example.argument("properties")
+            )
         }
     }
 }

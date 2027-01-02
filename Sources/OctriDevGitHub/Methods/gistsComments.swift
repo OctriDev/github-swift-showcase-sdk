@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
     /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
     /// not pass any specific media type.
@@ -18,7 +18,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListComments(
+    static func gistsListComments(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
@@ -36,7 +36,8 @@ extension GistsMethods {
             decoder: .json,
             operationId: "gistsListComments",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -50,7 +51,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListCommentsPaginated(
+    static func gistsListCommentsPaginated(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
@@ -68,20 +69,20 @@ extension GistsMethods {
         ) { $0.items }
     }
 
-    public struct GistsListCommentsPage: Sendable {
+    struct GistsListCommentsPage: Sendable {
         public let data: [GistComment]
         public let items: [GistComment]
         public let hasMore: Bool
     }
 
-    public static func gistsListCommentsPages(
+    static func gistsListCommentsPages(
         config: ClientConfig,
         gistId: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GistsListCommentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await gistsListComments(
@@ -91,7 +92,9 @@ extension GistsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(GistsListCommentsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Returns a weekly aggregate of the number of additions and deletions pushed to a repository. > [!NOTE] > This
     /// endpoint can only be used for repositories with fewer than 10,000 commits. If the repository contains 10,000 or
     /// more commits, a 422 status code will be returned.
-    public func getCodeFrequencyStats(
+    func getCodeFrequencyStats(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeFrequencyStat] {
-        return try await ReposMethods.reposGetCodeFrequencyStats(
+        try await ReposMethods.reposGetCodeFrequencyStats(
             config: config,
             owner: owner,
             repo: repo,
@@ -26,12 +26,12 @@ extension ReposNamespace {
 
     /// Returns the last year of commit activity grouped by week. The `days` array is a group of commits per day,
     /// starting on `Sunday`.
-    public func getCommitActivityStats(
+    func getCommitActivityStats(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CommitActivity] {
-        return try await ReposMethods.reposGetCommitActivityStats(
+        try await ReposMethods.reposGetCommitActivityStats(
             config: config,
             owner: owner,
             repo: repo,
@@ -44,12 +44,12 @@ extension ReposNamespace {
     /// timestamp](https://en.wikipedia.org/wiki/Unix_time). * `a` - Number of additions * `d` - Number of deletions *
     /// `c` - Number of commits > [!NOTE] > This endpoint will return `0` values for all addition and deletion counts in
     /// repositories with 10,000 or more commits.
-    public func getContributorsStats(
+    func getContributorsStats(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ContributorActivity] {
-        return try await ReposMethods.reposGetContributorsStats(
+        try await ReposMethods.reposGetContributorsStats(
             config: config,
             owner: owner,
             repo: repo,
@@ -61,12 +61,12 @@ extension ReposNamespace {
     /// including the `owner` in the last 52 weeks. If you'd like to get the commit counts for non-owners, you can
     /// subtract `owner` from `all`. The array order is oldest week (index 0) to most recent week. The most recent week
     /// is seven days ago at UTC midnight to today at UTC midnight.
-    public func getParticipationStats(
+    func getParticipationStats(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ParticipationStats {
-        return try await ReposMethods.reposGetParticipationStats(
+        try await ReposMethods.reposGetParticipationStats(
             config: config,
             owner: owner,
             repo: repo,
@@ -77,12 +77,12 @@ extension ReposNamespace {
     /// Each array contains the day number, hour number, and number of commits: * `0-6`: Sunday - Saturday * `0-23`:
     /// Hour of day * Number of commits For example, `[2, 14, 25]` indicates that there were 25 total commits, during
     /// the 2:00pm hour on Tuesdays. All times are based on the time zone of individual commits.
-    public func getPunchCardStats(
+    func getPunchCardStats(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeFrequencyStat] {
-        return try await ReposMethods.reposGetPunchCardStats(
+        try await ReposMethods.reposGetPunchCardStats(
             config: config,
             owner: owner,
             repo: repo,

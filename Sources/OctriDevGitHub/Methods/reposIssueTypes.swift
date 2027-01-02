@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint. Fine-grained access tokens require the "Metadata"
     /// repository permission (read).
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposListIssueTypes(
+    static func reposListIssueTypes(
         config: ClientConfig,
         owner: String,
         repo: String,

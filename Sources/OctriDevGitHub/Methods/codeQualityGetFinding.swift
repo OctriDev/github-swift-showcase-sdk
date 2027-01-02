@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeQualityMethods {
+public extension CodeQualityMethods {
     /// Gets a single code quality finding. OAuth app tokens and personal access tokens (classic) need the `repo` scope
     /// to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
     /// only public repositories.
@@ -18,7 +18,7 @@ extension CodeQualityMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - findingNumber: The number that identifies a finding.
-    public static func codeQualityGetFinding(
+    static func codeQualityGetFinding(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension CodeQualityMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/code-quality/findings/",
-                sdkPathParameter("finding_number", findingNumber)
+                sdkPathParameter("finding_number", findingNumber),
             ].joined(),
             config: config,
             decoder: .json,

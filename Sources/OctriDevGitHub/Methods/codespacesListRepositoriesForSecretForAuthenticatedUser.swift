@@ -7,28 +7,28 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// List the repositories that have been granted the ability to use a user's development environment secret. The
     /// authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - secretName: The name of the secret.
-    public static func codespacesListRepositoriesForSecretForAuthenticatedUser(
+    static func codespacesListRepositoriesForSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListRepositoriesForSecretForAuthenticatedUserResponse {
         let responseEnvelope: SdkResponse<CodespacesListRepositoriesForSecretForAuthenticatedUserResponse> =
             try await sdkRequest(
-            "GET",
-            ["/user/codespaces/secrets/", sdkPathParameter("secret_name", secretName), "/repositories"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "codespacesListRepositoriesForSecretForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
-        )
+                "GET",
+                ["/user/codespaces/secrets/", sdkPathParameter("secret_name", secretName), "/repositories"].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "codespacesListRepositoriesForSecretForAuthenticatedUser",
+                options: requestOptions,
+                errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+            )
         return responseEnvelope.data
     }
 
@@ -43,7 +43,7 @@ extension CodespacesMethods {
     ///     using the List selected repositories for a user secret, Add a selected
     ///     repository to a user secret, and Remove a selected repository from a user
     ///     secret endpoints.
-    public static func codespacesSetRepositoriesForSecretForAuthenticatedUser(
+    static func codespacesSetRepositoriesForSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         selectedRepositoryIds: [Int],
@@ -72,6 +72,6 @@ struct CodespacesSetRepositoriesForSecretForAuthenticatedUserRequestBody: Encoda
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

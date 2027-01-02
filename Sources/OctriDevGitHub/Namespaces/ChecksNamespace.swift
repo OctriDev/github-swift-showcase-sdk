@@ -23,7 +23,7 @@ public final class ChecksNamespace: Sendable {
         options: ChecksMethods.ChecksCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckRun {
-        return try await ChecksMethods.checksCreate(config: config, options: options, requestOptions: requestOptions)
+        try await ChecksMethods.checksCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Gets a single check run using its `id`. > [!NOTE] > The Checks API only looks for pushes in the repository where
@@ -36,7 +36,7 @@ public final class ChecksNamespace: Sendable {
         checkRunId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckRun {
-        return try await ChecksMethods.checksGet(
+        try await ChecksMethods.checksGet(
             config: config,
             owner: owner,
             repo: repo,
@@ -56,7 +56,7 @@ public final class ChecksNamespace: Sendable {
         body: [String: JSONValue],
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckRun {
-        return try await ChecksMethods.checksUpdate(
+        try await ChecksMethods.checksUpdate(
             config: config,
             owner: owner,
             repo: repo,
@@ -76,7 +76,7 @@ public final class ChecksNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CheckAnnotation] {
-        return try await ChecksMethods.checksListAnnotations(
+        try await ChecksMethods.checksListAnnotations(
             config: config,
             owner: owner,
             repo: repo,
@@ -97,7 +97,7 @@ public final class ChecksNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CheckAnnotation, Swift.Error> {
-        return ChecksMethods.checksListAnnotationsPaginated(
+        ChecksMethods.checksListAnnotationsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -122,7 +122,7 @@ public final class ChecksNamespace: Sendable {
         checkRunId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ChecksMethods.checksRerequestRun(
+        try await ChecksMethods.checksRerequestRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -133,7 +133,8 @@ public final class ChecksNamespace: Sendable {
 
     /// Creates a check suite manually. By default, check suites are automatically created when you create a [check
     /// run](https://docs.github.com/rest/checks/runs). You only need to use this endpoint for manually creating check
-    /// suites when you've disabled automatic creation using "Update repository preferences for check suites". > [!NOTE] >
+    /// suites when you've disabled automatic creation using "Update repository preferences for check suites". > [!NOTE]
+    /// >
     /// The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
     /// to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value
     /// for `head_branch`. OAuth apps and personal access tokens (classic) cannot use this endpoint.
@@ -143,7 +144,7 @@ public final class ChecksNamespace: Sendable {
         headSha: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckSuite {
-        return try await ChecksMethods.checksCreateSuite(
+        try await ChecksMethods.checksCreateSuite(
             config: config,
             owner: owner,
             repo: repo,
@@ -162,7 +163,7 @@ public final class ChecksNamespace: Sendable {
         autoTriggerChecks: [ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckSuitePreference {
-        return try await ChecksMethods.checksSetSuitesPreferences(
+        try await ChecksMethods.checksSetSuitesPreferences(
             config: config,
             owner: owner,
             repo: repo,
@@ -172,18 +173,18 @@ public final class ChecksNamespace: Sendable {
     }
 }
 
-extension ChecksNamespace {
+public extension ChecksNamespace {
     /// Gets a single check suite using its `id`. > [!NOTE] > The Checks API only looks for pushes in the repository
     /// where the check suite or check run were created. Pushes to a branch in a forked repository are not detected and
     /// return an empty `pull_requests` array and a `null` value for `head_branch`. OAuth app tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint on a private repository.
-    public func getSuite(
+    func getSuite(
         owner: String,
         repo: String,
         checkSuiteId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckSuite {
-        return try await ChecksMethods.checksGetSuite(
+        try await ChecksMethods.checksGetSuite(
             config: config,
             owner: owner,
             repo: repo,
@@ -196,11 +197,11 @@ extension ChecksNamespace {
     /// pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked
     /// repository are not detected and return an empty `pull_requests` array. OAuth app tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint on a private repository.
-    public func listForSuite(
+    func listForSuite(
         options: ChecksMethods.ChecksListForSuiteOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChecksListForSuiteResponse {
-        return try await ChecksMethods.checksListForSuite(
+        try await ChecksMethods.checksListForSuite(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -211,11 +212,11 @@ extension ChecksNamespace {
     /// pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked
     /// repository are not detected and return an empty `pull_requests` array. OAuth app tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint on a private repository.
-    public func listForSuitePaginated(
+    func listForSuitePaginated(
         options: ChecksMethods.ChecksListForSuiteOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CheckRun, Swift.Error> {
-        return ChecksMethods.checksListForSuitePaginated(
+        ChecksMethods.checksListForSuitePaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -226,13 +227,13 @@ extension ChecksNamespace {
     /// will trigger the [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event
     /// with the action `rerequested`. When a check suite is `rerequested`, its `status` is reset to `queued` and the
     /// `conclusion` is cleared.
-    public func rerequestSuite(
+    func rerequestSuite(
         owner: String,
         repo: String,
         checkSuiteId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ChecksMethods.checksRerequestSuite(
+        try await ChecksMethods.checksRerequestSuite(
             config: config,
             owner: owner,
             repo: repo,
@@ -253,11 +254,11 @@ extension ChecksNamespace {
     /// check suites. To iterate over all possible check runs, use the List check suites for a Git reference endpoint
     /// and provide the `check_suite_id` parameter to the List check runs in a check suite endpoint. OAuth app tokens
     /// and personal access tokens (classic) need the `repo` scope to use this endpoint on a private repository.
-    public func listForRef(
+    func listForRef(
         options: ChecksMethods.ChecksListForRefOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChecksListForRefResponse {
-        return try await ChecksMethods.checksListForRef(
+        try await ChecksMethods.checksListForRef(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -276,11 +277,11 @@ extension ChecksNamespace {
     /// check suites. To iterate over all possible check runs, use the List check suites for a Git reference endpoint
     /// and provide the `check_suite_id` parameter to the List check runs in a check suite endpoint. OAuth app tokens
     /// and personal access tokens (classic) need the `repo` scope to use this endpoint on a private repository.
-    public func listForRefPaginated(
+    func listForRefPaginated(
         options: ChecksMethods.ChecksListForRefOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CheckRun, Swift.Error> {
-        return ChecksMethods.checksListForRefPaginated(config: config, options: options, requestOptions: requestOptions)
+        ChecksMethods.checksListForRefPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The
@@ -288,7 +289,7 @@ extension ChecksNamespace {
     /// created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array
     /// and a `null` value for `head_branch`. OAuth app tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint on a private repository.
-    public func listSuitesForRef(
+    func listSuitesForRef(
         owner: String,
         repo: String,
         ref: String,
@@ -298,7 +299,7 @@ extension ChecksNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChecksListSuitesForRefResponse {
-        return try await ChecksMethods.checksListSuitesForRef(
+        try await ChecksMethods.checksListSuitesForRef(
             config: config,
             owner: owner,
             repo: repo,
@@ -316,7 +317,7 @@ extension ChecksNamespace {
     /// created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array
     /// and a `null` value for `head_branch`. OAuth app tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint on a private repository.
-    public func listSuitesForRefPaginated(
+    func listSuitesForRefPaginated(
         owner: String,
         repo: String,
         ref: String,
@@ -326,7 +327,7 @@ extension ChecksNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CheckSuite, Swift.Error> {
-        return ChecksMethods.checksListSuitesForRefPaginated(
+        ChecksMethods.checksListSuitesForRefPaginated(
             config: config,
             owner: owner,
             repo: repo,

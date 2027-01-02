@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
     /// to use this endpoint.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListPagesBuilds(
+    static func reposListPagesBuilds(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,13 +35,14 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/pages/builds"
+                "/pages/builds",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListPagesBuilds", options: requestOptions)
+            ], decoder: .json, operationId: "reposListPagesBuilds", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -57,7 +58,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListPagesBuildsPaginated(
+    static func reposListPagesBuildsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -77,13 +78,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListPagesBuildsPage: Sendable {
+    struct ReposListPagesBuildsPage: Sendable {
         public let data: [PageBuild]
         public let items: [PageBuild]
         public let hasMore: Bool
     }
 
-    public static func reposListPagesBuildsPages(
+    static func reposListPagesBuildsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -91,7 +92,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListPagesBuildsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListPagesBuilds(
@@ -102,7 +103,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListPagesBuildsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

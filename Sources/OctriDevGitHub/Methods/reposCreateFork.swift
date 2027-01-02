@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Create a fork for the authenticated user. > [!NOTE] > Forking a Repository happens asynchronously. You may have
     /// to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be
     /// sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api). > [!NOTE] > Although
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///   - name: When forking from an existing repository, a new name for the fork.
     ///   - defaultBranchOnly: When forking from an existing repository, fork with
     ///     only the default branch.
-    public static func reposCreateFork(
+    static func reposCreateFork(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -51,7 +51,7 @@ extension ReposMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -65,8 +65,8 @@ struct ReposCreateForkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.organization, forKey: SdkCodingKey("organization"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.defaultBranchOnly, forKey: SdkCodingKey("default_branch_only"))
+        try keyedContainer.encodeIfPresent(organization, forKey: SdkCodingKey("organization"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(defaultBranchOnly, forKey: SdkCodingKey("default_branch_only"))
     }
 }

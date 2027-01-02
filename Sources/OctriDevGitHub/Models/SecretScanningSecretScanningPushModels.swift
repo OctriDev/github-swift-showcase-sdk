@@ -32,13 +32,13 @@ public struct SecretScanningPushProtectionBypass: Codable, Sendable, SdkResource
     }
 }
 
-extension SecretScanningPushProtectionBypass {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningPushProtectionBypass {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
-        if let value = self.expireAt {
+        reason = try container.sdkDecodeIfPresent(.reason)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        if let value = expireAt {
             try sdkValidateDateTime("expire_at", sdkWireString(value))
         }
     }

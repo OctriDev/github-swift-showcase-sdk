@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CampaignsMethods {
-    public struct CampaignsUpdateCampaignOptions: Codable, Sendable {
+public extension CampaignsMethods {
+    struct CampaignsUpdateCampaignOptions: Codable, Sendable {
         public var org: String
         public var campaignNumber: Int
         public var name: String?
@@ -58,7 +58,7 @@ extension CampaignsMethods {
     ///     YYYY-MM-DDTHH:MM:SSZ.
     ///   - contactLink: The contact link of the campaign. Must be a URI.
     ///   - state: Indicates whether a campaign is open or closed
-    public static func campaignsUpdateCampaign(
+    static func campaignsUpdateCampaign(
         config: ClientConfig,
         options: CampaignsUpdateCampaignOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,7 @@ extension CampaignsMethods {
                 "/orgs/",
                 sdkPathParameter("org", options.org),
                 "/campaigns/",
-                sdkPathParameter("campaign_number", options.campaignNumber)
+                sdkPathParameter("campaign_number", options.campaignNumber),
             ].joined(),
             config: config,
             body: requestBody,
@@ -106,7 +106,7 @@ extension CampaignsMethods {
                 "400": BasicError.self,
                 "404": BasicError.self,
                 "422": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -127,23 +127,23 @@ extension CampaignsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.managers, forKey: SdkCodingKey("managers"))
-            try keyedContainer.encodeIfPresent(self.teamManagers, forKey: SdkCodingKey("team_managers"))
-            try keyedContainer.encodeIfPresent(self.endsAt, forKey: SdkCodingKey("ends_at"))
-            try keyedContainer.encodeIfPresent(self.contactLink, forKey: SdkCodingKey("contact_link"))
-            try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(managers, forKey: SdkCodingKey("managers"))
+            try keyedContainer.encodeIfPresent(teamManagers, forKey: SdkCodingKey("team_managers"))
+            try keyedContainer.encodeIfPresent(endsAt, forKey: SdkCodingKey("ends_at"))
+            try keyedContainer.encodeIfPresent(contactLink, forKey: SdkCodingKey("contact_link"))
+            try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
         }
 
         init(options: CampaignsUpdateCampaignOptions) {
-            self.name = options.name
-            self.description = options.description
-            self.managers = options.managers
-            self.teamManagers = options.teamManagers
-            self.endsAt = options.endsAt
-            self.contactLink = options.contactLink
-            self.state = options.state
+            name = options.name
+            description = options.description
+            managers = options.managers
+            teamManagers = options.teamManagers
+            endsAt = options.endsAt
+            contactLink = options.contactLink
+            state = options.state
         }
     }
 }

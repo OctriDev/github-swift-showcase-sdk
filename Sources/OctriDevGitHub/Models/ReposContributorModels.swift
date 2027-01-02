@@ -26,12 +26,12 @@ public struct ContributorActivity: Codable, Sendable, SdkResource {
     }
 }
 
-extension ContributorActivity {
-    public init(from decoder: Decoder) throws {
+public extension ContributorActivity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.total = try container.sdkDecodeRequired(.total)
-        self.weeks = try container.sdkDecodeRequired(.weeks)
+        author = try container.sdkDecodeIfPresent(.author)
+        total = try container.sdkDecodeRequired(.total)
+        weeks = try container.sdkDecodeRequired(.weeks)
     }
 }
 
@@ -56,13 +56,13 @@ public struct ContributorActivityWeeksItem: Codable, Sendable {
     }
 }
 
-extension ContributorActivityWeeksItem {
-    public init(from decoder: Decoder) throws {
+public extension ContributorActivityWeeksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.w = try container.sdkDecodeIfPresent(.w)
-        self.a = try container.sdkDecodeIfPresent(.a)
-        self.d = try container.sdkDecodeIfPresent(.d)
-        self.c = try container.sdkDecodeIfPresent(.c)
+        w = try container.sdkDecodeIfPresent(.w)
+        a = try container.sdkDecodeIfPresent(.a)
+        d = try container.sdkDecodeIfPresent(.d)
+        c = try container.sdkDecodeIfPresent(.c)
     }
 }
 
@@ -167,59 +167,59 @@ public struct Contributor: Codable, Sendable, SdkResource {
     }
 }
 
-extension Contributor {
-    public init(from decoder: Decoder) throws {
+public extension Contributor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.contributions = try container.sdkDecodeRequired(.contributions)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        type = try container.sdkDecodeRequired(.type)
+        contributions = try container.sdkDecodeRequired(.contributions)
+        login = try container.sdkDecodeIfPresent(.login)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension Contributor {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
     }

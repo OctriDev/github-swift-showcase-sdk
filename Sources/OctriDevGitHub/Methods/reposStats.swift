@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Returns a weekly aggregate of the number of additions and deletions pushed to a repository. > [!NOTE] > This
     /// endpoint can only be used for repositories with fewer than 10,000 commits. If the repository contains 10,000 or
     /// more commits, a 422 status code will be returned.
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetCodeFrequencyStats(
+    static func reposGetCodeFrequencyStats(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/stats/code_frequency"
+                "/stats/code_frequency",
             ].joined(),
             config: config,
             decoder: .json,
@@ -48,7 +48,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetCommitActivityStats(
+    static func reposGetCommitActivityStats(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -61,7 +61,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/stats/commit_activity"
+                "/stats/commit_activity",
             ].joined(),
             config: config,
             decoder: .json,

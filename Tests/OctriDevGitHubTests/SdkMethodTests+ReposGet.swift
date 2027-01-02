@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGet")
         let actual = try await client.repos.get(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 301)
         let example = try MethodExample("reposGet", "301")
         await example.expectError(301) {
-        try await client.repos.get(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.repos.get(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 }

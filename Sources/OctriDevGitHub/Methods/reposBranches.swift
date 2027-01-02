@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
     /// for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate
     /// the results.
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListBranches(
+    static func reposListBranches(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListBranches",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -65,7 +66,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListBranchesPaginated(
+    static func reposListBranchesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -87,13 +88,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListBranchesPage: Sendable {
+    struct ReposListBranchesPage: Sendable {
         public let data: [ShortBranch]
         public let items: [ShortBranch]
         public let hasMore: Bool
     }
 
-    public static func reposListBranchesPages(
+    static func reposListBranchesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -102,7 +103,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListBranchesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListBranches(
@@ -114,7 +115,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListBranchesPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

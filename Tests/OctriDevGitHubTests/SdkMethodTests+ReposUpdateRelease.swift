@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdateRelease")
         let actual = try await client.repos.updateRelease(
-                    options: ReposMethods.ReposUpdateReleaseOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        releaseId: 1,
-                        tagName: "v1.0.0",
-                        targetCommitish: "master",
-                        name: "v1.0.0",
-                        body: "Description of the release",
-                        draft: false,
-                        prerelease: false,
-                        makeLatest: example.argument("makeLatest"),
-                        discussionCategoryName: example.argument("makeLatest")
-                    )
-                )
+            options: ReposMethods.ReposUpdateReleaseOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                releaseId: 1,
+                tagName: "v1.0.0",
+                targetCommitish: "master",
+                name: "v1.0.0",
+                body: "Description of the release",
+                draft: false,
+                prerelease: false,
+                makeLatest: example.argument("makeLatest"),
+                discussionCategoryName: example.argument("makeLatest")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposUpdateRelease", "404")
         await example.expectError(404) {
-        try await client.repos.updateRelease(
-                    options: ReposMethods.ReposUpdateReleaseOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        releaseId: 1,
-                        tagName: "v1.0.0",
-                        targetCommitish: "master",
-                        name: "v1.0.0",
-                        body: "Description of the release",
-                        draft: false,
-                        prerelease: false,
-                        makeLatest: example.argument("makeLatest"),
-                        discussionCategoryName: example.argument("makeLatest")
-                    )
+            try await client.repos.updateRelease(
+                options: ReposMethods.ReposUpdateReleaseOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    releaseId: 1,
+                    tagName: "v1.0.0",
+                    targetCommitish: "master",
+                    name: "v1.0.0",
+                    body: "Description of the release",
+                    draft: false,
+                    prerelease: false,
+                    makeLatest: example.argument("makeLatest"),
+                    discussionCategoryName: example.argument("makeLatest")
                 )
+            )
         }
     }
 }

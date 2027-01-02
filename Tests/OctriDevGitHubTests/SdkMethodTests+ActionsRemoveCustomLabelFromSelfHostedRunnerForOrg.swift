@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsRemoveCustomLabelFromSelfHostedRunnerForOrg")
         let actual = try await client.actions.removeCustomLabelFromSelfHostedRunnerForOrg(
-                    org: "org",
-                    runnerId: 1,
-                    name: "Example Name"
-                )
+            org: "org",
+            runnerId: 1,
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsRemoveCustomLabelFromSelfHostedRunnerForOrg", "404")
         await example.expectError(404) {
-        try await client.actions.removeCustomLabelFromSelfHostedRunnerForOrg(
-                    org: "org",
-                    runnerId: 1,
-                    name: "Example Name"
-                )
+            try await client.actions.removeCustomLabelFromSelfHostedRunnerForOrg(
+                org: "org",
+                runnerId: 1,
+                name: "Example Name"
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Updates the pull request branch with the latest upstream changes by merging HEAD from the base branch into the
     /// pull request branch. Note: If making a request on behalf of a GitHub App you must also have permissions to write
     /// the contents of the head repository.
@@ -25,7 +25,7 @@ extension PullsMethods {
     ///     commits](https://docs.github.com/rest/commits/commits#list-commits)"
     ///     endpoint to find the most recent commit SHA. Default: SHA of the pull
     ///     request's current HEAD ref.
-    public static func pullsUpdateBranch(
+    static func pullsUpdateBranch(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/update-branch"
+                "/update-branch",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,6 +62,6 @@ struct PullsUpdateBranchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.expectedHeadSha, forKey: SdkCodingKey("expected_head_sha"))
+        try keyedContainer.encodeIfPresent(expectedHeadSha, forKey: SdkCodingKey("expected_head_sha"))
     }
 }

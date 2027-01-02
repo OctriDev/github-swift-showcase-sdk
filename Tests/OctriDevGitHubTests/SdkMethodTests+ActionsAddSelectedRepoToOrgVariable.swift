@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testActionsAddSelectedRepoToOrgVariable() async throws {
         let client = try mockClient()
         _ = try await client.actions.addSelectedRepoToOrgVariable(
-                    org: "org",
-                    name: "Example Name",
-                    repositoryId: 1
-                )
+            org: "org",
+            name: "Example Name",
+            repositoryId: 1
+        )
     }
 }

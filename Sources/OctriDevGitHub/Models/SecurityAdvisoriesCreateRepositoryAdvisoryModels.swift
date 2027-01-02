@@ -44,18 +44,18 @@ public struct RepositoryAdvisoryCreateVulnerabilitiesItem: Codable, Sendable {
     }
 }
 
-extension RepositoryAdvisoryCreateVulnerabilitiesItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryCreateVulnerabilitiesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.package = try container.sdkDecodeRequired(.package)
-        self.vulnerableVersionRange = try container.sdkDecodeIfPresent(.vulnerableVersionRange)
-        self.patchedVersions = try container.sdkDecodeIfPresent(.patchedVersions)
-        self.vulnerableFunctions = try container.sdkDecodeIfPresent(.vulnerableFunctions)
+        package = try container.sdkDecodeRequired(.package)
+        vulnerableVersionRange = try container.sdkDecodeIfPresent(.vulnerableVersionRange)
+        patchedVersions = try container.sdkDecodeIfPresent(.patchedVersions)
+        vulnerableFunctions = try container.sdkDecodeIfPresent(.vulnerableFunctions)
     }
 }
 
-extension RepositoryAdvisoryCreateVulnerabilitiesItem {
-    public func encode(to encoder: Encoder) throws {
+public extension RepositoryAdvisoryCreateVulnerabilitiesItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(package, forKey: .package)
         try container.encodeIfPresent(vulnerableVersionRange, forKey: .vulnerableVersionRange)
@@ -131,30 +131,30 @@ public struct RepositoryAdvisoryCreate: Codable, Sendable {
         self.cvssVectorString = cvssVectorString
         self.startPrivateFork = startPrivateFork
         self.clear = clear
-            try validateLength("summary", self.summary, min: nil, max: 1024)
-            try validateLength("description", self.description, min: nil, max: 65535)
+        try validateLength("summary", self.summary, min: nil, max: 1024)
+        try validateLength("description", self.description, min: nil, max: 65535)
     }
 }
 
-extension RepositoryAdvisoryCreate {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.vulnerabilities = try container.sdkDecodeRequired(.vulnerabilities)
-        self.cveId = try container.sdkDecodeIfPresent(.cveId)
-        self.cweIds = try container.sdkDecodeIfPresent(.cweIds)
-        self.credits = try container.sdkDecodeIfPresent(.credits)
-        self.severity = try container.sdkDecodeIfPresent(.severity)
-        self.cvssVectorString = try container.sdkDecodeIfPresent(.cvssVectorString)
-        self.startPrivateFork = try container.sdkDecodeIfPresent(.startPrivateFork)
-            try validateLength("summary", self.summary, min: nil, max: 1024)
-            try validateLength("description", self.description, min: nil, max: 65535)
+        summary = try container.sdkDecodeRequired(.summary)
+        description = try container.sdkDecodeRequired(.description)
+        vulnerabilities = try container.sdkDecodeRequired(.vulnerabilities)
+        cveId = try container.sdkDecodeIfPresent(.cveId)
+        cweIds = try container.sdkDecodeIfPresent(.cweIds)
+        credits = try container.sdkDecodeIfPresent(.credits)
+        severity = try container.sdkDecodeIfPresent(.severity)
+        cvssVectorString = try container.sdkDecodeIfPresent(.cvssVectorString)
+        startPrivateFork = try container.sdkDecodeIfPresent(.startPrivateFork)
+        try validateLength("summary", summary, min: nil, max: 1024)
+        try validateLength("description", description, min: nil, max: 65535)
     }
 }
 
-extension RepositoryAdvisoryCreate {
-    public func encode(to encoder: Encoder) throws {
+public extension RepositoryAdvisoryCreate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(summary, forKey: .summary)
         try container.encode(description, forKey: .description)
@@ -186,11 +186,11 @@ public struct RepositoryAdvisoryCreateCreditsItem: Codable, Sendable {
     }
 }
 
-extension RepositoryAdvisoryCreateCreditsItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryCreateCreditsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.type = try container.sdkDecodeRequired(.type)
+        login = try container.sdkDecodeRequired(.login)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -220,16 +220,16 @@ public struct RepositoryAdvisoryCreateVulnerabilitiesItemPackage: Codable, Senda
     }
 }
 
-extension RepositoryAdvisoryCreateVulnerabilitiesItemPackage {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryCreateVulnerabilitiesItemPackage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ecosystem = try container.sdkDecodeRequired(.ecosystem)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        ecosystem = try container.sdkDecodeRequired(.ecosystem)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
-extension RepositoryAdvisoryCreateVulnerabilitiesItemPackage {
-    public func encode(to encoder: Encoder) throws {
+public extension RepositoryAdvisoryCreateVulnerabilitiesItemPackage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(ecosystem, forKey: .ecosystem)
         try container.encodeIfPresent(name, forKey: .name)

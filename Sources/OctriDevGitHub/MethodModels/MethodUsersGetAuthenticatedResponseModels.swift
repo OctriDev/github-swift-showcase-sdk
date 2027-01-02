@@ -15,18 +15,16 @@ public indirect enum UsersGetAuthenticatedResponse: Sendable {
 }
 
 extension UsersGetAuthenticatedResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "user_view_type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -54,17 +52,21 @@ extension UsersGetAuthenticatedResponse: Codable {
 extension UsersGetAuthenticatedResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "private": return .privateUser(try PrivateUser(from: decoder))
-        case "public": return .publicUser(try PublicUser(from: decoder))
-        default: return nil
+        case "private": try .privateUser(PrivateUser(from: decoder))
+        case "public": try .publicUser(PublicUser(from: decoder))
+        default: nil
         }
     }
 }
 
 extension UsersGetAuthenticatedResponse {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(PrivateUser.self) { return .privateUser(value) }
-        if let value = try? container.decode(PublicUser.self) { return .publicUser(value) }
+        if let value = try? container.decode(PrivateUser.self) {
+            return .privateUser(value)
+        }
+        if let value = try? container.decode(PublicUser.self) {
+            return .publicUser(value)
+        }
         return nil
     }
 }
@@ -82,14 +84,14 @@ public struct UsersAddEmailForAuthenticatedUserRequestBodyObject: Codable, Senda
 
     public init(emails: [String]) throws {
         self.emails = emails
-            try validateItems("emails", self.emails, min: 1, max: nil)
+        try validateItems("emails", self.emails, min: 1, max: nil)
     }
 }
 
-extension UsersAddEmailForAuthenticatedUserRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension UsersAddEmailForAuthenticatedUserRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emails = try container.sdkDecodeRequired(.emails)
-            try validateItems("emails", self.emails, min: 1, max: nil)
+        emails = try container.sdkDecodeRequired(.emails)
+        try validateItems("emails", emails, min: 1, max: nil)
     }
 }

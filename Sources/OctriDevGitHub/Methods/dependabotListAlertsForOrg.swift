@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
-    public struct DependabotListAlertsForOrgOptions: Codable, Sendable {
+public extension DependabotMethods {
+    struct DependabotListAlertsForOrgOptions: Codable, Sendable {
         public var org: String
         public var classification: String?
         public var state: String?
@@ -136,7 +136,7 @@ extension DependabotMethods {
     ///     pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func dependabotListAlertsForOrg(
+    static func dependabotListAlertsForOrg(
         config: ClientConfig,
         options: DependabotListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -172,8 +172,9 @@ extension DependabotMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationErrorSimple.self
-            ])
+                "422": ValidationErrorSimple.self,
+            ]
+        )
         return responseEnvelope.sdkResources()
     }
 }

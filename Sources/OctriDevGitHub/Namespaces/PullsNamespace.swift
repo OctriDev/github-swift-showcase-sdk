@@ -27,7 +27,7 @@ public final class PullsNamespace: Sendable {
         options: PullsMethods.PullsListOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PullRequestSimple] {
-        return try await PullsMethods.pullsList(config: config, options: options, requestOptions: requestOptions)
+        try await PullsMethods.pullsList(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
@@ -44,7 +44,7 @@ public final class PullsNamespace: Sendable {
         options: PullsMethods.PullsListOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PullRequestSimple, Swift.Error> {
-        return PullsMethods.pullsListPaginated(config: config, options: options, requestOptions: requestOptions)
+        PullsMethods.pullsListPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
@@ -65,7 +65,7 @@ public final class PullsNamespace: Sendable {
         options: PullsMethods.PullsCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequest {
-        return try await PullsMethods.pullsCreate(config: config, options: options, requestOptions: requestOptions)
+        try await PullsMethods.pullsCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
@@ -92,7 +92,7 @@ public final class PullsNamespace: Sendable {
         pullNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequest {
-        return try await PullsMethods.pullsGet(
+        try await PullsMethods.pullsGet(
             config: config,
             owner: owner,
             repo: repo,
@@ -117,6 +117,6 @@ public final class PullsNamespace: Sendable {
         options: PullsMethods.PullsUpdateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequest {
-        return try await PullsMethods.pullsUpdate(config: config, options: options, requestOptions: requestOptions)
+        try await PullsMethods.pullsUpdate(config: config, options: options, requestOptions: requestOptions)
     }
 }

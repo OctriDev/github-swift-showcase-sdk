@@ -43,15 +43,15 @@ public struct WebhookProjectsV2ItemConverted: Codable, Sendable {
     }
 }
 
-extension WebhookProjectsV2ItemConverted {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemConverted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.projectsV2Item = try container.sdkDecodeRequired(.projectsV2Item)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        organization = try container.sdkDecodeRequired(.organization)
+        projectsV2Item = try container.sdkDecodeRequired(.projectsV2Item)
+        sender = try container.sdkDecodeRequired(.sender)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 
@@ -67,10 +67,10 @@ public struct WebhookProjectsV2ItemConvertedChanges: Codable, Sendable {
     }
 }
 
-extension WebhookProjectsV2ItemConvertedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemConvertedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
     }
 }
 
@@ -89,11 +89,11 @@ public struct WebhookProjectsV2ItemConvertedChangesContentType: Codable, Sendabl
     }
 }
 
-extension WebhookProjectsV2ItemConvertedChangesContentType {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemConvertedChangesContentType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 

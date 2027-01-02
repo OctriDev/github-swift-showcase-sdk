@@ -9,8 +9,8 @@ import Foundation
 
 public enum SecurityAdvisoriesMethods {}
 
-extension SecurityAdvisoriesMethods {
-    public struct SecurityAdvisoriesListGlobalAdvisoriesOptions: Codable, Sendable {
+public extension SecurityAdvisoriesMethods {
+    struct SecurityAdvisoriesListGlobalAdvisoriesOptions: Codable, Sendable {
         public var ghsaId: String?
         public var type: SecurityAdvisoriesListGlobalAdvisoriesType?
         public var cveId: String?
@@ -125,7 +125,7 @@ extension SecurityAdvisoriesMethods {
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - sort: The property to sort the results by.
-    public static func securityAdvisoriesListGlobalAdvisories(
+    static func securityAdvisoriesListGlobalAdvisories(
         config: ClientConfig,
         options: SecurityAdvisoriesListGlobalAdvisoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -161,7 +161,8 @@ extension SecurityAdvisoriesMethods {
             decoder: .json,
             operationId: "securityAdvisoriesListGlobalAdvisories",
             options: requestOptions,
-            errors: ["422": ValidationErrorSimple.self, "429": BasicError.self])
+            errors: ["422": ValidationErrorSimple.self, "429": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

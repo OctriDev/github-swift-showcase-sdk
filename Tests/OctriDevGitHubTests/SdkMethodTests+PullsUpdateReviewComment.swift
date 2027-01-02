@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsUpdateReviewComment")
         let actual = try await client.pulls.updateReviewComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1,
-                    body: "I like this too!"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1,
+            body: "I like this too!"
+        )
         try example.expect(actual)
     }
 }

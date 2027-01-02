@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Bulk creates secret scanning custom patterns for an organization. Personal access tokens (classic) need the
     /// `write:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - patterns: The list of custom patterns to create (maximum 100).
-    public static func secretScanningBulkCreateOrgCustomPatterns(
+    static func secretScanningBulkCreateOrgCustomPatterns(
         config: ClientConfig,
         org: String,
         patterns: [SecretScanningCustomPatternToCreate],
@@ -36,7 +36,7 @@ extension SecretScanningMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError.self
+                "422": SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError.self,
             ]
         )
         return responseEnvelope.data
@@ -52,7 +52,7 @@ extension SecretScanningMethods {
     ///     patterns. `delete_alerts` permanently removes the alerts. `resolve_alerts`
     ///     resolves the alerts as "pattern deleted". Defaults to `delete_alerts` when
     ///     not specified.
-    public static func secretScanningBulkDeleteOrgCustomPatterns(
+    static func secretScanningBulkDeleteOrgCustomPatterns(
         config: ClientConfig,
         org: String,
         patterns: [SecretScanningCustomPatternToDelete],
@@ -85,7 +85,7 @@ struct SecretScanningBulkCreateOrgCustomPatternsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.patterns, forKey: SdkCodingKey("patterns"))
+        try keyedContainer.encode(patterns, forKey: SdkCodingKey("patterns"))
     }
 }
 
@@ -106,7 +106,7 @@ struct SecretScanningBulkDeleteOrgCustomPatternsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.patterns, forKey: SdkCodingKey("patterns"))
-        try keyedContainer.encodeIfPresent(self.postDeleteAction, forKey: SdkCodingKey("post_delete_action"))
+        try keyedContainer.encode(patterns, forKey: SdkCodingKey("patterns"))
+        try keyedContainer.encodeIfPresent(postDeleteAction, forKey: SdkCodingKey("post_delete_action"))
     }
 }

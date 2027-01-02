@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// You can use the REST API to remove a sub-issue from an issue. Removing content too quickly using this endpoint
     /// may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best practices
     /// for using the REST API." This endpoint supports the following custom media types. For more information, see
@@ -25,7 +25,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - subIssueId: The id of the sub-issue to remove
-    public static func issuesRemoveSubIssue(
+    static func issuesRemoveSubIssue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/sub_issue"
+                "/sub_issue",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,6 +62,6 @@ struct IssuesRemoveSubIssueRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.subIssueId, forKey: SdkCodingKey("sub_issue_id"))
+        try keyedContainer.encode(subIssueId, forKey: SdkCodingKey("sub_issue_id"))
     }
 }

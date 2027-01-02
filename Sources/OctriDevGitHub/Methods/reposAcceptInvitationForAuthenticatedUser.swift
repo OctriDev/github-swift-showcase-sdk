@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
     /// accept. A 204 response confirms acceptance without returning a response body.
     ///
     /// - Parameters:
     ///   - invitationId: The unique identifier of the invitation.
-    public static func reposAcceptInvitationForAuthenticatedUser(
+    static func reposAcceptInvitationForAuthenticatedUser(
         config: ClientConfig,
         invitationId: Int,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension ReposMethods {
     ///
     /// - Parameters:
     ///   - invitationId: The unique identifier of the invitation.
-    public static func reposDeclineInvitationForAuthenticatedUser(
+    static func reposDeclineInvitationForAuthenticatedUser(
         config: ClientConfig,
         invitationId: Int,
         requestOptions: RequestOptions? = nil

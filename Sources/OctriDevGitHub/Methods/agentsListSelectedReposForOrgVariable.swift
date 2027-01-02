@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists all repositories that can access an organization agent variable that is available to selected
     /// repositories. Authenticated users must have collaborator access to a repository to create, update, or read
     /// variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
@@ -20,7 +20,7 @@ extension AgentsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func agentsListSelectedReposForOrgVariable(
+    static func agentsListSelectedReposForOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -35,13 +35,14 @@ extension AgentsMethods {
                 sdkPathParameter("org", org),
                 "/agents/variables/",
                 sdkPathParameter("name", name),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "agentsListSelectedReposForOrgVariable", options: requestOptions)
+            ], decoder: .json, operationId: "agentsListSelectedReposForOrgVariable", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension AgentsMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func agentsListSelectedReposForOrgVariablePaginated(
+    static func agentsListSelectedReposForOrgVariablePaginated(
         config: ClientConfig,
         org: String,
         name: String,
@@ -77,13 +78,13 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct AgentsListSelectedReposForOrgVariablePage: Sendable {
+    struct AgentsListSelectedReposForOrgVariablePage: Sendable {
         public let data: AgentsListSelectedReposForOrgVariableResponse
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func agentsListSelectedReposForOrgVariablePages(
+    static func agentsListSelectedReposForOrgVariablePages(
         config: ClientConfig,
         org: String,
         name: String,
@@ -91,7 +92,7 @@ extension AgentsMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentsListSelectedReposForOrgVariablePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await agentsListSelectedReposForOrgVariable(
@@ -103,12 +104,16 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositories
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     AgentsListSelectedReposForOrgVariablePage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

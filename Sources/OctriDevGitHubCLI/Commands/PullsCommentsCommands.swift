@@ -37,7 +37,7 @@ enum PullsCommentsCommands: CommandGroup {
                 "--start-line",
                 "--start-side",
                 "--in-reply-to",
-                "--subject-type"
+                "--subject-type",
             ],
             run: runPullsCreateReviewComment
         ),

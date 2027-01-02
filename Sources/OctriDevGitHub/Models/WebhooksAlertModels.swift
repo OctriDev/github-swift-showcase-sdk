@@ -89,30 +89,30 @@ public struct WebhooksAlert: Codable, Sendable {
     }
 }
 
-extension WebhooksAlert {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksAlert {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.affectedPackageName = try container.sdkDecodeRequired(.affectedPackageName)
-        self.affectedRange = try container.sdkDecodeRequired(.affectedRange)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.externalIdentifier = try container.sdkDecodeRequired(.externalIdentifier)
-        self.externalReference = try container.sdkDecodeIfPresent(.externalReference)
-        self.ghsaId = try container.sdkDecodeRequired(.ghsaId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.severity = try container.sdkDecodeRequired(.severity)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.dismissReason = try container.sdkDecodeIfPresent(.dismissReason)
-        self.dismissedAt = try container.sdkDecodeIfPresent(.dismissedAt)
-        self.dismisser = try container.sdkDecodeIfPresent(.dismisser)
-        self.fixReason = try container.sdkDecodeIfPresent(.fixReason)
-        self.fixedAt = try container.sdkDecodeIfPresent(.fixedAt)
-        self.fixedIn = try container.sdkDecodeIfPresent(.fixedIn)
-        if let value = self.externalReference {
+        affectedPackageName = try container.sdkDecodeRequired(.affectedPackageName)
+        affectedRange = try container.sdkDecodeRequired(.affectedRange)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        externalIdentifier = try container.sdkDecodeRequired(.externalIdentifier)
+        externalReference = try container.sdkDecodeIfPresent(.externalReference)
+        ghsaId = try container.sdkDecodeRequired(.ghsaId)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        number = try container.sdkDecodeRequired(.number)
+        severity = try container.sdkDecodeRequired(.severity)
+        state = try container.sdkDecodeRequired(.state)
+        dismissReason = try container.sdkDecodeIfPresent(.dismissReason)
+        dismissedAt = try container.sdkDecodeIfPresent(.dismissedAt)
+        dismisser = try container.sdkDecodeIfPresent(.dismisser)
+        fixReason = try container.sdkDecodeIfPresent(.fixReason)
+        fixedAt = try container.sdkDecodeIfPresent(.fixedAt)
+        fixedIn = try container.sdkDecodeIfPresent(.fixedIn)
+        if let value = externalReference {
             try sdkValidateUri("external_reference", value)
         }
-        if let value = self.fixedAt {
+        if let value = fixedAt {
             try sdkValidateDateTime("fixed_at", sdkWireString(value))
         }
     }
@@ -133,11 +133,11 @@ public struct WebhooksSecurityAdvisoryIdentifiersItem: Codable, Sendable {
     }
 }
 
-extension WebhooksSecurityAdvisoryIdentifiersItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksSecurityAdvisoryIdentifiersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -187,18 +187,18 @@ public struct WebhooksMarketplacePurchasePlan: Codable, Sendable {
     }
 }
 
-extension WebhooksMarketplacePurchasePlan {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksMarketplacePurchasePlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bullets = try container.sdkDecodeRequired(.bullets)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.hasFreeTrial = try container.sdkDecodeRequired(.hasFreeTrial)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.monthlyPriceInCents = try container.sdkDecodeRequired(.monthlyPriceInCents)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.priceModel = try container.sdkDecodeRequired(.priceModel)
-        self.unitName = try container.sdkDecodeIfPresent(.unitName)
-        self.yearlyPriceInCents = try container.sdkDecodeRequired(.yearlyPriceInCents)
+        bullets = try container.sdkDecodeRequired(.bullets)
+        description = try container.sdkDecodeRequired(.description)
+        hasFreeTrial = try container.sdkDecodeRequired(.hasFreeTrial)
+        id = try container.sdkDecodeRequired(.id)
+        monthlyPriceInCents = try container.sdkDecodeRequired(.monthlyPriceInCents)
+        name = try container.sdkDecodeRequired(.name)
+        priceModel = try container.sdkDecodeRequired(.priceModel)
+        unitName = try container.sdkDecodeIfPresent(.unitName)
+        yearlyPriceInCents = try container.sdkDecodeRequired(.yearlyPriceInCents)
     }
 }
 
@@ -351,43 +351,43 @@ public struct WebhooksIssue2PerformedViaGithubAppPermissions: Codable, Sendable 
     }
 }
 
-extension WebhooksIssue2PerformedViaGithubAppPermissions {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksIssue2PerformedViaGithubAppPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.administration = try container.sdkDecodeIfPresent(.administration)
-        self.checks = try container.sdkDecodeIfPresent(.checks)
-        self.contentReferences = try container.sdkDecodeIfPresent(.contentReferences)
-        self.contents = try container.sdkDecodeIfPresent(.contents)
-        self.deployments = try container.sdkDecodeIfPresent(.deployments)
-        self.discussions = try container.sdkDecodeIfPresent(.discussions)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.environments = try container.sdkDecodeIfPresent(.environments)
-        self.issues = try container.sdkDecodeIfPresent(.issues)
-        self.keys = try container.sdkDecodeIfPresent(.keys)
-        self.members = try container.sdkDecodeIfPresent(.members)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
-        self.organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
-        self.organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
-        self.organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
-        self.organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
-        self.organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
-        self.organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
-        self.organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
-        self.repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
-        self.repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
-        self.secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
-        self.secrets = try container.sdkDecodeIfPresent(.secrets)
-        self.securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
-        self.securityScanningAlert = try container.sdkDecodeIfPresent(.securityScanningAlert)
-        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
-        self.statuses = try container.sdkDecodeIfPresent(.statuses)
-        self.vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
-        self.workflows = try container.sdkDecodeIfPresent(.workflows)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        administration = try container.sdkDecodeIfPresent(.administration)
+        checks = try container.sdkDecodeIfPresent(.checks)
+        contentReferences = try container.sdkDecodeIfPresent(.contentReferences)
+        contents = try container.sdkDecodeIfPresent(.contents)
+        deployments = try container.sdkDecodeIfPresent(.deployments)
+        discussions = try container.sdkDecodeIfPresent(.discussions)
+        emails = try container.sdkDecodeIfPresent(.emails)
+        environments = try container.sdkDecodeIfPresent(.environments)
+        issues = try container.sdkDecodeIfPresent(.issues)
+        keys = try container.sdkDecodeIfPresent(.keys)
+        members = try container.sdkDecodeIfPresent(.members)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
+        organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
+        organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
+        organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
+        organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
+        organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
+        organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
+        organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
+        repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
+        secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
+        secrets = try container.sdkDecodeIfPresent(.secrets)
+        securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
+        securityScanningAlert = try container.sdkDecodeIfPresent(.securityScanningAlert)
+        singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        statuses = try container.sdkDecodeIfPresent(.statuses)
+        vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
+        workflows = try container.sdkDecodeIfPresent(.workflows)
     }
 }
 
@@ -415,14 +415,14 @@ public struct WebhooksPreviousMarketplacePurchaseAccount: Codable, Sendable {
     }
 }
 
-extension WebhooksPreviousMarketplacePurchaseAccount {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksPreviousMarketplacePurchaseAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.organizationBillingEmail = try container.sdkDecodeIfPresent(.organizationBillingEmail)
-        self.type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        organizationBillingEmail = try container.sdkDecodeIfPresent(.organizationBillingEmail)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -488,28 +488,28 @@ public struct WebhooksAnswer: Codable, Sendable {
         self.updatedAt = updatedAt
         self.user = user
         self.reactions = reactions
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension WebhooksAnswer {
-    public init(from decoder: Decoder) throws {
+public extension WebhooksAnswer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.childCommentCount = try container.sdkDecodeRequired(.childCommentCount)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.discussionId = try container.sdkDecodeRequired(.discussionId)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        body = try container.sdkDecodeRequired(.body)
+        childCommentCount = try container.sdkDecodeRequired(.childCommentCount)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        discussionId = try container.sdkDecodeRequired(.discussionId)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        user = try container.sdkDecodeIfPresent(.user)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }

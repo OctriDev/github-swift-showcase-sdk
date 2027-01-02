@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
     ///
@@ -16,7 +16,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListSshSigningKeysForAuthenticatedUser(
+    static func usersListSshSigningKeysForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -33,7 +33,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListSshSigningKeysForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -45,7 +46,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListSshSigningKeysForAuthenticatedUserPaginated(
+    static func usersListSshSigningKeysForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -61,19 +62,19 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListSshSigningKeysForAuthenticatedUserPage: Sendable {
+    struct UsersListSshSigningKeysForAuthenticatedUserPage: Sendable {
         public let data: [SshSigningKey]
         public let items: [SshSigningKey]
         public let hasMore: Bool
     }
 
-    public static func usersListSshSigningKeysForAuthenticatedUserPages(
+    static func usersListSshSigningKeysForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListSshSigningKeysForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListSshSigningKeysForAuthenticatedUser(
@@ -82,7 +83,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     UsersListSshSigningKeysForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

@@ -41,15 +41,15 @@ public struct IssuesUpdateResponseSuggestionsLabelsItem: Codable, Sendable {
     }
 }
 
-extension IssuesUpdateResponseSuggestionsLabelsItem {
-    public init(from decoder: Decoder) throws {
+public extension IssuesUpdateResponseSuggestionsLabelsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
-        self.ignored = try container.sdkDecodeIfPresent(.ignored)
-        self.ignoredReason = try container.sdkDecodeIfPresent(.ignoredReason)
+        name = try container.sdkDecodeIfPresent(.name)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
+        ignored = try container.sdkDecodeIfPresent(.ignored)
+        ignoredReason = try container.sdkDecodeIfPresent(.ignoredReason)
     }
 }
 
@@ -78,7 +78,6 @@ public indirect enum IssuesAddLabelsRequestBodyObjectLabelsItem: Sendable {
 }
 
 extension IssuesAddLabelsRequestBodyObjectLabelsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -123,11 +122,11 @@ public struct IssuesAddLabelsRequestBodyObject: Codable, Sendable {
     }
 }
 
-extension IssuesAddLabelsRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension IssuesAddLabelsRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        if let value = self.labels {
+        labels = try container.sdkDecodeIfPresent(.labels)
+        if let value = labels {
             try validateItems("labels", value, min: 1, max: nil)
         }
     }

@@ -16,10 +16,10 @@ public struct BillingUsageReport: Codable, Sendable, SdkResource {
     }
 }
 
-extension BillingUsageReport {
-    public init(from decoder: Decoder) throws {
+public extension BillingUsageReport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.usageItems = try container.sdkDecodeIfPresent(.usageItems)
+        usageItems = try container.sdkDecodeIfPresent(.usageItems)
     }
 }
 
@@ -88,19 +88,19 @@ public struct BillingUsageReportUsageItemsItem: Codable, Sendable {
     }
 }
 
-extension BillingUsageReportUsageItemsItem {
-    public init(from decoder: Decoder) throws {
+public extension BillingUsageReportUsageItemsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.product = try container.sdkDecodeRequired(.product)
-        self.sku = try container.sdkDecodeRequired(.sku)
-        self.quantity = try container.sdkDecodeRequired(.quantity)
-        self.unitType = try container.sdkDecodeRequired(.unitType)
-        self.pricePerUnit = try container.sdkDecodeRequired(.pricePerUnit)
-        self.grossAmount = try container.sdkDecodeRequired(.grossAmount)
-        self.discountAmount = try container.sdkDecodeRequired(.discountAmount)
-        self.netAmount = try container.sdkDecodeRequired(.netAmount)
-        self.organizationName = try container.sdkDecodeRequired(.organizationName)
-        self.repositoryName = try container.sdkDecodeIfPresent(.repositoryName)
+        date = try container.sdkDecodeRequired(.date)
+        product = try container.sdkDecodeRequired(.product)
+        sku = try container.sdkDecodeRequired(.sku)
+        quantity = try container.sdkDecodeRequired(.quantity)
+        unitType = try container.sdkDecodeRequired(.unitType)
+        pricePerUnit = try container.sdkDecodeRequired(.pricePerUnit)
+        grossAmount = try container.sdkDecodeRequired(.grossAmount)
+        discountAmount = try container.sdkDecodeRequired(.discountAmount)
+        netAmount = try container.sdkDecodeRequired(.netAmount)
+        organizationName = try container.sdkDecodeRequired(.organizationName)
+        repositoryName = try container.sdkDecodeIfPresent(.repositoryName)
     }
 }

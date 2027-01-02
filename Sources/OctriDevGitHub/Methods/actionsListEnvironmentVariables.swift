@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all environment variables. Authenticated users must have collaborator access to a repository to create,
     /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
@@ -23,7 +23,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListEnvironmentVariables(
+    static func actionsListEnvironmentVariables(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,13 +41,14 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
-                "/variables"
+                "/variables",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListEnvironmentVariables", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListEnvironmentVariables", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -66,7 +67,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListEnvironmentVariablesPaginated(
+    static func actionsListEnvironmentVariablesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -88,13 +89,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListEnvironmentVariablesPage: Sendable {
+    struct ActionsListEnvironmentVariablesPage: Sendable {
         public let data: ActionsListEnvironmentVariablesResponse
         public let items: [ActionsVariable]
         public let hasMore: Bool
     }
 
-    public static func actionsListEnvironmentVariablesPages(
+    static func actionsListEnvironmentVariablesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -103,7 +104,7 @@ extension ActionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListEnvironmentVariablesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListEnvironmentVariables(
@@ -116,12 +117,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.variables
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListEnvironmentVariablesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

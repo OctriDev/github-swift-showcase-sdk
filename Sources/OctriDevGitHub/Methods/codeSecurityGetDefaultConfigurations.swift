@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Lists the default code security configurations for an organization. The authenticated user must be an
     /// administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `read:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func codeSecurityGetDefaultConfigurations(
+    static func codeSecurityGetDefaultConfigurations(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -44,7 +44,7 @@ extension CodeSecurityMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - selectedRepositoryIds: An array of repository IDs to detach from
     ///     configurations. Up to 250 IDs can be provided.
-    public static func codeSecurityDetachConfiguration(
+    static func codeSecurityDetachConfiguration(
         config: ClientConfig,
         org: String,
         selectedRepositoryIds: [Int],
@@ -74,7 +74,7 @@ extension CodeSecurityMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - configurationId: The unique identifier of the code security configuration.
-    public static func codeSecurityGetConfiguration(
+    static func codeSecurityGetConfiguration(
         config: ClientConfig,
         org: String,
         configurationId: Int,
@@ -86,7 +86,7 @@ extension CodeSecurityMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/code-security/configurations/",
-                sdkPathParameter("configuration_id", configurationId)
+                sdkPathParameter("configuration_id", configurationId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -103,6 +103,6 @@ struct CodeSecurityDetachConfigurationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

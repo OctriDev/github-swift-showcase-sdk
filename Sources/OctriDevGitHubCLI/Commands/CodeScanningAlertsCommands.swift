@@ -19,7 +19,7 @@ enum CodeScanningAlertsCommands: CommandGroup {
                 "--state",
                 "--sort",
                 "--severity",
-                "--assignees"
+                "--assignees",
             ],
             run: runCodeScanningListAlertsForOrg
         ),
@@ -38,7 +38,7 @@ enum CodeScanningAlertsCommands: CommandGroup {
                 "--sort",
                 "--state",
                 "--severity",
-                "--assignees"
+                "--assignees",
             ],
             run: runCodeScanningListAlertsForRepo
         ),

@@ -9,7 +9,7 @@ import Foundation
 
 public enum TeamsMethods {}
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Lists all teams in an organization that are visible to the authenticated user.
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension TeamsMethods {
     ///     "Using pagination in the REST API."
     ///   - teamType: Filter team results by their type. For more information, see
     ///     "What kind of team should I use?"
-    public static func teamsList(
+    static func teamsList(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -36,7 +36,8 @@ extension TeamsMethods {
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("team_type", value: teamType),
-            ], decoder: .json, operationId: "teamsList", options: requestOptions, errors: ["403": BasicError.self])
+            ], decoder: .json, operationId: "teamsList", options: requestOptions, errors: ["403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -50,7 +51,7 @@ extension TeamsMethods {
     ///     "Using pagination in the REST API."
     ///   - teamType: Filter team results by their type. For more information, see
     ///     "What kind of team should I use?"
-    public static func teamsListPaginated(
+    static func teamsListPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -70,13 +71,13 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct TeamsListPage: Sendable {
+    struct TeamsListPage: Sendable {
         public let data: [Team]
         public let items: [Team]
         public let hasMore: Bool
     }
 
-    public static func teamsListPages(
+    static func teamsListPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -84,7 +85,7 @@ extension TeamsMethods {
         teamType: TeamsListTeamType? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamsListPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await teamsList(
@@ -95,7 +96,9 @@ extension TeamsMethods {
                     teamType: teamType,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(TeamsListPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

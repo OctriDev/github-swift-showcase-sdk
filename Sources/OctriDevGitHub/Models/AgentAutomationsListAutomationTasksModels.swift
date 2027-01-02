@@ -13,7 +13,6 @@ public indirect enum AgentAutomationsListAutomationTasksResponseTasksItemArtifac
 }
 
 extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -33,8 +32,10 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData:
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId(value): try container.encode(value)
-        case let .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef(value): try container.encode(value)
+        case let .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId(value): try container
+            .encode(value)
+        case let .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef(value): try container
+            .encode(value)
         }
     }
 }
@@ -43,11 +44,11 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData 
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId.self,
-            as: Self.agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId
+            as: agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId
         )
         closest.offer(
             AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef.self,
-            as: Self.agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef
+            as: agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef
         )
     }
 }
@@ -57,12 +58,12 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData 
         if let value = try? container.decode(
             AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId.self
         ) {
-            return             .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId(value)
+            return .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId(value)
         }
         if let value = try? container.decode(
             AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef.self
         ) {
-            return             .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef(value)
+            return .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef(value)
         }
         return nil
     }
@@ -86,11 +87,11 @@ public struct AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemD
     }
 }
 
-extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.globalId = try container.sdkDecodeIfPresent(.globalId)
+        id = try container.sdkDecodeRequired(.id)
+        globalId = try container.sdkDecodeIfPresent(.globalId)
     }
 }
 
@@ -112,11 +113,11 @@ public struct AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemD
     }
 }
 
-extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.headRef = try container.sdkDecodeRequired(.headRef)
-        self.baseRef = try container.sdkDecodeRequired(.baseRef)
+        headRef = try container.sdkDecodeRequired(.headRef)
+        baseRef = try container.sdkDecodeRequired(.baseRef)
     }
 }
 
@@ -151,12 +152,12 @@ public struct AgentAutomationsListAutomationTasksUnauthorizedError: Codable, Sen
     }
 }
 
-extension AgentAutomationsListAutomationTasksUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -191,12 +192,12 @@ public struct AgentAutomationsListAutomationTasksUnprocessableEntityError: Codab
     }
 }
 
-extension AgentAutomationsListAutomationTasksUnprocessableEntityError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksUnprocessableEntityError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -218,11 +219,11 @@ public struct AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem: Codabl
     }
 }
 
-extension AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -247,11 +248,11 @@ public struct AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsI
     }
 }
 
-extension AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -282,12 +283,12 @@ public struct AgentAutomationsListAutomationTasksNotFoundError: Codable, Sendabl
     }
 }
 
-extension AgentAutomationsListAutomationTasksNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -309,11 +310,11 @@ public struct AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem: Co
     }
 }
 
-extension AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 

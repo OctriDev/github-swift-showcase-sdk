@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// List webhooks for an organization. The authenticated user must be an organization owner to use this endpoint.
     /// OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
     /// or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
     /// OAuth apps.
-    public func listWebhooks(
+    func listWebhooks(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrgHook] {
-        return try await OrgsMethods.orgsListWebhooks(
+        try await OrgsMethods.orgsListWebhooks(
             config: config,
             org: org,
             perPage: perPage,
@@ -31,13 +31,13 @@ extension OrgsNamespace {
     /// OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
     /// or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
     /// OAuth apps.
-    public func listWebhooksPaginated(
+    func listWebhooksPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgHook, Swift.Error> {
-        return OrgsMethods.orgsListWebhooksPaginated(
+        OrgsMethods.orgsListWebhooksPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -50,7 +50,7 @@ extension OrgsNamespace {
     /// app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or
     /// edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth
     /// apps.
-    public func createWebhook(
+    func createWebhook(
         org: String,
         name: String,
         config: OrgsCreateWebhookRequestBodyConfig,
@@ -58,7 +58,7 @@ extension OrgsNamespace {
         active: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgHook {
-        return try await OrgsMethods.orgsCreateWebhook(
+        try await OrgsMethods.orgsCreateWebhook(
             config: self.config,
             org: org,
             name: name,
@@ -73,8 +73,8 @@ extension OrgsNamespace {
     /// configuration for an organization. You must be an organization owner to use this endpoint. OAuth app tokens and
     /// personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks
     /// that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
-    public func getWebhook(org: String, hookId: Int, requestOptions: RequestOptions? = nil) async throws -> OrgHook {
-        return try await OrgsMethods.orgsGetWebhook(
+    func getWebhook(org: String, hookId: Int, requestOptions: RequestOptions? = nil) async throws -> OrgHook {
+        try await OrgsMethods.orgsGetWebhook(
             config: config,
             org: org,
             hookId: hookId,
@@ -93,7 +93,7 @@ extension OrgsNamespace {
     /// for an organization". You must be an organization owner to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they
     /// did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.
-    public func updateWebhook(
+    func updateWebhook(
         org: String,
         hookId: Int,
         config: OrgsUpdateWebhookRequestBodyConfig? = nil,
@@ -102,7 +102,7 @@ extension OrgsNamespace {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgHook {
-        return try await OrgsMethods.orgsUpdateWebhook(
+        try await OrgsMethods.orgsUpdateWebhook(
             config: self.config,
             org: org,
             hookId: hookId,
@@ -119,12 +119,12 @@ extension OrgsNamespace {
     /// or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
     /// OAuth apps.
     @discardableResult
-    public func deleteWebhook(
+    func deleteWebhook(
         org: String,
         hookId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsDeleteWebhook(
+        try await OrgsMethods.orgsDeleteWebhook(
             config: config,
             org: org,
             hookId: hookId,
@@ -137,12 +137,12 @@ extension OrgsNamespace {
     /// endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot
     /// list, view, or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were
     /// created by OAuth apps.
-    public func getWebhookConfigForOrg(
+    func getWebhookConfigForOrg(
         org: String,
         hookId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
-        return try await OrgsMethods.orgsGetWebhookConfigForOrg(
+        try await OrgsMethods.orgsGetWebhookConfigForOrg(
             config: config,
             org: org,
             hookId: hookId,
@@ -159,7 +159,7 @@ extension OrgsNamespace {
     /// this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps
     /// cannot list, view, or edit webhooks that they did not create and users cannot list, view, or edit webhooks that
     /// were created by OAuth apps.
-    public func updateWebhookConfigForOrg(
+    func updateWebhookConfigForOrg(
         org: String,
         hookId: Int,
         url: WebhookConfigUrl? = nil,
@@ -168,7 +168,7 @@ extension OrgsNamespace {
         insecureSsl: WebhookConfigInsecureSsl? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
-        return try await OrgsMethods.orgsUpdateWebhookConfigForOrg(
+        try await OrgsMethods.orgsUpdateWebhookConfigForOrg(
             config: config,
             org: org,
             hookId: hookId,
@@ -181,12 +181,12 @@ extension OrgsNamespace {
     }
 }
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// Returns a list of webhook deliveries for a webhook configured in an organization. You must be an organization
     /// owner to use this endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope.
     /// OAuth apps cannot list, view, or edit webhooks that they did not create and users cannot list, view, or edit
     /// webhooks that were created by OAuth apps.
-    public func listWebhookDeliveries(
+    func listWebhookDeliveries(
         org: String,
         hookId: Int,
         perPage: Int? = nil,
@@ -194,7 +194,7 @@ extension OrgsNamespace {
         status: AppsListWebhookDeliveriesStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [HookDeliveryItem] {
-        return try await OrgsMethods.orgsListWebhookDeliveries(
+        try await OrgsMethods.orgsListWebhookDeliveries(
             config: config,
             org: org,
             hookId: hookId,
@@ -213,13 +213,13 @@ extension OrgsNamespace {
     /// endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot
     /// list, view, or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were
     /// created by OAuth apps.
-    public func getWebhookDelivery(
+    func getWebhookDelivery(
         org: String,
         hookId: Int,
         deliveryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> HookDelivery {
-        return try await OrgsMethods.orgsGetWebhookDelivery(
+        try await OrgsMethods.orgsGetWebhookDelivery(
             config: config,
             org: org,
             hookId: hookId,
@@ -236,13 +236,13 @@ extension OrgsNamespace {
     /// endpoint. OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot
     /// list, view, or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were
     /// created by OAuth apps.
-    public func redeliverWebhookDelivery(
+    func redeliverWebhookDelivery(
         org: String,
         hookId: Int,
         deliveryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await OrgsMethods.orgsRedeliverWebhookDelivery(
+        try await OrgsMethods.orgsRedeliverWebhookDelivery(
             config: config,
             org: org,
             hookId: hookId,
@@ -256,12 +256,12 @@ extension OrgsNamespace {
     /// `admin:org_hook` scope. OAuth apps cannot list, view, or edit webhooks that they did not create and users cannot
     /// list, view, or edit webhooks that were created by OAuth apps.
     @discardableResult
-    public func pingWebhook(
+    func pingWebhook(
         org: String,
         hookId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsPingWebhook(
+        try await OrgsMethods.orgsPingWebhook(
             config: config,
             org: org,
             hookId: hookId,

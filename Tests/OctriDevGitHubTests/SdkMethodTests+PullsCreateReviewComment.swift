@@ -10,22 +10,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsCreateReviewComment")
         let actual = try await client.pulls.createReviewComment(
-                    options: PullsMethods.PullsCreateReviewCommentOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        body: "Great stuff!",
-                        commitId: "6dcb09b5b57875f334f61aebed695e2e4193db5e",
-                        path: "file1.txt",
-                        position: example.argument("position"),
-                        side: example.argument("side"),
-                        line: 2,
-                        startLine: 1,
-                        startSide: example.argument("side"),
-                        inReplyTo: example.argument("position"),
-                        subjectType: example.argument("position")
-                    )
-                )
+            options: PullsMethods.PullsCreateReviewCommentOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                body: "Great stuff!",
+                commitId: "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+                path: "file1.txt",
+                position: example.argument("position"),
+                side: example.argument("side"),
+                line: 2,
+                startLine: 1,
+                startSide: example.argument("side"),
+                inReplyTo: example.argument("position"),
+                subjectType: example.argument("position")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -33,23 +33,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("pullsCreateReviewComment", "403")
         await example.expectError(403) {
-        try await client.pulls.createReviewComment(
-                    options: PullsMethods.PullsCreateReviewCommentOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        body: "Great stuff!",
-                        commitId: "6dcb09b5b57875f334f61aebed695e2e4193db5e",
-                        path: "file1.txt",
-                        position: example.argument("position"),
-                        side: example.argument("side"),
-                        line: 2,
-                        startLine: 1,
-                        startSide: example.argument("side"),
-                        inReplyTo: example.argument("position"),
-                        subjectType: example.argument("position")
-                    )
+            try await client.pulls.createReviewComment(
+                options: PullsMethods.PullsCreateReviewCommentOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    pullNumber: 1,
+                    body: "Great stuff!",
+                    commitId: "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+                    path: "file1.txt",
+                    position: example.argument("position"),
+                    side: example.argument("side"),
+                    line: 2,
+                    startLine: 1,
+                    startSide: example.argument("side"),
+                    inReplyTo: example.argument("position"),
+                    subjectType: example.argument("position")
                 )
+            )
         }
     }
 }

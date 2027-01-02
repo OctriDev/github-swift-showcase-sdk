@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets an enabled custom deployment protection rule for an environment. Anyone with read access to the repository
     /// can use this endpoint. For more information about environments, see "Using environments for deployment." For
     /// more information about the app that is providing this custom deployment rule, see [`GET
@@ -22,7 +22,7 @@ extension ReposMethods {
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
     ///   - protectionRuleId: The unique identifier of the protection rule.
-    public static func reposGetCustomDeploymentProtectionRule(
+    static func reposGetCustomDeploymentProtectionRule(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension ReposMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/deployment_protection_rules/",
-                sdkPathParameter("protection_rule_id", protectionRuleId)
+                sdkPathParameter("protection_rule_id", protectionRuleId),
             ].joined(),
             config: config,
             decoder: .json,

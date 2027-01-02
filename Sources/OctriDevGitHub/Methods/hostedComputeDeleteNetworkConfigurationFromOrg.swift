@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HostedComputeMethods {
+public extension HostedComputeMethods {
     /// Deletes a hosted compute network configuration from an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `write:network_configurations` scope to use this endpoint.
     ///
@@ -15,7 +15,7 @@ extension HostedComputeMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - networkConfigurationId: Unique identifier of the hosted compute network
     ///     configuration.
-    public static func hostedComputeDeleteNetworkConfigurationFromOrg(
+    static func hostedComputeDeleteNetworkConfigurationFromOrg(
         config: ClientConfig,
         org: String,
         networkConfigurationId: String,
@@ -27,7 +27,7 @@ extension HostedComputeMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/settings/network-configurations/",
-                sdkPathParameter("network_configuration_id", networkConfigurationId)
+                sdkPathParameter("network_configuration_id", networkConfigurationId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -44,7 +44,7 @@ extension HostedComputeMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - networkSettingsId: Unique identifier of the hosted compute network
     ///     settings.
-    public static func hostedComputeGetNetworkSettingsForOrg(
+    static func hostedComputeGetNetworkSettingsForOrg(
         config: ClientConfig,
         org: String,
         networkSettingsId: String,
@@ -56,7 +56,7 @@ extension HostedComputeMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/settings/network-settings/",
-                sdkPathParameter("network_settings_id", networkSettingsId)
+                sdkPathParameter("network_settings_id", networkSettingsId),
             ].joined(),
             config: config,
             decoder: .json,

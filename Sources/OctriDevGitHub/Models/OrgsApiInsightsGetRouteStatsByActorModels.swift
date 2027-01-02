@@ -43,15 +43,15 @@ public struct ApiInsightsRouteStatsItem: Codable, Sendable {
     }
 }
 
-extension ApiInsightsRouteStatsItem {
-    public init(from decoder: Decoder) throws {
+public extension ApiInsightsRouteStatsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
-        self.apiRoute = try container.sdkDecodeIfPresent(.apiRoute)
-        self.totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
-        self.rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
-        self.lastRateLimitedTimestamp = try container.sdkDecodeIfPresent(.lastRateLimitedTimestamp)
-        self.lastRequestTimestamp = try container.sdkDecodeIfPresent(.lastRequestTimestamp)
+        httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
+        apiRoute = try container.sdkDecodeIfPresent(.apiRoute)
+        totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
+        rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
+        lastRateLimitedTimestamp = try container.sdkDecodeIfPresent(.lastRateLimitedTimestamp)
+        lastRequestTimestamp = try container.sdkDecodeIfPresent(.lastRequestTimestamp)
     }
 }
 

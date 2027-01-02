@@ -85,27 +85,27 @@ public struct WebhookDeploymentCreatedWorkflowRunHeadRepositoryOwner: Codable, S
     }
 }
 
-extension WebhookDeploymentCreatedWorkflowRunHeadRepositoryOwner {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDeploymentCreatedWorkflowRunHeadRepositoryOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        login = try container.sdkDecodeIfPresent(.login)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -183,36 +183,36 @@ public struct WebhookDeploymentCreatedDeploymentPerformedViaGithubApp: Codable, 
         if let value = self.externalUrl {
             try sdkValidateUri("external_url", value)
         }
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
         if let value = self.updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
 }
 
-extension WebhookDeploymentCreatedDeploymentPerformedViaGithubApp {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDeploymentCreatedDeploymentPerformedViaGithubApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.events = try container.sdkDecodeIfPresent(.events)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        events = try container.sdkDecodeIfPresent(.events)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.externalUrl {
+        if let value = externalUrl {
             try sdkValidateUri("external_url", value)
         }
-            try sdkValidateUri("html_url", self.htmlUrl)
-        if let value = self.updatedAt {
+        try sdkValidateUri("html_url", htmlUrl)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -233,17 +233,17 @@ public struct WebhookDeploymentCreatedWorkflowRunPullRequestsItemBaseRepo: Codab
         self.id = id
         self.name = name
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookDeploymentCreatedWorkflowRunPullRequestsItemBaseRepo {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDeploymentCreatedWorkflowRunPullRequestsItemBaseRepo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -354,102 +354,103 @@ public struct WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissions
             nil,
         organizationSecrets: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSecrets? =
             nil,
-        organizationSelfHostedRunners:
-                WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? = nil,
-                organizationUserBlocking: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking? =
-                    nil,
-                packages: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages? = nil,
-                pages: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages? = nil,
-                pullRequests: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests? = nil,
-                repositoryHooks: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks? =
-                    nil,
-                repositoryProjects: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects? =
-                    nil,
-                secretScanningAlerts: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts? =
-                    nil,
-                secrets: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSecrets? = nil,
-                securityEvents: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents? = nil,
-                securityScanningAlert: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert? =
-                    nil,
-                singleFile: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile? = nil,
-                statuses: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsStatuses? = nil,
-                vulnerabilityAlerts: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts? =
-                    nil,
-                workflows: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows? = nil) {
-            self.actions = actions
-            self.administration = administration
-            self.checks = checks
-            self.contentReferences = contentReferences
-            self.contents = contents
-            self.deployments = deployments
-            self.discussions = discussions
-            self.emails = emails
-            self.environments = environments
-            self.issues = issues
-            self.keys = keys
-            self.members = members
-            self.metadata = metadata
-            self.organizationAdministration = organizationAdministration
-            self.organizationHooks = organizationHooks
-            self.organizationPackages = organizationPackages
-            self.organizationPlan = organizationPlan
-            self.organizationProjects = organizationProjects
-            self.organizationSecrets = organizationSecrets
-            self.organizationSelfHostedRunners = organizationSelfHostedRunners
-            self.organizationUserBlocking = organizationUserBlocking
-            self.packages = packages
-            self.pages = pages
-            self.pullRequests = pullRequests
-            self.repositoryHooks = repositoryHooks
-            self.repositoryProjects = repositoryProjects
-            self.secretScanningAlerts = secretScanningAlerts
-            self.secrets = secrets
-            self.securityEvents = securityEvents
-            self.securityScanningAlert = securityScanningAlert
-            self.singleFile = singleFile
-            self.statuses = statuses
-            self.vulnerabilityAlerts = vulnerabilityAlerts
-            self.workflows = workflows
-        }
+        organizationSelfHostedRunners: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? =
+            nil,
+        organizationUserBlocking: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsOrganizationUserBlocking? =
+            nil,
+        packages: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPackages? = nil,
+        pages: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPages? = nil,
+        pullRequests: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsPullRequests? = nil,
+        repositoryHooks: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryHooks? =
+            nil,
+        repositoryProjects: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsRepositoryProjects? =
+            nil,
+        secretScanningAlerts: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSecretScanningAlerts? =
+            nil,
+        secrets: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSecrets? = nil,
+        securityEvents: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSecurityEvents? = nil,
+        securityScanningAlert: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSecurityScanningAlert? =
+            nil,
+        singleFile: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsSingleFile? = nil,
+        statuses: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsStatuses? = nil,
+        vulnerabilityAlerts: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsVulnerabilityAlerts? =
+            nil,
+        workflows: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissionsWorkflows? = nil
+    ) {
+        self.actions = actions
+        self.administration = administration
+        self.checks = checks
+        self.contentReferences = contentReferences
+        self.contents = contents
+        self.deployments = deployments
+        self.discussions = discussions
+        self.emails = emails
+        self.environments = environments
+        self.issues = issues
+        self.keys = keys
+        self.members = members
+        self.metadata = metadata
+        self.organizationAdministration = organizationAdministration
+        self.organizationHooks = organizationHooks
+        self.organizationPackages = organizationPackages
+        self.organizationPlan = organizationPlan
+        self.organizationProjects = organizationProjects
+        self.organizationSecrets = organizationSecrets
+        self.organizationSelfHostedRunners = organizationSelfHostedRunners
+        self.organizationUserBlocking = organizationUserBlocking
+        self.packages = packages
+        self.pages = pages
+        self.pullRequests = pullRequests
+        self.repositoryHooks = repositoryHooks
+        self.repositoryProjects = repositoryProjects
+        self.secretScanningAlerts = secretScanningAlerts
+        self.secrets = secrets
+        self.securityEvents = securityEvents
+        self.securityScanningAlert = securityScanningAlert
+        self.singleFile = singleFile
+        self.statuses = statuses
+        self.vulnerabilityAlerts = vulnerabilityAlerts
+        self.workflows = workflows
+    }
 }
 
-extension WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissions {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDeploymentCreatedDeploymentPerformedViaGithubAppPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.administration = try container.sdkDecodeIfPresent(.administration)
-        self.checks = try container.sdkDecodeIfPresent(.checks)
-        self.contentReferences = try container.sdkDecodeIfPresent(.contentReferences)
-        self.contents = try container.sdkDecodeIfPresent(.contents)
-        self.deployments = try container.sdkDecodeIfPresent(.deployments)
-        self.discussions = try container.sdkDecodeIfPresent(.discussions)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.environments = try container.sdkDecodeIfPresent(.environments)
-        self.issues = try container.sdkDecodeIfPresent(.issues)
-        self.keys = try container.sdkDecodeIfPresent(.keys)
-        self.members = try container.sdkDecodeIfPresent(.members)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
-        self.organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
-        self.organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
-        self.organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
-        self.organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
-        self.organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
-        self.organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
-        self.organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
-        self.repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
-        self.repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
-        self.secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
-        self.secrets = try container.sdkDecodeIfPresent(.secrets)
-        self.securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
-        self.securityScanningAlert = try container.sdkDecodeIfPresent(.securityScanningAlert)
-        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
-        self.statuses = try container.sdkDecodeIfPresent(.statuses)
-        self.vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
-        self.workflows = try container.sdkDecodeIfPresent(.workflows)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        administration = try container.sdkDecodeIfPresent(.administration)
+        checks = try container.sdkDecodeIfPresent(.checks)
+        contentReferences = try container.sdkDecodeIfPresent(.contentReferences)
+        contents = try container.sdkDecodeIfPresent(.contents)
+        deployments = try container.sdkDecodeIfPresent(.deployments)
+        discussions = try container.sdkDecodeIfPresent(.discussions)
+        emails = try container.sdkDecodeIfPresent(.emails)
+        environments = try container.sdkDecodeIfPresent(.environments)
+        issues = try container.sdkDecodeIfPresent(.issues)
+        keys = try container.sdkDecodeIfPresent(.keys)
+        members = try container.sdkDecodeIfPresent(.members)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
+        organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
+        organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
+        organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
+        organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
+        organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
+        organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
+        organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
+        repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
+        secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
+        secrets = try container.sdkDecodeIfPresent(.secrets)
+        securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
+        securityScanningAlert = try container.sdkDecodeIfPresent(.securityScanningAlert)
+        singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        statuses = try container.sdkDecodeIfPresent(.statuses)
+        vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
+        workflows = try container.sdkDecodeIfPresent(.workflows)
     }
 }
 
@@ -472,12 +473,12 @@ public struct WebhookDeploymentCreatedWorkflowRunPullRequestsItemHead: Codable, 
     }
 }
 
-extension WebhookDeploymentCreatedWorkflowRunPullRequestsItemHead {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDeploymentCreatedWorkflowRunPullRequestsItemHead {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.sha = try container.sdkDecodeRequired(.sha)
+        ref = try container.sdkDecodeRequired(.ref)
+        repo = try container.sdkDecodeRequired(.repo)
+        sha = try container.sdkDecodeRequired(.sha)
     }
 }
 
@@ -496,16 +497,16 @@ public struct WebhookDeploymentCreatedWorkflowRunPullRequestsItemHeadRepo: Codab
         self.id = id
         self.name = name
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookDeploymentCreatedWorkflowRunPullRequestsItemHeadRepo {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDeploymentCreatedWorkflowRunPullRequestsItemHeadRepo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }

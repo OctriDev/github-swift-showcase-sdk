@@ -50,17 +50,17 @@ public struct RepositoryAdvisoryDescriptionValidationErrorErrorsItem: Codable, S
     }
 }
 
-extension RepositoryAdvisoryDescriptionValidationErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryDescriptionValidationErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.section = try container.sdkDecodeIfPresent(.section)
-        self.option = try container.sdkDecodeIfPresent(.option)
+        code = try container.sdkDecodeRequired(.code)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        field = try container.sdkDecodeIfPresent(.field)
+        message = try container.sdkDecodeIfPresent(.message)
+        index = try container.sdkDecodeIfPresent(.index)
+        value = try container.sdkDecodeIfPresent(.value)
+        section = try container.sdkDecodeIfPresent(.section)
+        option = try container.sdkDecodeIfPresent(.option)
     }
 }
 
@@ -81,11 +81,11 @@ public struct RepositoryAdvisoryCreditsItem: Codable, Sendable {
     }
 }
 
-extension RepositoryAdvisoryCreditsItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryCreditsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        login = try container.sdkDecodeIfPresent(.login)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -106,11 +106,11 @@ public struct RepositoryAdvisoryIdentifiersItem: Codable, Sendable {
     }
 }
 
-extension RepositoryAdvisoryIdentifiersItem {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryIdentifiersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -132,11 +132,11 @@ public struct RepositoryAdvisoryVulnerabilityPackage: Codable, Sendable {
     }
 }
 
-extension RepositoryAdvisoryVulnerabilityPackage {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryVulnerabilityPackage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ecosystem = try container.sdkDecodeRequired(.ecosystem)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        ecosystem = try container.sdkDecodeRequired(.ecosystem)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -162,12 +162,12 @@ public struct RepositoryAdvisoryCredit: Codable, Sendable {
     }
 }
 
-extension RepositoryAdvisoryCredit {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryCredit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.state = try container.sdkDecodeRequired(.state)
+        user = try container.sdkDecodeRequired(.user)
+        type = try container.sdkDecodeRequired(.type)
+        state = try container.sdkDecodeRequired(.state)
     }
 }
 
@@ -202,13 +202,13 @@ public struct RepositoryAdvisoryVulnerability: Codable, Sendable {
     }
 }
 
-extension RepositoryAdvisoryVulnerability {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryVulnerability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.package = try container.sdkDecodeIfPresent(.package)
-        self.vulnerableVersionRange = try container.sdkDecodeIfPresent(.vulnerableVersionRange)
-        self.patchedVersions = try container.sdkDecodeIfPresent(.patchedVersions)
-        self.vulnerableFunctions = try container.sdkDecodeIfPresent(.vulnerableFunctions)
+        package = try container.sdkDecodeIfPresent(.package)
+        vulnerableVersionRange = try container.sdkDecodeIfPresent(.vulnerableVersionRange)
+        patchedVersions = try container.sdkDecodeIfPresent(.patchedVersions)
+        vulnerableFunctions = try container.sdkDecodeIfPresent(.vulnerableFunctions)
     }
 }
 
@@ -240,12 +240,12 @@ public struct GlobalAdvisoryCvss: Codable, Sendable {
     }
 }
 
-extension GlobalAdvisoryCvss {
-    public init(from decoder: Decoder) throws {
+public extension GlobalAdvisoryCvss {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorString = try container.sdkDecodeIfPresent(.vectorString)
-        self.score = try container.sdkDecodeIfPresent(.score)
-        if let value = self.score {
+        vectorString = try container.sdkDecodeIfPresent(.vectorString)
+        score = try container.sdkDecodeIfPresent(.score)
+        if let value = score {
             try validateRange(
                 "score",
                 Double(value),
@@ -287,12 +287,12 @@ public struct RepositoryAdvisoryCvss: Codable, Sendable {
     }
 }
 
-extension RepositoryAdvisoryCvss {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryAdvisoryCvss {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorString = try container.sdkDecodeIfPresent(.vectorString)
-        self.score = try container.sdkDecodeIfPresent(.score)
-        if let value = self.score {
+        vectorString = try container.sdkDecodeIfPresent(.vectorString)
+        score = try container.sdkDecodeIfPresent(.score)
+        if let value = score {
             try validateRange(
                 "score",
                 Double(value),
@@ -430,58 +430,58 @@ public struct GlobalAdvisory: Codable, Sendable, SdkResource {
     }
 }
 
-extension GlobalAdvisory {
-    public init(from decoder: Decoder) throws {
+public extension GlobalAdvisory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ghsaId = try container.sdkDecodeRequired(.ghsaId)
-        self.cveId = try container.sdkDecodeIfPresent(.cveId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.repositoryAdvisoryUrl = try container.sdkDecodeIfPresent(.repositoryAdvisoryUrl)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.severity = try container.sdkDecodeRequired(.severity)
-        self.sourceCodeLocation = try container.sdkDecodeIfPresent(.sourceCodeLocation)
-        self.identifiers = try container.sdkDecodeIfPresent(.identifiers)
-        self.references = try container.sdkDecodeIfPresent(.references)
-        self.publishedAt = try container.sdkDecodeRequired(.publishedAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.githubReviewedAt = try container.sdkDecodeIfPresent(.githubReviewedAt)
-        self.nvdPublishedAt = try container.sdkDecodeIfPresent(.nvdPublishedAt)
-        self.withdrawnAt = try container.sdkDecodeIfPresent(.withdrawnAt)
-        self.vulnerabilities = try container.sdkDecodeIfPresent(.vulnerabilities)
-        self.cvss = try container.sdkDecodeIfPresent(.cvss)
-        self.cwes = try container.sdkDecodeIfPresent(.cwes)
-        self.credits = try container.sdkDecodeIfPresent(.credits)
-        self.cvssSeverities = try container.sdkDecodeIfPresent(.cvssSeverities)
-        self.epss = try container.sdkDecodeIfPresent(.epss)
+        ghsaId = try container.sdkDecodeRequired(.ghsaId)
+        cveId = try container.sdkDecodeIfPresent(.cveId)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        repositoryAdvisoryUrl = try container.sdkDecodeIfPresent(.repositoryAdvisoryUrl)
+        summary = try container.sdkDecodeRequired(.summary)
+        description = try container.sdkDecodeIfPresent(.description)
+        type = try container.sdkDecodeRequired(.type)
+        severity = try container.sdkDecodeRequired(.severity)
+        sourceCodeLocation = try container.sdkDecodeIfPresent(.sourceCodeLocation)
+        identifiers = try container.sdkDecodeIfPresent(.identifiers)
+        references = try container.sdkDecodeIfPresent(.references)
+        publishedAt = try container.sdkDecodeRequired(.publishedAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        githubReviewedAt = try container.sdkDecodeIfPresent(.githubReviewedAt)
+        nvdPublishedAt = try container.sdkDecodeIfPresent(.nvdPublishedAt)
+        withdrawnAt = try container.sdkDecodeIfPresent(.withdrawnAt)
+        vulnerabilities = try container.sdkDecodeIfPresent(.vulnerabilities)
+        cvss = try container.sdkDecodeIfPresent(.cvss)
+        cwes = try container.sdkDecodeIfPresent(.cwes)
+        credits = try container.sdkDecodeIfPresent(.credits)
+        cvssSeverities = try container.sdkDecodeIfPresent(.cvssSeverities)
+        epss = try container.sdkDecodeIfPresent(.epss)
         try sdkValidateConstraints()
     }
 }
 
 extension GlobalAdvisory {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("html_url", self.htmlUrl)
-        if let value = self.repositoryAdvisoryUrl {
+        try sdkValidateUri("html_url", htmlUrl)
+        if let value = repositoryAdvisoryUrl {
             try sdkValidateUri("repository_advisory_url", value)
         }
-            try validateLength("summary", self.summary, min: nil, max: 1024)
-        if let value = self.description {
+        try validateLength("summary", summary, min: nil, max: 1024)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 65535)
         }
-        if let value = self.sourceCodeLocation {
+        if let value = sourceCodeLocation {
             try sdkValidateUri("source_code_location", value)
         }
-            try sdkValidateDateTime("published_at", sdkWireString(self.publishedAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.githubReviewedAt {
+        try sdkValidateDateTime("published_at", sdkWireString(publishedAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = githubReviewedAt {
             try sdkValidateDateTime("github_reviewed_at", sdkWireString(value))
         }
-        if let value = self.nvdPublishedAt {
+        if let value = nvdPublishedAt {
             try sdkValidateDateTime("nvd_published_at", sdkWireString(value))
         }
-        if let value = self.withdrawnAt {
+        if let value = withdrawnAt {
             try sdkValidateDateTime("withdrawn_at", sdkWireString(value))
         }
     }
@@ -505,11 +505,11 @@ public struct VulnerabilityPackage: Codable, Sendable {
     }
 }
 
-extension VulnerabilityPackage {
-    public init(from decoder: Decoder) throws {
+public extension VulnerabilityPackage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ecosystem = try container.sdkDecodeRequired(.ecosystem)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        ecosystem = try container.sdkDecodeRequired(.ecosystem)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -530,10 +530,10 @@ public struct GlobalAdvisoryIdentifiersItem: Codable, Sendable {
     }
 }
 
-extension GlobalAdvisoryIdentifiersItem {
-    public init(from decoder: Decoder) throws {
+public extension GlobalAdvisoryIdentifiersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }

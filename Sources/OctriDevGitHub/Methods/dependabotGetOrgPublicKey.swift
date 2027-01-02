@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
     /// update secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func dependabotGetOrgPublicKey(
+    static func dependabotGetOrgPublicKey(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension DependabotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func dependabotGetOrgSecret(
+    static func dependabotGetOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -48,7 +48,7 @@ extension DependabotMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/dependabot/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

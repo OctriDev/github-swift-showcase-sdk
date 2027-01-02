@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MetaMethods {
+public extension MetaMethods {
     /// Lists the API versions supported by the service. Use this endpoint to discover the version strings available for
     /// API requests; each value is formatted as a date.
     ///
     /// Get all supported GitHub API versions.
-    public static func metaGetAllVersions(
+    static func metaGetAllVersions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String] {

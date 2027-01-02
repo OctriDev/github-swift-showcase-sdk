@@ -25,17 +25,17 @@ public struct TeamMembership: Codable, Sendable, SdkResource {
         self.url = url
         self.role = role
         self.state = state
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension TeamMembership {
-    public init(from decoder: Decoder) throws {
+public extension TeamMembership {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.state = try container.sdkDecodeRequired(.state)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        role = try container.sdkDecodeRequired(.role)
+        state = try container.sdkDecodeRequired(.state)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -63,14 +63,14 @@ public struct TeamOrganizationPlan: Codable, Sendable {
     }
 }
 
-extension TeamOrganizationPlan {
-    public init(from decoder: Decoder) throws {
+public extension TeamOrganizationPlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.space = try container.sdkDecodeRequired(.space)
-        self.privateRepos = try container.sdkDecodeRequired(.privateRepos)
-        self.filledSeats = try container.sdkDecodeIfPresent(.filledSeats)
-        self.seats = try container.sdkDecodeIfPresent(.seats)
+        name = try container.sdkDecodeRequired(.name)
+        space = try container.sdkDecodeRequired(.space)
+        privateRepos = try container.sdkDecodeRequired(.privateRepos)
+        filledSeats = try container.sdkDecodeIfPresent(.filledSeats)
+        seats = try container.sdkDecodeIfPresent(.seats)
     }
 }
 
@@ -273,71 +273,71 @@ extension TeamOrganization {
     }
 }
 
-extension TeamOrganization {
+public extension TeamOrganization {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.login),
-            id: try container.sdkDecodeRequired(.id),
-            nodeId: try container.sdkDecodeRequired(.nodeId),
-            url: try container.sdkDecodeRequired(.url),
-            reposUrl: try container.sdkDecodeRequired(.reposUrl),
-            eventsUrl: try container.sdkDecodeRequired(.eventsUrl),
-            hooksUrl: try container.sdkDecodeRequired(.hooksUrl),
-            issuesUrl: try container.sdkDecodeRequired(.issuesUrl),
-            membersUrl: try container.sdkDecodeRequired(.membersUrl),
-            publicMembersUrl: try container.sdkDecodeRequired(.publicMembersUrl),
-            avatarUrl: try container.sdkDecodeRequired(.avatarUrl),
-            description: try container.sdkDecodeIfPresent(.description),
-            hasOrganizationProjects: try container.sdkDecodeRequired(.hasOrganizationProjects),
-            hasRepositoryProjects: try container.sdkDecodeRequired(.hasRepositoryProjects),
-            publicRepos: try container.sdkDecodeRequired(.publicRepos),
-            publicGists: try container.sdkDecodeRequired(.publicGists),
-            followers: try container.sdkDecodeRequired(.followers),
-            following: try container.sdkDecodeRequired(.following),
-            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            type: try container.sdkDecodeRequired(.type),
-            updatedAt: try container.sdkDecodeRequired(.updatedAt),
-            archivedAt: try container.sdkDecodeIfPresent(.archivedAt)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.login),
+            id: container.sdkDecodeRequired(.id),
+            nodeId: container.sdkDecodeRequired(.nodeId),
+            url: container.sdkDecodeRequired(.url),
+            reposUrl: container.sdkDecodeRequired(.reposUrl),
+            eventsUrl: container.sdkDecodeRequired(.eventsUrl),
+            hooksUrl: container.sdkDecodeRequired(.hooksUrl),
+            issuesUrl: container.sdkDecodeRequired(.issuesUrl),
+            membersUrl: container.sdkDecodeRequired(.membersUrl),
+            publicMembersUrl: container.sdkDecodeRequired(.publicMembersUrl),
+            avatarUrl: container.sdkDecodeRequired(.avatarUrl),
+            description: container.sdkDecodeIfPresent(.description),
+            hasOrganizationProjects: container.sdkDecodeRequired(.hasOrganizationProjects),
+            hasRepositoryProjects: container.sdkDecodeRequired(.hasRepositoryProjects),
+            publicRepos: container.sdkDecodeRequired(.publicRepos),
+            publicGists: container.sdkDecodeRequired(.publicGists),
+            followers: container.sdkDecodeRequired(.followers),
+            following: container.sdkDecodeRequired(.following),
+            htmlUrl: container.sdkDecodeRequired(.htmlUrl),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            type: container.sdkDecodeRequired(.type),
+            updatedAt: container.sdkDecodeRequired(.updatedAt),
+            archivedAt: container.sdkDecodeIfPresent(.archivedAt)
         )
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.company = try container.sdkDecodeIfPresent(.company)
-        self.blog = try container.sdkDecodeIfPresent(.blog)
-        self.location = try container.sdkDecodeIfPresent(.location)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.twitterUsername = try container.sdkDecodeIfPresent(.twitterUsername)
-        self.isVerified = try container.sdkDecodeIfPresent(.isVerified)
-        self.totalPrivateRepos = try container.sdkDecodeIfPresent(.totalPrivateRepos)
-        self.ownedPrivateRepos = try container.sdkDecodeIfPresent(.ownedPrivateRepos)
-        self.privateGists = try container.sdkDecodeIfPresent(.privateGists)
-        self.diskUsage = try container.sdkDecodeIfPresent(.diskUsage)
-        self.collaborators = try container.sdkDecodeIfPresent(.collaborators)
-        self.billingEmail = try container.sdkDecodeIfPresent(.billingEmail)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
-        self.defaultRepositoryPermission = try container.sdkDecodeIfPresent(.defaultRepositoryPermission)
-        self.membersCanCreateRepositories = try container.sdkDecodeIfPresent(.membersCanCreateRepositories)
-        self.twoFactorRequirementEnabled = try container.sdkDecodeIfPresent(.twoFactorRequirementEnabled)
-        self.membersAllowedRepositoryCreationType =
+        name = try container.sdkDecodeIfPresent(.name)
+        company = try container.sdkDecodeIfPresent(.company)
+        blog = try container.sdkDecodeIfPresent(.blog)
+        location = try container.sdkDecodeIfPresent(.location)
+        email = try container.sdkDecodeIfPresent(.email)
+        twitterUsername = try container.sdkDecodeIfPresent(.twitterUsername)
+        isVerified = try container.sdkDecodeIfPresent(.isVerified)
+        totalPrivateRepos = try container.sdkDecodeIfPresent(.totalPrivateRepos)
+        ownedPrivateRepos = try container.sdkDecodeIfPresent(.ownedPrivateRepos)
+        privateGists = try container.sdkDecodeIfPresent(.privateGists)
+        diskUsage = try container.sdkDecodeIfPresent(.diskUsage)
+        collaborators = try container.sdkDecodeIfPresent(.collaborators)
+        billingEmail = try container.sdkDecodeIfPresent(.billingEmail)
+        plan = try container.sdkDecodeIfPresent(.plan)
+        defaultRepositoryPermission = try container.sdkDecodeIfPresent(.defaultRepositoryPermission)
+        membersCanCreateRepositories = try container.sdkDecodeIfPresent(.membersCanCreateRepositories)
+        twoFactorRequirementEnabled = try container.sdkDecodeIfPresent(.twoFactorRequirementEnabled)
+        membersAllowedRepositoryCreationType =
             try container.sdkDecodeIfPresent(.membersAllowedRepositoryCreationType)
-        self.membersCanCreatePublicRepositories = try container.sdkDecodeIfPresent(.membersCanCreatePublicRepositories)
-        self.membersCanCreatePrivateRepositories =
+        membersCanCreatePublicRepositories = try container.sdkDecodeIfPresent(.membersCanCreatePublicRepositories)
+        membersCanCreatePrivateRepositories =
             try container.sdkDecodeIfPresent(.membersCanCreatePrivateRepositories)
-        self.membersCanCreateInternalRepositories =
+        membersCanCreateInternalRepositories =
             try container.sdkDecodeIfPresent(.membersCanCreateInternalRepositories)
-        self.membersCanCreatePages = try container.sdkDecodeIfPresent(.membersCanCreatePages)
-        self.membersCanCreatePublicPages = try container.sdkDecodeIfPresent(.membersCanCreatePublicPages)
-        self.membersCanCreatePrivatePages = try container.sdkDecodeIfPresent(.membersCanCreatePrivatePages)
-        self.membersCanForkPrivateRepositories = try container.sdkDecodeIfPresent(.membersCanForkPrivateRepositories)
-        self.webCommitSignoffRequired = try container.sdkDecodeIfPresent(.webCommitSignoffRequired)
+        membersCanCreatePages = try container.sdkDecodeIfPresent(.membersCanCreatePages)
+        membersCanCreatePublicPages = try container.sdkDecodeIfPresent(.membersCanCreatePublicPages)
+        membersCanCreatePrivatePages = try container.sdkDecodeIfPresent(.membersCanCreatePrivatePages)
+        membersCanForkPrivateRepositories = try container.sdkDecodeIfPresent(.membersCanForkPrivateRepositories)
+        webCommitSignoffRequired = try container.sdkDecodeIfPresent(.webCommitSignoffRequired)
         try sdkValidateConstraints()
     }
 }
 
-extension TeamOrganization {
+public extension TeamOrganization {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         login: String,
         id: Int,
         nodeId: String,
@@ -445,22 +445,22 @@ extension TeamOrganization {
 
 extension TeamOrganization {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repos_url", self.reposUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.archivedAt {
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("repos_url", reposUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-        if let value = self.blog {
+        if let value = blog {
             try sdkValidateUri("blog", value)
         }
-        if let value = self.email {
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
-        if let value = self.billingEmail {
+        if let value = billingEmail {
             try sdkValidateEmail("billing_email", value)
         }
     }

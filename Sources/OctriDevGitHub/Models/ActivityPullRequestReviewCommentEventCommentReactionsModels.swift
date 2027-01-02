@@ -56,20 +56,20 @@ public struct PullRequestReviewCommentEventCommentReactions: Codable, Sendable {
     }
 }
 
-extension PullRequestReviewCommentEventCommentReactions {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewCommentEventCommentReactions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.plus1 = try container.sdkDecodeIfPresent(.plus1)
-        self.minus1 = try container.sdkDecodeIfPresent(.minus1)
-        self.confused = try container.sdkDecodeIfPresent(.confused)
-        self.eyes = try container.sdkDecodeIfPresent(.eyes)
-        self.heart = try container.sdkDecodeIfPresent(.heart)
-        self.hooray = try container.sdkDecodeIfPresent(.hooray)
-        self.laugh = try container.sdkDecodeIfPresent(.laugh)
-        self.rocket = try container.sdkDecodeIfPresent(.rocket)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        plus1 = try container.sdkDecodeIfPresent(.plus1)
+        minus1 = try container.sdkDecodeIfPresent(.minus1)
+        confused = try container.sdkDecodeIfPresent(.confused)
+        eyes = try container.sdkDecodeIfPresent(.eyes)
+        heart = try container.sdkDecodeIfPresent(.heart)
+        hooray = try container.sdkDecodeIfPresent(.hooray)
+        laugh = try container.sdkDecodeIfPresent(.laugh)
+        rocket = try container.sdkDecodeIfPresent(.rocket)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -174,59 +174,59 @@ public struct DiscussionAnswerChosenBy: Codable, Sendable {
     }
 }
 
-extension DiscussionAnswerChosenBy {
-    public init(from decoder: Decoder) throws {
+public extension DiscussionAnswerChosenBy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension DiscussionAnswerChosenBy {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -251,12 +251,12 @@ public struct PullRequestReviewEvent: Codable, Sendable {
     }
 }
 
-extension PullRequestReviewEvent {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestReviewEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.review = try container.sdkDecodeRequired(.review)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        action = try container.sdkDecodeRequired(.action)
+        review = try container.sdkDecodeRequired(.review)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
     }
 }
 
@@ -275,17 +275,17 @@ public struct EventRepo: Codable, Sendable {
         self.id = id
         self.name = name
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension EventRepo {
-    public init(from decoder: Decoder) throws {
+public extension EventRepo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -365,32 +365,32 @@ public struct CommitCommentEventComment: Codable, Sendable {
     }
 }
 
-extension CommitCommentEventComment {
-    public init(from decoder: Decoder) throws {
+public extension CommitCommentEventComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.position = try container.sdkDecodeIfPresent(.position)
-        self.line = try container.sdkDecodeIfPresent(.line)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
-        if let value = self.htmlUrl {
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        url = try container.sdkDecodeIfPresent(.url)
+        id = try container.sdkDecodeIfPresent(.id)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        body = try container.sdkDecodeIfPresent(.body)
+        path = try container.sdkDecodeIfPresent(.path)
+        position = try container.sdkDecodeIfPresent(.position)
+        line = try container.sdkDecodeIfPresent(.line)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        user = try container.sdkDecodeIfPresent(.user)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -416,12 +416,12 @@ public struct IssueCommentEvent: Codable, Sendable {
     }
 }
 
-extension IssueCommentEvent {
-    public init(from decoder: Decoder) throws {
+public extension IssueCommentEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.issue = try container.sdkDecodeRequired(.issue)
-        self.comment = try container.sdkDecodeRequired(.comment)
+        action = try container.sdkDecodeRequired(.action)
+        issue = try container.sdkDecodeRequired(.issue)
+        comment = try container.sdkDecodeRequired(.comment)
     }
 }
 
@@ -459,15 +459,15 @@ public struct GollumEventPagesItem: Codable, Sendable {
     }
 }
 
-extension GollumEventPagesItem {
-    public init(from decoder: Decoder) throws {
+public extension GollumEventPagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pageName = try container.sdkDecodeIfPresent(.pageName)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        pageName = try container.sdkDecodeIfPresent(.pageName)
+        title = try container.sdkDecodeIfPresent(.title)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        action = try container.sdkDecodeIfPresent(.action)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
     }
 }
 
@@ -510,24 +510,24 @@ public struct RepositorySubscription: Codable, Sendable, SdkResource {
         self.createdAt = createdAt
         self.url = url
         self.repositoryUrl = repositoryUrl
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("repository_url", self.repositoryUrl)
     }
 }
 
-extension RepositorySubscription {
-    public init(from decoder: Decoder) throws {
+public extension RepositorySubscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subscribed = try container.sdkDecodeRequired(.subscribed)
-        self.ignored = try container.sdkDecodeRequired(.ignored)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repository_url", self.repositoryUrl)
+        subscribed = try container.sdkDecodeRequired(.subscribed)
+        ignored = try container.sdkDecodeRequired(.ignored)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        url = try container.sdkDecodeRequired(.url)
+        repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("repository_url", repositoryUrl)
     }
 }
 
@@ -552,12 +552,12 @@ public struct DeleteEvent: Codable, Sendable {
     }
 }
 
-extension DeleteEvent {
-    public init(from decoder: Decoder) throws {
+public extension DeleteEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.refType = try container.sdkDecodeRequired(.refType)
-        self.fullRef = try container.sdkDecodeRequired(.fullRef)
-        self.pusherType = try container.sdkDecodeRequired(.pusherType)
+        ref = try container.sdkDecodeRequired(.ref)
+        refType = try container.sdkDecodeRequired(.refType)
+        fullRef = try container.sdkDecodeRequired(.fullRef)
+        pusherType = try container.sdkDecodeRequired(.pusherType)
     }
 }

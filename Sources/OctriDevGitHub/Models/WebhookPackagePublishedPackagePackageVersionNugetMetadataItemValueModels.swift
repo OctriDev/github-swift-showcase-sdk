@@ -13,7 +13,6 @@ public indirect enum WebhookPackagePublishedPackagePackageVersionNugetMetadataIt
 }
 
 extension WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Bool.self) {
@@ -43,7 +42,8 @@ extension WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue: Co
         case let .boolValue(value): try container.encode(value)
         case let .stringValue(value): try container.encode(value)
         case let .intValue(value): try container.encode(value)
-        case let .webhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject(value): try container.encode(value)
+        case let .webhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject(value): try container
+            .encode(value)
         }
     }
 }
@@ -86,12 +86,12 @@ public struct WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue
     }
 }
 
-extension WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.branch = try container.sdkDecodeIfPresent(.branch)
-        self.commit = try container.sdkDecodeIfPresent(.commit)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        branch = try container.sdkDecodeIfPresent(.branch)
+        commit = try container.sdkDecodeIfPresent(.commit)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }

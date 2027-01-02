@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testActionsDeleteSelfHostedRunnerGroupFromOrg() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteSelfHostedRunnerGroupFromOrg(
-                    org: "org",
-                    runnerGroupId: 1
-                )
+            org: "org",
+            runnerGroupId: 1
+        )
     }
 }

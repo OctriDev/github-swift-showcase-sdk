@@ -32,13 +32,13 @@ public struct GitCreateTagRequestBodyTagger: Codable, Sendable {
     }
 }
 
-extension GitCreateTagRequestBodyTagger {
-    public init(from decoder: Decoder) throws {
+public extension GitCreateTagRequestBodyTagger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        if let value = self.date {
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        date = try container.sdkDecodeIfPresent(.date)
+        if let value = date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }
@@ -71,13 +71,13 @@ public struct GitCreateCommitRequestBodyCommitter: Codable, Sendable {
     }
 }
 
-extension GitCreateCommitRequestBodyCommitter {
-    public init(from decoder: Decoder) throws {
+public extension GitCreateCommitRequestBodyCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        if let value = self.date {
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        date = try container.sdkDecodeIfPresent(.date)
+        if let value = date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }
@@ -132,19 +132,19 @@ public struct GitCreateTreeRequestBodyTreeItem: Codable, Sendable {
     }
 }
 
-extension GitCreateTreeRequestBodyTreeItem {
-    public init(from decoder: Decoder) throws {
+public extension GitCreateTreeRequestBodyTreeItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.content = try container.sdkDecodeIfPresent(.content)
+        path = try container.sdkDecodeIfPresent(.path)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        type = try container.sdkDecodeIfPresent(.type)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        content = try container.sdkDecodeIfPresent(.content)
     }
 }
 
-extension GitCreateTreeRequestBodyTreeItem {
-    public func encode(to encoder: Encoder) throws {
+public extension GitCreateTreeRequestBodyTreeItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(path, forKey: .path)
         try container.encodeIfPresent(mode, forKey: .mode)
@@ -207,13 +207,13 @@ public struct GitCreateCommitRequestBodyAuthor: Codable, Sendable {
     }
 }
 
-extension GitCreateCommitRequestBodyAuthor {
-    public init(from decoder: Decoder) throws {
+public extension GitCreateCommitRequestBodyAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        if let value = self.date {
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        date = try container.sdkDecodeIfPresent(.date)
+        if let value = date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }

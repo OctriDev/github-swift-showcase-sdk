@@ -51,7 +51,7 @@ public struct Label: Codable, Sendable, SdkResource {
         name: String,
         description: String?,
         color: String,
-        `default`: Bool,
+        default: Bool,
         archivedAt: Date?,
         archivedBy: SimpleUser?
     ) throws {
@@ -61,30 +61,30 @@ public struct Label: Codable, Sendable, SdkResource {
         self.name = name
         self.description = description
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.archivedAt = archivedAt
         self.archivedBy = archivedBy
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
     }
 }
 
-extension Label {
-    public init(from decoder: Decoder) throws {
+public extension Label {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
-            try sdkValidateUri("url", self.url)
-        if let value = self.archivedAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        color = try container.sdkDecodeRequired(.color)
+        self.default = try container.sdkDecodeRequired(.default)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        archivedBy = try container.sdkDecodeIfPresent(.archivedBy)
+        try sdkValidateUri("url", url)
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
     }
@@ -112,13 +112,13 @@ public struct BasicError: Codable, Sendable {
     }
 }
 
-extension BasicError {
-    public init(from decoder: Decoder) throws {
+public extension BasicError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        message = try container.sdkDecodeIfPresent(.message)
+        documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
+        url = try container.sdkDecodeIfPresent(.url)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -143,21 +143,19 @@ public struct PublicUserPlan: Codable, Sendable {
     }
 }
 
-extension PublicUserPlan {
-    public init(from decoder: Decoder) throws {
+public extension PublicUserPlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.collaborators = try container.sdkDecodeRequired(.collaborators)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.space = try container.sdkDecodeRequired(.space)
-        self.privateRepos = try container.sdkDecodeRequired(.privateRepos)
+        collaborators = try container.sdkDecodeRequired(.collaborators)
+        name = try container.sdkDecodeRequired(.name)
+        space = try container.sdkDecodeRequired(.space)
+        privateRepos = try container.sdkDecodeRequired(.privateRepos)
     }
 }
 
 /// An object without any properties.
 public struct EmptyObject: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 /// Data related to a release.
@@ -229,34 +227,34 @@ public struct ReleaseAsset: Codable, Sendable, SdkResource {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.uploader = uploader
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("browser_download_url", self.browserDownloadUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("browser_download_url", self.browserDownloadUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension ReleaseAsset {
-    public init(from decoder: Decoder) throws {
+public extension ReleaseAsset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.browserDownloadUrl = try container.sdkDecodeRequired(.browserDownloadUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.contentType = try container.sdkDecodeRequired(.contentType)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.downloadCount = try container.sdkDecodeRequired(.downloadCount)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.uploader = try container.sdkDecodeIfPresent(.uploader)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("browser_download_url", self.browserDownloadUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        url = try container.sdkDecodeRequired(.url)
+        browserDownloadUrl = try container.sdkDecodeRequired(.browserDownloadUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        label = try container.sdkDecodeIfPresent(.label)
+        state = try container.sdkDecodeRequired(.state)
+        contentType = try container.sdkDecodeRequired(.contentType)
+        size = try container.sdkDecodeRequired(.size)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        downloadCount = try container.sdkDecodeRequired(.downloadCount)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        uploader = try container.sdkDecodeIfPresent(.uploader)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("browser_download_url", browserDownloadUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -325,29 +323,29 @@ public struct DiffEntry: Codable, Sendable, SdkResource {
         self.contentsUrl = contentsUrl
         self.patch = patch
         self.previousFilename = previousFilename
-            try sdkValidateUri("blob_url", self.blobUrl)
-            try sdkValidateUri("raw_url", self.rawUrl)
-            try sdkValidateUri("contents_url", self.contentsUrl)
+        try sdkValidateUri("blob_url", self.blobUrl)
+        try sdkValidateUri("raw_url", self.rawUrl)
+        try sdkValidateUri("contents_url", self.contentsUrl)
     }
 }
 
-extension DiffEntry {
-    public init(from decoder: Decoder) throws {
+public extension DiffEntry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.additions = try container.sdkDecodeRequired(.additions)
-        self.deletions = try container.sdkDecodeRequired(.deletions)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.blobUrl = try container.sdkDecodeRequired(.blobUrl)
-        self.rawUrl = try container.sdkDecodeRequired(.rawUrl)
-        self.contentsUrl = try container.sdkDecodeRequired(.contentsUrl)
-        self.patch = try container.sdkDecodeIfPresent(.patch)
-        self.previousFilename = try container.sdkDecodeIfPresent(.previousFilename)
-            try sdkValidateUri("blob_url", self.blobUrl)
-            try sdkValidateUri("raw_url", self.rawUrl)
-            try sdkValidateUri("contents_url", self.contentsUrl)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        filename = try container.sdkDecodeRequired(.filename)
+        status = try container.sdkDecodeRequired(.status)
+        additions = try container.sdkDecodeRequired(.additions)
+        deletions = try container.sdkDecodeRequired(.deletions)
+        changes = try container.sdkDecodeRequired(.changes)
+        blobUrl = try container.sdkDecodeRequired(.blobUrl)
+        rawUrl = try container.sdkDecodeRequired(.rawUrl)
+        contentsUrl = try container.sdkDecodeRequired(.contentsUrl)
+        patch = try container.sdkDecodeIfPresent(.patch)
+        previousFilename = try container.sdkDecodeIfPresent(.previousFilename)
+        try sdkValidateUri("blob_url", blobUrl)
+        try sdkValidateUri("raw_url", rawUrl)
+        try sdkValidateUri("contents_url", contentsUrl)
     }
 }
 
@@ -364,10 +362,10 @@ public struct Link: Codable, Sendable {
     }
 }
 
-extension Link {
-    public init(from decoder: Decoder) throws {
+public extension Link {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -406,14 +404,14 @@ public struct ScimError: Codable, Sendable {
     }
 }
 
-extension ScimError {
-    public init(from decoder: Decoder) throws {
+public extension ScimError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.scimType = try container.sdkDecodeIfPresent(.scimType)
-        self.schemas = try container.sdkDecodeIfPresent(.schemas)
+        message = try container.sdkDecodeIfPresent(.message)
+        documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        status = try container.sdkDecodeIfPresent(.status)
+        scimType = try container.sdkDecodeIfPresent(.scimType)
+        schemas = try container.sdkDecodeIfPresent(.schemas)
     }
 }

@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsMerge")
         let actual = try await client.pulls.merge(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    commitTitle: "Expand enum",
-                    commitMessage: "Add a new value to the merge_method enum",
-                    sha: example.argument("sha"),
-                    mergeMethod: example.argument("sha")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            pullNumber: 1,
+            commitTitle: "Expand enum",
+            commitMessage: "Add a new value to the merge_method enum",
+            sha: example.argument("sha"),
+            mergeMethod: example.argument("sha")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("pullsMerge", "403")
         await example.expectError(403) {
-        try await client.pulls.merge(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    commitTitle: "Expand enum",
-                    commitMessage: "Add a new value to the merge_method enum",
-                    sha: example.argument("sha"),
-                    mergeMethod: example.argument("sha")
-                )
+            try await client.pulls.merge(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                commitTitle: "Expand enum",
+                commitMessage: "Add a new value to the merge_method enum",
+                sha: example.argument("sha"),
+                mergeMethod: example.argument("sha")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List a collection of artifact attestations with a given subject digest that are associated with repositories
     /// owned by an organization. The collection of attestations returned by this endpoint is filtered according to the
     /// authenticated user's permissions; if the authenticated user cannot read a repository, the attestations
@@ -33,7 +33,7 @@ extension OrgsMethods {
     ///   - predicateType: Optional filter for fetching attestations with a given
     ///     predicate type. This option accepts `provenance`, `sbom`, `release`, or
     ///     freeform text for custom predicate types.
-    public static func orgsListAttestations(
+    static func orgsListAttestations(
         config: ClientConfig,
         org: String,
         subjectDigest: String,
@@ -49,7 +49,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/attestations/",
-                sdkPathParameter("subject_digest", subjectDigest)
+                sdkPathParameter("subject_digest", subjectDigest),
             ].joined(),
             config: config,
             query: [
@@ -57,7 +57,8 @@ extension OrgsMethods {
                 SdkQueryParameter("before", value: before),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("predicate_type", value: predicateType),
-            ], decoder: .json, operationId: "orgsListAttestations", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListAttestations", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

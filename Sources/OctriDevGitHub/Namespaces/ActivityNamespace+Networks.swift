@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityNamespace {
+public extension ActivityNamespace {
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
-    public func listPublicEventsForRepoNetwork(
+    func listPublicEventsForRepoNetwork(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
-        return try await ActivityMethods.activityListPublicEventsForRepoNetwork(
+        try await ActivityMethods.activityListPublicEventsForRepoNetwork(
             config: config,
             owner: owner,
             repo: repo,
@@ -29,14 +29,14 @@ extension ActivityNamespace {
 
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
-    public func listPublicEventsForRepoNetworkPaginated(
+    func listPublicEventsForRepoNetworkPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Event, Swift.Error> {
-        return ActivityMethods.activityListPublicEventsForRepoNetworkPaginated(
+        ActivityMethods.activityListPublicEventsForRepoNetworkPaginated(
             config: config,
             owner: owner,
             repo: repo,

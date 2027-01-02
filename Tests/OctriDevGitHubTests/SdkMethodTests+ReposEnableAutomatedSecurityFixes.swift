@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testReposEnableAutomatedSecurityFixes() async throws {
         let client = try mockClient()
         _ = try await client.repos.enableAutomatedSecurityFixes(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
     }
 }

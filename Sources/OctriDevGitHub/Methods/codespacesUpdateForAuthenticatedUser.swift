@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Updates a codespace owned by the authenticated user. Currently only the codespace's machine type and recent
     /// folders can be modified using this endpoint. If you specify a new machine type it will be applied the next time
     /// your codespace is started. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
@@ -20,7 +20,7 @@ extension CodespacesMethods {
     ///   - recentFolders: Recently opened folders inside the codespace. It is
     ///     currently used by the clients to determine the folder path to load the
     ///     codespace in.
-    public static func codespacesUpdateForAuthenticatedUser(
+    static func codespacesUpdateForAuthenticatedUser(
         config: ClientConfig,
         codespaceName: String,
         machine: String? = nil,
@@ -52,7 +52,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesDeleteForAuthenticatedUser(
+    static func codespacesDeleteForAuthenticatedUser(
         config: ClientConfig,
         codespaceName: String,
         requestOptions: RequestOptions? = nil
@@ -77,8 +77,8 @@ struct CodespacesUpdateForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.machine, forKey: SdkCodingKey("machine"))
-        try keyedContainer.encodeIfPresent(self.displayName, forKey: SdkCodingKey("display_name"))
-        try keyedContainer.encodeIfPresent(self.recentFolders, forKey: SdkCodingKey("recent_folders"))
+        try keyedContainer.encodeIfPresent(machine, forKey: SdkCodingKey("machine"))
+        try keyedContainer.encodeIfPresent(displayName, forKey: SdkCodingKey("display_name"))
+        try keyedContainer.encodeIfPresent(recentFolders, forKey: SdkCodingKey("recent_folders"))
     }
 }

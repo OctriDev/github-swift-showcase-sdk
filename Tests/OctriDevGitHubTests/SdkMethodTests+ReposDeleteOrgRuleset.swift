@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testReposDeleteOrgRuleset() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteOrgRuleset(
-                    org: "org",
-                    rulesetId: 1
-                )
+            org: "org",
+            rulesetId: 1
+        )
     }
 
     func testReposDeleteOrgRuleset404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposDeleteOrgRuleset", "404")
         await example.expectError(404) {
-        try await client.repos.deleteOrgRuleset(
-                    org: "org",
-                    rulesetId: 1
-                )
+            try await client.repos.deleteOrgRuleset(
+                org: "org",
+                rulesetId: 1
+            )
         }
     }
 }

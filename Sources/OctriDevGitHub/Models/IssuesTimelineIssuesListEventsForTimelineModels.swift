@@ -42,7 +42,6 @@ public indirect enum TimelineIssueEvents: Sendable {
 }
 
 extension TimelineIssueEvents: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -72,79 +71,95 @@ extension TimelineIssueEvents: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromLabeledIssueEvent(to: encoder) { return }
-        if try encodeBranchesFromConvertedNoteToIssueIssueEvent(to: encoder) { return }
-        if try encodeBranchesFromIssueTypeChangedIssueEvent(to: encoder) { return }
+        if try encodeBranchesFromLabeledIssueEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromConvertedNoteToIssueIssueEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromIssueTypeChangedIssueEvent(to: encoder) {
+            return
+        }
     }
 }
 
 extension TimelineIssueEvents {
     static func offerMembersFromLabeledIssueEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(LabeledIssueEvent.self, as: Self.labeledIssueEvent)
-        closest.offer(UnlabeledIssueEvent.self, as: Self.unlabeledIssueEvent)
-        closest.offer(MilestonedIssueEvent.self, as: Self.milestonedIssueEvent)
-        closest.offer(DemilestonedIssueEvent.self, as: Self.demilestonedIssueEvent)
-        closest.offer(RenamedIssueEvent.self, as: Self.renamedIssueEvent)
-        closest.offer(ReviewRequestedIssueEvent.self, as: Self.reviewRequestedIssueEvent)
-        closest.offer(ReviewRequestRemovedIssueEvent.self, as: Self.reviewRequestRemovedIssueEvent)
-        closest.offer(ReviewDismissedIssueEvent.self, as: Self.reviewDismissedIssueEvent)
+        closest.offer(LabeledIssueEvent.self, as: labeledIssueEvent)
+        closest.offer(UnlabeledIssueEvent.self, as: unlabeledIssueEvent)
+        closest.offer(MilestonedIssueEvent.self, as: milestonedIssueEvent)
+        closest.offer(DemilestonedIssueEvent.self, as: demilestonedIssueEvent)
+        closest.offer(RenamedIssueEvent.self, as: renamedIssueEvent)
+        closest.offer(ReviewRequestedIssueEvent.self, as: reviewRequestedIssueEvent)
+        closest.offer(ReviewRequestRemovedIssueEvent.self, as: reviewRequestRemovedIssueEvent)
+        closest.offer(ReviewDismissedIssueEvent.self, as: reviewDismissedIssueEvent)
     }
 }
 
 extension TimelineIssueEvents {
     static func offerMembersFromLockedIssueEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(LockedIssueEvent.self, as: Self.lockedIssueEvent)
-        closest.offer(AddedToProjectIssueEvent.self, as: Self.addedToProjectIssueEvent)
-        closest.offer(MovedColumnInProjectIssueEvent.self, as: Self.movedColumnInProjectIssueEvent)
-        closest.offer(RemovedFromProjectIssueEvent.self, as: Self.removedFromProjectIssueEvent)
-        closest.offer(ConvertedNoteToIssueIssueEvent.self, as: Self.convertedNoteToIssueIssueEvent)
-        closest.offer(TimelineCommentEvent.self, as: Self.timelineCommentEvent)
-        closest.offer(TimelineCrossReferencedEvent.self, as: Self.timelineCrossReferencedEvent)
-        closest.offer(TimelineCommittedEvent.self, as: Self.timelineCommittedEvent)
+        closest.offer(LockedIssueEvent.self, as: lockedIssueEvent)
+        closest.offer(AddedToProjectIssueEvent.self, as: addedToProjectIssueEvent)
+        closest.offer(MovedColumnInProjectIssueEvent.self, as: movedColumnInProjectIssueEvent)
+        closest.offer(RemovedFromProjectIssueEvent.self, as: removedFromProjectIssueEvent)
+        closest.offer(ConvertedNoteToIssueIssueEvent.self, as: convertedNoteToIssueIssueEvent)
+        closest.offer(TimelineCommentEvent.self, as: timelineCommentEvent)
+        closest.offer(TimelineCrossReferencedEvent.self, as: timelineCrossReferencedEvent)
+        closest.offer(TimelineCommittedEvent.self, as: timelineCommittedEvent)
     }
 }
 
 extension TimelineIssueEvents {
     static func offerMembersFromTimelineReviewedEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(TimelineReviewedEvent.self, as: Self.timelineReviewedEvent)
-        closest.offer(TimelineLineCommentedEvent.self, as: Self.timelineLineCommentedEvent)
-        closest.offer(TimelineCommitCommentedEvent.self, as: Self.timelineCommitCommentedEvent)
-        closest.offer(TimelineAssignedIssueEvent.self, as: Self.timelineAssignedIssueEvent)
-        closest.offer(TimelineUnassignedIssueEvent.self, as: Self.timelineUnassignedIssueEvent)
-        closest.offer(StateChangeIssueEvent.self, as: Self.stateChangeIssueEvent)
-        closest.offer(IssueTypeAddedIssueEvent.self, as: Self.issueTypeAddedIssueEvent)
-        closest.offer(IssueTypeRemovedIssueEvent.self, as: Self.issueTypeRemovedIssueEvent)
+        closest.offer(TimelineReviewedEvent.self, as: timelineReviewedEvent)
+        closest.offer(TimelineLineCommentedEvent.self, as: timelineLineCommentedEvent)
+        closest.offer(TimelineCommitCommentedEvent.self, as: timelineCommitCommentedEvent)
+        closest.offer(TimelineAssignedIssueEvent.self, as: timelineAssignedIssueEvent)
+        closest.offer(TimelineUnassignedIssueEvent.self, as: timelineUnassignedIssueEvent)
+        closest.offer(StateChangeIssueEvent.self, as: stateChangeIssueEvent)
+        closest.offer(IssueTypeAddedIssueEvent.self, as: issueTypeAddedIssueEvent)
+        closest.offer(IssueTypeRemovedIssueEvent.self, as: issueTypeRemovedIssueEvent)
     }
 }
 
 extension TimelineIssueEvents {
     static func offerMembersFromIssueTypeChangedIssueEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(IssueTypeChangedIssueEvent.self, as: Self.issueTypeChangedIssueEvent)
-        closest.offer(SubIssueAddedIssueEvent.self, as: Self.subIssueAddedIssueEvent)
-        closest.offer(SubIssueRemovedIssueEvent.self, as: Self.subIssueRemovedIssueEvent)
-        closest.offer(ParentIssueAddedIssueEvent.self, as: Self.parentIssueAddedIssueEvent)
-        closest.offer(ParentIssueRemovedIssueEvent.self, as: Self.parentIssueRemovedIssueEvent)
-        closest.offer(BlockedByAddedIssueEvent.self, as: Self.blockedByAddedIssueEvent)
-        closest.offer(BlockedByRemovedIssueEvent.self, as: Self.blockedByRemovedIssueEvent)
-        closest.offer(BlockingAddedIssueEvent.self, as: Self.blockingAddedIssueEvent)
+        closest.offer(IssueTypeChangedIssueEvent.self, as: issueTypeChangedIssueEvent)
+        closest.offer(SubIssueAddedIssueEvent.self, as: subIssueAddedIssueEvent)
+        closest.offer(SubIssueRemovedIssueEvent.self, as: subIssueRemovedIssueEvent)
+        closest.offer(ParentIssueAddedIssueEvent.self, as: parentIssueAddedIssueEvent)
+        closest.offer(ParentIssueRemovedIssueEvent.self, as: parentIssueRemovedIssueEvent)
+        closest.offer(BlockedByAddedIssueEvent.self, as: blockedByAddedIssueEvent)
+        closest.offer(BlockedByRemovedIssueEvent.self, as: blockedByRemovedIssueEvent)
+        closest.offer(BlockingAddedIssueEvent.self, as: blockingAddedIssueEvent)
     }
 }
 
 extension TimelineIssueEvents {
     static func offerMembersFromBlockingRemovedIssueEvent(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BlockingRemovedIssueEvent.self, as: Self.blockingRemovedIssueEvent)
-        closest.offer(TimelineConnectedEvent.self, as: Self.timelineConnectedEvent)
-        closest.offer(TimelineDisconnectedEvent.self, as: Self.timelineDisconnectedEvent)
+        closest.offer(BlockingRemovedIssueEvent.self, as: blockingRemovedIssueEvent)
+        closest.offer(TimelineConnectedEvent.self, as: timelineConnectedEvent)
+        closest.offer(TimelineDisconnectedEvent.self, as: timelineDisconnectedEvent)
     }
 }
 
 extension TimelineIssueEvents {
     static func decodeBranchesFromLabeledIssueEvent(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(LabeledIssueEvent.self) { return .labeledIssueEvent(value) }
-        if let value = try? container.decode(UnlabeledIssueEvent.self) { return .unlabeledIssueEvent(value) }
-        if let value = try? container.decode(MilestonedIssueEvent.self) { return .milestonedIssueEvent(value) }
-        if let value = try? container.decode(DemilestonedIssueEvent.self) { return .demilestonedIssueEvent(value) }
-        if let value = try? container.decode(RenamedIssueEvent.self) { return .renamedIssueEvent(value) }
+        if let value = try? container.decode(LabeledIssueEvent.self) {
+            return .labeledIssueEvent(value)
+        }
+        if let value = try? container.decode(UnlabeledIssueEvent.self) {
+            return .unlabeledIssueEvent(value)
+        }
+        if let value = try? container.decode(MilestonedIssueEvent.self) {
+            return .milestonedIssueEvent(value)
+        }
+        if let value = try? container.decode(DemilestonedIssueEvent.self) {
+            return .demilestonedIssueEvent(value)
+        }
+        if let value = try? container.decode(RenamedIssueEvent.self) {
+            return .renamedIssueEvent(value)
+        }
         if let value = try? container.decode(ReviewRequestedIssueEvent.self) {
             return .reviewRequestedIssueEvent(value)
         }
@@ -154,8 +169,12 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(ReviewDismissedIssueEvent.self) {
             return .reviewDismissedIssueEvent(value)
         }
-        if let value = try? container.decode(LockedIssueEvent.self) { return .lockedIssueEvent(value) }
-        if let value = try? container.decode(AddedToProjectIssueEvent.self) { return .addedToProjectIssueEvent(value) }
+        if let value = try? container.decode(LockedIssueEvent.self) {
+            return .lockedIssueEvent(value)
+        }
+        if let value = try? container.decode(AddedToProjectIssueEvent.self) {
+            return .addedToProjectIssueEvent(value)
+        }
         if let value = try? container.decode(MovedColumnInProjectIssueEvent.self) {
             return .movedColumnInProjectIssueEvent(value)
         }
@@ -173,12 +192,18 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(ConvertedNoteToIssueIssueEvent.self) {
             return .convertedNoteToIssueIssueEvent(value)
         }
-        if let value = try? container.decode(TimelineCommentEvent.self) { return .timelineCommentEvent(value) }
+        if let value = try? container.decode(TimelineCommentEvent.self) {
+            return .timelineCommentEvent(value)
+        }
         if let value = try? container.decode(TimelineCrossReferencedEvent.self) {
             return .timelineCrossReferencedEvent(value)
         }
-        if let value = try? container.decode(TimelineCommittedEvent.self) { return .timelineCommittedEvent(value) }
-        if let value = try? container.decode(TimelineReviewedEvent.self) { return .timelineReviewedEvent(value) }
+        if let value = try? container.decode(TimelineCommittedEvent.self) {
+            return .timelineCommittedEvent(value)
+        }
+        if let value = try? container.decode(TimelineReviewedEvent.self) {
+            return .timelineReviewedEvent(value)
+        }
         if let value = try? container.decode(TimelineLineCommentedEvent.self) {
             return .timelineLineCommentedEvent(value)
         }
@@ -191,8 +216,12 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(TimelineUnassignedIssueEvent.self) {
             return .timelineUnassignedIssueEvent(value)
         }
-        if let value = try? container.decode(StateChangeIssueEvent.self) { return .stateChangeIssueEvent(value) }
-        if let value = try? container.decode(IssueTypeAddedIssueEvent.self) { return .issueTypeAddedIssueEvent(value) }
+        if let value = try? container.decode(StateChangeIssueEvent.self) {
+            return .stateChangeIssueEvent(value)
+        }
+        if let value = try? container.decode(IssueTypeAddedIssueEvent.self) {
+            return .issueTypeAddedIssueEvent(value)
+        }
         if let value = try? container.decode(IssueTypeRemovedIssueEvent.self) {
             return .issueTypeRemovedIssueEvent(value)
         }
@@ -205,7 +234,9 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(IssueTypeChangedIssueEvent.self) {
             return .issueTypeChangedIssueEvent(value)
         }
-        if let value = try? container.decode(SubIssueAddedIssueEvent.self) { return .subIssueAddedIssueEvent(value) }
+        if let value = try? container.decode(SubIssueAddedIssueEvent.self) {
+            return .subIssueAddedIssueEvent(value)
+        }
         if let value = try? container.decode(SubIssueRemovedIssueEvent.self) {
             return .subIssueRemovedIssueEvent(value)
         }
@@ -215,15 +246,21 @@ extension TimelineIssueEvents {
         if let value = try? container.decode(ParentIssueRemovedIssueEvent.self) {
             return .parentIssueRemovedIssueEvent(value)
         }
-        if let value = try? container.decode(BlockedByAddedIssueEvent.self) { return .blockedByAddedIssueEvent(value) }
+        if let value = try? container.decode(BlockedByAddedIssueEvent.self) {
+            return .blockedByAddedIssueEvent(value)
+        }
         if let value = try? container.decode(BlockedByRemovedIssueEvent.self) {
             return .blockedByRemovedIssueEvent(value)
         }
-        if let value = try? container.decode(BlockingAddedIssueEvent.self) { return .blockingAddedIssueEvent(value) }
+        if let value = try? container.decode(BlockingAddedIssueEvent.self) {
+            return .blockingAddedIssueEvent(value)
+        }
         if let value = try? container.decode(BlockingRemovedIssueEvent.self) {
             return .blockingRemovedIssueEvent(value)
         }
-        if let value = try? container.decode(TimelineConnectedEvent.self) { return .timelineConnectedEvent(value) }
+        if let value = try? container.decode(TimelineConnectedEvent.self) {
+            return .timelineConnectedEvent(value)
+        }
         if let value = try? container.decode(TimelineDisconnectedEvent.self) {
             return .timelineDisconnectedEvent(value)
         }
@@ -344,18 +381,18 @@ public struct TimelineDisconnectedEvent: Codable, Sendable {
     }
 }
 
-extension TimelineDisconnectedEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineDisconnectedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
     }
 }
 
@@ -371,10 +408,10 @@ public struct TimelineReviewedEventLinksPullRequest: Codable, Sendable {
     }
 }
 
-extension TimelineReviewedEventLinksPullRequest {
-    public init(from decoder: Decoder) throws {
+public extension TimelineReviewedEventLinksPullRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -402,14 +439,14 @@ public struct TimelineCommittedEventVerification: Codable, Sendable {
     }
 }
 
-extension TimelineCommittedEventVerification {
-    public init(from decoder: Decoder) throws {
+public extension TimelineCommittedEventVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
-        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+        verified = try container.sdkDecodeRequired(.verified)
+        reason = try container.sdkDecodeRequired(.reason)
+        signature = try container.sdkDecodeIfPresent(.signature)
+        payload = try container.sdkDecodeIfPresent(.payload)
+        verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
     }
 }
 
@@ -442,21 +479,21 @@ public struct TimelineCrossReferencedEvent: Codable, Sendable {
         self.updatedAt = updatedAt
         self.source = source
         self.actor = actor
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension TimelineCrossReferencedEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineCrossReferencedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.actor = try container.sdkDecodeIfPresent(.actor)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        event = try container.sdkDecodeRequired(.event)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        source = try container.sdkDecodeRequired(.source)
+        actor = try container.sdkDecodeIfPresent(.actor)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -479,11 +516,11 @@ public struct TimelineLineCommentedEvent: Codable, Sendable {
     }
 }
 
-extension TimelineLineCommentedEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineLineCommentedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeIfPresent(.event)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.comments = try container.sdkDecodeIfPresent(.comments)
+        event = try container.sdkDecodeIfPresent(.event)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        comments = try container.sdkDecodeIfPresent(.comments)
     }
 }

@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateOrUpdateFileContents")
         let actual = try await client.repos.createOrUpdateFileContents(
-                    options: ReposMethods.ReposCreateOrUpdateFileContentsOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        path: "path",
-                        message: "my commit message",
-                        content: "bXkgbmV3IGZpbGUgY29udGVudHM=",
-                        sha: example.argument("sha"),
-                        branch: example.argument("sha"),
-                        committer: example.argument("committer"),
-                        author: example.argument("sha")
-                    )
-                )
+            options: ReposMethods.ReposCreateOrUpdateFileContentsOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                path: "path",
+                message: "my commit message",
+                content: "bXkgbmV3IGZpbGUgY29udGVudHM=",
+                sha: example.argument("sha"),
+                branch: example.argument("sha"),
+                committer: example.argument("committer"),
+                author: example.argument("sha")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposCreateOrUpdateFileContents", "404")
         await example.expectError(404) {
-        try await client.repos.createOrUpdateFileContents(
-                    options: ReposMethods.ReposCreateOrUpdateFileContentsOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        path: "path",
-                        message: "my commit message",
-                        content: "bXkgbmV3IGZpbGUgY29udGVudHM=",
-                        sha: example.argument("sha"),
-                        branch: example.argument("sha"),
-                        committer: example.argument("committer"),
-                        author: example.argument("sha")
-                    )
+            try await client.repos.createOrUpdateFileContents(
+                options: ReposMethods.ReposCreateOrUpdateFileContentsOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    path: "path",
+                    message: "my commit message",
+                    content: "bXkgbmV3IGZpbGUgY29udGVudHM=",
+                    sha: example.argument("sha"),
+                    branch: example.argument("sha"),
+                    committer: example.argument("committer"),
+                    author: example.argument("sha")
                 )
+            )
         }
     }
 }

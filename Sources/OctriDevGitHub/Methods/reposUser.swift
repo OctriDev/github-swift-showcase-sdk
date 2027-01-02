@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListInvitationsForAuthenticatedUser(
+    static func reposListInvitationsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -32,7 +32,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListInvitationsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -43,7 +44,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListInvitationsForAuthenticatedUserPaginated(
+    static func reposListInvitationsForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -59,19 +60,19 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListInvitationsForAuthenticatedUserPage: Sendable {
+    struct ReposListInvitationsForAuthenticatedUserPage: Sendable {
         public let data: [RepositoryInvitation]
         public let items: [RepositoryInvitation]
         public let hasMore: Bool
     }
 
-    public static func reposListInvitationsForAuthenticatedUserPages(
+    static func reposListInvitationsForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListInvitationsForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListInvitationsForAuthenticatedUser(
@@ -80,7 +81,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ReposListInvitationsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

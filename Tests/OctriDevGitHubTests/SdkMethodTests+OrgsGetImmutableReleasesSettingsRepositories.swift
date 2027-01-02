@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsGetImmutableReleasesSettingsRepositories")
         let actual = try await client.orgs.getImmutableReleasesSettingsRepositories(
-                    org: "org",
-                    page: 1,
-                    perPage: 30
-                )
+            org: "org",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 }

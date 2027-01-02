@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsList")
         await example.expectRefusal {
-        try await client.pulls.list(
-                    options: PullsMethods.PullsListOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        state: example.argument("state"),
-                        head: "head",
-                        base: "base",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        perPage: 30,
-                        page: 1
-                    )
+            try await client.pulls.list(
+                options: PullsMethods.PullsListOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    state: example.argument("state"),
+                    head: "head",
+                    base: "base",
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    perPage: 30,
+                    page: 1
                 )
+            )
         }
     }
 
@@ -30,19 +30,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("pullsList", "422")
         await example.expectError(422) {
-        try await client.pulls.list(
-                    options: PullsMethods.PullsListOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        state: example.argument("state"),
-                        head: "head",
-                        base: "base",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        perPage: 30,
-                        page: 1
-                    )
+            try await client.pulls.list(
+                options: PullsMethods.PullsListOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    state: example.argument("state"),
+                    head: "head",
+                    base: "base",
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    perPage: 30,
+                    page: 1
                 )
+            )
         }
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
-    public struct ActionsListWorkflowRunsOptions: Codable, Sendable {
+public extension ActionsMethods {
+    struct ActionsListWorkflowRunsOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var workflowId: ActionsGetWorkflowWorkflowId
@@ -91,7 +91,7 @@ extension ActionsMethods {
     ///     specify.
     ///   - headSha: Only returns workflow runs that are associated with the specified
     ///     `head_sha`.
-    public static func actionsListWorkflowRuns(
+    static func actionsListWorkflowRuns(
         config: ClientConfig,
         options: ActionsListWorkflowRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -109,7 +109,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", options.repo),
                 "/actions/workflows/",
                 sdkPathParameter("workflow_id", options.workflowId),
-                "/runs"
+                "/runs",
             ].joined(),
             config: config,
             query: [
@@ -123,7 +123,8 @@ extension ActionsMethods {
                 SdkQueryParameter("exclude_pull_requests", value: options.excludePullRequests),
                 SdkQueryParameter("check_suite_id", value: options.checkSuiteId),
                 SdkQueryParameter("head_sha", value: options.headSha),
-            ], decoder: .json, operationId: "actionsListWorkflowRuns", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListWorkflowRuns", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -164,7 +165,7 @@ extension ActionsMethods {
     ///     specify.
     ///   - headSha: Only returns workflow runs that are associated with the specified
     ///     `head_sha`.
-    public static func actionsListWorkflowRunsPaginated(
+    static func actionsListWorkflowRunsPaginated(
         config: ClientConfig,
         options: ActionsListWorkflowRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -174,13 +175,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListWorkflowRunsPage: Sendable {
+    struct ActionsListWorkflowRunsPage: Sendable {
         public let data: ActionsListWorkflowRunsResponse
         public let items: [WorkflowRun]
         public let hasMore: Bool
     }
 
-    public static func actionsListWorkflowRunsPages(
+    static func actionsListWorkflowRunsPages(
         config: ClientConfig,
         options: ActionsListWorkflowRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -197,12 +198,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.workflowRuns
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListWorkflowRunsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

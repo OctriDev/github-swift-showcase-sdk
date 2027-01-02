@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
     /// `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
@@ -19,7 +19,7 @@ extension CodespacesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func codespacesListSelectedReposForOrgSecret(
+    static func codespacesListSelectedReposForOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -34,7 +34,7 @@ extension CodespacesMethods {
                 sdkPathParameter("org", org),
                 "/codespaces/secrets/",
                 sdkPathParameter("secret_name", secretName),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
@@ -44,7 +44,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesListSelectedReposForOrgSecret",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -59,7 +60,7 @@ extension CodespacesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func codespacesListSelectedReposForOrgSecretPaginated(
+    static func codespacesListSelectedReposForOrgSecretPaginated(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -79,13 +80,13 @@ extension CodespacesMethods {
         ) { $0.items }
     }
 
-    public struct CodespacesListSelectedReposForOrgSecretPage: Sendable {
+    struct CodespacesListSelectedReposForOrgSecretPage: Sendable {
         public let data: CodespacesListSelectedReposForOrgSecretResponse
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func codespacesListSelectedReposForOrgSecretPages(
+    static func codespacesListSelectedReposForOrgSecretPages(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -93,7 +94,7 @@ extension CodespacesMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesListSelectedReposForOrgSecretPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await codespacesListSelectedReposForOrgSecret(
@@ -105,12 +106,16 @@ extension CodespacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositories
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     CodespacesListSelectedReposForOrgSecretPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

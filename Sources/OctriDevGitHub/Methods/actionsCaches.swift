@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
-    public struct ActionsGetActionsCacheListOptions: Codable, Sendable {
+public extension ActionsMethods {
+    struct ActionsGetActionsCacheListOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var perPage: Int?
@@ -59,7 +59,7 @@ extension ActionsMethods {
     ///     cache was created. `last_accessed_at` means when the cache was last
     ///     accessed. `size_in_bytes` is the size of the cache in bytes.
     ///   - direction: The direction to sort the results by.
-    public static func actionsGetActionsCacheList(
+    static func actionsGetActionsCacheList(
         config: ClientConfig,
         options: ActionsGetActionsCacheListOptions,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/actions/caches"
+                "/actions/caches",
             ].joined(),
             config: config,
             query: [
@@ -81,7 +81,8 @@ extension ActionsMethods {
                 SdkQueryParameter("key", value: options.key),
                 SdkQueryParameter("sort", value: options.sort),
                 SdkQueryParameter("direction", value: options.direction),
-            ], decoder: .json, operationId: "actionsGetActionsCacheList", options: requestOptions)
+            ], decoder: .json, operationId: "actionsGetActionsCacheList", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -105,7 +106,7 @@ extension ActionsMethods {
     ///     cache was created. `last_accessed_at` means when the cache was last
     ///     accessed. `size_in_bytes` is the size of the cache in bytes.
     ///   - direction: The direction to sort the results by.
-    public static func actionsGetActionsCacheListPaginated(
+    static func actionsGetActionsCacheListPaginated(
         config: ClientConfig,
         options: ActionsGetActionsCacheListOptions,
         requestOptions: RequestOptions? = nil
@@ -115,13 +116,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsGetActionsCacheListPage: Sendable {
+    struct ActionsGetActionsCacheListPage: Sendable {
         public let data: ActionsCacheList
         public let items: [ActionsCacheListActionsCachesItem]
         public let hasMore: Bool
     }
 
-    public static func actionsGetActionsCacheListPages(
+    static func actionsGetActionsCacheListPages(
         config: ClientConfig,
         options: ActionsGetActionsCacheListOptions,
         requestOptions: RequestOptions? = nil
@@ -138,12 +139,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.actionsCaches
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsGetActionsCacheListPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

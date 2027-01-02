@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app
     /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -18,7 +18,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesGetCodespacesForUserInOrg(
+    static func codespacesGetCodespacesForUserInOrg(
         config: ClientConfig,
         org: String,
         username: String,
@@ -33,7 +33,7 @@ extension CodespacesMethods {
                 sdkPathParameter("org", org),
                 "/members/",
                 sdkPathParameter("username", username),
-                "/codespaces"
+                "/codespaces",
             ].joined(),
             config: config,
             query: [
@@ -43,7 +43,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesGetCodespacesForUserInOrg",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesGetCodespacesForUserInOrgPaginated(
+    static func codespacesGetCodespacesForUserInOrgPaginated(
         config: ClientConfig,
         org: String,
         username: String,
@@ -77,13 +78,13 @@ extension CodespacesMethods {
         ) { $0.items }
     }
 
-    public struct CodespacesGetCodespacesForUserInOrgPage: Sendable {
+    struct CodespacesGetCodespacesForUserInOrgPage: Sendable {
         public let data: CodespacesGetCodespacesForUserInOrgResponse
         public let items: [Codespace]
         public let hasMore: Bool
     }
 
-    public static func codespacesGetCodespacesForUserInOrgPages(
+    static func codespacesGetCodespacesForUserInOrgPages(
         config: ClientConfig,
         org: String,
         username: String,
@@ -91,7 +92,7 @@ extension CodespacesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesGetCodespacesForUserInOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await codespacesGetCodespacesForUserInOrg(
@@ -103,12 +104,16 @@ extension CodespacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.codespaces
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     CodespacesGetCodespacesForUserInOrgPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

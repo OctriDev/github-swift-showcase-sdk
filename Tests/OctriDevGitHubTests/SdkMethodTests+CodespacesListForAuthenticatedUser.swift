@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesListForAuthenticatedUser")
         let actual = try await client.codespaces.listForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1,
-                    repositoryId: 1
-                )
+            perPage: 30,
+            page: 1,
+            repositoryId: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesListForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.codespaces.listForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1,
-                    repositoryId: 1
-                )
+            try await client.codespaces.listForAuthenticatedUser(
+                perPage: 30,
+                page: 1,
+                repositoryId: 1
+            )
         }
     }
 }

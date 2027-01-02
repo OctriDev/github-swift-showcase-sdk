@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// You can use the REST API to get comments on issues and pull requests. Every pull request is an issue, but not
     /// every issue is a pull request. This endpoint supports the following custom media types. For more information,
     /// see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
@@ -23,7 +23,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
-    public static func issuesGetComment(
+    static func issuesGetComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/issues/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -65,7 +65,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
     ///   - body: The contents of the comment.
-    public static func issuesUpdateComment(
+    static func issuesUpdateComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -83,7 +83,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/issues/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -101,6 +101,6 @@ struct IssuesUpdateCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
     }
 }

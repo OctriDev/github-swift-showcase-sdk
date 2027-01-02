@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// To add a repository to a team or update the team's permission on a repository, the authenticated user must have
     /// admin access to the repository, and must be able to see the team. The repository must be owned by the
     /// organization, or a direct fork of a repository owned by the organization. You will get a `422 Unprocessable
@@ -30,7 +30,7 @@ extension TeamsMethods {
     ///     owning organization has defined any. If no permission is specified, the
     ///     team's `permission` attribute will be used to determine what permission to
     ///     grant the team on this repository.
-    public static func teamsAddOrUpdateRepoPermissionsInOrg(
+    static func teamsAddOrUpdateRepoPermissionsInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -51,7 +51,7 @@ extension TeamsMethods {
                 "/repos/",
                 sdkPathParameter("owner", owner),
                 "/",
-                sdkPathParameter("repo", repo)
+                sdkPathParameter("repo", repo),
             ].joined(),
             config: config,
             body: requestBody,
@@ -68,6 +68,6 @@ struct TeamsAddOrUpdateRepoPermissionsInOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.permission, forKey: SdkCodingKey("permission"))
+        try keyedContainer.encodeIfPresent(permission, forKey: SdkCodingKey("permission"))
     }
 }

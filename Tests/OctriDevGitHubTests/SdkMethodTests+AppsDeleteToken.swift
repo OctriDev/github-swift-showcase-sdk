@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testAppsDeleteToken() async throws {
         let client = try mockClient()
         _ = try await client.apps.deleteToken(
-                    clientId: "Iv1.8a61f9b3a7aba766",
-                    accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a"
-                )
+            clientId: "Iv1.8a61f9b3a7aba766",
+            accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a"
+        )
     }
 
     func testAppsDeleteToken422() async throws {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("appsDeleteToken", "422")
         await example.expectError(422) {
-        try await client.apps.deleteToken(
-                    clientId: "Iv1.8a61f9b3a7aba766",
-                    accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a"
-                )
+            try await client.apps.deleteToken(
+                clientId: "Iv1.8a61f9b3a7aba766",
+                accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a"
+            )
         }
     }
 }

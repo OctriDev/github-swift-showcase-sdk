@@ -48,16 +48,16 @@ public struct CommunityProfileFiles: Codable, Sendable {
     }
 }
 
-extension CommunityProfileFiles {
-    public init(from decoder: Decoder) throws {
+public extension CommunityProfileFiles {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.codeOfConduct = try container.sdkDecodeIfPresent(.codeOfConduct)
-        self.codeOfConductFile = try container.sdkDecodeIfPresent(.codeOfConductFile)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.contributing = try container.sdkDecodeIfPresent(.contributing)
-        self.readme = try container.sdkDecodeIfPresent(.readme)
-        self.issueTemplate = try container.sdkDecodeIfPresent(.issueTemplate)
-        self.pullRequestTemplate = try container.sdkDecodeIfPresent(.pullRequestTemplate)
+        codeOfConduct = try container.sdkDecodeIfPresent(.codeOfConduct)
+        codeOfConductFile = try container.sdkDecodeIfPresent(.codeOfConductFile)
+        license = try container.sdkDecodeIfPresent(.license)
+        contributing = try container.sdkDecodeIfPresent(.contributing)
+        readme = try container.sdkDecodeIfPresent(.readme)
+        issueTemplate = try container.sdkDecodeIfPresent(.issueTemplate)
+        pullRequestTemplate = try container.sdkDecodeIfPresent(.pullRequestTemplate)
     }
 }
 
@@ -105,16 +105,16 @@ public struct CommunityProfile: Codable, Sendable, SdkResource {
     }
 }
 
-extension CommunityProfile {
-    public init(from decoder: Decoder) throws {
+public extension CommunityProfile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.healthPercentage = try container.sdkDecodeRequired(.healthPercentage)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.documentation = try container.sdkDecodeIfPresent(.documentation)
-        self.files = try container.sdkDecodeRequired(.files)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.contentReportsEnabled = try container.sdkDecodeIfPresent(.contentReportsEnabled)
-        if let value = self.updatedAt {
+        healthPercentage = try container.sdkDecodeRequired(.healthPercentage)
+        description = try container.sdkDecodeIfPresent(.description)
+        documentation = try container.sdkDecodeIfPresent(.documentation)
+        files = try container.sdkDecodeRequired(.files)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        contentReportsEnabled = try container.sdkDecodeIfPresent(.contentReportsEnabled)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

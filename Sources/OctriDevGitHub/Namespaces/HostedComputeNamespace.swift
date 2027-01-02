@@ -21,7 +21,7 @@ public final class HostedComputeNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HostedComputeListNetworkConfigurationsForOrgResponse {
-        return try await HostedComputeMethods.hostedComputeListNetworkConfigurationsForOrg(
+        try await HostedComputeMethods.hostedComputeListNetworkConfigurationsForOrg(
             config: config,
             org: org,
             perPage: perPage,
@@ -38,7 +38,7 @@ public final class HostedComputeNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<NetworkConfiguration, Swift.Error> {
-        return HostedComputeMethods.hostedComputeListNetworkConfigurationsForOrgPaginated(
+        HostedComputeMethods.hostedComputeListNetworkConfigurationsForOrgPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -58,7 +58,7 @@ public final class HostedComputeNamespace: Sendable {
         failoverNetworkEnabled: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NetworkConfiguration {
-        return try await HostedComputeMethods.hostedComputeCreateNetworkConfigurationForOrg(
+        try await HostedComputeMethods.hostedComputeCreateNetworkConfigurationForOrg(
             config: config,
             org: org,
             name: name,
@@ -77,7 +77,7 @@ public final class HostedComputeNamespace: Sendable {
         networkConfigurationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NetworkConfiguration {
-        return try await HostedComputeMethods.hostedComputeGetNetworkConfigurationForOrg(
+        try await HostedComputeMethods.hostedComputeGetNetworkConfigurationForOrg(
             config: config,
             org: org,
             networkConfigurationId: networkConfigurationId,
@@ -97,7 +97,7 @@ public final class HostedComputeNamespace: Sendable {
         failoverNetworkEnabled: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NetworkConfiguration {
-        return try await HostedComputeMethods.hostedComputeUpdateNetworkConfigurationForOrg(
+        try await HostedComputeMethods.hostedComputeUpdateNetworkConfigurationForOrg(
             config: config,
             org: org,
             networkConfigurationId: networkConfigurationId,
@@ -118,7 +118,7 @@ public final class HostedComputeNamespace: Sendable {
         networkConfigurationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await HostedComputeMethods.hostedComputeDeleteNetworkConfigurationFromOrg(
+        try await HostedComputeMethods.hostedComputeDeleteNetworkConfigurationFromOrg(
             config: config,
             org: org,
             networkConfigurationId: networkConfigurationId,
@@ -133,7 +133,7 @@ public final class HostedComputeNamespace: Sendable {
         networkSettingsId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NetworkSettings {
-        return try await HostedComputeMethods.hostedComputeGetNetworkSettingsForOrg(
+        try await HostedComputeMethods.hostedComputeGetNetworkSettingsForOrg(
             config: config,
             org: org,
             networkSettingsId: networkSettingsId,

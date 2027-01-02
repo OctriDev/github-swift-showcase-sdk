@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsNamespace {
+public extension MigrationsNamespace {
     /// Unlocks a repository that was locked for migration. You should unlock each migrated repository and [delete
     /// them](https://docs.github.com/rest/repos/repos#delete-a-repository) when the migration is complete and you no
     /// longer need the source data.
     @discardableResult
-    public func unlockRepoForOrg(
+    func unlockRepoForOrg(
         org: String,
         migrationId: Int,
         repoName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MigrationsMethods.migrationsUnlockRepoForOrg(
+        try await MigrationsMethods.migrationsUnlockRepoForOrg(
             config: config,
             org: org,
             migrationId: migrationId,
@@ -48,12 +48,12 @@ extension MigrationsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func getImportStatus(
+    func getImportStatus(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Import {
-        return try await MigrationsMethods.migrationsGetImportStatus(
+        try await MigrationsMethods.migrationsGetImportStatus(
             config: config,
             owner: owner,
             repo: repo,
@@ -69,7 +69,7 @@ extension MigrationsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func startImport(
+    func startImport(
         owner: String,
         repo: String,
         vcsUrl: String,
@@ -79,7 +79,7 @@ extension MigrationsNamespace {
         tfvcProject: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Import {
-        return try await MigrationsMethods.migrationsStartImport(
+        try await MigrationsMethods.migrationsStartImport(
             config: config,
             owner: owner,
             repo: repo,
@@ -103,7 +103,7 @@ extension MigrationsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func updateImport(
+    func updateImport(
         owner: String,
         repo: String,
         vcsUsername: String? = nil,
@@ -112,7 +112,7 @@ extension MigrationsNamespace {
         tfvcProject: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Import {
-        return try await MigrationsMethods.migrationsUpdateImport(
+        try await MigrationsMethods.migrationsUpdateImport(
             config: config,
             owner: owner,
             repo: repo,
@@ -132,12 +132,12 @@ extension MigrationsNamespace {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func cancelImport(
+    func cancelImport(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MigrationsMethods.migrationsCancelImport(
+        try await MigrationsMethods.migrationsCancelImport(
             config: config,
             owner: owner,
             repo: repo,
@@ -149,20 +149,21 @@ extension MigrationsNamespace {
     /// display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will
     /// make the author information valid, but the author might not be correct. For example, it will change the bare
     /// Subversion username `hubot` into something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This
-    /// endpoint and the Map a commit author endpoint allow you to provide correct Git author information. > [!WARNING] >
+    /// endpoint and the Map a commit author endpoint allow you to provide correct Git author information. > [!WARNING]
+    /// >
     /// **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
     /// closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and
     /// alternatives, see the [changelog](https://gh.io/source-imports-api-deprecation).
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func getCommitAuthors(
+    func getCommitAuthors(
         owner: String,
         repo: String,
         since: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PorterAuthor] {
-        return try await MigrationsMethods.migrationsGetCommitAuthors(
+        try await MigrationsMethods.migrationsGetCommitAuthors(
             config: config,
             owner: owner,
             repo: repo,
@@ -175,20 +176,21 @@ extension MigrationsNamespace {
     /// display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will
     /// make the author information valid, but the author might not be correct. For example, it will change the bare
     /// Subversion username `hubot` into something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This
-    /// endpoint and the Map a commit author endpoint allow you to provide correct Git author information. > [!WARNING] >
+    /// endpoint and the Map a commit author endpoint allow you to provide correct Git author information. > [!WARNING]
+    /// >
     /// **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
     /// closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and
     /// alternatives, see the [changelog](https://gh.io/source-imports-api-deprecation).
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func getCommitAuthorsPaginated(
+    func getCommitAuthorsPaginated(
         owner: String,
         repo: String,
         since: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PorterAuthor, Swift.Error> {
-        return MigrationsMethods.migrationsGetCommitAuthorsPaginated(
+        MigrationsMethods.migrationsGetCommitAuthorsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -209,7 +211,7 @@ extension MigrationsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func mapCommitAuthor(
+    func mapCommitAuthor(
         owner: String,
         repo: String,
         authorId: Int,
@@ -217,7 +219,7 @@ extension MigrationsNamespace {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PorterAuthor {
-        return try await MigrationsMethods.migrationsMapCommitAuthor(
+        try await MigrationsMethods.migrationsMapCommitAuthor(
             config: config,
             owner: owner,
             repo: repo,
@@ -229,7 +231,7 @@ extension MigrationsNamespace {
     }
 }
 
-extension MigrationsNamespace {
+public extension MigrationsNamespace {
     /// List files larger than 100MB found during the import > [!WARNING] > **Endpoint closing down notice:** Due to
     /// very low levels of usage and available alternatives, this endpoint is closing down and will no longer be
     /// available from 00:00 UTC on April 12, 2024. For more details and alternatives, see the
@@ -237,12 +239,12 @@ extension MigrationsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func getLargeFiles(
+    func getLargeFiles(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PorterLargeFile] {
-        return try await MigrationsMethods.migrationsGetLargeFiles(
+        try await MigrationsMethods.migrationsGetLargeFiles(
             config: config,
             owner: owner,
             repo: repo,
@@ -259,13 +261,13 @@ extension MigrationsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func setLfsPreference(
+    func setLfsPreference(
         owner: String,
         repo: String,
         useLfs: MigrationsSetLfsPreferenceRequestBodyUseLfs,
         requestOptions: RequestOptions? = nil
     ) async throws -> Import {
-        return try await MigrationsMethods.migrationsSetLfsPreference(
+        try await MigrationsMethods.migrationsSetLfsPreference(
             config: config,
             owner: owner,
             repo: repo,
@@ -280,12 +282,12 @@ extension MigrationsNamespace {
     /// repository](https://docs.github.com/rest/repos/repos#delete-a-repository) if you no longer need the source data.
     /// Returns a status of `404 Not Found` if the repository is not locked.
     @discardableResult
-    public func unlockRepoForAuthenticatedUser(
+    func unlockRepoForAuthenticatedUser(
         migrationId: Int,
         repoName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MigrationsMethods.migrationsUnlockRepoForAuthenticatedUser(
+        try await MigrationsMethods.migrationsUnlockRepoForAuthenticatedUser(
             config: config,
             migrationId: migrationId,
             repoName: repoName,

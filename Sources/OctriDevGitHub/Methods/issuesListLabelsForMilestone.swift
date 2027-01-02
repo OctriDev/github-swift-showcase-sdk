@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists labels for issues in a milestone.
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListLabelsForMilestone(
+    static func issuesListLabelsForMilestone(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,13 +38,14 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/milestones/",
                 sdkPathParameter("milestone_number", milestoneNumber),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "issuesListLabelsForMilestone", options: requestOptions)
+            ], decoder: .json, operationId: "issuesListLabelsForMilestone", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -60,7 +61,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListLabelsForMilestonePaginated(
+    static func issuesListLabelsForMilestonePaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -82,13 +83,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListLabelsForMilestonePage: Sendable {
+    struct IssuesListLabelsForMilestonePage: Sendable {
         public let data: [Label]
         public let items: [Label]
         public let hasMore: Bool
     }
 
-    public static func issuesListLabelsForMilestonePages(
+    static func issuesListLabelsForMilestonePages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -97,7 +98,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListLabelsForMilestonePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListLabelsForMilestone(
@@ -109,7 +110,9 @@ extension IssuesMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     IssuesListLabelsForMilestonePage(data: pageItems, items: pageItems, hasMore: true)
                 )

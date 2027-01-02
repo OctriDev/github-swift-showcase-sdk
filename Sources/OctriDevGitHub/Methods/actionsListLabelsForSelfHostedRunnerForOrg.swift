@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all labels for a self-hosted runner configured in an organization. Authenticated users must have admin
     /// access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
     /// `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
@@ -15,7 +15,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsListLabelsForSelfHostedRunnerForOrg(
+    static func actionsListLabelsForSelfHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -28,7 +28,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             decoder: .json,
@@ -47,7 +47,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
     ///   - labels: The names of the custom labels to add to the runner.
-    public static func actionsAddCustomLabelsToSelfHostedRunnerForOrg(
+    static func actionsAddCustomLabelsToSelfHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -65,7 +65,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runners/",
                 sdkPathParameter("runner_id", runnerId),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,6 +83,6 @@ struct ActionsAddCustomLabelsToSelfHostedRunnerForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.labels, forKey: SdkCodingKey("labels"))
+        try keyedContainer.encode(labels, forKey: SdkCodingKey("labels"))
     }
 }

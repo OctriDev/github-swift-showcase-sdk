@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the
     /// organization and project. The response includes project details such as its title, owner, visibility, and state.
     ///
@@ -16,7 +16,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - projectNumber: The project's number.
     ///   - org: The organization name. The name is not case sensitive.
-    public static func projectsGetForOrg(
+    static func projectsGetForOrg(
         config: ClientConfig,
         projectNumber: Int,
         org: String,
@@ -28,7 +28,7 @@ extension ProjectsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/projectsV2/",
-                sdkPathParameter("project_number", projectNumber)
+                sdkPathParameter("project_number", projectNumber),
             ].joined(),
             config: config,
             decoder: .json,
@@ -46,7 +46,7 @@ extension ProjectsMethods {
     ///   - projectNumber: The project's number.
     ///   - title: The title of the draft issue item to create in the project.
     ///   - body: The body content of the draft issue item to create in the project.
-    public static func projectsCreateDraftItemForOrg(
+    static func projectsCreateDraftItemForOrg(
         config: ClientConfig,
         org: String,
         projectNumber: Int,
@@ -63,7 +63,7 @@ extension ProjectsMethods {
                 sdkPathParameter("org", org),
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
-                "/drafts"
+                "/drafts",
             ].joined(),
             config: config,
             body: requestBody,
@@ -82,7 +82,7 @@ struct ProjectsCreateDraftItemForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
     }
 }

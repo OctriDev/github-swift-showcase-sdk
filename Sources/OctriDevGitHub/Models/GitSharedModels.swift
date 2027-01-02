@@ -20,19 +20,19 @@ public struct GitRefObject: Codable, Sendable {
         self.type = type
         self.sha = sha
         self.url = url
-            try validateLength("sha", self.sha, min: 40, max: 40)
-            try sdkValidateUri("url", self.url)
+        try validateLength("sha", self.sha, min: 40, max: 40)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension GitRefObject {
-    public init(from decoder: Decoder) throws {
+public extension GitRefObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-            try validateLength("sha", self.sha, min: 40, max: 40)
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        try validateLength("sha", sha, min: 40, max: 40)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -60,14 +60,14 @@ public struct GitCommitVerification: Codable, Sendable {
     }
 }
 
-extension GitCommitVerification {
-    public init(from decoder: Decoder) throws {
+public extension GitCommitVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
-        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+        verified = try container.sdkDecodeRequired(.verified)
+        reason = try container.sdkDecodeRequired(.reason)
+        signature = try container.sdkDecodeIfPresent(.signature)
+        payload = try container.sdkDecodeIfPresent(.payload)
+        verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
     }
 }
 
@@ -86,17 +86,17 @@ public struct GitTagObject: Codable, Sendable {
         self.sha = sha
         self.type = type
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension GitTagObject {
-    public init(from decoder: Decoder) throws {
+public extension GitTagObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -155,26 +155,26 @@ public struct GitCommit: Codable, Sendable, SdkResource {
         self.parents = parents
         self.verification = verification
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
     }
 }
 
-extension GitCommit {
-    public init(from decoder: Decoder) throws {
+public extension GitCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.committer = try container.sdkDecodeRequired(.committer)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.tree = try container.sdkDecodeRequired(.tree)
-        self.parents = try container.sdkDecodeRequired(.parents)
-        self.verification = try container.sdkDecodeRequired(.verification)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        sha = try container.sdkDecodeRequired(.sha)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        author = try container.sdkDecodeRequired(.author)
+        committer = try container.sdkDecodeRequired(.committer)
+        message = try container.sdkDecodeRequired(.message)
+        tree = try container.sdkDecodeRequired(.tree)
+        parents = try container.sdkDecodeRequired(.parents)
+        verification = try container.sdkDecodeRequired(.verification)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
     }
 }
 
@@ -212,15 +212,15 @@ public struct GitTreeTreeItem: Codable, Sendable {
     }
 }
 
-extension GitTreeTreeItem {
-    public init(from decoder: Decoder) throws {
+public extension GitTreeTreeItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        path = try container.sdkDecodeRequired(.path)
+        mode = try container.sdkDecodeRequired(.mode)
+        type = try container.sdkDecodeRequired(.type)
+        sha = try container.sdkDecodeRequired(.sha)
+        size = try container.sdkDecodeIfPresent(.size)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -242,12 +242,12 @@ public struct GitTagTagger: Codable, Sendable {
     }
 }
 
-extension GitTagTagger {
-    public init(from decoder: Decoder) throws {
+public extension GitTagTagger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
+        date = try container.sdkDecodeRequired(.date)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -265,16 +265,16 @@ public struct GitCommitTree: Codable, Sendable {
     public init(sha: String, url: String) throws {
         self.sha = sha
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension GitCommitTree {
-    public init(from decoder: Decoder) throws {
+public extension GitCommitTree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -300,17 +300,17 @@ public struct GitCommitCommitter: Codable, Sendable {
         self.date = date
         self.email = email
         self.name = name
-            try sdkValidateDateTime("date", sdkWireString(self.date))
+        try sdkValidateDateTime("date", sdkWireString(self.date))
     }
 }
 
-extension GitCommitCommitter {
-    public init(from decoder: Decoder) throws {
+public extension GitCommitCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateDateTime("date", sdkWireString(self.date))
+        date = try container.sdkDecodeRequired(.date)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateDateTime("date", sdkWireString(date))
     }
 }
 
@@ -339,13 +339,13 @@ public struct GitUser: Codable, Sendable {
     }
 }
 
-extension GitUser {
-    public init(from decoder: Decoder) throws {
+public extension GitUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        if let value = self.date {
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        date = try container.sdkDecodeIfPresent(.date)
+        if let value = date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }
@@ -368,19 +368,19 @@ public struct GitCommitParentsItem: Codable, Sendable {
         self.sha = sha
         self.url = url
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
     }
 }
 
-extension GitCommitParentsItem {
-    public init(from decoder: Decoder) throws {
+public extension GitCommitParentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
     }
 }
 
@@ -434,22 +434,22 @@ public struct GitTag: Codable, Sendable, SdkResource {
         self.tagger = tagger
         self.object = object
         self.verification = verification
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension GitTag {
-    public init(from decoder: Decoder) throws {
+public extension GitTag {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.tag = try container.sdkDecodeRequired(.tag)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.tagger = try container.sdkDecodeRequired(.tagger)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-            try sdkValidateUri("url", self.url)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        tag = try container.sdkDecodeRequired(.tag)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        message = try container.sdkDecodeRequired(.message)
+        tagger = try container.sdkDecodeRequired(.tagger)
+        object = try container.sdkDecodeRequired(.object)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -482,14 +482,14 @@ public struct GitTree: Codable, Sendable, SdkResource {
     }
 }
 
-extension GitTree {
-    public init(from decoder: Decoder) throws {
+public extension GitTree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.truncated = try container.sdkDecodeRequired(.truncated)
-        self.tree = try container.sdkDecodeRequired(.tree)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        sha = try container.sdkDecodeRequired(.sha)
+        truncated = try container.sdkDecodeRequired(.truncated)
+        tree = try container.sdkDecodeRequired(.tree)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -517,17 +517,17 @@ public struct GitCommitAuthor: Codable, Sendable {
         self.date = date
         self.email = email
         self.name = name
-            try sdkValidateDateTime("date", sdkWireString(self.date))
+        try sdkValidateDateTime("date", sdkWireString(self.date))
     }
 }
 
-extension GitCommitAuthor {
-    public init(from decoder: Decoder) throws {
+public extension GitCommitAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateDateTime("date", sdkWireString(self.date))
+        date = try container.sdkDecodeRequired(.date)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateDateTime("date", sdkWireString(date))
     }
 }
 
@@ -551,17 +551,17 @@ public struct GitRef: Codable, Sendable, SdkResource {
         self.nodeId = nodeId
         self.url = url
         self.object = object
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension GitRef {
-    public init(from decoder: Decoder) throws {
+public extension GitRef {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.object = try container.sdkDecodeRequired(.object)
-            try sdkValidateUri("url", self.url)
+        ref = try container.sdkDecodeRequired(.ref)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        object = try container.sdkDecodeRequired(.object)
+        try sdkValidateUri("url", url)
     }
 }

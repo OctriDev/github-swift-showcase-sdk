@@ -9,7 +9,6 @@ public indirect enum IssuesUpdateRequestAssigneesItem: Sendable {
 }
 
 extension IssuesUpdateRequestAssigneesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -42,7 +41,6 @@ public indirect enum IssuesUpdateRequestLabelsItem: Sendable {
 }
 
 extension IssuesUpdateRequestLabelsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -75,7 +73,6 @@ public indirect enum IssuesUpdateRequestType: Sendable {
 }
 
 extension IssuesUpdateRequestType: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -153,21 +150,21 @@ public struct IssuesUpdateRequestLabelsItemObject: Codable, Sendable {
     }
 }
 
-extension IssuesUpdateRequestLabelsItemObject {
-    public init(from decoder: Decoder) throws {
+public extension IssuesUpdateRequestLabelsItemObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.color = try container.sdkDecodeIfPresent(.color)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        color = try container.sdkDecodeIfPresent(.color)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
     }
 }
 
-extension IssuesUpdateRequestLabelsItemObject {
-    public func encode(to encoder: Encoder) throws {
+public extension IssuesUpdateRequestLabelsItemObject {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(name, forKey: .name)
@@ -209,13 +206,13 @@ public struct IssuesUpdateRequestAssigneesItemObject: Codable, Sendable {
     }
 }
 
-extension IssuesUpdateRequestAssigneesItemObject {
-    public init(from decoder: Decoder) throws {
+public extension IssuesUpdateRequestAssigneesItemObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
+        login = try container.sdkDecodeIfPresent(.login)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
     }
 }
 
@@ -260,18 +257,18 @@ public struct IssuesUpdateRequestTypeObject: Codable, Sendable {
     }
 }
 
-extension IssuesUpdateRequestTypeObject {
-    public init(from decoder: Decoder) throws {
+public extension IssuesUpdateRequestTypeObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-        self.suggest = try container.sdkDecodeIfPresent(.suggest)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
+        value = try container.sdkDecodeIfPresent(.value)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        suggest = try container.sdkDecodeIfPresent(.suggest)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
     }
 }
 
-extension IssuesUpdateRequestTypeObject {
-    public func encode(to encoder: Encoder) throws {
+public extension IssuesUpdateRequestTypeObject {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(value, forKey: .value)
         try container.encodeIfPresent(rationale, forKey: .rationale)

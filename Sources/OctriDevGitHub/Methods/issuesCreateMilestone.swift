@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Creates a milestone in a repository. Provide a `title` and optionally set its `state`, `description`, and
     /// `due_on` date. A 201 response returns the created milestone with its generated identifier and milestone details.
     ///
@@ -24,7 +24,7 @@ extension IssuesMethods {
     ///   - dueOn: The milestone due date. This is a timestamp in [ISO
     ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
-    public static func issuesCreateMilestone(
+    static func issuesCreateMilestone(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension IssuesMethods {
         dueOn: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Milestone {
-        if let dueOn = dueOn {
+        if let dueOn {
             try sdkValidateDateTime("due_on", dueOn)
         }
 
@@ -77,9 +77,9 @@ struct IssuesCreateMilestoneRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.dueOn, forKey: SdkCodingKey("due_on"))
+        try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(dueOn, forKey: SdkCodingKey("due_on"))
     }
 }

@@ -13,31 +13,31 @@ public struct RepositoryRuleMaxFileSizeParameters: Codable, Sendable {
 
     public init(maxFileSize: Int) throws {
         self.maxFileSize = maxFileSize
-            try validateRange(
-                "max_file_size",
-                Double(self.maxFileSize),
-                min: 1,
-                max: 100,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "max_file_size",
+            Double(self.maxFileSize),
+            min: 1,
+            max: 100,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension RepositoryRuleMaxFileSizeParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleMaxFileSizeParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxFileSize = try container.sdkDecodeRequired(.maxFileSize)
-            try validateRange(
-                "max_file_size",
-                Double(self.maxFileSize),
-                min: 1,
-                max: 100,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        maxFileSize = try container.sdkDecodeRequired(.maxFileSize)
+        try validateRange(
+            "max_file_size",
+            Double(maxFileSize),
+            min: 1,
+            max: 100,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -55,16 +55,16 @@ public struct RepositoryRuleCodeQuality: Codable, Sendable {
     public init(type: RepositoryRuleCodeQualityType, parameters: RepositoryRuleCodeQualityParameters? = nil) throws {
         self.type = type
         self.parameters = parameters
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeQualityType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeQualityType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleCodeQuality {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCodeQuality {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeQualityType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, RepositoryRuleCodeQualityType.allCases.map(\.rawValue))
     }
 }
 
@@ -78,23 +78,23 @@ public struct RepositoryRuleLicenseComplianceScanning: Codable, Sendable {
 
     public init(type: RepositoryRuleLicenseComplianceScanningType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RepositoryRuleLicenseComplianceScanningType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RepositoryRuleLicenseComplianceScanningType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RepositoryRuleLicenseComplianceScanning {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleLicenseComplianceScanning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RepositoryRuleLicenseComplianceScanningType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RepositoryRuleLicenseComplianceScanningType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -122,12 +122,12 @@ public struct RepositoryRuleParamsRequiredReviewerConfiguration: Codable, Sendab
     }
 }
 
-extension RepositoryRuleParamsRequiredReviewerConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleParamsRequiredReviewerConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filePatterns = try container.sdkDecodeRequired(.filePatterns)
-        self.minimumApprovals = try container.sdkDecodeRequired(.minimumApprovals)
-        self.reviewer = try container.sdkDecodeRequired(.reviewer)
+        filePatterns = try container.sdkDecodeRequired(.filePatterns)
+        minimumApprovals = try container.sdkDecodeRequired(.minimumApprovals)
+        reviewer = try container.sdkDecodeRequired(.reviewer)
     }
 }
 
@@ -144,10 +144,10 @@ public struct RepositoryRuleCodeQualityParameters: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleCodeQualityParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCodeQualityParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.severity = try container.sdkDecodeRequired(.severity)
+        severity = try container.sdkDecodeRequired(.severity)
     }
 }
 
@@ -168,11 +168,11 @@ public struct RepositoryRuleCopilotCodeReviewParameters: Codable, Sendable {
     }
 }
 
-extension RepositoryRuleCopilotCodeReviewParameters {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleCopilotCodeReviewParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewDraftPullRequests = try container.sdkDecodeIfPresent(.reviewDraftPullRequests)
-        self.reviewOnPush = try container.sdkDecodeIfPresent(.reviewOnPush)
+        reviewDraftPullRequests = try container.sdkDecodeIfPresent(.reviewDraftPullRequests)
+        reviewOnPush = try container.sdkDecodeIfPresent(.reviewOnPush)
     }
 }
 
@@ -186,15 +186,15 @@ public struct RepositoryRuleRequiredLinearHistory: Codable, Sendable {
 
     public init(type: RepositoryRuleRequiredLinearHistoryType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredLinearHistoryType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredLinearHistoryType.allCases.map(\.rawValue))
     }
 }
 
-extension RepositoryRuleRequiredLinearHistory {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryRuleRequiredLinearHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RepositoryRuleRequiredLinearHistoryType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RepositoryRuleRequiredLinearHistoryType.allCases.map(\.rawValue))
     }
 }
 

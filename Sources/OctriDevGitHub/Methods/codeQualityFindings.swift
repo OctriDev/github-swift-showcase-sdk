@@ -9,7 +9,7 @@ import Foundation
 
 public enum CodeQualityMethods {}
 
-extension CodeQualityMethods {
+public extension CodeQualityMethods {
     /// Lists code quality findings for a repository. OAuth app tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
     /// endpoint with only public repositories.
@@ -30,7 +30,7 @@ extension CodeQualityMethods {
     ///     pagination in the REST API."
     ///   - state: If specified, only code quality findings with this state will be
     ///     returned.
-    public static func codeQualityListFindingsForRepo(
+    static func codeQualityListFindingsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -48,7 +48,7 @@ extension CodeQualityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-quality/findings"
+                "/code-quality/findings",
             ].joined(),
             config: config,
             query: [
@@ -61,7 +61,8 @@ extension CodeQualityMethods {
             decoder: .json,
             operationId: "codeQualityListFindingsForRepo",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

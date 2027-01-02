@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsDismissReview")
         let actual = try await client.pulls.dismissReview(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    reviewId: 1,
-                    message: "You are dismissed",
-                    event: example.argument("event")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            pullNumber: 1,
+            reviewId: 1,
+            message: "You are dismissed",
+            event: example.argument("event")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("pullsDismissReview", "404")
         await example.expectError(404) {
-        try await client.pulls.dismissReview(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    reviewId: 1,
-                    message: "You are dismissed",
-                    event: example.argument("event")
-                )
+            try await client.pulls.dismissReview(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                reviewId: 1,
+                message: "You are dismissed",
+                event: example.argument("event")
+            )
         }
     }
 }

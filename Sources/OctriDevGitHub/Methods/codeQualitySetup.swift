@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeQualityMethods {
+public extension CodeQualityMethods {
     /// Gets a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
     /// with only public repositories.
@@ -17,7 +17,7 @@ extension CodeQualityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func codeQualityGetSetup(
+    static func codeQualityGetSetup(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension CodeQualityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-quality/setup"
+                "/code-quality/setup",
             ].joined(),
             config: config,
             decoder: .json,

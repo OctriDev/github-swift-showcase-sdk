@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListRepoWorkflows(
+    static func actionsListRepoWorkflows(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,13 +36,14 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/workflows"
+                "/actions/workflows",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListRepoWorkflows", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListRepoWorkflows", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -59,7 +60,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListRepoWorkflowsPaginated(
+    static func actionsListRepoWorkflowsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -79,13 +80,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListRepoWorkflowsPage: Sendable {
+    struct ActionsListRepoWorkflowsPage: Sendable {
         public let data: ActionsListRepoWorkflowsResponse
         public let items: [Workflow]
         public let hasMore: Bool
     }
 
-    public static func actionsListRepoWorkflowsPages(
+    static func actionsListRepoWorkflowsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -93,7 +94,7 @@ extension ActionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListRepoWorkflowsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListRepoWorkflows(
@@ -105,12 +106,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.workflows
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListRepoWorkflowsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

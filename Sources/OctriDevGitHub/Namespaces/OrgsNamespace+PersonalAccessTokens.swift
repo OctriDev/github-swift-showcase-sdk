@@ -7,34 +7,34 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// Lists approved fine-grained personal access tokens owned by organization members that can access organization
     /// resources. Only GitHub Apps can use this endpoint.
-    public func listPatGrants(
+    func listPatGrants(
         options: OrgsMethods.OrgsListPatGrantsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationProgrammaticAccessGrant] {
-        return try await OrgsMethods.orgsListPatGrants(config: config, options: options, requestOptions: requestOptions)
+        try await OrgsMethods.orgsListPatGrants(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists approved fine-grained personal access tokens owned by organization members that can access organization
     /// resources. Only GitHub Apps can use this endpoint.
-    public func listPatGrantsPaginated(
+    func listPatGrantsPaginated(
         options: OrgsMethods.OrgsListPatGrantsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationProgrammaticAccessGrant, Swift.Error> {
-        return OrgsMethods.orgsListPatGrantsPaginated(config: config, options: options, requestOptions: requestOptions)
+        OrgsMethods.orgsListPatGrantsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Updates the access organization members have to organization resources via fine-grained personal access tokens.
     /// Limited to revoking a token's existing access. Only GitHub Apps can use this endpoint.
-    public func updatePatAccesses(
+    func updatePatAccesses(
         org: String,
         action: OrgsUpdatePatAccessesRequestBodyAction,
         patIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await OrgsMethods.orgsUpdatePatAccesses(
+        try await OrgsMethods.orgsUpdatePatAccesses(
             config: config,
             org: org,
             action: action,
@@ -47,13 +47,13 @@ extension OrgsNamespace {
     /// token. Limited to revoking the token's existing access. Limited to revoking a token's existing access. Only
     /// GitHub Apps can use this endpoint.
     @discardableResult
-    public func updatePatAccess(
+    func updatePatAccess(
         org: String,
         patId: Int,
         action: OrgsUpdatePatAccessRequestBodyAction,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsUpdatePatAccess(
+        try await OrgsMethods.orgsUpdatePatAccess(
             config: config,
             org: org,
             patId: patId,
@@ -64,14 +64,14 @@ extension OrgsNamespace {
 
     /// Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this
     /// endpoint.
-    public func listPatGrantRepositories(
+    func listPatGrantRepositories(
         org: String,
         patId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
-        return try await OrgsMethods.orgsListPatGrantRepositories(
+        try await OrgsMethods.orgsListPatGrantRepositories(
             config: config,
             org: org,
             patId: patId,
@@ -83,14 +83,14 @@ extension OrgsNamespace {
 
     /// Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this
     /// endpoint.
-    public func listPatGrantRepositoriesPaginated(
+    func listPatGrantRepositoriesPaginated(
         org: String,
         patId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return OrgsMethods.orgsListPatGrantRepositoriesPaginated(
+        OrgsMethods.orgsListPatGrantRepositoriesPaginated(
             config: config,
             org: org,
             patId: patId,

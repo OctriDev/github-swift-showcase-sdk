@@ -20,10 +20,10 @@ public struct SecretScanningBulkCreateRepoCustomPatternsResponse: Codable, Senda
     }
 }
 
-extension SecretScanningBulkCreateRepoCustomPatternsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningBulkCreateRepoCustomPatternsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdPatterns = try container.sdkDecodeIfPresent(.createdPatterns)
+        createdPatterns = try container.sdkDecodeIfPresent(.createdPatterns)
     }
 }
 
@@ -64,17 +64,17 @@ public struct SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSetti
     }
 }
 
-extension SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
-        self.customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
-        self.pushProtectionSetting = try container.sdkDecodeIfPresent(.pushProtectionSetting)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
+        pushProtectionSetting = try container.sdkDecodeIfPresent(.pushProtectionSetting)
     }
 }
 
-extension SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(tokenType, forKey: .tokenType)
         try container.encodeIfPresent(customPatternVersion, forKey: .customPatternVersion)
@@ -106,10 +106,10 @@ public struct SecretScanningBulkCreateOrgCustomPatternsResponse: Codable, Sendab
     }
 }
 
-extension SecretScanningBulkCreateOrgCustomPatternsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningBulkCreateOrgCustomPatternsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdPatterns = try container.sdkDecodeIfPresent(.createdPatterns)
+        createdPatterns = try container.sdkDecodeIfPresent(.createdPatterns)
     }
 }
 
@@ -135,11 +135,11 @@ public struct SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSet
     }
 }
 
-extension SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
-        self.pushProtectionSetting = try container.sdkDecodeIfPresent(.pushProtectionSetting)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        pushProtectionSetting = try container.sdkDecodeIfPresent(.pushProtectionSetting)
     }
 }
 
@@ -167,9 +167,9 @@ public struct SecretScanningUpdateOrgPatternConfigsResponse: Codable, Sendable {
     }
 }
 
-extension SecretScanningUpdateOrgPatternConfigsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningUpdateOrgPatternConfigsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.patternConfigVersion = try container.sdkDecodeIfPresent(.patternConfigVersion)
+        patternConfigVersion = try container.sdkDecodeIfPresent(.patternConfigVersion)
     }
 }

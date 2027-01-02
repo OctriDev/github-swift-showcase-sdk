@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsAddCustomLabelsToSelfHostedRunnerForOrg")
         let actual = try await client.actions.addCustomLabelsToSelfHostedRunnerForOrg(
-                    org: "org",
-                    runnerId: 1,
-                    labels: ["gpu", "accelerated"]
-                )
+            org: "org",
+            runnerId: 1,
+            labels: ["gpu", "accelerated"]
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsAddCustomLabelsToSelfHostedRunnerForOrg", "404")
         await example.expectError(404) {
-        try await client.actions.addCustomLabelsToSelfHostedRunnerForOrg(
-                    org: "org",
-                    runnerId: 1,
-                    labels: ["gpu", "accelerated"]
-                )
+            try await client.actions.addCustomLabelsToSelfHostedRunnerForOrg(
+                org: "org",
+                runnerId: 1,
+                labels: ["gpu", "accelerated"]
+            )
         }
     }
 }

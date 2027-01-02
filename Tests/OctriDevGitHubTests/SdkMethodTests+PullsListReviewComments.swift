@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsListReviewComments")
         let actual = try await client.pulls.listReviewComments(
-                    options: PullsMethods.PullsListReviewCommentsOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        since: example.argument("since"),
-                        perPage: 30,
-                        page: 1
-                    )
-                )
+            options: PullsMethods.PullsListReviewCommentsOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                since: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
+        )
         try example.expect(actual)
     }
 }

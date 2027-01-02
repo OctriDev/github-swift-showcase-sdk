@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Returns repository and organization accounts associated with the specified plan, including free plans. For
     /// per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
     /// purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
@@ -23,7 +23,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListAccountsForPlanStubbed(
+    static func appsListAccountsForPlanStubbed(
         config: ClientConfig,
         planId: Int,
         sort: AppsListAccountsForPlanSort? = nil,
@@ -45,7 +45,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListAccountsForPlanStubbed",
             options: requestOptions,
-            errors: ["401": BasicError.self])
+            errors: ["401": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -64,7 +65,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListAccountsForPlanStubbedPaginated(
+    static func appsListAccountsForPlanStubbedPaginated(
         config: ClientConfig,
         planId: Int,
         sort: AppsListAccountsForPlanSort? = nil,
@@ -86,13 +87,13 @@ extension AppsMethods {
         ) { $0.items }
     }
 
-    public struct AppsListAccountsForPlanStubbedPage: Sendable {
+    struct AppsListAccountsForPlanStubbedPage: Sendable {
         public let data: [MarketplacePurchase]
         public let items: [MarketplacePurchase]
         public let hasMore: Bool
     }
 
-    public static func appsListAccountsForPlanStubbedPages(
+    static func appsListAccountsForPlanStubbedPages(
         config: ClientConfig,
         planId: Int,
         sort: AppsListAccountsForPlanSort? = nil,
@@ -101,7 +102,7 @@ extension AppsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AppsListAccountsForPlanStubbedPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await appsListAccountsForPlanStubbed(
@@ -113,7 +114,9 @@ extension AppsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     AppsListAccountsForPlanStubbedPage(data: pageItems, items: pageItems, hasMore: true)
                 )

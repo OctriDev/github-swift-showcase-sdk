@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a specific artifact for a workflow run. Anyone with read access to the repository can use this endpoint. If
     /// the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - artifactId: The unique identifier of the artifact.
-    public static func actionsGetArtifact(
+    static func actionsGetArtifact(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/artifacts/",
-                sdkPathParameter("artifact_id", artifactId)
+                sdkPathParameter("artifact_id", artifactId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - artifactId: The unique identifier of the artifact.
-    public static func actionsDeleteArtifact(
+    static func actionsDeleteArtifact(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -67,7 +67,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/artifacts/",
-                sdkPathParameter("artifact_id", artifactId)
+                sdkPathParameter("artifact_id", artifactId),
             ].joined(),
             config: config,
             decoder: .empty,

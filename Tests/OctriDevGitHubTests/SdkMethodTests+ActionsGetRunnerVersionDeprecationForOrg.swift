@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetRunnerVersionDeprecationForOrg")
         let actual = try await client.actions.getRunnerVersionDeprecationForOrg(
-                    org: "org",
-                    version: "2.300.0"
-                )
+            org: "org",
+            version: "2.300.0"
+        )
         try example.expect(actual)
     }
 }

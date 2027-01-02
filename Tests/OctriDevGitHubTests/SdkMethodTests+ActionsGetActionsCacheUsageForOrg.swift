@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetActionsCacheUsageForOrg")
         let actual = try await client.actions.getActionsCacheUsageForOrg(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 }

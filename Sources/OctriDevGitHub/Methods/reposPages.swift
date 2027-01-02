@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets information about a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint.
     ///
@@ -16,7 +16,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetPages(
+    static func reposGetPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,7 +46,7 @@ extension ReposMethods {
     ///   - buildType: The process in which the Page will be built. Possible values
     ///     are `"legacy"` and `"workflow"`.
     ///   - source: The source branch and directory used to publish your Pages site.
-    public static func reposCreatePagesSite(
+    static func reposCreatePagesSite(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -86,7 +86,7 @@ struct ReposCreatePagesSiteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.buildType, forKey: SdkCodingKey("build_type"))
-        try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encodeIfPresent(buildType, forKey: SdkCodingKey("build_type"))
+        try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
     }
 }

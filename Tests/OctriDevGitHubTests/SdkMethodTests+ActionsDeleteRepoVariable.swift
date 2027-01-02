@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testActionsDeleteRepoVariable() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteRepoVariable(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name"
+        )
     }
 }

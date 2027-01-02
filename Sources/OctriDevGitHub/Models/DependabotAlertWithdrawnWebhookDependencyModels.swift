@@ -36,13 +36,13 @@ public struct DependabotAlertWithdrawnWebhookDependency: Codable, Sendable {
     }
 }
 
-extension DependabotAlertWithdrawnWebhookDependency {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertWithdrawnWebhookDependency {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.package = try container.sdkDecodeRequired(.package)
-        self.manifestPath = try container.sdkDecodeIfPresent(.manifestPath)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.relationship = try container.sdkDecodeIfPresent(.relationship)
+        package = try container.sdkDecodeRequired(.package)
+        manifestPath = try container.sdkDecodeIfPresent(.manifestPath)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        relationship = try container.sdkDecodeIfPresent(.relationship)
     }
 }
 
@@ -79,13 +79,13 @@ public struct DependabotAlertWithRepositoryDependency: Codable, Sendable {
     }
 }
 
-extension DependabotAlertWithRepositoryDependency {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertWithRepositoryDependency {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.package = try container.sdkDecodeIfPresent(.package)
-        self.manifestPath = try container.sdkDecodeIfPresent(.manifestPath)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.relationship = try container.sdkDecodeIfPresent(.relationship)
+        package = try container.sdkDecodeIfPresent(.package)
+        manifestPath = try container.sdkDecodeIfPresent(.manifestPath)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        relationship = try container.sdkDecodeIfPresent(.relationship)
     }
 }
 
@@ -131,18 +131,18 @@ public struct DependabotAlertDismissalRequestSimple: Codable, Sendable {
     }
 }
 
-extension DependabotAlertDismissalRequestSimple {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertDismissalRequestSimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.requester = try container.sdkDecodeIfPresent(.requester)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        requester = try container.sdkDecodeIfPresent(.requester)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -252,47 +252,47 @@ public struct DependabotAlertWithRepository: Codable, Sendable, SdkResource {
     }
 }
 
-extension DependabotAlertWithRepository {
-    public init(from decoder: Decoder) throws {
+public extension DependabotAlertWithRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.dependency = try container.sdkDecodeRequired(.dependency)
-        self.securityAdvisory = try container.sdkDecodeRequired(.securityAdvisory)
-        self.securityVulnerability = try container.sdkDecodeRequired(.securityVulnerability)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.dismissedAt = try container.sdkDecodeIfPresent(.dismissedAt)
-        self.dismissedBy = try container.sdkDecodeIfPresent(.dismissedBy)
-        self.dismissedReason = try container.sdkDecodeIfPresent(.dismissedReason)
-        self.dismissedComment = try container.sdkDecodeIfPresent(.dismissedComment)
-        self.fixedAt = try container.sdkDecodeIfPresent(.fixedAt)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.autoDismissedAt = try container.sdkDecodeIfPresent(.autoDismissedAt)
-        self.dismissalRequest = try container.sdkDecodeIfPresent(.dismissalRequest)
-        self.assignees = try container.sdkDecodeIfPresent(.assignees)
+        number = try container.sdkDecodeRequired(.number)
+        state = try container.sdkDecodeRequired(.state)
+        dependency = try container.sdkDecodeRequired(.dependency)
+        securityAdvisory = try container.sdkDecodeRequired(.securityAdvisory)
+        securityVulnerability = try container.sdkDecodeRequired(.securityVulnerability)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        dismissedAt = try container.sdkDecodeIfPresent(.dismissedAt)
+        dismissedBy = try container.sdkDecodeIfPresent(.dismissedBy)
+        dismissedReason = try container.sdkDecodeIfPresent(.dismissedReason)
+        dismissedComment = try container.sdkDecodeIfPresent(.dismissedComment)
+        fixedAt = try container.sdkDecodeIfPresent(.fixedAt)
+        repository = try container.sdkDecodeRequired(.repository)
+        autoDismissedAt = try container.sdkDecodeIfPresent(.autoDismissedAt)
+        dismissalRequest = try container.sdkDecodeIfPresent(.dismissalRequest)
+        assignees = try container.sdkDecodeIfPresent(.assignees)
         try sdkValidateConstraints()
     }
 }
 
 extension DependabotAlertWithRepository {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", sdkWireString(self.url))
-            try sdkValidateUri("html_url", sdkWireString(self.htmlUrl))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.dismissedAt {
+        try sdkValidateUri("url", sdkWireString(url))
+        try sdkValidateUri("html_url", sdkWireString(htmlUrl))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = dismissedAt {
             try sdkValidateDateTime("dismissed_at", sdkWireString(value))
         }
-        if let value = self.dismissedComment {
+        if let value = dismissedComment {
             try validateLength("dismissed_comment", value, min: nil, max: 280)
         }
-        if let value = self.fixedAt {
+        if let value = fixedAt {
             try sdkValidateDateTime("fixed_at", sdkWireString(value))
         }
-        if let value = self.autoDismissedAt {
+        if let value = autoDismissedAt {
             try sdkValidateDateTime("auto_dismissed_at", sdkWireString(value))
         }
     }
@@ -317,19 +317,19 @@ public struct DependabotSecret: Codable, Sendable, SdkResource {
         self.name = name
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension DependabotSecret {
-    public init(from decoder: Decoder) throws {
+public extension DependabotSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// A transfer request will need to be accepted by the new owner when transferring a personal repository to another
     /// user. The response will contain the original `owner`, and the transfer will continue asynchronously. For more
     /// details on the requirements to transfer personal and organization-owned repositories, see [about repository
@@ -23,7 +23,7 @@ extension ReposMethods {
     ///   - newName: The new name to be given to the repository.
     ///   - teamIds: ID of the team or teams to add to the repository. Teams can only
     ///     be added to organization-owned repositories.
-    public static func reposTransfer(
+    static func reposTransfer(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -54,8 +54,8 @@ struct ReposTransferRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.newOwner, forKey: SdkCodingKey("new_owner"))
-        try keyedContainer.encodeIfPresent(self.newName, forKey: SdkCodingKey("new_name"))
-        try keyedContainer.encodeIfPresent(self.teamIds, forKey: SdkCodingKey("team_ids"))
+        try keyedContainer.encode(newOwner, forKey: SdkCodingKey("new_owner"))
+        try keyedContainer.encodeIfPresent(newName, forKey: SdkCodingKey("new_name"))
+        try keyedContainer.encodeIfPresent(teamIds, forKey: SdkCodingKey("team_ids"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Allows you to update a gist's description and to update, delete, or rename gist files. Files from the previous
     /// version of the gist that aren't explicitly changed during an edit are unchanged. At least one of `description`
     /// or `files` is required. This endpoint supports the following custom media types. For more information, see
@@ -22,7 +22,7 @@ extension GistsMethods {
     ///     For example: `hello.py`. To delete a file, set the whole file to null. For
     ///     example: `hello.py : null`. The file will also be deleted if the specified
     ///     object does not contain at least one of `content` or `filename`.
-    public static func gistsUpdate(
+    static func gistsUpdate(
         config: ClientConfig,
         gistId: String,
         description: String? = nil,
@@ -49,7 +49,7 @@ extension GistsMethods {
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsDelete(
+    static func gistsDelete(
         config: ClientConfig,
         gistId: String,
         requestOptions: RequestOptions? = nil
@@ -73,7 +73,7 @@ struct GistsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
     }
 }

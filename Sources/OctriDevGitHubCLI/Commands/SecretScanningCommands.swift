@@ -28,7 +28,7 @@ enum SecretScanningCommands: CommandGroup {
                 "--hide-secret",
                 "--is-bypassed",
                 "--included-metadata",
-                "--owner-email-hash"
+                "--owner-email-hash",
             ],
             run: runSecretScanningListAlertsForOrg
         ),
@@ -82,7 +82,7 @@ enum SecretScanningCommands: CommandGroup {
                 "--hide-secret",
                 "--is-bypassed",
                 "--included-metadata",
-                "--owner-email-hash"
+                "--owner-email-hash",
             ],
             run: runSecretScanningListAlertsForRepo
         ),

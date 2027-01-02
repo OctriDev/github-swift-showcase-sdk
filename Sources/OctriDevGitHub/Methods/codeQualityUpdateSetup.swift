@@ -49,7 +49,7 @@ extension CodeQualityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-quality/setup"
+                "/code-quality/setup",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,7 +61,7 @@ extension CodeQualityMethods {
                 "404": BasicError.self,
                 "409": BasicError.self,
                 "422": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.data
@@ -80,11 +80,11 @@ extension CodeQualityMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-            try keyedContainer.encodeIfPresent(self.runnerType, forKey: SdkCodingKey("runner_type"))
-            try keyedContainer.encodeIfPresent(self.runnerLabel, forKey: SdkCodingKey("runner_label"))
-            try keyedContainer.encodeIfPresent(self.languages, forKey: SdkCodingKey("languages"))
-            try keyedContainer.encodeIfPresent(self.aiFindingsOption, forKey: SdkCodingKey("ai_findings_option"))
+            try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(runnerType, forKey: SdkCodingKey("runner_type"))
+            try keyedContainer.encodeIfPresent(runnerLabel, forKey: SdkCodingKey("runner_label"))
+            try keyedContainer.encodeIfPresent(languages, forKey: SdkCodingKey("languages"))
+            try keyedContainer.encodeIfPresent(aiFindingsOption, forKey: SdkCodingKey("ai_findings_option"))
         }
     }
 }

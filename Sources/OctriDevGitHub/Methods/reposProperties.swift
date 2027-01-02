@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets all custom property values that are set for a repository. Users with read access to the repository can use
     /// this endpoint.
     ///
@@ -16,7 +16,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposCustomPropertiesForReposGetRepositoryValues(
+    static func reposCustomPropertiesForReposGetRepositoryValues(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -29,7 +29,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/properties/values"
+                "/properties/values",
             ].joined(),
             config: config,
             decoder: .json,
@@ -51,7 +51,7 @@ extension ReposMethods {
     ///     not case sensitive.
     ///   - properties: A list of custom property names and associated values to apply
     ///     to the repositories.
-    public static func reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
+    static func reposCustomPropertiesForReposCreateOrUpdateRepositoryValues(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -67,7 +67,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/properties/values"
+                "/properties/values",
             ].joined(),
             config: config,
             body: requestBody,
@@ -85,6 +85,6 @@ struct ReposCustomPropertiesForReposCreateOrUpdateRepositoryValuesRequestBody: E
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.properties, forKey: SdkCodingKey("properties"))
+        try keyedContainer.encode(properties, forKey: SdkCodingKey("properties"))
     }
 }

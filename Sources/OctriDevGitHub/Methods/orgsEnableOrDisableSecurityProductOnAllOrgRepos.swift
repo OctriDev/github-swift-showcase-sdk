@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension OrgsMethods {
     /// > [!WARNING] > **Closing down notice:** The ability to enable or disable a security feature for all eligible
     /// repositories in an organization is closing down. Please use [code security
     /// configurations](https://docs.github.com/rest/code-security/configurations) instead. For more information, see
@@ -32,8 +33,7 @@ extension OrgsMethods {
     ///     your request, the preferred query suite of the organization will be applied.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func orgsEnableOrDisableSecurityProductOnAllOrgRepos(
+    static func orgsEnableOrDisableSecurityProductOnAllOrgRepos(
         config: ClientConfig,
         org: String,
         securityProduct: OrgsEnableOrDisableSecurityProductOnAllOrgReposSecurityProduct,
@@ -51,7 +51,7 @@ extension OrgsMethods {
                 "/",
                 sdkPathParameter("security_product", securityProduct),
                 "/",
-                sdkPathParameter("enablement", enablement)
+                sdkPathParameter("enablement", enablement),
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,6 +81,6 @@ struct OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.querySuite, forKey: SdkCodingKey("query_suite"))
+        try keyedContainer.encodeIfPresent(querySuite, forKey: SdkCodingKey("query_suite"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// Retrieves the download URL for an organization's migration archive. Identify the migration with `org` and
     /// `migration_id`; the response redirects to the archive URL.
     ///
@@ -16,7 +16,7 @@ extension MigrationsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - migrationId: The unique identifier of the migration.
-    public static func migrationsDownloadArchiveForOrg(
+    static func migrationsDownloadArchiveForOrg(
         config: ClientConfig,
         org: String,
         migrationId: Int,
@@ -29,7 +29,7 @@ extension MigrationsMethods {
                 sdkPathParameter("org", org),
                 "/migrations/",
                 sdkPathParameter("migration_id", migrationId),
-                "/archive"
+                "/archive",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -45,7 +45,7 @@ extension MigrationsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - migrationId: The unique identifier of the migration.
-    public static func migrationsDeleteArchiveForOrg(
+    static func migrationsDeleteArchiveForOrg(
         config: ClientConfig,
         org: String,
         migrationId: Int,
@@ -58,7 +58,7 @@ extension MigrationsMethods {
                 sdkPathParameter("org", org),
                 "/migrations/",
                 sdkPathParameter("migration_id", migrationId),
-                "/archive"
+                "/archive",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -78,7 +78,7 @@ extension MigrationsMethods {
     ///
     /// - Parameters:
     ///   - migrationId: The unique identifier of the migration.
-    public static func migrationsGetArchiveForAuthenticatedUser(
+    static func migrationsGetArchiveForAuthenticatedUser(
         config: ClientConfig,
         migrationId: Int,
         requestOptions: RequestOptions? = nil

@@ -34,13 +34,13 @@ public struct ProjectsV2SingleSelectOptions: Codable, Sendable {
     }
 }
 
-extension ProjectsV2SingleSelectOptions {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2SingleSelectOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.color = try container.sdkDecodeRequired(.color)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        color = try container.sdkDecodeRequired(.color)
     }
 }
 
@@ -65,12 +65,12 @@ public struct ProjectsV2FieldConfiguration: Codable, Sendable {
     }
 }
 
-extension ProjectsV2FieldConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2FieldConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startDay = try container.sdkDecodeIfPresent(.startDay)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.iterations = try container.sdkDecodeIfPresent(.iterations)
+        startDay = try container.sdkDecodeIfPresent(.startDay)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        iterations = try container.sdkDecodeIfPresent(.iterations)
     }
 }
 
@@ -115,15 +115,15 @@ public struct ProjectsV2IterationSetting: Codable, Sendable {
     }
 }
 
-extension ProjectsV2IterationSetting {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2IterationSetting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.titleHtml = try container.sdkDecodeIfPresent(.titleHtml)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.startDate = try container.sdkDecodeIfPresent(.startDate)
-        self.completed = try container.sdkDecodeIfPresent(.completed)
+        id = try container.sdkDecodeRequired(.id)
+        title = try container.sdkDecodeRequired(.title)
+        titleHtml = try container.sdkDecodeIfPresent(.titleHtml)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        startDate = try container.sdkDecodeIfPresent(.startDate)
+        completed = try container.sdkDecodeIfPresent(.completed)
     }
 }
 
@@ -189,26 +189,26 @@ public struct ProjectsV2Field: Codable, Sendable, SdkResource {
         self.nodeId = nodeId
         self.options = options
         self.configuration = configuration
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension ProjectsV2Field {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsV2Field {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.projectUrl = try container.sdkDecodeRequired(.projectUrl)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.issueFieldId = try container.sdkDecodeIfPresent(.issueFieldId)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        projectUrl = try container.sdkDecodeRequired(.projectUrl)
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        issueFieldId = try container.sdkDecodeIfPresent(.issueFieldId)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        options = try container.sdkDecodeIfPresent(.options)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

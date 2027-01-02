@@ -9,7 +9,7 @@ import Foundation
 
 public enum PackagesMethods {}
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists packages in an organization readable by the user. OAuth app tokens and personal access tokens (classic)
     /// need the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
     /// Packages."
@@ -32,7 +32,7 @@ extension PackagesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func packagesListPackagesForOrganization(
+    static func packagesListPackagesForOrganization(
         config: ClientConfig,
         org: String,
         packageType: PackagesListPackagesForOrganizationPackageType,
@@ -54,7 +54,8 @@ extension PackagesMethods {
             decoder: .json,
             operationId: "packagesListPackagesForOrganization",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -80,7 +81,7 @@ extension PackagesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func packagesListPackagesForOrganizationPaginated(
+    static func packagesListPackagesForOrganizationPaginated(
         config: ClientConfig,
         org: String,
         packageType: PackagesListPackagesForOrganizationPackageType,
@@ -102,13 +103,13 @@ extension PackagesMethods {
         ) { $0.items }
     }
 
-    public struct PackagesListPackagesForOrganizationPage: Sendable {
+    struct PackagesListPackagesForOrganizationPage: Sendable {
         public let data: [Package]
         public let items: [Package]
         public let hasMore: Bool
     }
 
-    public static func packagesListPackagesForOrganizationPages(
+    static func packagesListPackagesForOrganizationPages(
         config: ClientConfig,
         org: String,
         packageType: PackagesListPackagesForOrganizationPackageType,
@@ -117,7 +118,7 @@ extension PackagesMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PackagesListPackagesForOrganizationPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await packagesListPackagesForOrganization(
@@ -129,7 +130,9 @@ extension PackagesMethods {
                     perPage: perPage,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     PackagesListPackagesForOrganizationPage(data: pageItems, items: pageItems, hasMore: true)
                 )

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for an organization.
     /// Checks include check suites, check runs, and check annotations. These settings also apply to checks and commit
     /// statuses created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app
@@ -16,7 +16,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetArtifactAndLogRetentionSettingsOrganization(
+    static func actionsGetArtifactAndLogRetentionSettingsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -43,7 +43,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - days: The number of days to retain checks, workflow runs, commit statuses,
     ///     artifacts, and logs
-    public static func actionsSetArtifactAndLogRetentionSettingsOrganization(
+    static func actionsSetArtifactAndLogRetentionSettingsOrganization(
         config: ClientConfig,
         org: String,
         days: Int,
@@ -63,7 +63,7 @@ extension ActionsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -74,7 +74,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetForkPrContributorApprovalPermissionsOrganization(
+    static func actionsGetForkPrContributorApprovalPermissionsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -97,6 +97,6 @@ struct ActionsSetArtifactAndLogRetentionSettingsOrganizationRequestBody: Encodab
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.days, forKey: SdkCodingKey("days"))
+        try keyedContainer.encode(days, forKey: SdkCodingKey("days"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists organization repositories with all of their custom property values. Organization members can read these
     /// properties.
     ///
@@ -24,7 +24,7 @@ extension OrgsMethods {
     ///     format of the query, see Constructing a search query. See "[Searching for
     ///     repositories](https://docs.github.com/articles/searching-for-repositories/)"
     ///     for a detailed list of qualifiers.
-    public static func orgsCustomPropertiesForReposGetOrganizationValues(
+    static func orgsCustomPropertiesForReposGetOrganizationValues(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -44,7 +44,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsCustomPropertiesForReposGetOrganizationValues",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -64,7 +65,7 @@ extension OrgsMethods {
     ///     format of the query, see Constructing a search query. See "[Searching for
     ///     repositories](https://docs.github.com/articles/searching-for-repositories/)"
     ///     for a detailed list of qualifiers.
-    public static func orgsCustomPropertiesForReposGetOrganizationValuesPaginated(
+    static func orgsCustomPropertiesForReposGetOrganizationValuesPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -84,13 +85,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsCustomPropertiesForReposGetOrganizationValuesPage: Sendable {
+    struct OrgsCustomPropertiesForReposGetOrganizationValuesPage: Sendable {
         public let data: [OrgRepoCustomPropertyValues]
         public let items: [OrgRepoCustomPropertyValues]
         public let hasMore: Bool
     }
 
-    public static func orgsCustomPropertiesForReposGetOrganizationValuesPages(
+    static func orgsCustomPropertiesForReposGetOrganizationValuesPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -98,7 +99,7 @@ extension OrgsMethods {
         repositoryQuery: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsCustomPropertiesForReposGetOrganizationValuesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsCustomPropertiesForReposGetOrganizationValues(
@@ -109,7 +110,9 @@ extension OrgsMethods {
                     repositoryQuery: repositoryQuery,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     OrgsCustomPropertiesForReposGetOrganizationValuesPage(
                         data: pageItems,

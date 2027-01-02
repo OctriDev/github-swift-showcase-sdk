@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningNamespace {
+public extension CodeScanningNamespace {
     /// Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
     /// endpoint with only public repositories.
-    public func getDefaultSetup(
+    func getDefaultSetup(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningDefaultSetup {
-        return try await CodeScanningMethods.codeScanningGetDefaultSetup(
+        try await CodeScanningMethods.codeScanningGetDefaultSetup(
             config: config,
             owner: owner,
             repo: repo,
@@ -27,11 +27,11 @@ extension CodeScanningNamespace {
     /// Updates a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
     /// this endpoint with only public repositories.
-    public func updateDefaultSetup(
+    func updateDefaultSetup(
         options: CodeScanningMethods.CodeScanningUpdateDefaultSetupOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await CodeScanningMethods.codeScanningUpdateDefaultSetup(
+        try await CodeScanningMethods.codeScanningUpdateDefaultSetup(
             config: config,
             options: options,
             requestOptions: requestOptions

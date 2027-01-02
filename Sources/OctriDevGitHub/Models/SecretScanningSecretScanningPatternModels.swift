@@ -31,12 +31,12 @@ public struct SecretScanningPatternConfiguration: Codable, Sendable, SdkResource
     }
 }
 
-extension SecretScanningPatternConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningPatternConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.patternConfigVersion = try container.sdkDecodeIfPresent(.patternConfigVersion)
-        self.providerPatternOverrides = try container.sdkDecodeIfPresent(.providerPatternOverrides)
-        self.customPatternOverrides = try container.sdkDecodeIfPresent(.customPatternOverrides)
+        patternConfigVersion = try container.sdkDecodeIfPresent(.patternConfigVersion)
+        providerPatternOverrides = try container.sdkDecodeIfPresent(.providerPatternOverrides)
+        customPatternOverrides = try container.sdkDecodeIfPresent(.customPatternOverrides)
     }
 }
 
@@ -112,21 +112,21 @@ public struct SecretScanningPatternOverride: Codable, Sendable {
     }
 }
 
-extension SecretScanningPatternOverride {
-    public init(from decoder: Decoder) throws {
+public extension SecretScanningPatternOverride {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
-        self.customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.alertTotal = try container.sdkDecodeIfPresent(.alertTotal)
-        self.alertTotalPercentage = try container.sdkDecodeIfPresent(.alertTotalPercentage)
-        self.falsePositives = try container.sdkDecodeIfPresent(.falsePositives)
-        self.falsePositiveRate = try container.sdkDecodeIfPresent(.falsePositiveRate)
-        self.bypassRate = try container.sdkDecodeIfPresent(.bypassRate)
-        self.defaultSetting = try container.sdkDecodeIfPresent(.defaultSetting)
-        self.enterpriseSetting = try container.sdkDecodeIfPresent(.enterpriseSetting)
-        self.setting = try container.sdkDecodeIfPresent(.setting)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        customPatternVersion = try container.sdkDecodeIfPresent(.customPatternVersion)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        alertTotal = try container.sdkDecodeIfPresent(.alertTotal)
+        alertTotalPercentage = try container.sdkDecodeIfPresent(.alertTotalPercentage)
+        falsePositives = try container.sdkDecodeIfPresent(.falsePositives)
+        falsePositiveRate = try container.sdkDecodeIfPresent(.falsePositiveRate)
+        bypassRate = try container.sdkDecodeIfPresent(.bypassRate)
+        defaultSetting = try container.sdkDecodeIfPresent(.defaultSetting)
+        enterpriseSetting = try container.sdkDecodeIfPresent(.enterpriseSetting)
+        setting = try container.sdkDecodeIfPresent(.setting)
     }
 }
 

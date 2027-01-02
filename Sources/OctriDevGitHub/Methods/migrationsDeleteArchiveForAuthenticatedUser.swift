@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// Deletes a previous migration archive. Downloadable migration archives are automatically deleted after seven
     /// days. Migration metadata, which is returned in the [List user
     /// migrations](https://docs.github.com/rest/migrations/users#list-user-migrations) and Get a user migration status
@@ -15,7 +15,7 @@ extension MigrationsMethods {
     ///
     /// - Parameters:
     ///   - migrationId: The unique identifier of the migration.
-    public static func migrationsDeleteArchiveForAuthenticatedUser(
+    static func migrationsDeleteArchiveForAuthenticatedUser(
         config: ClientConfig,
         migrationId: Int,
         requestOptions: RequestOptions? = nil

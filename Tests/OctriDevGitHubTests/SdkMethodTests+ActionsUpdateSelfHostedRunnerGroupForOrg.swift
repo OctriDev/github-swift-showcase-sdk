@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsUpdateSelfHostedRunnerGroupForOrg")
         let actual = try await client.actions.updateSelfHostedRunnerGroupForOrg(
-                    options: ActionsMethods.ActionsUpdateSelfHostedRunnerGroupForOrgOptions(
-                        org: "org",
-                        runnerGroupId: 1,
-                        name: "Expensive hardware runners",
-                        visibility: example.argument("visibility"),
-                        allowsPublicRepositories: example.argument("allowsPublicRepositories"),
-                        restrictedToWorkflows: example.argument("allowsPublicRepositories"),
-                        selectedWorkflows: example.argument("allowsPublicRepositories"),
-                        networkConfigurationId: example.argument("allowsPublicRepositories")
-                    )
-                )
+            options: ActionsMethods.ActionsUpdateSelfHostedRunnerGroupForOrgOptions(
+                org: "org",
+                runnerGroupId: 1,
+                name: "Expensive hardware runners",
+                visibility: example.argument("visibility"),
+                allowsPublicRepositories: example.argument("allowsPublicRepositories"),
+                restrictedToWorkflows: example.argument("allowsPublicRepositories"),
+                selectedWorkflows: example.argument("allowsPublicRepositories"),
+                networkConfigurationId: example.argument("allowsPublicRepositories")
+            )
+        )
         try example.expect(actual)
     }
 }

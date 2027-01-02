@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
     /// be anywhere from 30s to 6h.
     ///
@@ -20,7 +20,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListRepoEvents(
+    static func activityListRepoEvents(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListRepoEvents", options: requestOptions)
+            ], decoder: .json, operationId: "activityListRepoEvents", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -51,7 +52,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListRepoEventsPaginated(
+    static func activityListRepoEventsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,13 +72,13 @@ extension ActivityMethods {
         ) { $0.items }
     }
 
-    public struct ActivityListRepoEventsPage: Sendable {
+    struct ActivityListRepoEventsPage: Sendable {
         public let data: [Event]
         public let items: [Event]
         public let hasMore: Bool
     }
 
-    public static func activityListRepoEventsPages(
+    static func activityListRepoEventsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -85,7 +86,7 @@ extension ActivityMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActivityListRepoEventsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await activityListRepoEvents(
@@ -96,7 +97,9 @@ extension ActivityMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ActivityListRepoEventsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

@@ -234,7 +234,7 @@ public struct AppsListReposAccessibleToInstallationResponseRepositoriesItem: Cod
         license: NullableLicenseSimple?,
         forks: Int,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -308,7 +308,7 @@ public struct AppsListReposAccessibleToInstallationResponseRepositoriesItem: Cod
         self.license = license
         self.forks = forks
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.htmlUrl = htmlUrl
         self.description = description
         self.fork = fork

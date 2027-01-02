@@ -79,29 +79,29 @@ public struct WebhookSecretScanningScanCompleted: Codable, Sendable {
         self.installation = installation
         self.organization = organization
         self.sender = sender
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
-            try sdkValidateDateTime("completed_at", sdkWireString(self.completedAt))
+        try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        try sdkValidateDateTime("completed_at", sdkWireString(self.completedAt))
     }
 }
 
-extension WebhookSecretScanningScanCompleted {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecretScanningScanCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.completedAt = try container.sdkDecodeRequired(.completedAt)
-        self.secretTypes = try container.sdkDecodeIfPresent(.secretTypes)
-        self.customPatternName = try container.sdkDecodeIfPresent(.customPatternName)
-        self.customPatternScope = try container.sdkDecodeIfPresent(.customPatternScope)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
-            try sdkValidateDateTime("completed_at", sdkWireString(self.completedAt))
+        action = try container.sdkDecodeRequired(.action)
+        type = try container.sdkDecodeRequired(.type)
+        source = try container.sdkDecodeRequired(.source)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        completedAt = try container.sdkDecodeRequired(.completedAt)
+        secretTypes = try container.sdkDecodeIfPresent(.secretTypes)
+        customPatternName = try container.sdkDecodeIfPresent(.customPatternName)
+        customPatternScope = try container.sdkDecodeIfPresent(.customPatternScope)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        sender = try container.sdkDecodeIfPresent(.sender)
+        try sdkValidateDateTime("started_at", sdkWireString(startedAt))
+        try sdkValidateDateTime("completed_at", sdkWireString(completedAt))
     }
 }
 

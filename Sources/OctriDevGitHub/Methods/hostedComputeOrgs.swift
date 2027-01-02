@@ -9,7 +9,7 @@ import Foundation
 
 public enum HostedComputeMethods {}
 
-extension HostedComputeMethods {
+public extension HostedComputeMethods {
     /// Lists all hosted compute network configurations configured in an organization. OAuth app tokens and personal
     /// access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension HostedComputeMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func hostedComputeListNetworkConfigurationsForOrg(
+    static func hostedComputeListNetworkConfigurationsForOrg(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -33,7 +33,8 @@ extension HostedComputeMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "hostedComputeListNetworkConfigurationsForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "hostedComputeListNetworkConfigurationsForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension HostedComputeMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func hostedComputeListNetworkConfigurationsForOrgPaginated(
+    static func hostedComputeListNetworkConfigurationsForOrgPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension HostedComputeMethods {
         ) { $0.items }
     }
 
-    public struct HostedComputeListNetworkConfigurationsForOrgPage: Sendable {
+    struct HostedComputeListNetworkConfigurationsForOrgPage: Sendable {
         public let data: HostedComputeListNetworkConfigurationsForOrgResponse
         public let items: [NetworkConfiguration]
         public let hasMore: Bool
     }
 
-    public static func hostedComputeListNetworkConfigurationsForOrgPages(
+    static func hostedComputeListNetworkConfigurationsForOrgPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<HostedComputeListNetworkConfigurationsForOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await hostedComputeListNetworkConfigurationsForOrg(
@@ -88,7 +89,9 @@ extension HostedComputeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.networkConfigurations
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     HostedComputeListNetworkConfigurationsForOrgPage(
@@ -97,7 +100,9 @@ extension HostedComputeMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

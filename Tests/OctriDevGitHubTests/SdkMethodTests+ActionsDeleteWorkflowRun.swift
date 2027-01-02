@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testActionsDeleteWorkflowRun() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            runId: 1
+        )
     }
 }

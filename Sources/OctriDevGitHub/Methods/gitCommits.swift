@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
-    public struct GitCreateCommitOptions: Codable, Sendable {
+public extension GitMethods {
+    struct GitCreateCommitOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var message: String
@@ -50,9 +50,11 @@ extension GitMethods {
     /// `verification` object: | Value | Description | | ----- | ----------- | | `expired_key` | The key that made the
     /// signature is expired. | | `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key
     /// that made the signature. | | `gpgverify_error` | There was an error communicating with the signature
-    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable. | |
+    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable.
+    /// | |
     /// `unsigned` | The object does not include a signature. | | `unknown_signature_type` | A non-PGP signature was
-    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. | |
+    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. |
+    /// |
     /// `unverified_email` | The `committer` email address in the commit was associated with a user, but the email
     /// address is not verified on their account. | | `bad_email` | The `committer` email address in the commit is not
     /// included in the identities of the PGP key that made the signature. | | `unknown_key` | The key that made the
@@ -86,7 +88,7 @@ extension GitMethods {
     ///     may find it easier to [use the command
     ///     line](https://git-scm.com/book/id/v2/Git-Tools-Signing-Your-Work) to create
     ///     signed commits.
-    public static func gitCreateCommit(
+    static func gitCreateCommit(
         config: ClientConfig,
         options: GitCreateCommitOptions,
         requestOptions: RequestOptions? = nil
@@ -100,7 +102,7 @@ extension GitMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/git/commits"
+                "/git/commits",
             ].joined(),
             config: config,
             body: requestBody,
@@ -123,20 +125,20 @@ struct GitCreateCommitRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encode(self.tree, forKey: SdkCodingKey("tree"))
-        try keyedContainer.encodeIfPresent(self.parents, forKey: SdkCodingKey("parents"))
-        try keyedContainer.encodeIfPresent(self.author, forKey: SdkCodingKey("author"))
-        try keyedContainer.encodeIfPresent(self.committer, forKey: SdkCodingKey("committer"))
-        try keyedContainer.encodeIfPresent(self.signature, forKey: SdkCodingKey("signature"))
+        try keyedContainer.encode(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encode(tree, forKey: SdkCodingKey("tree"))
+        try keyedContainer.encodeIfPresent(parents, forKey: SdkCodingKey("parents"))
+        try keyedContainer.encodeIfPresent(author, forKey: SdkCodingKey("author"))
+        try keyedContainer.encodeIfPresent(committer, forKey: SdkCodingKey("committer"))
+        try keyedContainer.encodeIfPresent(signature, forKey: SdkCodingKey("signature"))
     }
 
     init(options: GitMethods.GitCreateCommitOptions) {
-        self.message = options.message
-        self.tree = options.tree
-        self.parents = options.parents
-        self.author = options.author
-        self.committer = options.committer
-        self.signature = options.signature
+        message = options.message
+        tree = options.tree
+        parents = options.parents
+        author = options.author
+        committer = options.committer
+        signature = options.signature
     }
 }

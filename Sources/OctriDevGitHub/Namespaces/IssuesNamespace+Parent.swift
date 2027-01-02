@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
     /// the sub-issue; the selected media type controls which representation of the parent's Markdown body is included.
     ///
@@ -18,13 +18,13 @@ extension IssuesNamespace {
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
     /// representations. Response will include `body`, `body_text`, and `body_html`.
-    public func getParent(
+    func getParent(
         owner: String,
         repo: String,
         issueNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesGetParent(
+        try await IssuesMethods.issuesGetParent(
             config: config,
             owner: owner,
             repo: repo,

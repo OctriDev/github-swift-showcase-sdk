@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Users with pull access can view deployment statuses for a deployment:
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeploymentStatuses(
+    static func reposListDeploymentStatuses(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/deployments/",
                 sdkPathParameter("deployment_id", deploymentId),
-                "/statuses"
+                "/statuses",
             ].joined(),
             config: config,
             query: [
@@ -48,7 +48,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListDeploymentStatuses",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -64,7 +65,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeploymentStatusesPaginated(
+    static func reposListDeploymentStatusesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -86,13 +87,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListDeploymentStatusesPage: Sendable {
+    struct ReposListDeploymentStatusesPage: Sendable {
         public let data: [DeploymentStatus]
         public let items: [DeploymentStatus]
         public let hasMore: Bool
     }
 
-    public static func reposListDeploymentStatusesPages(
+    static func reposListDeploymentStatusesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -101,7 +102,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListDeploymentStatusesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListDeploymentStatuses(
@@ -113,7 +114,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ReposListDeploymentStatusesPage(data: pageItems, items: pageItems, hasMore: true)
                 )

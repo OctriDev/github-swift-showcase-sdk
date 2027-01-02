@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new [List team
     /// repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
@@ -21,7 +21,7 @@ extension TeamsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListReposLegacy(
+    static func teamsListReposLegacy(
         config: ClientConfig,
         teamId: Int,
         perPage: Int? = nil,
@@ -39,7 +39,8 @@ extension TeamsMethods {
             decoder: .json,
             operationId: "teamsListReposLegacy",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -56,7 +57,7 @@ extension TeamsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListReposLegacyPaginated(
+    static func teamsListReposLegacyPaginated(
         config: ClientConfig,
         teamId: Int,
         perPage: Int? = nil,
@@ -74,21 +75,21 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct TeamsListReposLegacyPage: Sendable {
+    struct TeamsListReposLegacyPage: Sendable {
         public let data: [MinimalRepository]
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListReposLegacyPages(
+    static func teamsListReposLegacyPages(
         config: ClientConfig,
         teamId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamsListReposLegacyPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await teamsListReposLegacy(
@@ -98,7 +99,9 @@ extension TeamsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(TeamsListReposLegacyPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

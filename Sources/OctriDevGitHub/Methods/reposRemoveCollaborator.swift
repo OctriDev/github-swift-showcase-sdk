@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Removes a collaborator from a repository. To use this endpoint, the authenticated user must either be an
     /// administrator of the repository or target themselves for removal. This endpoint also: - Cancels any outstanding
     /// invitations sent by the collaborator - Unassigns the user from any issues - Removes access to organization
@@ -27,7 +27,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func reposRemoveCollaborator(
+    static func reposRemoveCollaborator(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/collaborators/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -67,7 +67,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func reposGetCollaboratorPermissionLevel(
+    static func reposGetCollaboratorPermissionLevel(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -83,7 +83,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/collaborators/",
                 sdkPathParameter("username", username),
-                "/permission"
+                "/permission",
             ].joined(),
             config: config,
             decoder: .json,

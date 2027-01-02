@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesCreateMilestone")
         let actual = try await client.issues.createMilestone(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    title: "v1.0",
-                    state: example.argument("state"),
-                    description: "Tracking milestone for version 1.0",
-                    dueOn: example.argument("dueOn")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            title: "v1.0",
+            state: example.argument("state"),
+            description: "Tracking milestone for version 1.0",
+            dueOn: example.argument("dueOn")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("issuesCreateMilestone", "404")
         await example.expectError(404) {
-        try await client.issues.createMilestone(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    title: "v1.0",
-                    state: example.argument("state"),
-                    description: "Tracking milestone for version 1.0",
-                    dueOn: example.argument("dueOn")
-                )
+            try await client.issues.createMilestone(
+                owner: "octocat",
+                repo: "Hello-World",
+                title: "v1.0",
+                state: example.argument("state"),
+                description: "Tracking milestone for version 1.0",
+                dueOn: example.argument("dueOn")
+            )
         }
     }
 }

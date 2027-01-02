@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results
     /// [per page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for labels, you
     /// can get text match metadata for the label **name** and **description** fields when you pass the `text-match`
@@ -32,7 +32,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchLabels(
+    static func searchLabels(
         config: ClientConfig,
         repositoryId: Int,
         q: String,
@@ -57,7 +57,8 @@ extension SearchMethods {
             decoder: .json,
             operationId: "searchLabels",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -85,7 +86,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchLabelsPaginated(
+    static func searchLabelsPaginated(
         config: ClientConfig,
         repositoryId: Int,
         q: String,
@@ -109,13 +110,13 @@ extension SearchMethods {
         ) { $0.items }
     }
 
-    public struct SearchLabelsPage: Sendable {
+    struct SearchLabelsPage: Sendable {
         public let data: SearchLabelsResponse
         public let items: [LabelSearchResultItem]
         public let hasMore: Bool
     }
 
-    public static func searchLabelsPages(
+    static func searchLabelsPages(
         config: ClientConfig,
         repositoryId: Int,
         q: String,
@@ -125,7 +126,7 @@ extension SearchMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SearchLabelsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await searchLabels(
@@ -139,10 +140,14 @@ extension SearchMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.items
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(SearchLabelsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

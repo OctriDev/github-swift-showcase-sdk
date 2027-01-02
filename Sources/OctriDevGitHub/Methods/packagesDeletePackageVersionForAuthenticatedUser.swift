@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Deletes a specific package version for a package owned by the authenticated user. If the package is public and
     /// the package version has more than 5,000 downloads, you cannot delete the package version. In this scenario,
     /// contact GitHub support for further assistance. The authenticated user must have admin permissions in the
@@ -24,7 +24,7 @@ extension PackagesMethods {
     ///     Container registry.
     ///   - packageName: The name of the package.
     ///   - packageVersionId: Unique identifier of the package version.
-    public static func packagesDeletePackageVersionForAuthenticatedUser(
+    static func packagesDeletePackageVersionForAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -39,7 +39,7 @@ extension PackagesMethods {
                 "/",
                 sdkPathParameter("package_name", packageName),
                 "/versions/",
-                sdkPathParameter("package_version_id", packageVersionId)
+                sdkPathParameter("package_version_id", packageVersionId),
             ].joined(),
             config: config,
             decoder: .empty,

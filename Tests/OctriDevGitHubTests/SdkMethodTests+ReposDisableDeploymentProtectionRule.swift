@@ -9,10 +9,10 @@ extension SdkMethodTests {
     func testReposDisableDeploymentProtectionRule() async throws {
         let client = try mockClient()
         _ = try await client.repos.disableDeploymentProtectionRule(
-                    environmentName: "Example Name",
-                    repo: "Hello-World",
-                    owner: "octocat",
-                    protectionRuleId: 1
-                )
+            environmentName: "Example Name",
+            repo: "Hello-World",
+            owner: "octocat",
+            protectionRuleId: 1
+        )
     }
 }

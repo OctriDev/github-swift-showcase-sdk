@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty")
         _ = try await client.orgs.externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
-                    org: "org",
-                    propertyName: "Example Name",
-                    repositoryValues: example.argument("repositoryValues")
-                )
+            org: "org",
+            propertyName: "Example Name",
+            repositoryValues: example.argument("repositoryValues")
+        )
     }
 
     func testOrgsExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty403() async throws {
@@ -23,11 +23,11 @@ extension SdkMethodTests {
             "403"
         )
         await example.expectError(403) {
-        try await client.orgs.externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
-                    org: "org",
-                    propertyName: "Example Name",
-                    repositoryValues: example.argument("repositoryValues")
-                )
+            try await client.orgs.externalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty(
+                org: "org",
+                propertyName: "Example Name",
+                repositoryValues: example.argument("repositoryValues")
+            )
         }
     }
 }

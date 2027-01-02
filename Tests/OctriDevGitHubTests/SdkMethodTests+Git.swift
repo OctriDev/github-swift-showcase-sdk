@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitCreateBlob")
         let actual = try await client.git.createBlob(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    content: "Content of the blob",
-                    encoding: "utf-8"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            content: "Content of the blob",
+            encoding: "utf-8"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gitCreateBlob", "403")
         await example.expectError(403) {
-        try await client.git.createBlob(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    content: "Content of the blob",
-                    encoding: "utf-8"
-                )
+            try await client.git.createBlob(
+                owner: "octocat",
+                repo: "Hello-World",
+                content: "Content of the blob",
+                encoding: "utf-8"
+            )
         }
     }
 
@@ -35,17 +35,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitCreateCommit")
         let actual = try await client.git.createCommit(
-                    options: GitMethods.GitCreateCommitOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        message: "my commit message",
-                        tree: "827efc6d56897b048c772eb4087f854f46256132",
-                        parents: ["7d1b31e74ee336d15cbd21741bc88a537ed063a0"],
-                        author: example.argument("author"),
-                        committer: example.argument("committer"),
-                        signature: example.argument("signature")
-                    )
-                )
+            options: GitMethods.GitCreateCommitOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                message: "my commit message",
+                tree: "827efc6d56897b048c772eb4087f854f46256132",
+                parents: ["7d1b31e74ee336d15cbd21741bc88a537ed063a0"],
+                author: example.argument("author"),
+                committer: example.argument("committer"),
+                signature: example.argument("signature")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -53,18 +53,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("gitCreateCommit", "404")
         await example.expectError(404) {
-        try await client.git.createCommit(
-                    options: GitMethods.GitCreateCommitOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        message: "my commit message",
-                        tree: "827efc6d56897b048c772eb4087f854f46256132",
-                        parents: ["7d1b31e74ee336d15cbd21741bc88a537ed063a0"],
-                        author: example.argument("author"),
-                        committer: example.argument("committer"),
-                        signature: example.argument("signature")
-                    )
+            try await client.git.createCommit(
+                options: GitMethods.GitCreateCommitOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    message: "my commit message",
+                    tree: "827efc6d56897b048c772eb4087f854f46256132",
+                    parents: ["7d1b31e74ee336d15cbd21741bc88a537ed063a0"],
+                    author: example.argument("author"),
+                    committer: example.argument("committer"),
+                    signature: example.argument("signature")
                 )
+            )
         }
     }
 
@@ -72,11 +72,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitCreateRef")
         let actual = try await client.git.createRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "refs/heads/featureA",
-                    sha: "aa218f56b14c9653891f9e74264a383fa43fefbd"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "refs/heads/featureA",
+            sha: "aa218f56b14c9653891f9e74264a383fa43fefbd"
+        )
         try example.expect(actual)
     }
 
@@ -84,12 +84,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("gitCreateRef", "409")
         await example.expectError(409) {
-        try await client.git.createRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "refs/heads/featureA",
-                    sha: "aa218f56b14c9653891f9e74264a383fa43fefbd"
-                )
+            try await client.git.createRef(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "refs/heads/featureA",
+                sha: "aa218f56b14c9653891f9e74264a383fa43fefbd"
+            )
         }
     }
 
@@ -97,14 +97,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitCreateTag")
         let actual = try await client.git.createTag(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    tag: "v0.0.1",
-                    message: "initial version",
-                    object: "c3d0be41ecbe669545ee3e94d31ed9a4bc91ee3c",
-                    type: example.argument("type"),
-                    tagger: example.argument("tagger")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            tag: "v0.0.1",
+            message: "initial version",
+            object: "c3d0be41ecbe669545ee3e94d31ed9a4bc91ee3c",
+            type: example.argument("type"),
+            tagger: example.argument("tagger")
+        )
         try example.expect(actual)
     }
 
@@ -112,15 +112,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("gitCreateTag", "409")
         await example.expectError(409) {
-        try await client.git.createTag(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    tag: "v0.0.1",
-                    message: "initial version",
-                    object: "c3d0be41ecbe669545ee3e94d31ed9a4bc91ee3c",
-                    type: example.argument("type"),
-                    tagger: example.argument("tagger")
-                )
+            try await client.git.createTag(
+                owner: "octocat",
+                repo: "Hello-World",
+                tag: "v0.0.1",
+                message: "initial version",
+                object: "c3d0be41ecbe669545ee3e94d31ed9a4bc91ee3c",
+                type: example.argument("type"),
+                tagger: example.argument("tagger")
+            )
         }
     }
 
@@ -128,11 +128,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitCreateTree")
         let actual = try await client.git.createTree(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    tree: example.argument("tree"),
-                    baseTree: "9fb037999f264ba9a7fc6274d15fa3ae2ab98312"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            tree: example.argument("tree"),
+            baseTree: "9fb037999f264ba9a7fc6274d15fa3ae2ab98312"
+        )
         try example.expect(actual)
     }
 
@@ -140,33 +140,33 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gitCreateTree", "403")
         await example.expectError(403) {
-        try await client.git.createTree(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    tree: example.argument("tree"),
-                    baseTree: "9fb037999f264ba9a7fc6274d15fa3ae2ab98312"
-                )
+            try await client.git.createTree(
+                owner: "octocat",
+                repo: "Hello-World",
+                tree: example.argument("tree"),
+                baseTree: "9fb037999f264ba9a7fc6274d15fa3ae2ab98312"
+            )
         }
     }
 
     func testGitDeleteRef() async throws {
         let client = try mockClient()
         _ = try await client.git.deleteRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "heads/feature-a"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "heads/feature-a"
+        )
     }
 
     func testGitDeleteRef409() async throws {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("gitDeleteRef", "409")
         await example.expectError(409) {
-        try await client.git.deleteRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "heads/feature-a"
-                )
+            try await client.git.deleteRef(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "heads/feature-a"
+            )
         }
     }
 
@@ -174,10 +174,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitGetBlob")
         let actual = try await client.git.getBlob(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    fileSha: "file_sha"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            fileSha: "file_sha"
+        )
         try example.expect(actual)
     }
 
@@ -185,11 +185,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("gitGetBlob", "403")
         await example.expectError(403) {
-        try await client.git.getBlob(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    fileSha: "file_sha"
-                )
+            try await client.git.getBlob(
+                owner: "octocat",
+                repo: "Hello-World",
+                fileSha: "file_sha"
+            )
         }
     }
 
@@ -197,10 +197,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitGetCommit")
         let actual = try await client.git.getCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commitSha: "commit_sha"
+        )
         try example.expect(actual)
     }
 
@@ -208,11 +208,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("gitGetCommit", "404")
         await example.expectError(404) {
-        try await client.git.getCommit(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha"
-                )
+            try await client.git.getCommit(
+                owner: "octocat",
+                repo: "Hello-World",
+                commitSha: "commit_sha"
+            )
         }
     }
 
@@ -220,10 +220,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitGetRef")
         let actual = try await client.git.getRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "heads/feature-a"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "heads/feature-a"
+        )
         try example.expect(actual)
     }
 
@@ -231,11 +231,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("gitGetRef", "404")
         await example.expectError(404) {
-        try await client.git.getRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "heads/feature-a"
-                )
+            try await client.git.getRef(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "heads/feature-a"
+            )
         }
     }
 
@@ -243,10 +243,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitGetTag")
         let actual = try await client.git.getTag(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    tagSha: "tag_sha"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            tagSha: "tag_sha"
+        )
         try example.expect(actual)
     }
 
@@ -254,11 +254,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("gitGetTag", "404")
         await example.expectError(404) {
-        try await client.git.getTag(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    tagSha: "tag_sha"
-                )
+            try await client.git.getTag(
+                owner: "octocat",
+                repo: "Hello-World",
+                tagSha: "tag_sha"
+            )
         }
     }
 
@@ -266,11 +266,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitGetTree")
         let actual = try await client.git.getTree(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    treeSha: "tree_sha",
-                    recursive: "recursive"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            treeSha: "tree_sha",
+            recursive: "recursive"
+        )
         try example.expect(actual)
     }
 
@@ -278,12 +278,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("gitGetTree", "404")
         await example.expectError(404) {
-        try await client.git.getTree(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    treeSha: "tree_sha",
-                    recursive: "recursive"
-                )
+            try await client.git.getTree(
+                owner: "octocat",
+                repo: "Hello-World",
+                treeSha: "tree_sha",
+                recursive: "recursive"
+            )
         }
     }
 
@@ -291,10 +291,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitListMatchingRefs")
         let actual = try await client.git.listMatchingRefs(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "heads/feature-a"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "heads/feature-a"
+        )
         try example.expect(actual)
     }
 
@@ -302,11 +302,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("gitListMatchingRefs", "409")
         await example.expectError(409) {
-        try await client.git.listMatchingRefs(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "heads/feature-a"
-                )
+            try await client.git.listMatchingRefs(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "heads/feature-a"
+            )
         }
     }
 
@@ -314,12 +314,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitUpdateRef")
         let actual = try await client.git.updateRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "heads/feature-a",
-                    sha: "aa218f56b14c9653891f9e74264a383fa43fefbd",
-                    force: true
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "heads/feature-a",
+            sha: "aa218f56b14c9653891f9e74264a383fa43fefbd",
+            force: true
+        )
         try example.expect(actual)
     }
 
@@ -327,13 +327,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 409)
         let example = try MethodExample("gitUpdateRef", "409")
         await example.expectError(409) {
-        try await client.git.updateRef(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "heads/feature-a",
-                    sha: "aa218f56b14c9653891f9e74264a383fa43fefbd",
-                    force: true
-                )
+            try await client.git.updateRef(
+                owner: "octocat",
+                repo: "Hello-World",
+                ref: "heads/feature-a",
+                sha: "aa218f56b14c9653891f9e74264a383fa43fefbd",
+                force: true
+            )
         }
     }
 }

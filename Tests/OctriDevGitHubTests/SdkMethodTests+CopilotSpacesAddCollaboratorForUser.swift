@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("copilotSpacesAddCollaboratorForUser")
         let actual = try await client.copilotSpaces.addCollaboratorForUser(
-                    username: "Example Name",
-                    spaceNumber: 1,
-                    actorType: example.argument("actorType"),
-                    actorIdentifier: "octocat",
-                    role: example.argument("role")
-                )
+            username: "Example Name",
+            spaceNumber: 1,
+            actorType: example.argument("actorType"),
+            actorIdentifier: "octocat",
+            role: example.argument("role")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("copilotSpacesAddCollaboratorForUser", "403")
         await example.expectError(403) {
-        try await client.copilotSpaces.addCollaboratorForUser(
-                    username: "Example Name",
-                    spaceNumber: 1,
-                    actorType: example.argument("actorType"),
-                    actorIdentifier: "octocat",
-                    role: example.argument("role")
-                )
+            try await client.copilotSpaces.addCollaboratorForUser(
+                username: "Example Name",
+                spaceNumber: 1,
+                actorType: example.argument("actorType"),
+                actorIdentifier: "octocat",
+                role: example.argument("role")
+            )
         }
     }
 }

@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new [Delete a
     /// team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint. To delete a team, the authenticated user
@@ -18,8 +19,7 @@ extension TeamsMethods {
     ///   - teamId: The unique identifier of the team.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsDeleteLegacy(
+    static func teamsDeleteLegacy(
         config: ClientConfig,
         teamId: Int,
         requestOptions: RequestOptions? = nil

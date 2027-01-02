@@ -9,8 +9,8 @@ import Foundation
 
 public enum IssuesMethods {}
 
-extension IssuesMethods {
-    public struct IssuesListOptions: Codable, Sendable {
+public extension IssuesMethods {
+    struct IssuesListOptions: Codable, Sendable {
         public var filter: IssuesListFilter?
         public var state: IssuesListState?
         public var labels: String?
@@ -90,7 +90,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesList(
+    static func issuesList(
         config: ClientConfig,
         options: IssuesListOptions,
         requestOptions: RequestOptions? = nil
@@ -99,24 +99,29 @@ extension IssuesMethods {
             try sdkValidateDateTime("since", since)
         }
 
-        let responseEnvelope: SdkResponse<[Issue]> = try await sdkRequest("GET", "/issues", config: config, query: [
-            SdkQueryParameter("filter", value: options.filter),
-            SdkQueryParameter("state", value: options.state),
-            SdkQueryParameter("labels", value: options.labels),
-            SdkQueryParameter("sort", value: options.sort),
-            SdkQueryParameter("direction", value: options.direction),
-            SdkQueryParameter("since", value: options.since),
-            SdkQueryParameter("collab", value: options.collab),
-            SdkQueryParameter("orgs", value: options.orgs),
-            SdkQueryParameter("owned", value: options.owned),
-            SdkQueryParameter("pulls", value: options.pulls),
-            SdkQueryParameter("per_page", value: options.perPage),
-            SdkQueryParameter("page", value: options.page),
-        ],
-        decoder: .json,
-        operationId: "issuesList",
-        options: requestOptions,
-        errors: ["404": BasicError.self, "422": ValidationError.self])
+        let responseEnvelope: SdkResponse<[Issue]> = try await sdkRequest(
+            "GET",
+            "/issues",
+            config: config,
+            query: [
+                SdkQueryParameter("filter", value: options.filter),
+                SdkQueryParameter("state", value: options.state),
+                SdkQueryParameter("labels", value: options.labels),
+                SdkQueryParameter("sort", value: options.sort),
+                SdkQueryParameter("direction", value: options.direction),
+                SdkQueryParameter("since", value: options.since),
+                SdkQueryParameter("collab", value: options.collab),
+                SdkQueryParameter("orgs", value: options.orgs),
+                SdkQueryParameter("owned", value: options.owned),
+                SdkQueryParameter("pulls", value: options.pulls),
+                SdkQueryParameter("per_page", value: options.perPage),
+                SdkQueryParameter("page", value: options.page),
+            ],
+            decoder: .json,
+            operationId: "issuesList",
+            options: requestOptions,
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -157,7 +162,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListPaginated(
+    static func issuesListPaginated(
         config: ClientConfig,
         options: IssuesListOptions,
         requestOptions: RequestOptions? = nil
@@ -165,13 +170,13 @@ extension IssuesMethods {
         sdkItems(issuesListPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct IssuesListPage: Sendable {
+    struct IssuesListPage: Sendable {
         public let data: [Issue]
         public let items: [Issue]
         public let hasMore: Bool
     }
 
-    public static func issuesListPages(
+    static func issuesListPages(
         config: ClientConfig,
         options: IssuesListOptions,
         requestOptions: RequestOptions? = nil
@@ -187,7 +192,9 @@ extension IssuesMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(IssuesListPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

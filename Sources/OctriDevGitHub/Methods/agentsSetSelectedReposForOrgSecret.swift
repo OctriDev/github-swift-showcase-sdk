@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Replaces all repositories for an organization secret when the `visibility` for repository access is set to
     /// `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must
     /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
@@ -22,7 +22,7 @@ extension AgentsMethods {
     ///     `visibility` is set to `selected`. You can add and remove individual
     ///     repositories using the Add selected repository to an organization secret and
     ///     Remove selected repository from an organization secret endpoints.
-    public static func agentsSetSelectedReposForOrgSecret(
+    static func agentsSetSelectedReposForOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -38,7 +38,7 @@ extension AgentsMethods {
                 sdkPathParameter("org", org),
                 "/agents/secrets/",
                 sdkPathParameter("secret_name", secretName),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             body: requestBody,
@@ -63,7 +63,7 @@ extension AgentsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func agentsAddSelectedRepoToOrgSecret(
+    static func agentsAddSelectedRepoToOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -78,7 +78,7 @@ extension AgentsMethods {
                 "/agents/secrets/",
                 sdkPathParameter("secret_name", secretName),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -94,6 +94,6 @@ struct AgentsSetSelectedReposForOrgSecretRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
     /// than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint.
     /// This endpoint supports the following custom media types. For more information, see "Media types." -
@@ -28,7 +28,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListCommits(
+    static func pullsListCommits(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,13 +46,14 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/commits"
+                "/commits",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "pullsListCommits", options: requestOptions)
+            ], decoder: .json, operationId: "pullsListCommits", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -76,7 +77,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListCommitsPaginated(
+    static func pullsListCommitsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -98,13 +99,13 @@ extension PullsMethods {
         ) { $0.items }
     }
 
-    public struct PullsListCommitsPage: Sendable {
+    struct PullsListCommitsPage: Sendable {
         public let data: [Commit]
         public let items: [Commit]
         public let hasMore: Bool
     }
 
-    public static func pullsListCommitsPages(
+    static func pullsListCommitsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -113,7 +114,7 @@ extension PullsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PullsListCommitsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await pullsListCommits(
@@ -125,7 +126,9 @@ extension PullsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(PullsListCommitsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

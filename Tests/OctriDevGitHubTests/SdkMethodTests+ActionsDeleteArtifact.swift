@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testActionsDeleteArtifact() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteArtifact(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    artifactId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            artifactId: 1
+        )
     }
 }

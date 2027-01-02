@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LicensesMethods {
+public extension LicensesMethods {
     /// Retrieves information about a specific license. Use `license` to identify the license whose details you need,
     /// including its permissions, conditions, limitations, and license text.
     ///
     /// Gets information about a specific license. For more information, see "Licensing a repository ."
-    public static func licensesGet(
+    static func licensesGet(
         config: ClientConfig,
         license: String,
         requestOptions: RequestOptions? = nil

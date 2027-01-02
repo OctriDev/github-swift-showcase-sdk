@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Lists the repositories associated with a code security configuration in an organization. The authenticated user
     /// must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
     /// personal access tokens (classic) need the `read:org` scope to use this endpoint.
@@ -27,7 +27,7 @@ extension CodeSecurityMethods {
     ///     repositories with these attachment statuses will be returned. Can be: `all`,
     ///     `attached`, `attaching`, `detached`, `removed`, `enforced`, `failed`,
     ///     `updating`, `removed_by_enterprise`, `enterprise_enforced`
-    public static func codeSecurityGetRepositoriesForConfiguration(
+    static func codeSecurityGetRepositoriesForConfiguration(
         config: ClientConfig,
         org: String,
         configurationId: Int,
@@ -44,7 +44,7 @@ extension CodeSecurityMethods {
                 sdkPathParameter("org", org),
                 "/code-security/configurations/",
                 sdkPathParameter("configuration_id", configurationId),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
@@ -60,8 +60,9 @@ extension CodeSecurityMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationErrorSimple.self
-            ])
+                "422": ValidationErrorSimple.self,
+            ]
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -21,23 +21,23 @@ public struct WebhookInstallationRepositoriesRemovedRepositoriesRemovedItem: Cod
         case `private`
     }
 
-    public init(fullName: String, id: Int, name: String, nodeId: String, `private`: Bool) {
+    public init(fullName: String, id: Int, name: String, nodeId: String, private: Bool) {
         self.fullName = fullName
         self.id = id
         self.name = name
         self.nodeId = nodeId
-        self.`private` = `private`
+        self.private = `private`
     }
 }
 
-extension WebhookInstallationRepositoriesRemovedRepositoriesRemovedItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationRepositoriesRemovedRepositoriesRemovedItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fullName = try container.sdkDecodeRequired(.fullName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.`private` = try container.sdkDecodeRequired(.`private`)
+        fullName = try container.sdkDecodeRequired(.fullName)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        self.private = try container.sdkDecodeRequired(.private)
     }
 }
 
@@ -109,19 +109,19 @@ public struct WebhookInstallationRepositoriesRemoved: Codable, Sendable {
     }
 }
 
-extension WebhookInstallationRepositoriesRemoved {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationRepositoriesRemoved {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.installation = try container.sdkDecodeRequired(.installation)
-        self.repositoriesAdded = try container.sdkDecodeRequired(.repositoriesAdded)
-        self.repositoriesRemoved = try container.sdkDecodeRequired(.repositoriesRemoved)
-        self.repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
-        self.requester = try container.sdkDecodeIfPresent(.requester)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        installation = try container.sdkDecodeRequired(.installation)
+        repositoriesAdded = try container.sdkDecodeRequired(.repositoriesAdded)
+        repositoriesRemoved = try container.sdkDecodeRequired(.repositoriesRemoved)
+        repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
+        requester = try container.sdkDecodeIfPresent(.requester)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 

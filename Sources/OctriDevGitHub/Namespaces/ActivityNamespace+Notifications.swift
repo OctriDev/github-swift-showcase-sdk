@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityNamespace {
+public extension ActivityNamespace {
     /// List all notifications for the current user, sorted by most recently updated.
-    public func listNotificationsForAuthenticatedUser(
+    func listNotificationsForAuthenticatedUser(
         all: Bool? = nil,
         participating: Bool? = nil,
         since: Date? = nil,
@@ -18,7 +18,7 @@ extension ActivityNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ThreadModel] {
-        return try await ActivityMethods.activityListNotificationsForAuthenticatedUser(
+        try await ActivityMethods.activityListNotificationsForAuthenticatedUser(
             config: config,
             all: all,
             participating: participating,
@@ -31,7 +31,7 @@ extension ActivityNamespace {
     }
 
     /// List all notifications for the current user, sorted by most recently updated.
-    public func listNotificationsForAuthenticatedUserPaginated(
+    func listNotificationsForAuthenticatedUserPaginated(
         all: Bool? = nil,
         participating: Bool? = nil,
         since: Date? = nil,
@@ -40,7 +40,7 @@ extension ActivityNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ThreadModel, Swift.Error> {
-        return ActivityMethods.activityListNotificationsForAuthenticatedUserPaginated(
+        ActivityMethods.activityListNotificationsForAuthenticatedUserPaginated(
             config: config,
             all: all,
             participating: participating,
@@ -56,12 +56,12 @@ extension ActivityNamespace {
     /// in one request, you will receive a `202 Accepted` status and GitHub will run an asynchronous process to mark
     /// notifications as "read." To check whether any "unread" notifications remain, you can use the List notifications
     /// for the authenticated user endpoint and pass the query parameter `all=false`.
-    public func markNotificationsAsRead(
+    func markNotificationsAsRead(
         lastReadAt: Date? = nil,
         read: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityMarkNotificationsAsReadResponse {
-        return try await ActivityMethods.activityMarkNotificationsAsRead(
+        try await ActivityMethods.activityMarkNotificationsAsRead(
             config: config,
             lastReadAt: lastReadAt,
             read: read,
@@ -73,8 +73,8 @@ extension ActivityNamespace {
     /// `id` field to inspect the thread's repository, subject, unread state, and subscription URL.
     ///
     /// Gets information about a notification thread.
-    public func getThread(threadId: Int, requestOptions: RequestOptions? = nil) async throws -> ThreadModel {
-        return try await ActivityMethods.activityGetThread(
+    func getThread(threadId: Int, requestOptions: RequestOptions? = nil) async throws -> ThreadModel {
+        try await ActivityMethods.activityGetThread(
             config: config,
             threadId: threadId,
             requestOptions: requestOptions
@@ -84,11 +84,11 @@ extension ActivityNamespace {
     /// Marks a thread as "read." Marking a thread as "read" is equivalent to clicking a notification in your
     /// notification inbox on GitHub: https://github.com/notifications.
     @discardableResult
-    public func markThreadAsRead(
+    func markThreadAsRead(
         threadId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActivityMethods.activityMarkThreadAsRead(
+        try await ActivityMethods.activityMarkThreadAsRead(
             config: config,
             threadId: threadId,
             requestOptions: requestOptions
@@ -98,11 +98,11 @@ extension ActivityNamespace {
     /// Marks a thread as "done." Marking a thread as "done" is equivalent to marking a notification in your
     /// notification inbox on GitHub as done: https://github.com/notifications.
     @discardableResult
-    public func markThreadAsDone(
+    func markThreadAsDone(
         threadId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActivityMethods.activityMarkThreadAsDone(
+        try await ActivityMethods.activityMarkThreadAsDone(
             config: config,
             threadId: threadId,
             requestOptions: requestOptions
@@ -112,11 +112,11 @@ extension ActivityNamespace {
     /// This checks to see if the current user is subscribed to a thread. You can also get a repository subscription.
     /// Note that subscriptions are only generated if a user is participating in a conversation--for example, they've
     /// replied to the thread, were **@mentioned**, or manually subscribe to a thread.
-    public func getThreadSubscriptionForAuthenticatedUser(
+    func getThreadSubscriptionForAuthenticatedUser(
         threadId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ThreadSubscription {
-        return try await ActivityMethods.activityGetThreadSubscriptionForAuthenticatedUser(
+        try await ActivityMethods.activityGetThreadSubscriptionForAuthenticatedUser(
             config: config,
             threadId: threadId,
             requestOptions: requestOptions
@@ -128,12 +128,12 @@ extension ActivityNamespace {
     /// this endpoint to subscribe to threads that you are currently not receiving notifications for or to subscribed to
     /// threads that you have previously ignored. Unsubscribing from a conversation in a repository that you are not
     /// watching is functionally equivalent to the Delete a thread subscription endpoint.
-    public func setThreadSubscription(
+    func setThreadSubscription(
         threadId: Int,
         ignored: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ThreadSubscription {
-        return try await ActivityMethods.activitySetThreadSubscription(
+        try await ActivityMethods.activitySetThreadSubscription(
             config: config,
             threadId: threadId,
             ignored: ignored,
@@ -142,16 +142,16 @@ extension ActivityNamespace {
     }
 }
 
-extension ActivityNamespace {
+public extension ActivityNamespace {
     /// Mutes all future notifications for a conversation until you comment on the thread or get an **@mention**. If you
     /// are watching the repository of the thread, you will still receive notifications. To ignore future notifications
     /// for a repository you are watching, use the Set a thread subscription endpoint and set `ignore` to `true`.
     @discardableResult
-    public func deleteThreadSubscription(
+    func deleteThreadSubscription(
         threadId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActivityMethods.activityDeleteThreadSubscription(
+        try await ActivityMethods.activityDeleteThreadSubscription(
             config: config,
             threadId: threadId,
             requestOptions: requestOptions

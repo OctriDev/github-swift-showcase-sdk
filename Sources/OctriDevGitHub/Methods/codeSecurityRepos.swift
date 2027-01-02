@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Get the code security configuration that manages a repository's code security settings. The authenticated user
     /// must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
     /// personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -17,7 +17,7 @@ extension CodeSecurityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func codeSecurityGetConfigurationForRepository(
+    static func codeSecurityGetConfigurationForRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension CodeSecurityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-security-configuration"
+                "/code-security-configuration",
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists the active subscriptions for the authenticated user.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListSubscriptionsForAuthenticatedUser(
+    static func appsListSubscriptionsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -32,7 +32,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListSubscriptionsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -43,7 +44,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListSubscriptionsForAuthenticatedUserPaginated(
+    static func appsListSubscriptionsForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -59,19 +60,19 @@ extension AppsMethods {
         ) { $0.items }
     }
 
-    public struct AppsListSubscriptionsForAuthenticatedUserPage: Sendable {
+    struct AppsListSubscriptionsForAuthenticatedUserPage: Sendable {
         public let data: [UserMarketplacePurchase]
         public let items: [UserMarketplacePurchase]
         public let hasMore: Bool
     }
 
-    public static func appsListSubscriptionsForAuthenticatedUserPages(
+    static func appsListSubscriptionsForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AppsListSubscriptionsForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await appsListSubscriptionsForAuthenticatedUser(
@@ -80,7 +81,9 @@ extension AppsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     AppsListSubscriptionsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

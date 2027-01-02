@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsUpdateWebhook")
         let actual = try await client.orgs.updateWebhook(
-                    org: "org",
-                    hookId: 1,
-                    config: example.argument("config"),
-                    events: ["pull_request"],
-                    active: true,
-                    name: example.argument("config")
-                )
+            org: "org",
+            hookId: 1,
+            config: example.argument("config"),
+            events: ["pull_request"],
+            active: true,
+            name: example.argument("config")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsUpdateWebhook", "404")
         await example.expectError(404) {
-        try await client.orgs.updateWebhook(
-                    org: "org",
-                    hookId: 1,
-                    config: example.argument("config"),
-                    events: ["pull_request"],
-                    active: true,
-                    name: example.argument("config")
-                )
+            try await client.orgs.updateWebhook(
+                org: "org",
+                hookId: 1,
+                config: example.argument("config"),
+                events: ["pull_request"],
+                active: true,
+                name: example.argument("config")
+            )
         }
     }
 }

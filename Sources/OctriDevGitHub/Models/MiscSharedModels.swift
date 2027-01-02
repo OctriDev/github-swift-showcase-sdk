@@ -103,34 +103,34 @@ public struct CheckRunWithSimpleCheckSuite: Codable, Sendable {
         if let value = self.completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
     }
 }
 
-extension CheckRunWithSimpleCheckSuite {
-    public init(from decoder: Decoder) throws {
+public extension CheckRunWithSimpleCheckSuite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.app = try container.sdkDecodeIfPresent(.app)
-        self.checkSuite = try container.sdkDecodeRequired(.checkSuite)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.detailsUrl = try container.sdkDecodeRequired(.detailsUrl)
-        self.externalId = try container.sdkDecodeRequired(.externalId)
-        self.headSha = try container.sdkDecodeRequired(.headSha)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.pullRequests = try container.sdkDecodeRequired(.pullRequests)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        if let value = self.completedAt {
+        app = try container.sdkDecodeIfPresent(.app)
+        checkSuite = try container.sdkDecodeRequired(.checkSuite)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        detailsUrl = try container.sdkDecodeRequired(.detailsUrl)
+        externalId = try container.sdkDecodeRequired(.externalId)
+        headSha = try container.sdkDecodeRequired(.headSha)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        output = try container.sdkDecodeRequired(.output)
+        pullRequests = try container.sdkDecodeRequired(.pullRequests)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        status = try container.sdkDecodeRequired(.status)
+        url = try container.sdkDecodeRequired(.url)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        try sdkValidateDateTime("started_at", sdkWireString(startedAt))
     }
 }
 
@@ -152,22 +152,22 @@ public struct PersonalAccessTokenRequestRepositoriesItem: Codable, Sendable {
         case `private`
     }
 
-    public init(fullName: String, id: Int, name: String, nodeId: String, `private`: Bool) {
+    public init(fullName: String, id: Int, name: String, nodeId: String, private: Bool) {
         self.fullName = fullName
         self.id = id
         self.name = name
         self.nodeId = nodeId
-        self.`private` = `private`
+        self.private = `private`
     }
 }
 
-extension PersonalAccessTokenRequestRepositoriesItem {
-    public init(from decoder: Decoder) throws {
+public extension PersonalAccessTokenRequestRepositoriesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fullName = try container.sdkDecodeRequired(.fullName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.`private` = try container.sdkDecodeRequired(.`private`)
+        fullName = try container.sdkDecodeRequired(.fullName)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        self.private = try container.sdkDecodeRequired(.private)
     }
 }

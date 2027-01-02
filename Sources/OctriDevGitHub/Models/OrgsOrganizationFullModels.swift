@@ -277,106 +277,106 @@ extension OrganizationFull {
     }
 }
 
-extension OrganizationFull {
+public extension OrganizationFull {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.login),
-            id: try container.sdkDecodeRequired(.id),
-            nodeId: try container.sdkDecodeRequired(.nodeId),
-            url: try container.sdkDecodeRequired(.url),
-            reposUrl: try container.sdkDecodeRequired(.reposUrl),
-            eventsUrl: try container.sdkDecodeRequired(.eventsUrl),
-            hooksUrl: try container.sdkDecodeRequired(.hooksUrl),
-            issuesUrl: try container.sdkDecodeRequired(.issuesUrl),
-            membersUrl: try container.sdkDecodeRequired(.membersUrl),
-            publicMembersUrl: try container.sdkDecodeRequired(.publicMembersUrl),
-            avatarUrl: try container.sdkDecodeRequired(.avatarUrl),
-            description: try container.sdkDecodeIfPresent(.description),
-            hasOrganizationProjects: try container.sdkDecodeRequired(.hasOrganizationProjects),
-            hasRepositoryProjects: try container.sdkDecodeRequired(.hasRepositoryProjects),
-            publicRepos: try container.sdkDecodeRequired(.publicRepos),
-            publicGists: try container.sdkDecodeRequired(.publicGists),
-            followers: try container.sdkDecodeRequired(.followers),
-            following: try container.sdkDecodeRequired(.following),
-            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
-            type: try container.sdkDecodeRequired(.type),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            updatedAt: try container.sdkDecodeRequired(.updatedAt),
-            archivedAt: try container.sdkDecodeIfPresent(.archivedAt)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.login),
+            id: container.sdkDecodeRequired(.id),
+            nodeId: container.sdkDecodeRequired(.nodeId),
+            url: container.sdkDecodeRequired(.url),
+            reposUrl: container.sdkDecodeRequired(.reposUrl),
+            eventsUrl: container.sdkDecodeRequired(.eventsUrl),
+            hooksUrl: container.sdkDecodeRequired(.hooksUrl),
+            issuesUrl: container.sdkDecodeRequired(.issuesUrl),
+            membersUrl: container.sdkDecodeRequired(.membersUrl),
+            publicMembersUrl: container.sdkDecodeRequired(.publicMembersUrl),
+            avatarUrl: container.sdkDecodeRequired(.avatarUrl),
+            description: container.sdkDecodeIfPresent(.description),
+            hasOrganizationProjects: container.sdkDecodeRequired(.hasOrganizationProjects),
+            hasRepositoryProjects: container.sdkDecodeRequired(.hasRepositoryProjects),
+            publicRepos: container.sdkDecodeRequired(.publicRepos),
+            publicGists: container.sdkDecodeRequired(.publicGists),
+            followers: container.sdkDecodeRequired(.followers),
+            following: container.sdkDecodeRequired(.following),
+            htmlUrl: container.sdkDecodeRequired(.htmlUrl),
+            type: container.sdkDecodeRequired(.type),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            updatedAt: container.sdkDecodeRequired(.updatedAt),
+            archivedAt: container.sdkDecodeIfPresent(.archivedAt)
         )
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.company = try container.sdkDecodeIfPresent(.company)
-        self.blog = try container.sdkDecodeIfPresent(.blog)
-        self.location = try container.sdkDecodeIfPresent(.location)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.twitterUsername = try container.sdkDecodeIfPresent(.twitterUsername)
-        self.isVerified = try container.sdkDecodeIfPresent(.isVerified)
-        self.totalPrivateRepos = try container.sdkDecodeIfPresent(.totalPrivateRepos)
-        self.ownedPrivateRepos = try container.sdkDecodeIfPresent(.ownedPrivateRepos)
-        self.privateGists = try container.sdkDecodeIfPresent(.privateGists)
-        self.diskUsage = try container.sdkDecodeIfPresent(.diskUsage)
-        self.collaborators = try container.sdkDecodeIfPresent(.collaborators)
-        self.billingEmail = try container.sdkDecodeIfPresent(.billingEmail)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
-        self.defaultRepositoryPermission = try container.sdkDecodeIfPresent(.defaultRepositoryPermission)
-        self.defaultRepositoryBranch = try container.sdkDecodeIfPresent(.defaultRepositoryBranch)
-        self.membersCanCreateRepositories = try container.sdkDecodeIfPresent(.membersCanCreateRepositories)
-        self.twoFactorRequirementEnabled = try container.sdkDecodeIfPresent(.twoFactorRequirementEnabled)
-        self.membersAllowedRepositoryCreationType =
+        name = try container.sdkDecodeIfPresent(.name)
+        company = try container.sdkDecodeIfPresent(.company)
+        blog = try container.sdkDecodeIfPresent(.blog)
+        location = try container.sdkDecodeIfPresent(.location)
+        email = try container.sdkDecodeIfPresent(.email)
+        twitterUsername = try container.sdkDecodeIfPresent(.twitterUsername)
+        isVerified = try container.sdkDecodeIfPresent(.isVerified)
+        totalPrivateRepos = try container.sdkDecodeIfPresent(.totalPrivateRepos)
+        ownedPrivateRepos = try container.sdkDecodeIfPresent(.ownedPrivateRepos)
+        privateGists = try container.sdkDecodeIfPresent(.privateGists)
+        diskUsage = try container.sdkDecodeIfPresent(.diskUsage)
+        collaborators = try container.sdkDecodeIfPresent(.collaborators)
+        billingEmail = try container.sdkDecodeIfPresent(.billingEmail)
+        plan = try container.sdkDecodeIfPresent(.plan)
+        defaultRepositoryPermission = try container.sdkDecodeIfPresent(.defaultRepositoryPermission)
+        defaultRepositoryBranch = try container.sdkDecodeIfPresent(.defaultRepositoryBranch)
+        membersCanCreateRepositories = try container.sdkDecodeIfPresent(.membersCanCreateRepositories)
+        twoFactorRequirementEnabled = try container.sdkDecodeIfPresent(.twoFactorRequirementEnabled)
+        membersAllowedRepositoryCreationType =
             try container.sdkDecodeIfPresent(.membersAllowedRepositoryCreationType)
-        self.membersCanCreatePublicRepositories = try container.sdkDecodeIfPresent(.membersCanCreatePublicRepositories)
-        self.membersCanCreatePrivateRepositories =
+        membersCanCreatePublicRepositories = try container.sdkDecodeIfPresent(.membersCanCreatePublicRepositories)
+        membersCanCreatePrivateRepositories =
             try container.sdkDecodeIfPresent(.membersCanCreatePrivateRepositories)
-        self.membersCanCreateInternalRepositories =
+        membersCanCreateInternalRepositories =
             try container.sdkDecodeIfPresent(.membersCanCreateInternalRepositories)
-        self.membersCanCreatePages = try container.sdkDecodeIfPresent(.membersCanCreatePages)
-        self.membersCanCreatePublicPages = try container.sdkDecodeIfPresent(.membersCanCreatePublicPages)
-        self.membersCanCreatePrivatePages = try container.sdkDecodeIfPresent(.membersCanCreatePrivatePages)
-        self.membersCanDeleteRepositories = try container.sdkDecodeIfPresent(.membersCanDeleteRepositories)
-        self.membersCanChangeRepoVisibility = try container.sdkDecodeIfPresent(.membersCanChangeRepoVisibility)
-        self.membersCanInviteOutsideCollaborators =
+        membersCanCreatePages = try container.sdkDecodeIfPresent(.membersCanCreatePages)
+        membersCanCreatePublicPages = try container.sdkDecodeIfPresent(.membersCanCreatePublicPages)
+        membersCanCreatePrivatePages = try container.sdkDecodeIfPresent(.membersCanCreatePrivatePages)
+        membersCanDeleteRepositories = try container.sdkDecodeIfPresent(.membersCanDeleteRepositories)
+        membersCanChangeRepoVisibility = try container.sdkDecodeIfPresent(.membersCanChangeRepoVisibility)
+        membersCanInviteOutsideCollaborators =
             try container.sdkDecodeIfPresent(.membersCanInviteOutsideCollaborators)
-        self.membersCanDeleteIssues = try container.sdkDecodeIfPresent(.membersCanDeleteIssues)
-        self.displayCommenterFullNameSettingEnabled =
+        membersCanDeleteIssues = try container.sdkDecodeIfPresent(.membersCanDeleteIssues)
+        displayCommenterFullNameSettingEnabled =
             try container.sdkDecodeIfPresent(.displayCommenterFullNameSettingEnabled)
-        self.readersCanCreateDiscussions = try container.sdkDecodeIfPresent(.readersCanCreateDiscussions)
-        self.membersCanCreateTeams = try container.sdkDecodeIfPresent(.membersCanCreateTeams)
-        self.membersCanViewDependencyInsights = try container.sdkDecodeIfPresent(.membersCanViewDependencyInsights)
-        self.membersCanForkPrivateRepositories = try container.sdkDecodeIfPresent(.membersCanForkPrivateRepositories)
-        self.webCommitSignoffRequired = try container.sdkDecodeIfPresent(.webCommitSignoffRequired)
-        self.advancedSecurityEnabledForNewRepositories = try container.sdkDecodeIfPresent(
+        readersCanCreateDiscussions = try container.sdkDecodeIfPresent(.readersCanCreateDiscussions)
+        membersCanCreateTeams = try container.sdkDecodeIfPresent(.membersCanCreateTeams)
+        membersCanViewDependencyInsights = try container.sdkDecodeIfPresent(.membersCanViewDependencyInsights)
+        membersCanForkPrivateRepositories = try container.sdkDecodeIfPresent(.membersCanForkPrivateRepositories)
+        webCommitSignoffRequired = try container.sdkDecodeIfPresent(.webCommitSignoffRequired)
+        advancedSecurityEnabledForNewRepositories = try container.sdkDecodeIfPresent(
             .advancedSecurityEnabledForNewRepositories
         )
-        self.dependabotAlertsEnabledForNewRepositories = try container.sdkDecodeIfPresent(
+        dependabotAlertsEnabledForNewRepositories = try container.sdkDecodeIfPresent(
             .dependabotAlertsEnabledForNewRepositories
         )
-        self.dependabotSecurityUpdatesEnabledForNewRepositories = try container.sdkDecodeIfPresent(
+        dependabotSecurityUpdatesEnabledForNewRepositories = try container.sdkDecodeIfPresent(
             .dependabotSecurityUpdatesEnabledForNewRepositories
         )
-        self.dependencyGraphEnabledForNewRepositories = try container.sdkDecodeIfPresent(
+        dependencyGraphEnabledForNewRepositories = try container.sdkDecodeIfPresent(
             .dependencyGraphEnabledForNewRepositories
         )
-        self.secretScanningEnabledForNewRepositories = try container.sdkDecodeIfPresent(
+        secretScanningEnabledForNewRepositories = try container.sdkDecodeIfPresent(
             .secretScanningEnabledForNewRepositories
         )
-        self.secretScanningPushProtectionEnabledForNewRepositories = try container.sdkDecodeIfPresent(
+        secretScanningPushProtectionEnabledForNewRepositories = try container.sdkDecodeIfPresent(
             .secretScanningPushProtectionEnabledForNewRepositories
         )
-        self.secretScanningPushProtectionCustomLinkEnabled = try container.sdkDecodeIfPresent(
+        secretScanningPushProtectionCustomLinkEnabled = try container.sdkDecodeIfPresent(
             .secretScanningPushProtectionCustomLinkEnabled
         )
-        self.secretScanningPushProtectionCustomLink =
+        secretScanningPushProtectionCustomLink =
             try container.sdkDecodeIfPresent(.secretScanningPushProtectionCustomLink)
-        self.deployKeysEnabledForRepositories = try container.sdkDecodeIfPresent(.deployKeysEnabledForRepositories)
+        deployKeysEnabledForRepositories = try container.sdkDecodeIfPresent(.deployKeysEnabledForRepositories)
         try sdkValidateConstraints()
     }
 }
 
-extension OrganizationFull {
+public extension OrganizationFull {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         login: String,
         id: Int,
         nodeId: String,
@@ -521,22 +521,22 @@ extension OrganizationFull {
 
 extension OrganizationFull {
     func sdkValidateConstraints() throws {
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repos_url", self.reposUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.archivedAt {
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("repos_url", reposUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-        if let value = self.blog {
+        if let value = blog {
             try sdkValidateUri("blog", value)
         }
-        if let value = self.email {
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
-        if let value = self.billingEmail {
+        if let value = billingEmail {
             try sdkValidateEmail("billing_email", value)
         }
     }

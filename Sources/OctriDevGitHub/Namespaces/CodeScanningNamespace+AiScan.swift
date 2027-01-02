@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningNamespace {
+public extension CodeScanningNamespace {
     /// Gets the AI Scan setting stored on an organization. The response reports the value stored on the organization.
     /// Organization respects enterprise policy. The authenticated user must be an owner or security manager for the
     /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`,
     /// `repo`, or `write:org` scope to use this endpoint. Organization owners can use `admin:org` or `repo`; security
     /// managers need `write:org`.
-    public func getAiScanEnablementForOrg(
+    func getAiScanEnablementForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAiScanOrgSettings {
-        return try await CodeScanningMethods.codeScanningGetAiScanEnablementForOrg(
+        try await CodeScanningMethods.codeScanningGetAiScanEnablementForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -28,12 +28,12 @@ extension CodeScanningNamespace {
     /// enabling is rejected when the enterprise disallows AI Scan. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org`, `repo`, or `write:org` scope to use this endpoint. Organization owners can use
     /// `admin:org` or `repo`; security managers need `write:org`.
-    public func updateAiScanEnablementForOrg(
+    func updateAiScanEnablementForOrg(
         org: String,
         prScan: CodeScanningAiScanOrgEnablementUpdatePrScan? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAiScanOrgSettings {
-        return try await CodeScanningMethods.codeScanningUpdateAiScanEnablementForOrg(
+        try await CodeScanningMethods.codeScanningUpdateAiScanEnablementForOrg(
             config: config,
             org: org,
             prScan: prScan,
@@ -44,12 +44,12 @@ extension CodeScanningNamespace {
     /// Gets whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need the
     /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
     /// use this endpoint with only public repositories.
-    public func getAiScanEnablement(
+    func getAiScanEnablement(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAiScanEnablement {
-        return try await CodeScanningMethods.codeScanningGetAiScanEnablement(
+        try await CodeScanningMethods.codeScanningGetAiScanEnablement(
             config: config,
             owner: owner,
             repo: repo,
@@ -60,13 +60,13 @@ extension CodeScanningNamespace {
     /// Updates whether AI Scan is enabled for a repository. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use
     /// this endpoint with only public repositories.
-    public func updateAiScanEnablement(
+    func updateAiScanEnablement(
         owner: String,
         repo: String,
         prScan: CodeScanningAiScanEnablementUpdatePrScan? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAiScanEnablement {
-        return try await CodeScanningMethods.codeScanningUpdateAiScanEnablement(
+        try await CodeScanningMethods.codeScanningUpdateAiScanEnablement(
             config: config,
             owner: owner,
             repo: repo,

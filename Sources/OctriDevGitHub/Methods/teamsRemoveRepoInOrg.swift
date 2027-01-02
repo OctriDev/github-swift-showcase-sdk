@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// If the authenticated user is an organization owner or a team maintainer, they can remove any repositories from
     /// the team. To remove a repository from a team as an organization member, the authenticated user must have admin
     /// access to the repository and must be able to see the team. This does not delete the repository, it just removes
@@ -21,7 +21,7 @@ extension TeamsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func teamsRemoveRepoInOrg(
+    static func teamsRemoveRepoInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -39,7 +39,7 @@ extension TeamsMethods {
                 "/repos/",
                 sdkPathParameter("owner", owner),
                 "/",
-                sdkPathParameter("repo", repo)
+                sdkPathParameter("repo", repo),
             ].joined(),
             config: config,
             decoder: .empty,

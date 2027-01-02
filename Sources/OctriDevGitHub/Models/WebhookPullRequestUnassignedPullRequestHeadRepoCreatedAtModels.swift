@@ -9,7 +9,6 @@ public indirect enum WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt: S
 }
 
 extension WebhookPullRequestUnassignedPullRequestHeadRepoCreatedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -69,7 +68,7 @@ public struct WebhookPullRequestUnassignedPullRequestLabelsItem: Codable, Sendab
 
     public init(
         color: String,
-        `default`: Bool,
+        default: Bool,
         description: String?,
         id: Int,
         name: String,
@@ -77,27 +76,27 @@ public struct WebhookPullRequestUnassignedPullRequestLabelsItem: Codable, Sendab
         url: String
     ) throws {
         self.color = color
-        self.`default` = `default`
+        self.default = `default`
         self.description = description
         self.id = id
         self.name = name
         self.nodeId = nodeId
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookPullRequestUnassignedPullRequestLabelsItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestUnassignedPullRequestLabelsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.color = try container.sdkDecodeRequired(.color)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        color = try container.sdkDecodeRequired(.color)
+        self.default = try container.sdkDecodeRequired(.default)
+        description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -113,10 +112,10 @@ public struct WebhookPullRequestUnassignedPullRequestLinksIssue: Codable, Sendab
     }
 }
 
-extension WebhookPullRequestUnassignedPullRequestLinksIssue {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestUnassignedPullRequestLinksIssue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -144,14 +143,14 @@ public struct WebhookPullRequestUnassignedPullRequestHeadRepoPermissions: Codabl
     }
 }
 
-extension WebhookPullRequestUnassignedPullRequestHeadRepoPermissions {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestUnassignedPullRequestHeadRepoPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
+        admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        push = try container.sdkDecodeRequired(.push)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
+        triage = try container.sdkDecodeIfPresent(.triage)
     }
 }
 
@@ -347,7 +346,7 @@ public struct WebhookPullRequestUnassignedPullRequestHeadRepo: Codable, Sendable
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestUnassignedPullRequestHeadRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestUnassignedPullRequestHeadRepoPushedAt?,
         releasesUrl: String,
@@ -423,7 +422,7 @@ public struct WebhookPullRequestUnassignedPullRequestHeadRepo: Codable, Sendable
         self.openIssues = openIssues
         self.openIssuesCount = openIssuesCount
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.pullsUrl = pullsUrl
         self.pushedAt = pushedAt
         self.releasesUrl = releasesUrl

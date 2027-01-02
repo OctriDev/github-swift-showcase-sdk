@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Returns the hash algorithm used to store repository objects.
-    public func getHashAlgorithm(
+    func getHashAlgorithm(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryHashAlgorithm {
-        return try await ReposMethods.reposGetHashAlgorithm(
+        try await ReposMethods.reposGetHashAlgorithm(
             config: config,
             owner: owner,
             repo: repo,

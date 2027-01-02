@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesUpdateMilestone")
         let actual = try await client.issues.updateMilestone(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    milestoneNumber: 1,
-                    title: "v1.0",
-                    state: example.argument("state"),
-                    description: "Tracking milestone for version 1.0",
-                    dueOn: example.argument("dueOn")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            milestoneNumber: 1,
+            title: "v1.0",
+            state: example.argument("state"),
+            description: "Tracking milestone for version 1.0",
+            dueOn: example.argument("dueOn")
+        )
         try example.expect(actual)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
     /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
     /// scope to use this endpoint. If the repository is private, the `repo` scope is also required.
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListSelfHostedRunnersForOrg(
+    static func actionsListSelfHostedRunnersForOrg(
         config: ClientConfig,
         org: String,
         name: String? = nil,
@@ -35,7 +35,8 @@ extension ActionsMethods {
                 SdkQueryParameter("name", value: name),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListSelfHostedRunnersForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListSelfHostedRunnersForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListSelfHostedRunnersForOrgPaginated(
+    static func actionsListSelfHostedRunnersForOrgPaginated(
         config: ClientConfig,
         org: String,
         name: String? = nil,
@@ -70,13 +71,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListSelfHostedRunnersForOrgPage: Sendable {
+    struct ActionsListSelfHostedRunnersForOrgPage: Sendable {
         public let data: ActionsListSelfHostedRunnersForOrgResponse
         public let items: [Runner]
         public let hasMore: Bool
     }
 
-    public static func actionsListSelfHostedRunnersForOrgPages(
+    static func actionsListSelfHostedRunnersForOrgPages(
         config: ClientConfig,
         org: String,
         name: String? = nil,
@@ -84,7 +85,7 @@ extension ActionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListSelfHostedRunnersForOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListSelfHostedRunnersForOrg(
@@ -96,12 +97,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.runners
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListSelfHostedRunnersForOrgPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

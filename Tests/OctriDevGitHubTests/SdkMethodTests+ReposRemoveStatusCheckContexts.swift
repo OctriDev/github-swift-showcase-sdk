@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposRemoveStatusCheckContexts")
         let actual = try await client.repos.removeStatusCheckContexts(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    body: example.argument("body")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "branch",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposRemoveStatusCheckContexts", "404")
         await example.expectError(404) {
-        try await client.repos.removeStatusCheckContexts(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    body: example.argument("body")
-                )
+            try await client.repos.removeStatusCheckContexts(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                body: example.argument("body")
+            )
         }
     }
 }

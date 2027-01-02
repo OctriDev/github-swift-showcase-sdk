@@ -52,16 +52,16 @@ public struct WebhookSecurityAdvisoryPublished: Codable, Sendable {
     }
 }
 
-extension WebhookSecurityAdvisoryPublished {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecurityAdvisoryPublished {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.securityAdvisory = try container.sdkDecodeRequired(.securityAdvisory)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        securityAdvisory = try container.sdkDecodeRequired(.securityAdvisory)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 

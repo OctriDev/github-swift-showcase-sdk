@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Lists repositories a user has starred. If the specified user has a private profile, this endpoint returns an
     /// empty list unless the request is authenticated as that user. A request authenticated as the specified user
     /// returns starred repositories visible to the token even if the token has no OAuth scopes. This endpoint supports
@@ -24,7 +24,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReposStarredByUser(
+    static func activityListReposStarredByUser(
         config: ClientConfig,
         username: String,
         sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
@@ -42,7 +42,8 @@ extension ActivityMethods {
                 SdkQueryParameter("direction", value: direction),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListReposStarredByUser", options: requestOptions)
+            ], decoder: .json, operationId: "activityListReposStarredByUser", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

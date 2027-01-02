@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Lists the labels applied to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
     /// issue, and paginate the results with `page` and `per_page`.
     ///
     /// Lists all labels for an issue.
-    public func listLabelsOnIssue(
+    func listLabelsOnIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -20,7 +20,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Label] {
-        return try await IssuesMethods.issuesListLabelsOnIssue(
+        try await IssuesMethods.issuesListLabelsOnIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -35,7 +35,7 @@ extension IssuesNamespace {
     /// issue, and paginate the results with `page` and `per_page`.
     ///
     /// Lists all labels for an issue.
-    public func listLabelsOnIssuePaginated(
+    func listLabelsOnIssuePaginated(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -43,7 +43,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Label, Swift.Error> {
-        return IssuesMethods.issuesListLabelsOnIssuePaginated(
+        IssuesMethods.issuesListLabelsOnIssuePaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -59,14 +59,14 @@ extension IssuesNamespace {
     /// label is stored for human review rather than applied directly.
     ///
     /// Adds labels to an issue.
-    public func addLabels(
+    func addLabels(
         owner: String,
         repo: String,
         issueNumber: Int,
         body: IssuesAddLabelsRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Label] {
-        return try await IssuesMethods.issuesAddLabels(
+        try await IssuesMethods.issuesAddLabels(
             config: config,
             owner: owner,
             repo: repo,
@@ -80,14 +80,14 @@ extension IssuesNamespace {
     /// as a direct array; unlike adding labels, this operation removes labels that are not included in the request.
     ///
     /// Removes any previous labels and sets the new labels for an issue.
-    public func setLabels(
+    func setLabels(
         owner: String,
         repo: String,
         issueNumber: Int,
         body: IssuesSetLabelsRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Label] {
-        return try await IssuesMethods.issuesSetLabels(
+        try await IssuesMethods.issuesSetLabels(
             config: config,
             owner: owner,
             repo: repo,
@@ -102,13 +102,13 @@ extension IssuesNamespace {
     ///
     /// Removes all labels from an issue.
     @discardableResult
-    public func removeAllLabels(
+    func removeAllLabels(
         owner: String,
         repo: String,
         issueNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IssuesMethods.issuesRemoveAllLabels(
+        try await IssuesMethods.issuesRemoveAllLabels(
             config: config,
             owner: owner,
             repo: repo,
@@ -122,14 +122,14 @@ extension IssuesNamespace {
     ///
     /// Removes the specified label from the issue, and returns the remaining labels on the issue. This endpoint returns
     /// a `404 Not Found` status if the label does not exist.
-    public func removeLabel(
+    func removeLabel(
         owner: String,
         repo: String,
         issueNumber: Int,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Label] {
-        return try await IssuesMethods.issuesRemoveLabel(
+        try await IssuesMethods.issuesRemoveLabel(
             config: config,
             owner: owner,
             repo: repo,

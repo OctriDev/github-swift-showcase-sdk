@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Replaces all repositories for an organization variable that is available to selected repositories. Organization
     /// variables that are available to selected repositories have their `visibility` field set to `selected`.
     /// Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///   - name: The name of the variable.
     ///   - selectedRepositoryIds: The IDs of the repositories that can access the
     ///     organization variable.
-    public static func actionsSetSelectedReposForOrgVariable(
+    static func actionsSetSelectedReposForOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -35,7 +35,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/variables/",
                 sdkPathParameter("name", name),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,7 +60,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - name: The name of the variable.
-    public static func actionsAddSelectedRepoToOrgVariable(
+    static func actionsAddSelectedRepoToOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -75,7 +75,7 @@ extension ActionsMethods {
                 "/actions/variables/",
                 sdkPathParameter("name", name),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -91,6 +91,6 @@ struct ActionsSetSelectedReposForOrgVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

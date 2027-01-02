@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
     /// user must be an organization owner.
     ///
@@ -18,7 +18,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListInvitationTeams(
+    static func orgsListInvitationTeams(
         config: ClientConfig,
         org: String,
         invitationId: Int,
@@ -33,7 +33,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/invitations/",
                 sdkPathParameter("invitation_id", invitationId),
-                "/teams"
+                "/teams",
             ].joined(),
             config: config,
             query: [
@@ -43,7 +43,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListInvitationTeams",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -57,7 +58,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListInvitationTeamsPaginated(
+    static func orgsListInvitationTeamsPaginated(
         config: ClientConfig,
         org: String,
         invitationId: Int,
@@ -77,13 +78,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListInvitationTeamsPage: Sendable {
+    struct OrgsListInvitationTeamsPage: Sendable {
         public let data: [Team]
         public let items: [Team]
         public let hasMore: Bool
     }
 
-    public static func orgsListInvitationTeamsPages(
+    static func orgsListInvitationTeamsPages(
         config: ClientConfig,
         org: String,
         invitationId: Int,
@@ -91,7 +92,7 @@ extension OrgsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListInvitationTeamsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListInvitationTeams(
@@ -102,7 +103,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsListInvitationTeamsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

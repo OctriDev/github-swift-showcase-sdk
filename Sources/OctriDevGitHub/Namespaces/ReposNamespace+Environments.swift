@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
     /// app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func getAllEnvironments(
+    func getAllEnvironments(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReposGetAllEnvironmentsResponse {
-        return try await ReposMethods.reposGetAllEnvironments(
+        try await ReposMethods.reposGetAllEnvironments(
             config: config,
             owner: owner,
             repo: repo,
@@ -31,14 +31,14 @@ extension ReposNamespace {
     /// Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
     /// app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func getAllEnvironmentsPaginated(
+    func getAllEnvironmentsPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Environment, Swift.Error> {
-        return ReposMethods.reposGetAllEnvironmentsPaginated(
+        ReposMethods.reposGetAllEnvironmentsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -52,13 +52,13 @@ extension ReposNamespace {
     /// environment, see "Get a deployment branch policy." Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
     /// a private repository.
-    public func getEnvironment(
+    func getEnvironment(
         owner: String,
         repo: String,
         environmentName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Environment {
-        return try await ReposMethods.reposGetEnvironment(
+        try await ReposMethods.reposGetEnvironment(
             config: config,
             owner: owner,
             repo: repo,
@@ -72,7 +72,7 @@ extension ReposNamespace {
     /// must match in order to deploy to this environment, see "Deployment branch policies." > [!NOTE] > To create or
     /// update secrets for an environment, see "GitHub Actions secrets." OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
-    public func createOrUpdateEnvironment(
+    func createOrUpdateEnvironment(
         owner: String,
         repo: String,
         environmentName: String,
@@ -82,7 +82,7 @@ extension ReposNamespace {
         deploymentBranchPolicy: DeploymentBranchPolicySettings? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Environment {
-        return try await ReposMethods.reposCreateOrUpdateEnvironment(
+        try await ReposMethods.reposCreateOrUpdateEnvironment(
             config: config,
             owner: owner,
             repo: repo,
@@ -97,13 +97,13 @@ extension ReposNamespace {
 
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func deleteAnEnvironment(
+    func deleteAnEnvironment(
         owner: String,
         repo: String,
         environmentName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteAnEnvironment(
+        try await ReposMethods.reposDeleteAnEnvironment(
             config: config,
             owner: owner,
             repo: repo,
@@ -115,7 +115,7 @@ extension ReposNamespace {
     /// Lists the deployment branch policies for an environment. Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
     /// a private repository.
-    public func listDeploymentBranchPolicies(
+    func listDeploymentBranchPolicies(
         owner: String,
         repo: String,
         environmentName: String,
@@ -123,7 +123,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReposListDeploymentBranchPoliciesResponse {
-        return try await ReposMethods.reposListDeploymentBranchPolicies(
+        try await ReposMethods.reposListDeploymentBranchPolicies(
             config: config,
             owner: owner,
             repo: repo,
@@ -137,7 +137,7 @@ extension ReposNamespace {
     /// Lists the deployment branch policies for an environment. Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
     /// a private repository.
-    public func listDeploymentBranchPoliciesPaginated(
+    func listDeploymentBranchPoliciesPaginated(
         owner: String,
         repo: String,
         environmentName: String,
@@ -145,7 +145,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DeploymentBranchPolicy, Swift.Error> {
-        return ReposMethods.reposListDeploymentBranchPoliciesPaginated(
+        ReposMethods.reposListDeploymentBranchPoliciesPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -158,7 +158,7 @@ extension ReposNamespace {
 
     /// Creates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
-    public func createDeploymentBranchPolicy(
+    func createDeploymentBranchPolicy(
         owner: String,
         repo: String,
         environmentName: String,
@@ -166,7 +166,7 @@ extension ReposNamespace {
         type: DeploymentBranchPolicyNamePatternWithTypeType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentBranchPolicy {
-        return try await ReposMethods.reposCreateDeploymentBranchPolicy(
+        try await ReposMethods.reposCreateDeploymentBranchPolicy(
             config: config,
             owner: owner,
             repo: repo,
@@ -178,18 +178,18 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Gets a deployment branch or tag policy for an environment. Anyone with read access to the repository can use
     /// this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint
     /// with a private repository.
-    public func getDeploymentBranchPolicy(
+    func getDeploymentBranchPolicy(
         owner: String,
         repo: String,
         environmentName: String,
         branchPolicyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentBranchPolicy {
-        return try await ReposMethods.reposGetDeploymentBranchPolicy(
+        try await ReposMethods.reposGetDeploymentBranchPolicy(
             config: config,
             owner: owner,
             repo: repo,
@@ -201,7 +201,7 @@ extension ReposNamespace {
 
     /// Updates a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
-    public func updateDeploymentBranchPolicy(
+    func updateDeploymentBranchPolicy(
         owner: String,
         repo: String,
         environmentName: String,
@@ -209,7 +209,7 @@ extension ReposNamespace {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentBranchPolicy {
-        return try await ReposMethods.reposUpdateDeploymentBranchPolicy(
+        try await ReposMethods.reposUpdateDeploymentBranchPolicy(
             config: config,
             owner: owner,
             repo: repo,
@@ -223,14 +223,14 @@ extension ReposNamespace {
     /// Deletes a deployment branch or tag policy for an environment. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func deleteDeploymentBranchPolicy(
+    func deleteDeploymentBranchPolicy(
         owner: String,
         repo: String,
         environmentName: String,
         branchPolicyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteDeploymentBranchPolicy(
+        try await ReposMethods.reposDeleteDeploymentBranchPolicy(
             config: config,
             owner: owner,
             repo: repo,
@@ -246,13 +246,13 @@ extension ReposNamespace {
     /// [documentation for the `GET /apps/{app_slug}` endpoint](https://docs.github.com/rest/apps/apps#get-an-app).
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func getAllDeploymentProtectionRules(
+    func getAllDeploymentProtectionRules(
         environmentName: String,
         repo: String,
         owner: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReposGetAllDeploymentProtectionRulesResponse {
-        return try await ReposMethods.reposGetAllDeploymentProtectionRules(
+        try await ReposMethods.reposGetAllDeploymentProtectionRules(
             config: config,
             environmentName: environmentName,
             repo: repo,
@@ -267,14 +267,14 @@ extension ReposNamespace {
     /// endpoint](https://docs.github.com/rest/apps/apps#get-an-app), as well as the guide to creating custom deployment
     /// protection rules. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
-    public func createDeploymentProtectionRule(
+    func createDeploymentProtectionRule(
         environmentName: String,
         repo: String,
         owner: String,
         integrationId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentProtectionRule {
-        return try await ReposMethods.reposCreateDeploymentProtectionRule(
+        try await ReposMethods.reposCreateDeploymentProtectionRule(
             config: config,
             environmentName: environmentName,
             repo: repo,
@@ -289,7 +289,7 @@ extension ReposNamespace {
     /// environments, see "Using environments for deployment." For more information about the app that is providing this
     /// custom deployment rule, see "[GET an app](https://docs.github.com/rest/apps/apps#get-an-app)". OAuth app tokens
     /// and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
-    public func listCustomDeploymentRuleIntegrations(
+    func listCustomDeploymentRuleIntegrations(
         environmentName: String,
         repo: String,
         owner: String,
@@ -297,7 +297,7 @@ extension ReposNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReposListCustomDeploymentRuleIntegrationsResponse {
-        return try await ReposMethods.reposListCustomDeploymentRuleIntegrations(
+        try await ReposMethods.reposListCustomDeploymentRuleIntegrations(
             config: config,
             environmentName: environmentName,
             repo: repo,
@@ -313,14 +313,14 @@ extension ReposNamespace {
     /// more information about the app that is providing this custom deployment rule, see [`GET
     /// /apps/{app_slug}`](https://docs.github.com/rest/apps/apps#get-an-app). OAuth app tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint with a private repository.
-    public func getCustomDeploymentProtectionRule(
+    func getCustomDeploymentProtectionRule(
         owner: String,
         repo: String,
         environmentName: String,
         protectionRuleId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentProtectionRule {
-        return try await ReposMethods.reposGetCustomDeploymentProtectionRule(
+        try await ReposMethods.reposGetCustomDeploymentProtectionRule(
             config: config,
             owner: owner,
             repo: repo,
@@ -334,14 +334,14 @@ extension ReposNamespace {
     /// permissions to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint.
     @discardableResult
-    public func disableDeploymentProtectionRule(
+    func disableDeploymentProtectionRule(
         environmentName: String,
         repo: String,
         owner: String,
         protectionRuleId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDisableDeploymentProtectionRule(
+        try await ReposMethods.reposDisableDeploymentProtectionRule(
             config: config,
             environmentName: environmentName,
             repo: repo,

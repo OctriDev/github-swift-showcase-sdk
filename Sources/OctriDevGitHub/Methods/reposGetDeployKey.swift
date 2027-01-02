@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the key whose details you
     /// need.
     ///
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - keyId: The unique identifier of the key.
-    public static func reposGetDeployKey(
+    static func reposGetDeployKey(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/keys/",
-                sdkPathParameter("key_id", keyId)
+                sdkPathParameter("key_id", keyId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -51,7 +51,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - keyId: The unique identifier of the key.
-    public static func reposDeleteDeployKey(
+    static func reposDeleteDeployKey(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -66,7 +66,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/keys/",
-                sdkPathParameter("key_id", keyId)
+                sdkPathParameter("key_id", keyId),
             ].joined(),
             config: config,
             decoder: .empty,

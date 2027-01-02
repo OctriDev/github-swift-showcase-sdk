@@ -24,7 +24,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("metaGetAllVersions", "404")
         await example.expectError(404) {
-        try await client.meta.getAllVersions()
+            try await client.meta.getAllVersions()
         }
     }
 
@@ -32,8 +32,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("metaGetOctocat")
         let actual = try await client.meta.getOctocat(
-                    s: "s"
-                )
+            s: "s"
+        )
         try example.expect(actual)
     }
 

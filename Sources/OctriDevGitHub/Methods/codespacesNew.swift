@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Gets the default attributes for codespaces created by the user with the repository. OAuth app tokens and
     /// personal access tokens (classic) need the `codespace` scope to use this endpoint.
     ///
@@ -20,7 +20,7 @@ extension CodespacesMethods {
     ///     specified, the default branch will be checked.
     ///   - clientIp: An alternative IP for default location auto-detection, such as
     ///     when proxying a request.
-    public static func codespacesPreFlightWithRepoForAuthenticatedUser(
+    static func codespacesPreFlightWithRepoForAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,23 +30,24 @@ extension CodespacesMethods {
     ) async throws -> CodespacesPreFlightWithRepoForAuthenticatedUserResponse {
         let responseEnvelope: SdkResponse<CodespacesPreFlightWithRepoForAuthenticatedUserResponse> =
             try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/codespaces/new"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("ref", value: ref),
-                SdkQueryParameter("client_ip", value: clientIp),
-            ],
-            decoder: .json,
-            operationId: "codespacesPreFlightWithRepoForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+                "GET",
+                [
+                    "/repos/",
+                    sdkPathParameter("owner", owner),
+                    "/",
+                    sdkPathParameter("repo", repo),
+                    "/codespaces/new",
+                ].joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("ref", value: ref),
+                    SdkQueryParameter("client_ip", value: clientIp),
+                ],
+                decoder: .json,
+                operationId: "codespacesPreFlightWithRepoForAuthenticatedUser",
+                options: requestOptions,
+                errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+            )
         return responseEnvelope.data
     }
 }

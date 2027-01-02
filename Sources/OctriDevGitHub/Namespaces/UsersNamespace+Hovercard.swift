@@ -7,20 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Provides hovercard information. You can find out more about someone in relation to their pull requests, issues,
     /// repositories, and organizations. The `subject_type` and `subject_id` parameters provide context for the person's
     /// hovercard, which returns more information than without the parameters. For example, if you wanted to find out
     /// more about `octocat` who owns the `Spoon-Knife` repository, you would use a `subject_type` value of `repository`
     /// and a `subject_id` value of `1300192` (the ID of the `Spoon-Knife` repository). OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getContextForUser(
+    func getContextForUser(
         username: String,
         subjectType: UsersGetContextForUserSubjectType? = nil,
         subjectId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Hovercard {
-        return try await UsersMethods.usersGetContextForUser(
+        try await UsersMethods.usersGetContextForUser(
             config: config,
             username: username,
             subjectType: subjectType,

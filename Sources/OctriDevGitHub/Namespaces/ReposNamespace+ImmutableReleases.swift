@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Shows whether immutable releases are enabled or disabled. Also identifies whether immutability is being enforced
     /// by the repository owner. The authenticated user must have admin read access to the repository.
-    public func checkImmutableReleases(
+    func checkImmutableReleases(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckImmutableReleases {
-        return try await ReposMethods.reposCheckImmutableReleases(
+        try await ReposMethods.reposCheckImmutableReleases(
             config: config,
             owner: owner,
             repo: repo,
@@ -25,12 +25,12 @@ extension ReposNamespace {
 
     /// Enables immutable releases for a repository. The authenticated user must have admin access to the repository.
     @discardableResult
-    public func enableImmutableReleases(
+    func enableImmutableReleases(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposEnableImmutableReleases(
+        try await ReposMethods.reposEnableImmutableReleases(
             config: config,
             owner: owner,
             repo: repo,
@@ -40,12 +40,12 @@ extension ReposNamespace {
 
     /// Disables immutable releases for a repository. The authenticated user must have admin access to the repository.
     @discardableResult
-    public func disableImmutableReleases(
+    func disableImmutableReleases(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDisableImmutableReleases(
+        try await ReposMethods.reposDisableImmutableReleases(
             config: config,
             owner: owner,
             repo: repo,

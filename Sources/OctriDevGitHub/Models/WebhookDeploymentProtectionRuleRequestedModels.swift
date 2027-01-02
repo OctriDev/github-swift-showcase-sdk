@@ -79,22 +79,22 @@ public struct WebhookDeploymentProtectionRuleRequested: Codable, Sendable {
     }
 }
 
-extension WebhookDeploymentProtectionRuleRequested {
-    public init(from decoder: Decoder) throws {
+public extension WebhookDeploymentProtectionRuleRequested {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.event = try container.sdkDecodeIfPresent(.event)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.deploymentCallbackUrl = try container.sdkDecodeIfPresent(.deploymentCallbackUrl)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
-        if let value = self.deploymentCallbackUrl {
+        action = try container.sdkDecodeIfPresent(.action)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        event = try container.sdkDecodeIfPresent(.event)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        deploymentCallbackUrl = try container.sdkDecodeIfPresent(.deploymentCallbackUrl)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        sender = try container.sdkDecodeIfPresent(.sender)
+        if let value = deploymentCallbackUrl {
             try sdkValidateUri("deployment_callback_url", value)
         }
     }

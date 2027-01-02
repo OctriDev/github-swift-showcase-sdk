@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projectsGetFieldForUser")
         let actual = try await client.projects.getFieldForUser(
-                    projectNumber: 1,
-                    fieldId: 1,
-                    username: "Example Name"
-                )
+            projectNumber: 1,
+            fieldId: 1,
+            username: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projectsGetFieldForUser", "401")
         await example.expectError(401) {
-        try await client.projects.getFieldForUser(
-                    projectNumber: 1,
-                    fieldId: 1,
-                    username: "Example Name"
-                )
+            try await client.projects.getFieldForUser(
+                projectNumber: 1,
+                fieldId: 1,
+                username: "Example Name"
+            )
         }
     }
 }

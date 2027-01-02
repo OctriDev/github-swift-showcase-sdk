@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testActionsSetArtifactAndLogRetentionSettingsRepository() async throws {
         let client = try mockClient()
         _ = try await client.actions.setArtifactAndLogRetentionSettingsRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    days: 90
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            days: 90
+        )
     }
 
     func testActionsSetArtifactAndLogRetentionSettingsRepository404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsSetArtifactAndLogRetentionSettingsRepository", "404")
         await example.expectError(404) {
-        try await client.actions.setArtifactAndLogRetentionSettingsRepository(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    days: 90
-                )
+            try await client.actions.setArtifactAndLogRetentionSettingsRepository(
+                owner: "octocat",
+                repo: "Hello-World",
+                days: 90
+            )
         }
     }
 }

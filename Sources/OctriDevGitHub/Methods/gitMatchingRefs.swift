@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// Returns an array of references from your Git database that match the supplied name. The `:ref` in the URL must
     /// be formatted as `heads/<branch name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn't exist
     /// in the repository, but existing refs start with `:ref`, they will be returned as an array. When you use this
@@ -28,7 +28,7 @@ extension GitMethods {
     ///   - ref: The Git reference. For more information, see "[Git
     ///     References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
     ///     the Git documentation.
-    public static func gitListMatchingRefs(
+    static func gitListMatchingRefs(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -43,7 +43,7 @@ extension GitMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/git/matching-refs/",
-                sdkPathParameter("ref", ref)
+                sdkPathParameter("ref", ref),
             ].joined(),
             config: config,
             decoder: .json,

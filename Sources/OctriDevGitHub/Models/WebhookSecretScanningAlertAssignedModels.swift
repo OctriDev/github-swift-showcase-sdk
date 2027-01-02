@@ -56,17 +56,17 @@ public struct WebhookSecretScanningAlertAssigned: Codable, Sendable {
     }
 }
 
-extension WebhookSecretScanningAlertAssigned {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSecretScanningAlertAssigned {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.alert = try container.sdkDecodeRequired(.alert)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.assignee = try container.sdkDecodeIfPresent(.assignee)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.sender = try container.sdkDecodeIfPresent(.sender)
+        action = try container.sdkDecodeRequired(.action)
+        alert = try container.sdkDecodeRequired(.alert)
+        repository = try container.sdkDecodeRequired(.repository)
+        assignee = try container.sdkDecodeIfPresent(.assignee)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        sender = try container.sdkDecodeIfPresent(.sender)
     }
 }
 

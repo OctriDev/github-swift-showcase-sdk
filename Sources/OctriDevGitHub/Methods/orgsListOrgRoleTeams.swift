@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists the teams that are assigned to an organization role. For more information on organization roles, see
     /// "Using organization roles." To use this endpoint, you must be an administrator for the organization. OAuth app
     /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -19,7 +19,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListOrgRoleTeams(
+    static func orgsListOrgRoleTeams(
         config: ClientConfig,
         org: String,
         roleId: Int,
@@ -34,13 +34,14 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/organization-roles/",
                 sdkPathParameter("role_id", roleId),
-                "/teams"
+                "/teams",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListOrgRoleTeams", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListOrgRoleTeams", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -55,7 +56,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListOrgRoleTeamsPaginated(
+    static func orgsListOrgRoleTeamsPaginated(
         config: ClientConfig,
         org: String,
         roleId: Int,
@@ -75,13 +76,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListOrgRoleTeamsPage: Sendable {
+    struct OrgsListOrgRoleTeamsPage: Sendable {
         public let data: [TeamRoleAssignment]
         public let items: [TeamRoleAssignment]
         public let hasMore: Bool
     }
 
-    public static func orgsListOrgRoleTeamsPages(
+    static func orgsListOrgRoleTeamsPages(
         config: ClientConfig,
         org: String,
         roleId: Int,
@@ -89,7 +90,7 @@ extension OrgsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListOrgRoleTeamsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListOrgRoleTeams(
@@ -100,7 +101,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsListOrgRoleTeamsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

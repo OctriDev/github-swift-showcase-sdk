@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesCreateFork")
         await example.expectRefusal {
-        try await client.securityAdvisories.createFork(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ghsaId: "ghsa-1"
-                )
+            try await client.securityAdvisories.createFork(
+                owner: "octocat",
+                repo: "Hello-World",
+                ghsaId: "ghsa-1"
+            )
         }
     }
 
@@ -22,11 +22,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("securityAdvisoriesCreateFork", "400")
         await example.expectError(400) {
-        try await client.securityAdvisories.createFork(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ghsaId: "ghsa-1"
-                )
+            try await client.securityAdvisories.createFork(
+                owner: "octocat",
+                repo: "Hello-World",
+                ghsaId: "ghsa-1"
+            )
         }
     }
 
@@ -34,19 +34,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesCreatePrivateVulnerabilityReport")
         await example.expectRefusal {
-        try await client.securityAdvisories.createPrivateVulnerabilityReport(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        summary: "A newly discovered vulnerability",
-                        description: "A more in-depth description of what the problem is.",
-                        vulnerabilities: example.argument("vulnerabilities"),
-                        cweIds: ["CWE-123"],
-                        severity: example.argument("severity"),
-                        cvssVectorString: example.argument("cvssVectorString"),
-                        startPrivateFork: example.argument("cvssVectorString")
-                    )
+            try await client.securityAdvisories.createPrivateVulnerabilityReport(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    summary: "A newly discovered vulnerability",
+                    description: "A more in-depth description of what the problem is.",
+                    vulnerabilities: example.argument("vulnerabilities"),
+                    cweIds: ["CWE-123"],
+                    severity: example.argument("severity"),
+                    cvssVectorString: example.argument("cvssVectorString"),
+                    startPrivateFork: example.argument("cvssVectorString")
                 )
+            )
         }
     }
 
@@ -54,19 +54,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("securityAdvisoriesCreatePrivateVulnerabilityReport", "403")
         await example.expectError(403) {
-        try await client.securityAdvisories.createPrivateVulnerabilityReport(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        summary: "A newly discovered vulnerability",
-                        description: "A more in-depth description of what the problem is.",
-                        vulnerabilities: example.argument("vulnerabilities"),
-                        cweIds: ["CWE-123"],
-                        severity: example.argument("severity"),
-                        cvssVectorString: example.argument("cvssVectorString"),
-                        startPrivateFork: example.argument("cvssVectorString")
-                    )
+            try await client.securityAdvisories.createPrivateVulnerabilityReport(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    summary: "A newly discovered vulnerability",
+                    description: "A more in-depth description of what the problem is.",
+                    vulnerabilities: example.argument("vulnerabilities"),
+                    cweIds: ["CWE-123"],
+                    severity: example.argument("severity"),
+                    cvssVectorString: example.argument("cvssVectorString"),
+                    startPrivateFork: example.argument("cvssVectorString")
                 )
+            )
         }
     }
 
@@ -74,21 +74,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesCreateRepositoryAdvisory")
         await example.expectRefusal {
-        try await client.securityAdvisories.createRepositoryAdvisory(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreateRepositoryAdvisoryOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        summary: "A new important advisory",
-                        description: "A more in-depth description of what the problem is.",
-                        vulnerabilities: example.argument("vulnerabilities"),
-                        cveId: example.argument("cveId"),
-                        cweIds: ["CWE-1101", "CWE-20"],
-                        credits: example.argument("credits"),
-                        severity: example.argument("severity"),
-                        cvssVectorString: example.argument("cveId"),
-                        startPrivateFork: example.argument("cveId")
-                    )
+            try await client.securityAdvisories.createRepositoryAdvisory(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreateRepositoryAdvisoryOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    summary: "A new important advisory",
+                    description: "A more in-depth description of what the problem is.",
+                    vulnerabilities: example.argument("vulnerabilities"),
+                    cveId: example.argument("cveId"),
+                    cweIds: ["CWE-1101", "CWE-20"],
+                    credits: example.argument("credits"),
+                    severity: example.argument("severity"),
+                    cvssVectorString: example.argument("cveId"),
+                    startPrivateFork: example.argument("cveId")
                 )
+            )
         }
     }
 
@@ -96,21 +96,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("securityAdvisoriesCreateRepositoryAdvisory", "403")
         await example.expectError(403) {
-        try await client.securityAdvisories.createRepositoryAdvisory(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreateRepositoryAdvisoryOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        summary: "A new important advisory",
-                        description: "A more in-depth description of what the problem is.",
-                        vulnerabilities: example.argument("vulnerabilities"),
-                        cveId: example.argument("cveId"),
-                        cweIds: ["CWE-1101", "CWE-20"],
-                        credits: example.argument("credits"),
-                        severity: example.argument("severity"),
-                        cvssVectorString: example.argument("cveId"),
-                        startPrivateFork: example.argument("cveId")
-                    )
+            try await client.securityAdvisories.createRepositoryAdvisory(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreateRepositoryAdvisoryOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    summary: "A new important advisory",
+                    description: "A more in-depth description of what the problem is.",
+                    vulnerabilities: example.argument("vulnerabilities"),
+                    cveId: example.argument("cveId"),
+                    cweIds: ["CWE-1101", "CWE-20"],
+                    credits: example.argument("credits"),
+                    severity: example.argument("severity"),
+                    cvssVectorString: example.argument("cveId"),
+                    startPrivateFork: example.argument("cveId")
                 )
+            )
         }
     }
 
@@ -118,10 +118,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesCreateRepositoryAdvisoryCveRequest")
         let actual = try await client.securityAdvisories.createRepositoryAdvisoryCveRequest(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ghsaId: "ghsa-1"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ghsaId: "ghsa-1"
+        )
         try example.expect(actual)
     }
 
@@ -129,11 +129,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("securityAdvisoriesCreateRepositoryAdvisoryCveRequest", "400")
         await example.expectError(400) {
-        try await client.securityAdvisories.createRepositoryAdvisoryCveRequest(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ghsaId: "ghsa-1"
-                )
+            try await client.securityAdvisories.createRepositoryAdvisoryCveRequest(
+                owner: "octocat",
+                repo: "Hello-World",
+                ghsaId: "ghsa-1"
+            )
         }
     }
 
@@ -141,8 +141,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesGetGlobalAdvisory")
         let actual = try await client.securityAdvisories.getGlobalAdvisory(
-                    ghsaId: "ghsa-1"
-                )
+            ghsaId: "ghsa-1"
+        )
         try example.expect(actual)
     }
 
@@ -150,9 +150,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("securityAdvisoriesGetGlobalAdvisory", "404")
         await example.expectError(404) {
-        try await client.securityAdvisories.getGlobalAdvisory(
-                    ghsaId: "ghsa-1"
-                )
+            try await client.securityAdvisories.getGlobalAdvisory(
+                ghsaId: "ghsa-1"
+            )
         }
     }
 
@@ -160,11 +160,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesGetRepositoryAdvisory")
         await example.expectRefusal {
-        try await client.securityAdvisories.getRepositoryAdvisory(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ghsaId: "ghsa-1"
-                )
+            try await client.securityAdvisories.getRepositoryAdvisory(
+                owner: "octocat",
+                repo: "Hello-World",
+                ghsaId: "ghsa-1"
+            )
         }
     }
 
@@ -172,11 +172,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("securityAdvisoriesGetRepositoryAdvisory", "403")
         await example.expectError(403) {
-        try await client.securityAdvisories.getRepositoryAdvisory(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ghsaId: "ghsa-1"
-                )
+            try await client.securityAdvisories.getRepositoryAdvisory(
+                owner: "octocat",
+                repo: "Hello-World",
+                ghsaId: "ghsa-1"
+            )
         }
     }
 
@@ -184,27 +184,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesListGlobalAdvisories")
         let actual = try await client.securityAdvisories.listGlobalAdvisories(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesListGlobalAdvisoriesOptions(
-                        ghsaId: "ghsa-1",
-                        type: example.argument("type"),
-                        cveId: "cve-1",
-                        ecosystem: example.argument("ecosystem"),
-                        severity: example.argument("severity"),
-                        cwes: example.argument("cwes"),
-                        isWithdrawn: false,
-                        affects: example.argument("affects"),
-                        published: "published",
-                        updated: "2024-01-01T00:00:00Z",
-                        modified: "modified",
-                        epssPercentage: "epss_percentage",
-                        epssPercentile: "epss_percentile",
-                        before: "before",
-                        after: "after",
-                        direction: example.argument("direction"),
-                        perPage: 30,
-                        sort: example.argument("published")
-                    )
-                )
+            options: SecurityAdvisoriesMethods.SecurityAdvisoriesListGlobalAdvisoriesOptions(
+                ghsaId: "ghsa-1",
+                type: example.argument("type"),
+                cveId: "cve-1",
+                ecosystem: example.argument("ecosystem"),
+                severity: example.argument("severity"),
+                cwes: example.argument("cwes"),
+                isWithdrawn: false,
+                affects: example.argument("affects"),
+                published: "published",
+                updated: "2024-01-01T00:00:00Z",
+                modified: "modified",
+                epssPercentage: "epss_percentage",
+                epssPercentile: "epss_percentile",
+                before: "before",
+                after: "after",
+                direction: example.argument("direction"),
+                perPage: 30,
+                sort: example.argument("published")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -212,28 +212,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("securityAdvisoriesListGlobalAdvisories", "422")
         await example.expectError(422) {
-        try await client.securityAdvisories.listGlobalAdvisories(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesListGlobalAdvisoriesOptions(
-                        ghsaId: "ghsa-1",
-                        type: example.argument("type"),
-                        cveId: "cve-1",
-                        ecosystem: example.argument("ecosystem"),
-                        severity: example.argument("severity"),
-                        cwes: example.argument("cwes"),
-                        isWithdrawn: false,
-                        affects: example.argument("affects"),
-                        published: "published",
-                        updated: "2024-01-01T00:00:00Z",
-                        modified: "modified",
-                        epssPercentage: "epss_percentage",
-                        epssPercentile: "epss_percentile",
-                        before: "before",
-                        after: "after",
-                        direction: example.argument("direction"),
-                        perPage: 30,
-                        sort: example.argument("published")
-                    )
+            try await client.securityAdvisories.listGlobalAdvisories(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesListGlobalAdvisoriesOptions(
+                    ghsaId: "ghsa-1",
+                    type: example.argument("type"),
+                    cveId: "cve-1",
+                    ecosystem: example.argument("ecosystem"),
+                    severity: example.argument("severity"),
+                    cwes: example.argument("cwes"),
+                    isWithdrawn: false,
+                    affects: example.argument("affects"),
+                    published: "published",
+                    updated: "2024-01-01T00:00:00Z",
+                    modified: "modified",
+                    epssPercentage: "epss_percentage",
+                    epssPercentile: "epss_percentile",
+                    before: "before",
+                    after: "after",
+                    direction: example.argument("direction"),
+                    perPage: 30,
+                    sort: example.argument("published")
                 )
+            )
         }
     }
 
@@ -241,15 +241,15 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesListOrgRepositoryAdvisories")
         await example.expectRefusal {
-        try await client.securityAdvisories.listOrgRepositoryAdvisories(
-                    org: "org",
-                    direction: example.argument("direction"),
-                    sort: example.argument("sort"),
-                    before: "before",
-                    after: "after",
-                    perPage: 30,
-                    state: example.argument("state")
-                )
+            try await client.securityAdvisories.listOrgRepositoryAdvisories(
+                org: "org",
+                direction: example.argument("direction"),
+                sort: example.argument("sort"),
+                before: "before",
+                after: "after",
+                perPage: 30,
+                state: example.argument("state")
+            )
         }
     }
 
@@ -257,15 +257,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("securityAdvisoriesListOrgRepositoryAdvisories", "400")
         await example.expectError(400) {
-        try await client.securityAdvisories.listOrgRepositoryAdvisories(
-                    org: "org",
-                    direction: example.argument("direction"),
-                    sort: example.argument("sort"),
-                    before: "before",
-                    after: "after",
-                    perPage: 30,
-                    state: example.argument("state")
-                )
+            try await client.securityAdvisories.listOrgRepositoryAdvisories(
+                org: "org",
+                direction: example.argument("direction"),
+                sort: example.argument("sort"),
+                before: "before",
+                after: "after",
+                perPage: 30,
+                state: example.argument("state")
+            )
         }
     }
 
@@ -273,18 +273,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesListRepositoryAdvisories")
         await example.expectRefusal {
-        try await client.securityAdvisories.listRepositoryAdvisories(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesListRepositoryAdvisoriesOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        direction: example.argument("direction"),
-                        sort: example.argument("sort"),
-                        before: "before",
-                        after: "after",
-                        perPage: 30,
-                        state: example.argument("state")
-                    )
+            try await client.securityAdvisories.listRepositoryAdvisories(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesListRepositoryAdvisoriesOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    direction: example.argument("direction"),
+                    sort: example.argument("sort"),
+                    before: "before",
+                    after: "after",
+                    perPage: 30,
+                    state: example.argument("state")
                 )
+            )
         }
     }
 
@@ -292,18 +292,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("securityAdvisoriesListRepositoryAdvisories", "400")
         await example.expectError(400) {
-        try await client.securityAdvisories.listRepositoryAdvisories(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesListRepositoryAdvisoriesOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        direction: example.argument("direction"),
-                        sort: example.argument("sort"),
-                        before: "before",
-                        after: "after",
-                        perPage: 30,
-                        state: example.argument("state")
-                    )
+            try await client.securityAdvisories.listRepositoryAdvisories(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesListRepositoryAdvisoriesOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    direction: example.argument("direction"),
+                    sort: example.argument("sort"),
+                    before: "before",
+                    after: "after",
+                    perPage: 30,
+                    state: example.argument("state")
                 )
+            )
         }
     }
 
@@ -311,24 +311,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("securityAdvisoriesUpdateRepositoryAdvisory")
         await example.expectRefusal {
-        try await client.securityAdvisories.updateRepositoryAdvisory(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesUpdateRepositoryAdvisoryOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        ghsaId: "ghsa-1",
-                        summary: example.argument("summary"),
-                        description: example.argument("summary"),
-                        cveId: example.argument("summary"),
-                        vulnerabilities: example.argument("summary"),
-                        cweIds: example.argument("summary"),
-                        credits: example.argument("summary"),
-                        severity: example.argument("severity"),
-                        cvssVectorString: example.argument("summary"),
-                        state: example.argument("state"),
-                        collaboratingUsers: example.argument("summary"),
-                        collaboratingTeams: example.argument("summary")
-                    )
+            try await client.securityAdvisories.updateRepositoryAdvisory(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesUpdateRepositoryAdvisoryOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    ghsaId: "ghsa-1",
+                    summary: example.argument("summary"),
+                    description: example.argument("summary"),
+                    cveId: example.argument("summary"),
+                    vulnerabilities: example.argument("summary"),
+                    cweIds: example.argument("summary"),
+                    credits: example.argument("summary"),
+                    severity: example.argument("severity"),
+                    cvssVectorString: example.argument("summary"),
+                    state: example.argument("state"),
+                    collaboratingUsers: example.argument("summary"),
+                    collaboratingTeams: example.argument("summary")
                 )
+            )
         }
     }
 
@@ -336,24 +336,24 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("securityAdvisoriesUpdateRepositoryAdvisory", "403")
         await example.expectError(403) {
-        try await client.securityAdvisories.updateRepositoryAdvisory(
-                    options: SecurityAdvisoriesMethods.SecurityAdvisoriesUpdateRepositoryAdvisoryOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        ghsaId: "ghsa-1",
-                        summary: example.argument("summary"),
-                        description: example.argument("summary"),
-                        cveId: example.argument("summary"),
-                        vulnerabilities: example.argument("summary"),
-                        cweIds: example.argument("summary"),
-                        credits: example.argument("summary"),
-                        severity: example.argument("severity"),
-                        cvssVectorString: example.argument("summary"),
-                        state: example.argument("state"),
-                        collaboratingUsers: example.argument("summary"),
-                        collaboratingTeams: example.argument("summary")
-                    )
+            try await client.securityAdvisories.updateRepositoryAdvisory(
+                options: SecurityAdvisoriesMethods.SecurityAdvisoriesUpdateRepositoryAdvisoryOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    ghsaId: "ghsa-1",
+                    summary: example.argument("summary"),
+                    description: example.argument("summary"),
+                    cveId: example.argument("summary"),
+                    vulnerabilities: example.argument("summary"),
+                    cweIds: example.argument("summary"),
+                    credits: example.argument("summary"),
+                    severity: example.argument("severity"),
+                    cvssVectorString: example.argument("summary"),
+                    state: example.argument("state"),
+                    collaboratingUsers: example.argument("summary"),
+                    collaboratingTeams: example.argument("summary")
                 )
+            )
         }
     }
 }

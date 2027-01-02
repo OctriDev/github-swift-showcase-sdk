@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// List all users who are outside collaborators of an organization.
-    public func listOutsideCollaborators(
+    func listOutsideCollaborators(
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await OrgsMethods.orgsListOutsideCollaborators(
+        try await OrgsMethods.orgsListOutsideCollaborators(
             config: config,
             org: org,
             filter: filter,
@@ -27,14 +27,14 @@ extension OrgsNamespace {
     }
 
     /// List all users who are outside collaborators of an organization.
-    public func listOutsideCollaboratorsPaginated(
+    func listOutsideCollaboratorsPaginated(
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return OrgsMethods.orgsListOutsideCollaboratorsPaginated(
+        OrgsMethods.orgsListOutsideCollaboratorsPaginated(
             config: config,
             org: org,
             filter: filter,
@@ -49,13 +49,13 @@ extension OrgsNamespace {
     /// For more information, see "Converting an organization member to an outside collaborator". Converting an
     /// organization member to an outside collaborator may be restricted by enterprise administrators. For more
     /// information, see "Enforcing repository management policies in your enterprise."
-    public func convertMemberToOutsideCollaborator(
+    func convertMemberToOutsideCollaborator(
         org: String,
         username: String,
         async: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await OrgsMethods.orgsConvertMemberToOutsideCollaborator(
+        try await OrgsMethods.orgsConvertMemberToOutsideCollaborator(
             config: config,
             org: org,
             username: username,
@@ -66,12 +66,12 @@ extension OrgsNamespace {
 
     /// Removing a user from this list will remove them from all the organization's repositories.
     @discardableResult
-    public func removeOutsideCollaborator(
+    func removeOutsideCollaborator(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRemoveOutsideCollaborator(
+        try await OrgsMethods.orgsRemoveOutsideCollaborator(
             config: config,
             org: org,
             username: username,

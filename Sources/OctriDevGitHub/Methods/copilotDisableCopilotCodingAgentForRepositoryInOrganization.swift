@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Removes a repository from the list of
     /// selected repositories enabled for Copilot cloud agent in an organization. This method can only be called when
     /// the cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic)
@@ -16,7 +16,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func copilotDisableCopilotCodingAgentForRepositoryInOrganization(
+    static func copilotDisableCopilotCodingAgentForRepositoryInOrganization(
         config: ClientConfig,
         org: String,
         repositoryId: Int,
@@ -28,7 +28,7 @@ extension CopilotMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/copilot/coding-agent/permissions/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -39,7 +39,7 @@ extension CopilotMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "500": BasicError.self
+                "500": BasicError.self,
             ]
         )
         return responseEnvelope.data

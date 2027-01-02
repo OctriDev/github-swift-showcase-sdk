@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCodeownersErrors")
         let actual = try await client.repos.codeownersErrors(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    ref: "ref"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            ref: "ref"
+        )
         try example.expect(actual)
     }
 }

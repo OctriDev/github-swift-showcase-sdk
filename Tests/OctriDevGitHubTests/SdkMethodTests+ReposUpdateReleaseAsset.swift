@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdateReleaseAsset")
         let actual = try await client.repos.updateReleaseAsset(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    assetId: 1,
-                    name: "foo-1.0.0-osx.zip",
-                    label: "Mac binary",
-                    state: example.argument("state")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            assetId: 1,
+            name: "foo-1.0.0-osx.zip",
+            label: "Mac binary",
+            state: example.argument("state")
+        )
         try example.expect(actual)
     }
 }

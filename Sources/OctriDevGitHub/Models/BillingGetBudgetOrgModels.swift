@@ -24,11 +24,11 @@ public struct GetBudgetBudgetAlerting: Codable, Sendable {
     }
 }
 
-extension GetBudgetBudgetAlerting {
-    public init(from decoder: Decoder) throws {
+public extension GetBudgetBudgetAlerting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.willAlert = try container.sdkDecodeIfPresent(.willAlert)
-        self.alertRecipients = try container.sdkDecodeIfPresent(.alertRecipients)
+        willAlert = try container.sdkDecodeIfPresent(.willAlert)
+        alertRecipients = try container.sdkDecodeIfPresent(.alertRecipients)
     }
 }
 
@@ -99,19 +99,19 @@ public struct GetBudget: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetBudget {
-    public init(from decoder: Decoder) throws {
+public extension GetBudget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.budgetScope = try container.sdkDecodeRequired(.budgetScope)
-        self.budgetEntityName = try container.sdkDecodeRequired(.budgetEntityName)
-        self.budgetAmount = try container.sdkDecodeRequired(.budgetAmount)
-        self.preventFurtherUsage = try container.sdkDecodeRequired(.preventFurtherUsage)
-        self.budgetProductSku = try container.sdkDecodeRequired(.budgetProductSku)
-        self.budgetType = try container.sdkDecodeRequired(.budgetType)
-        self.budgetAlerting = try container.sdkDecodeRequired(.budgetAlerting)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.consumedAmount = try container.sdkDecodeIfPresent(.consumedAmount)
+        id = try container.sdkDecodeRequired(.id)
+        budgetScope = try container.sdkDecodeRequired(.budgetScope)
+        budgetEntityName = try container.sdkDecodeRequired(.budgetEntityName)
+        budgetAmount = try container.sdkDecodeRequired(.budgetAmount)
+        preventFurtherUsage = try container.sdkDecodeRequired(.preventFurtherUsage)
+        budgetProductSku = try container.sdkDecodeRequired(.budgetProductSku)
+        budgetType = try container.sdkDecodeRequired(.budgetType)
+        budgetAlerting = try container.sdkDecodeRequired(.budgetAlerting)
+        user = try container.sdkDecodeIfPresent(.user)
+        consumedAmount = try container.sdkDecodeIfPresent(.consumedAmount)
     }
 }
 

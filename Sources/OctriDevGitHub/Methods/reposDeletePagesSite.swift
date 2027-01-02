@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Deletes a GitHub Pages site. For more information, see "About GitHub Pages. The authenticated user must be a
     /// repository administrator, maintainer, or have the 'manage GitHub Pages settings' permission. OAuth app tokens
     /// and personal access tokens (classic) need the `repo` scope to use this endpoint.
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposDeletePagesSite(
+    static func reposDeletePagesSite(
         config: ClientConfig,
         owner: String,
         repo: String,

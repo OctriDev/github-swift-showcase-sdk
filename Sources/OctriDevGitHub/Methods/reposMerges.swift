@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Merges a branch or commit into a base branch in a repository. Supply `base` and `head`; `commit_message` is
     /// optional and defaults to a generated message when omitted. If the changes are already merged, the endpoint
     /// returns 204 without a merge commit body.
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///   - head: The head to merge. This can be a branch name or a commit SHA1.
     ///   - commitMessage: Commit message to use for the merge commit. If omitted, a
     ///     default message will be used.
-    public static func reposMerge(
+    static func reposMerge(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -53,8 +53,8 @@ struct ReposMergeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.base, forKey: SdkCodingKey("base"))
-        try keyedContainer.encode(self.head, forKey: SdkCodingKey("head"))
-        try keyedContainer.encodeIfPresent(self.commitMessage, forKey: SdkCodingKey("commit_message"))
+        try keyedContainer.encode(base, forKey: SdkCodingKey("base"))
+        try keyedContainer.encode(head, forKey: SdkCodingKey("head"))
+        try keyedContainer.encodeIfPresent(commitMessage, forKey: SdkCodingKey("commit_message"))
     }
 }

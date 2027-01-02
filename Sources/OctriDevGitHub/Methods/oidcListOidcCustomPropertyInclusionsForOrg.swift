@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OidcMethods {
+public extension OidcMethods {
     /// Lists the repository custom properties that are included in the OIDC token for repository actions in an
     /// organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
     /// endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func oidcListOidcCustomPropertyInclusionsForOrg(
+    static func oidcListOidcCustomPropertyInclusionsForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -38,7 +38,7 @@ extension OidcMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - customPropertyName: The name of the custom property to include in the OIDC
     ///     token
-    public static func oidcCreateOidcCustomPropertyInclusionForOrg(
+    static func oidcCreateOidcCustomPropertyInclusionForOrg(
         config: ClientConfig,
         org: String,
         customPropertyName: String,
@@ -67,7 +67,7 @@ extension OidcMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - customPropertyName: The name of the custom property to remove from OIDC
     ///     token inclusion
-    public static func oidcDeleteOidcCustomPropertyInclusionForOrg(
+    static func oidcDeleteOidcCustomPropertyInclusionForOrg(
         config: ClientConfig,
         org: String,
         customPropertyName: String,
@@ -79,7 +79,7 @@ extension OidcMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/oidc/customization/properties/repo/",
-                sdkPathParameter("custom_property_name", customPropertyName)
+                sdkPathParameter("custom_property_name", customPropertyName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -96,6 +96,6 @@ struct OidcCreateOidcCustomPropertyInclusionForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.customPropertyName, forKey: SdkCodingKey("custom_property_name"))
+        try keyedContainer.encode(customPropertyName, forKey: SdkCodingKey("custom_property_name"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// You can use the REST API to delete comments on issues and pull requests. Every pull request is an issue, but not
     /// every issue is a pull request.
     ///
@@ -17,7 +17,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
-    public static func issuesDeleteComment(
+    static func issuesDeleteComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension IssuesMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/issues/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -59,7 +59,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
-    public static func issuesPinComment(
+    static func issuesPinComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -75,7 +75,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/comments/",
                 sdkPathParameter("comment_id", commentId),
-                "/pin"
+                "/pin",
             ].joined(),
             config: config,
             decoder: .json,
@@ -86,7 +86,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()

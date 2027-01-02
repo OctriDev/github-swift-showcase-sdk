@@ -33,14 +33,14 @@ public struct WebhookStatusCommitCommitVerification: Codable, Sendable {
     }
 }
 
-extension WebhookStatusCommitCommitVerification {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatusCommitCommitVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+        payload = try container.sdkDecodeIfPresent(.payload)
+        reason = try container.sdkDecodeRequired(.reason)
+        signature = try container.sdkDecodeIfPresent(.signature)
+        verified = try container.sdkDecodeRequired(.verified)
+        verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
     }
 }
 
@@ -59,19 +59,19 @@ public struct WebhookStatusCommitParentsItem: Codable, Sendable {
         self.htmlUrl = htmlUrl
         self.sha = sha
         self.url = url
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookStatusCommitParentsItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatusCommitParentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -93,12 +93,12 @@ public struct WebhookStatusBranchesItemCommit: Codable, Sendable {
     }
 }
 
-extension WebhookStatusBranchesItemCommit {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatusBranchesItemCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        sha = try container.sdkDecodeIfPresent(.sha)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -139,21 +139,21 @@ public struct WebhookStatusCommitCommit: Codable, Sendable {
         self.tree = tree
         self.url = url
         self.verification = verification
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookStatusCommitCommit {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatusCommitCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.commentCount = try container.sdkDecodeRequired(.commentCount)
-        self.committer = try container.sdkDecodeRequired(.committer)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.tree = try container.sdkDecodeRequired(.tree)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.verification = try container.sdkDecodeRequired(.verification)
-            try sdkValidateUri("url", self.url)
+        author = try container.sdkDecodeRequired(.author)
+        commentCount = try container.sdkDecodeRequired(.commentCount)
+        committer = try container.sdkDecodeRequired(.committer)
+        message = try container.sdkDecodeRequired(.message)
+        tree = try container.sdkDecodeRequired(.tree)
+        url = try container.sdkDecodeRequired(.url)
+        verification = try container.sdkDecodeRequired(.verification)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -255,27 +255,27 @@ public struct WebhookStatus: Codable, Sendable {
     }
 }
 
-extension WebhookStatus {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branches = try container.sdkDecodeRequired(.branches)
-        self.commit = try container.sdkDecodeRequired(.commit)
-        self.context = try container.sdkDecodeRequired(.context)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.targetUrl = try container.sdkDecodeIfPresent(.targetUrl)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        if let value = self.avatarUrl {
+        branches = try container.sdkDecodeRequired(.branches)
+        commit = try container.sdkDecodeRequired(.commit)
+        context = try container.sdkDecodeRequired(.context)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        sha = try container.sdkDecodeRequired(.sha)
+        state = try container.sdkDecodeRequired(.state)
+        targetUrl = try container.sdkDecodeIfPresent(.targetUrl)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
     }
@@ -302,13 +302,13 @@ public struct WebhookStatusCommitCommitAuthor: Codable, Sendable {
     }
 }
 
-extension WebhookStatusCommitCommitAuthor {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatusCommitCommitAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        date = try container.sdkDecodeRequired(.date)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -330,12 +330,12 @@ public struct WebhookStatusBranchesItem: Codable, Sendable {
     }
 }
 
-extension WebhookStatusBranchesItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatusBranchesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.commit = try container.sdkDecodeRequired(.commit)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.protected = try container.sdkDecodeRequired(.protected)
+        commit = try container.sdkDecodeRequired(.commit)
+        name = try container.sdkDecodeRequired(.name)
+        protected = try container.sdkDecodeRequired(.protected)
     }
 }
 
@@ -434,58 +434,58 @@ public struct WebhookStatusCommitAuthor: Codable, Sendable {
     }
 }
 
-extension WebhookStatusCommitAuthor {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatusCommitAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        id = try container.sdkDecodeIfPresent(.id)
+        login = try container.sdkDecodeIfPresent(.login)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
         try sdkValidateConstraints()
     }
 }
 
 extension WebhookStatusCommitAuthor {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -512,12 +512,12 @@ public struct WebhookStatusCommitCommitCommitter: Codable, Sendable {
     }
 }
 
-extension WebhookStatusCommitCommitCommitter {
-    public init(from decoder: Decoder) throws {
+public extension WebhookStatusCommitCommitCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        date = try container.sdkDecodeRequired(.date)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
     /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
     /// use this endpoint with only public repositories.
@@ -21,7 +21,7 @@ extension CodeScanningMethods {
     ///     end of the URL for a code scanning alert within GitHub, and in the `number`
     ///     field in the response from the `GET
     ///     /repos/{owner}/{repo}/code-scanning/alerts` operation.
-    public static func codeScanningGetAlert(
+    static func codeScanningGetAlert(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension CodeScanningMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/code-scanning/alerts/",
-                sdkPathParameter("alert_number", alertNumber)
+                sdkPathParameter("alert_number", alertNumber),
             ].joined(),
             config: config,
             decoder: .json,

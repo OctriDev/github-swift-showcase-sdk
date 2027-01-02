@@ -35,7 +35,7 @@ public final class SearchNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchCodeResponse {
-        return try await SearchMethods.searchCode(
+        try await SearchMethods.searchCode(
             config: config,
             q: q,
             sort: sort,
@@ -68,7 +68,7 @@ public final class SearchNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodeSearchResultItem, Swift.Error> {
-        return SearchMethods.searchCodePaginated(
+        SearchMethods.searchCodePaginated(
             config: config,
             q: q,
             sort: sort,
@@ -94,7 +94,7 @@ public final class SearchNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchCommitsResponse {
-        return try await SearchMethods.searchCommits(
+        try await SearchMethods.searchCommits(
             config: config,
             q: q,
             sort: sort,
@@ -120,7 +120,7 @@ public final class SearchNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CommitSearchResultItem, Swift.Error> {
-        return SearchMethods.searchCommitsPaginated(
+        SearchMethods.searchCommitsPaginated(
             config: config,
             q: q,
             sort: sort,
@@ -155,7 +155,7 @@ public final class SearchNamespace: Sendable {
         searchType: SearchIssuesAndPullRequestsSearchType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchIssuesAndPullRequestsResponse {
-        return try await SearchMethods.searchIssuesAndPullRequests(
+        try await SearchMethods.searchIssuesAndPullRequests(
             config: config,
             q: q,
             sort: sort,
@@ -192,7 +192,7 @@ public final class SearchNamespace: Sendable {
         searchType: SearchIssuesAndPullRequestsSearchType? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssueSearchResultItem, Swift.Error> {
-        return SearchMethods.searchIssuesAndPullRequestsPaginated(
+        SearchMethods.searchIssuesAndPullRequestsPaginated(
             config: config,
             q: q,
             sort: sort,
@@ -222,7 +222,7 @@ public final class SearchNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchLabelsResponse {
-        return try await SearchMethods.searchLabels(
+        try await SearchMethods.searchLabels(
             config: config,
             repositoryId: repositoryId,
             q: q,
@@ -251,7 +251,7 @@ public final class SearchNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<LabelSearchResultItem, Swift.Error> {
-        return SearchMethods.searchLabelsPaginated(
+        SearchMethods.searchLabelsPaginated(
             config: config,
             repositoryId: repositoryId,
             q: q,
@@ -264,7 +264,7 @@ public final class SearchNamespace: Sendable {
     }
 }
 
-extension SearchNamespace {
+public extension SearchNamespace {
     /// Find repositories via various criteria. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for repositories,
     /// you can get text match metadata for the **name** and **description** fields when you pass the `text-match` media
@@ -275,7 +275,7 @@ extension SearchNamespace {
     /// in the name, the description, or the README. The results are limited to repositories where the primary language
     /// is assembly. The results are sorted by stars in descending order, so that the most popular repositories appear
     /// first in the search results.
-    public func repos(
+    func repos(
         q: String,
         sort: SearchReposSort? = nil,
         order: SearchCommitsOrder? = nil,
@@ -283,7 +283,7 @@ extension SearchNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchReposResponse {
-        return try await SearchMethods.searchRepos(
+        try await SearchMethods.searchRepos(
             config: config,
             q: q,
             sort: sort,
@@ -304,7 +304,7 @@ extension SearchNamespace {
     /// in the name, the description, or the README. The results are limited to repositories where the primary language
     /// is assembly. The results are sorted by stars in descending order, so that the most popular repositories appear
     /// first in the search results.
-    public func reposPaginated(
+    func reposPaginated(
         q: String,
         sort: SearchReposSort? = nil,
         order: SearchCommitsOrder? = nil,
@@ -312,7 +312,7 @@ extension SearchNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RepoSearchResultItem, Swift.Error> {
-        return SearchMethods.searchReposPaginated(
+        SearchMethods.searchReposPaginated(
             config: config,
             q: q,
             sort: sort,
@@ -333,13 +333,13 @@ extension SearchNamespace {
     /// for topics related to Ruby that are featured on https://github.com/topics. Your query might look like this:
     /// `q=ruby+is:featured` This query searches for topics with the keyword `ruby` and limits the results to find only
     /// topics that are featured. The topics that are the best match for the query appear first in the search results.
-    public func topics(
+    func topics(
         q: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchTopicsResponse {
-        return try await SearchMethods.searchTopics(
+        try await SearchMethods.searchTopics(
             config: config,
             q: q,
             perPage: perPage,
@@ -358,13 +358,13 @@ extension SearchNamespace {
     /// for topics related to Ruby that are featured on https://github.com/topics. Your query might look like this:
     /// `q=ruby+is:featured` This query searches for topics with the keyword `ruby` and limits the results to find only
     /// topics that are featured. The topics that are the best match for the query appear first in the search results.
-    public func topicsPaginated(
+    func topicsPaginated(
         q: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TopicSearchResultItem, Swift.Error> {
-        return SearchMethods.searchTopicsPaginated(
+        SearchMethods.searchTopicsPaginated(
             config: config,
             q: q,
             perPage: perPage,
@@ -386,7 +386,7 @@ extension SearchNamespace {
     /// alternative, you can use the GraphQL API. The GraphQL API requires authentication and will return private users,
     /// including Enterprise Managed Users (EMUs), that you are authorized to view. For more information, see "[GraphQL
     /// Queries](https://docs.github.com/graphql/reference/queries#search)."
-    public func users(
+    func users(
         q: String,
         sort: SearchUsersSort? = nil,
         order: SearchCommitsOrder? = nil,
@@ -394,7 +394,7 @@ extension SearchNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchUsersResponse {
-        return try await SearchMethods.searchUsers(
+        try await SearchMethods.searchUsers(
             config: config,
             q: q,
             sort: sort,
@@ -418,7 +418,7 @@ extension SearchNamespace {
     /// alternative, you can use the GraphQL API. The GraphQL API requires authentication and will return private users,
     /// including Enterprise Managed Users (EMUs), that you are authorized to view. For more information, see "[GraphQL
     /// Queries](https://docs.github.com/graphql/reference/queries#search)."
-    public func usersPaginated(
+    func usersPaginated(
         q: String,
         sort: SearchUsersSort? = nil,
         order: SearchCommitsOrder? = nil,
@@ -426,7 +426,7 @@ extension SearchNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UserSearchResultItem, Swift.Error> {
-        return SearchMethods.searchUsersPaginated(
+        SearchMethods.searchUsersPaginated(
             config: config,
             q: q,
             sort: sort,

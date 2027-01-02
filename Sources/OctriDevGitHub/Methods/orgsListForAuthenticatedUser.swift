@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List organizations for the authenticated user. For OAuth app tokens and personal access tokens (classic), this
     /// endpoint only lists organizations that your authorization allows you to operate on in some way (e.g., you can
     /// list teams with `read:org` scope, you can publicize your organization membership with `user` scope, etc.).
@@ -20,7 +20,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListForAuthenticatedUser(
+    static func orgsListForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -37,7 +37,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -53,7 +54,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListForAuthenticatedUserPaginated(
+    static func orgsListForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -69,19 +70,19 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListForAuthenticatedUserPage: Sendable {
+    struct OrgsListForAuthenticatedUserPage: Sendable {
         public let data: [OrganizationSimple]
         public let items: [OrganizationSimple]
         public let hasMore: Bool
     }
 
-    public static func orgsListForAuthenticatedUserPages(
+    static func orgsListForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListForAuthenticatedUser(
@@ -90,7 +91,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     OrgsListForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

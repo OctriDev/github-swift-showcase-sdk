@@ -26,16 +26,16 @@ public struct ProjectsUpdateItemForOrgRequestBodyFieldsItem: Codable, Sendable {
     }
 }
 
-extension ProjectsUpdateItemForOrgRequestBodyFieldsItem {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsUpdateItemForOrgRequestBodyFieldsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        id = try container.sdkDecodeRequired(.id)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
-extension ProjectsUpdateItemForOrgRequestBodyFieldsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension ProjectsUpdateItemForOrgRequestBodyFieldsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(value, forKey: .value)
@@ -67,12 +67,12 @@ public struct ProjectsAddFieldForOrgRequestBodyIteration: Codable, Sendable {
     }
 }
 
-extension ProjectsAddFieldForOrgRequestBodyIteration {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsAddFieldForOrgRequestBodyIteration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.iterationConfiguration = try container.sdkDecodeRequired(.iterationConfiguration)
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        iterationConfiguration = try container.sdkDecodeRequired(.iterationConfiguration)
     }
 }
 

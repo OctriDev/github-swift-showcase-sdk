@@ -62,20 +62,20 @@ public struct DeployKey: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeployKey {
-    public init(from decoder: Decoder) throws {
+public extension DeployKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.readOnly = try container.sdkDecodeRequired(.readOnly)
-        self.addedBy = try container.sdkDecodeIfPresent(.addedBy)
-        self.lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        if let value = self.lastUsed {
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        url = try container.sdkDecodeRequired(.url)
+        title = try container.sdkDecodeRequired(.title)
+        verified = try container.sdkDecodeRequired(.verified)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        readOnly = try container.sdkDecodeRequired(.readOnly)
+        addedBy = try container.sdkDecodeIfPresent(.addedBy)
+        lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        if let value = lastUsed {
             try sdkValidateDateTime("last_used", sdkWireString(value))
         }
     }
@@ -111,14 +111,14 @@ public struct FileCommitCommitVerification: Codable, Sendable {
     }
 }
 
-extension FileCommitCommitVerification {
-    public init(from decoder: Decoder) throws {
+public extension FileCommitCommitVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verified = try container.sdkDecodeIfPresent(.verified)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
-        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+        verified = try container.sdkDecodeIfPresent(.verified)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        signature = try container.sdkDecodeIfPresent(.signature)
+        payload = try container.sdkDecodeIfPresent(.payload)
+        verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
     }
 }
 
@@ -133,19 +133,19 @@ public struct FileCommitContentLinks: Codable, Sendable {
         case html
     }
 
-    public init(`self` selfValue: String? = nil, git: String? = nil, html: String? = nil) {
+    public init(self selfValue: String? = nil, git: String? = nil, html: String? = nil) {
         self.`self` = selfValue
         self.git = git
         self.html = html
     }
 }
 
-extension FileCommitContentLinks {
-    public init(from decoder: Decoder) throws {
+public extension FileCommitContentLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.`self` = try container.sdkDecodeIfPresent(.`self`)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.html = try container.sdkDecodeIfPresent(.html)
+        git = try container.sdkDecodeIfPresent(.git)
+        html = try container.sdkDecodeIfPresent(.html)
     }
 }
 
@@ -167,12 +167,12 @@ public struct FileCommitCommitCommitter: Codable, Sendable {
     }
 }
 
-extension FileCommitCommitCommitter {
-    public init(from decoder: Decoder) throws {
+public extension FileCommitCommitCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        date = try container.sdkDecodeIfPresent(.date)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }
 
@@ -206,13 +206,13 @@ public struct CustomDeploymentRuleApp: Codable, Sendable {
     }
 }
 
-extension CustomDeploymentRuleApp {
-    public init(from decoder: Decoder) throws {
+public extension CustomDeploymentRuleApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.integrationUrl = try container.sdkDecodeRequired(.integrationUrl)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        integrationUrl = try container.sdkDecodeRequired(.integrationUrl)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
     }
 }
 
@@ -231,11 +231,11 @@ public struct FileCommitCommitTree: Codable, Sendable {
     }
 }
 
-extension FileCommitCommitTree {
-    public init(from decoder: Decoder) throws {
+public extension FileCommitCommitTree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
+        url = try container.sdkDecodeIfPresent(.url)
+        sha = try container.sdkDecodeIfPresent(.sha)
     }
 }
 
@@ -256,11 +256,11 @@ public struct FileCommit: Codable, Sendable, SdkResource {
     }
 }
 
-extension FileCommit {
-    public init(from decoder: Decoder) throws {
+public extension FileCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.commit = try container.sdkDecodeRequired(.commit)
+        content = try container.sdkDecodeIfPresent(.content)
+        commit = try container.sdkDecodeRequired(.commit)
     }
 }
 
@@ -282,12 +282,12 @@ public struct FileCommitCommitParentsItem: Codable, Sendable {
     }
 }
 
-extension FileCommitCommitParentsItem {
-    public init(from decoder: Decoder) throws {
+public extension FileCommitCommitParentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        sha = try container.sdkDecodeIfPresent(.sha)
     }
 }
 
@@ -341,19 +341,19 @@ public struct FileCommitContent: Codable, Sendable {
     }
 }
 
-extension FileCommitContent {
-    public init(from decoder: Decoder) throws {
+public extension FileCommitContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.gitUrl = try container.sdkDecodeIfPresent(.gitUrl)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        name = try container.sdkDecodeIfPresent(.name)
+        path = try container.sdkDecodeIfPresent(.path)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        size = try container.sdkDecodeIfPresent(.size)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        gitUrl = try container.sdkDecodeIfPresent(.gitUrl)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -394,15 +394,15 @@ public struct Autolink: Codable, Sendable, SdkResource {
     }
 }
 
-extension Autolink {
-    public init(from decoder: Decoder) throws {
+public extension Autolink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.keyPrefix = try container.sdkDecodeRequired(.keyPrefix)
-        self.urlTemplate = try container.sdkDecodeRequired(.urlTemplate)
-        self.isAlphanumeric = try container.sdkDecodeRequired(.isAlphanumeric)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.updatedAt {
+        id = try container.sdkDecodeRequired(.id)
+        keyPrefix = try container.sdkDecodeRequired(.keyPrefix)
+        urlTemplate = try container.sdkDecodeRequired(.urlTemplate)
+        isAlphanumeric = try container.sdkDecodeRequired(.isAlphanumeric)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -423,17 +423,17 @@ public struct Traffic: Codable, Sendable {
         self.timestamp = timestamp
         self.uniques = uniques
         self.count = count
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension Traffic {
-    public init(from decoder: Decoder) throws {
+public extension Traffic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.uniques = try container.sdkDecodeRequired(.uniques)
-        self.count = try container.sdkDecodeRequired(.count)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        uniques = try container.sdkDecodeRequired(.uniques)
+        count = try container.sdkDecodeRequired(.count)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
 
@@ -455,12 +455,12 @@ public struct FileCommitCommitAuthor: Codable, Sendable {
     }
 }
 
-extension FileCommitCommitAuthor {
-    public init(from decoder: Decoder) throws {
+public extension FileCommitCommitAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        date = try container.sdkDecodeIfPresent(.date)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }
 
@@ -478,10 +478,10 @@ public struct Topic: Codable, Sendable, SdkResource {
     }
 }
 
-extension Topic {
-    public init(from decoder: Decoder) throws {
+public extension Topic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.names = try container.sdkDecodeRequired(.names)
+        names = try container.sdkDecodeRequired(.names)
     }
 }
 
@@ -535,18 +535,18 @@ public struct FileCommitCommit: Codable, Sendable {
     }
 }
 
-extension FileCommitCommit {
-    public init(from decoder: Decoder) throws {
+public extension FileCommitCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.committer = try container.sdkDecodeIfPresent(.committer)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.tree = try container.sdkDecodeIfPresent(.tree)
-        self.parents = try container.sdkDecodeIfPresent(.parents)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        author = try container.sdkDecodeIfPresent(.author)
+        committer = try container.sdkDecodeIfPresent(.committer)
+        message = try container.sdkDecodeIfPresent(.message)
+        tree = try container.sdkDecodeIfPresent(.tree)
+        parents = try container.sdkDecodeIfPresent(.parents)
+        verification = try container.sdkDecodeIfPresent(.verification)
     }
 }

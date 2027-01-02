@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesPinComment")
         let actual = try await client.issues.pinComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("issuesPinComment", "401")
         await example.expectError(401) {
-        try await client.issues.pinComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1
-                )
+            try await client.issues.pinComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotNamespace {
+public extension CopilotNamespace {
     /// Retrieves an organization's Copilot subscription details, including its seat breakdown and feature policies. Use
     /// `org` to identify the organization; only organization owners can view these details. OAuth app tokens and
     /// classic personal access tokens need the `manage_billing:copilot` or `read:org` scope.
@@ -18,11 +18,11 @@ extension CopilotNamespace {
     /// your organization." Only organization owners can view details about the organization's Copilot Business or
     /// Copilot Enterprise subscription. OAuth app tokens and personal access tokens (classic) need either the
     /// `manage_billing:copilot` or `read:org` scopes to use this endpoint.
-    public func getCopilotOrganizationDetails(
+    func getCopilotOrganizationDetails(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotOrganizationDetails {
-        return try await CopilotMethods.copilotGetCopilotOrganizationDetails(
+        try await CopilotMethods.copilotGetCopilotOrganizationDetails(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -36,13 +36,13 @@ extension CopilotNamespace {
     /// be reflected in `last_activity_at`. For more information about activity data, see [Metrics data properties for
     /// GitHub Copilot](https://docs.github.com/copilot/reference/metrics-data). OAuth app tokens and personal access
     /// tokens (classic) need either the `manage_billing:copilot` or `read:org` scopes to use this endpoint.
-    public func listCopilotSeats(
+    func listCopilotSeats(
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotListCopilotSeatsResponse {
-        return try await CopilotMethods.copilotListCopilotSeats(
+        try await CopilotMethods.copilotListCopilotSeats(
             config: config,
             org: org,
             page: page,
@@ -58,13 +58,13 @@ extension CopilotNamespace {
     /// be reflected in `last_activity_at`. For more information about activity data, see [Metrics data properties for
     /// GitHub Copilot](https://docs.github.com/copilot/reference/metrics-data). OAuth app tokens and personal access
     /// tokens (classic) need either the `manage_billing:copilot` or `read:org` scopes to use this endpoint.
-    public func listCopilotSeatsPaginated(
+    func listCopilotSeatsPaginated(
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CopilotSeatDetails, Swift.Error> {
-        return CopilotMethods.copilotListCopilotSeatsPaginated(
+        CopilotMethods.copilotListCopilotSeatsPaginated(
             config: config,
             org: org,
             page: page,
@@ -87,12 +87,12 @@ extension CopilotNamespace {
     /// Copilot in your organization." The response contains the total number of new seats that were created and
     /// existing seats that were refreshed. OAuth app tokens and personal access tokens (classic) need either the
     /// `manage_billing:copilot` or `admin:org` scopes to use this endpoint.
-    public func addCopilotSeatsForTeams(
+    func addCopilotSeatsForTeams(
         org: String,
         selectedTeams: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotAddCopilotSeatsForTeamsResponse {
-        return try await CopilotMethods.copilotAddCopilotSeatsForTeams(
+        try await CopilotMethods.copilotAddCopilotSeatsForTeams(
             config: config,
             org: org,
             selectedTeams: selectedTeams,
@@ -112,12 +112,12 @@ extension CopilotNamespace {
     /// organization." Only organization owners can cancel Copilot seats for their organization members. The response
     /// contains the total number of seats set to "pending cancellation". OAuth app tokens and personal access tokens
     /// (classic) need either the `manage_billing:copilot` or `admin:org` scopes to use this endpoint.
-    public func cancelCopilotSeatAssignmentForTeams(
+    func cancelCopilotSeatAssignmentForTeams(
         org: String,
         selectedTeams: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotCancelCopilotSeatAssignmentForTeamsResponse {
-        return try await CopilotMethods.copilotCancelCopilotSeatAssignmentForTeams(
+        try await CopilotMethods.copilotCancelCopilotSeatAssignmentForTeams(
             config: config,
             org: org,
             selectedTeams: selectedTeams,
@@ -140,12 +140,12 @@ extension CopilotNamespace {
     /// organization." The response contains the total number of new seats that were created and existing seats that
     /// were refreshed. OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot`
     /// or `admin:org` scopes to use this endpoint.
-    public func addCopilotSeatsForUsers(
+    func addCopilotSeatsForUsers(
         org: String,
         selectedUsernames: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotAddCopilotSeatsForUsersResponse {
-        return try await CopilotMethods.copilotAddCopilotSeatsForUsers(
+        try await CopilotMethods.copilotAddCopilotSeatsForUsers(
             config: config,
             org: org,
             selectedUsernames: selectedUsernames,
@@ -164,12 +164,12 @@ extension CopilotNamespace {
     /// can cancel Copilot seats for their organization members. The response contains the total number of seats set to
     /// "pending cancellation". OAuth app tokens and personal access tokens (classic) need either the
     /// `manage_billing:copilot` or `admin:org` scopes to use this endpoint.
-    public func cancelCopilotSeatAssignmentForUsers(
+    func cancelCopilotSeatAssignmentForUsers(
         org: String,
         selectedUsernames: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotCancelCopilotSeatAssignmentForUsersResponse {
-        return try await CopilotMethods.copilotCancelCopilotSeatAssignmentForUsers(
+        try await CopilotMethods.copilotCancelCopilotSeatAssignmentForUsers(
             config: config,
             org: org,
             selectedUsernames: selectedUsernames,

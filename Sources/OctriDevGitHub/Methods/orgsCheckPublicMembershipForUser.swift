@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Check if the provided user is a public member of the organization.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckPublicMembershipForUser(
+    static func orgsCheckPublicMembershipForUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -25,7 +25,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/public_members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -42,7 +42,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsSetPublicMembershipForAuthenticatedUser(
+    static func orgsSetPublicMembershipForAuthenticatedUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -54,7 +54,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/public_members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -71,7 +71,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsRemovePublicMembershipForAuthenticatedUser(
+    static func orgsRemovePublicMembershipForAuthenticatedUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -83,7 +83,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/public_members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

@@ -68,11 +68,11 @@ extension OrgsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.dataType, forKey: SdkCodingKey("data_type"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
-            try keyedContainer.encodeIfPresent(self.options, forKey: SdkCodingKey("options"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(dataType, forKey: SdkCodingKey("data_type"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
+            try keyedContainer.encodeIfPresent(options, forKey: SdkCodingKey("options"))
         }
     }
 }

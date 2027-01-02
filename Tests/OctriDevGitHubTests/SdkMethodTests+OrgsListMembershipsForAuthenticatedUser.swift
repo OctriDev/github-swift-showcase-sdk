@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListMembershipsForAuthenticatedUser")
         let actual = try await client.orgs.listMembershipsForAuthenticatedUser(
-                    state: example.argument("state"),
-                    perPage: 30,
-                    page: 1
-                )
+            state: example.argument("state"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("orgsListMembershipsForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.orgs.listMembershipsForAuthenticatedUser(
-                    state: example.argument("state"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.orgs.listMembershipsForAuthenticatedUser(
+                state: example.argument("state"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

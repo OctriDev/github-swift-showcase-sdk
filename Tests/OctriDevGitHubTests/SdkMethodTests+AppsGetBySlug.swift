@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsGetBySlug")
         let actual = try await client.apps.getBySlug(
-                    appSlug: "app_slug"
-                )
+            appSlug: "app_slug"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("appsGetBySlug", "403")
         await example.expectError(403) {
-        try await client.apps.getBySlug(
-                    appSlug: "app_slug"
-                )
+            try await client.apps.getBySlug(
+                appSlug: "app_slug"
+            )
         }
     }
 }

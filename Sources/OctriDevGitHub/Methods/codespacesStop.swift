@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
     /// use this endpoint.
     ///
@@ -15,7 +15,7 @@ extension CodespacesMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesStopInOrganization(
+    static func codespacesStopInOrganization(
         config: ClientConfig,
         org: String,
         username: String,
@@ -31,7 +31,7 @@ extension CodespacesMethods {
                 sdkPathParameter("username", username),
                 "/codespaces/",
                 sdkPathParameter("codespace_name", codespaceName),
-                "/stop"
+                "/stop",
             ].joined(),
             config: config,
             decoder: .json,
@@ -47,7 +47,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesStopForAuthenticatedUser(
+    static func codespacesStopForAuthenticatedUser(
         config: ClientConfig,
         codespaceName: String,
         requestOptions: RequestOptions? = nil

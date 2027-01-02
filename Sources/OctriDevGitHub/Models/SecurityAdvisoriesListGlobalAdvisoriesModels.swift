@@ -9,7 +9,6 @@ public indirect enum SecurityAdvisoriesListGlobalAdvisoriesAffects: Sendable {
 }
 
 extension SecurityAdvisoriesListGlobalAdvisoriesAffects: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -46,7 +45,6 @@ public indirect enum SecurityAdvisoriesListGlobalAdvisoriesCwes: Sendable {
 }
 
 extension SecurityAdvisoriesListGlobalAdvisoriesCwes: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

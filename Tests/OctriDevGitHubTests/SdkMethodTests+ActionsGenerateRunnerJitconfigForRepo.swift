@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGenerateRunnerJitconfigForRepo")
         let actual = try await client.actions.generateRunnerJitconfigForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "New runner",
-                    runnerGroupId: 1,
-                    labels: ["self-hosted", "X64", "macOS", "no-gpu"],
-                    workFolder: "_work"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "New runner",
+            runnerGroupId: 1,
+            labels: ["self-hosted", "X64", "macOS", "no-gpu"],
+            workFolder: "_work"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsGenerateRunnerJitconfigForRepo", "404")
         await example.expectError(404) {
-        try await client.actions.generateRunnerJitconfigForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "New runner",
-                    runnerGroupId: 1,
-                    labels: ["self-hosted", "X64", "macOS", "no-gpu"],
-                    workFolder: "_work"
-                )
+            try await client.actions.generateRunnerJitconfigForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                name: "New runner",
+                runnerGroupId: 1,
+                labels: ["self-hosted", "X64", "macOS", "no-gpu"],
+                workFolder: "_work"
+            )
         }
     }
 }

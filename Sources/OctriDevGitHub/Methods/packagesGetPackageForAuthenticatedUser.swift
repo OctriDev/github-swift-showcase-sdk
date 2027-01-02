@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Gets a specific package for a package owned by the authenticated user. OAuth app tokens and personal access
     /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
     /// permissions for GitHub Packages."
@@ -20,7 +20,7 @@ extension PackagesMethods {
     ///     (`docker.pkg.github.com`), even if these have now been migrated to the
     ///     Container registry.
     ///   - packageName: The name of the package.
-    public static func packagesGetPackageForAuthenticatedUser(
+    static func packagesGetPackageForAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -32,7 +32,7 @@ extension PackagesMethods {
                 "/user/packages/",
                 sdkPathParameter("package_type", packageType),
                 "/",
-                sdkPathParameter("package_name", packageName)
+                sdkPathParameter("package_name", packageName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -55,7 +55,7 @@ extension PackagesMethods {
     ///     (`docker.pkg.github.com`), even if these have now been migrated to the
     ///     Container registry.
     ///   - packageName: The name of the package.
-    public static func packagesDeletePackageForAuthenticatedUser(
+    static func packagesDeletePackageForAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -67,7 +67,7 @@ extension PackagesMethods {
                 "/user/packages/",
                 sdkPathParameter("package_type", packageType),
                 "/",
-                sdkPathParameter("package_name", packageName)
+                sdkPathParameter("package_name", packageName),
             ].joined(),
             config: config,
             decoder: .empty,

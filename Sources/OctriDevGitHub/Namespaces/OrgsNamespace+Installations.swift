@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps installed on
     /// repositories in the organization. The authenticated user must be an organization owner to use this endpoint.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
-    public func listAppInstallations(
+    func listAppInstallations(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsListAppInstallationsResponse {
-        return try await OrgsMethods.orgsListAppInstallations(
+        try await OrgsMethods.orgsListAppInstallations(
             config: config,
             org: org,
             perPage: perPage,
@@ -29,13 +29,13 @@ extension OrgsNamespace {
     /// Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps installed on
     /// repositories in the organization. The authenticated user must be an organization owner to use this endpoint.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
-    public func listAppInstallationsPaginated(
+    func listAppInstallationsPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Installation, Swift.Error> {
-        return OrgsMethods.orgsListAppInstallationsPaginated(
+        OrgsMethods.orgsListAppInstallationsPaginated(
             config: config,
             org: org,
             perPage: perPage,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
     /// with `per_page` to paginate the results.
     ///
@@ -21,14 +21,14 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListStarred(
+    static func gistsListStarred(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [BaseGist] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -44,7 +44,8 @@ extension GistsMethods {
             decoder: .json,
             operationId: "gistsListStarred",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -61,7 +62,7 @@ extension GistsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func gistsListStarredPaginated(
+    static func gistsListStarredPaginated(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
@@ -79,20 +80,20 @@ extension GistsMethods {
         ) { $0.items }
     }
 
-    public struct GistsListStarredPage: Sendable {
+    struct GistsListStarredPage: Sendable {
         public let data: [BaseGist]
         public let items: [BaseGist]
         public let hasMore: Bool
     }
 
-    public static func gistsListStarredPages(
+    static func gistsListStarredPages(
         config: ClientConfig,
         since: Date? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GistsListStarredPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await gistsListStarred(
@@ -102,7 +103,9 @@ extension GistsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(GistsListStarredPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

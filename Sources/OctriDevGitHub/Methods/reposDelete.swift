@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Deleting a repository requires admin access. If an organization owner has configured the organization to prevent
     /// members from deleting organization-owned repositories, you will get a `403 Forbidden` response. OAuth app tokens
     /// and personal access tokens (classic) need the `delete_repo` scope to use this endpoint.
@@ -17,7 +17,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposDelete(
+    static func reposDelete(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ReposMethods {
                 "307": BasicError.self,
                 "403": ReposDeletePermissionDeniedError.self,
                 "404": BasicError.self,
-                "409": BasicError.self
+                "409": BasicError.self,
             ]
         )
         return responseEnvelope.data

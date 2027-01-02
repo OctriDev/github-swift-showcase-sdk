@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReactionsMethods {
+public extension ReactionsMethods {
     /// List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
     ///
     /// - Parameters:
@@ -23,7 +23,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForRelease(
+    static func reactionsListForRelease(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension ReactionsMethods {
                 sdkPathParameter("repo", repo),
                 "/releases/",
                 sdkPathParameter("release_id", releaseId),
-                "/reactions"
+                "/reactions",
             ].joined(),
             config: config,
             query: [
@@ -53,7 +53,8 @@ extension ReactionsMethods {
             decoder: .json,
             operationId: "reactionsListForRelease",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -72,7 +73,7 @@ extension ReactionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reactionsListForReleasePaginated(
+    static func reactionsListForReleasePaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -96,13 +97,13 @@ extension ReactionsMethods {
         ) { $0.items }
     }
 
-    public struct ReactionsListForReleasePage: Sendable {
+    struct ReactionsListForReleasePage: Sendable {
         public let data: [Reaction]
         public let items: [Reaction]
         public let hasMore: Bool
     }
 
-    public static func reactionsListForReleasePages(
+    static func reactionsListForReleasePages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -112,7 +113,7 @@ extension ReactionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReactionsListForReleasePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reactionsListForRelease(
@@ -125,7 +126,9 @@ extension ReactionsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReactionsListForReleasePage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

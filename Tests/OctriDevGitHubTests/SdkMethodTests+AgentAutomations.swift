@@ -10,22 +10,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentAutomationsCreateRepoAutomation")
         let actual = try await client.agentAutomations.createRepoAutomation(
-                    options: AgentAutomationsMethods.AgentAutomationsCreateRepoAutomationOptions(
-                        owner: "owner",
-                        repo: "repo",
-                        name: "Issue triage",
-                        prompt: "Inspect the new issue and suggest labels, priority, and next steps.",
-                        triggers: example.argument("triggers"),
-                        model: "gpt-5.4",
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        tools: ["github/get_file_contents", "github/issue_read"],
-                        allowedCustomAgents: example.argument("allowedCustomAgents"),
-                        enabled: true,
-                        ownerType: example.argument("ownerType"),
-                        writeScope: example.argument("allowedCustomAgents"),
-                        requireActorWritePermission: example.argument("allowedCustomAgents")
-                    )
-                )
+            options: AgentAutomationsMethods.AgentAutomationsCreateRepoAutomationOptions(
+                owner: "owner",
+                repo: "repo",
+                name: "Issue triage",
+                prompt: "Inspect the new issue and suggest labels, priority, and next steps.",
+                triggers: example.argument("triggers"),
+                model: "gpt-5.4",
+                reasoningEffort: example.argument("reasoningEffort"),
+                tools: ["github/get_file_contents", "github/issue_read"],
+                allowedCustomAgents: example.argument("allowedCustomAgents"),
+                enabled: true,
+                ownerType: example.argument("ownerType"),
+                writeScope: example.argument("allowedCustomAgents"),
+                requireActorWritePermission: example.argument("allowedCustomAgents")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -33,44 +33,44 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentAutomationsCreateRepoAutomation", "400")
         await example.expectError(400) {
-        try await client.agentAutomations.createRepoAutomation(
-                    options: AgentAutomationsMethods.AgentAutomationsCreateRepoAutomationOptions(
-                        owner: "owner",
-                        repo: "repo",
-                        name: "Issue triage",
-                        prompt: "Inspect the new issue and suggest labels, priority, and next steps.",
-                        triggers: example.argument("triggers"),
-                        model: "gpt-5.4",
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        tools: ["github/get_file_contents", "github/issue_read"],
-                        allowedCustomAgents: example.argument("allowedCustomAgents"),
-                        enabled: true,
-                        ownerType: example.argument("ownerType"),
-                        writeScope: example.argument("allowedCustomAgents"),
-                        requireActorWritePermission: example.argument("allowedCustomAgents")
-                    )
+            try await client.agentAutomations.createRepoAutomation(
+                options: AgentAutomationsMethods.AgentAutomationsCreateRepoAutomationOptions(
+                    owner: "owner",
+                    repo: "repo",
+                    name: "Issue triage",
+                    prompt: "Inspect the new issue and suggest labels, priority, and next steps.",
+                    triggers: example.argument("triggers"),
+                    model: "gpt-5.4",
+                    reasoningEffort: example.argument("reasoningEffort"),
+                    tools: ["github/get_file_contents", "github/issue_read"],
+                    allowedCustomAgents: example.argument("allowedCustomAgents"),
+                    enabled: true,
+                    ownerType: example.argument("ownerType"),
+                    writeScope: example.argument("allowedCustomAgents"),
+                    requireActorWritePermission: example.argument("allowedCustomAgents")
                 )
+            )
         }
     }
 
     func testAgentAutomationsDeleteRepoAutomation() async throws {
         let client = try mockClient()
         _ = try await client.agentAutomations.deleteRepoAutomation(
-                    owner: "owner",
-                    repo: "repo",
-                    automationId: "automation-1"
-                )
+            owner: "owner",
+            repo: "repo",
+            automationId: "automation-1"
+        )
     }
 
     func testAgentAutomationsDeleteRepoAutomation400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentAutomationsDeleteRepoAutomation", "400")
         await example.expectError(400) {
-        try await client.agentAutomations.deleteRepoAutomation(
-                    owner: "owner",
-                    repo: "repo",
-                    automationId: "automation-1"
-                )
+            try await client.agentAutomations.deleteRepoAutomation(
+                owner: "owner",
+                repo: "repo",
+                automationId: "automation-1"
+            )
         }
     }
 
@@ -78,22 +78,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentAutomationsEditRepoAutomation")
         let actual = try await client.agentAutomations.editRepoAutomation(
-                    options: AgentAutomationsMethods.AgentAutomationsEditRepoAutomationOptions(
-                        owner: "owner",
-                        repo: "repo",
-                        automationId: "automation-1",
-                        name: "Issue triage and prioritization",
-                        enabled: true,
-                        writeScope: example.argument("writeScope"),
-                        requireActorWritePermission: example.argument("writeScope"),
-                        model: "gpt-5.4",
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        triggers: example.argument("triggers"),
-                        prompt: example.argument("writeScope"),
-                        tools: example.argument("writeScope"),
-                        allowedCustomAgents: example.argument("writeScope")
-                    )
-                )
+            options: AgentAutomationsMethods.AgentAutomationsEditRepoAutomationOptions(
+                owner: "owner",
+                repo: "repo",
+                automationId: "automation-1",
+                name: "Issue triage and prioritization",
+                enabled: true,
+                writeScope: example.argument("writeScope"),
+                requireActorWritePermission: example.argument("writeScope"),
+                model: "gpt-5.4",
+                reasoningEffort: example.argument("reasoningEffort"),
+                triggers: example.argument("triggers"),
+                prompt: example.argument("writeScope"),
+                tools: example.argument("writeScope"),
+                allowedCustomAgents: example.argument("writeScope")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -101,23 +101,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentAutomationsEditRepoAutomation", "400")
         await example.expectError(400) {
-        try await client.agentAutomations.editRepoAutomation(
-                    options: AgentAutomationsMethods.AgentAutomationsEditRepoAutomationOptions(
-                        owner: "owner",
-                        repo: "repo",
-                        automationId: "automation-1",
-                        name: "Issue triage and prioritization",
-                        enabled: true,
-                        writeScope: example.argument("writeScope"),
-                        requireActorWritePermission: example.argument("writeScope"),
-                        model: "gpt-5.4",
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        triggers: example.argument("triggers"),
-                        prompt: example.argument("writeScope"),
-                        tools: example.argument("writeScope"),
-                        allowedCustomAgents: example.argument("writeScope")
-                    )
+            try await client.agentAutomations.editRepoAutomation(
+                options: AgentAutomationsMethods.AgentAutomationsEditRepoAutomationOptions(
+                    owner: "owner",
+                    repo: "repo",
+                    automationId: "automation-1",
+                    name: "Issue triage and prioritization",
+                    enabled: true,
+                    writeScope: example.argument("writeScope"),
+                    requireActorWritePermission: example.argument("writeScope"),
+                    model: "gpt-5.4",
+                    reasoningEffort: example.argument("reasoningEffort"),
+                    triggers: example.argument("triggers"),
+                    prompt: example.argument("writeScope"),
+                    tools: example.argument("writeScope"),
+                    allowedCustomAgents: example.argument("writeScope")
                 )
+            )
         }
     }
 
@@ -125,8 +125,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentAutomationsGetAutomation")
         let actual = try await client.agentAutomations.getAutomation(
-                    automationId: "automation-1"
-                )
+            automationId: "automation-1"
+        )
         try example.expect(actual)
     }
 
@@ -134,9 +134,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentAutomationsGetAutomation", "400")
         await example.expectError(400) {
-        try await client.agentAutomations.getAutomation(
-                    automationId: "automation-1"
-                )
+            try await client.agentAutomations.getAutomation(
+                automationId: "automation-1"
+            )
         }
     }
 
@@ -144,10 +144,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentAutomationsGetRepoAutomation")
         let actual = try await client.agentAutomations.getRepoAutomation(
-                    owner: "owner",
-                    repo: "repo",
-                    automationId: "automation-1"
-                )
+            owner: "owner",
+            repo: "repo",
+            automationId: "automation-1"
+        )
         try example.expect(actual)
     }
 
@@ -155,11 +155,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentAutomationsGetRepoAutomation", "400")
         await example.expectError(400) {
-        try await client.agentAutomations.getRepoAutomation(
-                    owner: "owner",
-                    repo: "repo",
-                    automationId: "automation-1"
-                )
+            try await client.agentAutomations.getRepoAutomation(
+                owner: "owner",
+                repo: "repo",
+                automationId: "automation-1"
+            )
         }
     }
 
@@ -167,10 +167,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentAutomationsListAutomations")
         let actual = try await client.agentAutomations.listAutomations(
-                    page: 1,
-                    perPage: 30,
-                    ownerType: example.argument("ownerType")
-                )
+            page: 1,
+            perPage: 30,
+            ownerType: example.argument("ownerType")
+        )
         try example.expect(actual)
     }
 
@@ -178,11 +178,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentAutomationsListAutomations", "400")
         await example.expectError(400) {
-        try await client.agentAutomations.listAutomations(
-                    page: 1,
-                    perPage: 30,
-                    ownerType: example.argument("ownerType")
-                )
+            try await client.agentAutomations.listAutomations(
+                page: 1,
+                perPage: 30,
+                ownerType: example.argument("ownerType")
+            )
         }
     }
 
@@ -190,14 +190,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentAutomationsListAutomationTasks")
         let actual = try await client.agentAutomations.listAutomationTasks(
-                    automationId: "automation-1",
-                    perPage: 30,
-                    page: 1,
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    state: "state",
-                    isArchived: false
-                )
+            automationId: "automation-1",
+            perPage: 30,
+            page: 1,
+            sort: example.argument("sort"),
+            direction: example.argument("direction"),
+            state: "state",
+            isArchived: false
+        )
         try example.expect(actual)
     }
 
@@ -205,15 +205,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("agentAutomationsListAutomationTasks", "401")
         await example.expectError(401) {
-        try await client.agentAutomations.listAutomationTasks(
-                    automationId: "automation-1",
-                    perPage: 30,
-                    page: 1,
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    state: "state",
-                    isArchived: false
-                )
+            try await client.agentAutomations.listAutomationTasks(
+                automationId: "automation-1",
+                perPage: 30,
+                page: 1,
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                state: "state",
+                isArchived: false
+            )
         }
     }
 
@@ -228,7 +228,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("agentAutomationsListAvailableAutomationTools", "401")
         await example.expectError(401) {
-        try await client.agentAutomations.listAvailableAutomationTools()
+            try await client.agentAutomations.listAvailableAutomationTools()
         }
     }
 
@@ -243,7 +243,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("agentAutomationsListAvailableAutomationTriggers", "401")
         await example.expectError(401) {
-        try await client.agentAutomations.listAvailableAutomationTriggers()
+            try await client.agentAutomations.listAvailableAutomationTriggers()
         }
     }
 
@@ -251,12 +251,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentAutomationsListRepoAutomations")
         let actual = try await client.agentAutomations.listRepoAutomations(
-                    owner: "owner",
-                    repo: "repo",
-                    page: 1,
-                    perPage: 30,
-                    ownerType: example.argument("ownerType")
-                )
+            owner: "owner",
+            repo: "repo",
+            page: 1,
+            perPage: 30,
+            ownerType: example.argument("ownerType")
+        )
         try example.expect(actual)
     }
 
@@ -264,13 +264,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("agentAutomationsListRepoAutomations", "400")
         await example.expectError(400) {
-        try await client.agentAutomations.listRepoAutomations(
-                    owner: "owner",
-                    repo: "repo",
-                    page: 1,
-                    perPage: 30,
-                    ownerType: example.argument("ownerType")
-                )
+            try await client.agentAutomations.listRepoAutomations(
+                owner: "owner",
+                repo: "repo",
+                page: 1,
+                perPage: 30,
+                ownerType: example.argument("ownerType")
+            )
         }
     }
 }

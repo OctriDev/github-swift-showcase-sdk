@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
+public extension SecurityAdvisoriesMethods {
     /// Lists repository security advisories for an organization. The authenticated user must be an owner or security
     /// manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` or `repository_advisories:write` scope to use this endpoint.
@@ -26,7 +26,7 @@ extension SecurityAdvisoriesMethods {
     ///     information, see "Using pagination in the REST API."
     ///   - state: Filter by the state of the repository advisories. Only advisories
     ///     of this state will be returned.
-    public static func securityAdvisoriesListOrgRepositoryAdvisories(
+    static func securityAdvisoriesListOrgRepositoryAdvisories(
         config: ClientConfig,
         org: String,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
@@ -37,7 +37,7 @@ extension SecurityAdvisoriesMethods {
         state: SecurityAdvisoriesListOrgRepositoryAdvisoriesState? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RepositoryAdvisory] {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -56,7 +56,8 @@ extension SecurityAdvisoriesMethods {
             decoder: .json,
             operationId: "securityAdvisoriesListOrgRepositoryAdvisories",
             options: requestOptions,
-            errors: ["400": BasicError.self, "404": BasicError.self])
+            errors: ["400": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

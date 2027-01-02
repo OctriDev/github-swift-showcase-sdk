@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// Members of an organization can choose to have their membership publicized or not.
-    public func listPublicMembers(
+    func listPublicMembers(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await OrgsMethods.orgsListPublicMembers(
+        try await OrgsMethods.orgsListPublicMembers(
             config: config,
             org: org,
             perPage: perPage,
@@ -25,13 +25,13 @@ extension OrgsNamespace {
     }
 
     /// Members of an organization can choose to have their membership publicized or not.
-    public func listPublicMembersPaginated(
+    func listPublicMembersPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return OrgsMethods.orgsListPublicMembersPaginated(
+        OrgsMethods.orgsListPublicMembersPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -42,12 +42,12 @@ extension OrgsNamespace {
 
     /// Check if the provided user is a public member of the organization.
     @discardableResult
-    public func checkPublicMembershipForUser(
+    func checkPublicMembershipForUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsCheckPublicMembershipForUser(
+        try await OrgsMethods.orgsCheckPublicMembershipForUser(
             config: config,
             org: org,
             username: username,
@@ -59,12 +59,12 @@ extension OrgsNamespace {
     /// that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
     /// "HTTP method."
     @discardableResult
-    public func setPublicMembershipForAuthenticatedUser(
+    func setPublicMembershipForAuthenticatedUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsSetPublicMembershipForAuthenticatedUser(
+        try await OrgsMethods.orgsSetPublicMembershipForAuthenticatedUser(
             config: config,
             org: org,
             username: username,
@@ -75,12 +75,12 @@ extension OrgsNamespace {
     /// Removes the public membership for the authenticated user from the specified organization, unless public
     /// visibility is enforced by default.
     @discardableResult
-    public func removePublicMembershipForAuthenticatedUser(
+    func removePublicMembershipForAuthenticatedUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRemovePublicMembershipForAuthenticatedUser(
+        try await OrgsMethods.orgsRemovePublicMembershipForAuthenticatedUser(
             config: config,
             org: org,
             username: username,

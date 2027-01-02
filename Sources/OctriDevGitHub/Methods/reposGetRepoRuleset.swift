@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors` property
     /// is only returned if the user making the API request has write access to the ruleset.
     ///
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///   - rulesetId: The ID of the ruleset.
     ///   - includesParents: Include rulesets configured at higher levels that apply
     ///     to this repository
-    public static func reposGetRepoRuleset(
+    static func reposGetRepoRuleset(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/rulesets/",
-                sdkPathParameter("ruleset_id", rulesetId)
+                sdkPathParameter("ruleset_id", rulesetId),
             ].joined(),
             config: config,
             query: [
@@ -44,7 +44,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetRepoRuleset",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

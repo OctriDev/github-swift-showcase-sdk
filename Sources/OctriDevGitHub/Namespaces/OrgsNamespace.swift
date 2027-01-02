@@ -21,7 +21,7 @@ public final class OrgsNamespace: Sendable {
     /// about an organization. To see information about an organization's GitHub plan, GitHub Apps need the
     /// `Organization plan` permission.
     public func get(org: String, requestOptions: RequestOptions? = nil) async throws -> OrganizationFull {
-        return try await OrgsMethods.orgsGet(config: config, org: org, requestOptions: requestOptions)
+        try await OrgsMethods.orgsGet(config: config, org: org, requestOptions: requestOptions)
     }
 
     /// Updates an organization's profile and member privileges. Use the profile fields and repository-creation settings
@@ -43,14 +43,14 @@ public final class OrgsNamespace: Sendable {
         options: OrgsMethods.OrgsUpdateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationFull {
-        return try await OrgsMethods.orgsUpdate(config: config, options: options, requestOptions: requestOptions)
+        try await OrgsMethods.orgsUpdate(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes an organization and all its repositories. The organization login will be unavailable for 90 days after
     /// deletion. Please review the Terms of Service regarding account deletion before using this endpoint:
     /// https://docs.github.com/site-policy/github-terms/github-terms-of-service
     public func delete(org: String, requestOptions: RequestOptions? = nil) async throws -> [String: JSONValue] {
-        return try await OrgsMethods.orgsDelete(config: config, org: org, requestOptions: requestOptions)
+        try await OrgsMethods.orgsDelete(config: config, org: org, requestOptions: requestOptions)
     }
 
     /// > [!WARNING] > **Closing down notice:** The ability to enable or disable a security feature for all eligible
@@ -72,7 +72,7 @@ public final class OrgsNamespace: Sendable {
         querySuite: OrgsEnableOrDisableSecurityProductOnAllOrgReposRequestBodyQuerySuite? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsEnableOrDisableSecurityProductOnAllOrgRepos(
+        try await OrgsMethods.orgsEnableOrDisableSecurityProductOnAllOrgRepos(
             config: config,
             org: org,
             securityProduct: securityProduct,
@@ -89,7 +89,7 @@ public final class OrgsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrgMembership] {
-        return try await OrgsMethods.orgsListMembershipsForAuthenticatedUser(
+        try await OrgsMethods.orgsListMembershipsForAuthenticatedUser(
             config: config,
             state: state,
             perPage: perPage,
@@ -105,7 +105,7 @@ public final class OrgsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgMembership, Swift.Error> {
-        return OrgsMethods.orgsListMembershipsForAuthenticatedUserPaginated(
+        OrgsMethods.orgsListMembershipsForAuthenticatedUserPaginated(
             config: config,
             state: state,
             perPage: perPage,
@@ -121,7 +121,7 @@ public final class OrgsNamespace: Sendable {
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgMembership {
-        return try await OrgsMethods.orgsGetMembershipForAuthenticatedUser(
+        try await OrgsMethods.orgsGetMembershipForAuthenticatedUser(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -135,7 +135,7 @@ public final class OrgsNamespace: Sendable {
         state: OrgsUpdateMembershipForAuthenticatedUserRequestBodyState,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgMembership {
-        return try await OrgsMethods.orgsUpdateMembershipForAuthenticatedUser(
+        try await OrgsMethods.orgsUpdateMembershipForAuthenticatedUser(
             config: config,
             org: org,
             state: state,
@@ -144,19 +144,19 @@ public final class OrgsNamespace: Sendable {
     }
 }
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// List organizations for the authenticated user. For OAuth app tokens and personal access tokens (classic), this
     /// endpoint only lists organizations that your authorization allows you to operate on in some way (e.g., you can
     /// list teams with `read:org` scope, you can publicize your organization membership with `user` scope, etc.).
     /// Therefore, this API requires at least `user` or `read:org` scope for OAuth app tokens and personal access tokens
     /// (classic). Requests with insufficient scope will receive a `403 Forbidden` response. > [!NOTE] > Requests using
     /// a fine-grained access token will receive a `200 Success` response with an empty list.
-    public func listForAuthenticatedUser(
+    func listForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationSimple] {
-        return try await OrgsMethods.orgsListForAuthenticatedUser(
+        try await OrgsMethods.orgsListForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -170,12 +170,12 @@ extension OrgsNamespace {
     /// Therefore, this API requires at least `user` or `read:org` scope for OAuth app tokens and personal access tokens
     /// (classic). Requests with insufficient scope will receive a `403 Forbidden` response. > [!NOTE] > Requests using
     /// a fine-grained access token will receive a `200 Success` response with an empty list.
-    public func listForAuthenticatedUserPaginated(
+    func listForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationSimple, Swift.Error> {
-        return OrgsMethods.orgsListForAuthenticatedUserPaginated(
+        OrgsMethods.orgsListForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -186,13 +186,13 @@ extension OrgsNamespace {
     /// List public organization memberships for the specified user. This method only lists _public_ memberships,
     /// regardless of authentication. If you need to fetch all of the organization memberships (public and private) for
     /// the authenticated user, use the List organizations for the authenticated user API instead.
-    public func listForUser(
+    func listForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationSimple] {
-        return try await OrgsMethods.orgsListForUser(
+        try await OrgsMethods.orgsListForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -204,13 +204,13 @@ extension OrgsNamespace {
     /// List public organization memberships for the specified user. This method only lists _public_ memberships,
     /// regardless of authentication. If you need to fetch all of the organization memberships (public and private) for
     /// the authenticated user, use the List organizations for the authenticated user API instead.
-    public func listForUserPaginated(
+    func listForUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationSimple, Swift.Error> {
-        return OrgsMethods.orgsListForUserPaginated(
+        OrgsMethods.orgsListForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,

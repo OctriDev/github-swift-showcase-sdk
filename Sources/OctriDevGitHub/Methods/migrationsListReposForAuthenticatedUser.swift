@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// Lists all the repositories for this user migration.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension MigrationsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func migrationsListReposForAuthenticatedUser(
+    static func migrationsListReposForAuthenticatedUser(
         config: ClientConfig,
         migrationId: Int,
         perPage: Int? = nil,
@@ -34,7 +34,8 @@ extension MigrationsMethods {
             decoder: .json,
             operationId: "migrationsListReposForAuthenticatedUser",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -46,7 +47,7 @@ extension MigrationsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func migrationsListReposForAuthenticatedUserPaginated(
+    static func migrationsListReposForAuthenticatedUserPaginated(
         config: ClientConfig,
         migrationId: Int,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension MigrationsMethods {
         ) { $0.items }
     }
 
-    public struct MigrationsListReposForAuthenticatedUserPage: Sendable {
+    struct MigrationsListReposForAuthenticatedUserPage: Sendable {
         public let data: [MinimalRepository]
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func migrationsListReposForAuthenticatedUserPages(
+    static func migrationsListReposForAuthenticatedUserPages(
         config: ClientConfig,
         migrationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MigrationsListReposForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await migrationsListReposForAuthenticatedUser(
@@ -87,7 +88,9 @@ extension MigrationsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     MigrationsListReposForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

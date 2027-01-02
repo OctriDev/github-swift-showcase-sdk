@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentAutomationsMethods {
+public extension AgentAutomationsMethods {
     /// Returns an automation by ID without requiring repository context when its `created_by` user is the authenticated
     /// caller and the caller can read its repository. This includes both user-owned and repository-owned automations
     /// created by the caller but excludes repository-owned automations created by someone else even if the caller has
@@ -21,7 +21,7 @@ extension AgentAutomationsMethods {
     ///
     /// - Parameters:
     ///   - automationId: The unique identifier of the automation.
-    public static func agentAutomationsGetAutomation(
+    static func agentAutomationsGetAutomation(
         config: ClientConfig,
         automationId: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension AgentAutomationsMethods {
             errors: [
                 "400": AgentAutomationsGetAutomationBadRequestError.self,
                 "401": AgentAutomationsGetAutomationUnauthorizedError.self,
-                "404": AgentAutomationsGetAutomationNotFoundError.self
+                "404": AgentAutomationsGetAutomationNotFoundError.self,
             ]
         )
         return responseEnvelope.data

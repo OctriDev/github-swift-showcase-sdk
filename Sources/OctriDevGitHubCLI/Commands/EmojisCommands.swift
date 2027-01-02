@@ -9,7 +9,7 @@ enum EmojisCommands: CommandGroup {
         "emojis-get": CommandHandler(run: runEmojisGet),
     ]
 
-    private static func runEmojisGet(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runEmojisGet(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(EmojisMethods.emojisGet(config: config))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets the Copilot cloud agent
     /// configuration for a repository, including MCP server configuration, enabled review tools, Actions workflow
     /// approval settings, and firewall configuration. OAuth app tokens and personal access tokens (classic) need the
@@ -18,7 +18,7 @@ extension CopilotMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func copilotGetCopilotCloudAgentConfiguration(
+    static func copilotGetCopilotCloudAgentConfiguration(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,7 +31,7 @@ extension CopilotMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/copilot/cloud-agent/configuration"
+                "/copilot/cloud-agent/configuration",
             ].joined(),
             config: config,
             decoder: .json,

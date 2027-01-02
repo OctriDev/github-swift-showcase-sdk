@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Creates a new Copilot Space owned by an organization. The authenticated user must have permissions to create
     /// spaces in the organization. Organization members with appropriate permissions can create Copilot Spaces to be
     /// shared within their organization. OAuth app tokens and personal access tokens (classic) need the `read:org`
@@ -26,7 +26,7 @@ extension CopilotSpacesMethods {
     ///     read and edit the space - `admin`: Organization members have full admin
     ///     access to the space
     ///   - resourcesAttributes: Resources to attach to the space.
-    public static func copilotSpacesCreateForOrg(
+    static func copilotSpacesCreateForOrg(
         config: ClientConfig,
         org: String,
         name: String,
@@ -36,7 +36,7 @@ extension CopilotSpacesMethods {
         resourcesAttributes: [CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpace {
-        if let generalInstructions = generalInstructions {
+        if let generalInstructions {
             try validateLength("general_instructions", generalInstructions, max: 4000)
         }
 
@@ -85,10 +85,10 @@ struct CopilotSpacesCreateForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.generalInstructions, forKey: SdkCodingKey("general_instructions"))
-        try keyedContainer.encodeIfPresent(self.baseRole, forKey: SdkCodingKey("base_role"))
-        try keyedContainer.encodeIfPresent(self.resourcesAttributes, forKey: SdkCodingKey("resources_attributes"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(generalInstructions, forKey: SdkCodingKey("general_instructions"))
+        try keyedContainer.encodeIfPresent(baseRole, forKey: SdkCodingKey("base_role"))
+        try keyedContainer.encodeIfPresent(resourcesAttributes, forKey: SdkCodingKey("resources_attributes"))
     }
 }

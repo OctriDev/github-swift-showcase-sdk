@@ -14,7 +14,7 @@ public struct ContentTreeEntriesItemLinks: Codable, Sendable {
         case `self`
     }
 
-    public init(git: String?, html: String?, `self` selfValue: String) throws {
+    public init(git: String?, html: String?, self selfValue: String) throws {
         self.git = git
         self.html = html
         self.`self` = selfValue
@@ -24,23 +24,23 @@ public struct ContentTreeEntriesItemLinks: Codable, Sendable {
         if let value = self.html {
             try sdkValidateUri("html", value)
         }
-            try sdkValidateUri("self", self.`self`)
+        try sdkValidateUri("self", self.`self`)
     }
 }
 
-extension ContentTreeEntriesItemLinks {
-    public init(from decoder: Decoder) throws {
+public extension ContentTreeEntriesItemLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.html = try container.sdkDecodeIfPresent(.html)
+        git = try container.sdkDecodeIfPresent(.git)
+        html = try container.sdkDecodeIfPresent(.html)
         self.`self` = try container.sdkDecodeRequired(.`self`)
-        if let value = self.git {
+        if let value = git {
             try sdkValidateUri("git", value)
         }
-        if let value = self.html {
+        if let value = html {
             try sdkValidateUri("html", value)
         }
-            try sdkValidateUri("self", self.`self`)
+        try sdkValidateUri("self", self.`self`)
     }
 }
 
@@ -55,7 +55,7 @@ public struct ContentSubmoduleLinks: Codable, Sendable {
         case `self`
     }
 
-    public init(git: String?, html: String?, `self` selfValue: String) throws {
+    public init(git: String?, html: String?, self selfValue: String) throws {
         self.git = git
         self.html = html
         self.`self` = selfValue
@@ -65,23 +65,23 @@ public struct ContentSubmoduleLinks: Codable, Sendable {
         if let value = self.html {
             try sdkValidateUri("html", value)
         }
-            try sdkValidateUri("self", self.`self`)
+        try sdkValidateUri("self", self.`self`)
     }
 }
 
-extension ContentSubmoduleLinks {
-    public init(from decoder: Decoder) throws {
+public extension ContentSubmoduleLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.html = try container.sdkDecodeIfPresent(.html)
+        git = try container.sdkDecodeIfPresent(.git)
+        html = try container.sdkDecodeIfPresent(.html)
         self.`self` = try container.sdkDecodeRequired(.`self`)
-        if let value = self.git {
+        if let value = git {
             try sdkValidateUri("git", value)
         }
-        if let value = self.html {
+        if let value = html {
             try sdkValidateUri("html", value)
         }
-            try sdkValidateUri("self", self.`self`)
+        try sdkValidateUri("self", self.`self`)
     }
 }
 

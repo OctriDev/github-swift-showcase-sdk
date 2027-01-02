@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HostedComputeMethods {
+public extension HostedComputeMethods {
     /// Creates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `write:network_configurations` scope to use this endpoint.
     ///
@@ -26,7 +26,7 @@ extension HostedComputeMethods {
     ///     resource identifier must be specified in the list.
     ///   - failoverNetworkEnabled: Indicates whether the failover network resource is
     ///     enabled.
-    public static func hostedComputeCreateNetworkConfigurationForOrg(
+    static func hostedComputeCreateNetworkConfigurationForOrg(
         config: ClientConfig,
         org: String,
         name: String,
@@ -38,7 +38,7 @@ extension HostedComputeMethods {
     ) async throws -> NetworkConfiguration {
         try validateItems("network_settings_ids", networkSettingsIds, min: 1, max: 1)
 
-        if let failoverNetworkSettingsIds = failoverNetworkSettingsIds {
+        if let failoverNetworkSettingsIds {
             try validateItems("failover_network_settings_ids", failoverNetworkSettingsIds, min: 0, max: 1)
         }
 
@@ -82,15 +82,15 @@ struct HostedComputeCreateNetworkConfigurationForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.networkSettingsIds, forKey: SdkCodingKey("network_settings_ids"))
-        try keyedContainer.encodeIfPresent(self.computeService, forKey: SdkCodingKey("compute_service"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(networkSettingsIds, forKey: SdkCodingKey("network_settings_ids"))
+        try keyedContainer.encodeIfPresent(computeService, forKey: SdkCodingKey("compute_service"))
         try keyedContainer.encodeIfPresent(
-            self.failoverNetworkSettingsIds,
+            failoverNetworkSettingsIds,
             forKey: SdkCodingKey("failover_network_settings_ids")
         )
         try keyedContainer.encodeIfPresent(
-            self.failoverNetworkEnabled,
+            failoverNetworkEnabled,
             forKey: SdkCodingKey("failover_network_enabled")
         )
     }

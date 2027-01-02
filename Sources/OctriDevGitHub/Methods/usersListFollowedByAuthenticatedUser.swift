@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the people who the authenticated user follows.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListFollowedByAuthenticatedUser(
+    static func usersListFollowedByAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -32,7 +32,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListFollowedByAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -43,7 +44,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListFollowedByAuthenticatedUserPaginated(
+    static func usersListFollowedByAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -59,19 +60,19 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListFollowedByAuthenticatedUserPage: Sendable {
+    struct UsersListFollowedByAuthenticatedUserPage: Sendable {
         public let data: [SimpleUser]
         public let items: [SimpleUser]
         public let hasMore: Bool
     }
 
-    public static func usersListFollowedByAuthenticatedUserPages(
+    static func usersListFollowedByAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListFollowedByAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListFollowedByAuthenticatedUser(
@@ -80,7 +81,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     UsersListFollowedByAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

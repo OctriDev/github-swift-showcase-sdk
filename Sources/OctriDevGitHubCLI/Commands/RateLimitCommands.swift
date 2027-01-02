@@ -9,7 +9,7 @@ enum RateLimitCommands: CommandGroup {
         "rate-limit-get": CommandHandler(run: runRateLimitGet),
     ]
 
-    private static func runRateLimitGet(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runRateLimitGet(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(RateLimitMethods.rateLimitGet(config: config))
     }
 }

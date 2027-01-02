@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsGetMembershipForUser")
         let actual = try await client.orgs.getMembershipForUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            org: "org",
+            username: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsGetMembershipForUser", "403")
         await example.expectError(403) {
-        try await client.orgs.getMembershipForUser(
-                    org: "org",
-                    username: "Example Name"
-                )
+            try await client.orgs.getMembershipForUser(
+                org: "org",
+                username: "Example Name"
+            )
         }
     }
 }

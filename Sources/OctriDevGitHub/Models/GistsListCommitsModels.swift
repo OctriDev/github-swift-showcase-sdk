@@ -21,12 +21,12 @@ public struct GistCommitChangeStatus: Codable, Sendable {
     }
 }
 
-extension GistCommitChangeStatus {
-    public init(from decoder: Decoder) throws {
+public extension GistCommitChangeStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeIfPresent(.total)
-        self.additions = try container.sdkDecodeIfPresent(.additions)
-        self.deletions = try container.sdkDecodeIfPresent(.deletions)
+        total = try container.sdkDecodeIfPresent(.total)
+        additions = try container.sdkDecodeIfPresent(.additions)
+        deletions = try container.sdkDecodeIfPresent(.deletions)
     }
 }
 
@@ -63,20 +63,20 @@ public struct GistCommit: Codable, Sendable, SdkResource {
         self.user = user
         self.changeStatus = changeStatus
         self.committedAt = committedAt
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("committed_at", sdkWireString(self.committedAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("committed_at", sdkWireString(self.committedAt))
     }
 }
 
-extension GistCommit {
-    public init(from decoder: Decoder) throws {
+public extension GistCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.changeStatus = try container.sdkDecodeRequired(.changeStatus)
-        self.committedAt = try container.sdkDecodeRequired(.committedAt)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("committed_at", sdkWireString(self.committedAt))
+        url = try container.sdkDecodeRequired(.url)
+        version = try container.sdkDecodeRequired(.version)
+        user = try container.sdkDecodeIfPresent(.user)
+        changeStatus = try container.sdkDecodeRequired(.changeStatus)
+        committedAt = try container.sdkDecodeRequired(.committedAt)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("committed_at", sdkWireString(committedAt))
     }
 }

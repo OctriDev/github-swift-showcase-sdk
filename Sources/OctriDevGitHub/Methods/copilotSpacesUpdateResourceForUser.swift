@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Updates the metadata of a resource in a specific Copilot Space owned by a user. The authenticated user must have
     /// write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:user`
     /// scope to use this endpoint.
@@ -17,7 +17,7 @@ extension CopilotSpacesMethods {
     ///   - spaceNumber: The unique identifier of the Copilot Space.
     ///   - spaceResourceId: The unique identifier of the resource.
     ///   - metadata: Updated resource-specific metadata.
-    public static func copilotSpacesUpdateResourceForUser(
+    static func copilotSpacesUpdateResourceForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -35,7 +35,7 @@ extension CopilotSpacesMethods {
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
                 "/resources/",
-                sdkPathParameter("space_resource_id", spaceResourceId)
+                sdkPathParameter("space_resource_id", spaceResourceId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,7 +55,7 @@ extension CopilotSpacesMethods {
     ///   - username: The handle for the GitHub user account.
     ///   - spaceNumber: The unique identifier of the Copilot Space.
     ///   - spaceResourceId: The unique identifier of the resource.
-    public static func copilotSpacesDeleteResourceForUser(
+    static func copilotSpacesDeleteResourceForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -70,7 +70,7 @@ extension CopilotSpacesMethods {
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
                 "/resources/",
-                sdkPathParameter("space_resource_id", spaceResourceId)
+                sdkPathParameter("space_resource_id", spaceResourceId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -87,6 +87,6 @@ struct CopilotSpacesUpdateResourceForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

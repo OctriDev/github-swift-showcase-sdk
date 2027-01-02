@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets the end-of-life schedule for a specific runner version in a repository. Returns the runner version and the
     /// dates when registration and runtime support will end. Authenticated users must have admin access to the
     /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - version: The runner version to look up.
-    public static func actionsGetRunnerVersionDeprecationForRepo(
+    static func actionsGetRunnerVersionDeprecationForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/runners/deprecations/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,7 +53,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsListRunnerApplicationsForRepo(
+    static func actionsListRunnerApplicationsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -66,7 +66,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/runners/downloads"
+                "/actions/runners/downloads",
             ].joined(),
             config: config,
             decoder: .json,

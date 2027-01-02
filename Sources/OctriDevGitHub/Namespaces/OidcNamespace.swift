@@ -21,7 +21,7 @@ public final class OidcNamespace: Sendable {
         enterprise: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OidcCustomPropertyInclusion] {
-        return try await OidcMethods.oidcListOidcCustomPropertyInclusionsForEnterprise(
+        try await OidcMethods.oidcListOidcCustomPropertyInclusionsForEnterprise(
             config: config,
             enterprise: enterprise,
             requestOptions: requestOptions
@@ -37,7 +37,7 @@ public final class OidcNamespace: Sendable {
         customPropertyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OidcCustomPropertyInclusion {
-        return try await OidcMethods.oidcCreateOidcCustomPropertyInclusionForEnterprise(
+        try await OidcMethods.oidcCreateOidcCustomPropertyInclusionForEnterprise(
             config: config,
             enterprise: enterprise,
             customPropertyName: customPropertyName,
@@ -55,7 +55,7 @@ public final class OidcNamespace: Sendable {
         customPropertyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OidcMethods.oidcDeleteOidcCustomPropertyInclusionForEnterprise(
+        try await OidcMethods.oidcDeleteOidcCustomPropertyInclusionForEnterprise(
             config: config,
             enterprise: enterprise,
             customPropertyName: customPropertyName,
@@ -70,7 +70,7 @@ public final class OidcNamespace: Sendable {
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OidcCustomPropertyInclusion] {
-        return try await OidcMethods.oidcListOidcCustomPropertyInclusionsForOrg(
+        try await OidcMethods.oidcListOidcCustomPropertyInclusionsForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -84,7 +84,7 @@ public final class OidcNamespace: Sendable {
         customPropertyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OidcCustomPropertyInclusion {
-        return try await OidcMethods.oidcCreateOidcCustomPropertyInclusionForOrg(
+        try await OidcMethods.oidcCreateOidcCustomPropertyInclusionForOrg(
             config: config,
             org: org,
             customPropertyName: customPropertyName,
@@ -101,7 +101,7 @@ public final class OidcNamespace: Sendable {
         customPropertyName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OidcMethods.oidcDeleteOidcCustomPropertyInclusionForOrg(
+        try await OidcMethods.oidcDeleteOidcCustomPropertyInclusionForOrg(
             config: config,
             org: org,
             customPropertyName: customPropertyName,
@@ -115,7 +115,7 @@ public final class OidcNamespace: Sendable {
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OidcCustomSub {
-        return try await OidcMethods.oidcGetOidcCustomSubTemplateForOrg(
+        try await OidcMethods.oidcGetOidcCustomSubTemplateForOrg(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -130,7 +130,7 @@ public final class OidcNamespace: Sendable {
         useImmutableSubject: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await OidcMethods.oidcUpdateOidcCustomSubTemplateForOrg(
+        try await OidcMethods.oidcUpdateOidcCustomSubTemplateForOrg(
             config: config,
             org: org,
             includeClaimKeys: includeClaimKeys,

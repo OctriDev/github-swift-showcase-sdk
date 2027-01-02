@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateCommitStatus")
         let actual = try await client.repos.createCommitStatus(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    sha: "sha",
-                    state: example.argument("state"),
-                    targetUrl: "https://example.com/build/status",
-                    description: "The build succeeded!",
-                    context: "continuous-integration/jenkins"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            sha: "sha",
+            state: example.argument("state"),
+            targetUrl: "https://example.com/build/status",
+            description: "The build succeeded!",
+            context: "continuous-integration/jenkins"
+        )
         try example.expect(actual)
     }
 }

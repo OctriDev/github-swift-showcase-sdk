@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testUsersCheckFollowingForUser() async throws {
         let client = try mockClient()
         _ = try await client.users.checkFollowingForUser(
-                    username: "Example Name",
-                    targetUser: "target_user"
-                )
+            username: "Example Name",
+            targetUser: "target_user"
+        )
     }
 }

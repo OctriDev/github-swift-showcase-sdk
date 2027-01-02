@@ -40,14 +40,14 @@ public struct WebhookProjectsV2ProjectCreated: Codable, Sendable {
     }
 }
 
-extension WebhookProjectsV2ProjectCreated {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ProjectCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.projectsV2 = try container.sdkDecodeRequired(.projectsV2)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        organization = try container.sdkDecodeRequired(.organization)
+        projectsV2 = try container.sdkDecodeRequired(.projectsV2)
+        sender = try container.sdkDecodeRequired(.sender)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 

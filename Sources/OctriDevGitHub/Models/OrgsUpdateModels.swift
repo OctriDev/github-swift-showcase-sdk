@@ -9,7 +9,6 @@ public indirect enum OrgsUpdateUnprocessableEntityError: Sendable {
 }
 
 extension OrgsUpdateUnprocessableEntityError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,15 +36,19 @@ extension OrgsUpdateUnprocessableEntityError: Codable {
 
 extension OrgsUpdateUnprocessableEntityError {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ValidationError.self, as: Self.validationError)
-        closest.offer(ValidationErrorSimple.self, as: Self.validationErrorSimple)
+        closest.offer(ValidationError.self, as: validationError)
+        closest.offer(ValidationErrorSimple.self, as: validationErrorSimple)
     }
 }
 
 extension OrgsUpdateUnprocessableEntityError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ValidationError.self) { return .validationError(value) }
-        if let value = try? container.decode(ValidationErrorSimple.self) { return .validationErrorSimple(value) }
+        if let value = try? container.decode(ValidationError.self) {
+            return .validationError(value)
+        }
+        if let value = try? container.decode(ValidationErrorSimple.self) {
+            return .validationErrorSimple(value)
+        }
         return nil
     }
 }

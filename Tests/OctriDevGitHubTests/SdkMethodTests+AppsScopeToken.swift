@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsScopeToken")
         let actual = try await client.apps.scopeToken(
-                    clientId: "Iv1.8a61f9b3a7aba766",
-                    accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a",
-                    target: "octocat",
-                    targetId: example.argument("targetId"),
-                    repositories: example.argument("targetId"),
-                    repositoryIds: example.argument("targetId"),
-                    permissions: example.argument("permissions")
-                )
+            clientId: "Iv1.8a61f9b3a7aba766",
+            accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a",
+            target: "octocat",
+            targetId: example.argument("targetId"),
+            repositories: example.argument("targetId"),
+            repositoryIds: example.argument("targetId"),
+            permissions: example.argument("permissions")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("appsScopeToken", "401")
         await example.expectError(401) {
-        try await client.apps.scopeToken(
-                    clientId: "Iv1.8a61f9b3a7aba766",
-                    accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a",
-                    target: "octocat",
-                    targetId: example.argument("targetId"),
-                    repositories: example.argument("targetId"),
-                    repositoryIds: example.argument("targetId"),
-                    permissions: example.argument("permissions")
-                )
+            try await client.apps.scopeToken(
+                clientId: "Iv1.8a61f9b3a7aba766",
+                accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a",
+                target: "octocat",
+                targetId: example.argument("targetId"),
+                repositories: example.argument("targetId"),
+                repositoryIds: example.argument("targetId"),
+                permissions: example.argument("permissions")
+            )
         }
     }
 }

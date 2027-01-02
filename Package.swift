@@ -5,13 +5,13 @@
 
 import PackageDescription
 
-// HTTP transport: URLSession (Foundation)
+/// HTTP transport: URLSession (Foundation)
 let package = Package(
     name: "OctriDevGitHub",
     platforms: [.macOS(.v12), .iOS(.v15), .tvOS(.v15), .watchOS(.v8)],
     products: [
         .library(name: "OctriDevGitHub", targets: ["OctriDevGitHub"]),
-        .executable(name: "octri-dev-git-hub-cli", targets: ["OctriDevGitHubCLI"])
+        .executable(name: "octri-dev-git-hub-cli", targets: ["OctriDevGitHubCLI"]),
     ],
     targets: [
         .target(name: "OctriDevGitHub"),
@@ -20,6 +20,6 @@ let package = Package(
             name: "OctriDevGitHubCLI",
             dependencies: ["OctriDevGitHub"],
             path: "Sources/OctriDevGitHubCLI"
-        )
+        ),
     ]
 )

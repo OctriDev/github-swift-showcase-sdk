@@ -9,7 +9,7 @@ import Foundation
 
 public enum ActionsMethods {}
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets GitHub Actions cache retention limit for an enterprise. All organizations and repositories under this
     /// enterprise may not set a higher cache retention limit. OAuth tokens and personal access tokens (classic) need
     /// the `admin:enterprise` scope to use this endpoint. > [!NOTE] > The "Enterprise administration" fine-grained
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
-    public static func actionsGetActionsCacheRetentionLimitForEnterprise(
+    static func actionsGetActionsCacheRetentionLimitForEnterprise(
         config: ClientConfig,
         enterprise: String,
         requestOptions: RequestOptions? = nil
@@ -46,7 +46,7 @@ extension ActionsMethods {
     ///   - maxCacheRetentionDays: For repositories & organizations in an enterprise,
     ///     the maximum duration, in days, for which caches in a repository may be
     ///     retained.
-    public static func actionsSetActionsCacheRetentionLimitForEnterprise(
+    static func actionsSetActionsCacheRetentionLimitForEnterprise(
         config: ClientConfig,
         enterprise: String,
         maxCacheRetentionDays: Int? = nil,
@@ -77,7 +77,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
-    public static func actionsGetActionsCacheStorageLimitForEnterprise(
+    static func actionsGetActionsCacheStorageLimitForEnterprise(
         config: ClientConfig,
         enterprise: String,
         requestOptions: RequestOptions? = nil
@@ -100,6 +100,6 @@ struct ActionsSetActionsCacheRetentionLimitForEnterpriseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.maxCacheRetentionDays, forKey: SdkCodingKey("max_cache_retention_days"))
+        try keyedContainer.encodeIfPresent(maxCacheRetentionDays, forKey: SdkCodingKey("max_cache_retention_days"))
     }
 }

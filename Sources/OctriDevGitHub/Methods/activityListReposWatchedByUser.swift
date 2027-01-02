@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Lists repositories that a specified GitHub user is watching. Use `page` and `per_page` to paginate the results.
     ///
     /// Lists repositories a user is watching.
@@ -18,7 +18,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReposWatchedByUser(
+    static func activityListReposWatchedByUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListReposWatchedByUser", options: requestOptions)
+            ], decoder: .json, operationId: "activityListReposWatchedByUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -46,7 +47,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReposWatchedByUserPaginated(
+    static func activityListReposWatchedByUserPaginated(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension ActivityMethods {
         ) { $0.items }
     }
 
-    public struct ActivityListReposWatchedByUserPage: Sendable {
+    struct ActivityListReposWatchedByUserPage: Sendable {
         public let data: [MinimalRepository]
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func activityListReposWatchedByUserPages(
+    static func activityListReposWatchedByUserPages(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActivityListReposWatchedByUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await activityListReposWatchedByUser(
@@ -87,7 +88,9 @@ extension ActivityMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ActivityListReposWatchedByUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Removes a GitHub App installation suspension. You must use a JWT to access this endpoint.
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
-    public static func appsUnsuspendInstallation(
+    static func appsUnsuspendInstallation(
         config: ClientConfig,
         installationId: Int,
         requestOptions: RequestOptions? = nil

@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Store an artifact attestation and associate it with a repository. The authenticated user must have write
     /// permission to the repository and, if using a fine-grained access token, the `attestations:write` permission is
     /// required. Artifact attestations are meant to be created using the [attest
     /// action](https://github.com/actions/attest). For more information, see our guide on using artifact attestations
     /// to establish a build's provenance.
-    public func createAttestation(
+    func createAttestation(
         owner: String,
         repo: String,
         bundle: ReposCreateAttestationRequestBodyBundle,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReposCreateAttestationResponse {
-        return try await ReposMethods.reposCreateAttestation(
+        try await ReposMethods.reposCreateAttestation(
             config: config,
             owner: owner,
             repo: repo,
@@ -35,7 +35,7 @@ extension ReposNamespace {
     /// and the identity of the attestation signer **must** be validated. Attestations can be verified using the [GitHub
     /// CLI `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify). For more information,
     /// see our guide on how to use artifact attestations to establish a build's provenance.
-    public func listAttestations(
+    func listAttestations(
         owner: String,
         repo: String,
         subjectDigest: String,
@@ -45,7 +45,7 @@ extension ReposNamespace {
         predicateType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReposListAttestationsResponse {
-        return try await ReposMethods.reposListAttestations(
+        try await ReposMethods.reposListAttestations(
             config: config,
             owner: owner,
             repo: repo,

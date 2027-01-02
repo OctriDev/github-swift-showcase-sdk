@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testAppsDeleteInstallation() async throws {
         let client = try mockClient()
         _ = try await client.apps.deleteInstallation(
-                    installationId: 1
-                )
+            installationId: 1
+        )
     }
 
     func testAppsDeleteInstallation404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("appsDeleteInstallation", "404")
         await example.expectError(404) {
-        try await client.apps.deleteInstallation(
-                    installationId: 1
-                )
+            try await client.apps.deleteInstallation(
+                installationId: 1
+            )
         }
     }
 }

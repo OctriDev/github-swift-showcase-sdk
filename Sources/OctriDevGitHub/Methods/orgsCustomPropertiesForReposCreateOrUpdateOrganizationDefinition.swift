@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions: Codable, Sendable {
+public extension OrgsMethods {
+    struct OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions: Codable, Sendable {
         public var org: String
         public var customPropertyName: String
         public var valueType: CustomPropertySetPayloadValueType
@@ -57,7 +57,7 @@ extension OrgsMethods {
     ///     property can have up to 200 allowed values.
     ///   - valuesEditableBy: Who can edit the values of the property
     ///   - requireExplicitValues: Whether setting properties values is mandatory
-    public static func orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
+    static func orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition(
         config: ClientConfig,
         options: OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions,
         requestOptions: RequestOptions? = nil
@@ -70,7 +70,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", options.org),
                 "/properties/schema/",
-                sdkPathParameter("custom_property_name", options.customPropertyName)
+                sdkPathParameter("custom_property_name", options.customPropertyName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -100,26 +100,26 @@ extension OrgsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.valueType, forKey: SdkCodingKey("value_type"))
-            try keyedContainer.encodeIfPresent(self.required, forKey: SdkCodingKey("required"))
-            try keyedContainer.encodeIfPresent(self.defaultValue, forKey: SdkCodingKey("default_value"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.allowedValues, forKey: SdkCodingKey("allowed_values"))
-            try keyedContainer.encodeIfPresent(self.valuesEditableBy, forKey: SdkCodingKey("values_editable_by"))
+            try keyedContainer.encode(valueType, forKey: SdkCodingKey("value_type"))
+            try keyedContainer.encodeIfPresent(required, forKey: SdkCodingKey("required"))
+            try keyedContainer.encodeIfPresent(defaultValue, forKey: SdkCodingKey("default_value"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(allowedValues, forKey: SdkCodingKey("allowed_values"))
+            try keyedContainer.encodeIfPresent(valuesEditableBy, forKey: SdkCodingKey("values_editable_by"))
             try keyedContainer.encodeIfPresent(
-                self.requireExplicitValues,
+                requireExplicitValues,
                 forKey: SdkCodingKey("require_explicit_values")
             )
         }
 
         init(options: OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions) {
-            self.valueType = options.valueType
-            self.required = options.required
-            self.defaultValue = options.defaultValue
-            self.description = options.description
-            self.allowedValues = options.allowedValues
-            self.valuesEditableBy = options.valuesEditableBy
-            self.requireExplicitValues = options.requireExplicitValues
+            valueType = options.valueType
+            required = options.required
+            defaultValue = options.defaultValue
+            description = options.description
+            allowedValues = options.allowedValues
+            valuesEditableBy = options.valuesEditableBy
+            requireExplicitValues = options.requireExplicitValues
         }
     }
 }

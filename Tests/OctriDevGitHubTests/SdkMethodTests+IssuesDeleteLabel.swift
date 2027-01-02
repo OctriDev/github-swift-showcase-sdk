@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testIssuesDeleteLabel() async throws {
         let client = try mockClient()
         _ = try await client.issues.deleteLabel(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name"
+        )
     }
 }

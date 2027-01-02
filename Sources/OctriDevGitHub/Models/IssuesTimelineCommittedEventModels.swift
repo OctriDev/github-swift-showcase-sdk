@@ -61,27 +61,27 @@ public struct TimelineCommittedEvent: Codable, Sendable {
         self.verification = verification
         self.htmlUrl = htmlUrl
         self.event = event
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
     }
 }
 
-extension TimelineCommittedEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineCommittedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.committer = try container.sdkDecodeRequired(.committer)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.tree = try container.sdkDecodeRequired(.tree)
-        self.parents = try container.sdkDecodeRequired(.parents)
-        self.verification = try container.sdkDecodeRequired(.verification)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.event = try container.sdkDecodeIfPresent(.event)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        sha = try container.sdkDecodeRequired(.sha)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        author = try container.sdkDecodeRequired(.author)
+        committer = try container.sdkDecodeRequired(.committer)
+        message = try container.sdkDecodeRequired(.message)
+        tree = try container.sdkDecodeRequired(.tree)
+        parents = try container.sdkDecodeRequired(.parents)
+        verification = try container.sdkDecodeRequired(.verification)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        event = try container.sdkDecodeIfPresent(.event)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
     }
 }
 
@@ -99,16 +99,16 @@ public struct TimelineCommittedEventTree: Codable, Sendable {
     public init(sha: String, url: String) throws {
         self.sha = sha
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension TimelineCommittedEventTree {
-    public init(from decoder: Decoder) throws {
+public extension TimelineCommittedEventTree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -128,11 +128,11 @@ public struct TimelineCrossReferencedEventSource: Codable, Sendable {
     }
 }
 
-extension TimelineCrossReferencedEventSource {
-    public init(from decoder: Decoder) throws {
+public extension TimelineCrossReferencedEventSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.issue = try container.sdkDecodeIfPresent(.issue)
+        type = try container.sdkDecodeIfPresent(.type)
+        issue = try container.sdkDecodeIfPresent(.issue)
     }
 }
 
@@ -148,10 +148,10 @@ public struct TimelineReviewedEventLinksHtml: Codable, Sendable {
     }
 }
 
-extension TimelineReviewedEventLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension TimelineReviewedEventLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -170,11 +170,11 @@ public struct TimelineReviewedEventLinks: Codable, Sendable {
     }
 }
 
-extension TimelineReviewedEventLinks {
-    public init(from decoder: Decoder) throws {
+public extension TimelineReviewedEventLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        html = try container.sdkDecodeRequired(.html)
+        pullRequest = try container.sdkDecodeRequired(.pullRequest)
     }
 }
 
@@ -195,19 +195,19 @@ public struct TimelineCommittedEventParentsItem: Codable, Sendable {
         self.sha = sha
         self.url = url
         self.htmlUrl = htmlUrl
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
     }
 }
 
-extension TimelineCommittedEventParentsItem {
-    public init(from decoder: Decoder) throws {
+public extension TimelineCommittedEventParentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
     }
 }
 
@@ -292,8 +292,8 @@ public struct TimelineReviewedEvent: Codable, Sendable {
         self.updatedAt = updatedAt
         self.bodyHtml = bodyHtml
         self.bodyText = bodyText
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("pull_request_url", self.pullRequestUrl)
         if let value = self.submittedAt {
             try sdkValidateDateTime("submitted_at", sdkWireString(value))
         }
@@ -303,30 +303,30 @@ public struct TimelineReviewedEvent: Codable, Sendable {
     }
 }
 
-extension TimelineReviewedEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineReviewedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.commitId = try container.sdkDecodeRequired(.commitId)
-        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
-        self.submittedAt = try container.sdkDecodeIfPresent(.submittedAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
-        self.bodyText = try container.sdkDecodeIfPresent(.bodyText)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("pull_request_url", self.pullRequestUrl)
-        if let value = self.submittedAt {
+        event = try container.sdkDecodeRequired(.event)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        user = try container.sdkDecodeRequired(.user)
+        body = try container.sdkDecodeIfPresent(.body)
+        state = try container.sdkDecodeRequired(.state)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        pullRequestUrl = try container.sdkDecodeRequired(.pullRequestUrl)
+        links = try container.sdkDecodeRequired(.links)
+        commitId = try container.sdkDecodeRequired(.commitId)
+        authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        submittedAt = try container.sdkDecodeIfPresent(.submittedAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        bodyHtml = try container.sdkDecodeIfPresent(.bodyHtml)
+        bodyText = try container.sdkDecodeIfPresent(.bodyText)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("pull_request_url", pullRequestUrl)
+        if let value = submittedAt {
             try sdkValidateDateTime("submitted_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -359,13 +359,13 @@ public struct TimelineCommitCommentedEvent: Codable, Sendable {
     }
 }
 
-extension TimelineCommitCommentedEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineCommitCommentedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeIfPresent(.event)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.comments = try container.sdkDecodeIfPresent(.comments)
+        event = try container.sdkDecodeIfPresent(.event)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        comments = try container.sdkDecodeIfPresent(.comments)
     }
 }
 
@@ -433,20 +433,20 @@ public struct TimelineAssignedIssueEvent: Codable, Sendable {
     }
 }
 
-extension TimelineAssignedIssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineAssignedIssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-        self.assignee = try container.sdkDecodeRequired(.assignee)
-        self.intent = try container.sdkDecodeIfPresent(.intent)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        assignee = try container.sdkDecodeRequired(.assignee)
+        intent = try container.sdkDecodeIfPresent(.intent)
     }
 }
 
@@ -501,17 +501,17 @@ public struct TimelineConnectedEvent: Codable, Sendable {
     }
 }
 
-extension TimelineConnectedEvent {
-    public init(from decoder: Decoder) throws {
+public extension TimelineConnectedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeRequired(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Creates or updates a development environment secret for a user's codespace with an encrypted value. Encrypt your
     /// secret using [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information,
     /// see "Encrypting secrets for the REST API." The authenticated user must have Codespaces access to use this
@@ -25,16 +25,17 @@ extension CodespacesMethods {
     ///     secret. You can manage the list of selected repositories using the List
     ///     selected repositories for a user secret, Set selected repositories for a
     ///     user secret, and Remove a selected repository from a user secret endpoints.
-    public static func codespacesCreateOrUpdateSecretForAuthenticatedUser(
+    static func codespacesCreateOrUpdateSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         keyId: String,
         encryptedValue: String? = nil,
-        selectedRepositoryIds:
-            [CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem]? = nil,
+        selectedRepositoryIds: [
+            CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem
+        ]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        if let encryptedValue = encryptedValue {
+        if let encryptedValue {
             try sdkValidatePattern(
                 "encrypted_value",
                 encryptedValue,
@@ -68,7 +69,7 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - secretName: The name of the secret.
-    public static func codespacesDeleteSecretForAuthenticatedUser(
+    static func codespacesDeleteSecretForAuthenticatedUser(
         config: ClientConfig,
         secretName: String,
         requestOptions: RequestOptions? = nil
@@ -92,8 +93,8 @@ struct CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBody: Encodable 
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.keyId, forKey: SdkCodingKey("key_id"))
-        try keyedContainer.encodeIfPresent(self.encryptedValue, forKey: SdkCodingKey("encrypted_value"))
-        try keyedContainer.encodeIfPresent(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(keyId, forKey: SdkCodingKey("key_id"))
+        try keyedContainer.encodeIfPresent(encryptedValue, forKey: SdkCodingKey("encrypted_value"))
+        try keyedContainer.encodeIfPresent(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

@@ -16,7 +16,7 @@ enum ChecksCommands: CommandGroup {
                 "--conclusion",
                 "--completed-at",
                 "--output",
-                "--actions"
+                "--actions",
             ],
             run: runChecksCreate
         ),

@@ -15,10 +15,10 @@ public struct WebhookRepositoryRenamedChanges: Codable, Sendable {
     }
 }
 
-extension WebhookRepositoryRenamedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRenamedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repository = try container.sdkDecodeRequired(.repository)
+        repository = try container.sdkDecodeRequired(.repository)
     }
 }
 
@@ -34,10 +34,10 @@ public struct WebhookRepositoryRenamedChangesRepositoryName: Codable, Sendable {
     }
 }
 
-extension WebhookRepositoryRenamedChangesRepositoryName {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRenamedChangesRepositoryName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -53,10 +53,10 @@ public struct WebhookRepositoryRenamedChangesRepository: Codable, Sendable {
     }
 }
 
-extension WebhookRepositoryRenamedChangesRepository {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRenamedChangesRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -108,16 +108,16 @@ public struct WebhookRepositoryRenamed: Codable, Sendable {
     }
 }
 
-extension WebhookRepositoryRenamed {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryRenamed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }
 

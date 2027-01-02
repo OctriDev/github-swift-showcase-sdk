@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// This returns a list of releases, which does not include regular Git tags that have not been associated with a
     /// release. To get a list of Git tags, use the [Repository Tags
     /// API](https://docs.github.com/rest/repos/repos#list-repository-tags). Information about published releases are
     /// available to everyone. Only users with push access will receive listings for draft releases.
-    public func listReleases(
+    func listReleases(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Release] {
-        return try await ReposMethods.reposListReleases(
+        try await ReposMethods.reposListReleases(
             config: config,
             owner: owner,
             repo: repo,
@@ -33,14 +33,14 @@ extension ReposNamespace {
     /// release. To get a list of Git tags, use the [Repository Tags
     /// API](https://docs.github.com/rest/repos/repos#list-repository-tags). Information about published releases are
     /// available to everyone. Only users with push access will receive listings for draft releases.
-    public func listReleasesPaginated(
+    func listReleasesPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Release, Swift.Error> {
-        return ReposMethods.reposListReleasesPaginated(
+        ReposMethods.reposListReleasesPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -61,11 +61,11 @@ extension ReposNamespace {
     /// "Automatic token authentication". This endpoint triggers notifications. Creating content too quickly using this
     /// endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best
     /// practices for using the REST API."
-    public func createRelease(
+    func createRelease(
         options: ReposMethods.ReposCreateReleaseOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Release {
-        return try await ReposMethods.reposCreateRelease(
+        try await ReposMethods.reposCreateRelease(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -76,13 +76,13 @@ extension ReposNamespace {
     /// `browser_download_url` key provided in the response. - Alternatively, set the `Accept` header of the request to
     /// `application/octet-stream`. The API will either redirect the client to the location, or stream it directly if
     /// possible. API clients should handle both a `200` or `302` response.
-    public func getReleaseAsset(
+    func getReleaseAsset(
         owner: String,
         repo: String,
         assetId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReleaseAsset {
-        return try await ReposMethods.reposGetReleaseAsset(
+        try await ReposMethods.reposGetReleaseAsset(
             config: config,
             owner: owner,
             repo: repo,
@@ -96,7 +96,7 @@ extension ReposNamespace {
     /// includes the updated release asset details.
     ///
     /// Users with push access to the repository can edit a release asset.
-    public func updateReleaseAsset(
+    func updateReleaseAsset(
         owner: String,
         repo: String,
         assetId: Int,
@@ -105,7 +105,7 @@ extension ReposNamespace {
         state: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReleaseAsset {
-        return try await ReposMethods.reposUpdateReleaseAsset(
+        try await ReposMethods.reposUpdateReleaseAsset(
             config: config,
             owner: owner,
             repo: repo,
@@ -120,13 +120,13 @@ extension ReposNamespace {
     /// Deletes a release asset from a repository. Use this operation when you no longer want the asset associated with
     /// the repository's release. The authenticated user must have permission to modify the repository.
     @discardableResult
-    public func deleteReleaseAsset(
+    func deleteReleaseAsset(
         owner: String,
         repo: String,
         assetId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteReleaseAsset(
+        try await ReposMethods.reposDeleteReleaseAsset(
             config: config,
             owner: owner,
             repo: repo,
@@ -139,7 +139,7 @@ extension ReposNamespace {
     /// The body content will be markdown formatted and contain information like the changes since last release and
     /// users who contributed. The generated release notes are not saved anywhere. They are intended to be generated and
     /// used when creating a new release.
-    public func generateReleaseNotes(
+    func generateReleaseNotes(
         owner: String,
         repo: String,
         tagName: String,
@@ -148,7 +148,7 @@ extension ReposNamespace {
         configurationFilePath: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReleaseNotesContent {
-        return try await ReposMethods.reposGenerateReleaseNotes(
+        try await ReposMethods.reposGenerateReleaseNotes(
             config: config,
             owner: owner,
             repo: repo,
@@ -163,12 +163,12 @@ extension ReposNamespace {
     /// View the latest published full release for the repository. The latest release is the most recent non-prerelease,
     /// non-draft release, sorted by the `created_at` attribute. The `created_at` attribute is the date of the commit
     /// used for the release, and not the date when the release was drafted or published.
-    public func getLatestRelease(
+    func getLatestRelease(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Release {
-        return try await ReposMethods.reposGetLatestRelease(
+        try await ReposMethods.reposGetLatestRelease(
             config: config,
             owner: owner,
             repo: repo,
@@ -177,18 +177,18 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Retrieves a published release from a repository by its tag name. Use `tag` to identify the release you want to
     /// retrieve.
     ///
     /// Get a published release with the specified tag.
-    public func getReleaseByTag(
+    func getReleaseByTag(
         owner: String,
         repo: String,
         tag: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Release {
-        return try await ReposMethods.reposGetReleaseByTag(
+        try await ReposMethods.reposGetReleaseByTag(
             config: config,
             owner: owner,
             repo: repo,
@@ -200,13 +200,13 @@ extension ReposNamespace {
     /// Gets a public release with the specified release ID. > [!NOTE] > This returns an `upload_url` key corresponding
     /// to the endpoint for uploading release assets. This key is a hypermedia resource. For more information, see
     /// "Getting started with the REST API."
-    public func getRelease(
+    func getRelease(
         owner: String,
         repo: String,
         releaseId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Release {
-        return try await ReposMethods.reposGetRelease(
+        try await ReposMethods.reposGetRelease(
             config: config,
             owner: owner,
             repo: repo,
@@ -224,11 +224,11 @@ extension ReposNamespace {
     /// tokens and GitHub App installation tokens also need the "Workflows" repository permission (write). The
     /// `GITHUB_TOKEN` available to GitHub Actions cannot be authorized for this; for more information, see "Automatic
     /// token authentication".
-    public func updateRelease(
+    func updateRelease(
         options: ReposMethods.ReposUpdateReleaseOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Release {
-        return try await ReposMethods.reposUpdateRelease(
+        try await ReposMethods.reposUpdateRelease(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -237,13 +237,13 @@ extension ReposNamespace {
 
     /// Users with push access to the repository can delete a release.
     @discardableResult
-    public func deleteRelease(
+    func deleteRelease(
         owner: String,
         repo: String,
         releaseId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteRelease(
+        try await ReposMethods.reposDeleteRelease(
             config: config,
             owner: owner,
             repo: repo,
@@ -254,7 +254,7 @@ extension ReposNamespace {
 
     /// Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
     /// results.
-    public func listReleaseAssets(
+    func listReleaseAssets(
         owner: String,
         repo: String,
         releaseId: Int,
@@ -262,7 +262,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ReleaseAsset] {
-        return try await ReposMethods.reposListReleaseAssets(
+        try await ReposMethods.reposListReleaseAssets(
             config: config,
             owner: owner,
             repo: repo,
@@ -275,7 +275,7 @@ extension ReposNamespace {
 
     /// Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
     /// results.
-    public func listReleaseAssetsPaginated(
+    func listReleaseAssetsPaginated(
         owner: String,
         repo: String,
         releaseId: Int,
@@ -283,7 +283,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReleaseAsset, Swift.Error> {
-        return ReposMethods.reposListReleaseAssetsPaginated(
+        ReposMethods.reposListReleaseAssetsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -318,7 +318,7 @@ extension ReposNamespace {
     /// /repos/{owner}/{repo}/releases/latest`
     /// endpoint](https://docs.github.com/rest/releases/releases#get-the-latest-release). * If you upload an asset with
     /// the same filename as another uploaded asset, you'll receive an error and must delete the old file…
-    public func uploadReleaseAsset(
+    func uploadReleaseAsset(
         owner: String,
         repo: String,
         releaseId: Int,
@@ -327,7 +327,7 @@ extension ReposNamespace {
         body: Data? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReleaseAsset {
-        return try await ReposMethods.reposUploadReleaseAsset(
+        try await ReposMethods.reposUploadReleaseAsset(
             config: config,
             owner: owner,
             repo: repo,

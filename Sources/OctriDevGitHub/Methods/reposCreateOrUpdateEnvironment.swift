@@ -58,7 +58,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/environments/",
-                sdkPathParameter("environment_name", environmentName)
+                sdkPathParameter("environment_name", environmentName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,11 +83,11 @@ extension ReposMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.waitTimer, forKey: SdkCodingKey("wait_timer"))
-            try keyedContainer.encodeIfPresent(self.preventSelfReview, forKey: SdkCodingKey("prevent_self_review"))
-            try keyedContainer.encodeIfPresent(self.reviewers, forKey: SdkCodingKey("reviewers"))
+            try keyedContainer.encodeIfPresent(waitTimer, forKey: SdkCodingKey("wait_timer"))
+            try keyedContainer.encodeIfPresent(preventSelfReview, forKey: SdkCodingKey("prevent_self_review"))
+            try keyedContainer.encodeIfPresent(reviewers, forKey: SdkCodingKey("reviewers"))
             try keyedContainer.encodeIfPresent(
-                self.deploymentBranchPolicy,
+                deploymentBranchPolicy,
                 forKey: SdkCodingKey("deployment_branch_policy")
             )
         }

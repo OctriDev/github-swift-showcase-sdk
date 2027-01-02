@@ -10,7 +10,6 @@ public indirect enum ActionsPolicyConditions: Sendable {
 }
 
 extension ActionsPolicyConditions: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension ActionsPolicyConditions: Codable {
 
 extension ActionsPolicyConditions {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ActionsPolicyRepoConditions.self, as: Self.actionsPolicyRepoConditions)
-        closest.offer(ActionsPolicyOrgConditions.self, as: Self.actionsPolicyOrgConditions)
-        closest.offer(ActionsPolicyEnterpriseConditions.self, as: Self.actionsPolicyEnterpriseConditions)
+        closest.offer(ActionsPolicyRepoConditions.self, as: actionsPolicyRepoConditions)
+        closest.offer(ActionsPolicyOrgConditions.self, as: actionsPolicyOrgConditions)
+        closest.offer(ActionsPolicyEnterpriseConditions.self, as: actionsPolicyEnterpriseConditions)
     }
 }
 
@@ -65,7 +64,6 @@ public indirect enum ActionsPolicyEnterpriseConditions: Sendable {
 }
 
 extension ActionsPolicyEnterpriseConditions: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -90,7 +88,6 @@ public indirect enum ActionsPolicyOrgConditions: Sendable {
 }
 
 extension ActionsPolicyOrgConditions: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -121,15 +118,15 @@ extension ActionsPolicyOrgConditions {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ActionsPolicyOrgConditionsWithRepositoryName.self,
-            as: Self.actionsPolicyOrgConditionsWithRepositoryName
+            as: actionsPolicyOrgConditionsWithRepositoryName
         )
         closest.offer(
             ActionsPolicyOrgConditionsWithRepositoryId.self,
-            as: Self.actionsPolicyOrgConditionsWithRepositoryId
+            as: actionsPolicyOrgConditionsWithRepositoryId
         )
         closest.offer(
             ActionsPolicyOrgConditionsWithRepositoryProperty.self,
-            as: Self.actionsPolicyOrgConditionsWithRepositoryProperty
+            as: actionsPolicyOrgConditionsWithRepositoryProperty
         )
     }
 }
@@ -139,17 +136,17 @@ extension ActionsPolicyOrgConditions {
         if let value = try? container.decode(
             ActionsPolicyOrgConditionsWithRepositoryName.self
         ) {
-            return             .actionsPolicyOrgConditionsWithRepositoryName(value)
+            return .actionsPolicyOrgConditionsWithRepositoryName(value)
         }
         if let value = try? container.decode(
             ActionsPolicyOrgConditionsWithRepositoryId.self
         ) {
-            return             .actionsPolicyOrgConditionsWithRepositoryId(value)
+            return .actionsPolicyOrgConditionsWithRepositoryId(value)
         }
         if let value = try? container.decode(
             ActionsPolicyOrgConditionsWithRepositoryProperty.self
         ) {
-            return             .actionsPolicyOrgConditionsWithRepositoryProperty(value)
+            return .actionsPolicyOrgConditionsWithRepositoryProperty(value)
         }
         return nil
     }
@@ -161,7 +158,6 @@ public indirect enum ActionsPolicyRepoConditions: Sendable {
 }
 
 extension ActionsPolicyRepoConditions: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -202,11 +198,11 @@ public struct ActionsPolicyOrgConditionsWithRepositoryId: Codable, Sendable {
     }
 }
 
-extension ActionsPolicyOrgConditionsWithRepositoryId {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyOrgConditionsWithRepositoryId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 
@@ -233,12 +229,12 @@ public struct ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepository
     }
 }
 
-extension ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationProperty = try container.sdkDecodeRequired(.organizationProperty)
-        self.repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        organizationProperty = try container.sdkDecodeRequired(.organizationProperty)
+        repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 
@@ -255,10 +251,10 @@ public struct ActionsPolicyLinksSelf: Codable, Sendable {
     }
 }
 
-extension ActionsPolicyLinksSelf {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyLinksSelf {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeIfPresent(.href)
+        href = try container.sdkDecodeIfPresent(.href)
     }
 }
 
@@ -339,25 +335,25 @@ public struct ActionsPolicy: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActionsPolicy {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.sourceType = try container.sdkDecodeRequired(.sourceType)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.enforcement = try container.sdkDecodeRequired(.enforcement)
-        self.conditions = try container.sdkDecodeIfPresent(.conditions)
-        self.rules = try container.sdkDecodeIfPresent(.rules)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        target = try container.sdkDecodeRequired(.target)
+        sourceType = try container.sdkDecodeRequired(.sourceType)
+        source = try container.sdkDecodeRequired(.source)
+        enforcement = try container.sdkDecodeRequired(.enforcement)
+        conditions = try container.sdkDecodeIfPresent(.conditions)
+        rules = try container.sdkDecodeIfPresent(.rules)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        links = try container.sdkDecodeIfPresent(.links)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -375,10 +371,10 @@ public struct ActionsPolicyRepoConditionsObject: Codable, Sendable {
     }
 }
 
-extension ActionsPolicyRepoConditionsObject {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyRepoConditionsObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflowPath = try container.sdkDecodeRequired(.workflowPath)
+        workflowPath = try container.sdkDecodeRequired(.workflowPath)
     }
 }
 
@@ -405,12 +401,12 @@ public struct ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName: 
     }
 }
 
-extension ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.repositoryName = try container.sdkDecodeRequired(.repositoryName)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        repositoryName = try container.sdkDecodeRequired(.repositoryName)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 
@@ -437,12 +433,12 @@ public struct ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProp
     }
 }
 
-extension ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationName = try container.sdkDecodeRequired(.organizationName)
-        self.repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        organizationName = try container.sdkDecodeRequired(.organizationName)
+        repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 
@@ -464,11 +460,11 @@ public struct ActionsPolicyOrgConditionsWithRepositoryProperty: Codable, Sendabl
     }
 }
 
-extension ActionsPolicyOrgConditionsWithRepositoryProperty {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyOrgConditionsWithRepositoryProperty {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 
@@ -492,11 +488,11 @@ public struct ActionsPolicyRepoConditionsObjectWorkflowPath: Codable, Sendable {
     }
 }
 
-extension ActionsPolicyRepoConditionsObjectWorkflowPath {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyRepoConditionsObjectWorkflowPath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.include = try container.sdkDecodeRequired(.include)
-        self.exclude = try container.sdkDecodeRequired(.exclude)
+        include = try container.sdkDecodeRequired(.include)
+        exclude = try container.sdkDecodeRequired(.exclude)
     }
 }
 
@@ -523,12 +519,12 @@ public struct ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProper
     }
 }
 
-extension ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 
@@ -555,12 +551,12 @@ public struct ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName
     }
 }
 
-extension ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationName = try container.sdkDecodeRequired(.organizationName)
-        self.repositoryName = try container.sdkDecodeRequired(.repositoryName)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        organizationName = try container.sdkDecodeRequired(.organizationName)
+        repositoryName = try container.sdkDecodeRequired(.repositoryName)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }
 
@@ -573,17 +569,17 @@ public struct ActionsPolicyLinks: Codable, Sendable {
         case html
     }
 
-    public init(`self` selfValue: ActionsPolicyLinksSelf? = nil, html: ActionsPolicyLinksHtml? = nil) {
+    public init(self selfValue: ActionsPolicyLinksSelf? = nil, html: ActionsPolicyLinksHtml? = nil) {
         self.`self` = selfValue
         self.html = html
     }
 }
 
-extension ActionsPolicyLinks {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.`self` = try container.sdkDecodeIfPresent(.`self`)
-        self.html = try container.sdkDecodeIfPresent(.html)
+        html = try container.sdkDecodeIfPresent(.html)
     }
 }
 
@@ -604,9 +600,9 @@ public struct ActionsPolicyWorkflowPathCondition: Codable, Sendable {
     }
 }
 
-extension ActionsPolicyWorkflowPathCondition {
-    public init(from decoder: Decoder) throws {
+public extension ActionsPolicyWorkflowPathCondition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+        workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }

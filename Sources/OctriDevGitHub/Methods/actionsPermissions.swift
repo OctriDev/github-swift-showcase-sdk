@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
     /// organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetGithubActionsPermissionsOrganization(
+    static func actionsGetGithubActionsPermissionsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension ActionsMethods {
     ///     reusable workflows that are allowed to run.
     ///   - shaPinningRequired: Whether actions must be pinned to a full-length commit
     ///     SHA.
-    public static func actionsSetGithubActionsPermissionsOrganization(
+    static func actionsSetGithubActionsPermissionsOrganization(
         config: ClientConfig,
         org: String,
         enabledRepositories: EnabledRepositories,
@@ -75,8 +75,8 @@ struct ActionsSetGithubActionsPermissionsOrganizationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabledRepositories, forKey: SdkCodingKey("enabled_repositories"))
-        try keyedContainer.encodeIfPresent(self.allowedActions, forKey: SdkCodingKey("allowed_actions"))
-        try keyedContainer.encodeIfPresent(self.shaPinningRequired, forKey: SdkCodingKey("sha_pinning_required"))
+        try keyedContainer.encode(enabledRepositories, forKey: SdkCodingKey("enabled_repositories"))
+        try keyedContainer.encodeIfPresent(allowedActions, forKey: SdkCodingKey("allowed_actions"))
+        try keyedContainer.encodeIfPresent(shaPinningRequired, forKey: SdkCodingKey("sha_pinning_required"))
     }
 }

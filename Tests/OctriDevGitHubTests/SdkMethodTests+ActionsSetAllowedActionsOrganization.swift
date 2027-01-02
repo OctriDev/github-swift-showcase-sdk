@@ -9,10 +9,10 @@ extension SdkMethodTests {
     func testActionsSetAllowedActionsOrganization() async throws {
         let client = try mockClient()
         _ = try await client.actions.setAllowedActionsOrganization(
-                    org: "org",
-                    githubOwnedAllowed: true,
-                    verifiedAllowed: false,
-                    patternsAllowed: ["monalisa/octocat@*", "docker/*"]
-                )
+            org: "org",
+            githubOwnedAllowed: true,
+            verifiedAllowed: false,
+            patternsAllowed: ["monalisa/octocat@*", "docker/*"]
+        )
     }
 }

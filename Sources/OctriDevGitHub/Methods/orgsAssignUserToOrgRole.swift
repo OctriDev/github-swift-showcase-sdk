@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Assigns an organization role to a member of an organization. For more information on organization roles, see
     /// "Using organization roles." The authenticated user must be an administrator for the organization to use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -16,7 +16,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
     ///   - roleId: The unique identifier of the role.
-    public static func orgsAssignUserToOrgRole(
+    static func orgsAssignUserToOrgRole(
         config: ClientConfig,
         org: String,
         username: String,
@@ -31,7 +31,7 @@ extension OrgsMethods {
                 "/organization-roles/users/",
                 sdkPathParameter("username", username),
                 "/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -49,7 +49,7 @@ extension OrgsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
     ///   - roleId: The unique identifier of the role.
-    public static func orgsRevokeOrgRoleUser(
+    static func orgsRevokeOrgRoleUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -64,7 +64,7 @@ extension OrgsMethods {
                 "/organization-roles/users/",
                 sdkPathParameter("username", username),
                 "/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .empty,

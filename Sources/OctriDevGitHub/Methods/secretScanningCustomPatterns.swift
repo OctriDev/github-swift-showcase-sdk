@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Lists secret scanning custom patterns for an organization. Personal access tokens (classic) need the `read:org`
     /// scope to use this endpoint.
     ///
@@ -25,7 +25,7 @@ extension SecretScanningMethods {
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor. For more information, see "Using
     ///     pagination in the REST API."
-    public static func secretScanningListOrgCustomPatterns(
+    static func secretScanningListOrgCustomPatterns(
         config: ClientConfig,
         org: String,
         state: SecretScanningListOrgCustomPatternsState? = nil,
@@ -51,7 +51,8 @@ extension SecretScanningMethods {
             decoder: .json,
             operationId: "secretScanningListOrgCustomPatterns",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

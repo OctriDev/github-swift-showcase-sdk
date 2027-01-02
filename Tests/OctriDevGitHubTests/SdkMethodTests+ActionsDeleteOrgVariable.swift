@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testActionsDeleteOrgVariable() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteOrgVariable(
-                    org: "org",
-                    name: "Example Name"
-                )
+            org: "org",
+            name: "Example Name"
+        )
     }
 }

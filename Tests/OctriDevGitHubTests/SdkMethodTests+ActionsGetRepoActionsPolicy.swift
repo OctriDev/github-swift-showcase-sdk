@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetRepoActionsPolicy")
         let actual = try await client.actions.getRepoActionsPolicy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    policyId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            policyId: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsGetRepoActionsPolicy", "404")
         await example.expectError(404) {
-        try await client.actions.getRepoActionsPolicy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    policyId: 1
-                )
+            try await client.actions.getRepoActionsPolicy(
+                owner: "octocat",
+                repo: "Hello-World",
+                policyId: 1
+            )
         }
     }
 }

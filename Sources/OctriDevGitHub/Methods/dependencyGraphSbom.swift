@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependencyGraphMethods {
+public extension DependencyGraphMethods {
     /// > [!WARNING] > **Closing down notice:** This operation is closing down and will not be accessible after November
     /// 13, 2026. Please migrate to the asynchronous flow. Use "Request generation of a software bill of materials
     /// (SBOM) for a repository" to trigger the report, then "Fetch a software bill of materials (SBOM) for a
@@ -22,7 +22,7 @@ extension DependencyGraphMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func dependencyGraphExportSbom(
+    static func dependencyGraphExportSbom(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension DependencyGraphMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/dependency-graph/sbom"
+                "/dependency-graph/sbom",
             ].joined(),
             config: config,
             decoder: .json,
@@ -57,7 +57,7 @@ extension DependencyGraphMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - sbomUuid: The unique identifier of the SBOM export.
-    public static func dependencyGraphFetchSbomReport(
+    static func dependencyGraphFetchSbomReport(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -72,7 +72,7 @@ extension DependencyGraphMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/dependency-graph/sbom/fetch-report/",
-                sdkPathParameter("sbom_uuid", sbomUuid)
+                sdkPathParameter("sbom_uuid", sbomUuid),
             ].joined(),
             config: config,
             decoder: .empty,

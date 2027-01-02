@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListBranches")
         await example.expectRefusal {
-        try await client.repos.listBranches(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    protected: false,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.repos.listBranches(
+                owner: "octocat",
+                repo: "Hello-World",
+                protected: false,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -24,13 +24,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposListBranches", "404")
         await example.expectError(404) {
-        try await client.repos.listBranches(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    protected: false,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.repos.listBranches(
+                owner: "octocat",
+                repo: "Hello-World",
+                protected: false,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

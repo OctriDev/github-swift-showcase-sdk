@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesListEventsForTimeline")
         let actual = try await client.issues.listEventsForTimeline(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    perPage: 30,
-                    page: 1,
-                    exclude: "exclude"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            perPage: 30,
+            page: 1,
+            exclude: "exclude"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("issuesListEventsForTimeline", "400")
         await example.expectError(400) {
-        try await client.issues.listEventsForTimeline(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    perPage: 30,
-                    page: 1,
-                    exclude: "exclude"
-                )
+            try await client.issues.listEventsForTimeline(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                perPage: 30,
+                page: 1,
+                exclude: "exclude"
+            )
         }
     }
 }

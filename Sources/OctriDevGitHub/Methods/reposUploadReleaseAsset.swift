@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Uploads a binary asset to a specific release in a repository. Use the release-specific `upload_url` returned
     /// when creating the release, provide the asset filename in `name`, and send the raw file data with a media-type
     /// `Content-Type` header. The API may rename filenames containing special characters or leading or trailing
@@ -39,7 +39,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - releaseId: The unique identifier of the release.
-    public static func reposUploadReleaseAsset(
+    static func reposUploadReleaseAsset(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -58,7 +58,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/releases/",
                 sdkPathParameter("release_id", releaseId),
-                "/assets"
+                "/assets",
             ].joined(),
             config: config,
             query: [
@@ -69,7 +69,8 @@ extension ReposMethods {
             contentType: "application/octet-stream",
             decoder: .json,
             operationId: "reposUploadReleaseAsset",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

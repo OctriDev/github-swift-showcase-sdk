@@ -75,7 +75,7 @@ enum ActionsHostedRunnersCommands: CommandGroup {
                 "--image-source",
                 "--image-id",
                 "--image-version",
-                "--image-gen"
+                "--image-gen",
             ],
             run: runActionsUpdateHostedRunnerForOrg
         ),

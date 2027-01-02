@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposGetRepoRuleSuitesOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposGetRepoRuleSuitesOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var ref: String?
@@ -71,7 +71,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetRepoRuleSuites(
+    static func reposGetRepoRuleSuites(
         config: ClientConfig,
         options: ReposGetRepoRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/rulesets/rule-suites"
+                "/rulesets/rule-suites",
             ].joined(),
             config: config,
             query: [
@@ -98,7 +98,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetRepoRuleSuites",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -131,7 +132,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetRepoRuleSuitesPaginated(
+    static func reposGetRepoRuleSuitesPaginated(
         config: ClientConfig,
         options: ReposGetRepoRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -141,13 +142,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposGetRepoRuleSuitesPage: Sendable {
+    struct ReposGetRepoRuleSuitesPage: Sendable {
         public let data: RuleSuites
         public let items: [RuleSuitesItem]
         public let hasMore: Bool
     }
 
-    public static func reposGetRepoRuleSuitesPages(
+    static func reposGetRepoRuleSuitesPages(
         config: ClientConfig,
         options: ReposGetRepoRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -163,7 +164,9 @@ extension ReposMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposGetRepoRuleSuitesPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

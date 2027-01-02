@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to identify the user
     /// and the repository and issue parameters to specify where you want to assign them.
     ///
@@ -20,7 +20,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
-    public static func issuesCheckUserCanBeAssignedToIssue(
+    static func issuesCheckUserCanBeAssignedToIssue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension IssuesMethods {
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
                 "/assignees/",
-                sdkPathParameter("assignee", assignee)
+                sdkPathParameter("assignee", assignee),
             ].joined(),
             config: config,
             decoder: .empty,

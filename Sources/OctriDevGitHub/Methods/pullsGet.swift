@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Draft pull requests are available in public repositories with GitHub Free and GitHub Free for organizations,
     /// GitHub Pro, and legacy per-repository billing plans, and in public and private repositories with GitHub Team and
     /// GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub Help documentation. Lists
@@ -33,7 +33,7 @@ extension PullsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - pullNumber: The number that identifies the pull request.
-    public static func pullsGet(
+    static func pullsGet(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -48,7 +48,7 @@ extension PullsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/pulls/",
-                sdkPathParameter("pull_number", pullNumber)
+                sdkPathParameter("pull_number", pullNumber),
             ].joined(),
             config: config,
             decoder: .json,
@@ -59,7 +59,7 @@ extension PullsMethods {
                 "406": BasicError.self,
                 "422": ValidationError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()

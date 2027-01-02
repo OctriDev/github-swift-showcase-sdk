@@ -57,16 +57,16 @@ public struct WebhookRepositoryDispatchSample: Codable, Sendable {
     }
 }
 
-extension WebhookRepositoryDispatchSample {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRepositoryDispatchSample {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.clientPayload = try container.sdkDecodeIfPresent(.clientPayload)
-        self.installation = try container.sdkDecodeRequired(.installation)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
+        action = try container.sdkDecodeRequired(.action)
+        branch = try container.sdkDecodeRequired(.branch)
+        clientPayload = try container.sdkDecodeIfPresent(.clientPayload)
+        installation = try container.sdkDecodeRequired(.installation)
+        repository = try container.sdkDecodeRequired(.repository)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        organization = try container.sdkDecodeIfPresent(.organization)
     }
 }

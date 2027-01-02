@@ -27,7 +27,7 @@ public final class CredentialsNamespace: Sendable {
         credentials: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await CredentialsMethods.credentialsRevoke(
+        try await CredentialsMethods.credentialsRevoke(
             config: config,
             credentials: credentials,
             requestOptions: requestOptions

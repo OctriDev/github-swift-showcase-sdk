@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page`
     /// to paginate the results.
     ///
@@ -22,7 +22,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListLabelsForRepo(
+    static func issuesListLabelsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListLabelsForRepo",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -59,7 +60,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListLabelsForRepoPaginated(
+    static func issuesListLabelsForRepoPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -79,13 +80,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListLabelsForRepoPage: Sendable {
+    struct IssuesListLabelsForRepoPage: Sendable {
         public let data: [Label]
         public let items: [Label]
         public let hasMore: Bool
     }
 
-    public static func issuesListLabelsForRepoPages(
+    static func issuesListLabelsForRepoPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -93,7 +94,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListLabelsForRepoPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListLabelsForRepo(
@@ -104,7 +105,9 @@ extension IssuesMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(IssuesListLabelsForRepoPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

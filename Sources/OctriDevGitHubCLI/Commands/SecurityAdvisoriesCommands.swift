@@ -25,7 +25,7 @@ enum SecurityAdvisoriesCommands: CommandGroup {
                 "--after",
                 "--direction",
                 "--per-page",
-                "--sort"
+                "--sort",
             ],
             run: runSecurityAdvisoriesListGlobalAdvisories
         ),
@@ -51,7 +51,7 @@ enum SecurityAdvisoriesCommands: CommandGroup {
                 "--credits",
                 "--severity",
                 "--cvss-vector-string",
-                "--start-private-fork"
+                "--start-private-fork",
             ],
             run: runSecurityAdvisoriesCreateRepositoryAdvisory
         ),
@@ -77,7 +77,7 @@ enum SecurityAdvisoriesCommands: CommandGroup {
                 "--cvss-vector-string",
                 "--state",
                 "--collaborating-users",
-                "--collaborating-teams"
+                "--collaborating-teams",
             ],
             run: runSecurityAdvisoriesUpdateRepositoryAdvisory
         ),

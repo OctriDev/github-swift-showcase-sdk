@@ -9,7 +9,7 @@ import Foundation
 
 public enum GitMethods {}
 
-extension GitMethods {
+public extension GitMethods {
     /// Creates a Git blob in a repository from the supplied content. Provide `content` and, if needed, set `encoding`
     /// to control how the content is decoded; the default encoding is UTF-8. A 201 response returns the blob's URL and
     /// SHA.
@@ -22,7 +22,7 @@ extension GitMethods {
     ///   - content: The new blob's content.
     ///   - encoding: The encoding used for `content`. Currently, `"utf-8"` and
     ///     `"base64"` are supported.
-    public static func gitCreateBlob(
+    static func gitCreateBlob(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +44,7 @@ extension GitMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": GitCreateBlobUnprocessableEntityError.self
+                "422": GitCreateBlobUnprocessableEntityError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -57,7 +57,7 @@ struct GitCreateBlobRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.content, forKey: SdkCodingKey("content"))
-        try keyedContainer.encodeIfPresent(self.encoding, forKey: SdkCodingKey("encoding"))
+        try keyedContainer.encode(content, forKey: SdkCodingKey("content"))
+        try keyedContainer.encodeIfPresent(encoding, forKey: SdkCodingKey("encoding"))
     }
 }

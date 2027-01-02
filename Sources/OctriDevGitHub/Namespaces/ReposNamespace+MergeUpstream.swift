@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Sync a branch of a forked repository to keep it up-to-date with the upstream repository.
-    public func mergeUpstream(
+    func mergeUpstream(
         owner: String,
         repo: String,
         branch: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MergedUpstream {
-        return try await ReposMethods.reposMergeUpstream(
+        try await ReposMethods.reposMergeUpstream(
             config: config,
             owner: owner,
             repo: repo,

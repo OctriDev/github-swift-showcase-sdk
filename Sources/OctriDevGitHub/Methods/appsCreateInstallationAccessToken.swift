@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
     /// installation on an organization or individual account. Installation tokens expire one hour from the time you
     /// create them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new
@@ -33,7 +33,7 @@ extension AppsMethods {
     ///     to
     ///   - repositoryIds: List of repository IDs that the token should have access to
     ///   - permissions: The permissions granted to the fine-grained access token.
-    public static func appsCreateInstallationAccessToken(
+    static func appsCreateInstallationAccessToken(
         config: ClientConfig,
         installationId: Int,
         repositories: [String]? = nil,
@@ -59,7 +59,7 @@ extension AppsMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,7 +71,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
-    public static func appsSuspendInstallation(
+    static func appsSuspendInstallation(
         config: ClientConfig,
         installationId: Int,
         requestOptions: RequestOptions? = nil
@@ -96,8 +96,8 @@ struct AppsCreateInstallationAccessTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.repositories, forKey: SdkCodingKey("repositories"))
-        try keyedContainer.encodeIfPresent(self.repositoryIds, forKey: SdkCodingKey("repository_ids"))
-        try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("permissions"))
+        try keyedContainer.encodeIfPresent(repositories, forKey: SdkCodingKey("repositories"))
+        try keyedContainer.encodeIfPresent(repositoryIds, forKey: SdkCodingKey("repository_ids"))
+        try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("permissions"))
     }
 }

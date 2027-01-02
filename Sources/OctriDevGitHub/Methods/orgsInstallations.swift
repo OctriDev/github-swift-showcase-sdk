@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps installed on
     /// repositories in the organization. The authenticated user must be an organization owner to use this endpoint.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
@@ -18,7 +18,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListAppInstallations(
+    static func orgsListAppInstallations(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "orgsListAppInstallations", options: requestOptions)
+            ], decoder: .json, operationId: "orgsListAppInstallations", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListAppInstallationsPaginated(
+    static func orgsListAppInstallationsPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListAppInstallationsPage: Sendable {
+    struct OrgsListAppInstallationsPage: Sendable {
         public let data: OrgsListAppInstallationsResponse
         public let items: [Installation]
         public let hasMore: Bool
     }
 
-    public static func orgsListAppInstallationsPages(
+    static func orgsListAppInstallationsPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListAppInstallationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await orgsListAppInstallations(
@@ -88,12 +89,16 @@ extension OrgsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.installations
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     OrgsListAppInstallationsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

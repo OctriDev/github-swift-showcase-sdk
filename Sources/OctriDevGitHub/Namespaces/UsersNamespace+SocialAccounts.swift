@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Lists social media accounts for a user. This endpoint is accessible by anyone.
-    public func listSocialAccountsForUser(
+    func listSocialAccountsForUser(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SocialAccount] {
-        return try await UsersMethods.usersListSocialAccountsForUser(
+        try await UsersMethods.usersListSocialAccountsForUser(
             config: config,
             username: username,
             perPage: perPage,
@@ -25,13 +25,13 @@ extension UsersNamespace {
     }
 
     /// Lists social media accounts for a user. This endpoint is accessible by anyone.
-    public func listSocialAccountsForUserPaginated(
+    func listSocialAccountsForUserPaginated(
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SocialAccount, Swift.Error> {
-        return UsersMethods.usersListSocialAccountsForUserPaginated(
+        UsersMethods.usersListSocialAccountsForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,

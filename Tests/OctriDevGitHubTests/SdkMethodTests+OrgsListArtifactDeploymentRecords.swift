@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsListArtifactDeploymentRecords")
         let actual = try await client.orgs.listArtifactDeploymentRecords(
-                    org: "org",
-                    subjectDigest: example.argument("subjectDigest")
-                )
+            org: "org",
+            subjectDigest: example.argument("subjectDigest")
+        )
         try example.expect(actual)
     }
 }

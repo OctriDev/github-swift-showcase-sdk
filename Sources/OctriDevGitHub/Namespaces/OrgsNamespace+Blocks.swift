@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
     ///
     /// List the users blocked by an organization.
-    public func listBlockedUsers(
+    func listBlockedUsers(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await OrgsMethods.orgsListBlockedUsers(
+        try await OrgsMethods.orgsListBlockedUsers(
             config: config,
             org: org,
             perPage: perPage,
@@ -29,13 +29,13 @@ extension OrgsNamespace {
     /// Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
     ///
     /// List the users blocked by an organization.
-    public func listBlockedUsersPaginated(
+    func listBlockedUsersPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return OrgsMethods.orgsListBlockedUsersPaginated(
+        OrgsMethods.orgsListBlockedUsersPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -47,12 +47,12 @@ extension OrgsNamespace {
     /// Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
     /// blocking the user, or if the user account has been identified as spam by GitHub.
     @discardableResult
-    public func checkBlockedUser(
+    func checkBlockedUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsCheckBlockedUser(
+        try await OrgsMethods.orgsCheckBlockedUser(
             config: config,
             org: org,
             username: username,
@@ -63,12 +63,12 @@ extension OrgsNamespace {
     /// Blocks the given user on behalf of the specified organization and returns a 204. If the organization cannot
     /// block the given user a 422 is returned.
     @discardableResult
-    public func blockUser(
+    func blockUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsBlockUser(
+        try await OrgsMethods.orgsBlockUser(
             config: config,
             org: org,
             username: username,
@@ -78,12 +78,12 @@ extension OrgsNamespace {
 
     /// Unblocks the given user on behalf of the specified organization.
     @discardableResult
-    public func unblockUser(
+    func unblockUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsUnblockUser(
+        try await OrgsMethods.orgsUnblockUser(
             config: config,
             org: org,
             username: username,

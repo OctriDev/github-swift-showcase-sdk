@@ -167,45 +167,45 @@ public struct IssueEvent: Codable, Sendable, SdkResource {
         self.authorAssociation = authorAssociation
         self.lockReason = lockReason
         self.performedViaGithubApp = performedViaGithubApp
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension IssueEvent {
-    public init(from decoder: Decoder) throws {
+public extension IssueEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.actor = try container.sdkDecodeIfPresent(.actor)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.issue = try container.sdkDecodeIfPresent(.issue)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.assignee = try container.sdkDecodeIfPresent(.assignee)
-        self.assigner = try container.sdkDecodeIfPresent(.assigner)
-        self.reviewRequester = try container.sdkDecodeIfPresent(.reviewRequester)
-        self.requestedReviewer = try container.sdkDecodeIfPresent(.requestedReviewer)
-        self.requestedTeam = try container.sdkDecodeIfPresent(.requestedTeam)
-        self.dismissedReview = try container.sdkDecodeIfPresent(.dismissedReview)
-        self.milestone = try container.sdkDecodeIfPresent(.milestone)
-        self.projectCard = try container.sdkDecodeIfPresent(.projectCard)
-        self.rename = try container.sdkDecodeIfPresent(.rename)
-        self.issueType = try container.sdkDecodeIfPresent(.issueType)
-        self.prevIssueType = try container.sdkDecodeIfPresent(.prevIssueType)
-        self.subIssue = try container.sdkDecodeIfPresent(.subIssue)
-        self.parentIssue = try container.sdkDecodeIfPresent(.parentIssue)
-        self.blockedBy = try container.sdkDecodeIfPresent(.blockedBy)
-        self.blocking = try container.sdkDecodeIfPresent(.blocking)
-        self.intent = try container.sdkDecodeIfPresent(.intent)
-        self.authorAssociation = try container.sdkDecodeIfPresent(.authorAssociation)
-        self.lockReason = try container.sdkDecodeIfPresent(.lockReason)
-        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        actor = try container.sdkDecodeIfPresent(.actor)
+        event = try container.sdkDecodeRequired(.event)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        commitUrl = try container.sdkDecodeIfPresent(.commitUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        issue = try container.sdkDecodeIfPresent(.issue)
+        label = try container.sdkDecodeIfPresent(.label)
+        assignee = try container.sdkDecodeIfPresent(.assignee)
+        assigner = try container.sdkDecodeIfPresent(.assigner)
+        reviewRequester = try container.sdkDecodeIfPresent(.reviewRequester)
+        requestedReviewer = try container.sdkDecodeIfPresent(.requestedReviewer)
+        requestedTeam = try container.sdkDecodeIfPresent(.requestedTeam)
+        dismissedReview = try container.sdkDecodeIfPresent(.dismissedReview)
+        milestone = try container.sdkDecodeIfPresent(.milestone)
+        projectCard = try container.sdkDecodeIfPresent(.projectCard)
+        rename = try container.sdkDecodeIfPresent(.rename)
+        issueType = try container.sdkDecodeIfPresent(.issueType)
+        prevIssueType = try container.sdkDecodeIfPresent(.prevIssueType)
+        subIssue = try container.sdkDecodeIfPresent(.subIssue)
+        parentIssue = try container.sdkDecodeIfPresent(.parentIssue)
+        blockedBy = try container.sdkDecodeIfPresent(.blockedBy)
+        blocking = try container.sdkDecodeIfPresent(.blocking)
+        intent = try container.sdkDecodeIfPresent(.intent)
+        authorAssociation = try container.sdkDecodeIfPresent(.authorAssociation)
+        lockReason = try container.sdkDecodeIfPresent(.lockReason)
+        performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        try sdkValidateUri("url", url)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -231,12 +231,12 @@ public struct IssueTypeWebhook: Codable, Sendable {
     }
 }
 
-extension IssueTypeWebhook {
-    public init(from decoder: Decoder) throws {
+public extension IssueTypeWebhook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.color = try container.sdkDecodeIfPresent(.color)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        color = try container.sdkDecodeIfPresent(.color)
     }
 }
 

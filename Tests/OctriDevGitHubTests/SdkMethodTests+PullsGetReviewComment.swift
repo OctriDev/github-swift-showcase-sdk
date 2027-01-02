@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsGetReviewComment")
         let actual = try await client.pulls.getReviewComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commentId: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("pullsGetReviewComment", "404")
         await example.expectError(404) {
-        try await client.pulls.getReviewComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commentId: 1
-                )
+            try await client.pulls.getReviewComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commentId: 1
+            )
         }
     }
 }

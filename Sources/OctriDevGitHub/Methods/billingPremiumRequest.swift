@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Gets a report of premium request usage for an organization. To use this endpoint, you must be an administrator
     /// of an organization within an enterprise or an organization account. **Note:** Only data from the past 24 months
     /// is accessible via this endpoint.
@@ -27,7 +27,7 @@ extension BillingMethods {
     ///   - model: The model name to query usage for. The name is not case sensitive.
     ///   - product: The product name to query usage for. The name is not case
     ///     sensitive.
-    public static func billingGetGithubBillingPremiumRequestUsageReportOrg(
+    static func billingGetGithubBillingPremiumRequestUsageReportOrg(
         config: ClientConfig,
         org: String,
         year: Int? = nil,
@@ -58,8 +58,9 @@ extension BillingMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

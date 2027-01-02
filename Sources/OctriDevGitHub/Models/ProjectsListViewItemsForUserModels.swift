@@ -9,7 +9,6 @@ public indirect enum ProjectsListViewItemsForUserFields: Sendable {
 }
 
 extension ProjectsListViewItemsForUserFields: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Lists a team's repositories visible to the authenticated user. OAuth app tokens and personal access tokens
     /// (classic) need the `read:org` or `repo` scope to use this endpoint. > [!NOTE] > You can also specify a team by
     /// `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/repos`.
@@ -19,7 +19,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListReposInOrg(
+    static func teamsListReposInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -34,13 +34,14 @@ extension TeamsMethods {
                 sdkPathParameter("org", org),
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
-                "/repos"
+                "/repos",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListReposInOrg", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListReposInOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -55,7 +56,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListReposInOrgPaginated(
+    static func teamsListReposInOrgPaginated(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -75,13 +76,13 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct TeamsListReposInOrgPage: Sendable {
+    struct TeamsListReposInOrgPage: Sendable {
         public let data: [MinimalRepository]
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func teamsListReposInOrgPages(
+    static func teamsListReposInOrgPages(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -89,7 +90,7 @@ extension TeamsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamsListReposInOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await teamsListReposInOrg(
@@ -100,7 +101,9 @@ extension TeamsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(TeamsListReposInOrgPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

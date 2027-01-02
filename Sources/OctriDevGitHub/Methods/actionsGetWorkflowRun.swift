@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a specific workflow run. Anyone with read access to the repository can use this endpoint. OAuth app tokens
     /// and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
     ///
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///   - runId: The unique identifier of the workflow run.
     ///   - excludePullRequests: If `true` pull requests are omitted from the response
     ///     (empty array).
-    public static func actionsGetWorkflowRun(
+    static func actionsGetWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,12 +35,13 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
-                sdkPathParameter("run_id", runId)
+                sdkPathParameter("run_id", runId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("exclude_pull_requests", value: excludePullRequests),
-            ], decoder: .json, operationId: "actionsGetWorkflowRun", options: requestOptions)
+            ], decoder: .json, operationId: "actionsGetWorkflowRun", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -54,7 +55,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsDeleteWorkflowRun(
+    static func actionsDeleteWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,7 +70,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
-                sdkPathParameter("run_id", runId)
+                sdkPathParameter("run_id", runId),
             ].joined(),
             config: config,
             decoder: .empty,

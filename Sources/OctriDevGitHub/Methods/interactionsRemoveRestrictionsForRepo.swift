@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InteractionsMethods {
+public extension InteractionsMethods {
     /// Removes all interaction restrictions from the given repository. You must have owner or admin access to remove
     /// restrictions. If the interaction limit is set for the user or organization that owns this repository, you will
     /// receive a `409 Conflict` response and will not be able to use this endpoint to change the interaction limit for
@@ -18,7 +18,7 @@ extension InteractionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func interactionsRemoveRestrictionsForRepo(
+    static func interactionsRemoveRestrictionsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,7 +31,7 @@ extension InteractionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/interaction-limits"
+                "/interaction-limits",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -50,7 +50,7 @@ extension InteractionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func interactionsGetPullRequestBypassListForRepo(
+    static func interactionsGetPullRequestBypassListForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -63,7 +63,7 @@ extension InteractionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/interaction-limits/pulls/bypass-list"
+                "/interaction-limits/pulls/bypass-list",
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
     /// midnight of the beginning of the day or week. Week begins on Monday.
-    public func getClones(
+    func getClones(
         owner: String,
         repo: String,
         per: ReposGetClonesPer? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CloneTraffic {
-        return try await ReposMethods.reposGetClones(
+        try await ReposMethods.reposGetClones(
             config: config,
             owner: owner,
             repo: repo,
@@ -26,12 +26,12 @@ extension ReposNamespace {
     }
 
     /// Get the top 10 popular contents over the last 14 days.
-    public func getTopPaths(
+    func getTopPaths(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ContentTraffic] {
-        return try await ReposMethods.reposGetTopPaths(
+        try await ReposMethods.reposGetTopPaths(
             config: config,
             owner: owner,
             repo: repo,
@@ -43,12 +43,12 @@ extension ReposNamespace {
     /// sources drive visits to the repository.
     ///
     /// Get the top 10 referrers over the last 14 days.
-    public func getTopReferrers(
+    func getTopReferrers(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ReferrerTraffic] {
-        return try await ReposMethods.reposGetTopReferrers(
+        try await ReposMethods.reposGetTopReferrers(
             config: config,
             owner: owner,
             repo: repo,
@@ -58,13 +58,13 @@ extension ReposNamespace {
 
     /// Get the total number of views and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
     /// midnight of the beginning of the day or week. Week begins on Monday.
-    public func getViews(
+    func getViews(
         owner: String,
         repo: String,
         per: ReposGetClonesPer? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ViewTraffic {
-        return try await ReposMethods.reposGetViews(
+        try await ReposMethods.reposGetViews(
             config: config,
             owner: owner,
             repo: repo,

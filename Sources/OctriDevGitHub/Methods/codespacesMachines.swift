@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// List the machine types available for a given repository based on its configuration. OAuth app tokens and
     /// personal access tokens (classic) need the `codespace` scope to use this endpoint.
     ///
@@ -21,7 +21,7 @@ extension CodespacesMethods {
     ///   - clientIp: IP for location auto-detection when proxying a request
     ///   - ref: The branch or commit to check for prebuild availability and
     ///     devcontainer restrictions.
-    public static func codespacesRepoMachinesForAuthenticatedUser(
+    static func codespacesRepoMachinesForAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension CodespacesMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/codespaces/machines"
+                "/codespaces/machines",
             ].joined(),
             config: config,
             query: [
@@ -48,7 +48,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesRepoMachinesForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -57,21 +58,21 @@ extension CodespacesMethods {
     ///
     /// - Parameters:
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesCodespaceMachinesForAuthenticatedUser(
+    static func codespacesCodespaceMachinesForAuthenticatedUser(
         config: ClientConfig,
         codespaceName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesCodespaceMachinesForAuthenticatedUserResponse {
         let responseEnvelope: SdkResponse<CodespacesCodespaceMachinesForAuthenticatedUserResponse> =
             try await sdkRequest(
-            "GET",
-            ["/user/codespaces/", sdkPathParameter("codespace_name", codespaceName), "/machines"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "codespacesCodespaceMachinesForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
-        )
+                "GET",
+                ["/user/codespaces/", sdkPathParameter("codespace_name", codespaceName), "/machines"].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "codespacesCodespaceMachinesForAuthenticatedUser",
+                options: requestOptions,
+                errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+            )
         return responseEnvelope.data
     }
 }

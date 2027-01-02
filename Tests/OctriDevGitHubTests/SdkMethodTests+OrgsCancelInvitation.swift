@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testOrgsCancelInvitation() async throws {
         let client = try mockClient()
         _ = try await client.orgs.cancelInvitation(
-                    org: "org",
-                    invitationId: 1
-                )
+            org: "org",
+            invitationId: 1
+        )
     }
 
     func testOrgsCancelInvitation404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsCancelInvitation", "404")
         await example.expectError(404) {
-        try await client.orgs.cancelInvitation(
-                    org: "org",
-                    invitationId: 1
-                )
+            try await client.orgs.cancelInvitation(
+                org: "org",
+                invitationId: 1
+            )
         }
     }
 }

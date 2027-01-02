@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Gets the preferred README for a repository. This endpoint supports the following custom media types. For more
     /// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
     /// the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
     /// HTML. Markup languages are rendered to HTML using GitHub's open-source [Markup
     /// library](https://github.com/github/markup).
-    public func getReadme(
+    func getReadme(
         owner: String,
         repo: String,
         ref: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentFile {
-        return try await ReposMethods.reposGetReadme(
+        try await ReposMethods.reposGetReadme(
             config: config,
             owner: owner,
             repo: repo,
@@ -33,14 +33,14 @@ extension ReposNamespace {
     /// the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
     /// HTML. Markup languages are rendered to HTML using GitHub's open-source [Markup
     /// library](https://github.com/github/markup).
-    public func getReadmeInDirectory(
+    func getReadmeInDirectory(
         owner: String,
         repo: String,
         dir: String,
         ref: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentFile {
-        return try await ReposMethods.reposGetReadmeInDirectory(
+        try await ReposMethods.reposGetReadmeInDirectory(
             config: config,
             owner: owner,
             repo: repo,

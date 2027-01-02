@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for an
     /// organization. To use this endpoint, you must be an administrator of an organization within an enterprise or an
     /// organization account. **Note:** Only data from the past 24 months is accessible via this endpoint.
@@ -28,7 +28,7 @@ extension BillingMethods {
     ///   - product: The product name to query usage for. The name is not case
     ///     sensitive.
     ///   - sku: The SKU to query for usage.
-    public static func billingGetGithubBillingUsageSummaryReportOrg(
+    static func billingGetGithubBillingUsageSummaryReportOrg(
         config: ClientConfig,
         org: String,
         year: Int? = nil,
@@ -58,8 +58,9 @@ extension BillingMethods {
                 "400": BasicError.self,
                 "403": BasicError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

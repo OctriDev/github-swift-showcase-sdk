@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new Check team permissions for a repository
     /// endpoint. > [!NOTE] > Repositories inherited through a parent team will also be checked. You can also get
@@ -22,8 +23,7 @@ extension TeamsMethods {
     ///     not case sensitive.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsCheckPermissionsForRepoLegacy(
+    static func teamsCheckPermissionsForRepoLegacy(
         config: ClientConfig,
         teamId: Int,
         owner: String,
@@ -38,7 +38,7 @@ extension TeamsMethods {
                 "/repos/",
                 sdkPathParameter("owner", owner),
                 "/",
-                sdkPathParameter("repo", repo)
+                sdkPathParameter("repo", repo),
             ].joined(),
             config: config,
             decoder: .json,

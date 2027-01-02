@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+public extension MigrationsMethods {
     /// List all the repositories for this organization migration.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension MigrationsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func migrationsListReposForOrg(
+    static func migrationsListReposForOrg(
         config: ClientConfig,
         org: String,
         migrationId: Int,
@@ -32,7 +32,7 @@ extension MigrationsMethods {
                 sdkPathParameter("org", org),
                 "/migrations/",
                 sdkPathParameter("migration_id", migrationId),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
@@ -42,7 +42,8 @@ extension MigrationsMethods {
             decoder: .json,
             operationId: "migrationsListReposForOrg",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -55,7 +56,7 @@ extension MigrationsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func migrationsListReposForOrgPaginated(
+    static func migrationsListReposForOrgPaginated(
         config: ClientConfig,
         org: String,
         migrationId: Int,
@@ -75,13 +76,13 @@ extension MigrationsMethods {
         ) { $0.items }
     }
 
-    public struct MigrationsListReposForOrgPage: Sendable {
+    struct MigrationsListReposForOrgPage: Sendable {
         public let data: [MinimalRepository]
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func migrationsListReposForOrgPages(
+    static func migrationsListReposForOrgPages(
         config: ClientConfig,
         org: String,
         migrationId: Int,
@@ -89,7 +90,7 @@ extension MigrationsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MigrationsListReposForOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await migrationsListReposForOrg(
@@ -100,7 +101,9 @@ extension MigrationsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(MigrationsListReposForOrgPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

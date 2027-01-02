@@ -9,8 +9,8 @@ import Foundation
 
 public enum AgentTasksMethods {}
 
-extension AgentTasksMethods {
-    public struct AgentTasksListTasksForRepoOptions: Codable, Sendable {
+public extension AgentTasksMethods {
+    struct AgentTasksListTasksForRepoOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var perPage: Int?
@@ -69,7 +69,7 @@ extension AgentTasksMethods {
     ///     `false`.
     ///   - since: Only show tasks updated at or after this time (ISO 8601 timestamp)
     ///   - creatorId: Filter tasks by creator user ID. Accepts one or more user IDs.
-    public static func agentTasksListTasksForRepo(
+    static func agentTasksListTasksForRepo(
         config: ClientConfig,
         options: AgentTasksListTasksForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -93,7 +93,7 @@ extension AgentTasksMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/tasks"
+                "/tasks",
             ].joined(),
             config: config,
             query: [
@@ -114,8 +114,9 @@ extension AgentTasksMethods {
                 "401": AgentTasksListTasksForRepoUnauthorizedError.self,
                 "403": AgentTasksListTasksForRepoPermissionDeniedError.self,
                 "404": AgentTasksListTasksForRepoNotFoundError.self,
-                "422": AgentTasksListTasksForRepoUnprocessableEntityError.self
-            ])
+                "422": AgentTasksListTasksForRepoUnprocessableEntityError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -141,7 +142,7 @@ extension AgentTasksMethods {
     ///     `false`.
     ///   - since: Only show tasks updated at or after this time (ISO 8601 timestamp)
     ///   - creatorId: Filter tasks by creator user ID. Accepts one or more user IDs.
-    public static func agentTasksListTasksForRepoPaginated(
+    static func agentTasksListTasksForRepoPaginated(
         config: ClientConfig,
         options: AgentTasksListTasksForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -151,13 +152,13 @@ extension AgentTasksMethods {
         ) { $0.items }
     }
 
-    public struct AgentTasksListTasksForRepoPage: Sendable {
+    struct AgentTasksListTasksForRepoPage: Sendable {
         public let data: AgentTasksListTasksForRepoResponse
         public let items: [AgentTasksListTasksForRepoResponseTasksItem]
         public let hasMore: Bool
     }
 
-    public static func agentTasksListTasksForRepoPages(
+    static func agentTasksListTasksForRepoPages(
         config: ClientConfig,
         options: AgentTasksListTasksForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -174,12 +175,16 @@ extension AgentTasksMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.tasks
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     AgentTasksListTasksForRepoPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

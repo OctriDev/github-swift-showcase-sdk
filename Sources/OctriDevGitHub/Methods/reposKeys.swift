@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each
     /// entry contains key details and its access mode.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeployKeys(
+    static func reposListDeployKeys(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,8 @@ extension ReposMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListDeployKeys", options: requestOptions)
+            ], decoder: .json, operationId: "reposListDeployKeys", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -51,7 +52,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListDeployKeysPaginated(
+    static func reposListDeployKeysPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -71,13 +72,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListDeployKeysPage: Sendable {
+    struct ReposListDeployKeysPage: Sendable {
         public let data: [DeployKey]
         public let items: [DeployKey]
         public let hasMore: Bool
     }
 
-    public static func reposListDeployKeysPages(
+    static func reposListDeployKeysPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -85,7 +86,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListDeployKeysPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListDeployKeys(
@@ -96,7 +97,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListDeployKeysPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

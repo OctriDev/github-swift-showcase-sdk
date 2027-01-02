@@ -21,16 +21,16 @@ public struct RepositoryExternalPropertyPayload: Codable, Sendable {
     }
 }
 
-extension RepositoryExternalPropertyPayload {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryExternalPropertyPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryName = try container.sdkDecodeRequired(.repositoryName)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        repositoryName = try container.sdkDecodeRequired(.repositoryName)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
-extension RepositoryExternalPropertyPayload {
-    public func encode(to encoder: Encoder) throws {
+public extension RepositoryExternalPropertyPayload {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(repositoryName, forKey: .repositoryName)
         try container.encode(value, forKey: .value)

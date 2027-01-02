@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced.
-    public func addAssignees(
+    func addAssignees(
         owner: String,
         repo: String,
         issueNumber: Int,
         assignees: [IssuesAddAssigneesRequestAssigneesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesAddAssignees(
+        try await IssuesMethods.issuesAddAssignees(
             config: config,
             owner: owner,
             repo: repo,
@@ -30,14 +30,14 @@ extension IssuesNamespace {
     /// users without push access cannot remove assignees, and those changes are silently ignored.
     ///
     /// Removes one or more assignees from an issue.
-    public func removeAssignees(
+    func removeAssignees(
         owner: String,
         repo: String,
         issueNumber: Int,
         assignees: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesRemoveAssignees(
+        try await IssuesMethods.issuesRemoveAssignees(
             config: config,
             owner: owner,
             repo: repo,
@@ -53,14 +53,14 @@ extension IssuesNamespace {
     /// Checks if a user has permission to be assigned to a specific issue. If the `assignee` can be assigned to this
     /// issue, a `204` status code with no content is returned. Otherwise a `404` status code is returned.
     @discardableResult
-    public func checkUserCanBeAssignedToIssue(
+    func checkUserCanBeAssignedToIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
         assignee: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IssuesMethods.issuesCheckUserCanBeAssignedToIssue(
+        try await IssuesMethods.issuesCheckUserCanBeAssignedToIssue(
             config: config,
             owner: owner,
             repo: repo,

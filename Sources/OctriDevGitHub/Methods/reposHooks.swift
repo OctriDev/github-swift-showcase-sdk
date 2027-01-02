@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
     /// days.
     ///
@@ -20,7 +20,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListWebhooks(
+    static func reposListWebhooks(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListWebhooks",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -55,7 +56,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListWebhooksPaginated(
+    static func reposListWebhooksPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -75,13 +76,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListWebhooksPage: Sendable {
+    struct ReposListWebhooksPage: Sendable {
         public let data: [Hook]
         public let items: [Hook]
         public let hasMore: Bool
     }
 
-    public static func reposListWebhooksPages(
+    static func reposListWebhooksPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -89,7 +90,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListWebhooksPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListWebhooks(
@@ -100,7 +101,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListWebhooksPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

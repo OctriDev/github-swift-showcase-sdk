@@ -9,7 +9,7 @@ import Foundation
 
 public enum AgentsMethods {}
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists all secrets available in an organization without revealing their encrypted values. Authenticated users
     /// must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
@@ -21,7 +21,7 @@ extension AgentsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func agentsListOrgSecrets(
+    static func agentsListOrgSecrets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -35,7 +35,8 @@ extension AgentsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "agentsListOrgSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "agentsListOrgSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension AgentsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func agentsListOrgSecretsPaginated(
+    static func agentsListOrgSecretsPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -68,20 +69,20 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct AgentsListOrgSecretsPage: Sendable {
+    struct AgentsListOrgSecretsPage: Sendable {
         public let data: AgentsListOrgSecretsResponse
         public let items: [OrganizationActionsSecret]
         public let hasMore: Bool
     }
 
-    public static func agentsListOrgSecretsPages(
+    static func agentsListOrgSecretsPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentsListOrgSecretsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await agentsListOrgSecrets(
@@ -92,10 +93,14 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.secrets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(AgentsListOrgSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

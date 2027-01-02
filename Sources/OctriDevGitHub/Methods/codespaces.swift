@@ -9,7 +9,7 @@ import Foundation
 
 public enum CodespacesMethods {}
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -19,7 +19,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListInOrganization(
+    static func codespacesListInOrganization(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -37,7 +37,8 @@ extension CodespacesMethods {
             decoder: .json,
             operationId: "codespacesListInOrganization",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListInOrganizationPaginated(
+    static func codespacesListInOrganizationPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -68,20 +69,20 @@ extension CodespacesMethods {
         ) { $0.items }
     }
 
-    public struct CodespacesListInOrganizationPage: Sendable {
+    struct CodespacesListInOrganizationPage: Sendable {
         public let data: CodespacesListInOrganizationResponse
         public let items: [Codespace]
         public let hasMore: Bool
     }
 
-    public static func codespacesListInOrganizationPages(
+    static func codespacesListInOrganizationPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesListInOrganizationPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await codespacesListInOrganization(
@@ -92,12 +93,16 @@ extension CodespacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.codespaces
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     CodespacesListInOrganizationPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

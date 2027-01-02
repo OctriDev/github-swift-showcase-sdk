@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testActionsDeleteActionsCacheById() async throws {
         let client = try mockClient()
         _ = try await client.actions.deleteActionsCacheById(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    cacheId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            cacheId: 1
+        )
     }
 }

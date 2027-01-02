@@ -19,10 +19,10 @@ public struct ParticipationStats: Codable, Sendable, SdkResource {
     }
 }
 
-extension ParticipationStats {
-    public init(from decoder: Decoder) throws {
+public extension ParticipationStats {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.all = try container.sdkDecodeRequired(.all)
-        self.owner = try container.sdkDecodeRequired(.owner)
+        all = try container.sdkDecodeRequired(.all)
+        owner = try container.sdkDecodeRequired(.owner)
     }
 }

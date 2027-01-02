@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Retrieves an organization's Copilot subscription details, including its seat breakdown and feature policies. Use
     /// `org` to identify the organization; only organization owners can view these details. OAuth app tokens and
     /// classic personal access tokens need the `manage_billing:copilot` or `read:org` scope.
@@ -21,7 +21,7 @@ extension CopilotMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func copilotGetCopilotOrganizationDetails(
+    static func copilotGetCopilotOrganizationDetails(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

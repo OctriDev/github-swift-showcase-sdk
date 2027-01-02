@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Revokes the installation token you're using to authenticate as an installation and access this endpoint. Once an
     /// installation token is revoked, the token is invalidated and cannot be used. Other endpoints that require the
     /// revoked installation token must have a new installation token to work. You can create a new token using the
     /// "Create an installation access token for an app" endpoint.
-    public static func appsRevokeInstallationAccessToken(
+    static func appsRevokeInstallationAccessToken(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {

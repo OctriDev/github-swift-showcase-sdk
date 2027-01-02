@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension MigrationsMethods {
     /// Updates the Git identity mapped to a commit author in an imported repository. Use `email` and `name` to change
     /// the author's identity before pushing new commits. This operation is closing down and will be removed on April
     /// 12, 2024.
@@ -27,8 +28,7 @@ extension MigrationsMethods {
     ///   - name: The new Git author name.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func migrationsMapCommitAuthor(
+    static func migrationsMapCommitAuthor(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +47,7 @@ extension MigrationsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/import/authors/",
-                sdkPathParameter("author_id", authorId)
+                sdkPathParameter("author_id", authorId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -66,7 +66,7 @@ struct MigrationsMapCommitAuthorRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

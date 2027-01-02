@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
-    public struct ActionsUpdateHostedRunnerForOrgOptions: Codable, Sendable {
+public extension ActionsMethods {
+    struct ActionsUpdateHostedRunnerForOrgOptions: Codable, Sendable {
         public var org: String
         public var hostedRunnerId: Int
         public var name: String?
@@ -75,7 +75,7 @@ extension ActionsMethods {
     ///     only for runners using custom images.
     ///   - imageGen: Whether to enable image generation for this runner pool. When
     ///     enabled, the runner pool is used to build and publish custom runner images.
-    public static func actionsUpdateHostedRunnerForOrg(
+    static func actionsUpdateHostedRunnerForOrg(
         config: ClientConfig,
         options: ActionsUpdateHostedRunnerForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -88,7 +88,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", options.org),
                 "/actions/hosted-runners/",
-                sdkPathParameter("hosted_runner_id", options.hostedRunnerId)
+                sdkPathParameter("hosted_runner_id", options.hostedRunnerId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -116,27 +116,27 @@ extension ActionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.runnerGroupId, forKey: SdkCodingKey("runner_group_id"))
-            try keyedContainer.encodeIfPresent(self.maximumRunners, forKey: SdkCodingKey("maximum_runners"))
-            try keyedContainer.encodeIfPresent(self.enableStaticIp, forKey: SdkCodingKey("enable_static_ip"))
-            try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
-            try keyedContainer.encodeIfPresent(self.imageSource, forKey: SdkCodingKey("image_source"))
-            try keyedContainer.encodeIfPresent(self.imageId, forKey: SdkCodingKey("image_id"))
-            try keyedContainer.encodeIfPresent(self.imageVersion, forKey: SdkCodingKey("image_version"))
-            try keyedContainer.encodeIfPresent(self.imageGen, forKey: SdkCodingKey("image_gen"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(runnerGroupId, forKey: SdkCodingKey("runner_group_id"))
+            try keyedContainer.encodeIfPresent(maximumRunners, forKey: SdkCodingKey("maximum_runners"))
+            try keyedContainer.encodeIfPresent(enableStaticIp, forKey: SdkCodingKey("enable_static_ip"))
+            try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
+            try keyedContainer.encodeIfPresent(imageSource, forKey: SdkCodingKey("image_source"))
+            try keyedContainer.encodeIfPresent(imageId, forKey: SdkCodingKey("image_id"))
+            try keyedContainer.encodeIfPresent(imageVersion, forKey: SdkCodingKey("image_version"))
+            try keyedContainer.encodeIfPresent(imageGen, forKey: SdkCodingKey("image_gen"))
         }
 
         init(options: ActionsUpdateHostedRunnerForOrgOptions) {
-            self.name = options.name
-            self.runnerGroupId = options.runnerGroupId
-            self.maximumRunners = options.maximumRunners
-            self.enableStaticIp = options.enableStaticIp
-            self.size = options.size
-            self.imageSource = options.imageSource
-            self.imageId = options.imageId
-            self.imageVersion = options.imageVersion
-            self.imageGen = options.imageGen
+            name = options.name
+            runnerGroupId = options.runnerGroupId
+            maximumRunners = options.maximumRunners
+            enableStaticIp = options.enableStaticIp
+            size = options.size
+            imageSource = options.imageSource
+            imageId = options.imageId
+            imageVersion = options.imageVersion
+            imageGen = options.imageGen
         }
     }
 }

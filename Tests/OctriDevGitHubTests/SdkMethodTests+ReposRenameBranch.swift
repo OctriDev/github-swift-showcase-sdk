@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposRenameBranch")
         await example.expectRefusal {
-        try await client.repos.renameBranch(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    newName: "my_renamed_branch"
-                )
+            try await client.repos.renameBranch(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                newName: "my_renamed_branch"
+            )
         }
     }
 
@@ -23,12 +23,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("reposRenameBranch", "403")
         await example.expectError(403) {
-        try await client.repos.renameBranch(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch",
-                    newName: "my_renamed_branch"
-                )
+            try await client.repos.renameBranch(
+                owner: "octocat",
+                repo: "Hello-World",
+                branch: "branch",
+                newName: "my_renamed_branch"
+            )
         }
     }
 }

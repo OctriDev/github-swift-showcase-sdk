@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
     /// refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to
     /// get updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsGetActionsCacheUsageByRepoForOrg(
+    static func actionsGetActionsCacheUsageByRepoForOrg(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension ActionsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsGetActionsCacheUsageByRepoForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsGetActionsCacheUsageByRepoForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsGetActionsCacheUsageByRepoForOrgPaginated(
+    static func actionsGetActionsCacheUsageByRepoForOrgPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsGetActionsCacheUsageByRepoForOrgPage: Sendable {
+    struct ActionsGetActionsCacheUsageByRepoForOrgPage: Sendable {
         public let data: ActionsGetActionsCacheUsageByRepoForOrgResponse
         public let items: [ActionsCacheUsageByRepository]
         public let hasMore: Bool
     }
 
-    public static func actionsGetActionsCacheUsageByRepoForOrgPages(
+    static func actionsGetActionsCacheUsageByRepoForOrgPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsGetActionsCacheUsageByRepoForOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsGetActionsCacheUsageByRepoForOrg(
@@ -88,12 +89,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositoryCacheUsages
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsGetActionsCacheUsageByRepoForOrgPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

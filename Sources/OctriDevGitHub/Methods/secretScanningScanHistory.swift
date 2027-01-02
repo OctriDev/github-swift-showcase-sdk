@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Lists the latest default incremental and backfill scans by type for a repository. > [!NOTE] > This endpoint
     /// requires GitHub Advanced Security. OAuth app tokens and personal access tokens (classic) need the `repo` or
     /// `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token
@@ -18,7 +18,7 @@ extension SecretScanningMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func secretScanningGetScanHistory(
+    static func secretScanningGetScanHistory(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,7 +31,7 @@ extension SecretScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/secret-scanning/scan-history"
+                "/secret-scanning/scan-history",
             ].joined(),
             config: config,
             decoder: .json,

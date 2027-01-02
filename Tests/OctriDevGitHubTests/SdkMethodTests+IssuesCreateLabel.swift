@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesCreateLabel")
         let actual = try await client.issues.createLabel(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "bug",
-                    color: "f29513",
-                    description: "Something isn't working"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "bug",
+            color: "f29513",
+            description: "Something isn't working"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("issuesCreateLabel", "404")
         await example.expectError(404) {
-        try await client.issues.createLabel(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "bug",
-                    color: "f29513",
-                    description: "Something isn't working"
-                )
+            try await client.issues.createLabel(
+                owner: "octocat",
+                repo: "Hello-World",
+                name: "bug",
+                color: "f29513",
+                description: "Something isn't working"
+            )
         }
     }
 }

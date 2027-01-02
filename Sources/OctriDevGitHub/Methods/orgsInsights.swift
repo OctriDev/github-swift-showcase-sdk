@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct ApiInsightsGetRouteStatsByActorOptions: Codable, Sendable {
+public extension OrgsMethods {
+    struct ApiInsightsGetRouteStatsByActorOptions: Codable, Sendable {
         public var org: String
         public var actorType: ApiInsightsGetRouteStatsByActorActorType
         public var actorId: Int
@@ -68,7 +68,7 @@ extension OrgsMethods {
     ///   - sort: The property to sort the results by.
     ///   - apiRouteSubstring: Providing a substring will filter results where the API
     ///     route contains the substring. This is a case-insensitive search.
-    public static func apiInsightsGetRouteStatsByActor(
+    static func apiInsightsGetRouteStatsByActor(
         config: ClientConfig,
         options: ApiInsightsGetRouteStatsByActorOptions,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,7 @@ extension OrgsMethods {
                 "/insights/api/route-stats/",
                 sdkPathParameter("actor_type", options.actorType),
                 "/",
-                sdkPathParameter("actor_id", options.actorId)
+                sdkPathParameter("actor_id", options.actorId),
             ].joined(),
             config: config,
             query: [
@@ -92,7 +92,8 @@ extension OrgsMethods {
                 SdkQueryParameter("direction", value: options.direction),
                 SdkQueryParameter("sort", values: options.sort, style: "form", explode: true),
                 SdkQueryParameter("api_route_substring", value: options.apiRouteSubstring),
-            ], decoder: .json, operationId: "apiInsightsGetRouteStatsByActor", options: requestOptions)
+            ], decoder: .json, operationId: "apiInsightsGetRouteStatsByActor", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -119,7 +120,7 @@ extension OrgsMethods {
     ///   - sort: The property to sort the results by.
     ///   - apiRouteSubstring: Providing a substring will filter results where the API
     ///     route contains the substring. This is a case-insensitive search.
-    public static func apiInsightsGetRouteStatsByActorPaginated(
+    static func apiInsightsGetRouteStatsByActorPaginated(
         config: ClientConfig,
         options: ApiInsightsGetRouteStatsByActorOptions,
         requestOptions: RequestOptions? = nil
@@ -129,13 +130,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct ApiInsightsGetRouteStatsByActorPage: Sendable {
+    struct ApiInsightsGetRouteStatsByActorPage: Sendable {
         public let data: ApiInsightsRouteStats
         public let items: [ApiInsightsRouteStatsItem]
         public let hasMore: Bool
     }
 
-    public static func apiInsightsGetRouteStatsByActorPages(
+    static func apiInsightsGetRouteStatsByActorPages(
         config: ClientConfig,
         options: ApiInsightsGetRouteStatsByActorOptions,
         requestOptions: RequestOptions? = nil
@@ -151,7 +152,9 @@ extension OrgsMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ApiInsightsGetRouteStatsByActorPage(data: pageItems, items: pageItems, hasMore: true)
                 )

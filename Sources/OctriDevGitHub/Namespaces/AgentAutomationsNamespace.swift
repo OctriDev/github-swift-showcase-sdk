@@ -29,7 +29,7 @@ public final class AgentAutomationsNamespace: Sendable {
         ownerType: AgentAutomationsListAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AgentAutomationsListAutomationsResponseItem] {
-        return try await AgentAutomationsMethods.agentAutomationsListAutomations(
+        try await AgentAutomationsMethods.agentAutomationsListAutomations(
             config: config,
             page: page,
             perPage: perPage,
@@ -54,7 +54,7 @@ public final class AgentAutomationsNamespace: Sendable {
         ownerType: AgentAutomationsListAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentAutomationsListAutomationsResponseItem, Swift.Error> {
-        return AgentAutomationsMethods.agentAutomationsListAutomationsPaginated(
+        AgentAutomationsMethods.agentAutomationsListAutomationsPaginated(
             config: config,
             page: page,
             perPage: perPage,
@@ -71,7 +71,7 @@ public final class AgentAutomationsNamespace: Sendable {
     public func listAvailableAutomationTools(requestOptions: RequestOptions? = nil) async throws -> [
         AgentAutomationsListAvailableAutomationToolsResponseItem
     ] {
-        return try await AgentAutomationsMethods.agentAutomationsListAvailableAutomationTools(
+        try await AgentAutomationsMethods.agentAutomationsListAvailableAutomationTools(
             config: config,
             requestOptions: requestOptions
         )
@@ -85,7 +85,7 @@ public final class AgentAutomationsNamespace: Sendable {
     public func listAvailableAutomationTriggers(requestOptions: RequestOptions? = nil) async throws -> [
         AgentAutomationsListAvailableAutomationTriggersResponseItem
     ] {
-        return try await AgentAutomationsMethods.agentAutomationsListAvailableAutomationTriggers(
+        try await AgentAutomationsMethods.agentAutomationsListAvailableAutomationTriggers(
             config: config,
             requestOptions: requestOptions
         )
@@ -105,7 +105,7 @@ public final class AgentAutomationsNamespace: Sendable {
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsGetAutomationResponse {
-        return try await AgentAutomationsMethods.agentAutomationsGetAutomation(
+        try await AgentAutomationsMethods.agentAutomationsGetAutomation(
             config: config,
             automationId: automationId,
             requestOptions: requestOptions
@@ -131,7 +131,7 @@ public final class AgentAutomationsNamespace: Sendable {
         isArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsListAutomationTasksResponse {
-        return try await AgentAutomationsMethods.agentAutomationsListAutomationTasks(
+        try await AgentAutomationsMethods.agentAutomationsListAutomationTasks(
             config: config,
             automationId: automationId,
             perPage: perPage,
@@ -163,7 +163,7 @@ public final class AgentAutomationsNamespace: Sendable {
         isArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentAutomationsListAutomationTasksResponseTasksItem, Swift.Error> {
-        return AgentAutomationsMethods.agentAutomationsListAutomationTasksPaginated(
+        AgentAutomationsMethods.agentAutomationsListAutomationTasksPaginated(
             config: config,
             automationId: automationId,
             perPage: perPage,
@@ -194,7 +194,7 @@ public final class AgentAutomationsNamespace: Sendable {
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsListRepoAutomationsResponse {
-        return try await AgentAutomationsMethods.agentAutomationsListRepoAutomations(
+        try await AgentAutomationsMethods.agentAutomationsListRepoAutomations(
             config: config,
             owner: owner,
             repo: repo,
@@ -206,7 +206,7 @@ public final class AgentAutomationsNamespace: Sendable {
     }
 }
 
-extension AgentAutomationsNamespace {
+public extension AgentAutomationsNamespace {
     /// Returns a paginated list of the authenticated user's automations for a repository, together with every
     /// repository-owned automation in it. `total_count` is the number of caller-visible automations matching the
     /// supplied filters across all pages. Repository-owned automations are visible to anyone with read access to the
@@ -217,7 +217,7 @@ extension AgentAutomationsNamespace {
     /// accessed by this request: * "Agent tasks" repository permissions (read) * "Contents" repository permissions
     /// (read) The required permission set depends on each repository's Automation permission configuration. GitHub App
     /// installation access tokens are not supported for this endpoint.
-    public func listRepoAutomationsPaginated(
+    func listRepoAutomationsPaginated(
         owner: String,
         repo: String,
         page: Int? = nil,
@@ -225,7 +225,7 @@ extension AgentAutomationsNamespace {
         ownerType: AgentAutomationsListRepoAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentAutomationsListRepoAutomationsResponseAutomationsItem, Swift.Error> {
-        return AgentAutomationsMethods.agentAutomationsListRepoAutomationsPaginated(
+        AgentAutomationsMethods.agentAutomationsListRepoAutomationsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -244,11 +244,11 @@ extension AgentAutomationsNamespace {
     /// accessed by this request: * "Agent tasks" repository permissions (read and write) * "Contents" repository
     /// permissions (read and write) The required permission set depends on each repository's Automation permission
     /// configuration. GitHub App installation access tokens are not supported for this endpoint.
-    public func createRepoAutomation(
+    func createRepoAutomation(
         options: AgentAutomationsMethods.AgentAutomationsCreateRepoAutomationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsCreateRepoAutomationResponse {
-        return try await AgentAutomationsMethods.agentAutomationsCreateRepoAutomation(
+        try await AgentAutomationsMethods.agentAutomationsCreateRepoAutomation(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -263,13 +263,13 @@ extension AgentAutomationsNamespace {
     /// permission sets for each repository accessed by this request: * "Agent tasks" repository permissions (read) *
     /// "Contents" repository permissions (read) The required permission set depends on each repository's Automation
     /// permission configuration. GitHub App installation access tokens are not supported for this endpoint.
-    public func getRepoAutomation(
+    func getRepoAutomation(
         owner: String,
         repo: String,
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsGetRepoAutomationResponse {
-        return try await AgentAutomationsMethods.agentAutomationsGetRepoAutomation(
+        try await AgentAutomationsMethods.agentAutomationsGetRepoAutomation(
             config: config,
             owner: owner,
             repo: repo,
@@ -286,11 +286,11 @@ extension AgentAutomationsNamespace {
     /// (read and write) * "Contents" repository permissions (read and write) The required permission set depends on
     /// each repository's Automation permission configuration. GitHub App installation access tokens are not supported
     /// for this endpoint.
-    public func editRepoAutomation(
+    func editRepoAutomation(
         options: AgentAutomationsMethods.AgentAutomationsEditRepoAutomationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsEditRepoAutomationResponse {
-        return try await AgentAutomationsMethods.agentAutomationsEditRepoAutomation(
+        try await AgentAutomationsMethods.agentAutomationsEditRepoAutomation(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -304,13 +304,13 @@ extension AgentAutomationsNamespace {
     /// repository permissions (read and write) The required permission set depends on each repository's Automation
     /// permission configuration. GitHub App installation access tokens are not supported for this endpoint.
     @discardableResult
-    public func deleteRepoAutomation(
+    func deleteRepoAutomation(
         owner: String,
         repo: String,
         automationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentAutomationsMethods.agentAutomationsDeleteRepoAutomation(
+        try await AgentAutomationsMethods.agentAutomationsDeleteRepoAutomation(
             config: config,
             owner: owner,
             repo: repo,

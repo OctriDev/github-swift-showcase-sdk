@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the people who the specified user follows. If the specified user has a private profile, this endpoint
     /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
     /// user returns the list even if the token has no OAuth scopes.
@@ -18,7 +18,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListFollowingForUser(
+    static func usersListFollowingForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension UsersMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "usersListFollowingForUser", options: requestOptions)
+            ], decoder: .json, operationId: "usersListFollowingForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -46,7 +47,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListFollowingForUserPaginated(
+    static func usersListFollowingForUserPaginated(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListFollowingForUserPage: Sendable {
+    struct UsersListFollowingForUserPage: Sendable {
         public let data: [SimpleUser]
         public let items: [SimpleUser]
         public let hasMore: Bool
     }
 
-    public static func usersListFollowingForUserPages(
+    static func usersListFollowingForUserPages(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListFollowingForUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListFollowingForUser(
@@ -87,7 +88,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(UsersListFollowingForUserPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

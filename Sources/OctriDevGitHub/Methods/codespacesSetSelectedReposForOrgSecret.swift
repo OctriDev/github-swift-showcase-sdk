@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Replaces all repositories for an organization development environment secret when the `visibility` for
     /// repository access is set to `selected`. The visibility is set when you Create or update an organization secret.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -20,7 +20,7 @@ extension CodespacesMethods {
     ///     `visibility` is set to `selected`. You can add and remove individual
     ///     repositories using the Set selected repositories for an organization secret
     ///     and Remove selected repository from an organization secret endpoints.
-    public static func codespacesSetSelectedReposForOrgSecret(
+    static func codespacesSetSelectedReposForOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -38,7 +38,7 @@ extension CodespacesMethods {
                 sdkPathParameter("org", org),
                 "/codespaces/secrets/",
                 sdkPathParameter("secret_name", secretName),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,7 +61,7 @@ extension CodespacesMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func codespacesAddSelectedRepoToOrgSecret(
+    static func codespacesAddSelectedRepoToOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -76,7 +76,7 @@ extension CodespacesMethods {
                 "/codespaces/secrets/",
                 sdkPathParameter("secret_name", secretName),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -93,6 +93,6 @@ struct CodespacesSetSelectedReposForOrgSecretRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

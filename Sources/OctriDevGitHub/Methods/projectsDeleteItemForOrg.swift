@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Delete a specific item from an organization-owned project.
     ///
     /// - Parameters:
     ///   - projectNumber: The project's number.
     ///   - org: The organization name. The name is not case sensitive.
     ///   - itemId: The unique identifier of the project item.
-    public static func projectsDeleteItemForOrg(
+    static func projectsDeleteItemForOrg(
         config: ClientConfig,
         projectNumber: Int,
         org: String,
@@ -29,7 +29,7 @@ extension ProjectsMethods {
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
                 "/items/",
-                sdkPathParameter("item_id", itemId)
+                sdkPathParameter("item_id", itemId),
             ].joined(),
             config: config,
             decoder: .empty,

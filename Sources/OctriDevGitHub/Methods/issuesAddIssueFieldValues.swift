@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Add custom field values to an issue. You can set values for organization-level issue fields that have been
     /// defined for the repository's organization. Adding an empty array will clear all existing field values for the
     /// issue. This endpoint supports the following field data types: - **`text`**: String values for text fields -
@@ -26,7 +26,7 @@ extension IssuesMethods {
     ///   - issueNumber: The number that identifies the issue.
     ///   - issueFieldValues: An array of issue field values to add to this issue.
     ///     Each field value must include the field ID and the value to set.
-    public static func issuesAddIssueFieldValues(
+    static func issuesAddIssueFieldValues(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension IssuesMethods {
         issueFieldValues: [IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueFieldValue] {
-        if let issueFieldValues = issueFieldValues {
+        if let issueFieldValues {
             try validateItems("issue_field_values", issueFieldValues, max: 25)
         }
 
@@ -49,7 +49,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/issue-field-values"
+                "/issue-field-values",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,7 +61,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResources()
@@ -73,6 +73,6 @@ struct IssuesAddIssueFieldValuesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.issueFieldValues, forKey: SdkCodingKey("issue_field_values"))
+        try keyedContainer.encodeIfPresent(issueFieldValues, forKey: SdkCodingKey("issue_field_values"))
     }
 }

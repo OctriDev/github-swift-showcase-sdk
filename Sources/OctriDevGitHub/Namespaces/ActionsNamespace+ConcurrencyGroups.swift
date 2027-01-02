@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Lists the active concurrency groups for a repository. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint with a private repository.
-    public func listConcurrencyGroupsForRepository(
+    func listConcurrencyGroupsForRepository(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConcurrencyGroupList {
-        return try await ActionsMethods.actionsListConcurrencyGroupsForRepository(
+        try await ActionsMethods.actionsListConcurrencyGroupsForRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -36,7 +36,7 @@ extension ActionsNamespace {
     /// the run are not considered to block the run as a whole. Use `ahead_of_job` to match job-level concurrency and
     /// reusable-workflow leases on the job's ancestor paths. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` scope to use this endpoint with a private repository.
-    public func getConcurrencyGroupForRepository(
+    func getConcurrencyGroupForRepository(
         owner: String,
         repo: String,
         concurrencyGroupName: String,
@@ -44,7 +44,7 @@ extension ActionsNamespace {
         aheadOfJob: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConcurrencyGroup {
-        return try await ActionsMethods.actionsGetConcurrencyGroupForRepository(
+        try await ActionsMethods.actionsGetConcurrencyGroupForRepository(
             config: config,
             owner: owner,
             repo: repo,

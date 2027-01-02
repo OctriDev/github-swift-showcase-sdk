@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// Retrieves a Git blob from a repository using its file SHA. The JSON response encodes `content` as Base64;
     /// request `application/vnd.github.raw+json` for raw blob data instead. Blobs can be up to 100 megabytes.
     ///
@@ -22,7 +22,7 @@ extension GitMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func gitGetBlob(
+    static func gitGetBlob(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,7 +37,7 @@ extension GitMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/git/blobs/",
-                sdkPathParameter("file_sha", fileSha)
+                sdkPathParameter("file_sha", fileSha),
             ].joined(),
             config: config,
             decoder: .json,
@@ -47,7 +47,7 @@ extension GitMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()

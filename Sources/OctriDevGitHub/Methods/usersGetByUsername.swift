@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Provides publicly available information about someone with a GitHub account. If the specified user has a private
     /// profile, the `followers` and `following` values are `0` unless the request is authenticated as that user. A
     /// request authenticated as the specified user returns the actual values even if the token has no OAuth scopes. The
@@ -26,7 +26,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersGetByUsername(
+    static func usersGetByUsername(
         config: ClientConfig,
         username: String,
         requestOptions: RequestOptions? = nil

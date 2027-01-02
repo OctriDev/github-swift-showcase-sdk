@@ -22,11 +22,11 @@ public struct ActionsCacheUsageOrgEnterprise: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActionsCacheUsageOrgEnterprise {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheUsageOrgEnterprise {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalActiveCachesCount = try container.sdkDecodeRequired(.totalActiveCachesCount)
-        self.totalActiveCachesSizeInBytes = try container.sdkDecodeRequired(.totalActiveCachesSizeInBytes)
+        totalActiveCachesCount = try container.sdkDecodeRequired(.totalActiveCachesCount)
+        totalActiveCachesSizeInBytes = try container.sdkDecodeRequired(.totalActiveCachesSizeInBytes)
     }
 }
 
@@ -46,10 +46,10 @@ public struct ActionsCacheRetentionLimitForRepository: Codable, Sendable, SdkRes
     }
 }
 
-extension ActionsCacheRetentionLimitForRepository {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheRetentionLimitForRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxCacheRetentionDays = try container.sdkDecodeIfPresent(.maxCacheRetentionDays)
+        maxCacheRetentionDays = try container.sdkDecodeIfPresent(.maxCacheRetentionDays)
     }
 }
 
@@ -70,10 +70,10 @@ public struct ActionsCacheRetentionLimitForOrganization: Codable, Sendable, SdkR
     }
 }
 
-extension ActionsCacheRetentionLimitForOrganization {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheRetentionLimitForOrganization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxCacheRetentionDays = try container.sdkDecodeIfPresent(.maxCacheRetentionDays)
+        maxCacheRetentionDays = try container.sdkDecodeIfPresent(.maxCacheRetentionDays)
     }
 }
 
@@ -128,20 +128,20 @@ public struct ActionsCacheListActionsCachesItem: Codable, Sendable {
     }
 }
 
-extension ActionsCacheListActionsCachesItem {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheListActionsCachesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.lastAccessedAt = try container.sdkDecodeIfPresent(.lastAccessedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.sizeInBytes = try container.sdkDecodeIfPresent(.sizeInBytes)
-        if let value = self.lastAccessedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        key = try container.sdkDecodeIfPresent(.key)
+        version = try container.sdkDecodeIfPresent(.version)
+        lastAccessedAt = try container.sdkDecodeIfPresent(.lastAccessedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        sizeInBytes = try container.sdkDecodeIfPresent(.sizeInBytes)
+        if let value = lastAccessedAt {
             try sdkValidateDateTime("last_accessed_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -173,12 +173,12 @@ public struct ActionsCacheUsageByRepository: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActionsCacheUsageByRepository {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheUsageByRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fullName = try container.sdkDecodeRequired(.fullName)
-        self.activeCachesSizeInBytes = try container.sdkDecodeRequired(.activeCachesSizeInBytes)
-        self.activeCachesCount = try container.sdkDecodeRequired(.activeCachesCount)
+        fullName = try container.sdkDecodeRequired(.fullName)
+        activeCachesSizeInBytes = try container.sdkDecodeRequired(.activeCachesSizeInBytes)
+        activeCachesCount = try container.sdkDecodeRequired(.activeCachesCount)
     }
 }
 
@@ -199,10 +199,10 @@ public struct ActionsCacheStorageLimitForEnterprise: Codable, Sendable, SdkResou
     }
 }
 
-extension ActionsCacheStorageLimitForEnterprise {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheStorageLimitForEnterprise {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxCacheSizeGb = try container.sdkDecodeIfPresent(.maxCacheSizeGb)
+        maxCacheSizeGb = try container.sdkDecodeIfPresent(.maxCacheSizeGb)
     }
 }
 
@@ -223,10 +223,10 @@ public struct ActionsCacheStorageLimitForOrganization: Codable, Sendable, SdkRes
     }
 }
 
-extension ActionsCacheStorageLimitForOrganization {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheStorageLimitForOrganization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxCacheSizeGb = try container.sdkDecodeIfPresent(.maxCacheSizeGb)
+        maxCacheSizeGb = try container.sdkDecodeIfPresent(.maxCacheSizeGb)
     }
 }
 
@@ -247,10 +247,10 @@ public struct ActionsCacheRetentionLimitForEnterprise: Codable, Sendable, SdkRes
     }
 }
 
-extension ActionsCacheRetentionLimitForEnterprise {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheRetentionLimitForEnterprise {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxCacheRetentionDays = try container.sdkDecodeIfPresent(.maxCacheRetentionDays)
+        maxCacheRetentionDays = try container.sdkDecodeIfPresent(.maxCacheRetentionDays)
     }
 }
 
@@ -274,11 +274,11 @@ public struct ActionsCacheList: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActionsCacheList {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.actionsCaches = try container.sdkDecodeRequired(.actionsCaches)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        actionsCaches = try container.sdkDecodeRequired(.actionsCaches)
     }
 }
 
@@ -298,9 +298,9 @@ public struct ActionsCacheStorageLimitForRepository: Codable, Sendable, SdkResou
     }
 }
 
-extension ActionsCacheStorageLimitForRepository {
-    public init(from decoder: Decoder) throws {
+public extension ActionsCacheStorageLimitForRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxCacheSizeGb = try container.sdkDecodeIfPresent(.maxCacheSizeGb)
+        maxCacheSizeGb = try container.sdkDecodeIfPresent(.maxCacheSizeGb)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Replaces all repositories for an organization agent variable that is available to selected repositories.
     /// Organization variables that are available to selected repositories have their `visibility` field set to
     /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
@@ -19,7 +19,7 @@ extension AgentsMethods {
     ///   - name: The name of the variable.
     ///   - selectedRepositoryIds: The IDs of the repositories that can access the
     ///     organization variable.
-    public static func agentsSetSelectedReposForOrgVariable(
+    static func agentsSetSelectedReposForOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -35,7 +35,7 @@ extension AgentsMethods {
                 sdkPathParameter("org", org),
                 "/agents/variables/",
                 sdkPathParameter("name", name),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,7 +60,7 @@ extension AgentsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - name: The name of the variable.
-    public static func agentsAddSelectedRepoToOrgVariable(
+    static func agentsAddSelectedRepoToOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -75,7 +75,7 @@ extension AgentsMethods {
                 "/agents/variables/",
                 sdkPathParameter("name", name),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -91,6 +91,6 @@ struct AgentsSetSelectedReposForOrgVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

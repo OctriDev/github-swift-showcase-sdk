@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets GitHub Actions cache storage limit for an organization. All repositories under this organization may not
     /// set a higher cache storage limit. OAuth tokens and personal access tokens (classic) need the
     /// `admin:organization` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetActionsCacheStorageLimitForOrganization(
+    static func actionsGetActionsCacheStorageLimitForOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - maxCacheSizeGb: For repositories in the organization, the maximum size
     ///     limit for the sum of all caches in a repository, in gigabytes.
-    public static func actionsSetActionsCacheStorageLimitForOrganization(
+    static func actionsSetActionsCacheStorageLimitForOrganization(
         config: ClientConfig,
         org: String,
         maxCacheSizeGb: Int? = nil,
@@ -66,7 +66,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetActionsCacheUsageForOrg(
+    static func actionsGetActionsCacheUsageForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -88,6 +88,6 @@ struct ActionsSetActionsCacheStorageLimitForOrganizationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.maxCacheSizeGb, forKey: SdkCodingKey("max_cache_size_gb"))
+        try keyedContainer.encodeIfPresent(maxCacheSizeGb, forKey: SdkCodingKey("max_cache_size_gb"))
     }
 }

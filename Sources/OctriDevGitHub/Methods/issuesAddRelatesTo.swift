@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Adds a relationship marking one issue as related to another issue in a repository. Identify the issue with
     /// `owner`, `repo`, and `issue_number`, and provide the related issue's `issue_id` in the request body. Creating
     /// content too quickly with this operation may result in secondary rate limiting.
@@ -29,7 +29,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - issueId: The id of the issue to mark as related to the current issue
-    public static func issuesAddRelatesTo(
+    static func issuesAddRelatesTo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -48,7 +48,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/relates_to"
+                "/relates_to",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,7 +60,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -72,6 +72,6 @@ struct IssuesAddRelatesToRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.issueId, forKey: SdkCodingKey("issue_id"))
+        try keyedContainer.encode(issueId, forKey: SdkCodingKey("issue_id"))
     }
 }

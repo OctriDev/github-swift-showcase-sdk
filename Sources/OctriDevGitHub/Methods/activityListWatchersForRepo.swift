@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Lists the people watching the specified repository.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListWatchersForRepo(
+    static func activityListWatchersForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,8 @@ extension ActivityMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListWatchersForRepo", options: requestOptions)
+            ], decoder: .json, operationId: "activityListWatchersForRepo", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -49,7 +50,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListWatchersForRepoPaginated(
+    static func activityListWatchersForRepoPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,13 +70,13 @@ extension ActivityMethods {
         ) { $0.items }
     }
 
-    public struct ActivityListWatchersForRepoPage: Sendable {
+    struct ActivityListWatchersForRepoPage: Sendable {
         public let data: [SimpleUser]
         public let items: [SimpleUser]
         public let hasMore: Bool
     }
 
-    public static func activityListWatchersForRepoPages(
+    static func activityListWatchersForRepoPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -83,7 +84,7 @@ extension ActivityMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActivityListWatchersForRepoPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await activityListWatchersForRepo(
@@ -94,7 +95,9 @@ extension ActivityMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ActivityListWatchersForRepoPage(data: pageItems, items: pageItems, hasMore: true)
                 )

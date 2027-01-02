@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesReprioritizeSubIssue")
         let actual = try await client.issues.reprioritizeSubIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    subIssueId: 6,
-                    afterId: 5,
-                    beforeId: example.argument("beforeId")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1,
+            subIssueId: 6,
+            afterId: 5,
+            beforeId: example.argument("beforeId")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("issuesReprioritizeSubIssue", "403")
         await example.expectError(403) {
-        try await client.issues.reprioritizeSubIssue(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1,
-                    subIssueId: 6,
-                    afterId: 5,
-                    beforeId: example.argument("beforeId")
-                )
+            try await client.issues.reprioritizeSubIssue(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1,
+                subIssueId: 6,
+                afterId: 5,
+                beforeId: example.argument("beforeId")
+            )
         }
     }
 }

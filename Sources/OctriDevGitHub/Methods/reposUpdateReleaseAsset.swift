@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Updates the name, label, or state of a release asset in a repository. The authenticated user must have push
     /// access to the repository; supply any of `name`, `label`, or `state` that you want to change. The response
     /// includes the updated release asset details.
@@ -23,7 +23,7 @@ extension ReposMethods {
     ///   - name: The file name of the asset.
     ///   - label: An alternate short description of the asset. Used in place of the
     ///     filename.
-    public static func reposUpdateReleaseAsset(
+    static func reposUpdateReleaseAsset(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -43,7 +43,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/releases/assets/",
-                sdkPathParameter("asset_id", assetId)
+                sdkPathParameter("asset_id", assetId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,8 +62,8 @@ struct ReposUpdateReleaseAssetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.label, forKey: SdkCodingKey("label"))
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
     }
 }

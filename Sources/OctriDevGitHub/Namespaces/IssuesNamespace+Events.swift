@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Lists issue events for a repository, including event details and associated issue information. Use `page` and
     /// `per_page` to paginate the results.
     ///
     /// Lists events for a repository.
-    public func listEventsForRepo(
+    func listEventsForRepo(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueEvent] {
-        return try await IssuesMethods.issuesListEventsForRepo(
+        try await IssuesMethods.issuesListEventsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -33,14 +33,14 @@ extension IssuesNamespace {
     /// `per_page` to paginate the results.
     ///
     /// Lists events for a repository.
-    public func listEventsForRepoPaginated(
+    func listEventsForRepoPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssueEvent, Swift.Error> {
-        return IssuesMethods.issuesListEventsForRepoPaginated(
+        IssuesMethods.issuesListEventsForRepoPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -54,13 +54,13 @@ extension IssuesNamespace {
     /// `owner` and `repo` to identify the repository.
     ///
     /// Gets a single event by the event id.
-    public func getEvent(
+    func getEvent(
         owner: String,
         repo: String,
         eventId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> IssueEvent {
-        return try await IssuesMethods.issuesGetEvent(
+        try await IssuesMethods.issuesGetEvent(
             config: config,
             owner: owner,
             repo: repo,
@@ -73,7 +73,7 @@ extension IssuesNamespace {
     /// issue, and paginate the results with `page` and `per_page`.
     ///
     /// Lists all events for an issue.
-    public func listEvents(
+    func listEvents(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -81,7 +81,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueEventForIssue] {
-        return try await IssuesMethods.issuesListEvents(
+        try await IssuesMethods.issuesListEvents(
             config: config,
             owner: owner,
             repo: repo,
@@ -96,7 +96,7 @@ extension IssuesNamespace {
     /// issue, and paginate the results with `page` and `per_page`.
     ///
     /// Lists all events for an issue.
-    public func listEventsPaginated(
+    func listEventsPaginated(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -104,7 +104,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssueEventForIssue, Swift.Error> {
-        return IssuesMethods.issuesListEventsPaginated(
+        IssuesMethods.issuesListEventsPaginated(
             config: config,
             owner: owner,
             repo: repo,

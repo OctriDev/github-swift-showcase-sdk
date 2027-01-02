@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("appsCheckToken")
         let actual = try await client.apps.checkToken(
-                    clientId: "Iv1.8a61f9b3a7aba766",
-                    accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a"
-                )
+            clientId: "Iv1.8a61f9b3a7aba766",
+            accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("appsCheckToken", "404")
         await example.expectError(404) {
-        try await client.apps.checkToken(
-                    clientId: "Iv1.8a61f9b3a7aba766",
-                    accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a"
-                )
+            try await client.apps.checkToken(
+                clientId: "Iv1.8a61f9b3a7aba766",
+                accessToken: "e72e16c7e42f292c6912e7710c838347ae178b4a"
+            )
         }
     }
 }

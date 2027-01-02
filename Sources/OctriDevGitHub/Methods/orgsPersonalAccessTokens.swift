@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct OrgsListPatGrantsOptions: Codable, Sendable {
+public extension OrgsMethods {
+    struct OrgsListPatGrantsOptions: Codable, Sendable {
         public var org: String
         public var perPage: Int?
         public var page: Int?
@@ -71,7 +71,7 @@ extension OrgsMethods {
     ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
     ///   - tokenId: The ID of the token
-    public static func orgsListPatGrants(
+    static func orgsListPatGrants(
         config: ClientConfig,
         options: OrgsListPatGrantsOptions,
         requestOptions: RequestOptions? = nil
@@ -115,8 +115,9 @@ extension OrgsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "500": BasicError.self
-            ])
+                "500": BasicError.self,
+            ]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -143,7 +144,7 @@ extension OrgsMethods {
     ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
     ///     `YYYY-MM-DDTHH:MM:SSZ`.
     ///   - tokenId: The ID of the token
-    public static func orgsListPatGrantsPaginated(
+    static func orgsListPatGrantsPaginated(
         config: ClientConfig,
         options: OrgsListPatGrantsOptions,
         requestOptions: RequestOptions? = nil
@@ -151,13 +152,13 @@ extension OrgsMethods {
         sdkItems(orgsListPatGrantsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct OrgsListPatGrantsPage: Sendable {
+    struct OrgsListPatGrantsPage: Sendable {
         public let data: [OrganizationProgrammaticAccessGrant]
         public let items: [OrganizationProgrammaticAccessGrant]
         public let hasMore: Bool
     }
 
-    public static func orgsListPatGrantsPages(
+    static func orgsListPatGrantsPages(
         config: ClientConfig,
         options: OrgsListPatGrantsOptions,
         requestOptions: RequestOptions? = nil
@@ -173,7 +174,9 @@ extension OrgsMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsListPatGrantsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Lists the commit comments for a specified repository. Comments are ordered by ascending ID. This endpoint
     /// supports the following custom media types. For more information, see "Media types." -
     /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
@@ -17,14 +17,14 @@ extension ReposNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func listCommitCommentsForRepo(
+    func listCommitCommentsForRepo(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CommitComment] {
-        return try await ReposMethods.reposListCommitCommentsForRepo(
+        try await ReposMethods.reposListCommitCommentsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -43,14 +43,14 @@ extension ReposNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func listCommitCommentsForRepoPaginated(
+    func listCommitCommentsForRepoPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CommitComment, Swift.Error> {
-        return ReposMethods.reposListCommitCommentsForRepoPaginated(
+        ReposMethods.reposListCommitCommentsForRepoPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -68,13 +68,13 @@ extension ReposNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func getCommitComment(
+    func getCommitComment(
         owner: String,
         repo: String,
         commentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommitComment {
-        return try await ReposMethods.reposGetCommitComment(
+        try await ReposMethods.reposGetCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -91,14 +91,14 @@ extension ReposNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func updateCommitComment(
+    func updateCommitComment(
         owner: String,
         repo: String,
         commentId: Int,
         body: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommitComment {
-        return try await ReposMethods.reposUpdateCommitComment(
+        try await ReposMethods.reposUpdateCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -111,13 +111,13 @@ extension ReposNamespace {
     /// Deletes a commit comment from the specified repository. Use `owner`, `repo`, and `comment_id` to identify the
     /// repository and comment to remove.
     @discardableResult
-    public func deleteCommitComment(
+    func deleteCommitComment(
         owner: String,
         repo: String,
         commentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteCommitComment(
+        try await ReposMethods.reposDeleteCommitComment(
             config: config,
             owner: owner,
             repo: repo,

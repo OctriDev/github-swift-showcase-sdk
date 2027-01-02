@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// You can request that your site be built from the latest revision on the default branch. This has the same effect
     /// as pushing a commit to your default branch, but does not require an additional commit. Manually triggering page
     /// builds can be helpful when diagnosing build warnings and failures. Build requests are limited to one concurrent
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposRequestPagesBuild(
+    static func reposRequestPagesBuild(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -32,7 +32,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/pages/builds"
+                "/pages/builds",
             ].joined(),
             config: config,
             decoder: .json,
@@ -50,7 +50,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetLatestPagesBuild(
+    static func reposGetLatestPagesBuild(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -63,7 +63,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/pages/builds/latest"
+                "/pages/builds/latest",
             ].joined(),
             config: config,
             decoder: .json,

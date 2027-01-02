@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a
     /// review, they are no longer considered a requested reviewer. Their review will instead be returned by the List
     /// reviews for a pull request operation.
@@ -18,7 +18,7 @@ extension PullsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - pullNumber: The number that identifies the pull request.
-    public static func pullsListRequestedReviewers(
+    static func pullsListRequestedReviewers(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/requested_reviewers"
+                "/requested_reviewers",
             ].joined(),
             config: config,
             decoder: .json,
@@ -56,7 +56,7 @@ extension PullsMethods {
     ///   - pullNumber: The number that identifies the pull request.
     ///   - reviewers: An array of user `login`s that will be requested.
     ///   - teamReviewers: An array of team `slug`s that will be requested.
-    public static func pullsRequestReviewers(
+    static func pullsRequestReviewers(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -76,7 +76,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/requested_reviewers"
+                "/requested_reviewers",
             ].joined(),
             config: config,
             body: requestBody,
@@ -95,7 +95,7 @@ struct PullsRequestReviewersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.reviewers, forKey: SdkCodingKey("reviewers"))
-        try keyedContainer.encodeIfPresent(self.teamReviewers, forKey: SdkCodingKey("team_reviewers"))
+        try keyedContainer.encodeIfPresent(reviewers, forKey: SdkCodingKey("reviewers"))
+        try keyedContainer.encodeIfPresent(teamReviewers, forKey: SdkCodingKey("team_reviewers"))
     }
 }

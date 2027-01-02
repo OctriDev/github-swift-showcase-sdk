@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InteractionsMethods {
+public extension InteractionsMethods {
     /// Shows which type of GitHub user can interact with this repository and when the restriction expires. If there are
     /// no restrictions, you will see an empty response.
     ///
@@ -16,7 +16,7 @@ extension InteractionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func interactionsGetRestrictionsForRepo(
+    static func interactionsGetRestrictionsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -29,7 +29,7 @@ extension InteractionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/interaction-limits"
+                "/interaction-limits",
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension InteractionsMethods {
     ///   - limit: The type of GitHub user that can comment, open issues, or create
     ///     pull requests while the interaction limit is in effect.
     ///   - expiry: The duration of the interaction restriction. Default: `one_day`.
-    public static func interactionsSetRestrictionsForRepo(
+    static func interactionsSetRestrictionsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,7 +69,7 @@ extension InteractionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/interaction-limits"
+                "/interaction-limits",
             ].joined(),
             config: config,
             body: requestBody,
@@ -87,7 +87,7 @@ struct InteractionsSetRestrictionsForRepoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.limit, forKey: SdkCodingKey("limit"))
-        try keyedContainer.encodeIfPresent(self.expiry, forKey: SdkCodingKey("expiry"))
+        try keyedContainer.encode(limit, forKey: SdkCodingKey("limit"))
+        try keyedContainer.encodeIfPresent(expiry, forKey: SdkCodingKey("expiry"))
     }
 }

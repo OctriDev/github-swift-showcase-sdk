@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GitMethods {
+public extension GitMethods {
     /// Creates a reference for your repository. You are unable to create new references for empty repositories, even if
     /// the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
     ///
@@ -20,7 +20,7 @@ extension GitMethods {
     ///     If it doesn't start with 'refs' and have at least two slashes, it will be
     ///     rejected.
     ///   - sha: The SHA1 value for this reference.
-    public static func gitCreateRef(
+    static func gitCreateRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -50,7 +50,7 @@ struct GitCreateRefRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ref, forKey: SdkCodingKey("ref"))
-        try keyedContainer.encode(self.sha, forKey: SdkCodingKey("sha"))
+        try keyedContainer.encode(ref, forKey: SdkCodingKey("ref"))
+        try keyedContainer.encode(sha, forKey: SdkCodingKey("sha"))
     }
 }

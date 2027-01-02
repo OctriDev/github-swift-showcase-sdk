@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InteractionsMethods {
+public extension InteractionsMethods {
     /// Gets the pull request creation cap configuration for an organization. The cap limits the total number of open
     /// pull requests a user can have across all public repositories in the organization at one time. Only users with
     /// admin access to the organization can view the cap configuration.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func interactionsGetPullRequestCreationCapForOrg(
+    static func interactionsGetPullRequestCreationCapForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -42,7 +42,7 @@ extension InteractionsMethods {
     ///     have at one time
     ///   - includeDrafts: Whether draft pull requests count toward the pull request
     ///     creation cap
-    public static func interactionsUpdatePullRequestCreationCapForOrg(
+    static func interactionsUpdatePullRequestCreationCapForOrg(
         config: ClientConfig,
         org: String,
         enabled: Bool,
@@ -50,7 +50,7 @@ extension InteractionsMethods {
         includeDrafts: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InteractionsUpdatePullRequestCreationCapForOrgResponse {
-        if let maxOpenPullRequests = maxOpenPullRequests {
+        if let maxOpenPullRequests {
             try validateRange("max_open_pull_requests", Double(maxOpenPullRequests), min: 1, max: 1000)
         }
 
@@ -62,20 +62,20 @@ extension InteractionsMethods {
 
         let responseEnvelope: SdkResponse<InteractionsUpdatePullRequestCreationCapForOrgResponse> =
             try await sdkRequest(
-            "PATCH",
-            ["/orgs/", sdkPathParameter("org", org), "/interaction-limits/pulls/creation-cap"].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: "interactionsUpdatePullRequestCreationCapForOrg",
-            options: requestOptions,
-            errors: [
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "405": BasicError.self,
-                "422": ValidationError.self
-            ]
-        )
+                "PATCH",
+                ["/orgs/", sdkPathParameter("org", org), "/interaction-limits/pulls/creation-cap"].joined(),
+                config: config,
+                body: requestBody,
+                decoder: .json,
+                operationId: "interactionsUpdatePullRequestCreationCapForOrg",
+                options: requestOptions,
+                errors: [
+                    "403": BasicError.self,
+                    "404": BasicError.self,
+                    "405": BasicError.self,
+                    "422": ValidationError.self,
+                ]
+            )
         return responseEnvelope.data
     }
 }
@@ -87,8 +87,8 @@ struct InteractionsUpdatePullRequestCreationCapForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.maxOpenPullRequests, forKey: SdkCodingKey("max_open_pull_requests"))
-        try keyedContainer.encodeIfPresent(self.includeDrafts, forKey: SdkCodingKey("include_drafts"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(maxOpenPullRequests, forKey: SdkCodingKey("max_open_pull_requests"))
+        try keyedContainer.encodeIfPresent(includeDrafts, forKey: SdkCodingKey("include_drafts"))
     }
 }

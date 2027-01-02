@@ -22,7 +22,6 @@ public indirect enum NullableSecretScanningFirstDetectedLocation: Sendable {
 }
 
 extension NullableSecretScanningFirstDetectedLocation: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -45,33 +44,37 @@ extension NullableSecretScanningFirstDetectedLocation: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromSecretScanningLocationCommit(to: encoder) { return }
-        if try encodeBranchesFromSecretScanningLocationPullRequestReviewComment(to: encoder) { return }
+        if try encodeBranchesFromSecretScanningLocationCommit(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromSecretScanningLocationPullRequestReviewComment(to: encoder) {
+            return
+        }
     }
 }
 
 extension NullableSecretScanningFirstDetectedLocation {
     static func offerMembersFromSecretScanningLocationCommit(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SecretScanningLocationCommit.self, as: Self.secretScanningLocationCommit)
-        closest.offer(SecretScanningLocationWikiCommit.self, as: Self.secretScanningLocationWikiCommit)
-        closest.offer(SecretScanningLocationIssueTitle.self, as: Self.secretScanningLocationIssueTitle)
-        closest.offer(SecretScanningLocationIssueBody.self, as: Self.secretScanningLocationIssueBody)
-        closest.offer(SecretScanningLocationIssueComment.self, as: Self.secretScanningLocationIssueComment)
-        closest.offer(SecretScanningLocationDiscussionTitle.self, as: Self.secretScanningLocationDiscussionTitle)
-        closest.offer(SecretScanningLocationDiscussionBody.self, as: Self.secretScanningLocationDiscussionBody)
-        closest.offer(SecretScanningLocationDiscussionComment.self, as: Self.secretScanningLocationDiscussionComment)
+        closest.offer(SecretScanningLocationCommit.self, as: secretScanningLocationCommit)
+        closest.offer(SecretScanningLocationWikiCommit.self, as: secretScanningLocationWikiCommit)
+        closest.offer(SecretScanningLocationIssueTitle.self, as: secretScanningLocationIssueTitle)
+        closest.offer(SecretScanningLocationIssueBody.self, as: secretScanningLocationIssueBody)
+        closest.offer(SecretScanningLocationIssueComment.self, as: secretScanningLocationIssueComment)
+        closest.offer(SecretScanningLocationDiscussionTitle.self, as: secretScanningLocationDiscussionTitle)
+        closest.offer(SecretScanningLocationDiscussionBody.self, as: secretScanningLocationDiscussionBody)
+        closest.offer(SecretScanningLocationDiscussionComment.self, as: secretScanningLocationDiscussionComment)
     }
 }
 
 extension NullableSecretScanningFirstDetectedLocation {
     static func offerMembersFromSecretScanningLocationPullRequestTitle(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SecretScanningLocationPullRequestTitle.self, as: Self.secretScanningLocationPullRequestTitle)
-        closest.offer(SecretScanningLocationPullRequestBody.self, as: Self.secretScanningLocationPullRequestBody)
-        closest.offer(SecretScanningLocationPullRequestComment.self, as: Self.secretScanningLocationPullRequestComment)
-        closest.offer(SecretScanningLocationPullRequestReview.self, as: Self.secretScanningLocationPullRequestReview)
+        closest.offer(SecretScanningLocationPullRequestTitle.self, as: secretScanningLocationPullRequestTitle)
+        closest.offer(SecretScanningLocationPullRequestBody.self, as: secretScanningLocationPullRequestBody)
+        closest.offer(SecretScanningLocationPullRequestComment.self, as: secretScanningLocationPullRequestComment)
+        closest.offer(SecretScanningLocationPullRequestReview.self, as: secretScanningLocationPullRequestReview)
         closest.offer(
             SecretScanningLocationPullRequestReviewComment.self,
-            as: Self.secretScanningLocationPullRequestReviewComment
+            as: secretScanningLocationPullRequestReviewComment
         )
     }
 }
@@ -96,37 +99,37 @@ extension NullableSecretScanningFirstDetectedLocation {
         if let value = try? container.decode(
             SecretScanningLocationDiscussionTitle.self
         ) {
-            return             .secretScanningLocationDiscussionTitle(value)
+            return .secretScanningLocationDiscussionTitle(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationDiscussionBody.self
         ) {
-            return             .secretScanningLocationDiscussionBody(value)
+            return .secretScanningLocationDiscussionBody(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationDiscussionComment.self
         ) {
-            return             .secretScanningLocationDiscussionComment(value)
+            return .secretScanningLocationDiscussionComment(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationPullRequestTitle.self
         ) {
-            return             .secretScanningLocationPullRequestTitle(value)
+            return .secretScanningLocationPullRequestTitle(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationPullRequestBody.self
         ) {
-            return             .secretScanningLocationPullRequestBody(value)
+            return .secretScanningLocationPullRequestBody(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationPullRequestComment.self
         ) {
-            return             .secretScanningLocationPullRequestComment(value)
+            return .secretScanningLocationPullRequestComment(value)
         }
         if let value = try? container.decode(
             SecretScanningLocationPullRequestReview.self
         ) {
-            return             .secretScanningLocationPullRequestReview(value)
+            return .secretScanningLocationPullRequestReview(value)
         }
         return nil
     }
@@ -139,7 +142,7 @@ extension NullableSecretScanningFirstDetectedLocation {
         if let value = try? container.decode(
             SecretScanningLocationPullRequestReviewComment.self
         ) {
-            return             .secretScanningLocationPullRequestReviewComment(value)
+            return .secretScanningLocationPullRequestReviewComment(value)
         }
         return nil
     }

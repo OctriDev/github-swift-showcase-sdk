@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetPagesDeployment")
         let actual = try await client.repos.getPagesDeployment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pagesDeploymentId: example.argument("pagesDeploymentId")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            pagesDeploymentId: example.argument("pagesDeploymentId")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetPagesDeployment", "404")
         await example.expectError(404) {
-        try await client.repos.getPagesDeployment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pagesDeploymentId: example.argument("pagesDeploymentId")
-                )
+            try await client.repos.getPagesDeployment(
+                owner: "octocat",
+                repo: "Hello-World",
+                pagesDeploymentId: example.argument("pagesDeploymentId")
+            )
         }
     }
 }

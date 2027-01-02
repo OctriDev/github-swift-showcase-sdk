@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testIssuesUnlock() async throws {
         let client = try mockClient()
         _ = try await client.issues.unlock(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            issueNumber: 1
+        )
     }
 
     func testIssuesUnlock403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("issuesUnlock", "403")
         await example.expectError(403) {
-        try await client.issues.unlock(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    issueNumber: 1
-                )
+            try await client.issues.unlock(
+                owner: "octocat",
+                repo: "Hello-World",
+                issueNumber: 1
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Lists the CodeQL databases that are available in a repository. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo`
     /// scope to use this endpoint with only public repositories.
@@ -17,7 +17,7 @@ extension CodeScanningMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func codeScanningListCodeqlDatabases(
+    static func codeScanningListCodeqlDatabases(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-scanning/codeql/databases"
+                "/code-scanning/codeql/databases",
             ].joined(),
             config: config,
             decoder: .json,
@@ -54,7 +54,7 @@ extension CodeScanningMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - language: The language of the CodeQL database.
-    public static func codeScanningGetCodeqlDatabase(
+    static func codeScanningGetCodeqlDatabase(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,7 +69,7 @@ extension CodeScanningMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/code-scanning/codeql/databases/",
-                sdkPathParameter("language", language)
+                sdkPathParameter("language", language),
             ].joined(),
             config: config,
             decoder: .json,

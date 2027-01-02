@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testOrgsCustomPropertiesForReposDeleteOrganizationDefinition() async throws {
         let client = try mockClient()
         _ = try await client.orgs.customPropertiesForReposDeleteOrganizationDefinition(
-                    org: "org",
-                    customPropertyName: "Example Name"
-                )
+            org: "org",
+            customPropertyName: "Example Name"
+        )
     }
 
     func testOrgsCustomPropertiesForReposDeleteOrganizationDefinition403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("orgsCustomPropertiesForReposDeleteOrganizationDefinition", "403")
         await example.expectError(403) {
-        try await client.orgs.customPropertiesForReposDeleteOrganizationDefinition(
-                    org: "org",
-                    customPropertyName: "Example Name"
-                )
+            try await client.orgs.customPropertiesForReposDeleteOrganizationDefinition(
+                org: "org",
+                customPropertyName: "Example Name"
+            )
         }
     }
 }

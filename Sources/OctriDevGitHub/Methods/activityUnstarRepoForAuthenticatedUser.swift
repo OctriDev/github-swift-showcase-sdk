@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Unstar a repository that the authenticated user has previously starred.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityUnstarRepoForAuthenticatedUser(
+    static func activityUnstarRepoForAuthenticatedUser(
         config: ClientConfig,
         owner: String,
         repo: String,

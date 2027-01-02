@@ -27,14 +27,14 @@ public struct NullableRepositoryWebhooksPermissions: Codable, Sendable {
     }
 }
 
-extension NullableRepositoryWebhooksPermissions {
-    public init(from decoder: Decoder) throws {
+public extension NullableRepositoryWebhooksPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeRequired(.admin)
-        self.pull = try container.sdkDecodeRequired(.pull)
-        self.push = try container.sdkDecodeRequired(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
+        admin = try container.sdkDecodeRequired(.admin)
+        pull = try container.sdkDecodeRequired(.pull)
+        push = try container.sdkDecodeRequired(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
     }
 }
 
@@ -264,7 +264,7 @@ public struct NullableRepositoryWebhooks: Codable, Sendable {
         license: NullableLicenseSimple?,
         forks: Int,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -338,7 +338,7 @@ public struct NullableRepositoryWebhooks: Codable, Sendable {
         self.license = license
         self.forks = forks
         self.owner = owner
-        self.`private` = `private`
+        self.private = `private`
         self.htmlUrl = htmlUrl
         self.description = description
         self.fork = fork

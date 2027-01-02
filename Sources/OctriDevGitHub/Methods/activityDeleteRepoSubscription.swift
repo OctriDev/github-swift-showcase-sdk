@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// This endpoint should only be used to stop watching a repository. To control whether or not you wish to receive
     /// notifications from a repository, set the repository's subscription manually.
     ///
@@ -16,7 +16,7 @@ extension ActivityMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityDeleteRepoSubscription(
+    static func activityDeleteRepoSubscription(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -29,7 +29,7 @@ extension ActivityMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/subscription"
+                "/subscription",
             ].joined(),
             config: config,
             decoder: .empty,

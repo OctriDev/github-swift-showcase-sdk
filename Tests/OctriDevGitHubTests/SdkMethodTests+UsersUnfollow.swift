@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testUsersUnfollow() async throws {
         let client = try mockClient()
         _ = try await client.users.unfollow(
-                    username: "Example Name"
-                )
+            username: "Example Name"
+        )
     }
 
     func testUsersUnfollow401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersUnfollow", "401")
         await example.expectError(401) {
-        try await client.users.unfollow(
-                    username: "Example Name"
-                )
+            try await client.users.unfollow(
+                username: "Example Name"
+            )
         }
     }
 }

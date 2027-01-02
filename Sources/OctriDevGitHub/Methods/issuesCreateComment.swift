@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Creates a comment on an issue or pull request in a repository. Provide the comment contents in `body`; creating
     /// a comment triggers notifications, and creating content too quickly may result in secondary rate limiting. The
     /// response can include raw Markdown, plain text, or rendered HTML according to the requested media type.
@@ -30,7 +30,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - body: The contents of the comment.
-    public static func issuesCreateComment(
+    static func issuesCreateComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -49,7 +49,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/comments"
+                "/comments",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,7 +60,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -72,6 +72,6 @@ struct IssuesCreateCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
     }
 }

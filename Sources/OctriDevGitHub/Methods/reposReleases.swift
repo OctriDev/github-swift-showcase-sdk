@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// This returns a list of releases, which does not include regular Git tags that have not been associated with a
     /// release. To get a list of Git tags, use the [Repository Tags
     /// API](https://docs.github.com/rest/repos/repos#list-repository-tags). Information about published releases are
@@ -22,7 +22,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListReleases(
+    static func reposListReleases(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListReleases",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -59,7 +60,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListReleasesPaginated(
+    static func reposListReleasesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -79,13 +80,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListReleasesPage: Sendable {
+    struct ReposListReleasesPage: Sendable {
         public let data: [Release]
         public let items: [Release]
         public let hasMore: Bool
     }
 
-    public static func reposListReleasesPages(
+    static func reposListReleasesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -93,7 +94,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListReleasesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListReleases(
@@ -104,7 +105,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListReleasesPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

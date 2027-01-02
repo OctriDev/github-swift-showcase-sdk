@@ -40,14 +40,14 @@ public struct NetworkSettings: Codable, Sendable, SdkResource {
     }
 }
 
-extension NetworkSettings {
-    public init(from decoder: Decoder) throws {
+public extension NetworkSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.subnetId = try container.sdkDecodeRequired(.subnetId)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.networkConfigurationId = try container.sdkDecodeIfPresent(.networkConfigurationId)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        subnetId = try container.sdkDecodeRequired(.subnetId)
+        region = try container.sdkDecodeRequired(.region)
+        networkConfigurationId = try container.sdkDecodeIfPresent(.networkConfigurationId)
     }
 }
 
@@ -107,17 +107,17 @@ public struct NetworkConfiguration: Codable, Sendable, SdkResource {
     }
 }
 
-extension NetworkConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension NetworkConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdOn = try container.sdkDecodeIfPresent(.createdOn)
-        self.computeService = try container.sdkDecodeIfPresent(.computeService)
-        self.networkSettingsIds = try container.sdkDecodeIfPresent(.networkSettingsIds)
-        self.failoverNetworkSettingsIds = try container.sdkDecodeIfPresent(.failoverNetworkSettingsIds)
-        self.failoverNetworkEnabled = try container.sdkDecodeIfPresent(.failoverNetworkEnabled)
-        if let value = self.createdOn {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdOn = try container.sdkDecodeIfPresent(.createdOn)
+        computeService = try container.sdkDecodeIfPresent(.computeService)
+        networkSettingsIds = try container.sdkDecodeIfPresent(.networkSettingsIds)
+        failoverNetworkSettingsIds = try container.sdkDecodeIfPresent(.failoverNetworkSettingsIds)
+        failoverNetworkEnabled = try container.sdkDecodeIfPresent(.failoverNetworkEnabled)
+        if let value = createdOn {
             try sdkValidateDateTime("created_on", sdkWireString(value))
         }
     }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposUpdatePullRequestReviewProtectionOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposUpdatePullRequestReviewProtectionOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var branch: String
@@ -73,7 +73,7 @@ extension ReposMethods {
     ///     someone other than the person who pushed it. Default: `false`
     ///   - bypassPullRequestAllowances: Allow specific users, teams, or apps to
     ///     bypass pull request requirements.
-    public static func reposUpdatePullRequestReviewProtection(
+    static func reposUpdatePullRequestReviewProtection(
         config: ClientConfig,
         options: ReposUpdatePullRequestReviewProtectionOptions,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", options.repo),
                 "/branches/",
                 sdkPathParameter("branch", options.branch),
-                "/protection/required_pull_request_reviews"
+                "/protection/required_pull_request_reviews",
             ].joined(),
             config: config,
             body: requestBody,
@@ -112,32 +112,32 @@ struct ReposUpdatePullRequestReviewProtectionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.dismissalRestrictions, forKey: SdkCodingKey("dismissal_restrictions"))
-        try keyedContainer.encodeIfPresent(self.dismissStaleReviews, forKey: SdkCodingKey("dismiss_stale_reviews"))
+        try keyedContainer.encodeIfPresent(dismissalRestrictions, forKey: SdkCodingKey("dismissal_restrictions"))
+        try keyedContainer.encodeIfPresent(dismissStaleReviews, forKey: SdkCodingKey("dismiss_stale_reviews"))
         try keyedContainer.encodeIfPresent(
-            self.requireCodeOwnerReviews,
+            requireCodeOwnerReviews,
             forKey: SdkCodingKey("require_code_owner_reviews")
         )
         try keyedContainer.encodeIfPresent(
-            self.requiredApprovingReviewCount,
+            requiredApprovingReviewCount,
             forKey: SdkCodingKey("required_approving_review_count")
         )
         try keyedContainer.encodeIfPresent(
-            self.requireLastPushApproval,
+            requireLastPushApproval,
             forKey: SdkCodingKey("require_last_push_approval")
         )
         try keyedContainer.encodeIfPresent(
-            self.bypassPullRequestAllowances,
+            bypassPullRequestAllowances,
             forKey: SdkCodingKey("bypass_pull_request_allowances")
         )
     }
 
     init(options: ReposMethods.ReposUpdatePullRequestReviewProtectionOptions) {
-        self.dismissalRestrictions = options.dismissalRestrictions
-        self.dismissStaleReviews = options.dismissStaleReviews
-        self.requireCodeOwnerReviews = options.requireCodeOwnerReviews
-        self.requiredApprovingReviewCount = options.requiredApprovingReviewCount
-        self.requireLastPushApproval = options.requireLastPushApproval
-        self.bypassPullRequestAllowances = options.bypassPullRequestAllowances
+        dismissalRestrictions = options.dismissalRestrictions
+        dismissStaleReviews = options.dismissStaleReviews
+        requireCodeOwnerReviews = options.requireCodeOwnerReviews
+        requiredApprovingReviewCount = options.requiredApprovingReviewCount
+        requireLastPushApproval = options.requireLastPushApproval
+        bypassPullRequestAllowances = options.bypassPullRequestAllowances
     }
 }

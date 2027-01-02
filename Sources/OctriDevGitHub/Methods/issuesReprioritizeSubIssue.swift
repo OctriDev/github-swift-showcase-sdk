@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// You can use the REST API to reprioritize a sub-issue to a different position in the parent list.
     ///
     /// - Parameters:
@@ -21,7 +21,7 @@ extension IssuesMethods {
     ///     positional argument after OR before should be specified).
     ///   - beforeId: The id of the sub-issue to be prioritized before (either
     ///     positional argument after OR before should be specified).
-    public static func issuesReprioritizeSubIssue(
+    static func issuesReprioritizeSubIssue(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,7 +46,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/sub_issues/priority"
+                "/sub_issues/priority",
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationErrorSimple.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,8 +71,8 @@ struct IssuesReprioritizeSubIssueRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.subIssueId, forKey: SdkCodingKey("sub_issue_id"))
-        try keyedContainer.encodeIfPresent(self.afterId, forKey: SdkCodingKey("after_id"))
-        try keyedContainer.encodeIfPresent(self.beforeId, forKey: SdkCodingKey("before_id"))
+        try keyedContainer.encode(subIssueId, forKey: SdkCodingKey("sub_issue_id"))
+        try keyedContainer.encodeIfPresent(afterId, forKey: SdkCodingKey("after_id"))
+        try keyedContainer.encodeIfPresent(beforeId, forKey: SdkCodingKey("before_id"))
     }
 }

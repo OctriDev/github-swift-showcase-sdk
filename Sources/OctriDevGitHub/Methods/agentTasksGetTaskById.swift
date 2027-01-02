@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentTasksMethods {
+public extension AgentTasksMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a task by ID with its
     /// associated sessions **Fine-grained access tokens for "Get a task by ID"** This endpoint works with the following
     /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
@@ -16,7 +16,7 @@ extension AgentTasksMethods {
     ///
     /// - Parameters:
     ///   - taskId: The unique identifier of the task.
-    public static func agentTasksGetTaskById(
+    static func agentTasksGetTaskById(
         config: ClientConfig,
         taskId: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension AgentTasksMethods {
                 "401": AgentTasksGetTaskByIdUnauthorizedError.self,
                 "403": AgentTasksGetTaskByIdPermissionDeniedError.self,
                 "404": AgentTasksGetTaskByIdNotFoundError.self,
-                "422": AgentTasksGetTaskByIdUnprocessableEntityError.self
+                "422": AgentTasksGetTaskByIdUnprocessableEntityError.self,
             ]
         )
         return responseEnvelope.data

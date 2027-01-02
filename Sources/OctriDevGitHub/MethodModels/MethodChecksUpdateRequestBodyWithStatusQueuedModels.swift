@@ -77,33 +77,33 @@ public struct ChecksUpdateRequestBodyWithStatusQueued: Codable, Sendable {
     }
 }
 
-extension ChecksUpdateRequestBodyWithStatusQueued {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyWithStatusQueued {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.detailsUrl = try container.sdkDecodeIfPresent(.detailsUrl)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
+        name = try container.sdkDecodeIfPresent(.name)
+        detailsUrl = try container.sdkDecodeIfPresent(.detailsUrl)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        output = try container.sdkDecodeIfPresent(.output)
+        actions = try container.sdkDecodeIfPresent(.actions)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.actions {
+        if let value = actions {
             try validateItems("actions", value, min: nil, max: 3)
         }
     }
 }
 
-extension ChecksUpdateRequestBodyWithStatusQueued {
-    public func encode(to encoder: Encoder) throws {
+public extension ChecksUpdateRequestBodyWithStatusQueued {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
@@ -183,7 +183,7 @@ public struct ChecksUpdateRequestBodyWithStatusQueuedOutput: Codable, Sendable {
         self.text = text
         self.annotations = annotations
         self.images = images
-            try validateLength("summary", self.summary, min: nil, max: 65535)
+        try validateLength("summary", self.summary, min: nil, max: 65535)
         if let value = self.text {
             try validateLength("text", value, min: nil, max: 65535)
         }
@@ -193,19 +193,19 @@ public struct ChecksUpdateRequestBodyWithStatusQueuedOutput: Codable, Sendable {
     }
 }
 
-extension ChecksUpdateRequestBodyWithStatusQueuedOutput {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyWithStatusQueuedOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-        self.images = try container.sdkDecodeIfPresent(.images)
-            try validateLength("summary", self.summary, min: nil, max: 65535)
-        if let value = self.text {
+        summary = try container.sdkDecodeRequired(.summary)
+        title = try container.sdkDecodeIfPresent(.title)
+        text = try container.sdkDecodeIfPresent(.text)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        images = try container.sdkDecodeIfPresent(.images)
+        try validateLength("summary", summary, min: nil, max: 65535)
+        if let value = text {
             try validateLength("text", value, min: nil, max: 65535)
         }
-        if let value = self.annotations {
+        if let value = annotations {
             try validateItems("annotations", value, min: nil, max: 50)
         }
     }
@@ -232,12 +232,12 @@ public struct ChecksCreateRequestBodyOutputImagesItem: Codable, Sendable {
     }
 }
 
-extension ChecksCreateRequestBodyOutputImagesItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksCreateRequestBodyOutputImagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alt = try container.sdkDecodeRequired(.alt)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.caption = try container.sdkDecodeIfPresent(.caption)
+        alt = try container.sdkDecodeRequired(.alt)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        caption = try container.sdkDecodeIfPresent(.caption)
     }
 }
 
@@ -256,11 +256,11 @@ public struct ChecksListForRefResponse: Codable, Sendable {
     }
 }
 
-extension ChecksListForRefResponse {
-    public init(from decoder: Decoder) throws {
+public extension ChecksListForRefResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.checkRuns = try container.sdkDecodeRequired(.checkRuns)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        checkRuns = try container.sdkDecodeRequired(.checkRuns)
     }
 }
 
@@ -302,7 +302,7 @@ public struct ChecksCreateRequestBodyOutput: Codable, Sendable {
         self.text = text
         self.annotations = annotations
         self.images = images
-            try validateLength("summary", self.summary, min: nil, max: 65535)
+        try validateLength("summary", self.summary, min: nil, max: 65535)
         if let value = self.text {
             try validateLength("text", value, min: nil, max: 65535)
         }
@@ -312,19 +312,19 @@ public struct ChecksCreateRequestBodyOutput: Codable, Sendable {
     }
 }
 
-extension ChecksCreateRequestBodyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ChecksCreateRequestBodyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-        self.images = try container.sdkDecodeIfPresent(.images)
-            try validateLength("summary", self.summary, min: nil, max: 65535)
-        if let value = self.text {
+        title = try container.sdkDecodeRequired(.title)
+        summary = try container.sdkDecodeRequired(.summary)
+        text = try container.sdkDecodeIfPresent(.text)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        images = try container.sdkDecodeIfPresent(.images)
+        try validateLength("summary", summary, min: nil, max: 65535)
+        if let value = text {
             try validateLength("text", value, min: nil, max: 65535)
         }
-        if let value = self.annotations {
+        if let value = annotations {
             try validateItems("annotations", value, min: nil, max: 50)
         }
     }
@@ -387,18 +387,18 @@ public struct ChecksUpdateRequestBodyCompletedOutputAnnotationsItem: Codable, Se
     }
 }
 
-extension ChecksUpdateRequestBodyCompletedOutputAnnotationsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyCompletedOutputAnnotationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.startLine = try container.sdkDecodeRequired(.startLine)
-        self.endLine = try container.sdkDecodeRequired(.endLine)
-        self.annotationLevel = try container.sdkDecodeRequired(.annotationLevel)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.startColumn = try container.sdkDecodeIfPresent(.startColumn)
-        self.endColumn = try container.sdkDecodeIfPresent(.endColumn)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.rawDetails = try container.sdkDecodeIfPresent(.rawDetails)
+        path = try container.sdkDecodeRequired(.path)
+        startLine = try container.sdkDecodeRequired(.startLine)
+        endLine = try container.sdkDecodeRequired(.endLine)
+        annotationLevel = try container.sdkDecodeRequired(.annotationLevel)
+        message = try container.sdkDecodeRequired(.message)
+        startColumn = try container.sdkDecodeIfPresent(.startColumn)
+        endColumn = try container.sdkDecodeIfPresent(.endColumn)
+        title = try container.sdkDecodeIfPresent(.title)
+        rawDetails = try container.sdkDecodeIfPresent(.rawDetails)
     }
 }
 
@@ -431,11 +431,11 @@ public struct ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem: Codabl
     }
 }
 
-extension ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeRequired(.appId)
-        self.setting = try container.sdkDecodeRequired(.setting)
+        appId = try container.sdkDecodeRequired(.appId)
+        setting = try container.sdkDecodeRequired(.setting)
     }
 }
 
@@ -509,33 +509,33 @@ public struct ChecksUpdateRequestBodyCompleted: Codable, Sendable {
     }
 }
 
-extension ChecksUpdateRequestBodyCompleted {
-    public init(from decoder: Decoder) throws {
+public extension ChecksUpdateRequestBodyCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conclusion = try container.sdkDecodeRequired(.conclusion)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.detailsUrl = try container.sdkDecodeIfPresent(.detailsUrl)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
+        conclusion = try container.sdkDecodeRequired(.conclusion)
+        name = try container.sdkDecodeIfPresent(.name)
+        detailsUrl = try container.sdkDecodeIfPresent(.detailsUrl)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        output = try container.sdkDecodeIfPresent(.output)
+        actions = try container.sdkDecodeIfPresent(.actions)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.actions {
+        if let value = actions {
             try validateItems("actions", value, min: nil, max: 3)
         }
     }
 }
 
-extension ChecksUpdateRequestBodyCompleted {
-    public func encode(to encoder: Encoder) throws {
+public extension ChecksUpdateRequestBodyCompleted {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(conclusion, forKey: .conclusion)
@@ -591,10 +591,10 @@ public struct ChecksListForSuiteResponse: Codable, Sendable {
     }
 }
 
-extension ChecksListForSuiteResponse {
-    public init(from decoder: Decoder) throws {
+public extension ChecksListForSuiteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.checkRuns = try container.sdkDecodeRequired(.checkRuns)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        checkRuns = try container.sdkDecodeRequired(.checkRuns)
     }
 }

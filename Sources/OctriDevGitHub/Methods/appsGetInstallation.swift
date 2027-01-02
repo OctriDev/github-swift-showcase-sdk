@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Enables an authenticated GitHub App to find an installation's information using the installation id. You must
     /// use a JWT to access this endpoint.
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
-    public static func appsGetInstallation(
+    static func appsGetInstallation(
         config: ClientConfig,
         installationId: Int,
         requestOptions: RequestOptions? = nil
@@ -37,7 +37,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - installationId: The unique identifier of the installation.
-    public static func appsDeleteInstallation(
+    static func appsDeleteInstallation(
         config: ClientConfig,
         installationId: Int,
         requestOptions: RequestOptions? = nil

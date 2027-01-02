@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
-    public struct OrgsUpdateOptions: Codable, Sendable {
+public extension OrgsMethods {
+    struct OrgsUpdateOptions: Codable, Sendable {
         public var org: String
         public var billingEmail: String?
         public var company: String?
@@ -246,7 +246,7 @@ extension OrgsMethods {
     ///     will be displayed to contributors who are blocked from pushing a secret.
     ///   - deployKeysEnabledForRepositories: Controls whether or not deploy keys may
     ///     be added and used for repositories in the organization.
-    public static func orgsUpdate(
+    static func orgsUpdate(
         config: ClientConfig,
         options: OrgsUpdateOptions,
         requestOptions: RequestOptions? = nil
@@ -328,130 +328,130 @@ struct OrgsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.billingEmail, forKey: SdkCodingKey("billing_email"))
-        try keyedContainer.encodeIfPresent(self.company, forKey: SdkCodingKey("company"))
-        try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.twitterUsername, forKey: SdkCodingKey("twitter_username"))
-        try keyedContainer.encodeIfPresent(self.location, forKey: SdkCodingKey("location"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(billingEmail, forKey: SdkCodingKey("billing_email"))
+        try keyedContainer.encodeIfPresent(company, forKey: SdkCodingKey("company"))
+        try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(twitterUsername, forKey: SdkCodingKey("twitter_username"))
+        try keyedContainer.encodeIfPresent(location, forKey: SdkCodingKey("location"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
         try keyedContainer.encodeIfPresent(
-            self.hasOrganizationProjects,
+            hasOrganizationProjects,
             forKey: SdkCodingKey("has_organization_projects")
         )
-        try keyedContainer.encodeIfPresent(self.hasRepositoryProjects, forKey: SdkCodingKey("has_repository_projects"))
+        try keyedContainer.encodeIfPresent(hasRepositoryProjects, forKey: SdkCodingKey("has_repository_projects"))
         try keyedContainer.encodeIfPresent(
-            self.defaultRepositoryPermission,
+            defaultRepositoryPermission,
             forKey: SdkCodingKey("default_repository_permission")
         )
         try keyedContainer.encodeIfPresent(
-            self.membersCanCreateRepositories,
+            membersCanCreateRepositories,
             forKey: SdkCodingKey("members_can_create_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.membersCanCreateInternalRepositories,
+            membersCanCreateInternalRepositories,
             forKey: SdkCodingKey("members_can_create_internal_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.membersCanCreatePrivateRepositories,
+            membersCanCreatePrivateRepositories,
             forKey: SdkCodingKey("members_can_create_private_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.membersCanCreatePublicRepositories,
+            membersCanCreatePublicRepositories,
             forKey: SdkCodingKey("members_can_create_public_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.membersAllowedRepositoryCreationType,
+            membersAllowedRepositoryCreationType,
             forKey: SdkCodingKey("members_allowed_repository_creation_type")
         )
-        try keyedContainer.encodeIfPresent(self.membersCanCreatePages, forKey: SdkCodingKey("members_can_create_pages"))
+        try keyedContainer.encodeIfPresent(membersCanCreatePages, forKey: SdkCodingKey("members_can_create_pages"))
         try keyedContainer.encodeIfPresent(
-            self.membersCanCreatePublicPages,
+            membersCanCreatePublicPages,
             forKey: SdkCodingKey("members_can_create_public_pages")
         )
         try keyedContainer.encodeIfPresent(
-            self.membersCanCreatePrivatePages,
+            membersCanCreatePrivatePages,
             forKey: SdkCodingKey("members_can_create_private_pages")
         )
         try keyedContainer.encodeIfPresent(
-            self.membersCanForkPrivateRepositories,
+            membersCanForkPrivateRepositories,
             forKey: SdkCodingKey("members_can_fork_private_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.webCommitSignoffRequired,
+            webCommitSignoffRequired,
             forKey: SdkCodingKey("web_commit_signoff_required")
         )
-        try keyedContainer.encodeIfPresent(self.blog, forKey: SdkCodingKey("blog"))
+        try keyedContainer.encodeIfPresent(blog, forKey: SdkCodingKey("blog"))
         try keyedContainer.encodeIfPresent(
-            self.advancedSecurityEnabledForNewRepositories,
+            advancedSecurityEnabledForNewRepositories,
             forKey: SdkCodingKey("advanced_security_enabled_for_new_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.dependabotAlertsEnabledForNewRepositories,
+            dependabotAlertsEnabledForNewRepositories,
             forKey: SdkCodingKey("dependabot_alerts_enabled_for_new_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.dependabotSecurityUpdatesEnabledForNewRepositories,
+            dependabotSecurityUpdatesEnabledForNewRepositories,
             forKey: SdkCodingKey("dependabot_security_updates_enabled_for_new_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.dependencyGraphEnabledForNewRepositories,
+            dependencyGraphEnabledForNewRepositories,
             forKey: SdkCodingKey("dependency_graph_enabled_for_new_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.secretScanningEnabledForNewRepositories,
+            secretScanningEnabledForNewRepositories,
             forKey: SdkCodingKey("secret_scanning_enabled_for_new_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.secretScanningPushProtectionEnabledForNewRepositories,
+            secretScanningPushProtectionEnabledForNewRepositories,
             forKey: SdkCodingKey("secret_scanning_push_protection_enabled_for_new_repositories")
         )
         try keyedContainer.encodeIfPresent(
-            self.secretScanningPushProtectionCustomLinkEnabled,
+            secretScanningPushProtectionCustomLinkEnabled,
             forKey: SdkCodingKey("secret_scanning_push_protection_custom_link_enabled")
         )
         try keyedContainer.encodeIfPresent(
-            self.secretScanningPushProtectionCustomLink,
+            secretScanningPushProtectionCustomLink,
             forKey: SdkCodingKey("secret_scanning_push_protection_custom_link")
         )
         try keyedContainer.encodeIfPresent(
-            self.deployKeysEnabledForRepositories,
+            deployKeysEnabledForRepositories,
             forKey: SdkCodingKey("deploy_keys_enabled_for_repositories")
         )
     }
 
     init(options: OrgsMethods.OrgsUpdateOptions) {
-        self.billingEmail = options.billingEmail
-        self.company = options.company
-        self.email = options.email
-        self.twitterUsername = options.twitterUsername
-        self.location = options.location
-        self.name = options.name
-        self.description = options.description
-        self.hasOrganizationProjects = options.hasOrganizationProjects
-        self.hasRepositoryProjects = options.hasRepositoryProjects
-        self.defaultRepositoryPermission = options.defaultRepositoryPermission
-        self.membersCanCreateRepositories = options.membersCanCreateRepositories
-        self.membersCanCreateInternalRepositories = options.membersCanCreateInternalRepositories
-        self.membersCanCreatePrivateRepositories = options.membersCanCreatePrivateRepositories
-        self.membersCanCreatePublicRepositories = options.membersCanCreatePublicRepositories
-        self.membersAllowedRepositoryCreationType = options.membersAllowedRepositoryCreationType
-        self.membersCanCreatePages = options.membersCanCreatePages
-        self.membersCanCreatePublicPages = options.membersCanCreatePublicPages
-        self.membersCanCreatePrivatePages = options.membersCanCreatePrivatePages
-        self.membersCanForkPrivateRepositories = options.membersCanForkPrivateRepositories
-        self.webCommitSignoffRequired = options.webCommitSignoffRequired
-        self.blog = options.blog
-        self.advancedSecurityEnabledForNewRepositories = options.advancedSecurityEnabledForNewRepositories
-        self.dependabotAlertsEnabledForNewRepositories = options.dependabotAlertsEnabledForNewRepositories
-        self.dependabotSecurityUpdatesEnabledForNewRepositories =
+        billingEmail = options.billingEmail
+        company = options.company
+        email = options.email
+        twitterUsername = options.twitterUsername
+        location = options.location
+        name = options.name
+        description = options.description
+        hasOrganizationProjects = options.hasOrganizationProjects
+        hasRepositoryProjects = options.hasRepositoryProjects
+        defaultRepositoryPermission = options.defaultRepositoryPermission
+        membersCanCreateRepositories = options.membersCanCreateRepositories
+        membersCanCreateInternalRepositories = options.membersCanCreateInternalRepositories
+        membersCanCreatePrivateRepositories = options.membersCanCreatePrivateRepositories
+        membersCanCreatePublicRepositories = options.membersCanCreatePublicRepositories
+        membersAllowedRepositoryCreationType = options.membersAllowedRepositoryCreationType
+        membersCanCreatePages = options.membersCanCreatePages
+        membersCanCreatePublicPages = options.membersCanCreatePublicPages
+        membersCanCreatePrivatePages = options.membersCanCreatePrivatePages
+        membersCanForkPrivateRepositories = options.membersCanForkPrivateRepositories
+        webCommitSignoffRequired = options.webCommitSignoffRequired
+        blog = options.blog
+        advancedSecurityEnabledForNewRepositories = options.advancedSecurityEnabledForNewRepositories
+        dependabotAlertsEnabledForNewRepositories = options.dependabotAlertsEnabledForNewRepositories
+        dependabotSecurityUpdatesEnabledForNewRepositories =
             options.dependabotSecurityUpdatesEnabledForNewRepositories
-        self.dependencyGraphEnabledForNewRepositories = options.dependencyGraphEnabledForNewRepositories
-        self.secretScanningEnabledForNewRepositories = options.secretScanningEnabledForNewRepositories
-        self.secretScanningPushProtectionEnabledForNewRepositories =
+        dependencyGraphEnabledForNewRepositories = options.dependencyGraphEnabledForNewRepositories
+        secretScanningEnabledForNewRepositories = options.secretScanningEnabledForNewRepositories
+        secretScanningPushProtectionEnabledForNewRepositories =
             options.secretScanningPushProtectionEnabledForNewRepositories
-        self.secretScanningPushProtectionCustomLinkEnabled = options.secretScanningPushProtectionCustomLinkEnabled
-        self.secretScanningPushProtectionCustomLink = options.secretScanningPushProtectionCustomLink
-        self.deployKeysEnabledForRepositories = options.deployKeysEnabledForRepositories
+        secretScanningPushProtectionCustomLinkEnabled = options.secretScanningPushProtectionCustomLinkEnabled
+        secretScanningPushProtectionCustomLink = options.secretScanningPushProtectionCustomLink
+        deployKeysEnabledForRepositories = options.deployKeysEnabledForRepositories
     }
 }

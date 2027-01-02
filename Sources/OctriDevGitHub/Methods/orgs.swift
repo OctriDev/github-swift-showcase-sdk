@@ -9,7 +9,7 @@ import Foundation
 
 public enum OrgsMethods {}
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Gets information about an organization. When the value of `two_factor_requirement_enabled` is `true`, the
     /// organization requires all members, billing managers, outside collaborators, guest collaborators, repository
     /// collaborators, or everyone with access to any repository within the organization to enable two-factor
@@ -20,7 +20,7 @@ extension OrgsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsGet(
+    static func orgsGet(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

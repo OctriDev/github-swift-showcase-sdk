@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Gets the registered GitHub App installations used to read and write external custom properties for an
     /// organization. A GitHub App installation token will only be able to see its own registration info, whereas an
     /// authenticated user will be able to see all registrations for the organization. To use this endpoint, the
@@ -15,7 +15,7 @@ extension OrgsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsExternalPropertiesForReposGetOrganizationAppInstallations(
+    static func orgsExternalPropertiesForReposGetOrganizationAppInstallations(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension OrgsMethods {
     ///     GitHub App installation, this defaults to the authenticated installation and
     ///     can be omitted. It is required for all other callers (users and fine-grained
     ///     personal access tokens).
-    public static func orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
+    static func orgsExternalPropertiesForReposRegisterOrganizationAppInstallation(
         config: ClientConfig,
         org: String,
         displayName: String,
@@ -91,7 +91,7 @@ struct OrgsExternalPropertiesForReposRegisterOrganizationAppInstallationRequestB
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.displayName, forKey: SdkCodingKey("display_name"))
-        try keyedContainer.encodeIfPresent(self.installationId, forKey: SdkCodingKey("installation_id"))
+        try keyedContainer.encode(displayName, forKey: SdkCodingKey("display_name"))
+        try keyedContainer.encodeIfPresent(installationId, forKey: SdkCodingKey("installation_id"))
     }
 }

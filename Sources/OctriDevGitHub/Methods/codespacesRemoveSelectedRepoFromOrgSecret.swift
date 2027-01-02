@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Removes a repository from an organization development environment secret's selected repository access list. Use
     /// this operation only when the secret's `visibility` is set to `selected`; OAuth app tokens and personal access
     /// tokens (classic) require the `admin:org` scope.
@@ -19,7 +19,7 @@ extension CodespacesMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func codespacesRemoveSelectedRepoFromOrgSecret(
+    static func codespacesRemoveSelectedRepoFromOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -34,7 +34,7 @@ extension CodespacesMethods {
                 "/codespaces/secrets/",
                 sdkPathParameter("secret_name", secretName),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,

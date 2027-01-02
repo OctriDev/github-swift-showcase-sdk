@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
     /// `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`)
     /// or is a direct membership (`false`). These fields let you read a member's role and direct/inherited status
@@ -23,7 +23,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListMembersInOrg(
+    static func teamsListMembersInOrg(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -39,14 +39,15 @@ extension TeamsMethods {
                 sdkPathParameter("org", org),
                 "/teams/",
                 sdkPathParameter("team_slug", teamSlug),
-                "/members"
+                "/members",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("role", value: role),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListMembersInOrg", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListMembersInOrg", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -65,7 +66,7 @@ extension TeamsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func teamsListMembersInOrgPaginated(
+    static func teamsListMembersInOrgPaginated(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -87,13 +88,13 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct TeamsListMembersInOrgPage: Sendable {
+    struct TeamsListMembersInOrgPage: Sendable {
         public let data: [TeamMember]
         public let items: [TeamMember]
         public let hasMore: Bool
     }
 
-    public static func teamsListMembersInOrgPages(
+    static func teamsListMembersInOrgPages(
         config: ClientConfig,
         org: String,
         teamSlug: String,
@@ -102,7 +103,7 @@ extension TeamsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamsListMembersInOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await teamsListMembersInOrg(
@@ -114,7 +115,9 @@ extension TeamsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(TeamsListMembersInOrgPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

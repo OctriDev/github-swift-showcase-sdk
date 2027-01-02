@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesNamespace {
+public extension CodespacesNamespace {
     /// Lists all Codespaces development environment secrets available at the organization-level without revealing their
     /// encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
-    public func listOrgSecrets(
+    func listOrgSecrets(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListOrgSecretsResponse {
-        return try await CodespacesMethods.codespacesListOrgSecrets(
+        try await CodespacesMethods.codespacesListOrgSecrets(
             config: config,
             org: org,
             perPage: perPage,
@@ -29,13 +29,13 @@ extension CodespacesNamespace {
     /// Lists all Codespaces development environment secrets available at the organization-level without revealing their
     /// encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
-    public func listOrgSecretsPaginated(
+    func listOrgSecretsPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesOrgSecret, Swift.Error> {
-        return CodespacesMethods.codespacesListOrgSecretsPaginated(
+        CodespacesMethods.codespacesListOrgSecretsPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -47,11 +47,11 @@ extension CodespacesNamespace {
     /// Gets a public key for an organization, which is required in order to encrypt secrets. You need to encrypt the
     /// value of a secret before you can create or update secrets. OAuth app tokens and personal access tokens (classic)
     /// need the `admin:org` scope to use this endpoint.
-    public func getOrgPublicKey(
+    func getOrgPublicKey(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesPublicKey {
-        return try await CodespacesMethods.codespacesGetOrgPublicKey(
+        try await CodespacesMethods.codespacesGetOrgPublicKey(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -60,12 +60,12 @@ extension CodespacesNamespace {
 
     /// Gets an organization development environment secret without revealing its encrypted value. OAuth app tokens and
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func getOrgSecret(
+    func getOrgSecret(
         org: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesOrgSecret {
-        return try await CodespacesMethods.codespacesGetOrgSecret(
+        try await CodespacesMethods.codespacesGetOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -77,7 +77,7 @@ extension CodespacesNamespace {
     /// using [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
     /// "Encrypting secrets for the REST API." OAuth app tokens and personal access tokens (classic) need the
     /// `admin:org` scope to use this endpoint.
-    public func createOrUpdateOrgSecret(
+    func createOrUpdateOrgSecret(
         org: String,
         secretName: String,
         visibility: CodespacesCreateOrUpdateOrgSecretRequestBodyVisibility,
@@ -86,7 +86,7 @@ extension CodespacesNamespace {
         selectedRepositoryIds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await CodespacesMethods.codespacesCreateOrUpdateOrgSecret(
+        try await CodespacesMethods.codespacesCreateOrUpdateOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -101,12 +101,12 @@ extension CodespacesNamespace {
     /// Deletes an organization development environment secret using the secret name. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func deleteOrgSecret(
+    func deleteOrgSecret(
         org: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesDeleteOrgSecret(
+        try await CodespacesMethods.codespacesDeleteOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -117,14 +117,14 @@ extension CodespacesNamespace {
     /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
     /// `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
-    public func listSelectedReposForOrgSecret(
+    func listSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListSelectedReposForOrgSecretResponse {
-        return try await CodespacesMethods.codespacesListSelectedReposForOrgSecret(
+        try await CodespacesMethods.codespacesListSelectedReposForOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -137,14 +137,14 @@ extension CodespacesNamespace {
     /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
     /// `selected`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
-    public func listSelectedReposForOrgSecretPaginated(
+    func listSelectedReposForOrgSecretPaginated(
         org: String,
         secretName: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return CodespacesMethods.codespacesListSelectedReposForOrgSecretPaginated(
+        CodespacesMethods.codespacesListSelectedReposForOrgSecretPaginated(
             config: config,
             org: org,
             secretName: secretName,
@@ -155,18 +155,18 @@ extension CodespacesNamespace {
     }
 }
 
-extension CodespacesNamespace {
+public extension CodespacesNamespace {
     /// Replaces all repositories for an organization development environment secret when the `visibility` for
     /// repository access is set to `selected`. The visibility is set when you Create or update an organization secret.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setSelectedReposForOrgSecret(
+    func setSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesSetSelectedReposForOrgSecret(
+        try await CodespacesMethods.codespacesSetSelectedReposForOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -183,13 +183,13 @@ extension CodespacesNamespace {
     /// is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth app tokens
     /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func addSelectedRepoToOrgSecret(
+    func addSelectedRepoToOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesAddSelectedRepoToOrgSecret(
+        try await CodespacesMethods.codespacesAddSelectedRepoToOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -206,13 +206,13 @@ extension CodespacesNamespace {
     /// access is set to `selected`. The visibility is set when you Create or update an organization secret. OAuth app
     /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func removeSelectedRepoFromOrgSecret(
+    func removeSelectedRepoFromOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesRemoveSelectedRepoFromOrgSecret(
+        try await CodespacesMethods.codespacesRemoveSelectedRepoFromOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -223,14 +223,14 @@ extension CodespacesNamespace {
 
     /// Lists all development environment secrets available in a repository without revealing their encrypted values.
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func listRepoSecrets(
+    func listRepoSecrets(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListRepoSecretsResponse {
-        return try await CodespacesMethods.codespacesListRepoSecrets(
+        try await CodespacesMethods.codespacesListRepoSecrets(
             config: config,
             owner: owner,
             repo: repo,
@@ -242,14 +242,14 @@ extension CodespacesNamespace {
 
     /// Lists all development environment secrets available in a repository without revealing their encrypted values.
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func listRepoSecretsPaginated(
+    func listRepoSecretsPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RepoCodespacesSecret, Swift.Error> {
-        return CodespacesMethods.codespacesListRepoSecretsPaginated(
+        CodespacesMethods.codespacesListRepoSecretsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -262,12 +262,12 @@ extension CodespacesNamespace {
     /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
     /// update secrets. If the repository is private, OAuth app tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint.
-    public func getRepoPublicKey(
+    func getRepoPublicKey(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesPublicKey {
-        return try await CodespacesMethods.codespacesGetRepoPublicKey(
+        try await CodespacesMethods.codespacesGetRepoPublicKey(
             config: config,
             owner: owner,
             repo: repo,
@@ -277,13 +277,13 @@ extension CodespacesNamespace {
 
     /// Gets a single repository development environment secret without revealing its encrypted value. OAuth app tokens
     /// and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getRepoSecret(
+    func getRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepoCodespacesSecret {
-        return try await CodespacesMethods.codespacesGetRepoSecret(
+        try await CodespacesMethods.codespacesGetRepoSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -296,7 +296,7 @@ extension CodespacesNamespace {
     /// using [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
     /// "Encrypting secrets for the REST API." OAuth app tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint. The associated user must be a repository admin.
-    public func createOrUpdateRepoSecret(
+    func createOrUpdateRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
@@ -304,7 +304,7 @@ extension CodespacesNamespace {
         keyId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await CodespacesMethods.codespacesCreateOrUpdateRepoSecret(
+        try await CodespacesMethods.codespacesCreateOrUpdateRepoSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -316,18 +316,18 @@ extension CodespacesNamespace {
     }
 }
 
-extension CodespacesNamespace {
+public extension CodespacesNamespace {
     /// Deletes a development environment secret in a repository using the secret name. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint. The associated user must be a repository
     /// admin.
     @discardableResult
-    public func deleteRepoSecret(
+    func deleteRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesDeleteRepoSecret(
+        try await CodespacesMethods.codespacesDeleteRepoSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -339,12 +339,12 @@ extension CodespacesNamespace {
     /// Lists all development environment secrets available for a user's codespaces without revealing their encrypted
     /// values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-    public func listSecretsForAuthenticatedUser(
+    func listSecretsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListSecretsForAuthenticatedUserResponse {
-        return try await CodespacesMethods.codespacesListSecretsForAuthenticatedUser(
+        try await CodespacesMethods.codespacesListSecretsForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -355,12 +355,12 @@ extension CodespacesNamespace {
     /// Lists all development environment secrets available for a user's codespaces without revealing their encrypted
     /// values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-    public func listSecretsForAuthenticatedUserPaginated(
+    func listSecretsForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesSecret, Swift.Error> {
-        return CodespacesMethods.codespacesListSecretsForAuthenticatedUserPaginated(
+        CodespacesMethods.codespacesListSecretsForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -371,9 +371,9 @@ extension CodespacesNamespace {
     /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
     /// update secrets. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
     /// personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-    public func getPublicKeyForAuthenticatedUser(requestOptions: RequestOptions? = nil) async
+    func getPublicKeyForAuthenticatedUser(requestOptions: RequestOptions? = nil) async
         throws -> CodespacesUserPublicKey {
-        return try await CodespacesMethods.codespacesGetPublicKeyForAuthenticatedUser(
+        try await CodespacesMethods.codespacesGetPublicKeyForAuthenticatedUser(
             config: config,
             requestOptions: requestOptions
         )
@@ -382,11 +382,11 @@ extension CodespacesNamespace {
     /// Gets a development environment secret available to a user's codespaces without revealing its encrypted value.
     /// The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access
     /// tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-    public func getSecretForAuthenticatedUser(
+    func getSecretForAuthenticatedUser(
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesSecret {
-        return try await CodespacesMethods.codespacesGetSecretForAuthenticatedUser(
+        try await CodespacesMethods.codespacesGetSecretForAuthenticatedUser(
             config: config,
             secretName: secretName,
             requestOptions: requestOptions
@@ -398,15 +398,16 @@ extension CodespacesNamespace {
     /// see "Encrypting secrets for the REST API." The authenticated user must have Codespaces access to use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `codespace` or `codespace:secrets`
     /// scope to use this endpoint.
-    public func createOrUpdateSecretForAuthenticatedUser(
+    func createOrUpdateSecretForAuthenticatedUser(
         secretName: String,
         keyId: String,
         encryptedValue: String? = nil,
-        selectedRepositoryIds:
-            [CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem]? = nil,
+        selectedRepositoryIds: [
+            CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem
+        ]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await CodespacesMethods.codespacesCreateOrUpdateSecretForAuthenticatedUser(
+        try await CodespacesMethods.codespacesCreateOrUpdateSecretForAuthenticatedUser(
             config: config,
             secretName: secretName,
             keyId: keyId,
@@ -421,11 +422,11 @@ extension CodespacesNamespace {
     /// Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` or `codespace:secrets` scope to use this endpoint.
     @discardableResult
-    public func deleteSecretForAuthenticatedUser(
+    func deleteSecretForAuthenticatedUser(
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesDeleteSecretForAuthenticatedUser(
+        try await CodespacesMethods.codespacesDeleteSecretForAuthenticatedUser(
             config: config,
             secretName: secretName,
             requestOptions: requestOptions
@@ -435,11 +436,11 @@ extension CodespacesNamespace {
     /// List the repositories that have been granted the ability to use a user's development environment secret. The
     /// authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-    public func listRepositoriesForSecretForAuthenticatedUser(
+    func listRepositoriesForSecretForAuthenticatedUser(
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListRepositoriesForSecretForAuthenticatedUserResponse {
-        return try await CodespacesMethods.codespacesListRepositoriesForSecretForAuthenticatedUser(
+        try await CodespacesMethods.codespacesListRepositoriesForSecretForAuthenticatedUser(
             config: config,
             secretName: secretName,
             requestOptions: requestOptions
@@ -447,17 +448,17 @@ extension CodespacesNamespace {
     }
 }
 
-extension CodespacesNamespace {
+public extension CodespacesNamespace {
     /// Select the repositories that will use a user's development environment secret. The authenticated user must have
     /// Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` or `codespace:secrets` scope to use this endpoint.
     @discardableResult
-    public func setRepositoriesForSecretForAuthenticatedUser(
+    func setRepositoriesForSecretForAuthenticatedUser(
         secretName: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesSetRepositoriesForSecretForAuthenticatedUser(
+        try await CodespacesMethods.codespacesSetRepositoriesForSecretForAuthenticatedUser(
             config: config,
             secretName: secretName,
             selectedRepositoryIds: selectedRepositoryIds,
@@ -473,12 +474,12 @@ extension CodespacesNamespace {
     /// user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens (classic)
     /// need the `codespace` or `codespace:secrets` scope to use this endpoint.
     @discardableResult
-    public func addRepositoryForSecretForAuthenticatedUser(
+    func addRepositoryForSecretForAuthenticatedUser(
         secretName: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesAddRepositoryForSecretForAuthenticatedUser(
+        try await CodespacesMethods.codespacesAddRepositoryForSecretForAuthenticatedUser(
             config: config,
             secretName: secretName,
             repositoryId: repositoryId,
@@ -495,12 +496,12 @@ extension CodespacesNamespace {
     /// authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
     @discardableResult
-    public func removeRepositoryForSecretForAuthenticatedUser(
+    func removeRepositoryForSecretForAuthenticatedUser(
         secretName: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CodespacesMethods.codespacesRemoveRepositoryForSecretForAuthenticatedUser(
+        try await CodespacesMethods.codespacesRemoveRepositoryForSecretForAuthenticatedUser(
             config: config,
             secretName: secretName,
             repositoryId: repositoryId,

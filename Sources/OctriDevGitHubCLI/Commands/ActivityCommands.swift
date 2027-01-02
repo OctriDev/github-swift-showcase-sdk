@@ -53,7 +53,7 @@ enum ActivityCommands: CommandGroup {
         )
     }
 
-    private static func runActivityGetFeeds(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runActivityGetFeeds(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(ActivityMethods.activityGetFeeds(config: config))
     }
 

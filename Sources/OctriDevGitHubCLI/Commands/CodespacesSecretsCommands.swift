@@ -280,7 +280,7 @@ enum CodespacesSecretsCommands: CommandGroup {
     }
 
     private static func runCodespacesGetPublicKeyForAuthenticatedUser(
-        _ arguments: CLIArguments,
+        _: CLIArguments,
         config: ClientConfig
     ) async throws {
         try await printAnswer(CodespacesMethods.codespacesGetPublicKeyForAuthenticatedUser(config: config))

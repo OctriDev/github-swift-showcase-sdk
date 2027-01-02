@@ -34,12 +34,12 @@ public struct AgentAutomationsListAvailableAutomationToolsUnauthorizedError: Cod
     }
 }
 
-extension AgentAutomationsListAvailableAutomationToolsUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAvailableAutomationToolsUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        message = try container.sdkDecodeRequired(.message)
+        documentationUrl = try container.sdkDecodeRequired(.documentationUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }
 
@@ -64,11 +64,11 @@ public struct AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorError
     }
 }
 
-extension AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 

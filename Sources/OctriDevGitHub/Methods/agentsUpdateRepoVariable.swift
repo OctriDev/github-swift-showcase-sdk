@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Updates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
     /// collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint.
@@ -20,7 +20,7 @@ extension AgentsMethods {
     ///   - name: The name of the variable.
     ///   - name2: The name of the variable.
     ///   - value: The value of the variable.
-    public static func agentsUpdateRepoVariable(
+    static func agentsUpdateRepoVariable(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension AgentsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/agents/variables/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,7 +60,7 @@ extension AgentsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - name: The name of the variable.
-    public static func agentsDeleteRepoVariable(
+    static func agentsDeleteRepoVariable(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -75,7 +75,7 @@ extension AgentsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/agents/variables/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -92,7 +92,7 @@ struct AgentsUpdateRepoVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name2, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.value, forKey: SdkCodingKey("value"))
+        try keyedContainer.encodeIfPresent(name2, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(value, forKey: SdkCodingKey("value"))
     }
 }

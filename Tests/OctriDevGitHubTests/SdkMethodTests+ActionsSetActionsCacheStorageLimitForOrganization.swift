@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testActionsSetActionsCacheStorageLimitForOrganization() async throws {
         let client = try mockClient()
         _ = try await client.actions.setActionsCacheStorageLimitForOrganization(
-                    org: "org",
-                    maxCacheSizeGb: 150
-                )
+            org: "org",
+            maxCacheSizeGb: 150
+        )
     }
 
     func testActionsSetActionsCacheStorageLimitForOrganization400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("actionsSetActionsCacheStorageLimitForOrganization", "400")
         await example.expectError(400) {
-        try await client.actions.setActionsCacheStorageLimitForOrganization(
-                    org: "org",
-                    maxCacheSizeGb: 150
-                )
+            try await client.actions.setActionsCacheStorageLimitForOrganization(
+                org: "org",
+                maxCacheSizeGb: 150
+            )
         }
     }
 }

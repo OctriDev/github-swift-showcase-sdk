@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic)
     /// need the `admin:org` scope to use this endpoint.
     ///
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListGithubHostedRunnersInGroupForOrg(
+    static func actionsListGithubHostedRunnersInGroupForOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -33,13 +33,14 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
-                "/hosted-runners"
+                "/hosted-runners",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListGithubHostedRunnersInGroupForOrg", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListGithubHostedRunnersInGroupForOrg", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -53,7 +54,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListGithubHostedRunnersInGroupForOrgPaginated(
+    static func actionsListGithubHostedRunnersInGroupForOrgPaginated(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -73,13 +74,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListGithubHostedRunnersInGroupForOrgPage: Sendable {
+    struct ActionsListGithubHostedRunnersInGroupForOrgPage: Sendable {
         public let data: ActionsListGithubHostedRunnersInGroupForOrgResponse
         public let items: [ActionsHostedRunner]
         public let hasMore: Bool
     }
 
-    public static func actionsListGithubHostedRunnersInGroupForOrgPages(
+    static func actionsListGithubHostedRunnersInGroupForOrgPages(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -87,7 +88,7 @@ extension ActionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListGithubHostedRunnersInGroupForOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListGithubHostedRunnersInGroupForOrg(
@@ -99,7 +100,9 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.runners
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListGithubHostedRunnersInGroupForOrgPage(
@@ -108,7 +111,9 @@ extension ActionsMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

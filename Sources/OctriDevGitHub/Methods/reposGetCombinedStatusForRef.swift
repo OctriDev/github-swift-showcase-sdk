@@ -7,9 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref
-    /// can be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
+    /// can be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of:
+    /// *
     /// **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
     /// context is `pending` * **success** if the latest status for all contexts is `success`
     ///
@@ -27,7 +28,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetCombinedStatusForRef(
+    static func reposGetCombinedStatusForRef(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +46,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/commits/",
                 sdkPathParameter("ref", ref),
-                "/status"
+                "/status",
             ].joined(),
             config: config,
             query: [
@@ -55,12 +56,14 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetCombinedStatusForRef",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
     /// Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref
-    /// can be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
+    /// can be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of:
+    /// *
     /// **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
     /// context is `pending` * **success** if the latest status for all contexts is `success`
     ///
@@ -78,7 +81,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetCombinedStatusForRefPaginated(
+    static func reposGetCombinedStatusForRefPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -100,13 +103,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposGetCombinedStatusForRefPage: Sendable {
+    struct ReposGetCombinedStatusForRefPage: Sendable {
         public let data: CombinedCommitStatus
         public let items: [SimpleCommitStatus]
         public let hasMore: Bool
     }
 
-    public static func reposGetCombinedStatusForRefPages(
+    static func reposGetCombinedStatusForRefPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -115,7 +118,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposGetCombinedStatusForRefPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await reposGetCombinedStatusForRef(
@@ -128,12 +131,16 @@ extension ReposMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.statuses
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ReposGetCombinedStatusForRefPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

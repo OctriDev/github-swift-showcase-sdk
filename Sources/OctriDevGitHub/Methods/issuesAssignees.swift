@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension IssuesMethods {
     ///   - assignees: Usernames of people to assign this issue to. _NOTE: Only users
     ///     with push access can add assignees to an issue. Assignees are silently
     ///     ignored otherwise._
-    public static func issuesAddAssignees(
+    static func issuesAddAssignees(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/assignees"
+                "/assignees",
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,6 +55,6 @@ struct IssuesAddAssigneesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.assignees, forKey: SdkCodingKey("assignees"))
+        try keyedContainer.encodeIfPresent(assignees, forKey: SdkCodingKey("assignees"))
     }
 }

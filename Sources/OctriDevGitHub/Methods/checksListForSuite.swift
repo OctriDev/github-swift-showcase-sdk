@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
-    public struct ChecksListForSuiteOptions: Codable, Sendable {
+public extension ChecksMethods {
+    struct ChecksListForSuiteOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var checkSuiteId: Int
@@ -58,7 +58,7 @@ extension ChecksMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func checksListForSuite(
+    static func checksListForSuite(
         config: ClientConfig,
         options: ChecksListForSuiteOptions,
         requestOptions: RequestOptions? = nil
@@ -72,7 +72,7 @@ extension ChecksMethods {
                 sdkPathParameter("repo", options.repo),
                 "/check-suites/",
                 sdkPathParameter("check_suite_id", options.checkSuiteId),
-                "/check-runs"
+                "/check-runs",
             ].joined(),
             config: config,
             query: [
@@ -81,7 +81,8 @@ extension ChecksMethods {
                 SdkQueryParameter("filter", value: options.filter),
                 SdkQueryParameter("per_page", value: options.perPage),
                 SdkQueryParameter("page", value: options.page),
-            ], decoder: .json, operationId: "checksListForSuite", options: requestOptions)
+            ], decoder: .json, operationId: "checksListForSuite", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -104,7 +105,7 @@ extension ChecksMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func checksListForSuitePaginated(
+    static func checksListForSuitePaginated(
         config: ClientConfig,
         options: ChecksListForSuiteOptions,
         requestOptions: RequestOptions? = nil
@@ -112,13 +113,13 @@ extension ChecksMethods {
         sdkItems(checksListForSuitePages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ChecksListForSuitePage: Sendable {
+    struct ChecksListForSuitePage: Sendable {
         public let data: ChecksListForSuiteResponse
         public let items: [CheckRun]
         public let hasMore: Bool
     }
 
-    public static func checksListForSuitePages(
+    static func checksListForSuitePages(
         config: ClientConfig,
         options: ChecksListForSuiteOptions,
         requestOptions: RequestOptions? = nil
@@ -135,10 +136,14 @@ extension ChecksMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.checkRuns
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(ChecksListForSuitePage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

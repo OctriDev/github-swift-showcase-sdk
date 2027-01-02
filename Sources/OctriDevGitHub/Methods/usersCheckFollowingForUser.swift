@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Checks whether one GitHub user follows another user. Use `username` and `target_user` to identify the follower
     /// and the account being checked.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    public static func usersCheckFollowingForUser(
+    static func usersCheckFollowingForUser(
         config: ClientConfig,
         username: String,
         targetUser: String,
@@ -25,7 +25,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("username", username),
                 "/following/",
-                sdkPathParameter("target_user", targetUser)
+                sdkPathParameter("target_user", targetUser),
             ].joined(),
             config: config,
             decoder: .empty,

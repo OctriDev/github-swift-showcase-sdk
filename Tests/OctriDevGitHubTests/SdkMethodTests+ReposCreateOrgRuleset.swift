@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateOrgRuleset")
         let actual = try await client.repos.createOrgRuleset(
-                    org: "org",
-                    name: "super cool ruleset",
-                    enforcement: example.argument("enforcement"),
-                    target: example.argument("target"),
-                    bypassActors: example.argument("bypassActors"),
-                    conditions: example.argument("conditions"),
-                    rules: example.argument("rules")
-                )
+            org: "org",
+            name: "super cool ruleset",
+            enforcement: example.argument("enforcement"),
+            target: example.argument("target"),
+            bypassActors: example.argument("bypassActors"),
+            conditions: example.argument("conditions"),
+            rules: example.argument("rules")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposCreateOrgRuleset", "404")
         await example.expectError(404) {
-        try await client.repos.createOrgRuleset(
-                    org: "org",
-                    name: "super cool ruleset",
-                    enforcement: example.argument("enforcement"),
-                    target: example.argument("target"),
-                    bypassActors: example.argument("bypassActors"),
-                    conditions: example.argument("conditions"),
-                    rules: example.argument("rules")
-                )
+            try await client.repos.createOrgRuleset(
+                org: "org",
+                name: "super cool ruleset",
+                enforcement: example.argument("enforcement"),
+                target: example.argument("target"),
+                bypassActors: example.argument("bypassActors"),
+                conditions: example.argument("conditions"),
+                rules: example.argument("rules")
+            )
         }
     }
 }

@@ -9,7 +9,6 @@ public indirect enum IssuesCreateRequestLabelsItem: Sendable {
 }
 
 extension IssuesCreateRequestLabelsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -72,18 +71,18 @@ public struct IssuesCreateRequestLabelsItemObject: Codable, Sendable {
     }
 }
 
-extension IssuesCreateRequestLabelsItemObject {
-    public init(from decoder: Decoder) throws {
+public extension IssuesCreateRequestLabelsItemObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.color = try container.sdkDecodeIfPresent(.color)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        color = try container.sdkDecodeIfPresent(.color)
     }
 }
 
-extension IssuesCreateRequestLabelsItemObject {
-    public func encode(to encoder: Encoder) throws {
+public extension IssuesCreateRequestLabelsItemObject {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(name, forKey: .name)

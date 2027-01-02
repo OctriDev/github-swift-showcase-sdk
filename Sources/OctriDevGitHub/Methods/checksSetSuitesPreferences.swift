@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
+public extension ChecksMethods {
     /// Changes the default automatic flow when creating check suites. By default, a check suite is automatically
     /// created each time code is pushed to a repository. When you disable the automatic creation of check suites, you
     /// can manually [Create a check suite](https://docs.github.com/rest/checks/suites#create-a-check-suite). You must
@@ -20,7 +20,7 @@ extension ChecksMethods {
     ///     not case sensitive.
     ///   - autoTriggerChecks: Enables or disables automatic creation of CheckSuite
     ///     events upon pushes to the repository. Enabled by default.
-    public static func checksSetSuitesPreferences(
+    static func checksSetSuitesPreferences(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension ChecksMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/check-suites/preferences"
+                "/check-suites/preferences",
             ].joined(),
             config: config,
             body: requestBody,
@@ -58,7 +58,7 @@ extension ChecksMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - checkSuiteId: The unique identifier of the check suite.
-    public static func checksGetSuite(
+    static func checksGetSuite(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -73,7 +73,7 @@ extension ChecksMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/check-suites/",
-                sdkPathParameter("check_suite_id", checkSuiteId)
+                sdkPathParameter("check_suite_id", checkSuiteId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -89,6 +89,6 @@ struct ChecksSetSuitesPreferencesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.autoTriggerChecks, forKey: SdkCodingKey("auto_trigger_checks"))
+        try keyedContainer.encodeIfPresent(autoTriggerChecks, forKey: SdkCodingKey("auto_trigger_checks"))
     }
 }

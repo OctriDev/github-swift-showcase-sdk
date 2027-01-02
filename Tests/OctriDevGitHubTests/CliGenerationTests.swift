@@ -6,85 +6,85 @@ import Foundation
 import XCTest
 
 #if os(macOS) || os(Linux)
-final class CliGenerationTests: XCTestCase {
-    private struct Result {
-        let status: Int32
-        let output: Data
-        let error: String
+    final class CliGenerationTests: XCTestCase {
+        private struct Result {
+            let status: Int32
+            let output: Data
+            let error: String
 
-        var text: String { String(bytes: output, encoding: .utf8) ?? "" }
-    }
-
-    /// Runs the tool, which is built beside these tests.
-    private func run(_ arguments: [String], at address: String? = nil) throws -> Result {
-        let process = Process()
-        let output = Pipe()
-        let error = Pipe()
-        let products = Bundle(for: Self.self).bundleURL.deletingLastPathComponent()
-        process.executableURL = products.appendingPathComponent("octri-dev-git-hub-cli")
-        process.arguments = arguments
-        // The credentials of whoever runs the tests are no part of them.
-        process.environment = Foundation.ProcessInfo.processInfo.environment.merging([
-            "OCTRI_DEV_GIT_HUB_BASE_URL": address ?? "",
-            "OCTRI_DEV_GIT_HUB_AUTH": "",
-        ]) { $1 }
-        process.standardOutput = output
-        process.standardError = error
-        try process.run()
-        let printed = output.fileHandleForReading.readDataToEndOfFile()
-        let reported = error.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        return Result(
-            status: process.terminationStatus,
-            output: printed,
-            error: String(bytes: reported, encoding: .utf8) ?? ""
-        )
-    }
-
-    private func mockServer() throws -> String {
-        guard let address = Foundation.ProcessInfo.processInfo.environment["SDK_METHOD_TEST_BASE_URL"] else {
-            throw XCTSkip("./scripts/test starts the mock server these tests call")
+            var text: String { String(bytes: output, encoding: .utf8) ?? "" }
         }
-        return address
-    }
 
-    func testHelpListsEachCommandOnce() throws {
-        let names = OctriDevGitHubCLI.commands.map(\.name)
-        let help = try run(["--help"])
+        /// Runs the tool, which is built beside these tests.
+        private func run(_ arguments: [String], at address: String? = nil) throws -> Result {
+            let process = Process()
+            let output = Pipe()
+            let error = Pipe()
+            let products = Bundle(for: Self.self).bundleURL.deletingLastPathComponent()
+            process.executableURL = products.appendingPathComponent("octri-dev-git-hub-cli")
+            process.arguments = arguments
+            // The credentials of whoever runs the tests are no part of them.
+            process.environment = Foundation.ProcessInfo.processInfo.environment.merging([
+                "OCTRI_DEV_GIT_HUB_BASE_URL": address ?? "",
+                "OCTRI_DEV_GIT_HUB_AUTH": "",
+            ]) { $1 }
+            process.standardOutput = output
+            process.standardError = error
+            try process.run()
+            let printed = output.fileHandleForReading.readDataToEndOfFile()
+            let reported = error.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
+            return Result(
+                status: process.terminationStatus,
+                output: printed,
+                error: String(bytes: reported, encoding: .utf8) ?? ""
+            )
+        }
 
-        XCTAssertEqual(Set(names).count, 1242)
-        XCTAssertEqual(help.status, 0, help.error)
-        for name in names {
-            XCTAssertTrue(help.text.contains("  \(name) "), name)
+        private func mockServer() throws -> String {
+            guard let address = Foundation.ProcessInfo.processInfo.environment["SDK_METHOD_TEST_BASE_URL"] else {
+                throw XCTSkip("./scripts/test starts the mock server these tests call")
+            }
+            return address
+        }
+
+        func testHelpListsEachCommandOnce() throws {
+            let names = OctriDevGitHubCLI.commands.map(\.name)
+            let help = try run(["--help"])
+
+            XCTAssertEqual(Set(names).count, 1242)
+            XCTAssertEqual(help.status, 0, help.error)
+            for name in names {
+                XCTAssertTrue(help.text.contains("  \(name) "), name)
+            }
+        }
+
+        func testAnUnknownCommandIsWrongUsage() throws {
+            let result = try run(["no-such-command"])
+
+            XCTAssertEqual(result.status, 2)
+            XCTAssertTrue(result.error.contains("no-such-command"), result.error)
+        }
+
+        func testAMissingFlagIsWrongUsage() throws {
+            let result = try run(["security-advisories-get-global-advisory"])
+
+            XCTAssertEqual(result.status, 2)
+            XCTAssertTrue(result.error.contains("--ghsa-id"), result.error)
+        }
+
+        func testAPageOfAListIsPrinted() throws {
+            let result = try run(["list-templates"], at: mockServer())
+
+            XCTAssertEqual(result.status, 0, result.error)
+            XCTAssertNoThrow(try JSONSerialization.jsonObject(with: result.output), result.text)
+        }
+
+        func testAnEmptyAnswerPrintsNothing() throws {
+            let result = try run(["gists-star", "--gist-id", "gist-1"], at: mockServer())
+
+            XCTAssertEqual(result.status, 0, result.error)
+            XCTAssertEqual(result.text, "")
         }
     }
-
-    func testAnUnknownCommandIsWrongUsage() throws {
-        let result = try run(["no-such-command"])
-
-        XCTAssertEqual(result.status, 2)
-        XCTAssertTrue(result.error.contains("no-such-command"), result.error)
-    }
-
-    func testAMissingFlagIsWrongUsage() throws {
-        let result = try run(["security-advisories-get-global-advisory"])
-
-        XCTAssertEqual(result.status, 2)
-        XCTAssertTrue(result.error.contains("--ghsa-id"), result.error)
-    }
-
-    func testAPageOfAListIsPrinted() throws {
-        let result = try run(["list-templates"], at: mockServer())
-
-        XCTAssertEqual(result.status, 0, result.error)
-        XCTAssertNoThrow(try JSONSerialization.jsonObject(with: result.output), result.text)
-    }
-
-    func testAnEmptyAnswerPrintsNothing() throws {
-        let result = try run(["gists-star", "--gist-id", "gist-1"], at: mockServer())
-
-        XCTAssertEqual(result.status, 0, result.error)
-        XCTAssertEqual(result.text, "")
-    }
-}
 #endif

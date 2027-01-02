@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
-    public struct SecretScanningListRepoCustomPatternsOptions: Codable, Sendable {
+public extension SecretScanningMethods {
+    struct SecretScanningListRepoCustomPatternsOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var state: SecretScanningListOrgCustomPatternsState?
@@ -61,7 +61,7 @@ extension SecretScanningMethods {
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor. For more information, see "Using
     ///     pagination in the REST API."
-    public static func secretScanningListRepoCustomPatterns(
+    static func secretScanningListRepoCustomPatterns(
         config: ClientConfig,
         options: SecretScanningListRepoCustomPatternsOptions,
         requestOptions: RequestOptions? = nil
@@ -73,7 +73,7 @@ extension SecretScanningMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/secret-scanning/custom-patterns"
+                "/secret-scanning/custom-patterns",
             ].joined(),
             config: config,
             query: [
@@ -87,7 +87,8 @@ extension SecretScanningMethods {
             decoder: .json,
             operationId: "secretScanningListRepoCustomPatterns",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

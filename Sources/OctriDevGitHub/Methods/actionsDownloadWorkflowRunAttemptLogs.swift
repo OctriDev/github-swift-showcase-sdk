@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets a redirect URL to download an archive of log files for a specific workflow run attempt. This link expires
     /// after 1 minute. Look for `Location:` in the response header to find the URL for the download. Anyone with read
     /// access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access
@@ -20,7 +20,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
     ///   - attemptNumber: The attempt number of the workflow run.
-    public static func actionsDownloadWorkflowRunAttemptLogs(
+    static func actionsDownloadWorkflowRunAttemptLogs(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,7 +39,7 @@ extension ActionsMethods {
                 sdkPathParameter("run_id", runId),
                 "/attempts/",
                 sdkPathParameter("attempt_number", attemptNumber),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -58,7 +58,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - runId: The unique identifier of the workflow run.
-    public static func actionsCancelWorkflowRun(
+    static func actionsCancelWorkflowRun(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -74,7 +74,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             decoder: .json,

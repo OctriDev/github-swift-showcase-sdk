@@ -5,28 +5,27 @@ import Foundation
 @testable import OctriDevGitHub
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testCodespacesSetCodespacesAccess() async throws {
         let client = try mockClient()
         let example = try MethodExample("codespacesSetCodespacesAccess")
         _ = try await client.codespaces.setCodespacesAccess(
-                    org: "org",
-                    visibility: example.argument("visibility"),
-                    selectedUsernames: ["johnDoe", "atomIO"]
-                )
+            org: "org",
+            visibility: example.argument("visibility"),
+            selectedUsernames: ["johnDoe", "atomIO"]
+        )
     }
 
-    @available(*, deprecated)
     func testCodespacesSetCodespacesAccess404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codespacesSetCodespacesAccess", "404")
         await example.expectError(404) {
-        try await client.codespaces.setCodespacesAccess(
-                    org: "org",
-                    visibility: example.argument("visibility"),
-                    selectedUsernames: ["johnDoe", "atomIO"]
-                )
+            try await client.codespaces.setCodespacesAccess(
+                org: "org",
+                visibility: example.argument("visibility"),
+                selectedUsernames: ["johnDoe", "atomIO"]
+            )
         }
     }
 }

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
-    public func listInvitationsForAuthenticatedUser(
+    func listInvitationsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RepositoryInvitation] {
-        return try await ReposMethods.reposListInvitationsForAuthenticatedUser(
+        try await ReposMethods.reposListInvitationsForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -23,12 +23,12 @@ extension ReposNamespace {
     }
 
     /// When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
-    public func listInvitationsForAuthenticatedUserPaginated(
+    func listInvitationsForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RepositoryInvitation, Swift.Error> {
-        return ReposMethods.reposListInvitationsForAuthenticatedUserPaginated(
+        ReposMethods.reposListInvitationsForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -39,11 +39,11 @@ extension ReposNamespace {
     /// Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
     /// accept. A 204 response confirms acceptance without returning a response body.
     @discardableResult
-    public func acceptInvitationForAuthenticatedUser(
+    func acceptInvitationForAuthenticatedUser(
         invitationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposAcceptInvitationForAuthenticatedUser(
+        try await ReposMethods.reposAcceptInvitationForAuthenticatedUser(
             config: config,
             invitationId: invitationId,
             requestOptions: requestOptions
@@ -53,11 +53,11 @@ extension ReposNamespace {
     /// Declines a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
     /// decline. A 204 response confirms the invitation was declined without returning a response body.
     @discardableResult
-    public func declineInvitationForAuthenticatedUser(
+    func declineInvitationForAuthenticatedUser(
         invitationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeclineInvitationForAuthenticatedUser(
+        try await ReposMethods.reposDeclineInvitationForAuthenticatedUser(
             config: config,
             invitationId: invitationId,
             requestOptions: requestOptions

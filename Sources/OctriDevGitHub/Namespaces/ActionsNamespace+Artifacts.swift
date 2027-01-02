@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func listArtifactsForRepo(
+    func listArtifactsForRepo(
         owner: String,
         repo: String,
         perPage: Int? = nil,
@@ -19,7 +19,7 @@ extension ActionsNamespace {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListArtifactsForRepoResponse {
-        return try await ActionsMethods.actionsListArtifactsForRepo(
+        try await ActionsMethods.actionsListArtifactsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -33,7 +33,7 @@ extension ActionsNamespace {
     /// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func listArtifactsForRepoPaginated(
+    func listArtifactsForRepoPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
@@ -41,7 +41,7 @@ extension ActionsNamespace {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Artifact, Swift.Error> {
-        return ActionsMethods.actionsListArtifactsForRepoPaginated(
+        ActionsMethods.actionsListArtifactsForRepoPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -55,13 +55,13 @@ extension ActionsNamespace {
     /// Gets a specific artifact for a workflow run. Anyone with read access to the repository can use this endpoint. If
     /// the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
-    public func getArtifact(
+    func getArtifact(
         owner: String,
         repo: String,
         artifactId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Artifact {
-        return try await ActionsMethods.actionsGetArtifact(
+        try await ActionsMethods.actionsGetArtifact(
             config: config,
             owner: owner,
             repo: repo,
@@ -73,13 +73,13 @@ extension ActionsNamespace {
     /// Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope
     /// to use this endpoint.
     @discardableResult
-    public func deleteArtifact(
+    func deleteArtifact(
         owner: String,
         repo: String,
         artifactId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteArtifact(
+        try await ActionsMethods.actionsDeleteArtifact(
             config: config,
             owner: owner,
             repo: repo,
@@ -96,14 +96,14 @@ extension ActionsNamespace {
     /// `Location:` in the response header to find the URL for the download. The `:archive_format` must be `zip`. OAuth
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func downloadArtifact(
+    func downloadArtifact(
         owner: String,
         repo: String,
         artifactId: Int,
         archiveFormat: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDownloadArtifact(
+        try await ActionsMethods.actionsDownloadArtifact(
             config: config,
             owner: owner,
             repo: repo,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
     /// App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
     /// also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - accountId: account_id parameter
-    public static func appsGetSubscriptionPlanForAccountStubbed(
+    static func appsGetSubscriptionPlanForAccountStubbed(
         config: ClientConfig,
         accountId: Int,
         requestOptions: RequestOptions? = nil

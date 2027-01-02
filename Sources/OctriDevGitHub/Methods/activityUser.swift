@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types.
     /// For more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when
     /// the star was created.
@@ -21,7 +21,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReposStarredByAuthenticatedUser(
+    static func activityListReposStarredByAuthenticatedUser(
         config: ClientConfig,
         sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
@@ -42,7 +42,8 @@ extension ActivityMethods {
             decoder: .json,
             operationId: "activityListReposStarredByAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -59,7 +60,7 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReposStarredByAuthenticatedUserPaginated(
+    static func activityListReposStarredByAuthenticatedUserPaginated(
         config: ClientConfig,
         sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
@@ -79,13 +80,13 @@ extension ActivityMethods {
         ) { $0.items }
     }
 
-    public struct ActivityListReposStarredByAuthenticatedUserPage: Sendable {
+    struct ActivityListReposStarredByAuthenticatedUserPage: Sendable {
         public let data: [Repository]
         public let items: [Repository]
         public let hasMore: Bool
     }
 
-    public static func activityListReposStarredByAuthenticatedUserPages(
+    static func activityListReposStarredByAuthenticatedUserPages(
         config: ClientConfig,
         sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
@@ -93,7 +94,7 @@ extension ActivityMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActivityListReposStarredByAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await activityListReposStarredByAuthenticatedUser(
@@ -104,7 +105,9 @@ extension ActivityMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ActivityListReposStarredByAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

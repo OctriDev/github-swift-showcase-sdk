@@ -9,7 +9,6 @@ public indirect enum CopilotSeatDetailsAssigningTeam: Sendable {
 }
 
 extension CopilotSeatDetailsAssigningTeam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,15 +36,19 @@ extension CopilotSeatDetailsAssigningTeam: Codable {
 
 extension CopilotSeatDetailsAssigningTeam {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(Team.self, as: Self.team)
-        closest.offer(EnterpriseTeam.self, as: Self.enterpriseTeam)
+        closest.offer(Team.self, as: team)
+        closest.offer(EnterpriseTeam.self, as: enterpriseTeam)
     }
 }
 
 extension CopilotSeatDetailsAssigningTeam {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(Team.self) { return .team(value) }
-        if let value = try? container.decode(EnterpriseTeam.self) { return .enterpriseTeam(value) }
+        if let value = try? container.decode(Team.self) {
+            return .team(value)
+        }
+        if let value = try? container.decode(EnterpriseTeam.self) {
+            return .enterpriseTeam(value)
+        }
         return nil
     }
 }
@@ -70,19 +73,19 @@ public struct CopilotUsageMetrics28DayReport: Codable, Sendable, SdkResource {
         self.downloadLinks = downloadLinks
         self.reportStartDay = reportStartDay
         self.reportEndDay = reportEndDay
-            try sdkValidateDate("report_start_day", self.reportStartDay)
-            try sdkValidateDate("report_end_day", self.reportEndDay)
+        try sdkValidateDate("report_start_day", self.reportStartDay)
+        try sdkValidateDate("report_end_day", self.reportEndDay)
     }
 }
 
-extension CopilotUsageMetrics28DayReport {
-    public init(from decoder: Decoder) throws {
+public extension CopilotUsageMetrics28DayReport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.downloadLinks = try container.sdkDecodeRequired(.downloadLinks)
-        self.reportStartDay = try container.sdkDecodeRequired(.reportStartDay)
-        self.reportEndDay = try container.sdkDecodeRequired(.reportEndDay)
-            try sdkValidateDate("report_start_day", self.reportStartDay)
-            try sdkValidateDate("report_end_day", self.reportEndDay)
+        downloadLinks = try container.sdkDecodeRequired(.downloadLinks)
+        reportStartDay = try container.sdkDecodeRequired(.reportStartDay)
+        reportEndDay = try container.sdkDecodeRequired(.reportEndDay)
+        try sdkValidateDate("report_start_day", reportStartDay)
+        try sdkValidateDate("report_end_day", reportEndDay)
     }
 }
 
@@ -159,34 +162,34 @@ public struct EnterpriseTeam: Codable, Sendable {
         self.organizationSelectionType = organizationSelectionType
         self.groupName = groupName
         self.notificationSetting = notificationSetting
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension EnterpriseTeam {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.groupId = try container.sdkDecodeIfPresent(.groupId)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.membersUrl = try container.sdkDecodeRequired(.membersUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.syncToOrganizations = try container.sdkDecodeIfPresent(.syncToOrganizations)
-        self.organizationSelectionType = try container.sdkDecodeIfPresent(.organizationSelectionType)
-        self.groupName = try container.sdkDecodeIfPresent(.groupName)
-        self.notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        url = try container.sdkDecodeRequired(.url)
+        groupId = try container.sdkDecodeIfPresent(.groupId)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        membersUrl = try container.sdkDecodeRequired(.membersUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        syncToOrganizations = try container.sdkDecodeIfPresent(.syncToOrganizations)
+        organizationSelectionType = try container.sdkDecodeIfPresent(.organizationSelectionType)
+        groupName = try container.sdkDecodeIfPresent(.groupName)
+        notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -206,16 +209,16 @@ public struct CopilotUsageMetrics1DayReport: Codable, Sendable, SdkResource {
     public init(downloadLinks: [String], reportDay: String) throws {
         self.downloadLinks = downloadLinks
         self.reportDay = reportDay
-            try sdkValidateDate("report_day", self.reportDay)
+        try sdkValidateDate("report_day", self.reportDay)
     }
 }
 
-extension CopilotUsageMetrics1DayReport {
-    public init(from decoder: Decoder) throws {
+public extension CopilotUsageMetrics1DayReport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.downloadLinks = try container.sdkDecodeRequired(.downloadLinks)
-        self.reportDay = try container.sdkDecodeRequired(.reportDay)
-            try sdkValidateDate("report_day", self.reportDay)
+        downloadLinks = try container.sdkDecodeRequired(.downloadLinks)
+        reportDay = try container.sdkDecodeRequired(.reportDay)
+        try sdkValidateDate("report_day", reportDay)
     }
 }
 
@@ -287,30 +290,30 @@ public struct NullableOrganizationSimple: Codable, Sendable {
         self.publicMembersUrl = publicMembersUrl
         self.avatarUrl = avatarUrl
         self.description = description
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repos_url", self.reposUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("repos_url", self.reposUrl)
+        try sdkValidateUri("events_url", self.eventsUrl)
     }
 }
 
-extension NullableOrganizationSimple {
-    public init(from decoder: Decoder) throws {
+public extension NullableOrganizationSimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.reposUrl = try container.sdkDecodeRequired(.reposUrl)
-        self.eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
-        self.hooksUrl = try container.sdkDecodeRequired(.hooksUrl)
-        self.issuesUrl = try container.sdkDecodeRequired(.issuesUrl)
-        self.membersUrl = try container.sdkDecodeRequired(.membersUrl)
-        self.publicMembersUrl = try container.sdkDecodeRequired(.publicMembersUrl)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repos_url", self.reposUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
+        login = try container.sdkDecodeRequired(.login)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        reposUrl = try container.sdkDecodeRequired(.reposUrl)
+        eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
+        hooksUrl = try container.sdkDecodeRequired(.hooksUrl)
+        issuesUrl = try container.sdkDecodeRequired(.issuesUrl)
+        membersUrl = try container.sdkDecodeRequired(.membersUrl)
+        publicMembersUrl = try container.sdkDecodeRequired(.publicMembersUrl)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("repos_url", reposUrl)
+        try sdkValidateUri("events_url", eventsUrl)
     }
 }
 
@@ -377,7 +380,7 @@ public struct CopilotSeatDetails: Codable, Sendable, SdkResource {
         self.lastAuthenticatedAt = lastAuthenticatedAt
         self.updatedAt = updatedAt
         self.planType = planType
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.pendingCancellationDate {
             try sdkValidateDate("pending_cancellation_date", value)
         }
@@ -393,30 +396,30 @@ public struct CopilotSeatDetails: Codable, Sendable, SdkResource {
     }
 }
 
-extension CopilotSeatDetails {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSeatDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.assignee = try container.sdkDecodeIfPresent(.assignee)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.assigningTeam = try container.sdkDecodeIfPresent(.assigningTeam)
-        self.pendingCancellationDate = try container.sdkDecodeIfPresent(.pendingCancellationDate)
-        self.lastActivityAt = try container.sdkDecodeIfPresent(.lastActivityAt)
-        self.lastActivityEditor = try container.sdkDecodeIfPresent(.lastActivityEditor)
-        self.lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.planType = try container.sdkDecodeIfPresent(.planType)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.pendingCancellationDate {
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        assignee = try container.sdkDecodeIfPresent(.assignee)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        assigningTeam = try container.sdkDecodeIfPresent(.assigningTeam)
+        pendingCancellationDate = try container.sdkDecodeIfPresent(.pendingCancellationDate)
+        lastActivityAt = try container.sdkDecodeIfPresent(.lastActivityAt)
+        lastActivityEditor = try container.sdkDecodeIfPresent(.lastActivityEditor)
+        lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        planType = try container.sdkDecodeIfPresent(.planType)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = pendingCancellationDate {
             try sdkValidateDate("pending_cancellation_date", value)
         }
-        if let value = self.lastActivityAt {
+        if let value = lastActivityAt {
             try sdkValidateDateTime("last_activity_at", sdkWireString(value))
         }
-        if let value = self.lastAuthenticatedAt {
+        if let value = lastAuthenticatedAt {
             try sdkValidateDateTime("last_authenticated_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

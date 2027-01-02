@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projectsListViewItemsForUser")
         let actual = try await client.projects.listViewItemsForUser(
-                    projectNumber: 1,
-                    username: "Example Name",
-                    viewNumber: 1,
-                    fields: example.argument("fields"),
-                    before: "before",
-                    after: "after",
-                    perPage: 30
-                )
+            projectNumber: 1,
+            username: "Example Name",
+            viewNumber: 1,
+            fields: example.argument("fields"),
+            before: "before",
+            after: "after",
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projectsListViewItemsForUser", "401")
         await example.expectError(401) {
-        try await client.projects.listViewItemsForUser(
-                    projectNumber: 1,
-                    username: "Example Name",
-                    viewNumber: 1,
-                    fields: example.argument("fields"),
-                    before: "before",
-                    after: "after",
-                    perPage: 30
-                )
+            try await client.projects.listViewItemsForUser(
+                projectNumber: 1,
+                username: "Example Name",
+                viewNumber: 1,
+                fields: example.argument("fields"),
+                before: "before",
+                after: "after",
+                perPage: 30
+            )
         }
     }
 }

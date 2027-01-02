@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projectsCreateDraftItemForOrg")
         let actual = try await client.projects.createDraftItemForOrg(
-                    org: "org",
-                    projectNumber: 1,
-                    title: "Sample Draft Issue Title",
-                    body: example.argument("body")
-                )
+            org: "org",
+            projectNumber: 1,
+            title: "Sample Draft Issue Title",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projectsCreateDraftItemForOrg", "401")
         await example.expectError(401) {
-        try await client.projects.createDraftItemForOrg(
-                    org: "org",
-                    projectNumber: 1,
-                    title: "Sample Draft Issue Title",
-                    body: example.argument("body")
-                )
+            try await client.projects.createDraftItemForOrg(
+                org: "org",
+                projectNumber: 1,
+                title: "Sample Draft Issue Title",
+                body: example.argument("body")
+            )
         }
     }
 }

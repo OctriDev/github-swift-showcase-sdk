@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Downloads a ZIP archive of a repository at the specified revision. Use `ref` to select a branch, tag, or commit;
     /// if omitted, the repository’s default branch is used. Follow the redirect or use its `Location` header to make a
     /// second GET request; download links for private repositories expire after five minutes.
@@ -18,13 +18,13 @@ extension ReposNamespace {
     /// these links are temporary and expire after five minutes. If the repository is empty, you will receive a 404 when
     /// you follow the redirect.
     @discardableResult
-    public func downloadZipballArchive(
+    func downloadZipballArchive(
         owner: String,
         repo: String,
         ref: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDownloadZipballArchive(
+        try await ReposMethods.reposDownloadZipballArchive(
             config: config,
             owner: owner,
             repo: repo,

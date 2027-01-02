@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Sets a code security configuration as a default to be applied to new repositories in your enterprise. This
     /// configuration will be applied by default to the matching repository type when created, but only for
     /// organizations within the enterprise that do not already have a default code security configuration set. The
@@ -19,32 +19,33 @@ extension CodeSecurityMethods {
     ///   - configurationId: The unique identifier of the code security configuration.
     ///   - defaultForNewRepos: Specify which types of repository this security
     ///     configuration should be applied to by default.
-    public static func codeSecuritySetConfigurationAsDefaultForEnterprise(
+    static func codeSecuritySetConfigurationAsDefaultForEnterprise(
         config: ClientConfig,
         enterprise: String,
         configurationId: Int,
         defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBodyDefaultForNewRepos? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse {
-        let requestBody = CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBody(defaultForNewRepos: defaultForNewRepos)
+        let requestBody =
+            CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBody(defaultForNewRepos: defaultForNewRepos)
 
         let responseEnvelope: SdkResponse<CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse> =
             try await sdkRequest(
-            "PUT",
-            [
-                "/enterprises/",
-                sdkPathParameter("enterprise", enterprise),
-                "/code-security/configurations/",
-                sdkPathParameter("configuration_id", configurationId),
-                "/defaults"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: "codeSecuritySetConfigurationAsDefaultForEnterprise",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationErrorSimple.self]
-        )
+                "PUT",
+                [
+                    "/enterprises/",
+                    sdkPathParameter("enterprise", enterprise),
+                    "/code-security/configurations/",
+                    sdkPathParameter("configuration_id", configurationId),
+                    "/defaults",
+                ].joined(),
+                config: config,
+                body: requestBody,
+                decoder: .json,
+                operationId: "codeSecuritySetConfigurationAsDefaultForEnterprise",
+                options: requestOptions,
+                errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationErrorSimple.self]
+            )
         return responseEnvelope.data
     }
 }
@@ -66,6 +67,6 @@ struct CodeSecuritySetConfigurationAsDefaultForEnterpriseRequestBody: Encodable 
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.defaultForNewRepos, forKey: SdkCodingKey("default_for_new_repos"))
+        try keyedContainer.encodeIfPresent(defaultForNewRepos, forKey: SdkCodingKey("default_for_new_repos"))
     }
 }

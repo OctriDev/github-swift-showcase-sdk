@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Removes a repository from an organization variable configured for selected repositories. Use `name` and
     /// `repository_id` to identify the variable and repository to remove; the variable must have `visibility` set to
     /// `selected`. The authenticated user must have collaborator access to the repository, and the token must have the
@@ -22,7 +22,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - name: The name of the variable.
-    public static func actionsRemoveSelectedRepoFromOrgVariable(
+    static func actionsRemoveSelectedRepoFromOrgVariable(
         config: ClientConfig,
         org: String,
         name: String,
@@ -37,7 +37,7 @@ extension ActionsMethods {
                 "/actions/variables/",
                 sdkPathParameter("name", name),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,

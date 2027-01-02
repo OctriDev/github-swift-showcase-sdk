@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pullsDeletePendingReview")
         let actual = try await client.pulls.deletePendingReview(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    reviewId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            pullNumber: 1,
+            reviewId: 1
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("pullsDeletePendingReview", "404")
         await example.expectError(404) {
-        try await client.pulls.deletePendingReview(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    pullNumber: 1,
-                    reviewId: 1
-                )
+            try await client.pulls.deletePendingReview(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                reviewId: 1
+            )
         }
     }
 }

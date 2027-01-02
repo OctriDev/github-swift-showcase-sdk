@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Adds one or more email addresses to the authenticated user's account. Supply at least one address in `emails`;
     /// the request can also be a direct email string or array instead of an object. OAuth app tokens and personal
     /// access tokens (classic) need the `user` scope.
     ///
     /// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
-    public static func usersAddEmailForAuthenticatedUser(
+    static func usersAddEmailForAuthenticatedUser(
         config: ClientConfig,
         body: UsersAddEmailForAuthenticatedUserRequestBody? = nil,
         requestOptions: RequestOptions? = nil
@@ -22,7 +22,7 @@ extension UsersMethods {
             "POST",
             "/user/emails",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "usersAddEmailForAuthenticatedUser",
             options: requestOptions,
@@ -30,7 +30,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResources()
@@ -41,7 +41,7 @@ extension UsersMethods {
     /// personal access tokens (classic) need the `user` scope.
     ///
     /// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
-    public static func usersDeleteEmailForAuthenticatedUser(
+    static func usersDeleteEmailForAuthenticatedUser(
         config: ClientConfig,
         body: UsersDeleteEmailForAuthenticatedUserRequestBody? = nil,
         requestOptions: RequestOptions? = nil
@@ -50,7 +50,7 @@ extension UsersMethods {
             "DELETE",
             "/user/emails",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .empty,
             operationId: "usersDeleteEmailForAuthenticatedUser",
             options: requestOptions,
@@ -58,7 +58,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data

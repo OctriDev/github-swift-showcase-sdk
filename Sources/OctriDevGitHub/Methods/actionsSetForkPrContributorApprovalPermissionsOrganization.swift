@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -15,13 +15,14 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - approvalPolicy: The policy that controls when fork PR workflows require
     ///     approval from a maintainer.
-    public static func actionsSetForkPrContributorApprovalPermissionsOrganization(
+    static func actionsSetForkPrContributorApprovalPermissionsOrganization(
         config: ClientConfig,
         org: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        let requestBody = ActionsSetForkPrContributorApprovalPermissionsOrganizationRequestBody(approvalPolicy: approvalPolicy)
+        let requestBody =
+            ActionsSetForkPrContributorApprovalPermissionsOrganizationRequestBody(approvalPolicy: approvalPolicy)
 
         let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
             "PUT",
@@ -41,7 +42,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
+    static func actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -64,6 +65,6 @@ struct ActionsSetForkPrContributorApprovalPermissionsOrganizationRequestBody: En
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.approvalPolicy, forKey: SdkCodingKey("approval_policy"))
+        try keyedContainer.encode(approvalPolicy, forKey: SdkCodingKey("approval_policy"))
     }
 }

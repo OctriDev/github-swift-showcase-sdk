@@ -9,25 +9,25 @@ extension SdkMethodTests {
     func testActionsSetPrivateRepoForkPrWorkflowsSettingsOrganization() async throws {
         let client = try mockClient()
         _ = try await client.actions.setPrivateRepoForkPrWorkflowsSettingsOrganization(
-                    org: "org",
-                    runWorkflowsFromForkPullRequests: true,
-                    sendWriteTokensToWorkflows: false,
-                    sendSecretsAndVariables: false,
-                    requireApprovalForForkPrWorkflows: true
-                )
+            org: "org",
+            runWorkflowsFromForkPullRequests: true,
+            sendWriteTokensToWorkflows: false,
+            sendSecretsAndVariables: false,
+            requireApprovalForForkPrWorkflows: true
+        )
     }
 
     func testActionsSetPrivateRepoForkPrWorkflowsSettingsOrganization403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization", "403")
         await example.expectError(403) {
-        try await client.actions.setPrivateRepoForkPrWorkflowsSettingsOrganization(
-                    org: "org",
-                    runWorkflowsFromForkPullRequests: true,
-                    sendWriteTokensToWorkflows: false,
-                    sendSecretsAndVariables: false,
-                    requireApprovalForForkPrWorkflows: true
-                )
+            try await client.actions.setPrivateRepoForkPrWorkflowsSettingsOrganization(
+                org: "org",
+                runWorkflowsFromForkPullRequests: true,
+                sendWriteTokensToWorkflows: false,
+                sendSecretsAndVariables: false,
+                requireApprovalForForkPrWorkflows: true
+            )
         }
     }
 }

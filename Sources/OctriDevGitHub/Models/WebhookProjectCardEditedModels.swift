@@ -56,17 +56,17 @@ public struct WebhookProjectCardEdited: Codable, Sendable {
     }
 }
 
-extension WebhookProjectCardEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectCardEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.projectCard = try container.sdkDecodeRequired(.projectCard)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        projectCard = try container.sdkDecodeRequired(.projectCard)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 
@@ -82,10 +82,10 @@ public struct WebhookProjectCardEditedChanges: Codable, Sendable {
     }
 }
 
-extension WebhookProjectCardEditedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectCardEditedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.note = try container.sdkDecodeRequired(.note)
+        note = try container.sdkDecodeRequired(.note)
     }
 }
 
@@ -101,10 +101,10 @@ public struct WebhookProjectCardEditedChangesNote: Codable, Sendable {
     }
 }
 
-extension WebhookProjectCardEditedChangesNote {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectCardEditedChangesNote {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
+        from = try container.sdkDecodeIfPresent(.from)
     }
 }
 

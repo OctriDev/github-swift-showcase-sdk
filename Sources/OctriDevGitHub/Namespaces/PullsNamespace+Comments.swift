@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
+public extension PullsNamespace {
     /// Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
     /// `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
     /// body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the
@@ -22,7 +22,7 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func listReviewCommentsForRepo(
+    func listReviewCommentsForRepo(
         owner: String,
         repo: String,
         sort: PullsListReviewCommentsForRepoSort? = nil,
@@ -32,7 +32,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PullRequestReviewComment] {
-        return try await PullsMethods.pullsListReviewCommentsForRepo(
+        try await PullsMethods.pullsListReviewCommentsForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -59,7 +59,7 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func listReviewCommentsForRepoPaginated(
+    func listReviewCommentsForRepoPaginated(
         owner: String,
         repo: String,
         sort: PullsListReviewCommentsForRepoSort? = nil,
@@ -69,7 +69,7 @@ extension PullsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PullRequestReviewComment, Swift.Error> {
-        return PullsMethods.pullsListReviewCommentsForRepoPaginated(
+        PullsMethods.pullsListReviewCommentsForRepoPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -90,13 +90,13 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func getReviewComment(
+    func getReviewComment(
         owner: String,
         repo: String,
         commentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReviewComment {
-        return try await PullsMethods.pullsGetReviewComment(
+        try await PullsMethods.pullsGetReviewComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -113,14 +113,14 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func updateReviewComment(
+    func updateReviewComment(
         owner: String,
         repo: String,
         commentId: Int,
         body: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReviewComment {
-        return try await PullsMethods.pullsUpdateReviewComment(
+        try await PullsMethods.pullsUpdateReviewComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -136,13 +136,13 @@ extension PullsNamespace {
     ///
     /// Deletes a review comment.
     @discardableResult
-    public func deleteReviewComment(
+    func deleteReviewComment(
         owner: String,
         repo: String,
         commentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PullsMethods.pullsDeleteReviewComment(
+        try await PullsMethods.pullsDeleteReviewComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -160,11 +160,11 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func listReviewComments(
+    func listReviewComments(
         options: PullsMethods.PullsListReviewCommentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PullRequestReviewComment] {
-        return try await PullsMethods.pullsListReviewComments(
+        try await PullsMethods.pullsListReviewComments(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -180,11 +180,11 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func listReviewCommentsPaginated(
+    func listReviewCommentsPaginated(
         options: PullsMethods.PullsListReviewCommentsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PullRequestReviewComment, Swift.Error> {
-        return PullsMethods.pullsListReviewCommentsPaginated(
+        PullsMethods.pullsListReviewCommentsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -206,11 +206,11 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func createReviewComment(
+    func createReviewComment(
         options: PullsMethods.PullsCreateReviewCommentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReviewComment {
-        return try await PullsMethods.pullsCreateReviewComment(
+        try await PullsMethods.pullsCreateReviewComment(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -218,7 +218,7 @@ extension PullsNamespace {
     }
 }
 
-extension PullsNamespace {
+public extension PullsNamespace {
     /// Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review
     /// comment you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment.
     /// Replies to replies are not supported. This endpoint triggers notifications. Creating content too quickly using
@@ -231,7 +231,7 @@ extension PullsNamespace {
     /// from the body's markdown. Response will include `body_html`. -
     /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
     /// include `body`, `body_text`, and `body_html`.
-    public func createReplyForReviewComment(
+    func createReplyForReviewComment(
         owner: String,
         repo: String,
         pullNumber: Int,
@@ -239,7 +239,7 @@ extension PullsNamespace {
         body: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestReviewComment {
-        return try await PullsMethods.pullsCreateReplyForReviewComment(
+        try await PullsMethods.pullsCreateReplyForReviewComment(
             config: config,
             owner: owner,
             repo: repo,

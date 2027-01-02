@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Updates the role of a collaborator for a specific Copilot Space owned by an organization. The authenticated user
     /// must have appropriate permissions to manage collaborators. OAuth app tokens and personal access tokens (classic)
     /// need the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have
@@ -22,7 +22,7 @@ extension CopilotSpacesMethods {
     ///     numeric ID of a user or team is also accepted.
     ///   - role: The new role to grant to the collaborator. Use `no_access` to remove
     ///     the collaborator.
-    public static func copilotSpacesUpdateCollaboratorForOrg(
+    static func copilotSpacesUpdateCollaboratorForOrg(
         config: ClientConfig,
         org: String,
         spaceNumber: Int,
@@ -43,7 +43,7 @@ extension CopilotSpacesMethods {
                 "/collaborators/",
                 sdkPathParameter("actor_type", actorType),
                 "/",
-                sdkPathParameter("actor_identifier", actorIdentifier)
+                sdkPathParameter("actor_identifier", actorIdentifier),
             ].joined(),
             config: config,
             body: requestBody,
@@ -73,6 +73,6 @@ struct CopilotSpacesUpdateCollaboratorForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

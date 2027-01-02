@@ -16,10 +16,10 @@ public struct CodespaceWithFullRepositoryRuntimeConstraints: Codable, Sendable {
     }
 }
 
-extension CodespaceWithFullRepositoryRuntimeConstraints {
-    public init(from decoder: Decoder) throws {
+public extension CodespaceWithFullRepositoryRuntimeConstraints {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedPortPrivacySettings = try container.sdkDecodeIfPresent(.allowedPortPrivacySettings)
+        allowedPortPrivacySettings = try container.sdkDecodeIfPresent(.allowedPortPrivacySettings)
     }
 }
 
@@ -201,61 +201,61 @@ public struct CodespaceWithFullRepository: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodespaceWithFullRepository {
-    public init(from decoder: Decoder) throws {
+public extension CodespaceWithFullRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.environmentId = try container.sdkDecodeIfPresent(.environmentId)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.billableOwner = try container.sdkDecodeRequired(.billableOwner)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.machine = try container.sdkDecodeIfPresent(.machine)
-        self.prebuild = try container.sdkDecodeIfPresent(.prebuild)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.gitStatus = try container.sdkDecodeRequired(.gitStatus)
-        self.location = try container.sdkDecodeRequired(.location)
-        self.idleTimeoutMinutes = try container.sdkDecodeIfPresent(.idleTimeoutMinutes)
-        self.webUrl = try container.sdkDecodeRequired(.webUrl)
-        self.machinesUrl = try container.sdkDecodeRequired(.machinesUrl)
-        self.startUrl = try container.sdkDecodeRequired(.startUrl)
-        self.stopUrl = try container.sdkDecodeRequired(.stopUrl)
-        self.pullsUrl = try container.sdkDecodeIfPresent(.pullsUrl)
-        self.recentFolders = try container.sdkDecodeRequired(.recentFolders)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
-        self.publishUrl = try container.sdkDecodeIfPresent(.publishUrl)
-        self.runtimeConstraints = try container.sdkDecodeIfPresent(.runtimeConstraints)
-        self.pendingOperation = try container.sdkDecodeIfPresent(.pendingOperation)
-        self.pendingOperationDisabledReason = try container.sdkDecodeIfPresent(.pendingOperationDisabledReason)
-        self.idleTimeoutNotice = try container.sdkDecodeIfPresent(.idleTimeoutNotice)
-        self.retentionPeriodMinutes = try container.sdkDecodeIfPresent(.retentionPeriodMinutes)
-        self.retentionExpiresAt = try container.sdkDecodeIfPresent(.retentionExpiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        environmentId = try container.sdkDecodeIfPresent(.environmentId)
+        owner = try container.sdkDecodeRequired(.owner)
+        billableOwner = try container.sdkDecodeRequired(.billableOwner)
+        repository = try container.sdkDecodeRequired(.repository)
+        machine = try container.sdkDecodeIfPresent(.machine)
+        prebuild = try container.sdkDecodeIfPresent(.prebuild)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
+        state = try container.sdkDecodeRequired(.state)
+        url = try container.sdkDecodeRequired(.url)
+        gitStatus = try container.sdkDecodeRequired(.gitStatus)
+        location = try container.sdkDecodeRequired(.location)
+        idleTimeoutMinutes = try container.sdkDecodeIfPresent(.idleTimeoutMinutes)
+        webUrl = try container.sdkDecodeRequired(.webUrl)
+        machinesUrl = try container.sdkDecodeRequired(.machinesUrl)
+        startUrl = try container.sdkDecodeRequired(.startUrl)
+        stopUrl = try container.sdkDecodeRequired(.stopUrl)
+        pullsUrl = try container.sdkDecodeIfPresent(.pullsUrl)
+        recentFolders = try container.sdkDecodeRequired(.recentFolders)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        devcontainerPath = try container.sdkDecodeIfPresent(.devcontainerPath)
+        publishUrl = try container.sdkDecodeIfPresent(.publishUrl)
+        runtimeConstraints = try container.sdkDecodeIfPresent(.runtimeConstraints)
+        pendingOperation = try container.sdkDecodeIfPresent(.pendingOperation)
+        pendingOperationDisabledReason = try container.sdkDecodeIfPresent(.pendingOperationDisabledReason)
+        idleTimeoutNotice = try container.sdkDecodeIfPresent(.idleTimeoutNotice)
+        retentionPeriodMinutes = try container.sdkDecodeIfPresent(.retentionPeriodMinutes)
+        retentionExpiresAt = try container.sdkDecodeIfPresent(.retentionExpiresAt)
         try sdkValidateConstraints()
     }
 }
 
 extension CodespaceWithFullRepository {
     func sdkValidateConstraints() throws {
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateDateTime("last_used_at", sdkWireString(self.lastUsedAt))
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("web_url", self.webUrl)
-            try sdkValidateUri("machines_url", self.machinesUrl)
-            try sdkValidateUri("start_url", self.startUrl)
-            try sdkValidateUri("stop_url", self.stopUrl)
-        if let value = self.pullsUrl {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateDateTime("last_used_at", sdkWireString(lastUsedAt))
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("web_url", webUrl)
+        try sdkValidateUri("machines_url", machinesUrl)
+        try sdkValidateUri("start_url", startUrl)
+        try sdkValidateUri("stop_url", stopUrl)
+        if let value = pullsUrl {
             try sdkValidateUri("pulls_url", value)
         }
-        if let value = self.publishUrl {
+        if let value = publishUrl {
             try sdkValidateUri("publish_url", value)
         }
-        if let value = self.retentionExpiresAt {
+        if let value = retentionExpiresAt {
             try sdkValidateDateTime("retention_expires_at", sdkWireString(value))
         }
     }
@@ -298,14 +298,14 @@ public struct CodespaceWithFullRepositoryGitStatus: Codable, Sendable {
     }
 }
 
-extension CodespaceWithFullRepositoryGitStatus {
-    public init(from decoder: Decoder) throws {
+public extension CodespaceWithFullRepositoryGitStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ahead = try container.sdkDecodeIfPresent(.ahead)
-        self.behind = try container.sdkDecodeIfPresent(.behind)
-        self.hasUnpushedChanges = try container.sdkDecodeIfPresent(.hasUnpushedChanges)
-        self.hasUncommittedChanges = try container.sdkDecodeIfPresent(.hasUncommittedChanges)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
+        ahead = try container.sdkDecodeIfPresent(.ahead)
+        behind = try container.sdkDecodeIfPresent(.behind)
+        hasUnpushedChanges = try container.sdkDecodeIfPresent(.hasUnpushedChanges)
+        hasUncommittedChanges = try container.sdkDecodeIfPresent(.hasUncommittedChanges)
+        ref = try container.sdkDecodeIfPresent(.ref)
     }
 }
 

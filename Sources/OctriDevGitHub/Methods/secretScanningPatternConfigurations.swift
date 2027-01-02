@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
+public extension SecretScanningMethods {
     /// Lists the secret scanning pattern configurations for an organization. Personal access tokens (classic) need the
     /// `read:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func secretScanningListOrgPatternConfigs(
+    static func secretScanningListOrgPatternConfigs(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension SecretScanningMethods {
     ///     unintentionally overriding someone else's update.
     ///   - providerPatternSettings: Pattern settings for provider patterns.
     ///   - customPatternSettings: Pattern settings for custom patterns.
-    public static func secretScanningUpdateOrgPatternConfigs(
+    static func secretScanningUpdateOrgPatternConfigs(
         config: ClientConfig,
         org: String,
         patternConfigVersion: SecretScanningRowVersion? = nil,
@@ -67,7 +67,7 @@ extension SecretScanningMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -85,15 +85,15 @@ extension SecretScanningMethods {
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
             try keyedContainer.encodeIfPresent(
-                self.patternConfigVersion,
+                patternConfigVersion,
                 forKey: SdkCodingKey("pattern_config_version")
             )
             try keyedContainer.encodeIfPresent(
-                self.providerPatternSettings,
+                providerPatternSettings,
                 forKey: SdkCodingKey("provider_pattern_settings")
             )
             try keyedContainer.encodeIfPresent(
-                self.customPatternSettings,
+                customPatternSettings,
                 forKey: SdkCodingKey("custom_pattern_settings")
             )
         }

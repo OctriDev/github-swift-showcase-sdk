@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetAdminBranchProtection")
         let actual = try await client.repos.getAdminBranchProtection(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "branch"
+        )
         try example.expect(actual)
     }
 }

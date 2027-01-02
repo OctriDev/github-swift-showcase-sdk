@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersGetContextForUser")
         let actual = try await client.users.getContextForUser(
-                    username: "Example Name",
-                    subjectType: example.argument("subjectType"),
-                    subjectId: "subject-1"
-                )
+            username: "Example Name",
+            subjectType: example.argument("subjectType"),
+            subjectId: "subject-1"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("usersGetContextForUser", "404")
         await example.expectError(404) {
-        try await client.users.getContextForUser(
-                    username: "Example Name",
-                    subjectType: example.argument("subjectType"),
-                    subjectId: "subject-1"
-                )
+            try await client.users.getContextForUser(
+                username: "Example Name",
+                subjectType: example.argument("subjectType"),
+                subjectId: "subject-1"
+            )
         }
     }
 }

@@ -26,7 +26,7 @@ public final class ClassroomNamespace: Sendable {
         assignmentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomGetAnAssignment(
+        try await ClassroomMethods.classroomGetAnAssignment(
             config: config,
             assignmentId: assignmentId,
             requestOptions: requestOptions
@@ -47,7 +47,7 @@ public final class ClassroomNamespace: Sendable {
         assignmentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomListAcceptedAssignmentsForAnAssignment(
+        try await ClassroomMethods.classroomListAcceptedAssignmentsForAnAssignment(
             config: config,
             assignmentId: assignmentId,
             requestOptions: requestOptions
@@ -67,7 +67,7 @@ public final class ClassroomNamespace: Sendable {
         assignmentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomGetAssignmentGrades(
+        try await ClassroomMethods.classroomGetAssignmentGrades(
             config: config,
             assignmentId: assignmentId,
             requestOptions: requestOptions
@@ -83,7 +83,7 @@ public final class ClassroomNamespace: Sendable {
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func listClassrooms(requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomListClassrooms(config: config, requestOptions: requestOptions)
+        try await ClassroomMethods.classroomListClassrooms(config: config, requestOptions: requestOptions)
     }
 
     /// Retrieves a classroom by its unique identifier. Supply `classroom_id` to identify the classroom you want to
@@ -99,7 +99,7 @@ public final class ClassroomNamespace: Sendable {
         classroomId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomGetAClassroom(
+        try await ClassroomMethods.classroomGetAClassroom(
             config: config,
             classroomId: classroomId,
             requestOptions: requestOptions
@@ -119,7 +119,7 @@ public final class ClassroomNamespace: Sendable {
         classroomId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ClassroomMethods.classroomListAssignmentsForAClassroom(
+        try await ClassroomMethods.classroomListAssignmentsForAClassroom(
             config: config,
             classroomId: classroomId,
             requestOptions: requestOptions

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
+public extension ChecksMethods {
     /// Lists annotations for a check run using the annotation `id`. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint on a private repository.
     ///
@@ -21,7 +21,7 @@ extension ChecksMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func checksListAnnotations(
+    static func checksListAnnotations(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,13 +39,14 @@ extension ChecksMethods {
                 sdkPathParameter("repo", repo),
                 "/check-runs/",
                 sdkPathParameter("check_run_id", checkRunId),
-                "/annotations"
+                "/annotations",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "checksListAnnotations", options: requestOptions)
+            ], decoder: .json, operationId: "checksListAnnotations", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -62,7 +63,7 @@ extension ChecksMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func checksListAnnotationsPaginated(
+    static func checksListAnnotationsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -84,13 +85,13 @@ extension ChecksMethods {
         ) { $0.items }
     }
 
-    public struct ChecksListAnnotationsPage: Sendable {
+    struct ChecksListAnnotationsPage: Sendable {
         public let data: [CheckAnnotation]
         public let items: [CheckAnnotation]
         public let hasMore: Bool
     }
 
-    public static func checksListAnnotationsPages(
+    static func checksListAnnotationsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -99,7 +100,7 @@ extension ChecksMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ChecksListAnnotationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await checksListAnnotations(
@@ -111,7 +112,9 @@ extension ChecksMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ChecksListAnnotationsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

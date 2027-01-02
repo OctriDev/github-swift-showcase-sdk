@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
-    public struct SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions: Codable, Sendable {
+public extension SecurityAdvisoriesMethods {
+    struct SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var summary: String
@@ -63,7 +63,7 @@ extension SecurityAdvisoriesMethods {
     ///     repository to collaborate on a fix. The fork is created only if you are
     ///     permitted to create one; otherwise, this parameter is ignored and the report
     ///     is still created.
-    public static func securityAdvisoriesCreatePrivateVulnerabilityReport(
+    static func securityAdvisoriesCreatePrivateVulnerabilityReport(
         config: ClientConfig,
         options: SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,7 @@ extension SecurityAdvisoriesMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/security-advisories/reports"
+                "/security-advisories/reports",
             ].joined(),
             config: config,
             body: requestBody,
@@ -91,7 +91,7 @@ extension SecurityAdvisoriesMethods {
             errors: [
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": RepositoryAdvisoryDescriptionValidationError.self
+                "422": RepositoryAdvisoryDescriptionValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -115,23 +115,23 @@ extension SecurityAdvisoriesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.summary, forKey: SdkCodingKey("summary"))
-            try keyedContainer.encode(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.vulnerabilities, forKey: SdkCodingKey("vulnerabilities"))
-            try keyedContainer.encodeIfPresent(self.cweIds, forKey: SdkCodingKey("cwe_ids"))
-            try keyedContainer.encodeIfPresent(self.severity, forKey: SdkCodingKey("severity"))
-            try keyedContainer.encodeIfPresent(self.cvssVectorString, forKey: SdkCodingKey("cvss_vector_string"))
-            try keyedContainer.encodeIfPresent(self.startPrivateFork, forKey: SdkCodingKey("start_private_fork"))
+            try keyedContainer.encode(summary, forKey: SdkCodingKey("summary"))
+            try keyedContainer.encode(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(vulnerabilities, forKey: SdkCodingKey("vulnerabilities"))
+            try keyedContainer.encodeIfPresent(cweIds, forKey: SdkCodingKey("cwe_ids"))
+            try keyedContainer.encodeIfPresent(severity, forKey: SdkCodingKey("severity"))
+            try keyedContainer.encodeIfPresent(cvssVectorString, forKey: SdkCodingKey("cvss_vector_string"))
+            try keyedContainer.encodeIfPresent(startPrivateFork, forKey: SdkCodingKey("start_private_fork"))
         }
 
         init(options: SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions) {
-            self.summary = options.summary
-            self.description = options.description
-            self.vulnerabilities = options.vulnerabilities
-            self.cweIds = options.cweIds
-            self.severity = options.severity
-            self.cvssVectorString = options.cvssVectorString
-            self.startPrivateFork = options.startPrivateFork
+            summary = options.summary
+            description = options.description
+            vulnerabilities = options.vulnerabilities
+            cweIds = options.cweIds
+            severity = options.severity
+            cvssVectorString = options.cvssVectorString
+            startPrivateFork = options.startPrivateFork
         }
     }
 }

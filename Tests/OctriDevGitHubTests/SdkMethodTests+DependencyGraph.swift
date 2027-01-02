@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependencyGraphCreateRepositorySnapshot")
         let actual = try await client.dependencyGraph.createRepositorySnapshot(
-                    options: DependencyGraphMethods.DependencyGraphCreateRepositorySnapshotOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        version: 0,
-                        job: example.argument("job"),
-                        sha: "ce587453ced02b1526dfb4cb910479d431683101",
-                        ref: "refs/heads/main",
-                        detector: example.argument("detector"),
-                        scanned: example.argument("scanned"),
-                        metadata: example.argument("metadata"),
-                        manifests: example.argument("manifests")
-                    )
-                )
+            options: DependencyGraphMethods.DependencyGraphCreateRepositorySnapshotOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                version: 0,
+                job: example.argument("job"),
+                sha: "ce587453ced02b1526dfb4cb910479d431683101",
+                ref: "refs/heads/main",
+                detector: example.argument("detector"),
+                scanned: example.argument("scanned"),
+                metadata: example.argument("metadata"),
+                manifests: example.argument("manifests")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,12 +30,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependencyGraphDiffRange")
         await example.expectRefusal {
-        try await client.dependencyGraph.diffRange(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    basehead: "basehead",
-                    name: "Example Name"
-                )
+            try await client.dependencyGraph.diffRange(
+                owner: "octocat",
+                repo: "Hello-World",
+                basehead: "basehead",
+                name: "Example Name"
+            )
         }
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("dependencyGraphDiffRange", "400")
         await example.expectError(400) {
-        try await client.dependencyGraph.diffRange(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    basehead: "basehead",
-                    name: "Example Name"
-                )
+            try await client.dependencyGraph.diffRange(
+                owner: "octocat",
+                repo: "Hello-World",
+                basehead: "basehead",
+                name: "Example Name"
+            )
         }
     }
 
@@ -57,9 +57,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependencyGraphExportSbom")
         let actual = try await client.dependencyGraph.exportSbom(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -68,31 +68,31 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependencyGraphExportSbom", "403")
         await example.expectError(403) {
-        try await client.dependencyGraph.exportSbom(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.dependencyGraph.exportSbom(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
     func testDependencyGraphFetchSbomReport() async throws {
         let client = try mockClient()
         _ = try await client.dependencyGraph.fetchSbomReport(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    sbomUuid: "sbom_uu-1"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            sbomUuid: "sbom_uu-1"
+        )
     }
 
     func testDependencyGraphFetchSbomReport403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependencyGraphFetchSbomReport", "403")
         await example.expectError(403) {
-        try await client.dependencyGraph.fetchSbomReport(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    sbomUuid: "sbom_uu-1"
-                )
+            try await client.dependencyGraph.fetchSbomReport(
+                owner: "octocat",
+                repo: "Hello-World",
+                sbomUuid: "sbom_uu-1"
+            )
         }
     }
 
@@ -100,9 +100,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependencyGraphGenerateSbomReport")
         let actual = try await client.dependencyGraph.generateSbomReport(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -110,10 +110,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependencyGraphGenerateSbomReport", "403")
         await example.expectError(403) {
-        try await client.dependencyGraph.generateSbomReport(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.dependencyGraph.generateSbomReport(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 }

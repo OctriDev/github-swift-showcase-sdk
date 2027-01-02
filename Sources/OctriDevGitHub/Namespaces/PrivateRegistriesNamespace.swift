@@ -21,7 +21,7 @@ public final class PrivateRegistriesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrivateRegistriesListOrgPrivateRegistriesResponse {
-        return try await PrivateRegistriesMethods.privateRegistriesListOrgPrivateRegistries(
+        try await PrivateRegistriesMethods.privateRegistriesListOrgPrivateRegistries(
             config: config,
             org: org,
             perPage: perPage,
@@ -38,7 +38,7 @@ public final class PrivateRegistriesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgPrivateRegistryConfiguration, Swift.Error> {
-        return PrivateRegistriesMethods.privateRegistriesListOrgPrivateRegistriesPaginated(
+        PrivateRegistriesMethods.privateRegistriesListOrgPrivateRegistriesPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -57,7 +57,7 @@ public final class PrivateRegistriesNamespace: Sendable {
         options: PrivateRegistriesMethods.PrivateRegistriesCreateOrgPrivateRegistryOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgPrivateRegistryConfigurationWithSelectedRepositories {
-        return try await PrivateRegistriesMethods.privateRegistriesCreateOrgPrivateRegistry(
+        try await PrivateRegistriesMethods.privateRegistriesCreateOrgPrivateRegistry(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -71,7 +71,7 @@ public final class PrivateRegistriesNamespace: Sendable {
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrivateRegistriesGetOrgPublicKeyResponse {
-        return try await PrivateRegistriesMethods.privateRegistriesGetOrgPublicKey(
+        try await PrivateRegistriesMethods.privateRegistriesGetOrgPublicKey(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -85,7 +85,7 @@ public final class PrivateRegistriesNamespace: Sendable {
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgPrivateRegistryConfiguration {
-        return try await PrivateRegistriesMethods.privateRegistriesGetOrgPrivateRegistry(
+        try await PrivateRegistriesMethods.privateRegistriesGetOrgPrivateRegistry(
             config: config,
             org: org,
             secretName: secretName,
@@ -105,7 +105,7 @@ public final class PrivateRegistriesNamespace: Sendable {
         options: PrivateRegistriesMethods.PrivateRegistriesUpdateOrgPrivateRegistryOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PrivateRegistriesMethods.privateRegistriesUpdateOrgPrivateRegistry(
+        try await PrivateRegistriesMethods.privateRegistriesUpdateOrgPrivateRegistry(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -120,7 +120,7 @@ public final class PrivateRegistriesNamespace: Sendable {
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await PrivateRegistriesMethods.privateRegistriesDeleteOrgPrivateRegistry(
+        try await PrivateRegistriesMethods.privateRegistriesDeleteOrgPrivateRegistry(
             config: config,
             org: org,
             secretName: secretName,

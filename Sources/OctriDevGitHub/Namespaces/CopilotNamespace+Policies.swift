@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotNamespace {
+public extension CopilotNamespace {
     /// Sets the policy for Copilot cloud agent usage across an enterprise. Enterprise owners can configure whether
     /// Copilot cloud agent is enabled for all organizations, disabled for all organizations, configured by individual
     /// organization admins, or enabled for selected organizations only. Only enterprise owners can set the coding agent
     /// policy for their enterprise. OAuth app tokens and personal access tokens (classic) need either the
     /// `manage_billing:copilot` or `admin:enterprise` scopes to use this endpoint.
     @discardableResult
-    public func setEnterpriseCodingAgentPolicy(
+    func setEnterpriseCodingAgentPolicy(
         enterprise: String,
         policyState: CopilotSetEnterpriseCodingAgentPolicyRequestBodyPolicyState,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotMethods.copilotSetEnterpriseCodingAgentPolicy(
+        try await CopilotMethods.copilotSetEnterpriseCodingAgentPolicy(
             config: config,
             enterprise: enterprise,
             policyState: policyState,
@@ -34,13 +34,13 @@ extension CopilotNamespace {
     /// tokens and personal access tokens (classic) need either the `manage_billing:copilot` or `admin:enterprise`
     /// scopes to use this endpoint.
     @discardableResult
-    public func addOrganizationsToEnterpriseCodingAgentPolicy(
+    func addOrganizationsToEnterpriseCodingAgentPolicy(
         enterprise: String,
         organizations: [String]? = nil,
         customProperties: CopilotAddOrganizationsToEnterpriseCodingAgentPolicyCustomPropertiesList? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotMethods.copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
+        try await CopilotMethods.copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
             config: config,
             enterprise: enterprise,
             organizations: organizations,
@@ -56,13 +56,13 @@ extension CopilotNamespace {
     /// OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or
     /// `admin:enterprise` scopes to use this endpoint.
     @discardableResult
-    public func removeOrganizationsFromEnterpriseCodingAgentPolicy(
+    func removeOrganizationsFromEnterpriseCodingAgentPolicy(
         enterprise: String,
         organizations: [String]? = nil,
         customProperties: CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyCustomPropertiesList? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CopilotMethods.copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
+        try await CopilotMethods.copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
             config: config,
             enterprise: enterprise,
             organizations: organizations,

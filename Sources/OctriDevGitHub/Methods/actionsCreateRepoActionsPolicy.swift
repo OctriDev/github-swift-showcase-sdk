@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Create an Actions policy for a repository. Omitting `workflow_path` targets all workflows without storing an
     /// explicit condition.
     ///
@@ -24,7 +24,7 @@ extension ActionsMethods {
     ///     empty to preserve or use the default workflow targeting, or contain only
     ///     `workflow_path`.
     ///   - rules: An array of rules within the policy.
-    public static func actionsCreateRepoActionsPolicy(
+    static func actionsCreateRepoActionsPolicy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -48,7 +48,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/policies"
+                "/actions/policies",
             ].joined(),
             config: config,
             body: requestBody,
@@ -69,9 +69,9 @@ struct ActionsCreateRepoActionsPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.enforcement, forKey: SdkCodingKey("enforcement"))
-        try keyedContainer.encodeIfPresent(self.conditions, forKey: SdkCodingKey("conditions"))
-        try keyedContainer.encodeIfPresent(self.rules, forKey: SdkCodingKey("rules"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(enforcement, forKey: SdkCodingKey("enforcement"))
+        try keyedContainer.encodeIfPresent(conditions, forKey: SdkCodingKey("conditions"))
+        try keyedContainer.encodeIfPresent(rules, forKey: SdkCodingKey("rules"))
     }
 }

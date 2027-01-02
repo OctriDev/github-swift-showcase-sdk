@@ -35,7 +35,7 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                 "--secret-scanning-delegated-alert-dismissal",
                 "--secret-scanning-extended-metadata",
                 "--private-vulnerability-reporting",
-                "--enforcement"
+                "--enforcement",
             ],
             run: runCodeSecurityCreateConfigurationForEnterprise
         ),
@@ -72,7 +72,7 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                 "--secret-scanning-delegated-alert-dismissal",
                 "--secret-scanning-extended-metadata",
                 "--private-vulnerability-reporting",
-                "--enforcement"
+                "--enforcement",
             ],
             run: runCodeSecurityUpdateEnterpriseConfiguration
         ),
@@ -126,7 +126,7 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                 "--secret-scanning-delegated-alert-dismissal",
                 "--secret-scanning-extended-metadata",
                 "--private-vulnerability-reporting",
-                "--enforcement"
+                "--enforcement",
             ],
             run: runCodeSecurityCreateConfiguration
         ),
@@ -188,7 +188,8 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                     ),
                     dependencyGraphAutosubmitActionOptions: arguments.optionalDecoded(
                         "--dependency-graph-autosubmit-action-options",
-                        as: CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions.self
+                        as: CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions
+                            .self
                     ),
                     dependabotAlerts: arguments.optionalDecoded(
                         "--dependabot-alerts",
@@ -212,7 +213,8 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                     ),
                     codeScanningDelegatedAlertDismissal: arguments.optionalDecoded(
                         "--code-scanning-delegated-alert-dismissal",
-                        as: CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDelegatedAlertDismissal.self
+                        as: CodeSecurityCreateConfigurationForEnterpriseRequestBodyCodeScanningDelegatedAlertDismissal
+                            .self
                     ),
                     secretProtection: arguments.optionalDecoded(
                         "--secret-protection",
@@ -232,7 +234,8 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                     ),
                     secretScanningNonProviderPatterns: arguments.optionalDecoded(
                         "--secret-scanning-non-provider-patterns",
-                        as: CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns.self
+                        as: CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningNonProviderPatterns
+                            .self
                     ),
                     secretScanningGenericSecrets: arguments.optionalDecoded(
                         "--secret-scanning-generic-secrets",
@@ -240,7 +243,8 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                     ),
                     secretScanningDelegatedAlertDismissal: arguments.optionalDecoded(
                         "--secret-scanning-delegated-alert-dismissal",
-                        as: CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal.self
+                        as: CodeSecurityCreateConfigurationForEnterpriseRequestBodySecretScanningDelegatedAlertDismissal
+                            .self
                     ),
                     secretScanningExtendedMetadata: arguments.optionalDecoded(
                         "--secret-scanning-extended-metadata",
@@ -314,7 +318,8 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                     ),
                     dependencyGraphAutosubmitActionOptions: arguments.optionalDecoded(
                         "--dependency-graph-autosubmit-action-options",
-                        as: CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions.self
+                        as: CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions
+                            .self
                     ),
                     dependabotAlerts: arguments.optionalDecoded(
                         "--dependabot-alerts",
@@ -366,7 +371,8 @@ enum CodeSecurityConfigurationsCommands: CommandGroup {
                     ),
                     secretScanningDelegatedAlertDismissal: arguments.optionalDecoded(
                         "--secret-scanning-delegated-alert-dismissal",
-                        as: CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningDelegatedAlertDismissal.self
+                        as: CodeSecurityUpdateEnterpriseConfigurationRequestBodySecretScanningDelegatedAlertDismissal
+                            .self
                     ),
                     secretScanningExtendedMetadata: arguments.optionalDecoded(
                         "--secret-scanning-extended-metadata",

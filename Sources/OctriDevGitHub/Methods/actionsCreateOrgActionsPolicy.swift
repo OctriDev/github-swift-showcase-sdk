@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Create an Actions policy for an organization. Omitting `workflow_path` targets all workflows without storing an
     /// explicit condition.
     ///
@@ -21,7 +21,7 @@ extension ActionsMethods {
     ///     object should contain one of `repository_name`, `repository_id`, or
     ///     `repository_property`, and may also contain `workflow_path`.
     ///   - rules: An array of rules within the policy.
-    public static func actionsCreateOrgActionsPolicy(
+    static func actionsCreateOrgActionsPolicy(
         config: ClientConfig,
         org: String,
         name: String,
@@ -55,7 +55,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - policyId: The ID of the policy.
-    public static func actionsGetOrgActionsPolicy(
+    static func actionsGetOrgActionsPolicy(
         config: ClientConfig,
         org: String,
         policyId: Int,
@@ -67,7 +67,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/policies/",
-                sdkPathParameter("policy_id", policyId)
+                sdkPathParameter("policy_id", policyId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -87,9 +87,9 @@ struct ActionsCreateOrgActionsPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.enforcement, forKey: SdkCodingKey("enforcement"))
-        try keyedContainer.encodeIfPresent(self.conditions, forKey: SdkCodingKey("conditions"))
-        try keyedContainer.encodeIfPresent(self.rules, forKey: SdkCodingKey("rules"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(enforcement, forKey: SdkCodingKey("enforcement"))
+        try keyedContainer.encodeIfPresent(conditions, forKey: SdkCodingKey("conditions"))
+        try keyedContainer.encodeIfPresent(rules, forKey: SdkCodingKey("rules"))
     }
 }

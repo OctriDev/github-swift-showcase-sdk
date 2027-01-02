@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
     ///
     /// Lists all of your social accounts.
@@ -17,7 +17,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListSocialAccountsForAuthenticatedUser(
+    static func usersListSocialAccountsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -34,7 +34,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListSocialAccountsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -47,7 +48,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListSocialAccountsForAuthenticatedUserPaginated(
+    static func usersListSocialAccountsForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -63,19 +64,19 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListSocialAccountsForAuthenticatedUserPage: Sendable {
+    struct UsersListSocialAccountsForAuthenticatedUserPage: Sendable {
         public let data: [SocialAccount]
         public let items: [SocialAccount]
         public let hasMore: Bool
     }
 
-    public static func usersListSocialAccountsForAuthenticatedUserPages(
+    static func usersListSocialAccountsForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListSocialAccountsForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListSocialAccountsForAuthenticatedUser(
@@ -84,7 +85,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     UsersListSocialAccountsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Deletes an Actions policy from a repository. Use `policy_id` to identify the policy you want to remove; this
     /// operation does not return a response body when successful.
     ///
@@ -19,7 +19,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - policyId: The ID of the policy.
-    public static func actionsDeleteRepoActionsPolicy(
+    static func actionsDeleteRepoActionsPolicy(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -34,7 +34,7 @@ extension ActionsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/actions/policies/",
-                sdkPathParameter("policy_id", policyId)
+                sdkPathParameter("policy_id", policyId),
             ].joined(),
             config: config,
             decoder: .empty,

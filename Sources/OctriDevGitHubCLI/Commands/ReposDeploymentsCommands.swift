@@ -21,7 +21,7 @@ enum ReposDeploymentsCommands: CommandGroup {
                 "--environment",
                 "--description",
                 "--transient-environment",
-                "--production-environment"
+                "--production-environment",
             ],
             run: runReposCreateDeployment
         ),
@@ -46,7 +46,7 @@ enum ReposDeploymentsCommands: CommandGroup {
                 "--description",
                 "--environment",
                 "--environment-url",
-                "--auto-inactive"
+                "--auto-inactive",
             ],
             run: runReposCreateDeploymentStatus
         ),

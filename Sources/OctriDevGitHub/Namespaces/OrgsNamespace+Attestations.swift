@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by an
     /// organization. The collection of attestations returned by this endpoint is filtered according to the
     /// authenticated user's permissions; if the authenticated user cannot read a repository, the attestations
@@ -17,7 +17,7 @@ extension OrgsNamespace {
     /// identity of the attestation signer **must** be validated. Attestations can be verified using the [GitHub CLI
     /// `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify). For more information, see
     /// our guide on how to use artifact attestations to establish a build's provenance.
-    public func listAttestationsBulk(
+    func listAttestationsBulk(
         org: String,
         subjectDigests: [String],
         perPage: Int? = nil,
@@ -26,7 +26,7 @@ extension OrgsNamespace {
         predicateType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsListAttestationsBulkResponse {
-        return try await OrgsMethods.orgsListAttestationsBulk(
+        try await OrgsMethods.orgsListAttestationsBulk(
             config: config,
             org: org,
             subjectDigests: subjectDigests,
@@ -44,12 +44,12 @@ extension OrgsNamespace {
     ///
     /// Delete artifact attestations in bulk by either subject digests or unique ID.
     @discardableResult
-    public func deleteAttestationsBulk(
+    func deleteAttestationsBulk(
         org: String,
         body: [String: JSONValue],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsDeleteAttestationsBulk(
+        try await OrgsMethods.orgsDeleteAttestationsBulk(
             config: config,
             org: org,
             body: body,
@@ -62,12 +62,12 @@ extension OrgsNamespace {
     ///
     /// Delete an artifact attestation by subject digest.
     @discardableResult
-    public func deleteAttestationsBySubjectDigest(
+    func deleteAttestationsBySubjectDigest(
         org: String,
         subjectDigest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsDeleteAttestationsBySubjectDigest(
+        try await OrgsMethods.orgsDeleteAttestationsBySubjectDigest(
             config: config,
             org: org,
             subjectDigest: subjectDigest,
@@ -77,7 +77,7 @@ extension OrgsNamespace {
 
     /// List repositories owned by the provided organization that have created at least one attested artifact Results
     /// will be sorted in ascending order by repository ID
-    public func listAttestationRepositories(
+    func listAttestationRepositories(
         org: String,
         perPage: Int? = nil,
         before: String? = nil,
@@ -85,7 +85,7 @@ extension OrgsNamespace {
         predicateType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrgsListAttestationRepositoriesResponseItem] {
-        return try await OrgsMethods.orgsListAttestationRepositories(
+        try await OrgsMethods.orgsListAttestationRepositories(
             config: config,
             org: org,
             perPage: perPage,
@@ -98,12 +98,12 @@ extension OrgsNamespace {
 
     /// Delete an artifact attestation by unique ID that is associated with a repository owned by an org.
     @discardableResult
-    public func deleteAttestationsById(
+    func deleteAttestationsById(
         org: String,
         attestationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsDeleteAttestationsById(
+        try await OrgsMethods.orgsDeleteAttestationsById(
             config: config,
             org: org,
             attestationId: attestationId,
@@ -120,7 +120,7 @@ extension OrgsNamespace {
     /// identity of the attestation signer **must** be validated. Attestations can be verified using the [GitHub CLI
     /// `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify). For more information, see
     /// our guide on how to use artifact attestations to establish a build's provenance.
-    public func listAttestations(
+    func listAttestations(
         org: String,
         subjectDigest: String,
         perPage: Int? = nil,
@@ -129,7 +129,7 @@ extension OrgsNamespace {
         predicateType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgsListAttestationsResponse {
-        return try await OrgsMethods.orgsListAttestations(
+        try await OrgsMethods.orgsListAttestations(
             config: config,
             org: org,
             subjectDigest: subjectDigest,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
     /// update secrets. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint if the repository is private.
@@ -17,7 +17,7 @@ extension DependabotMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func dependabotGetRepoPublicKey(
+    static func dependabotGetRepoPublicKey(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension DependabotMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/dependabot/secrets/public-key"
+                "/dependabot/secrets/public-key",
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension DependabotMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func dependabotGetRepoSecret(
+    static func dependabotGetRepoSecret(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -64,7 +64,7 @@ extension DependabotMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/dependabot/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
-    public struct CodeScanningListRecentAnalysesOptions: Codable, Sendable {
+public extension CodeScanningMethods {
+    struct CodeScanningListRecentAnalysesOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var toolName: CodeScanningAnalysisToolName?
@@ -81,7 +81,7 @@ extension CodeScanningMethods {
     ///   - sarifId: Filter analyses belonging to the same SARIF upload.
     ///   - direction: The direction to sort the results by.
     ///   - sort: The property by which to sort the results.
-    public static func codeScanningListRecentAnalyses(
+    static func codeScanningListRecentAnalyses(
         config: ClientConfig,
         options: CodeScanningListRecentAnalysesOptions,
         requestOptions: RequestOptions? = nil
@@ -93,7 +93,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/code-scanning/analyses"
+                "/code-scanning/analyses",
             ].joined(),
             config: config,
             query: [
@@ -110,7 +110,8 @@ extension CodeScanningMethods {
             decoder: .json,
             operationId: "codeScanningListRecentAnalyses",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -147,7 +148,7 @@ extension CodeScanningMethods {
     ///   - sarifId: Filter analyses belonging to the same SARIF upload.
     ///   - direction: The direction to sort the results by.
     ///   - sort: The property by which to sort the results.
-    public static func codeScanningListRecentAnalysesPaginated(
+    static func codeScanningListRecentAnalysesPaginated(
         config: ClientConfig,
         options: CodeScanningListRecentAnalysesOptions,
         requestOptions: RequestOptions? = nil
@@ -157,13 +158,13 @@ extension CodeScanningMethods {
         ) { $0.items }
     }
 
-    public struct CodeScanningListRecentAnalysesPage: Sendable {
+    struct CodeScanningListRecentAnalysesPage: Sendable {
         public let data: [CodeScanningAnalysis]
         public let items: [CodeScanningAnalysis]
         public let hasMore: Bool
     }
 
-    public static func codeScanningListRecentAnalysesPages(
+    static func codeScanningListRecentAnalysesPages(
         config: ClientConfig,
         options: CodeScanningListRecentAnalysesOptions,
         requestOptions: RequestOptions? = nil
@@ -179,7 +180,9 @@ extension CodeScanningMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     CodeScanningListRecentAnalysesPage(data: pageItems, items: pageItems, hasMore: true)
                 )

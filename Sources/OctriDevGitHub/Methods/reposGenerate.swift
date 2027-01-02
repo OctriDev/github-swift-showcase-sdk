@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Creates a new repository using a repository template. Use the `template_owner` and `template_repo` route
     /// parameters to specify the repository to use as the template. If the repository is not public, the authenticated
     /// user must own or be a member of an organization that owns the repository. To check if a repository is available
@@ -31,7 +31,7 @@ extension ReposMethods {
     ///     branch. Default: `false`.
     ///   - `private`: Either `true` to create a new private repository or `false` to
     ///     create a new public one.
-    public static func reposCreateUsingTemplate(
+    static func reposCreateUsingTemplate(
         config: ClientConfig,
         templateOwner: String,
         templateRepo: String,
@@ -57,7 +57,7 @@ extension ReposMethods {
                 sdkPathParameter("template_owner", templateOwner),
                 "/",
                 sdkPathParameter("template_repo", templateRepo),
-                "/generate"
+                "/generate",
             ].joined(),
             config: config,
             body: requestBody,
@@ -78,10 +78,10 @@ struct ReposCreateUsingTemplateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.owner, forKey: SdkCodingKey("owner"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.includeAllBranches, forKey: SdkCodingKey("include_all_branches"))
-        try keyedContainer.encodeIfPresent(self.`private`, forKey: SdkCodingKey("private"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(owner, forKey: SdkCodingKey("owner"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(includeAllBranches, forKey: SdkCodingKey("include_all_branches"))
+        try keyedContainer.encodeIfPresent(self.private, forKey: SdkCodingKey("private"))
     }
 }

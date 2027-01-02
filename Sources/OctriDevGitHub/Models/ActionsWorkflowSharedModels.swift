@@ -67,31 +67,31 @@ public struct Workflow: Codable, Sendable, SdkResource {
         self.htmlUrl = htmlUrl
         self.badgeUrl = badgeUrl
         self.deletedAt = deletedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
     }
 }
 
-extension Workflow {
-    public init(from decoder: Decoder) throws {
+public extension Workflow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.badgeUrl = try container.sdkDecodeRequired(.badgeUrl)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.deletedAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        path = try container.sdkDecodeRequired(.path)
+        state = try container.sdkDecodeRequired(.state)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        badgeUrl = try container.sdkDecodeRequired(.badgeUrl)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
     }
@@ -304,56 +304,56 @@ public struct WorkflowRun: Codable, Sendable, SdkResource {
         self.runStartedAt = runStartedAt
         self.previousAttemptUrl = previousAttemptUrl
         self.headRepositoryId = headRepositoryId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.runStartedAt {
             try sdkValidateDateTime("run_started_at", sdkWireString(value))
         }
     }
 }
 
-extension WorkflowRun {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.headBranch = try container.sdkDecodeIfPresent(.headBranch)
-        self.headSha = try container.sdkDecodeRequired(.headSha)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.runNumber = try container.sdkDecodeRequired(.runNumber)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.workflowId = try container.sdkDecodeRequired(.workflowId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.jobsUrl = try container.sdkDecodeRequired(.jobsUrl)
-        self.logsUrl = try container.sdkDecodeRequired(.logsUrl)
-        self.checkSuiteUrl = try container.sdkDecodeRequired(.checkSuiteUrl)
-        self.artifactsUrl = try container.sdkDecodeRequired(.artifactsUrl)
-        self.cancelUrl = try container.sdkDecodeRequired(.cancelUrl)
-        self.rerunUrl = try container.sdkDecodeRequired(.rerunUrl)
-        self.workflowUrl = try container.sdkDecodeRequired(.workflowUrl)
-        self.headCommit = try container.sdkDecodeIfPresent(.headCommit)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.headRepository = try container.sdkDecodeRequired(.headRepository)
-        self.displayTitle = try container.sdkDecodeRequired(.displayTitle)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.checkSuiteId = try container.sdkDecodeIfPresent(.checkSuiteId)
-        self.checkSuiteNodeId = try container.sdkDecodeIfPresent(.checkSuiteNodeId)
-        self.runAttempt = try container.sdkDecodeIfPresent(.runAttempt)
-        self.referencedWorkflows = try container.sdkDecodeIfPresent(.referencedWorkflows)
-        self.actor = try container.sdkDecodeIfPresent(.actor)
-        self.triggeringActor = try container.sdkDecodeIfPresent(.triggeringActor)
-        self.runStartedAt = try container.sdkDecodeIfPresent(.runStartedAt)
-        self.previousAttemptUrl = try container.sdkDecodeIfPresent(.previousAttemptUrl)
-        self.headRepositoryId = try container.sdkDecodeIfPresent(.headRepositoryId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.runStartedAt {
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        headBranch = try container.sdkDecodeIfPresent(.headBranch)
+        headSha = try container.sdkDecodeRequired(.headSha)
+        path = try container.sdkDecodeRequired(.path)
+        runNumber = try container.sdkDecodeRequired(.runNumber)
+        event = try container.sdkDecodeRequired(.event)
+        status = try container.sdkDecodeIfPresent(.status)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        workflowId = try container.sdkDecodeRequired(.workflowId)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        jobsUrl = try container.sdkDecodeRequired(.jobsUrl)
+        logsUrl = try container.sdkDecodeRequired(.logsUrl)
+        checkSuiteUrl = try container.sdkDecodeRequired(.checkSuiteUrl)
+        artifactsUrl = try container.sdkDecodeRequired(.artifactsUrl)
+        cancelUrl = try container.sdkDecodeRequired(.cancelUrl)
+        rerunUrl = try container.sdkDecodeRequired(.rerunUrl)
+        workflowUrl = try container.sdkDecodeRequired(.workflowUrl)
+        headCommit = try container.sdkDecodeIfPresent(.headCommit)
+        repository = try container.sdkDecodeRequired(.repository)
+        headRepository = try container.sdkDecodeRequired(.headRepository)
+        displayTitle = try container.sdkDecodeRequired(.displayTitle)
+        name = try container.sdkDecodeIfPresent(.name)
+        checkSuiteId = try container.sdkDecodeIfPresent(.checkSuiteId)
+        checkSuiteNodeId = try container.sdkDecodeIfPresent(.checkSuiteNodeId)
+        runAttempt = try container.sdkDecodeIfPresent(.runAttempt)
+        referencedWorkflows = try container.sdkDecodeIfPresent(.referencedWorkflows)
+        actor = try container.sdkDecodeIfPresent(.actor)
+        triggeringActor = try container.sdkDecodeIfPresent(.triggeringActor)
+        runStartedAt = try container.sdkDecodeIfPresent(.runStartedAt)
+        previousAttemptUrl = try container.sdkDecodeIfPresent(.previousAttemptUrl)
+        headRepositoryId = try container.sdkDecodeIfPresent(.headRepositoryId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = runStartedAt {
             try sdkValidateDateTime("run_started_at", sdkWireString(value))
         }
     }

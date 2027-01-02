@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotNamespace {
+public extension DependabotNamespace {
     /// Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
     /// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
     /// [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
     /// you must use an OAuth app token or a personal access token (classic).
-    public func repositoryAccessForEnterprise(
+    func repositoryAccessForEnterprise(
         enterprise: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotRepositoryAccessDetails {
-        return try await DependabotMethods.dependabotRepositoryAccessForEnterprise(
+        try await DependabotMethods.dependabotRepositoryAccessForEnterprise(
             config: config,
             enterprise: enterprise,
             page: page,
@@ -31,13 +31,13 @@ extension DependabotNamespace {
     /// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
     /// [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
     /// you must use an OAuth app token or a personal access token (classic).
-    public func repositoryAccessForEnterprisePaginated(
+    func repositoryAccessForEnterprisePaginated(
         enterprise: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<NullableSimpleRepository?, Swift.Error> {
-        return DependabotMethods.dependabotRepositoryAccessForEnterprisePaginated(
+        DependabotMethods.dependabotRepositoryAccessForEnterprisePaginated(
             config: config,
             enterprise: enterprise,
             page: page,
@@ -52,13 +52,13 @@ extension DependabotNamespace {
     /// "repository_ids_to_remove": [789] } ``` > [!NOTE] > The "Enterprise administration" fine-grained permission is
     /// not available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
     @discardableResult
-    public func updateRepositoryAccessForEnterprise(
+    func updateRepositoryAccessForEnterprise(
         enterprise: String,
         repositoryIdsToAdd: [Int]? = nil,
         repositoryIdsToRemove: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotUpdateRepositoryAccessForEnterprise(
+        try await DependabotMethods.dependabotUpdateRepositoryAccessForEnterprise(
             config: config,
             enterprise: enterprise,
             repositoryIdsToAdd: repositoryIdsToAdd,
@@ -75,12 +75,12 @@ extension DependabotNamespace {
     /// fine-grained permission is not available to callers. To use this API, you must use an OAuth app token or a
     /// personal access token (classic).
     @discardableResult
-    public func setRepositoryAccessDefaultLevelForEnterprise(
+    func setRepositoryAccessDefaultLevelForEnterprise(
         enterprise: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelForEnterpriseRequestBodyDefaultLevel,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotSetRepositoryAccessDefaultLevelForEnterprise(
+        try await DependabotMethods.dependabotSetRepositoryAccessDefaultLevelForEnterprise(
             config: config,
             enterprise: enterprise,
             defaultLevel: defaultLevel,
@@ -91,13 +91,13 @@ extension DependabotNamespace {
     /// Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. >
     /// [!NOTE] > This operation supports both server-to-server and user-to-server access. Unauthorized users will not
     /// see the existence of this endpoint.
-    public func repositoryAccessForOrg(
+    func repositoryAccessForOrg(
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependabotRepositoryAccessDetails {
-        return try await DependabotMethods.dependabotRepositoryAccessForOrg(
+        try await DependabotMethods.dependabotRepositoryAccessForOrg(
             config: config,
             org: org,
             page: page,
@@ -109,13 +109,13 @@ extension DependabotNamespace {
     /// Lists repositories that organization admins have allowed Dependabot to access when updating dependencies. >
     /// [!NOTE] > This operation supports both server-to-server and user-to-server access. Unauthorized users will not
     /// see the existence of this endpoint.
-    public func repositoryAccessForOrgPaginated(
+    func repositoryAccessForOrgPaginated(
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<NullableSimpleRepository?, Swift.Error> {
-        return DependabotMethods.dependabotRepositoryAccessForOrgPaginated(
+        DependabotMethods.dependabotRepositoryAccessForOrgPaginated(
             config: config,
             org: org,
             page: page,
@@ -130,13 +130,13 @@ extension DependabotNamespace {
     /// personal access tokens (classic) need the `write:org` scope to use this endpoint. **Example request body:**
     /// ```json { "repository_ids_to_add": [123, 456], "repository_ids_to_remove": [789] } ```
     @discardableResult
-    public func updateRepositoryAccessForOrg(
+    func updateRepositoryAccessForOrg(
         org: String,
         repositoryIdsToAdd: [Int]? = nil,
         repositoryIdsToRemove: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotUpdateRepositoryAccessForOrg(
+        try await DependabotMethods.dependabotUpdateRepositoryAccessForOrg(
             config: config,
             org: org,
             repositoryIdsToAdd: repositoryIdsToAdd,
@@ -152,12 +152,12 @@ extension DependabotNamespace {
     /// this endpoint. This operation supports both server-to-server and user-to-server access. OAuth app tokens and
     /// personal access tokens (classic) need the `write:org` scope to use this endpoint.
     @discardableResult
-    public func setRepositoryAccessDefaultLevel(
+    func setRepositoryAccessDefaultLevel(
         org: String,
         defaultLevel: DependabotSetRepositoryAccessDefaultLevelRequestBodyDefaultLevel,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependabotMethods.dependabotSetRepositoryAccessDefaultLevel(
+        try await DependabotMethods.dependabotSetRepositoryAccessDefaultLevel(
             config: config,
             org: org,
             defaultLevel: defaultLevel,

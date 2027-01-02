@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists all development environment secrets available in a repository without revealing their encrypted values.
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     ///
@@ -20,7 +20,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListRepoSecrets(
+    static func codespacesListRepoSecrets(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,13 +35,14 @@ extension CodespacesMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/codespaces/secrets"
+                "/codespaces/secrets",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "codespacesListRepoSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "codespacesListRepoSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListRepoSecretsPaginated(
+    static func codespacesListRepoSecretsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -77,13 +78,13 @@ extension CodespacesMethods {
         ) { $0.items }
     }
 
-    public struct CodespacesListRepoSecretsPage: Sendable {
+    struct CodespacesListRepoSecretsPage: Sendable {
         public let data: CodespacesListRepoSecretsResponse
         public let items: [RepoCodespacesSecret]
         public let hasMore: Bool
     }
 
-    public static func codespacesListRepoSecretsPages(
+    static func codespacesListRepoSecretsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -91,7 +92,7 @@ extension CodespacesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesListRepoSecretsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await codespacesListRepoSecrets(
@@ -103,12 +104,16 @@ extension CodespacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.secrets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     CodespacesListRepoSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

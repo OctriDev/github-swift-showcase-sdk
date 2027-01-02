@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
-    public struct IssuesListForAuthenticatedUserOptions: Codable, Sendable {
+public extension IssuesMethods {
+    struct IssuesListForAuthenticatedUserOptions: Codable, Sendable {
         public var filter: IssuesListForAuthenticatedUserFilter?
         public var state: IssuesListForAuthenticatedUserState?
         public var labels: String?
@@ -69,7 +69,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListForAuthenticatedUser(
+    static func issuesListForAuthenticatedUser(
         config: ClientConfig,
         options: IssuesListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListForAuthenticatedUser",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -129,7 +130,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListForAuthenticatedUserPaginated(
+    static func issuesListForAuthenticatedUserPaginated(
         config: ClientConfig,
         options: IssuesListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -139,13 +140,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListForAuthenticatedUserPage: Sendable {
+    struct IssuesListForAuthenticatedUserPage: Sendable {
         public let data: [Issue]
         public let items: [Issue]
         public let hasMore: Bool
     }
 
-    public static func issuesListForAuthenticatedUserPages(
+    static func issuesListForAuthenticatedUserPages(
         config: ClientConfig,
         options: IssuesListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -161,7 +162,9 @@ extension IssuesMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     IssuesListForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

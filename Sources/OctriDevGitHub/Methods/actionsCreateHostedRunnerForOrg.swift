@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
-    public struct ActionsCreateHostedRunnerForOrgOptions: Codable, Sendable {
+public extension ActionsMethods {
+    struct ActionsCreateHostedRunnerForOrgOptions: Codable, Sendable {
         public var org: String
         public var name: String
         public var image: ActionsCreateHostedRunnerForOrgRequestBodyImage
@@ -58,7 +58,7 @@ extension ActionsMethods {
     ///     IP. Note limit on account. To list limits on account, use `GET
     ///     actions/hosted-runners/limits`
     ///   - imageGen: Whether this runner should be used to generate custom images.
-    public static func actionsCreateHostedRunnerForOrg(
+    static func actionsCreateHostedRunnerForOrg(
         config: ClientConfig,
         options: ActionsCreateHostedRunnerForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -89,22 +89,22 @@ struct ActionsCreateHostedRunnerForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.image, forKey: SdkCodingKey("image"))
-        try keyedContainer.encode(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encode(self.runnerGroupId, forKey: SdkCodingKey("runner_group_id"))
-        try keyedContainer.encodeIfPresent(self.maximumRunners, forKey: SdkCodingKey("maximum_runners"))
-        try keyedContainer.encodeIfPresent(self.enableStaticIp, forKey: SdkCodingKey("enable_static_ip"))
-        try keyedContainer.encodeIfPresent(self.imageGen, forKey: SdkCodingKey("image_gen"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(image, forKey: SdkCodingKey("image"))
+        try keyedContainer.encode(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encode(runnerGroupId, forKey: SdkCodingKey("runner_group_id"))
+        try keyedContainer.encodeIfPresent(maximumRunners, forKey: SdkCodingKey("maximum_runners"))
+        try keyedContainer.encodeIfPresent(enableStaticIp, forKey: SdkCodingKey("enable_static_ip"))
+        try keyedContainer.encodeIfPresent(imageGen, forKey: SdkCodingKey("image_gen"))
     }
 
     init(options: ActionsMethods.ActionsCreateHostedRunnerForOrgOptions) {
-        self.name = options.name
-        self.image = options.image
-        self.size = options.size
-        self.runnerGroupId = options.runnerGroupId
-        self.maximumRunners = options.maximumRunners
-        self.enableStaticIp = options.enableStaticIp
-        self.imageGen = options.imageGen
+        name = options.name
+        image = options.image
+        size = options.size
+        runnerGroupId = options.runnerGroupId
+        maximumRunners = options.maximumRunners
+        enableStaticIp = options.enableStaticIp
+        imageGen = options.imageGen
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists all public repositories in the order that they were created. Note: - For GitHub Enterprise Server, this
     /// endpoint will only list repositories available to all users on the enterprise. - Pagination is powered
     /// exclusively by the `since` parameter. Use the Link header to get the URL for the next page of repositories.
@@ -15,7 +15,7 @@ extension ReposMethods {
     /// - Parameters:
     ///   - since: A repository ID. Only return repositories with an ID greater than
     ///     this ID.
-    public static func reposListPublic(
+    static func reposListPublic(
         config: ClientConfig,
         since: Int? = nil,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListPublic",
             options: requestOptions,
-            errors: ["422": ValidationError.self])
+            errors: ["422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -41,7 +42,7 @@ extension ReposMethods {
     /// - Parameters:
     ///   - since: A repository ID. Only return repositories with an ID greater than
     ///     this ID.
-    public static func reposListPublicPaginated(
+    static func reposListPublicPaginated(
         config: ClientConfig,
         since: Int? = nil,
         requestOptions: RequestOptions? = nil
@@ -49,18 +50,18 @@ extension ReposMethods {
         sdkItems(reposListPublicPages(config: config, since: since, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ReposListPublicPage: Sendable {
+    struct ReposListPublicPage: Sendable {
         public let data: [MinimalRepository]
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func reposListPublicPages(
+    static func reposListPublicPages(
         config: ClientConfig,
         since: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListPublicPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = since
             while true {
                 let pageItems = try await reposListPublic(
@@ -68,7 +69,9 @@ extension ReposMethods {
                     since: pageCursor,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListPublicPage(data: pageItems, items: pageItems, hasMore: true))
                 pageCursor = pageItems[pageItems.count - 1].id
             }

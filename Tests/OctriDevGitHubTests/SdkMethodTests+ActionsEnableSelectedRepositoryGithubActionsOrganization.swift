@@ -9,8 +9,8 @@ extension SdkMethodTests {
     func testActionsEnableSelectedRepositoryGithubActionsOrganization() async throws {
         let client = try mockClient()
         _ = try await client.actions.enableSelectedRepositoryGithubActionsOrganization(
-                    org: "org",
-                    repositoryId: 1
-                )
+            org: "org",
+            repositoryId: 1
+        )
     }
 }

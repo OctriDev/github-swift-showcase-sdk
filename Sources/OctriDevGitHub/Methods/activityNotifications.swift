@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActivityMethods {
+public extension ActivityMethods {
     /// List all notifications for the current user, sorted by most recently updated.
     ///
     /// - Parameters:
@@ -24,7 +24,7 @@ extension ActivityMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 50). For more information,
     ///     see "Using pagination in the REST API."
-    public static func activityListNotificationsForAuthenticatedUser(
+    static func activityListNotificationsForAuthenticatedUser(
         config: ClientConfig,
         all: Bool? = nil,
         participating: Bool? = nil,
@@ -34,11 +34,11 @@ extension ActivityMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [ThreadModel] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
-        if let before = before {
+        if let before {
             try sdkValidateDateTime("before", before)
         }
 
@@ -57,7 +57,8 @@ extension ActivityMethods {
             decoder: .json,
             operationId: "activityListNotificationsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -77,7 +78,7 @@ extension ActivityMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 50). For more information,
     ///     see "Using pagination in the REST API."
-    public static func activityListNotificationsForAuthenticatedUserPaginated(
+    static func activityListNotificationsForAuthenticatedUserPaginated(
         config: ClientConfig,
         all: Bool? = nil,
         participating: Bool? = nil,
@@ -101,13 +102,13 @@ extension ActivityMethods {
         ) { $0.items }
     }
 
-    public struct ActivityListNotificationsForAuthenticatedUserPage: Sendable {
+    struct ActivityListNotificationsForAuthenticatedUserPage: Sendable {
         public let data: [ThreadModel]
         public let items: [ThreadModel]
         public let hasMore: Bool
     }
 
-    public static func activityListNotificationsForAuthenticatedUserPages(
+    static func activityListNotificationsForAuthenticatedUserPages(
         config: ClientConfig,
         all: Bool? = nil,
         participating: Bool? = nil,
@@ -117,7 +118,7 @@ extension ActivityMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActivityListNotificationsForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await activityListNotificationsForAuthenticatedUser(
@@ -130,7 +131,9 @@ extension ActivityMethods {
                     perPage: perPage,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ActivityListNotificationsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

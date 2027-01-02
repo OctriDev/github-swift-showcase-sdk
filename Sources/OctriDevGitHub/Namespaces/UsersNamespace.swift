@@ -21,7 +21,7 @@ public final class UsersNamespace: Sendable {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await UsersMethods.usersList(
+        try await UsersMethods.usersList(
             config: config,
             since: since,
             perPage: perPage,
@@ -37,7 +37,7 @@ public final class UsersNamespace: Sendable {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return UsersMethods.usersListPaginated(
+        UsersMethods.usersListPaginated(
             config: config,
             since: since,
             perPage: perPage,
@@ -64,7 +64,7 @@ public final class UsersNamespace: Sendable {
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsersGetByUsernameResponse {
-        return try await UsersMethods.usersGetByUsername(
+        try await UsersMethods.usersGetByUsername(
             config: config,
             username: username,
             requestOptions: requestOptions

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
     /// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
     /// endpoint.
@@ -17,7 +17,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListPlans(
+    static func appsListPlans(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -34,7 +34,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListPlans",
             options: requestOptions,
-            errors: ["401": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -47,7 +48,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListPlansPaginated(
+    static func appsListPlansPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -58,19 +59,19 @@ extension AppsMethods {
         ) { $0.items }
     }
 
-    public struct AppsListPlansPage: Sendable {
+    struct AppsListPlansPage: Sendable {
         public let data: [MarketplaceListingPlan]
         public let items: [MarketplaceListingPlan]
         public let hasMore: Bool
     }
 
-    public static func appsListPlansPages(
+    static func appsListPlansPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AppsListPlansPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await appsListPlans(
@@ -79,7 +80,9 @@ extension AppsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(AppsListPlansPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

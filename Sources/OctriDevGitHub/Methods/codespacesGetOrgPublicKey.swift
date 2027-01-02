@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Gets a public key for an organization, which is required in order to encrypt secrets. You need to encrypt the
     /// value of a secret before you can create or update secrets. OAuth app tokens and personal access tokens (classic)
     /// need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func codespacesGetOrgPublicKey(
+    static func codespacesGetOrgPublicKey(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension CodespacesMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func codespacesGetOrgSecret(
+    static func codespacesGetOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -48,7 +48,7 @@ extension CodespacesMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/codespaces/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

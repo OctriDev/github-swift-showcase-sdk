@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposGetOrgRuleSuite")
         let actual = try await client.repos.getOrgRuleSuite(
-                    org: "org",
-                    ruleSuiteId: 1,
-                    includeMetadata: false
-                )
+            org: "org",
+            ruleSuiteId: 1,
+            includeMetadata: false
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposGetOrgRuleSuite", "404")
         await example.expectError(404) {
-        try await client.repos.getOrgRuleSuite(
-                    org: "org",
-                    ruleSuiteId: 1,
-                    includeMetadata: false
-                )
+            try await client.repos.getOrgRuleSuite(
+                org: "org",
+                ruleSuiteId: 1,
+                includeMetadata: false
+            )
         }
     }
 }

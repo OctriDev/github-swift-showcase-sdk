@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesCreateOrUpdateSecretForAuthenticatedUser")
         let actual = try await client.codespaces.createOrUpdateSecretForAuthenticatedUser(
-                    secretName: "Example Name",
-                    keyId: "012345678912345678",
-                    encryptedValue: "c2VjcmV0",
-                    selectedRepositoryIds: example.argument("selectedRepositoryIds")
-                )
+            secretName: "Example Name",
+            keyId: "012345678912345678",
+            encryptedValue: "c2VjcmV0",
+            selectedRepositoryIds: example.argument("selectedRepositoryIds")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codespacesCreateOrUpdateSecretForAuthenticatedUser", "404")
         await example.expectError(404) {
-        try await client.codespaces.createOrUpdateSecretForAuthenticatedUser(
-                    secretName: "Example Name",
-                    keyId: "012345678912345678",
-                    encryptedValue: "c2VjcmV0",
-                    selectedRepositoryIds: example.argument("selectedRepositoryIds")
-                )
+            try await client.codespaces.createOrUpdateSecretForAuthenticatedUser(
+                secretName: "Example Name",
+                keyId: "012345678912345678",
+                encryptedValue: "c2VjcmV0",
+                selectedRepositoryIds: example.argument("selectedRepositoryIds")
+            )
         }
     }
 }

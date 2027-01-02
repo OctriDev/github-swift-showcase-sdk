@@ -27,11 +27,11 @@ public struct CopilotGetCopilotCodingAgentPermissionsOrganizationResponse: Codab
     }
 }
 
-extension CopilotGetCopilotCodingAgentPermissionsOrganizationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotGetCopilotCodingAgentPermissionsOrganizationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabledRepositories = try container.sdkDecodeRequired(.enabledRepositories)
-        self.selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
+        enabledRepositories = try container.sdkDecodeRequired(.enabledRepositories)
+        selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
     }
 }
 
@@ -58,10 +58,10 @@ public struct CopilotSetCopilotContentExclusionForOrganizationResponse: Codable,
     }
 }
 
-extension CopilotSetCopilotContentExclusionForOrganizationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSetCopilotContentExclusionForOrganizationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -78,10 +78,10 @@ public struct CopilotCancelCopilotSeatAssignmentForUsersResponse: Codable, Senda
     }
 }
 
-extension CopilotCancelCopilotSeatAssignmentForUsersResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotCancelCopilotSeatAssignmentForUsersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.seatsCancelled = try container.sdkDecodeRequired(.seatsCancelled)
+        seatsCancelled = try container.sdkDecodeRequired(.seatsCancelled)
     }
 }
 
@@ -98,10 +98,10 @@ public struct CopilotCancelCopilotSeatAssignmentForTeamsResponse: Codable, Senda
     }
 }
 
-extension CopilotCancelCopilotSeatAssignmentForTeamsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotCancelCopilotSeatAssignmentForTeamsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.seatsCancelled = try container.sdkDecodeRequired(.seatsCancelled)
+        seatsCancelled = try container.sdkDecodeRequired(.seatsCancelled)
     }
 }
 
@@ -117,10 +117,10 @@ public struct CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueIt
     }
 }
 
-extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ifAnyMatch = try container.sdkDecodeRequired(.ifAnyMatch)
+        ifAnyMatch = try container.sdkDecodeRequired(.ifAnyMatch)
     }
 }
 
@@ -140,11 +140,11 @@ public struct CopilotListCopilotSeatsResponse: Codable, Sendable {
     }
 }
 
-extension CopilotListCopilotSeatsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotListCopilotSeatsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalSeats = try container.sdkDecodeIfPresent(.totalSeats)
-        self.seats = try container.sdkDecodeIfPresent(.seats)
+        totalSeats = try container.sdkDecodeIfPresent(.totalSeats)
+        seats = try container.sdkDecodeIfPresent(.seats)
     }
 }
 
@@ -160,10 +160,10 @@ public struct CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueIt
     }
 }
 
-extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ifNoneMatch = try container.sdkDecodeRequired(.ifNoneMatch)
+        ifNoneMatch = try container.sdkDecodeRequired(.ifNoneMatch)
     }
 }
 
@@ -193,13 +193,13 @@ public struct CopilotGetCopilotCloudAgentConfigurationResponseEnabledTools: Coda
     }
 }
 
-extension CopilotGetCopilotCloudAgentConfigurationResponseEnabledTools {
-    public init(from decoder: Decoder) throws {
+public extension CopilotGetCopilotCloudAgentConfigurationResponseEnabledTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.codeql = try container.sdkDecodeRequired(.codeql)
-        self.copilotCodeReview = try container.sdkDecodeRequired(.copilotCodeReview)
-        self.secretScanning = try container.sdkDecodeRequired(.secretScanning)
-        self.dependencyVulnerabilityChecks = try container.sdkDecodeRequired(.dependencyVulnerabilityChecks)
+        codeql = try container.sdkDecodeRequired(.codeql)
+        copilotCodeReview = try container.sdkDecodeRequired(.copilotCodeReview)
+        secretScanning = try container.sdkDecodeRequired(.secretScanning)
+        dependencyVulnerabilityChecks = try container.sdkDecodeRequired(.dependencyVulnerabilityChecks)
     }
 }
 
@@ -259,18 +259,18 @@ public struct CopilotGetCopilotCloudAgentConfigurationResponse: Codable, Sendabl
     }
 }
 
-extension CopilotGetCopilotCloudAgentConfigurationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotGetCopilotCloudAgentConfigurationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mcpConfiguration = try container.sdkDecodeIfPresent(.mcpConfiguration)
-        self.enabledTools = try container.sdkDecodeRequired(.enabledTools)
-        self.requireActionsWorkflowApproval = try container.sdkDecodeRequired(.requireActionsWorkflowApproval)
-        self.isFirewallEnabled = try container.sdkDecodeRequired(.isFirewallEnabled)
-        self.isFirewallRecommendedAllowlistEnabled =
+        mcpConfiguration = try container.sdkDecodeIfPresent(.mcpConfiguration)
+        enabledTools = try container.sdkDecodeRequired(.enabledTools)
+        requireActionsWorkflowApproval = try container.sdkDecodeRequired(.requireActionsWorkflowApproval)
+        isFirewallEnabled = try container.sdkDecodeRequired(.isFirewallEnabled)
+        isFirewallRecommendedAllowlistEnabled =
             try container.sdkDecodeRequired(.isFirewallRecommendedAllowlistEnabled)
-        self.customAllowlist = try container.sdkDecodeRequired(.customAllowlist)
-        self.isAutomationsEnabled = try container.sdkDecodeRequired(.isAutomationsEnabled)
-        self.requireWriteAccessForAutomationTriggers = try container.sdkDecodeRequired(
+        customAllowlist = try container.sdkDecodeRequired(.customAllowlist)
+        isAutomationsEnabled = try container.sdkDecodeRequired(.isAutomationsEnabled)
+        requireWriteAccessForAutomationTriggers = try container.sdkDecodeRequired(
             .requireWriteAccessForAutomationTriggers
         )
     }
@@ -293,11 +293,11 @@ public struct CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCus
     }
 }
 
-extension CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem {
-    public init(from decoder: Decoder) throws {
+public extension CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.propertyName = try container.sdkDecodeRequired(.propertyName)
-        self.values = try container.sdkDecodeRequired(.values)
+        propertyName = try container.sdkDecodeRequired(.propertyName)
+        values = try container.sdkDecodeRequired(.values)
     }
 }
 
@@ -319,11 +319,11 @@ public struct CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBo
     }
 }
 
-extension CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem {
-    public init(from decoder: Decoder) throws {
+public extension CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.propertyName = try container.sdkDecodeRequired(.propertyName)
-        self.values = try container.sdkDecodeRequired(.values)
+        propertyName = try container.sdkDecodeRequired(.propertyName)
+        values = try container.sdkDecodeRequired(.values)
     }
 }
 
@@ -340,10 +340,10 @@ public struct CopilotAddCopilotSeatsForTeamsResponse: Codable, Sendable {
     }
 }
 
-extension CopilotAddCopilotSeatsForTeamsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotAddCopilotSeatsForTeamsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.seatsCreated = try container.sdkDecodeRequired(.seatsCreated)
+        seatsCreated = try container.sdkDecodeRequired(.seatsCreated)
     }
 }
 
@@ -362,11 +362,11 @@ public struct CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationRe
     }
 }
 
-extension CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        repositories = try container.sdkDecodeRequired(.repositories)
     }
 }
 
@@ -383,10 +383,10 @@ public struct CopilotAddCopilotSeatsForUsersResponse: Codable, Sendable {
     }
 }
 
-extension CopilotAddCopilotSeatsForUsersResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotAddCopilotSeatsForUsersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.seatsCreated = try container.sdkDecodeRequired(.seatsCreated)
+        seatsCreated = try container.sdkDecodeRequired(.seatsCreated)
     }
 }
 
@@ -401,7 +401,6 @@ public indirect enum CopilotSetCopilotContentExclusionForOrganizationRequestBody
 }
 
 extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -422,8 +421,10 @@ extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem: 
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch(value): try container.encode(value)
-        case let .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch(value): try container.encode(value)
+        case let .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch(value): try container
+            .encode(value)
+        case let .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch(value): try container
+            .encode(value)
         }
     }
 }
@@ -432,27 +433,29 @@ extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch.self,
-            as: Self.copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch
+            as: copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch
         )
         closest.offer(
             CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch.self,
-            as: Self.copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch
+            as: copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch
         )
     }
 }
 
 extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
         if let value = try? container.decode(
             CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch.self
         ) {
-            return             .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch(value)
+            return .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch(value)
         }
         if let value = try? container.decode(
             CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch.self
         ) {
-            return             .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch(value)
+            return .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch(value)
         }
         return nil
     }

@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsUpdateIssueType")
         let actual = try await client.orgs.updateIssueType(
-                    org: "org",
-                    issueTypeId: 1,
-                    name: "Epic",
-                    isEnabled: true,
-                    description: "An issue type for a multi-week tracking of work",
-                    color: example.argument("color")
-                )
+            org: "org",
+            issueTypeId: 1,
+            name: "Epic",
+            isEnabled: true,
+            description: "An issue type for a multi-week tracking of work",
+            color: example.argument("color")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsUpdateIssueType", "404")
         await example.expectError(404) {
-        try await client.orgs.updateIssueType(
-                    org: "org",
-                    issueTypeId: 1,
-                    name: "Epic",
-                    isEnabled: true,
-                    description: "An issue type for a multi-week tracking of work",
-                    color: example.argument("color")
-                )
+            try await client.orgs.updateIssueType(
+                org: "org",
+                issueTypeId: 1,
+                name: "Epic",
+                isEnabled: true,
+                description: "An issue type for a multi-week tracking of work",
+                color: example.argument("color")
+            )
         }
     }
 }

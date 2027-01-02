@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// List items in an organization project with the saved view's filter applied.
     ///
     /// - Parameters:
@@ -25,7 +25,7 @@ extension ProjectsMethods {
     ///     pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func projectsListViewItemsForOrg(
+    static func projectsListViewItemsForOrg(
         config: ClientConfig,
         projectNumber: Int,
         org: String,
@@ -45,7 +45,7 @@ extension ProjectsMethods {
                 sdkPathParameter("project_number", projectNumber),
                 "/views/",
                 sdkPathParameter("view_number", viewNumber),
-                "/items"
+                "/items",
             ].joined(),
             config: config,
             query: [
@@ -57,7 +57,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projectsListViewItemsForOrg",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

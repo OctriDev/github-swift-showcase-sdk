@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeSecurityMethods {
+public extension CodeSecurityMethods {
     /// Sets a code security configuration as a default to be applied to new repositories in your organization. This
     /// configuration will be applied to the matching repository type (all, none, public, private and internal) by
     /// default when they are created. The authenticated user must be an administrator or security manager for the
@@ -24,7 +24,7 @@ extension CodeSecurityMethods {
     ///   - configurationId: The unique identifier of the code security configuration.
     ///   - defaultForNewRepos: Specify which types of repository this security
     ///     configuration should be applied to by default.
-    public static func codeSecuritySetConfigurationAsDefault(
+    static func codeSecuritySetConfigurationAsDefault(
         config: ClientConfig,
         org: String,
         configurationId: Int,
@@ -40,7 +40,7 @@ extension CodeSecurityMethods {
                 sdkPathParameter("org", org),
                 "/code-security/configurations/",
                 sdkPathParameter("configuration_id", configurationId),
-                "/defaults"
+                "/defaults",
             ].joined(),
             config: config,
             body: requestBody,
@@ -70,6 +70,6 @@ struct CodeSecuritySetConfigurationAsDefaultRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.defaultForNewRepos, forKey: SdkCodingKey("default_for_new_repos"))
+        try keyedContainer.encodeIfPresent(defaultForNewRepos, forKey: SdkCodingKey("default_for_new_repos"))
     }
 }

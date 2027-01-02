@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Creates or updates a repository secret with an encrypted value. Encrypt your secret using
     /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
     /// "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a repository to
@@ -25,7 +25,7 @@ extension AgentsMethods {
     ///     using the public key retrieved from the Get a repository public key
     ///     endpoint.
     ///   - keyId: ID of the key you used to encrypt the secret.
-    public static func agentsCreateOrUpdateRepoSecret(
+    static func agentsCreateOrUpdateRepoSecret(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -50,7 +50,7 @@ extension AgentsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/agents/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -68,7 +68,7 @@ struct AgentsCreateOrUpdateRepoSecretRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.encryptedValue, forKey: SdkCodingKey("encrypted_value"))
-        try keyedContainer.encode(self.keyId, forKey: SdkCodingKey("key_id"))
+        try keyedContainer.encode(encryptedValue, forKey: SdkCodingKey("encrypted_value"))
+        try keyedContainer.encode(keyId, forKey: SdkCodingKey("key_id"))
     }
 }

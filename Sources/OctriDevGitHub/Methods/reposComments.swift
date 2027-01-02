@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the commit comments for a specified repository. Comments are ordered by ascending ID. This endpoint
     /// supports the following custom media types. For more information, see "Media types." -
     /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
@@ -27,7 +27,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListCommitCommentsForRepo(
+    static func reposListCommitCommentsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,8 @@ extension ReposMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListCommitCommentsForRepo", options: requestOptions)
+            ], decoder: .json, operationId: "reposListCommitCommentsForRepo", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -65,7 +66,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListCommitCommentsForRepoPaginated(
+    static func reposListCommitCommentsForRepoPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -85,13 +86,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListCommitCommentsForRepoPage: Sendable {
+    struct ReposListCommitCommentsForRepoPage: Sendable {
         public let data: [CommitComment]
         public let items: [CommitComment]
         public let hasMore: Bool
     }
 
-    public static func reposListCommitCommentsForRepoPages(
+    static func reposListCommitCommentsForRepoPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -99,7 +100,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListCommitCommentsForRepoPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListCommitCommentsForRepo(
@@ -110,7 +111,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ReposListCommitCommentsForRepoPage(data: pageItems, items: pageItems, hasMore: true)
                 )

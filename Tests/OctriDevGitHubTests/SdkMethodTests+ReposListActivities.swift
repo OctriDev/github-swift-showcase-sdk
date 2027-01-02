@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListActivities")
         await example.expectRefusal {
-        try await client.repos.listActivities(
-                    options: ReposMethods.ReposListActivitiesOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        direction: example.argument("direction"),
-                        perPage: 30,
-                        before: "before",
-                        after: "after",
-                        ref: "ref",
-                        actor: "actor",
-                        timePeriod: example.argument("timePeriod"),
-                        activityType: example.argument("activityType")
-                    )
+            try await client.repos.listActivities(
+                options: ReposMethods.ReposListActivitiesOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    direction: example.argument("direction"),
+                    perPage: 30,
+                    before: "before",
+                    after: "after",
+                    ref: "ref",
+                    actor: "actor",
+                    timePeriod: example.argument("timePeriod"),
+                    activityType: example.argument("activityType")
                 )
+            )
         }
     }
 
@@ -31,20 +31,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposListActivities", "422")
         await example.expectError(422) {
-        try await client.repos.listActivities(
-                    options: ReposMethods.ReposListActivitiesOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        direction: example.argument("direction"),
-                        perPage: 30,
-                        before: "before",
-                        after: "after",
-                        ref: "ref",
-                        actor: "actor",
-                        timePeriod: example.argument("timePeriod"),
-                        activityType: example.argument("activityType")
-                    )
+            try await client.repos.listActivities(
+                options: ReposMethods.ReposListActivitiesOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    direction: example.argument("direction"),
+                    perPage: 30,
+                    before: "before",
+                    after: "after",
+                    ref: "ref",
+                    actor: "actor",
+                    timePeriod: example.argument("timePeriod"),
+                    activityType: example.argument("activityType")
                 )
+            )
         }
     }
 }

@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsNamespace {
+public extension AgentsNamespace {
     /// Lists all secrets available in an organization without revealing their encrypted values. Authenticated users
     /// must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
     /// `repo` scope is also required.
-    public func listOrgSecrets(
+    func listOrgSecrets(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListOrgSecretsResponse {
-        return try await AgentsMethods.agentsListOrgSecrets(
+        try await AgentsMethods.agentsListOrgSecrets(
             config: config,
             org: org,
             perPage: perPage,
@@ -31,13 +31,13 @@ extension AgentsNamespace {
     /// must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
     /// `repo` scope is also required.
-    public func listOrgSecretsPaginated(
+    func listOrgSecretsPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationActionsSecret, Swift.Error> {
-        return AgentsMethods.agentsListOrgSecretsPaginated(
+        AgentsMethods.agentsListOrgSecretsPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -50,20 +50,20 @@ extension AgentsNamespace {
     /// update secrets. Authenticated users must have collaborator access to a repository to create, update, or read
     /// secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     /// If the repository is private, the `repo` scope is also required.
-    public func getOrgPublicKey(org: String, requestOptions: RequestOptions? = nil) async throws -> ActionsPublicKey {
-        return try await AgentsMethods.agentsGetOrgPublicKey(config: config, org: org, requestOptions: requestOptions)
+    func getOrgPublicKey(org: String, requestOptions: RequestOptions? = nil) async throws -> ActionsPublicKey {
+        try await AgentsMethods.agentsGetOrgPublicKey(config: config, org: org, requestOptions: requestOptions)
     }
 
     /// Gets a single organization secret without revealing its encrypted value. The authenticated user must have
     /// collaborator access to a repository to create, update, or read secrets. OAuth tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
     /// personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getOrgSecret(
+    func getOrgSecret(
         org: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationActionsSecret {
-        return try await AgentsMethods.agentsGetOrgSecret(
+        try await AgentsMethods.agentsGetOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -77,7 +77,7 @@ extension AgentsNamespace {
     /// create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to
     /// use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint.
-    public func createOrUpdateOrgSecret(
+    func createOrUpdateOrgSecret(
         org: String,
         secretName: String,
         encryptedValue: String,
@@ -86,7 +86,7 @@ extension AgentsNamespace {
         selectedRepositoryIds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await AgentsMethods.agentsCreateOrUpdateOrgSecret(
+        try await AgentsMethods.agentsCreateOrUpdateOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -103,12 +103,12 @@ extension AgentsNamespace {
     /// `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func deleteOrgSecret(
+    func deleteOrgSecret(
         org: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsDeleteOrgSecret(
+        try await AgentsMethods.agentsDeleteOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -120,14 +120,14 @@ extension AgentsNamespace {
     /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
     /// secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     /// If the repository is private, the `repo` scope is also required.
-    public func listSelectedReposForOrgSecret(
+    func listSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListSelectedReposForOrgSecretResponse {
-        return try await AgentsMethods.agentsListSelectedReposForOrgSecret(
+        try await AgentsMethods.agentsListSelectedReposForOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -141,14 +141,14 @@ extension AgentsNamespace {
     /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
     /// secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     /// If the repository is private, the `repo` scope is also required.
-    public func listSelectedReposForOrgSecretPaginated(
+    func listSelectedReposForOrgSecretPaginated(
         org: String,
         secretName: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return AgentsMethods.agentsListSelectedReposForOrgSecretPaginated(
+        AgentsMethods.agentsListSelectedReposForOrgSecretPaginated(
             config: config,
             org: org,
             secretName: secretName,
@@ -159,20 +159,20 @@ extension AgentsNamespace {
     }
 }
 
-extension AgentsNamespace {
+public extension AgentsNamespace {
     /// Replaces all repositories for an organization secret when the `visibility` for repository access is set to
     /// `selected`. The visibility is set when you Create or update an organization secret. Authenticated users must
     /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
     /// `repo` scope is also required.
     @discardableResult
-    public func setSelectedReposForOrgSecret(
+    func setSelectedReposForOrgSecret(
         org: String,
         secretName: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsSetSelectedReposForOrgSecret(
+        try await AgentsMethods.agentsSetSelectedReposForOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -192,13 +192,13 @@ extension AgentsNamespace {
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
     /// OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func addSelectedRepoToOrgSecret(
+    func addSelectedRepoToOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsAddSelectedRepoToOrgSecret(
+        try await AgentsMethods.agentsAddSelectedRepoToOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -218,13 +218,13 @@ extension AgentsNamespace {
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
     /// `repo` scope is also required.
     @discardableResult
-    public func removeSelectedRepoFromOrgSecret(
+    func removeSelectedRepoFromOrgSecret(
         org: String,
         secretName: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsRemoveSelectedRepoFromOrgSecret(
+        try await AgentsMethods.agentsRemoveSelectedRepoFromOrgSecret(
             config: config,
             org: org,
             secretName: secretName,
@@ -236,14 +236,14 @@ extension AgentsNamespace {
     /// Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
     /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func listRepoSecrets(
+    func listRepoSecrets(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListRepoSecretsResponse {
-        return try await AgentsMethods.agentsListRepoSecrets(
+        try await AgentsMethods.agentsListRepoSecrets(
             config: config,
             owner: owner,
             repo: repo,
@@ -256,14 +256,14 @@ extension AgentsNamespace {
     /// Lists all secrets available in a repository without revealing their encrypted values. Authenticated users must
     /// have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func listRepoSecretsPaginated(
+    func listRepoSecretsPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsSecret, Swift.Error> {
-        return AgentsMethods.agentsListRepoSecretsPaginated(
+        AgentsMethods.agentsListRepoSecretsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -276,12 +276,12 @@ extension AgentsNamespace {
     /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
     /// update secrets. Anyone with read access to the repository can use this endpoint. If the repository is private,
     /// OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getRepoPublicKey(
+    func getRepoPublicKey(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsPublicKey {
-        return try await AgentsMethods.agentsGetRepoPublicKey(
+        try await AgentsMethods.agentsGetRepoPublicKey(
             config: config,
             owner: owner,
             repo: repo,
@@ -292,13 +292,13 @@ extension AgentsNamespace {
     /// Gets a single repository secret without revealing its encrypted value. The authenticated user must have
     /// collaborator access to the repository to use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
-    public func getRepoSecret(
+    func getRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsSecret {
-        return try await AgentsMethods.agentsGetRepoSecret(
+        try await AgentsMethods.agentsGetRepoSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -312,7 +312,7 @@ extension AgentsNamespace {
     /// "Encrypting secrets for the REST API." Authenticated users must have collaborator access to a repository to
     /// create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
-    public func createOrUpdateRepoSecret(
+    func createOrUpdateRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
@@ -320,7 +320,7 @@ extension AgentsNamespace {
         keyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await AgentsMethods.agentsCreateOrUpdateRepoSecret(
+        try await AgentsMethods.agentsCreateOrUpdateRepoSecret(
             config: config,
             owner: owner,
             repo: repo,
@@ -332,18 +332,18 @@ extension AgentsNamespace {
     }
 }
 
-extension AgentsNamespace {
+public extension AgentsNamespace {
     /// Deletes a secret in a repository using the secret name. Authenticated users must have collaborator access to a
     /// repository to create, update, or read secrets. OAuth tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint.
     @discardableResult
-    public func deleteRepoSecret(
+    func deleteRepoSecret(
         owner: String,
         repo: String,
         secretName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsDeleteRepoSecret(
+        try await AgentsMethods.agentsDeleteRepoSecret(
             config: config,
             owner: owner,
             repo: repo,

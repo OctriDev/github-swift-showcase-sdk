@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Delete an image version of custom image from the organization. OAuth tokens and personal access tokens (classic)
     /// need the `manage_runners:org` scope to use this endpoint.
     ///
@@ -15,7 +15,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - imageDefinitionId: Image definition ID of custom image
     ///   - version: Version of a custom image
-    public static func actionsDeleteCustomImageVersionFromOrg(
+    static func actionsDeleteCustomImageVersionFromOrg(
         config: ClientConfig,
         org: String,
         imageDefinitionId: Int,
@@ -32,7 +32,7 @@ extension ActionsMethods {
                 "/actions/hosted-runners/images/custom/",
                 sdkPathParameter("image_definition_id", imageDefinitionId),
                 "/versions/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -46,20 +46,20 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetHostedRunnersGithubOwnedImagesForOrg(
+    static func actionsGetHostedRunnersGithubOwnedImagesForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse {
         let responseEnvelope: SdkResponse<ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse> =
             try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/actions/hosted-runners/images/github-owned"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "actionsGetHostedRunnersGithubOwnedImagesForOrg",
-            options: requestOptions
-        )
+                "GET",
+                ["/orgs/", sdkPathParameter("org", org), "/actions/hosted-runners/images/github-owned"].joined(),
+                config: config,
+                decoder: .json,
+                operationId: "actionsGetHostedRunnersGithubOwnedImagesForOrg",
+                options: requestOptions
+            )
         return responseEnvelope.data
     }
 
@@ -67,7 +67,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetHostedRunnersPartnerImagesForOrg(
+    static func actionsGetHostedRunnersPartnerImagesForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil

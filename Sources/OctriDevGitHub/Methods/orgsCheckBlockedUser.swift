@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
     /// blocking the user, or if the user account has been identified as spam by GitHub.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckBlockedUser(
+    static func orgsCheckBlockedUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -38,7 +38,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsBlockUser(
+    static func orgsBlockUser(
         config: ClientConfig,
         org: String,
         username: String,
@@ -61,7 +61,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsUnblockUser(
+    static func orgsUnblockUser(
         config: ClientConfig,
         org: String,
         username: String,

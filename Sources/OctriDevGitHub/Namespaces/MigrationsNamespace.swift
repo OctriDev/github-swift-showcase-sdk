@@ -22,7 +22,7 @@ public final class MigrationsNamespace: Sendable {
         exclude: [MigrationsListForOrgExclude]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Migration] {
-        return try await MigrationsMethods.migrationsListForOrg(
+        try await MigrationsMethods.migrationsListForOrg(
             config: config,
             org: org,
             perPage: perPage,
@@ -41,7 +41,7 @@ public final class MigrationsNamespace: Sendable {
         exclude: [MigrationsListForOrgExclude]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Migration, Swift.Error> {
-        return MigrationsMethods.migrationsListForOrgPaginated(
+        MigrationsMethods.migrationsListForOrgPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -61,7 +61,7 @@ public final class MigrationsNamespace: Sendable {
         options: MigrationsMethods.MigrationsStartForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Migration {
-        return try await MigrationsMethods.migrationsStartForOrg(
+        try await MigrationsMethods.migrationsStartForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -77,7 +77,7 @@ public final class MigrationsNamespace: Sendable {
         exclude: [MigrationsGetStatusForOrgExclude]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Migration {
-        return try await MigrationsMethods.migrationsGetStatusForOrg(
+        try await MigrationsMethods.migrationsGetStatusForOrg(
             config: config,
             org: org,
             migrationId: migrationId,
@@ -95,7 +95,7 @@ public final class MigrationsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Migration] {
-        return try await MigrationsMethods.migrationsListForAuthenticatedUser(
+        try await MigrationsMethods.migrationsListForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -112,7 +112,7 @@ public final class MigrationsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Migration, Swift.Error> {
-        return MigrationsMethods.migrationsListForAuthenticatedUserPaginated(
+        MigrationsMethods.migrationsListForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -129,7 +129,7 @@ public final class MigrationsNamespace: Sendable {
         options: MigrationsMethods.MigrationsStartForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Migration {
-        return try await MigrationsMethods.migrationsStartForAuthenticatedUser(
+        try await MigrationsMethods.migrationsStartForAuthenticatedUser(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -141,7 +141,8 @@ public final class MigrationsNamespace: Sendable {
     /// its archive using the user migration archive endpoint.
     ///
     /// Fetches a single user migration. The response includes the `state` of the migration, which can be one of the
-    /// following values: * `pending` - the migration hasn't started yet. * `exporting` - the migration is in progress. *
+    /// following values: * `pending` - the migration hasn't started yet. * `exporting` - the migration is in progress.
+    /// *
     /// `exported` - the migration finished successfully. * `failed` - the migration failed. Once the migration has been
     /// `exported` you can download the migration archive.
     public func getStatusForAuthenticatedUser(
@@ -149,7 +150,7 @@ public final class MigrationsNamespace: Sendable {
         exclude: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Migration {
-        return try await MigrationsMethods.migrationsGetStatusForAuthenticatedUser(
+        try await MigrationsMethods.migrationsGetStatusForAuthenticatedUser(
             config: config,
             migrationId: migrationId,
             exclude: exclude,

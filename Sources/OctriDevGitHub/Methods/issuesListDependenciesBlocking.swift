@@ -7,13 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists the issues that a specified issue blocks in a repository. Use `page` and `per_page` to paginate the
     /// results; returned issues include their issue details.
     ///
     /// You can use the REST API to list the dependencies an issue is blocking. This endpoint supports the following
     /// custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+    /// -
     /// **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
@@ -29,7 +30,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListDependenciesBlocking(
+    static func issuesListDependenciesBlocking(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,7 +48,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/dependencies/blocking"
+                "/dependencies/blocking",
             ].joined(),
             config: config,
             query: [
@@ -57,7 +58,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListDependenciesBlocking",
             options: requestOptions,
-            errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self])
+            errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -66,7 +68,8 @@ extension IssuesMethods {
     ///
     /// You can use the REST API to list the dependencies an issue is blocking. This endpoint supports the following
     /// custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
-    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
+    /// -
     /// **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
     /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
     /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
@@ -82,7 +85,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListDependenciesBlockingPaginated(
+    static func issuesListDependenciesBlockingPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -104,13 +107,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListDependenciesBlockingPage: Sendable {
+    struct IssuesListDependenciesBlockingPage: Sendable {
         public let data: [Issue]
         public let items: [Issue]
         public let hasMore: Bool
     }
 
-    public static func issuesListDependenciesBlockingPages(
+    static func issuesListDependenciesBlockingPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -119,7 +122,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListDependenciesBlockingPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListDependenciesBlocking(
@@ -131,7 +134,9 @@ extension IssuesMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     IssuesListDependenciesBlockingPage(data: pageItems, items: pageItems, hasMore: true)
                 )

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningDeleteAnalysis")
         let actual = try await client.codeScanning.deleteAnalysis(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    analysisId: 1,
-                    confirmDelete: "confirm_delete"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            analysisId: 1,
+            confirmDelete: "confirm_delete"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("codeScanningDeleteAnalysis", "400")
         await example.expectError(400) {
-        try await client.codeScanning.deleteAnalysis(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    analysisId: 1,
-                    confirmDelete: "confirm_delete"
-                )
+            try await client.codeScanning.deleteAnalysis(
+                owner: "octocat",
+                repo: "Hello-World",
+                analysisId: 1,
+                confirmDelete: "confirm_delete"
+            )
         }
     }
 }

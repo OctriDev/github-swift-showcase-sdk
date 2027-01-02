@@ -49,6 +49,6 @@ struct CredentialsRevokeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.credentials, forKey: SdkCodingKey("credentials"))
+        try keyedContainer.encode(credentials, forKey: SdkCodingKey("credentials"))
     }
 }

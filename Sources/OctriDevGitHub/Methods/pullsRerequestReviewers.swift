@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
     /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
     /// information, see "Rate limits for the API" and "Best practices for using the REST API."
@@ -20,7 +20,7 @@ extension PullsMethods {
     ///   - pullNumber: The number that identifies the pull request.
     ///   - reviewers: An array of user `login`s whose reviews will be rerequested.
     ///   - teamReviewers: An array of team `slug`s whose reviews will be rerequested.
-    public static func pullsRerequestReviewers(
+    static func pullsRerequestReviewers(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/requested_reviewers/rerequest"
+                "/requested_reviewers/rerequest",
             ].joined(),
             config: config,
             body: requestBody,
@@ -59,7 +59,7 @@ struct PullsRerequestReviewersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.reviewers, forKey: SdkCodingKey("reviewers"))
-        try keyedContainer.encodeIfPresent(self.teamReviewers, forKey: SdkCodingKey("team_reviewers"))
+        try keyedContainer.encodeIfPresent(reviewers, forKey: SdkCodingKey("reviewers"))
+        try keyedContainer.encodeIfPresent(teamReviewers, forKey: SdkCodingKey("team_reviewers"))
     }
 }

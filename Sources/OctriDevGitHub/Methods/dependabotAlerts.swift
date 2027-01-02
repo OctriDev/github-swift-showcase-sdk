@@ -9,8 +9,8 @@ import Foundation
 
 public enum DependabotMethods {}
 
-extension DependabotMethods {
-    public struct DependabotListAlertsForEnterpriseOptions: Codable, Sendable {
+public extension DependabotMethods {
+    struct DependabotListAlertsForEnterpriseOptions: Codable, Sendable {
         public var enterprise: String
         public var classification: String?
         public var state: String?
@@ -120,7 +120,7 @@ extension DependabotMethods {
     ///     pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func dependabotListAlertsForEnterprise(
+    static func dependabotListAlertsForEnterprise(
         config: ClientConfig,
         options: DependabotListAlertsForEnterpriseOptions,
         requestOptions: RequestOptions? = nil
@@ -149,7 +149,8 @@ extension DependabotMethods {
             decoder: .json,
             operationId: "dependabotListAlertsForEnterprise",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationErrorSimple.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationErrorSimple.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

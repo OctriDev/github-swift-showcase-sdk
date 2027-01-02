@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
-    public struct TeamsUpdateLegacyOptions: Codable, Sendable {
+public extension TeamsMethods {
+    struct TeamsUpdateLegacyOptions: Codable, Sendable {
         public var teamId: Int
         public var name: String
         public var description: String?
@@ -68,7 +68,7 @@ extension TeamsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsUpdateLegacy(
+    static func teamsUpdateLegacy(
         config: ClientConfig,
         options: TeamsUpdateLegacyOptions,
         requestOptions: RequestOptions? = nil
@@ -104,23 +104,23 @@ extension TeamsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.privacy, forKey: SdkCodingKey("privacy"))
-            try keyedContainer.encodeIfPresent(self.notificationSetting, forKey: SdkCodingKey("notification_setting"))
-            try keyedContainer.encodeIfPresent(self.permission, forKey: SdkCodingKey("permission"))
-            try keyedContainer.encodeIfPresent(self.parentTeamId, forKey: SdkCodingKey("parent_team_id"))
-            try keyedContainer.encodeIfPresent(self.parentTeamSlug, forKey: SdkCodingKey("parent_team_slug"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(privacy, forKey: SdkCodingKey("privacy"))
+            try keyedContainer.encodeIfPresent(notificationSetting, forKey: SdkCodingKey("notification_setting"))
+            try keyedContainer.encodeIfPresent(permission, forKey: SdkCodingKey("permission"))
+            try keyedContainer.encodeIfPresent(parentTeamId, forKey: SdkCodingKey("parent_team_id"))
+            try keyedContainer.encodeIfPresent(parentTeamSlug, forKey: SdkCodingKey("parent_team_slug"))
         }
 
         init(options: TeamsUpdateLegacyOptions) {
-            self.name = options.name
-            self.description = options.description
-            self.privacy = options.privacy
-            self.notificationSetting = options.notificationSetting
-            self.permission = options.permission
-            self.parentTeamId = options.parentTeamId
-            self.parentTeamSlug = options.parentTeamSlug
+            name = options.name
+            description = options.description
+            privacy = options.privacy
+            notificationSetting = options.notificationSetting
+            permission = options.permission
+            parentTeamId = options.parentTeamId
+            parentTeamSlug = options.parentTeamSlug
         }
     }
 }

@@ -9,7 +9,6 @@ public indirect enum WebhookTeamEditedRepositoryCreatedAt: Sendable {
 }
 
 extension WebhookTeamEditedRepositoryCreatedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -58,10 +57,10 @@ public struct WebhookTeamEditedChangesDescription: Codable, Sendable {
     }
 }
 
-extension WebhookTeamEditedChangesDescription {
-    public init(from decoder: Decoder) throws {
+public extension WebhookTeamEditedChangesDescription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -86,12 +85,12 @@ public struct WebhookTeamEditedChangesRepositoryPermissionsFrom: Codable, Sendab
     }
 }
 
-extension WebhookTeamEditedChangesRepositoryPermissionsFrom {
-    public init(from decoder: Decoder) throws {
+public extension WebhookTeamEditedChangesRepositoryPermissionsFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeIfPresent(.admin)
-        self.pull = try container.sdkDecodeIfPresent(.pull)
-        self.push = try container.sdkDecodeIfPresent(.push)
+        admin = try container.sdkDecodeIfPresent(.admin)
+        pull = try container.sdkDecodeIfPresent(.pull)
+        push = try container.sdkDecodeIfPresent(.push)
     }
 }
 
@@ -108,10 +107,10 @@ public struct WebhookTeamEditedChangesNotificationSetting: Codable, Sendable {
     }
 }
 
-extension WebhookTeamEditedChangesNotificationSetting {
-    public init(from decoder: Decoder) throws {
+public extension WebhookTeamEditedChangesNotificationSetting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
+        from = try container.sdkDecodeRequired(.from)
     }
 }
 
@@ -168,17 +167,17 @@ public struct WebhookTeamEdited: Codable, Sendable {
     }
 }
 
-extension WebhookTeamEdited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookTeamEdited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.team = try container.sdkDecodeRequired(.team)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        organization = try container.sdkDecodeRequired(.organization)
+        sender = try container.sdkDecodeRequired(.sender)
+        team = try container.sdkDecodeRequired(.team)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 

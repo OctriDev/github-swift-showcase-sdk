@@ -15,7 +15,7 @@ enum OrgsArtifactsCommands: CommandGroup {
                 "--tags",
                 "--runtime-risks",
                 "--github-repository",
-                "--return-records"
+                "--return-records",
             ],
             run: runOrgsCreateArtifactDeploymentRecord
         ),
@@ -42,7 +42,7 @@ enum OrgsArtifactsCommands: CommandGroup {
                 "--repository",
                 "--status",
                 "--github-repository",
-                "--return-records"
+                "--return-records",
             ],
             run: runOrgsCreateArtifactStorageRecord
         ),

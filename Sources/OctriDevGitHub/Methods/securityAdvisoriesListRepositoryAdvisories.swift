@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityAdvisoriesMethods {
-    public struct SecurityAdvisoriesListRepositoryAdvisoriesOptions: Codable, Sendable {
+public extension SecurityAdvisoriesMethods {
+    struct SecurityAdvisoriesListRepositoryAdvisoriesOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var direction: SecurityAdvisoriesListGlobalAdvisoriesDirection?
@@ -62,7 +62,7 @@ extension SecurityAdvisoriesMethods {
     ///     information, see "Using pagination in the REST API."
     ///   - state: Filter by state of the repository advisories. Only advisories of
     ///     this state will be returned.
-    public static func securityAdvisoriesListRepositoryAdvisories(
+    static func securityAdvisoriesListRepositoryAdvisories(
         config: ClientConfig,
         options: SecurityAdvisoriesListRepositoryAdvisoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -78,7 +78,7 @@ extension SecurityAdvisoriesMethods {
                 sdkPathParameter("owner", options.owner),
                 "/",
                 sdkPathParameter("repo", options.repo),
-                "/security-advisories"
+                "/security-advisories",
             ].joined(),
             config: config,
             query: [
@@ -92,7 +92,8 @@ extension SecurityAdvisoriesMethods {
             decoder: .json,
             operationId: "securityAdvisoriesListRepositoryAdvisories",
             options: requestOptions,
-            errors: ["400": BasicError.self, "404": BasicError.self])
+            errors: ["400": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

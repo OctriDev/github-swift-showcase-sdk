@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Disables Copilot cloud agent for the specified organizations within the enterprise. The enterprise's coding
     /// agent policy must be set to `enabled_for_selected_orgs` before using this endpoint. Organizations can be
     /// specified by login or matched via custom properties. Only organizations that have Copilot enabled and belong to
@@ -24,7 +24,7 @@ extension CopilotMethods {
     ///     be included. This is a one-time operation, setting the property on an
     ///     organization in the future will not automatically update its coding agent
     ///     policy.
-    public static func copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
+    static func copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
         config: ClientConfig,
         enterprise: String,
         organizations: [String]? = nil,
@@ -41,7 +41,7 @@ extension CopilotMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/copilot/policies/coding_agent/organizations"
+                "/copilot/policies/coding_agent/organizations",
             ].joined(),
             config: config,
             body: requestBody,
@@ -64,7 +64,7 @@ struct CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBody: Enc
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.organizations, forKey: SdkCodingKey("organizations"))
-        try keyedContainer.encodeIfPresent(self.customProperties, forKey: SdkCodingKey("custom_properties"))
+        try keyedContainer.encodeIfPresent(organizations, forKey: SdkCodingKey("organizations"))
+        try keyedContainer.encodeIfPresent(customProperties, forKey: SdkCodingKey("custom_properties"))
     }
 }

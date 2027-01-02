@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
-    public struct UsersUpdateAuthenticatedOptions: Codable, Sendable {
+public extension UsersMethods {
+    struct UsersUpdateAuthenticatedOptions: Codable, Sendable {
         public var name: String?
         public var email: String?
         public var blog: String?
@@ -52,7 +52,7 @@ extension UsersMethods {
     ///   - location: The new location of the user.
     ///   - hireable: The new hiring availability of the user.
     ///   - bio: The new short biography of the user.
-    public static func usersUpdateAuthenticated(
+    static func usersUpdateAuthenticated(
         config: ClientConfig,
         options: UsersUpdateAuthenticatedOptions,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,7 @@ extension UsersMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,25 +93,25 @@ extension UsersMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
-            try keyedContainer.encodeIfPresent(self.blog, forKey: SdkCodingKey("blog"))
-            try keyedContainer.encodeIfPresent(self.twitterUsername, forKey: SdkCodingKey("twitter_username"))
-            try keyedContainer.encodeIfPresent(self.company, forKey: SdkCodingKey("company"))
-            try keyedContainer.encodeIfPresent(self.location, forKey: SdkCodingKey("location"))
-            try keyedContainer.encodeIfPresent(self.hireable, forKey: SdkCodingKey("hireable"))
-            try keyedContainer.encodeIfPresent(self.bio, forKey: SdkCodingKey("bio"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
+            try keyedContainer.encodeIfPresent(blog, forKey: SdkCodingKey("blog"))
+            try keyedContainer.encodeIfPresent(twitterUsername, forKey: SdkCodingKey("twitter_username"))
+            try keyedContainer.encodeIfPresent(company, forKey: SdkCodingKey("company"))
+            try keyedContainer.encodeIfPresent(location, forKey: SdkCodingKey("location"))
+            try keyedContainer.encodeIfPresent(hireable, forKey: SdkCodingKey("hireable"))
+            try keyedContainer.encodeIfPresent(bio, forKey: SdkCodingKey("bio"))
         }
 
         init(options: UsersUpdateAuthenticatedOptions) {
-            self.name = options.name
-            self.email = options.email
-            self.blog = options.blog
-            self.twitterUsername = options.twitterUsername
-            self.company = options.company
-            self.location = options.location
-            self.hireable = options.hireable
-            self.bio = options.bio
+            name = options.name
+            email = options.email
+            blog = options.blog
+            twitterUsername = options.twitterUsername
+            company = options.company
+            location = options.location
+            hireable = options.hireable
+            bio = options.bio
         }
     }
 }

@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testReposTestPushWebhook() async throws {
         let client = try mockClient()
         _ = try await client.repos.testPushWebhook(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    hookId: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            hookId: 1
+        )
     }
 
     func testReposTestPushWebhook404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposTestPushWebhook", "404")
         await example.expectError(404) {
-        try await client.repos.testPushWebhook(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    hookId: 1
-                )
+            try await client.repos.testPushWebhook(
+                owner: "octocat",
+                repo: "Hello-World",
+                hookId: 1
+            )
         }
     }
 }

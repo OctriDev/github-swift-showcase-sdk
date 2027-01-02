@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Gets all custom properties defined for an organization. Organization members can read these properties.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsCustomPropertiesForReposGetOrganizationDefinitions(
+    static func orgsCustomPropertiesForReposGetOrganizationDefinitions(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - properties: The array of custom properties to create or update.
-    public static func orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
+    static func orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions(
         config: ClientConfig,
         org: String,
         properties: [CustomProperty],
@@ -48,7 +48,8 @@ extension OrgsMethods {
     ) async throws -> [CustomProperty] {
         try validateItems("properties", properties, min: 1, max: 100)
 
-        let requestBody = OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody(properties: properties)
+        let requestBody =
+            OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestBody(properties: properties)
 
         let responseEnvelope: SdkResponse<[CustomProperty]> = try await sdkRequest(
             "PATCH",
@@ -68,7 +69,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - customPropertyName: The custom property name
-    public static func orgsCustomPropertiesForReposGetOrganizationDefinition(
+    static func orgsCustomPropertiesForReposGetOrganizationDefinition(
         config: ClientConfig,
         org: String,
         customPropertyName: String,
@@ -80,7 +81,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/properties/schema/",
-                sdkPathParameter("custom_property_name", customPropertyName)
+                sdkPathParameter("custom_property_name", customPropertyName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -97,6 +98,6 @@ struct OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionsRequestB
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.properties, forKey: SdkCodingKey("properties"))
+        try keyedContainer.encode(properties, forKey: SdkCodingKey("properties"))
     }
 }

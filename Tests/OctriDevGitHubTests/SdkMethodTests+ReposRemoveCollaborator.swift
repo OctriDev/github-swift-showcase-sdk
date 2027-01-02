@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testReposRemoveCollaborator() async throws {
         let client = try mockClient()
         _ = try await client.repos.removeCollaborator(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    username: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            username: "Example Name"
+        )
     }
 
     func testReposRemoveCollaborator403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("reposRemoveCollaborator", "403")
         await example.expectError(403) {
-        try await client.repos.removeCollaborator(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    username: "Example Name"
-                )
+            try await client.repos.removeCollaborator(
+                owner: "octocat",
+                repo: "Hello-World",
+                username: "Example Name"
+            )
         }
     }
 }

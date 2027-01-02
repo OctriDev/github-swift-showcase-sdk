@@ -21,10 +21,10 @@ public struct DeleteBudget: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeleteBudget {
-    public init(from decoder: Decoder) throws {
+public extension DeleteBudget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.id = try container.sdkDecodeRequired(.id)
+        message = try container.sdkDecodeRequired(.message)
+        id = try container.sdkDecodeRequired(.id)
     }
 }

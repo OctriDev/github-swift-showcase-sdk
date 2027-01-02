@@ -7,20 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsNamespace {
+public extension TeamsNamespace {
     /// Team members will include the members of child teams. To get a user's membership with a team, the team must be
     /// visible to the authenticated user. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the
     /// route `GET /organizations/{org_id}/team/{team_id}/memberships/{username}`. > [!NOTE] > The response contains the
     /// `state` of the membership and the member's `role`. The `role` for organization owners is set to `maintainer`.
     /// For more information about `maintainer` roles, see [Create a
     /// team](https://docs.github.com/rest/teams/teams#create-a-team).
-    public func getMembershipForUserInOrg(
+    func getMembershipForUserInOrg(
         org: String,
         teamSlug: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMembership {
-        return try await TeamsMethods.teamsGetMembershipForUserInOrg(
+        try await TeamsMethods.teamsGetMembershipForUserInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -44,14 +44,14 @@ extension TeamsNamespace {
     /// this endpoint will update the role of the team member's role. To update the membership of a team member, the
     /// authenticated user must be an organization owner or a team maintainer. > [!NOTE] > You can also specify a team
     /// by `org_id` and `team_id` using the route `PUT /organizations/{org_id}/team/{team_id}/memberships/{username}`.
-    public func addOrUpdateMembershipForUserInOrg(
+    func addOrUpdateMembershipForUserInOrg(
         org: String,
         teamSlug: String,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserInOrgRequestBodyRole? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMembership {
-        return try await TeamsMethods.teamsAddOrUpdateMembershipForUserInOrg(
+        try await TeamsMethods.teamsAddOrUpdateMembershipForUserInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -73,13 +73,13 @@ extension TeamsNamespace {
     /// specify a team by `org_id` and `team_id` using the route `DELETE
     /// /organizations/{org_id}/team/{team_id}/memberships/{username}`.
     @discardableResult
-    public func removeMembershipForUserInOrg(
+    func removeMembershipForUserInOrg(
         org: String,
         teamSlug: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsRemoveMembershipForUserInOrg(
+        try await TeamsMethods.teamsRemoveMembershipForUserInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -97,12 +97,12 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func getMembershipForUserLegacy(
+    func getMembershipForUserLegacy(
         teamId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMembership {
-        return try await TeamsMethods.teamsGetMembershipForUserLegacy(
+        try await TeamsMethods.teamsGetMembershipForUserLegacy(
             config: config,
             teamId: teamId,
             username: username,
@@ -129,13 +129,13 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func addOrUpdateMembershipForUserLegacy(
+    func addOrUpdateMembershipForUserLegacy(
         teamId: Int,
         username: String,
         role: TeamsAddOrUpdateMembershipForUserLegacyRequestBodyRole? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMembership {
-        return try await TeamsMethods.teamsAddOrUpdateMembershipForUserLegacy(
+        try await TeamsMethods.teamsAddOrUpdateMembershipForUserLegacy(
             config: config,
             teamId: teamId,
             username: username,
@@ -159,12 +159,12 @@ extension TeamsNamespace {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func removeMembershipForUserLegacy(
+    func removeMembershipForUserLegacy(
         teamId: Int,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsRemoveMembershipForUserLegacy(
+        try await TeamsMethods.teamsRemoveMembershipForUserLegacy(
             config: config,
             teamId: teamId,
             username: username,

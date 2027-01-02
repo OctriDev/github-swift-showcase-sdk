@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to
     /// identify the comment whose pin you want to remove.
     ///
@@ -19,7 +19,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
-    public static func issuesUnpinComment(
+    static func issuesUnpinComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/comments/",
                 sdkPathParameter("comment_id", commentId),
-                "/pin"
+                "/pin",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -46,7 +46,7 @@ extension IssuesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "503": ServiceUnavailable.self
+                "503": ServiceUnavailable.self,
             ]
         )
         return responseEnvelope.data

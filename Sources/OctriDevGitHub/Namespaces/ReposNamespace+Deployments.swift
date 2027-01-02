@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Simple filtering of deployments is available via query parameters:
-    public func listDeployments(
+    func listDeployments(
         options: ReposMethods.ReposListDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Deployment] {
-        return try await ReposMethods.reposListDeployments(
+        try await ReposMethods.reposListDeployments(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -21,11 +21,11 @@ extension ReposNamespace {
     }
 
     /// Simple filtering of deployments is available via query parameters:
-    public func listDeploymentsPaginated(
+    func listDeploymentsPaginated(
         options: ReposMethods.ReposListDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Deployment, Swift.Error> {
-        return ReposMethods.reposListDeploymentsPaginated(
+        ReposMethods.reposListDeploymentsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -56,11 +56,11 @@ extension ReposNamespace {
     /// changes on the system. In the compiled world this could be a flag to compile an application with debugging
     /// enabled. Merged branch response: You will see this response when GitHub automatically merges the base branch
     /// into the topic branch instead of creating a deployment. This…
-    public func createDeployment(
+    func createDeployment(
         options: ReposMethods.ReposCreateDeploymentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Deployment {
-        return try await ReposMethods.reposCreateDeployment(
+        try await ReposMethods.reposCreateDeployment(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -69,13 +69,13 @@ extension ReposNamespace {
 
     /// Retrieves a deployment from a repository by its deployment ID. Use this operation to inspect the deployment's
     /// ref, environment, task, and current record details.
-    public func getDeployment(
+    func getDeployment(
         owner: String,
         repo: String,
         deploymentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Deployment {
-        return try await ReposMethods.reposGetDeployment(
+        try await ReposMethods.reposGetDeployment(
             config: config,
             owner: owner,
             repo: repo,
@@ -92,13 +92,13 @@ extension ReposNamespace {
     /// deployment status. For more information, see "Create a deployment" and "Create a deployment status." OAuth app
     /// tokens and personal access tokens (classic) need the `repo` or `repo_deployment` scope to use this endpoint.
     @discardableResult
-    public func deleteDeployment(
+    func deleteDeployment(
         owner: String,
         repo: String,
         deploymentId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteDeployment(
+        try await ReposMethods.reposDeleteDeployment(
             config: config,
             owner: owner,
             repo: repo,
@@ -108,7 +108,7 @@ extension ReposNamespace {
     }
 
     /// Users with pull access can view deployment statuses for a deployment:
-    public func listDeploymentStatuses(
+    func listDeploymentStatuses(
         owner: String,
         repo: String,
         deploymentId: Int,
@@ -116,7 +116,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [DeploymentStatus] {
-        return try await ReposMethods.reposListDeploymentStatuses(
+        try await ReposMethods.reposListDeploymentStatuses(
             config: config,
             owner: owner,
             repo: repo,
@@ -128,7 +128,7 @@ extension ReposNamespace {
     }
 
     /// Users with pull access can view deployment statuses for a deployment:
-    public func listDeploymentStatusesPaginated(
+    func listDeploymentStatusesPaginated(
         owner: String,
         repo: String,
         deploymentId: Int,
@@ -136,7 +136,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DeploymentStatus, Swift.Error> {
-        return ReposMethods.reposListDeploymentStatusesPaginated(
+        ReposMethods.reposListDeploymentStatusesPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -149,11 +149,11 @@ extension ReposNamespace {
 
     /// Users with `push` access can create deployment statuses for a given deployment. OAuth app tokens and personal
     /// access tokens (classic) need the `repo_deployment` scope to use this endpoint.
-    public func createDeploymentStatus(
+    func createDeploymentStatus(
         options: ReposMethods.ReposCreateDeploymentStatusOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentStatus {
-        return try await ReposMethods.reposCreateDeploymentStatus(
+        try await ReposMethods.reposCreateDeploymentStatus(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -161,19 +161,19 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Retrieves a status record for a deployment in a repository. You must have pull access to the repository to view
     /// the deployment status.
     ///
     /// Users with pull access can view a deployment status for a deployment:
-    public func getDeploymentStatus(
+    func getDeploymentStatus(
         owner: String,
         repo: String,
         deploymentId: Int,
         statusId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeploymentStatus {
-        return try await ReposMethods.reposGetDeploymentStatus(
+        try await ReposMethods.reposGetDeploymentStatus(
             config: config,
             owner: owner,
             repo: repo,

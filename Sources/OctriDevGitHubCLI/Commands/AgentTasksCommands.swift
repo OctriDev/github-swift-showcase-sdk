@@ -16,7 +16,7 @@ enum AgentTasksCommands: CommandGroup {
                 "--state",
                 "--is-archived",
                 "--since",
-                "--creator-id"
+                "--creator-id",
             ],
             run: runAgentTasksListTasksForRepo
         ),

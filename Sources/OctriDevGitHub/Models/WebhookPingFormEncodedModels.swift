@@ -17,9 +17,9 @@ public struct WebhookPingFormEncoded: Codable, Sendable {
     }
 }
 
-extension WebhookPingFormEncoded {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPingFormEncoded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.payload = try container.sdkDecodeRequired(.payload)
+        payload = try container.sdkDecodeRequired(.payload)
     }
 }

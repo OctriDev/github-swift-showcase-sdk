@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
     /// results.
     ///
@@ -21,7 +21,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListReleaseAssets(
+    static func reposListReleaseAssets(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -39,13 +39,14 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/releases/",
                 sdkPathParameter("release_id", releaseId),
-                "/assets"
+                "/assets",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListReleaseAssets", options: requestOptions)
+            ], decoder: .json, operationId: "reposListReleaseAssets", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -62,7 +63,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListReleaseAssetsPaginated(
+    static func reposListReleaseAssetsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -84,13 +85,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListReleaseAssetsPage: Sendable {
+    struct ReposListReleaseAssetsPage: Sendable {
         public let data: [ReleaseAsset]
         public let items: [ReleaseAsset]
         public let hasMore: Bool
     }
 
-    public static func reposListReleaseAssetsPages(
+    static func reposListReleaseAssetsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -99,7 +100,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListReleaseAssetsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListReleaseAssets(
@@ -111,7 +112,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListReleaseAssetsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

@@ -21,15 +21,15 @@ public struct CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem: Codable,
     public init(repositoryId: Int, alertNumbers: [Int]) throws {
         self.repositoryId = repositoryId
         self.alertNumbers = alertNumbers
-            try validateItems("alert_numbers", self.alertNumbers, min: 1, max: nil)
+        try validateItems("alert_numbers", self.alertNumbers, min: 1, max: nil)
     }
 }
 
-extension CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem {
-    public init(from decoder: Decoder) throws {
+public extension CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.alertNumbers = try container.sdkDecodeRequired(.alertNumbers)
-            try validateItems("alert_numbers", self.alertNumbers, min: 1, max: nil)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        alertNumbers = try container.sdkDecodeRequired(.alertNumbers)
+        try validateItems("alert_numbers", alertNumbers, min: 1, max: nil)
     }
 }

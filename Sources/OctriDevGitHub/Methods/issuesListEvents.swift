@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
     /// issue, and paginate the results with `page` and `per_page`.
     ///
@@ -23,7 +23,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListEvents(
+    static func issuesListEvents(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -41,7 +41,7 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/events"
+                "/events",
             ].joined(),
             config: config,
             query: [
@@ -51,7 +51,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListEvents",
             options: requestOptions,
-            errors: ["410": BasicError.self])
+            errors: ["410": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -70,7 +71,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListEventsPaginated(
+    static func issuesListEventsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -92,13 +93,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListEventsPage: Sendable {
+    struct IssuesListEventsPage: Sendable {
         public let data: [IssueEventForIssue]
         public let items: [IssueEventForIssue]
         public let hasMore: Bool
     }
 
-    public static func issuesListEventsPages(
+    static func issuesListEventsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -107,7 +108,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListEventsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListEvents(
@@ -119,7 +120,9 @@ extension IssuesMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(IssuesListEventsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

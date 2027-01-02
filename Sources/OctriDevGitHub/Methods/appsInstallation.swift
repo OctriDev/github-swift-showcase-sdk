@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// List repositories that an app installation can access.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListReposAccessibleToInstallation(
+    static func appsListReposAccessibleToInstallation(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -32,7 +32,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "appsListReposAccessibleToInstallation",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -43,7 +44,7 @@ extension AppsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListReposAccessibleToInstallationPaginated(
+    static func appsListReposAccessibleToInstallationPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -59,19 +60,19 @@ extension AppsMethods {
         ) { $0.items }
     }
 
-    public struct AppsListReposAccessibleToInstallationPage: Sendable {
+    struct AppsListReposAccessibleToInstallationPage: Sendable {
         public let data: AppsListReposAccessibleToInstallationResponse
         public let items: [AppsListReposAccessibleToInstallationResponseRepositoriesItem]
         public let hasMore: Bool
     }
 
-    public static func appsListReposAccessibleToInstallationPages(
+    static func appsListReposAccessibleToInstallationPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AppsListReposAccessibleToInstallationPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await appsListReposAccessibleToInstallation(
@@ -81,12 +82,16 @@ extension AppsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositories
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     AppsListReposAccessibleToInstallationPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

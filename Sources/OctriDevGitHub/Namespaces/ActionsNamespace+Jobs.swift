@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Gets a specific job in a workflow run. Anyone with read access to the repository can use this endpoint. If the
     /// repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
-    public func getJobForWorkflowRun(
+    func getJobForWorkflowRun(
         owner: String,
         repo: String,
         jobId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Job {
-        return try await ActionsMethods.actionsGetJobForWorkflowRun(
+        try await ActionsMethods.actionsGetJobForWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -31,13 +31,13 @@ extension ActionsNamespace {
     /// repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func downloadJobLogsForWorkflowRun(
+    func downloadJobLogsForWorkflowRun(
         owner: String,
         repo: String,
         jobId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDownloadJobLogsForWorkflowRun(
+        try await ActionsMethods.actionsDownloadJobLogsForWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -48,7 +48,7 @@ extension ActionsNamespace {
 
     /// Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access tokens (classic)
     /// need the `repo` scope to use this endpoint.
-    public func reRunJobForWorkflowRun(
+    func reRunJobForWorkflowRun(
         owner: String,
         repo: String,
         jobId: Int,
@@ -56,7 +56,7 @@ extension ActionsNamespace {
         enableDebugger: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsReRunJobForWorkflowRun(
+        try await ActionsMethods.actionsReRunJobForWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -73,14 +73,14 @@ extension ActionsNamespace {
     /// endpoint. Anyone with read access to the repository can use this endpoint. If the repository is private, OAuth
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func downloadStepLogsForWorkflowRunJob(
+    func downloadStepLogsForWorkflowRunJob(
         owner: String,
         repo: String,
         jobId: Int,
         stepNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDownloadStepLogsForWorkflowRunJob(
+        try await ActionsMethods.actionsDownloadStepLogsForWorkflowRunJob(
             config: config,
             owner: owner,
             repo: repo,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
     /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
@@ -21,7 +21,7 @@ extension AgentsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func agentsListRepoVariables(
+    static func agentsListRepoVariables(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,13 +36,14 @@ extension AgentsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/agents/variables"
+                "/agents/variables",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "agentsListRepoVariables", options: requestOptions)
+            ], decoder: .json, operationId: "agentsListRepoVariables", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -59,7 +60,7 @@ extension AgentsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func agentsListRepoVariablesPaginated(
+    static func agentsListRepoVariablesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -79,13 +80,13 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct AgentsListRepoVariablesPage: Sendable {
+    struct AgentsListRepoVariablesPage: Sendable {
         public let data: AgentsListRepoVariablesResponse
         public let items: [ActionsVariable]
         public let hasMore: Bool
     }
 
-    public static func agentsListRepoVariablesPages(
+    static func agentsListRepoVariablesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -93,7 +94,7 @@ extension AgentsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentsListRepoVariablesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await agentsListRepoVariables(
@@ -105,12 +106,16 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.variables
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     AgentsListRepoVariablesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

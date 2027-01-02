@@ -56,17 +56,17 @@ public struct WebhookInstallationCreated: Codable, Sendable {
     }
 }
 
-extension WebhookInstallationCreated {
-    public init(from decoder: Decoder) throws {
+public extension WebhookInstallationCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.installation = try container.sdkDecodeRequired(.installation)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repositories = try container.sdkDecodeIfPresent(.repositories)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.requester = try container.sdkDecodeIfPresent(.requester)
+        action = try container.sdkDecodeRequired(.action)
+        installation = try container.sdkDecodeRequired(.installation)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repositories = try container.sdkDecodeIfPresent(.repositories)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        requester = try container.sdkDecodeIfPresent(.requester)
     }
 }
 

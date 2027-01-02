@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets a public release with the specified release ID. > [!NOTE] > This returns an `upload_url` key corresponding
     /// to the endpoint for uploading release assets. This key is a hypermedia resource. For more information, see
     /// "Getting started with the REST API."
@@ -18,7 +18,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - releaseId: The unique identifier of the release.
-    public static func reposGetRelease(
+    static func reposGetRelease(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/releases/",
-                sdkPathParameter("release_id", releaseId)
+                sdkPathParameter("release_id", releaseId),
             ].joined(),
             config: config,
             decoder: .json,

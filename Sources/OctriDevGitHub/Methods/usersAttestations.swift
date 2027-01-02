@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by a
     /// user. The collection of attestations returned by this endpoint is filtered according to the authenticated user's
     /// permissions; if the authenticated user cannot read a repository, the attestations associated with that
@@ -32,7 +32,7 @@ extension UsersMethods {
     ///   - predicateType: Optional filter for fetching attestations with a given
     ///     predicate type. This option accepts `provenance`, `sbom`, `release`, or
     ///     freeform text for custom predicate types.
-    public static func usersListAttestationsBulk(
+    static func usersListAttestationsBulk(
         config: ClientConfig,
         username: String,
         subjectDigests: [String],
@@ -57,7 +57,8 @@ extension UsersMethods {
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("before", value: before),
                 SdkQueryParameter("after", value: after),
-            ], body: requestBody, decoder: .json, operationId: "usersListAttestationsBulk", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "usersListAttestationsBulk", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -68,7 +69,7 @@ struct UsersListAttestationsBulkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.subjectDigests, forKey: SdkCodingKey("subject_digests"))
-        try keyedContainer.encodeIfPresent(self.predicateType, forKey: SdkCodingKey("predicate_type"))
+        try keyedContainer.encode(subjectDigests, forKey: SdkCodingKey("subject_digests"))
+        try keyedContainer.encodeIfPresent(predicateType, forKey: SdkCodingKey("predicate_type"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
@@ -16,7 +16,7 @@ extension ActionsMethods {
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
     ///   - selectedRepositoryIds: List of repository IDs that can access the runner
     ///     group.
-    public static func actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
+    static func actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -34,7 +34,7 @@ extension ActionsMethods {
                 sdkPathParameter("org", org),
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             body: requestBody,
@@ -54,7 +54,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func actionsAddRepoAccessToSelfHostedRunnerGroupInOrg(
+    static func actionsAddRepoAccessToSelfHostedRunnerGroupInOrg(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
@@ -69,7 +69,7 @@ extension ActionsMethods {
                 "/actions/runner-groups/",
                 sdkPathParameter("runner_group_id", runnerGroupId),
                 "/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -85,6 +85,6 @@ struct ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+        try keyedContainer.encode(selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
     }
 }

@@ -22,7 +22,7 @@ public final class SecurityAdvisoriesNamespace: Sendable {
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesListGlobalAdvisoriesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GlobalAdvisory] {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesListGlobalAdvisories(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesListGlobalAdvisories(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class SecurityAdvisoriesNamespace: Sendable {
         ghsaId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GlobalAdvisory {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesGetGlobalAdvisory(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesGetGlobalAdvisory(
             config: config,
             ghsaId: ghsaId,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class SecurityAdvisoriesNamespace: Sendable {
         state: SecurityAdvisoriesListOrgRepositoryAdvisoriesState? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RepositoryAdvisory] {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesListOrgRepositoryAdvisories(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesListOrgRepositoryAdvisories(
             config: config,
             org: org,
             direction: direction,
@@ -76,7 +76,7 @@ public final class SecurityAdvisoriesNamespace: Sendable {
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesListRepositoryAdvisoriesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RepositoryAdvisory] {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesListRepositoryAdvisories(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesListRepositoryAdvisories(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class SecurityAdvisoriesNamespace: Sendable {
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreateRepositoryAdvisoryOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryAdvisory {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesCreateRepositoryAdvisory(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesCreateRepositoryAdvisory(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -103,7 +103,7 @@ public final class SecurityAdvisoriesNamespace: Sendable {
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryAdvisory {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesCreatePrivateVulnerabilityReport(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesCreatePrivateVulnerabilityReport(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -122,7 +122,7 @@ public final class SecurityAdvisoriesNamespace: Sendable {
         ghsaId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryAdvisory {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesGetRepositoryAdvisory(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesGetRepositoryAdvisory(
             config: config,
             owner: owner,
             repo: repo,
@@ -139,7 +139,7 @@ public final class SecurityAdvisoriesNamespace: Sendable {
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesUpdateRepositoryAdvisoryOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryAdvisory {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesUpdateRepositoryAdvisory(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesUpdateRepositoryAdvisory(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -147,20 +147,20 @@ public final class SecurityAdvisoriesNamespace: Sendable {
     }
 }
 
-extension SecurityAdvisoriesNamespace {
+public extension SecurityAdvisoriesNamespace {
     /// If you want a CVE identification number for the security vulnerability in your project, and don't already have
     /// one, you can request a CVE identification number from GitHub. For more information see "Requesting a CVE
     /// identification number." You may request a CVE for public repositories, but cannot do so for private
     /// repositories. In order to request a CVE for a repository security advisory, the authenticated user must be a
     /// security manager or administrator of that repository. OAuth app tokens and personal access tokens (classic) need
     /// the `repo` or `repository_advisories:write` scope to use this endpoint.
-    public func createRepositoryAdvisoryCveRequest(
+    func createRepositoryAdvisoryCveRequest(
         owner: String,
         repo: String,
         ghsaId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
             config: config,
             owner: owner,
             repo: repo,
@@ -174,13 +174,13 @@ extension SecurityAdvisoriesNamespace {
     /// reporter of a privately reported vulnerability can also create one while they remain a collaborator on the
     /// security advisory. > [!NOTE] > Forking a repository happens asynchronously. You may have to wait up to 5 minutes
     /// before you can access the fork.
-    public func createFork(
+    func createFork(
         owner: String,
         repo: String,
         ghsaId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> FullRepository {
-        return try await SecurityAdvisoriesMethods.securityAdvisoriesCreateFork(
+        try await SecurityAdvisoriesMethods.securityAdvisoriesCreateFork(
             config: config,
             owner: owner,
             repo: repo,

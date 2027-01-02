@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists all organizations, in the order that they were created. > [!NOTE] > Pagination is powered exclusively by
     /// the `since` parameter. Use the Link header to get the URL for the next page of organizations.
     ///
@@ -16,7 +16,7 @@ extension OrgsMethods {
     ///     than this ID.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func orgsList(
+    static func orgsList(
         config: ClientConfig,
         since: Int? = nil,
         perPage: Int? = nil,
@@ -29,7 +29,8 @@ extension OrgsMethods {
             query: [
                 SdkQueryParameter("since", value: since),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "orgsList", options: requestOptions)
+            ], decoder: .json, operationId: "orgsList", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -41,7 +42,7 @@ extension OrgsMethods {
     ///     than this ID.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func orgsListPaginated(
+    static func orgsListPaginated(
         config: ClientConfig,
         since: Int? = nil,
         perPage: Int? = nil,
@@ -52,19 +53,19 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListPage: Sendable {
+    struct OrgsListPage: Sendable {
         public let data: [OrganizationSimple]
         public let items: [OrganizationSimple]
         public let hasMore: Bool
     }
 
-    public static func orgsListPages(
+    static func orgsListPages(
         config: ClientConfig,
         since: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = since
             while true {
                 let pageItems = try await orgsList(
@@ -73,7 +74,9 @@ extension OrgsMethods {
                     perPage: perPage,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsListPage(data: pageItems, items: pageItems, hasMore: true))
                 pageCursor = pageItems[pageItems.count - 1].id
             }

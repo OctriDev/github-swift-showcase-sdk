@@ -22,10 +22,10 @@ public struct HostedComputeListNetworkConfigurationsForOrgResponse: Codable, Sen
     }
 }
 
-extension HostedComputeListNetworkConfigurationsForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension HostedComputeListNetworkConfigurationsForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.networkConfigurations = try container.sdkDecodeRequired(.networkConfigurations)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        networkConfigurations = try container.sdkDecodeRequired(.networkConfigurations)
     }
 }

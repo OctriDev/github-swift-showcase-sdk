@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetJobForWorkflowRun")
         await example.expectRefusal {
-        try await client.actions.getJobForWorkflowRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    jobId: 1
-                )
+            try await client.actions.getJobForWorkflowRun(
+                owner: "octocat",
+                repo: "Hello-World",
+                jobId: 1
+            )
         }
     }
 }

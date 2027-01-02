@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// For organization-owned repositories, the list of collaborators includes outside collaborators, organization
     /// members that are direct collaborators, organization members with access through team memberships, organization
     /// members with access through default organization permissions, and organization owners. The `permissions` hash
@@ -18,7 +18,7 @@ extension ReposNamespace {
     /// authenticated user must have write, maintain, or admin privileges on the repository to use this endpoint. For
     /// organization-owned repositories, the authenticated user needs to be a member of the organization. OAuth app
     /// tokens and personal access tokens (classic) need the `read:org` and `repo` scopes to use this endpoint.
-    public func listCollaborators(
+    func listCollaborators(
         owner: String,
         repo: String,
         affiliation: ReposListCollaboratorsAffiliation? = nil,
@@ -27,7 +27,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Collaborator] {
-        return try await ReposMethods.reposListCollaborators(
+        try await ReposMethods.reposListCollaborators(
             config: config,
             owner: owner,
             repo: repo,
@@ -49,7 +49,7 @@ extension ReposNamespace {
     /// authenticated user must have write, maintain, or admin privileges on the repository to use this endpoint. For
     /// organization-owned repositories, the authenticated user needs to be a member of the organization. OAuth app
     /// tokens and personal access tokens (classic) need the `read:org` and `repo` scopes to use this endpoint.
-    public func listCollaboratorsPaginated(
+    func listCollaboratorsPaginated(
         owner: String,
         repo: String,
         affiliation: ReposListCollaboratorsAffiliation? = nil,
@@ -58,7 +58,7 @@ extension ReposNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Collaborator, Swift.Error> {
-        return ReposMethods.reposListCollaboratorsPaginated(
+        ReposMethods.reposListCollaboratorsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -77,13 +77,13 @@ extension ReposNamespace {
     /// OAuth app tokens and personal access tokens (classic) need the `read:org` and `repo` scopes to use this
     /// endpoint.
     @discardableResult
-    public func checkCollaborator(
+    func checkCollaborator(
         owner: String,
         repo: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposCheckCollaborator(
+        try await ReposMethods.reposCheckCollaborator(
             config: config,
             owner: owner,
             repo: repo,
@@ -103,14 +103,14 @@ extension ReposNamespace {
     /// permission levels, see "Repository permission levels for an organization". There are restrictions on which
     /// permissions can be granted to organization members when an organization base role is in place. In this case, the
     /// role being given must be equal to or higher than the org base permission.…
-    public func addCollaborator(
+    func addCollaborator(
         owner: String,
         repo: String,
         username: String,
         permission: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryInvitation {
-        return try await ReposMethods.reposAddCollaborator(
+        try await ReposMethods.reposAddCollaborator(
             config: config,
             owner: owner,
             repo: repo,
@@ -133,13 +133,13 @@ extension ReposNamespace {
     /// permission updates might take some extra time to complete in the background. For more information on fork
     /// permissions, see "About permissions and visibility of forks".
     @discardableResult
-    public func removeCollaborator(
+    func removeCollaborator(
         owner: String,
         repo: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposRemoveCollaborator(
+        try await ReposMethods.reposRemoveCollaborator(
             config: config,
             owner: owner,
             repo: repo,
@@ -155,13 +155,13 @@ extension ReposNamespace {
     /// repository. The calculated permissions are the highest role assigned to the collaborator after considering all
     /// sources of grants, including: repo, teams, organization, and enterprise. There is presently not a way to
     /// differentiate between an organization level grant and a repository level grant from this endpoint response.
-    public func getCollaboratorPermissionLevel(
+    func getCollaboratorPermissionLevel(
         owner: String,
         repo: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryCollaboratorPermission {
-        return try await ReposMethods.reposGetCollaboratorPermissionLevel(
+        try await ReposMethods.reposGetCollaboratorPermissionLevel(
             config: config,
             owner: owner,
             repo: repo,

@@ -62,10 +62,10 @@ public struct OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem: Codable
         self.githubRepository = githubRepository
         self.tags = tags
         self.runtimeRisks = runtimeRisks
-            try validateLength("name", self.name, min: 1, max: 256)
-            try validateLength("digest", self.digest, min: 71, max: 71)
-            try sdkValidatePattern("digest", self.digest, #"^sha256:[a-f0-9]{64}$"#)
-            try validateLength("deployment_name", self.deploymentName, min: 1, max: 256)
+        try validateLength("name", self.name, min: 1, max: 256)
+        try validateLength("digest", self.digest, min: 71, max: 71)
+        try sdkValidatePattern("digest", self.digest, #"^sha256:[a-f0-9]{64}$"#)
+        try validateLength("deployment_name", self.deploymentName, min: 1, max: 256)
         if let value = self.version {
             try validateLength("version", value, min: nil, max: 100)
         }
@@ -79,29 +79,29 @@ public struct OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem: Codable
     }
 }
 
-extension OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem {
-    public init(from decoder: Decoder) throws {
+public extension OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.digest = try container.sdkDecodeRequired(.digest)
-        self.deploymentName = try container.sdkDecodeRequired(.deploymentName)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.githubRepository = try container.sdkDecodeIfPresent(.githubRepository)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.runtimeRisks = try container.sdkDecodeIfPresent(.runtimeRisks)
-            try validateLength("name", self.name, min: 1, max: 256)
-            try validateLength("digest", self.digest, min: 71, max: 71)
-            try sdkValidatePattern("digest", self.digest, #"^sha256:[a-f0-9]{64}$"#)
-            try validateLength("deployment_name", self.deploymentName, min: 1, max: 256)
-        if let value = self.version {
+        name = try container.sdkDecodeRequired(.name)
+        digest = try container.sdkDecodeRequired(.digest)
+        deploymentName = try container.sdkDecodeRequired(.deploymentName)
+        version = try container.sdkDecodeIfPresent(.version)
+        status = try container.sdkDecodeIfPresent(.status)
+        githubRepository = try container.sdkDecodeIfPresent(.githubRepository)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        runtimeRisks = try container.sdkDecodeIfPresent(.runtimeRisks)
+        try validateLength("name", name, min: 1, max: 256)
+        try validateLength("digest", digest, min: 71, max: 71)
+        try sdkValidatePattern("digest", digest, #"^sha256:[a-f0-9]{64}$"#)
+        try validateLength("deployment_name", deploymentName, min: 1, max: 256)
+        if let value = version {
             try validateLength("version", value, min: nil, max: 100)
         }
-        if let value = self.githubRepository {
+        if let value = githubRepository {
             try validateLength("github_repository", value, min: nil, max: 100)
             try sdkValidatePattern("github_repository", value, #"^[A-Za-z0-9.\-_]+$"#)
         }
-        if let value = self.runtimeRisks {
+        if let value = runtimeRisks {
             try validateItems("runtime_risks", value, min: nil, max: 4)
         }
     }
@@ -127,15 +127,15 @@ public struct OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests: Codable, 
 
     public init(subjectDigests: [String]) throws {
         self.subjectDigests = subjectDigests
-            try validateItems("subject_digests", self.subjectDigests, min: 1, max: 1024)
+        try validateItems("subject_digests", self.subjectDigests, min: 1, max: 1024)
     }
 }
 
-extension OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests {
-    public init(from decoder: Decoder) throws {
+public extension OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subjectDigests = try container.sdkDecodeRequired(.subjectDigests)
-            try validateItems("subject_digests", self.subjectDigests, min: 1, max: 1024)
+        subjectDigests = try container.sdkDecodeRequired(.subjectDigests)
+        try validateItems("subject_digests", subjectDigests, min: 1, max: 1024)
     }
 }
 
@@ -162,12 +162,12 @@ public struct OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueIte
     }
 }
 
-extension OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem {
-    public init(from decoder: Decoder) throws {
+public extension OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bundle = try container.sdkDecodeIfPresent(.bundle)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.bundleUrl = try container.sdkDecodeIfPresent(.bundleUrl)
+        bundle = try container.sdkDecodeIfPresent(.bundle)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        bundleUrl = try container.sdkDecodeIfPresent(.bundleUrl)
     }
 }
 
@@ -197,13 +197,13 @@ public struct OrgsListAttestationsBulkResponsePageInfo: Codable, Sendable {
     }
 }
 
-extension OrgsListAttestationsBulkResponsePageInfo {
-    public init(from decoder: Decoder) throws {
+public extension OrgsListAttestationsBulkResponsePageInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hasNext = try container.sdkDecodeIfPresent(.hasNext)
-        self.hasPrevious = try container.sdkDecodeIfPresent(.hasPrevious)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.previous = try container.sdkDecodeIfPresent(.previous)
+        hasNext = try container.sdkDecodeIfPresent(.hasNext)
+        hasPrevious = try container.sdkDecodeIfPresent(.hasPrevious)
+        next = try container.sdkDecodeIfPresent(.next)
+        previous = try container.sdkDecodeIfPresent(.previous)
     }
 }
 
@@ -258,17 +258,17 @@ public struct OrgsSetClusterDeploymentRecordsResponseErrorsItemDeployment: Codab
     }
 }
 
-extension OrgsSetClusterDeploymentRecordsResponseErrorsItemDeployment {
-    public init(from decoder: Decoder) throws {
+public extension OrgsSetClusterDeploymentRecordsResponseErrorsItemDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.deploymentName = try container.sdkDecodeIfPresent(.deploymentName)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.githubRepository = try container.sdkDecodeIfPresent(.githubRepository)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.runtimeRisks = try container.sdkDecodeIfPresent(.runtimeRisks)
+        name = try container.sdkDecodeIfPresent(.name)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        deploymentName = try container.sdkDecodeIfPresent(.deploymentName)
+        version = try container.sdkDecodeIfPresent(.version)
+        status = try container.sdkDecodeIfPresent(.status)
+        githubRepository = try container.sdkDecodeIfPresent(.githubRepository)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        runtimeRisks = try container.sdkDecodeIfPresent(.runtimeRisks)
     }
 }
 
@@ -292,11 +292,11 @@ public struct OrgsSetClusterDeploymentRecordsResponseErrorsItem: Codable, Sendab
     }
 }
 
-extension OrgsSetClusterDeploymentRecordsResponseErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension OrgsSetClusterDeploymentRecordsResponseErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cause = try container.sdkDecodeIfPresent(.cause)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
+        cause = try container.sdkDecodeIfPresent(.cause)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
     }
 }
 
@@ -356,18 +356,18 @@ public struct OrgsCreateArtifactStorageRecordResponseStorageRecordsItem: Codable
     }
 }
 
-extension OrgsCreateArtifactStorageRecordResponseStorageRecordsItem {
-    public init(from decoder: Decoder) throws {
+public extension OrgsCreateArtifactStorageRecordResponseStorageRecordsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.artifactUrl = try container.sdkDecodeIfPresent(.artifactUrl)
-        self.registryUrl = try container.sdkDecodeIfPresent(.registryUrl)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        artifactUrl = try container.sdkDecodeIfPresent(.artifactUrl)
+        registryUrl = try container.sdkDecodeIfPresent(.registryUrl)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -391,11 +391,11 @@ public struct OrgsListArtifactStorageRecordsResponse: Codable, Sendable {
     }
 }
 
-extension OrgsListArtifactStorageRecordsResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrgsListArtifactStorageRecordsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.storageRecords = try container.sdkDecodeIfPresent(.storageRecords)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        storageRecords = try container.sdkDecodeIfPresent(.storageRecords)
     }
 }
 
@@ -416,18 +416,16 @@ public struct OrgsListOrgRolesResponse: Codable, Sendable {
     }
 }
 
-extension OrgsListOrgRolesResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrgsListOrgRolesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.roles = try container.sdkDecodeIfPresent(.roles)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        roles = try container.sdkDecodeIfPresent(.roles)
     }
 }
 
 public struct OrgsConvertMemberToOutsideCollaboratorResponse: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct OrgsListArtifactStorageRecordsResponseStorageRecordsItem: Codable, Sendable {
@@ -476,18 +474,18 @@ public struct OrgsListArtifactStorageRecordsResponseStorageRecordsItem: Codable,
     }
 }
 
-extension OrgsListArtifactStorageRecordsResponseStorageRecordsItem {
-    public init(from decoder: Decoder) throws {
+public extension OrgsListArtifactStorageRecordsResponseStorageRecordsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.artifactUrl = try container.sdkDecodeIfPresent(.artifactUrl)
-        self.registryUrl = try container.sdkDecodeIfPresent(.registryUrl)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        artifactUrl = try container.sdkDecodeIfPresent(.artifactUrl)
+        registryUrl = try container.sdkDecodeIfPresent(.registryUrl)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -533,20 +531,20 @@ public struct OrgsCreateWebhookRequestBodyConfig: Codable, Sendable {
         self.insecureSsl = insecureSsl
         self.username = username
         self.password = password
-            try sdkValidateUri("url", sdkWireString(self.url))
+        try sdkValidateUri("url", sdkWireString(self.url))
     }
 }
 
-extension OrgsCreateWebhookRequestBodyConfig {
-    public init(from decoder: Decoder) throws {
+public extension OrgsCreateWebhookRequestBodyConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-        self.insecureSsl = try container.sdkDecodeIfPresent(.insecureSsl)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.password = try container.sdkDecodeIfPresent(.password)
-            try sdkValidateUri("url", sdkWireString(self.url))
+        url = try container.sdkDecodeRequired(.url)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        secret = try container.sdkDecodeIfPresent(.secret)
+        insecureSsl = try container.sdkDecodeIfPresent(.insecureSsl)
+        username = try container.sdkDecodeIfPresent(.username)
+        password = try container.sdkDecodeIfPresent(.password)
+        try sdkValidateUri("url", sdkWireString(url))
     }
 }
 
@@ -573,12 +571,12 @@ public struct OrgsListAttestationsResponseAttestationsItemBundle: Codable, Senda
     }
 }
 
-extension OrgsListAttestationsResponseAttestationsItemBundle {
-    public init(from decoder: Decoder) throws {
+public extension OrgsListAttestationsResponseAttestationsItemBundle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mediaType = try container.sdkDecodeIfPresent(.mediaType)
-        self.verificationMaterial = try container.sdkDecodeIfPresent(.verificationMaterial)
-        self.dsseEnvelope = try container.sdkDecodeIfPresent(.dsseEnvelope)
+        mediaType = try container.sdkDecodeIfPresent(.mediaType)
+        verificationMaterial = try container.sdkDecodeIfPresent(.verificationMaterial)
+        dsseEnvelope = try container.sdkDecodeIfPresent(.dsseEnvelope)
     }
 }
 
@@ -599,10 +597,10 @@ public struct OrgsCreateClusterDeploymentRecordsJobResponse: Codable, Sendable {
     }
 }
 
-extension OrgsCreateClusterDeploymentRecordsJobResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrgsCreateClusterDeploymentRecordsJobResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobId = try container.sdkDecodeRequired(.jobId)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        jobId = try container.sdkDecodeRequired(.jobId)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }

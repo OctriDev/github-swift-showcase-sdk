@@ -9,7 +9,7 @@ import Foundation
 
 public enum DependencyGraphMethods {}
 
-extension DependencyGraphMethods {
+public extension DependencyGraphMethods {
     /// Gets the diff of the dependency changes between two commits of a repository, based on the changes to the
     /// dependency manifests made in those commits.
     ///
@@ -24,7 +24,7 @@ extension DependencyGraphMethods {
     ///     determined. This parameter expects the format `{base}...{head}`.
     ///   - name: The full path, relative to the repository root, of the dependency
     ///     manifest file.
-    public static func dependencyGraphDiffRange(
+    static func dependencyGraphDiffRange(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension DependencyGraphMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/dependency-graph/compare/",
-                sdkPathParameter("basehead", basehead)
+                sdkPathParameter("basehead", basehead),
             ].joined(),
             config: config,
             query: [
@@ -54,8 +54,9 @@ extension DependencyGraphMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "500": BasicError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

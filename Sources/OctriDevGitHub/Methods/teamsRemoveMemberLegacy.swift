@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension TeamsMethods {
     /// The "Remove team member" endpoint (described below) is closing down. We recommend using the Remove team
     /// membership for a user endpoint instead. It allows you to remove both active and pending memberships. Team
     /// synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
@@ -24,8 +25,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsRemoveMemberLegacy(
+    static func teamsRemoveMemberLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -37,7 +37,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

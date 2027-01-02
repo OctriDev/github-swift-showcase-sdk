@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
-    public struct PullsCreateReviewCommentOptions: Codable, Sendable {
+public extension PullsMethods {
+    struct PullsCreateReviewCommentOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var pullNumber: Int
@@ -113,7 +113,7 @@ extension PullsMethods {
     ///     review comment with "List review comments on a pull request". When
     ///     specified, all parameters other than `body` in the request body are ignored.
     ///   - subjectType: The level at which the comment is targeted.
-    public static func pullsCreateReviewComment(
+    static func pullsCreateReviewComment(
         config: ClientConfig,
         options: PullsCreateReviewCommentOptions,
         requestOptions: RequestOptions? = nil
@@ -129,7 +129,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", options.repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", options.pullNumber),
-                "/comments"
+                "/comments",
             ].joined(),
             config: config,
             body: requestBody,
@@ -194,28 +194,28 @@ struct PullsCreateReviewCommentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encode(self.commitId, forKey: SdkCodingKey("commit_id"))
-        try keyedContainer.encode(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encodeIfPresent(self.position, forKey: SdkCodingKey("position"))
-        try keyedContainer.encodeIfPresent(self.side, forKey: SdkCodingKey("side"))
-        try keyedContainer.encodeIfPresent(self.line, forKey: SdkCodingKey("line"))
-        try keyedContainer.encodeIfPresent(self.startLine, forKey: SdkCodingKey("start_line"))
-        try keyedContainer.encodeIfPresent(self.startSide, forKey: SdkCodingKey("start_side"))
-        try keyedContainer.encodeIfPresent(self.inReplyTo, forKey: SdkCodingKey("in_reply_to"))
-        try keyedContainer.encodeIfPresent(self.subjectType, forKey: SdkCodingKey("subject_type"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(commitId, forKey: SdkCodingKey("commit_id"))
+        try keyedContainer.encode(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encodeIfPresent(position, forKey: SdkCodingKey("position"))
+        try keyedContainer.encodeIfPresent(side, forKey: SdkCodingKey("side"))
+        try keyedContainer.encodeIfPresent(line, forKey: SdkCodingKey("line"))
+        try keyedContainer.encodeIfPresent(startLine, forKey: SdkCodingKey("start_line"))
+        try keyedContainer.encodeIfPresent(startSide, forKey: SdkCodingKey("start_side"))
+        try keyedContainer.encodeIfPresent(inReplyTo, forKey: SdkCodingKey("in_reply_to"))
+        try keyedContainer.encodeIfPresent(subjectType, forKey: SdkCodingKey("subject_type"))
     }
 
     init(options: PullsMethods.PullsCreateReviewCommentOptions) {
-        self.body = options.body
-        self.commitId = options.commitId
-        self.path = options.path
-        self.position = options.position
-        self.side = options.side
-        self.line = options.line
-        self.startLine = options.startLine
-        self.startSide = options.startSide
-        self.inReplyTo = options.inReplyTo
-        self.subjectType = options.subjectType
+        body = options.body
+        commitId = options.commitId
+        path = options.path
+        position = options.position
+        side = options.side
+        line = options.line
+        startLine = options.startLine
+        startSide = options.startSide
+        inReplyTo = options.inReplyTo
+        subjectType = options.subjectType
     }
 }

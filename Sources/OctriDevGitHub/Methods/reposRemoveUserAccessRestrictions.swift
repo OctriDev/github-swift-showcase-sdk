@@ -7,12 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations, and
     /// in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise
     /// Server. For more information, see GitHub's products in the GitHub Help documentation. Removes the ability of a
     /// user to push to this branch. | Type | Description | | ------- |
-    /// --------------------------------------------------------------------------------------------------------------------------------------------- | |
+    /// ---------------------------------------------------------------------------------------------------------------------------------------------
+    /// | |
     /// `array` | Usernames of the people who should no longer have push access. **Note**: The list of users, apps, and
     /// teams in total is limited to 100 items. |
     ///
@@ -25,7 +26,7 @@ extension ReposMethods {
     ///     wildcard characters in branch names, use [the GraphQL
     ///     API](https://docs.github.com/graphql).
     ///   - users: The username for users
-    public static func reposRemoveUserAccessRestrictions(
+    static func reposRemoveUserAccessRestrictions(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -44,7 +45,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/branches/",
                 sdkPathParameter("branch", branch),
-                "/protection/restrictions/users"
+                "/protection/restrictions/users",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,6 +63,6 @@ struct ReposRemoveUserAccessRestrictionsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.users, forKey: SdkCodingKey("users"))
+        try keyedContainer.encode(users, forKey: SdkCodingKey("users"))
     }
 }

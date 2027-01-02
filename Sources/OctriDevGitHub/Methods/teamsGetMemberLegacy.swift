@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension TeamsMethods {
     /// The "Get team member" endpoint (described below) is closing down. We recommend using the Get team membership for
     /// a user endpoint instead. It allows you to get both active and pending memberships. To list members in a team,
     /// the team must be visible to the authenticated user.
@@ -17,8 +18,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsGetMemberLegacy(
+    static func teamsGetMemberLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -30,7 +30,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -57,8 +57,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsAddMemberLegacy(
+    static func teamsAddMemberLegacy(
         config: ClientConfig,
         teamId: Int,
         username: String,
@@ -70,7 +69,7 @@ extension TeamsMethods {
                 "/teams/",
                 sdkPathParameter("team_id", teamId),
                 "/members/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,

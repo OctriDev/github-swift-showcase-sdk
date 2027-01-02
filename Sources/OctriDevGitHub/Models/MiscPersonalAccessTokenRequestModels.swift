@@ -91,23 +91,23 @@ public struct PersonalAccessTokenRequest: Codable, Sendable {
     }
 }
 
-extension PersonalAccessTokenRequest {
-    public init(from decoder: Decoder) throws {
+public extension PersonalAccessTokenRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.permissionsAdded = try container.sdkDecodeRequired(.permissionsAdded)
-        self.permissionsUpgraded = try container.sdkDecodeRequired(.permissionsUpgraded)
-        self.permissionsResult = try container.sdkDecodeRequired(.permissionsResult)
-        self.repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
-        self.repositoryCount = try container.sdkDecodeIfPresent(.repositoryCount)
-        self.repositories = try container.sdkDecodeIfPresent(.repositories)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.tokenId = try container.sdkDecodeRequired(.tokenId)
-        self.tokenName = try container.sdkDecodeRequired(.tokenName)
-        self.tokenExpired = try container.sdkDecodeRequired(.tokenExpired)
-        self.tokenExpiresAt = try container.sdkDecodeIfPresent(.tokenExpiresAt)
-        self.tokenLastUsedAt = try container.sdkDecodeIfPresent(.tokenLastUsedAt)
+        id = try container.sdkDecodeRequired(.id)
+        owner = try container.sdkDecodeRequired(.owner)
+        permissionsAdded = try container.sdkDecodeRequired(.permissionsAdded)
+        permissionsUpgraded = try container.sdkDecodeRequired(.permissionsUpgraded)
+        permissionsResult = try container.sdkDecodeRequired(.permissionsResult)
+        repositorySelection = try container.sdkDecodeRequired(.repositorySelection)
+        repositoryCount = try container.sdkDecodeIfPresent(.repositoryCount)
+        repositories = try container.sdkDecodeIfPresent(.repositories)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        tokenId = try container.sdkDecodeRequired(.tokenId)
+        tokenName = try container.sdkDecodeRequired(.tokenName)
+        tokenExpired = try container.sdkDecodeRequired(.tokenExpired)
+        tokenExpiresAt = try container.sdkDecodeIfPresent(.tokenExpiresAt)
+        tokenLastUsedAt = try container.sdkDecodeIfPresent(.tokenLastUsedAt)
     }
 }
 
@@ -173,42 +173,42 @@ public struct EnterpriseWebhooks: Codable, Sendable {
         self.avatarUrl = avatarUrl
         self.description = description
         self.websiteUrl = websiteUrl
-            try sdkValidateUri("html_url", self.htmlUrl)
+        try sdkValidateUri("html_url", self.htmlUrl)
         if let value = self.createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
         if let value = self.updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-            try sdkValidateUri("avatar_url", self.avatarUrl)
+        try sdkValidateUri("avatar_url", self.avatarUrl)
         if let value = self.websiteUrl {
             try sdkValidateUri("website_url", value)
         }
     }
 }
 
-extension EnterpriseWebhooks {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseWebhooks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.websiteUrl = try container.sdkDecodeIfPresent(.websiteUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-        if let value = self.createdAt {
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        websiteUrl = try container.sdkDecodeIfPresent(.websiteUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-            try sdkValidateUri("avatar_url", self.avatarUrl)
-        if let value = self.websiteUrl {
+        try sdkValidateUri("avatar_url", avatarUrl)
+        if let value = websiteUrl {
             try sdkValidateUri("website_url", value)
         }
     }
@@ -237,12 +237,12 @@ public struct PersonalAccessTokenRequestPermissionsAdded: Codable, Sendable {
     }
 }
 
-extension PersonalAccessTokenRequestPermissionsAdded {
-    public init(from decoder: Decoder) throws {
+public extension PersonalAccessTokenRequestPermissionsAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.other = try container.sdkDecodeIfPresent(.other)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        other = try container.sdkDecodeIfPresent(.other)
     }
 }
 
@@ -288,15 +288,15 @@ public struct IssueReference: Codable, Sendable {
     }
 }
 
-extension IssueReference {
-    public init(from decoder: Decoder) throws {
+public extension IssueReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.number = try container.sdkDecodeRequired(.number)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.repository = try container.sdkDecodeRequired(.repository)
-        self.issueType = try container.sdkDecodeIfPresent(.issueType)
-        self.stateReason = try container.sdkDecodeIfPresent(.stateReason)
+        number = try container.sdkDecodeRequired(.number)
+        title = try container.sdkDecodeRequired(.title)
+        state = try container.sdkDecodeRequired(.state)
+        repository = try container.sdkDecodeRequired(.repository)
+        issueType = try container.sdkDecodeIfPresent(.issueType)
+        stateReason = try container.sdkDecodeIfPresent(.stateReason)
     }
 }
 
@@ -321,19 +321,19 @@ public struct CheckRunWithSimpleCheckSuiteOutput: Codable, Sendable {
         self.summary = summary
         self.text = text
         self.title = title
-            try sdkValidateUri("annotations_url", self.annotationsUrl)
+        try sdkValidateUri("annotations_url", self.annotationsUrl)
     }
 }
 
-extension CheckRunWithSimpleCheckSuiteOutput {
-    public init(from decoder: Decoder) throws {
+public extension CheckRunWithSimpleCheckSuiteOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.annotationsCount = try container.sdkDecodeRequired(.annotationsCount)
-        self.annotationsUrl = try container.sdkDecodeRequired(.annotationsUrl)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.title = try container.sdkDecodeIfPresent(.title)
-            try sdkValidateUri("annotations_url", self.annotationsUrl)
+        annotationsCount = try container.sdkDecodeRequired(.annotationsCount)
+        annotationsUrl = try container.sdkDecodeRequired(.annotationsUrl)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        text = try container.sdkDecodeIfPresent(.text)
+        title = try container.sdkDecodeIfPresent(.title)
+        try sdkValidateUri("annotations_url", annotationsUrl)
     }
 }
 
@@ -361,12 +361,12 @@ public struct PersonalAccessTokenRequestPermissionsResult: Codable, Sendable {
     }
 }
 
-extension PersonalAccessTokenRequestPermissionsResult {
-    public init(from decoder: Decoder) throws {
+public extension PersonalAccessTokenRequestPermissionsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.other = try container.sdkDecodeIfPresent(.other)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        other = try container.sdkDecodeIfPresent(.other)
     }
 }
 
@@ -439,30 +439,30 @@ public struct OrganizationSimpleWebhooks: Codable, Sendable {
         self.publicMembersUrl = publicMembersUrl
         self.avatarUrl = avatarUrl
         self.description = description
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repos_url", self.reposUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
+        try sdkValidateUri("url", self.url)
+        try sdkValidateUri("repos_url", self.reposUrl)
+        try sdkValidateUri("events_url", self.eventsUrl)
     }
 }
 
-extension OrganizationSimpleWebhooks {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationSimpleWebhooks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.reposUrl = try container.sdkDecodeRequired(.reposUrl)
-        self.eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
-        self.hooksUrl = try container.sdkDecodeRequired(.hooksUrl)
-        self.issuesUrl = try container.sdkDecodeRequired(.issuesUrl)
-        self.membersUrl = try container.sdkDecodeRequired(.membersUrl)
-        self.publicMembersUrl = try container.sdkDecodeRequired(.publicMembersUrl)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("repos_url", self.reposUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
+        login = try container.sdkDecodeRequired(.login)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        url = try container.sdkDecodeRequired(.url)
+        reposUrl = try container.sdkDecodeRequired(.reposUrl)
+        eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
+        hooksUrl = try container.sdkDecodeRequired(.hooksUrl)
+        issuesUrl = try container.sdkDecodeRequired(.issuesUrl)
+        membersUrl = try container.sdkDecodeRequired(.membersUrl)
+        publicMembersUrl = try container.sdkDecodeRequired(.publicMembersUrl)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        description = try container.sdkDecodeIfPresent(.description)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("repos_url", reposUrl)
+        try sdkValidateUri("events_url", eventsUrl)
     }
 }
 
@@ -490,12 +490,12 @@ public struct PersonalAccessTokenRequestPermissionsUpgraded: Codable, Sendable {
     }
 }
 
-extension PersonalAccessTokenRequestPermissionsUpgraded {
-    public init(from decoder: Decoder) throws {
+public extension PersonalAccessTokenRequestPermissionsUpgraded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.other = try container.sdkDecodeIfPresent(.other)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        other = try container.sdkDecodeIfPresent(.other)
     }
 }
 

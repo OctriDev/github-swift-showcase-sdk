@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Use this endpoint to retrieve download links for the Copilot enterprise usage metrics report for a specific day.
     /// The report provides comprehensive usage data for Copilot features across the enterprise. The report contains
     /// aggregated metrics for the specified day, including usage statistics for various Copilot features, user
@@ -23,7 +23,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
     ///   - day: The day to request data for, in `YYYY-MM-DD` format.
-    public static func copilotCopilotEnterpriseOneDayUsageMetrics(
+    static func copilotCopilotEnterpriseOneDayUsageMetrics(
         config: ClientConfig,
         enterprise: String,
         day: String,
@@ -36,7 +36,7 @@ extension CopilotMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/copilot/metrics/reports/enterprise-1-day"
+                "/copilot/metrics/reports/enterprise-1-day",
             ].joined(),
             config: config,
             query: [
@@ -45,7 +45,8 @@ extension CopilotMethods {
             decoder: .json,
             operationId: "copilotCopilotEnterpriseOneDayUsageMetrics",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension CopilotMethods {
     ///
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
-    public static func copilotCopilotEnterpriseUsageMetrics(
+    static func copilotCopilotEnterpriseUsageMetrics(
         config: ClientConfig,
         enterprise: String,
         requestOptions: RequestOptions? = nil
@@ -72,7 +73,7 @@ extension CopilotMethods {
             [
                 "/enterprises/",
                 sdkPathParameter("enterprise", enterprise),
-                "/copilot/metrics/reports/enterprise-28-day/latest"
+                "/copilot/metrics/reports/enterprise-28-day/latest",
             ].joined(),
             config: config,
             decoder: .json,

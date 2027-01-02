@@ -30,6 +30,6 @@ public final class RateLimitNamespace: Sendable {
     /// information, see "Creating a GitHub App from a manifest." * The `dependency_snapshots` object provides your rate
     /// limit status for submitting snapshots to the dependency graph. For more information, see "[Dependency…
     public func get(requestOptions: RequestOptions? = nil) async throws -> RateLimitOverview {
-        return try await RateLimitMethods.rateLimitGet(config: config, requestOptions: requestOptions)
+        try await RateLimitMethods.rateLimitGet(config: config, requestOptions: requestOptions)
     }
 }

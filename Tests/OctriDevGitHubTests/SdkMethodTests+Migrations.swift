@@ -10,44 +10,44 @@ extension SdkMethodTests {
     func testMigrationsCancelImport() async throws {
         let client = try mockClient()
         _ = try await client.migrations.cancelImport(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
     }
 
     func testMigrationsDeleteArchiveForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.migrations.deleteArchiveForAuthenticatedUser(
-                    migrationId: 1
-                )
+            migrationId: 1
+        )
     }
 
     func testMigrationsDeleteArchiveForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("migrationsDeleteArchiveForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.migrations.deleteArchiveForAuthenticatedUser(
-                    migrationId: 1
-                )
+            try await client.migrations.deleteArchiveForAuthenticatedUser(
+                migrationId: 1
+            )
         }
     }
 
     func testMigrationsDeleteArchiveForOrg() async throws {
         let client = try mockClient()
         _ = try await client.migrations.deleteArchiveForOrg(
-                    org: "org",
-                    migrationId: 1
-                )
+            org: "org",
+            migrationId: 1
+        )
     }
 
     func testMigrationsDeleteArchiveForOrg404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsDeleteArchiveForOrg", "404")
         await example.expectError(404) {
-        try await client.migrations.deleteArchiveForOrg(
-                    org: "org",
-                    migrationId: 1
-                )
+            try await client.migrations.deleteArchiveForOrg(
+                org: "org",
+                migrationId: 1
+            )
         }
     }
 
@@ -56,10 +56,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsGetCommitAuthors")
         let actual = try await client.migrations.getCommitAuthors(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    since: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            since: 1
+        )
         try example.expect(actual)
     }
 
@@ -68,11 +68,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsGetCommitAuthors", "404")
         await example.expectError(404) {
-        try await client.migrations.getCommitAuthors(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    since: 1
-                )
+            try await client.migrations.getCommitAuthors(
+                owner: "octocat",
+                repo: "Hello-World",
+                since: 1
+            )
         }
     }
 
@@ -81,9 +81,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsGetImportStatus")
         let actual = try await client.migrations.getImportStatus(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -92,10 +92,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsGetImportStatus", "404")
         await example.expectError(404) {
-        try await client.migrations.getImportStatus(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            try await client.migrations.getImportStatus(
+                owner: "octocat",
+                repo: "Hello-World"
+            )
         }
     }
 
@@ -104,9 +104,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsGetLargeFiles")
         let actual = try await client.migrations.getLargeFiles(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -114,10 +114,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsGetStatusForAuthenticatedUser")
         await example.expectRefusal {
-        try await client.migrations.getStatusForAuthenticatedUser(
-                    migrationId: 1,
-                    exclude: ["exclude"]
-                )
+            try await client.migrations.getStatusForAuthenticatedUser(
+                migrationId: 1,
+                exclude: ["exclude"]
+            )
         }
     }
 
@@ -125,10 +125,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("migrationsGetStatusForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.migrations.getStatusForAuthenticatedUser(
-                    migrationId: 1,
-                    exclude: ["exclude"]
-                )
+            try await client.migrations.getStatusForAuthenticatedUser(
+                migrationId: 1,
+                exclude: ["exclude"]
+            )
         }
     }
 
@@ -136,11 +136,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsGetStatusForOrg")
         await example.expectRefusal {
-        try await client.migrations.getStatusForOrg(
-                    org: "org",
-                    migrationId: 1,
-                    exclude: example.argument("exclude")
-                )
+            try await client.migrations.getStatusForOrg(
+                org: "org",
+                migrationId: 1,
+                exclude: example.argument("exclude")
+            )
         }
     }
 
@@ -148,11 +148,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsGetStatusForOrg", "404")
         await example.expectError(404) {
-        try await client.migrations.getStatusForOrg(
-                    org: "org",
-                    migrationId: 1,
-                    exclude: example.argument("exclude")
-                )
+            try await client.migrations.getStatusForOrg(
+                org: "org",
+                migrationId: 1,
+                exclude: example.argument("exclude")
+            )
         }
     }
 
@@ -160,10 +160,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsListForAuthenticatedUser")
         await example.expectRefusal {
-        try await client.migrations.listForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.migrations.listForAuthenticatedUser(
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -171,10 +171,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("migrationsListForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.migrations.listForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.migrations.listForAuthenticatedUser(
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -182,12 +182,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsListForOrg")
         await example.expectRefusal {
-        try await client.migrations.listForOrg(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    exclude: example.argument("exclude")
-                )
+            try await client.migrations.listForOrg(
+                org: "org",
+                perPage: 30,
+                page: 1,
+                exclude: example.argument("exclude")
+            )
         }
     }
 
@@ -195,10 +195,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsListReposForAuthenticatedUser")
         let actual = try await client.migrations.listReposForAuthenticatedUser(
-                    migrationId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            migrationId: 1,
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -206,11 +206,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsListReposForAuthenticatedUser", "404")
         await example.expectError(404) {
-        try await client.migrations.listReposForAuthenticatedUser(
-                    migrationId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.migrations.listReposForAuthenticatedUser(
+                migrationId: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -218,11 +218,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsListReposForOrg")
         let actual = try await client.migrations.listReposForOrg(
-                    org: "org",
-                    migrationId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            migrationId: 1,
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -230,12 +230,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsListReposForOrg", "404")
         await example.expectError(404) {
-        try await client.migrations.listReposForOrg(
-                    org: "org",
-                    migrationId: 1,
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.migrations.listReposForOrg(
+                org: "org",
+                migrationId: 1,
+                perPage: 30,
+                page: 1
+            )
         }
     }
 
@@ -244,12 +244,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsMapCommitAuthor")
         let actual = try await client.migrations.mapCommitAuthor(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    authorId: 1,
-                    email: "hubot@github.com",
-                    name: "Hubot the Robot"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            authorId: 1,
+            email: "hubot@github.com",
+            name: "Hubot the Robot"
+        )
         try example.expect(actual)
     }
 
@@ -258,13 +258,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsMapCommitAuthor", "404")
         await example.expectError(404) {
-        try await client.migrations.mapCommitAuthor(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    authorId: 1,
-                    email: "hubot@github.com",
-                    name: "Hubot the Robot"
-                )
+            try await client.migrations.mapCommitAuthor(
+                owner: "octocat",
+                repo: "Hello-World",
+                authorId: 1,
+                email: "hubot@github.com",
+                name: "Hubot the Robot"
+            )
         }
     }
 
@@ -273,10 +273,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsSetLfsPreference")
         let actual = try await client.migrations.setLfsPreference(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    useLfs: example.argument("useLfs")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            useLfs: example.argument("useLfs")
+        )
         try example.expect(actual)
     }
 
@@ -285,11 +285,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("migrationsSetLfsPreference", "422")
         await example.expectError(422) {
-        try await client.migrations.setLfsPreference(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    useLfs: example.argument("useLfs")
-                )
+            try await client.migrations.setLfsPreference(
+                owner: "octocat",
+                repo: "Hello-World",
+                useLfs: example.argument("useLfs")
+            )
         }
     }
 
@@ -297,19 +297,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsStartForAuthenticatedUser")
         await example.expectRefusal {
-        try await client.migrations.startForAuthenticatedUser(
-                    options: MigrationsMethods.MigrationsStartForAuthenticatedUserOptions(
-                        repositories: ["octocat/Hello-World"],
-                        lockRepositories: true,
-                        excludeMetadata: example.argument("excludeMetadata"),
-                        excludeGitData: example.argument("excludeMetadata"),
-                        excludeAttachments: example.argument("excludeMetadata"),
-                        excludeReleases: example.argument("excludeMetadata"),
-                        excludeOwnerProjects: example.argument("excludeMetadata"),
-                        orgMetadataOnly: example.argument("excludeMetadata"),
-                        exclude: example.argument("excludeMetadata")
-                    )
+            try await client.migrations.startForAuthenticatedUser(
+                options: MigrationsMethods.MigrationsStartForAuthenticatedUserOptions(
+                    repositories: ["octocat/Hello-World"],
+                    lockRepositories: true,
+                    excludeMetadata: example.argument("excludeMetadata"),
+                    excludeGitData: example.argument("excludeMetadata"),
+                    excludeAttachments: example.argument("excludeMetadata"),
+                    excludeReleases: example.argument("excludeMetadata"),
+                    excludeOwnerProjects: example.argument("excludeMetadata"),
+                    orgMetadataOnly: example.argument("excludeMetadata"),
+                    exclude: example.argument("excludeMetadata")
                 )
+            )
         }
     }
 
@@ -317,19 +317,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("migrationsStartForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.migrations.startForAuthenticatedUser(
-                    options: MigrationsMethods.MigrationsStartForAuthenticatedUserOptions(
-                        repositories: ["octocat/Hello-World"],
-                        lockRepositories: true,
-                        excludeMetadata: example.argument("excludeMetadata"),
-                        excludeGitData: example.argument("excludeMetadata"),
-                        excludeAttachments: example.argument("excludeMetadata"),
-                        excludeReleases: example.argument("excludeMetadata"),
-                        excludeOwnerProjects: example.argument("excludeMetadata"),
-                        orgMetadataOnly: example.argument("excludeMetadata"),
-                        exclude: example.argument("excludeMetadata")
-                    )
+            try await client.migrations.startForAuthenticatedUser(
+                options: MigrationsMethods.MigrationsStartForAuthenticatedUserOptions(
+                    repositories: ["octocat/Hello-World"],
+                    lockRepositories: true,
+                    excludeMetadata: example.argument("excludeMetadata"),
+                    excludeGitData: example.argument("excludeMetadata"),
+                    excludeAttachments: example.argument("excludeMetadata"),
+                    excludeReleases: example.argument("excludeMetadata"),
+                    excludeOwnerProjects: example.argument("excludeMetadata"),
+                    orgMetadataOnly: example.argument("excludeMetadata"),
+                    exclude: example.argument("excludeMetadata")
                 )
+            )
         }
     }
 
@@ -337,20 +337,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsStartForOrg")
         await example.expectRefusal {
-        try await client.migrations.startForOrg(
-                    options: MigrationsMethods.MigrationsStartForOrgOptions(
-                        org: "org",
-                        repositories: ["github/Hello-World"],
-                        lockRepositories: true,
-                        excludeMetadata: example.argument("excludeMetadata"),
-                        excludeGitData: example.argument("excludeMetadata"),
-                        excludeAttachments: example.argument("excludeMetadata"),
-                        excludeReleases: example.argument("excludeMetadata"),
-                        excludeOwnerProjects: example.argument("excludeMetadata"),
-                        orgMetadataOnly: example.argument("excludeMetadata"),
-                        exclude: example.argument("excludeMetadata")
-                    )
+            try await client.migrations.startForOrg(
+                options: MigrationsMethods.MigrationsStartForOrgOptions(
+                    org: "org",
+                    repositories: ["github/Hello-World"],
+                    lockRepositories: true,
+                    excludeMetadata: example.argument("excludeMetadata"),
+                    excludeGitData: example.argument("excludeMetadata"),
+                    excludeAttachments: example.argument("excludeMetadata"),
+                    excludeReleases: example.argument("excludeMetadata"),
+                    excludeOwnerProjects: example.argument("excludeMetadata"),
+                    orgMetadataOnly: example.argument("excludeMetadata"),
+                    exclude: example.argument("excludeMetadata")
                 )
+            )
         }
     }
 
@@ -358,20 +358,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsStartForOrg", "404")
         await example.expectError(404) {
-        try await client.migrations.startForOrg(
-                    options: MigrationsMethods.MigrationsStartForOrgOptions(
-                        org: "org",
-                        repositories: ["github/Hello-World"],
-                        lockRepositories: true,
-                        excludeMetadata: example.argument("excludeMetadata"),
-                        excludeGitData: example.argument("excludeMetadata"),
-                        excludeAttachments: example.argument("excludeMetadata"),
-                        excludeReleases: example.argument("excludeMetadata"),
-                        excludeOwnerProjects: example.argument("excludeMetadata"),
-                        orgMetadataOnly: example.argument("excludeMetadata"),
-                        exclude: example.argument("excludeMetadata")
-                    )
+            try await client.migrations.startForOrg(
+                options: MigrationsMethods.MigrationsStartForOrgOptions(
+                    org: "org",
+                    repositories: ["github/Hello-World"],
+                    lockRepositories: true,
+                    excludeMetadata: example.argument("excludeMetadata"),
+                    excludeGitData: example.argument("excludeMetadata"),
+                    excludeAttachments: example.argument("excludeMetadata"),
+                    excludeReleases: example.argument("excludeMetadata"),
+                    excludeOwnerProjects: example.argument("excludeMetadata"),
+                    orgMetadataOnly: example.argument("excludeMetadata"),
+                    exclude: example.argument("excludeMetadata")
                 )
+            )
         }
     }
 
@@ -380,14 +380,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsStartImport")
         let actual = try await client.migrations.startImport(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    vcsUrl: "http://svn.example.com/svn/myproject",
-                    vcs: example.argument("vcs"),
-                    vcsUsername: "octocat",
-                    vcsPassword: "secret",
-                    tfvcProject: example.argument("tfvcProject")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            vcsUrl: "http://svn.example.com/svn/myproject",
+            vcs: example.argument("vcs"),
+            vcsUsername: "octocat",
+            vcsPassword: "secret",
+            tfvcProject: example.argument("tfvcProject")
+        )
         try example.expect(actual)
     }
 
@@ -396,55 +396,55 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsStartImport", "404")
         await example.expectError(404) {
-        try await client.migrations.startImport(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    vcsUrl: "http://svn.example.com/svn/myproject",
-                    vcs: example.argument("vcs"),
-                    vcsUsername: "octocat",
-                    vcsPassword: "secret",
-                    tfvcProject: example.argument("tfvcProject")
-                )
+            try await client.migrations.startImport(
+                owner: "octocat",
+                repo: "Hello-World",
+                vcsUrl: "http://svn.example.com/svn/myproject",
+                vcs: example.argument("vcs"),
+                vcsUsername: "octocat",
+                vcsPassword: "secret",
+                tfvcProject: example.argument("tfvcProject")
+            )
         }
     }
 
     func testMigrationsUnlockRepoForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.migrations.unlockRepoForAuthenticatedUser(
-                    migrationId: 1,
-                    repoName: "Example Name"
-                )
+            migrationId: 1,
+            repoName: "Example Name"
+        )
     }
 
     func testMigrationsUnlockRepoForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("migrationsUnlockRepoForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.migrations.unlockRepoForAuthenticatedUser(
-                    migrationId: 1,
-                    repoName: "Example Name"
-                )
+            try await client.migrations.unlockRepoForAuthenticatedUser(
+                migrationId: 1,
+                repoName: "Example Name"
+            )
         }
     }
 
     func testMigrationsUnlockRepoForOrg() async throws {
         let client = try mockClient()
         _ = try await client.migrations.unlockRepoForOrg(
-                    org: "org",
-                    migrationId: 1,
-                    repoName: "Example Name"
-                )
+            org: "org",
+            migrationId: 1,
+            repoName: "Example Name"
+        )
     }
 
     func testMigrationsUnlockRepoForOrg404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsUnlockRepoForOrg", "404")
         await example.expectError(404) {
-        try await client.migrations.unlockRepoForOrg(
-                    org: "org",
-                    migrationId: 1,
-                    repoName: "Example Name"
-                )
+            try await client.migrations.unlockRepoForOrg(
+                org: "org",
+                migrationId: 1,
+                repoName: "Example Name"
+            )
         }
     }
 
@@ -453,13 +453,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("migrationsUpdateImport")
         let actual = try await client.migrations.updateImport(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    vcsUsername: "octocat",
-                    vcsPassword: "secret",
-                    vcs: example.argument("vcs"),
-                    tfvcProject: example.argument("vcs")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            vcsUsername: "octocat",
+            vcsPassword: "secret",
+            vcs: example.argument("vcs"),
+            tfvcProject: example.argument("vcs")
+        )
         try example.expect(actual)
     }
 }

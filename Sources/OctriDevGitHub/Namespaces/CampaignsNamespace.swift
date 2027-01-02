@@ -25,7 +25,7 @@ public final class CampaignsNamespace: Sendable {
         sort: CampaignsListOrgCampaignsSort? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CampaignSummary] {
-        return try await CampaignsMethods.campaignsListOrgCampaigns(
+        try await CampaignsMethods.campaignsListOrgCampaigns(
             config: config,
             org: org,
             page: page,
@@ -49,7 +49,7 @@ public final class CampaignsNamespace: Sendable {
         sort: CampaignsListOrgCampaignsSort? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CampaignSummary, Swift.Error> {
-        return CampaignsMethods.campaignsListOrgCampaignsPaginated(
+        CampaignsMethods.campaignsListOrgCampaignsPaginated(
             config: config,
             org: org,
             page: page,
@@ -69,7 +69,7 @@ public final class CampaignsNamespace: Sendable {
         options: CampaignsMethods.CampaignsCreateCampaignOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CampaignSummary {
-        return try await CampaignsMethods.campaignsCreateCampaign(
+        try await CampaignsMethods.campaignsCreateCampaign(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -84,7 +84,7 @@ public final class CampaignsNamespace: Sendable {
         campaignNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> CampaignSummary {
-        return try await CampaignsMethods.campaignsGetCampaignSummary(
+        try await CampaignsMethods.campaignsGetCampaignSummary(
             config: config,
             org: org,
             campaignNumber: campaignNumber,
@@ -99,7 +99,7 @@ public final class CampaignsNamespace: Sendable {
         options: CampaignsMethods.CampaignsUpdateCampaignOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CampaignSummary {
-        return try await CampaignsMethods.campaignsUpdateCampaign(
+        try await CampaignsMethods.campaignsUpdateCampaign(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -115,7 +115,7 @@ public final class CampaignsNamespace: Sendable {
         campaignNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CampaignsMethods.campaignsDeleteCampaign(
+        try await CampaignsMethods.campaignsDeleteCampaign(
             config: config,
             org: org,
             campaignNumber: campaignNumber,

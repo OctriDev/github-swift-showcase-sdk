@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
     /// issue, but not every issue is a pull request. By default, issue comments are ordered by ascending ID. This
     /// endpoint supports the following custom media types. For more information, see "Media types." -
@@ -32,7 +32,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListCommentsForRepo(
+    static func issuesListCommentsForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -43,7 +43,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueComment] {
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -54,7 +54,7 @@ extension IssuesMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/issues/comments"
+                "/issues/comments",
             ].joined(),
             config: config,
             query: [
@@ -67,7 +67,8 @@ extension IssuesMethods {
             decoder: .json,
             operationId: "issuesListCommentsForRepo",
             options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self])
+            errors: ["404": BasicError.self, "422": ValidationError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -95,7 +96,7 @@ extension IssuesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func issuesListCommentsForRepoPaginated(
+    static func issuesListCommentsForRepoPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -121,13 +122,13 @@ extension IssuesMethods {
         ) { $0.items }
     }
 
-    public struct IssuesListCommentsForRepoPage: Sendable {
+    struct IssuesListCommentsForRepoPage: Sendable {
         public let data: [IssueComment]
         public let items: [IssueComment]
         public let hasMore: Bool
     }
 
-    public static func issuesListCommentsForRepoPages(
+    static func issuesListCommentsForRepoPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -138,7 +139,7 @@ extension IssuesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssuesListCommentsForRepoPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await issuesListCommentsForRepo(
@@ -152,7 +153,9 @@ extension IssuesMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(IssuesListCommentsForRepoPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

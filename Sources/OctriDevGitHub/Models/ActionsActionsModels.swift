@@ -39,13 +39,13 @@ public struct ActionsRepositoryPermissions: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActionsRepositoryPermissions {
-    public init(from decoder: Decoder) throws {
+public extension ActionsRepositoryPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.allowedActions = try container.sdkDecodeIfPresent(.allowedActions)
-        self.selectedActionsUrl = try container.sdkDecodeIfPresent(.selectedActionsUrl)
-        self.shaPinningRequired = try container.sdkDecodeIfPresent(.shaPinningRequired)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        allowedActions = try container.sdkDecodeIfPresent(.allowedActions)
+        selectedActionsUrl = try container.sdkDecodeIfPresent(.selectedActionsUrl)
+        shaPinningRequired = try container.sdkDecodeIfPresent(.shaPinningRequired)
     }
 }
 
@@ -87,14 +87,14 @@ public struct ActionsOrganizationPermissions: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActionsOrganizationPermissions {
-    public init(from decoder: Decoder) throws {
+public extension ActionsOrganizationPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabledRepositories = try container.sdkDecodeRequired(.enabledRepositories)
-        self.selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
-        self.allowedActions = try container.sdkDecodeIfPresent(.allowedActions)
-        self.selectedActionsUrl = try container.sdkDecodeIfPresent(.selectedActionsUrl)
-        self.shaPinningRequired = try container.sdkDecodeIfPresent(.shaPinningRequired)
+        enabledRepositories = try container.sdkDecodeRequired(.enabledRepositories)
+        selectedRepositoriesUrl = try container.sdkDecodeIfPresent(.selectedRepositoriesUrl)
+        allowedActions = try container.sdkDecodeIfPresent(.allowedActions)
+        selectedActionsUrl = try container.sdkDecodeIfPresent(.selectedActionsUrl)
+        shaPinningRequired = try container.sdkDecodeIfPresent(.shaPinningRequired)
     }
 }
 
@@ -118,11 +118,11 @@ public struct ActionsSetDefaultWorkflowPermissions: Codable, Sendable {
     }
 }
 
-extension ActionsSetDefaultWorkflowPermissions {
-    public init(from decoder: Decoder) throws {
+public extension ActionsSetDefaultWorkflowPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultWorkflowPermissions = try container.sdkDecodeIfPresent(.defaultWorkflowPermissions)
-        self.canApprovePullRequestReviews = try container.sdkDecodeIfPresent(.canApprovePullRequestReviews)
+        defaultWorkflowPermissions = try container.sdkDecodeIfPresent(.defaultWorkflowPermissions)
+        canApprovePullRequestReviews = try container.sdkDecodeIfPresent(.canApprovePullRequestReviews)
     }
 }
 
@@ -143,10 +143,10 @@ public struct ActionsWorkflowAccessToRepository: Codable, Sendable, SdkResource 
     }
 }
 
-extension ActionsWorkflowAccessToRepository {
-    public init(from decoder: Decoder) throws {
+public extension ActionsWorkflowAccessToRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessLevel = try container.sdkDecodeRequired(.accessLevel)
+        accessLevel = try container.sdkDecodeRequired(.accessLevel)
     }
 }
 

@@ -233,7 +233,7 @@ enum PackagesCommands: CommandGroup {
     }
 
     private static func runPackagesListDockerMigrationConflictingPackagesForAuthenticatedUser(
-        _ arguments: CLIArguments,
+        _: CLIArguments,
         config: ClientConfig
     ) async throws {
         try await printAnswer(

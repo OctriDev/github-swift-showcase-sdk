@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Lists all Codespaces development environment secrets available at the organization-level without revealing their
     /// encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
@@ -18,7 +18,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListOrgSecrets(
+    static func codespacesListOrgSecrets(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension CodespacesMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "codespacesListOrgSecrets", options: requestOptions)
+            ], decoder: .json, operationId: "codespacesListOrgSecrets", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension CodespacesMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesListOrgSecretsPaginated(
+    static func codespacesListOrgSecretsPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension CodespacesMethods {
         ) { $0.items }
     }
 
-    public struct CodespacesListOrgSecretsPage: Sendable {
+    struct CodespacesListOrgSecretsPage: Sendable {
         public let data: CodespacesListOrgSecretsResponse
         public let items: [CodespacesOrgSecret]
         public let hasMore: Bool
     }
 
-    public static func codespacesListOrgSecretsPages(
+    static func codespacesListOrgSecretsPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodespacesListOrgSecretsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await codespacesListOrgSecrets(
@@ -88,12 +89,16 @@ extension CodespacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.secrets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     CodespacesListOrgSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

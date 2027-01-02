@@ -10,22 +10,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codespacesCreateWithPrForAuthenticatedUser")
         let actual = try await client.codespaces.createWithPrForAuthenticatedUser(
-                    options: CodespacesMethods.CodespacesCreateWithPrForAuthenticatedUserOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        location: example.argument("location"),
-                        geo: example.argument("location"),
-                        clientIp: example.argument("location"),
-                        machine: example.argument("location"),
-                        devcontainerPath: example.argument("location"),
-                        multiRepoPermissionsOptOut: example.argument("location"),
-                        workingDirectory: example.argument("location"),
-                        idleTimeoutMinutes: example.argument("location"),
-                        displayName: example.argument("location"),
-                        retentionPeriodMinutes: example.argument("location")
-                    )
-                )
+            options: CodespacesMethods.CodespacesCreateWithPrForAuthenticatedUserOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                pullNumber: 1,
+                location: example.argument("location"),
+                geo: example.argument("location"),
+                clientIp: example.argument("location"),
+                machine: example.argument("location"),
+                devcontainerPath: example.argument("location"),
+                multiRepoPermissionsOptOut: example.argument("location"),
+                workingDirectory: example.argument("location"),
+                idleTimeoutMinutes: example.argument("location"),
+                displayName: example.argument("location"),
+                retentionPeriodMinutes: example.argument("location")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -33,23 +33,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("codespacesCreateWithPrForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.codespaces.createWithPrForAuthenticatedUser(
-                    options: CodespacesMethods.CodespacesCreateWithPrForAuthenticatedUserOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        pullNumber: 1,
-                        location: example.argument("location"),
-                        geo: example.argument("location"),
-                        clientIp: example.argument("location"),
-                        machine: example.argument("location"),
-                        devcontainerPath: example.argument("location"),
-                        multiRepoPermissionsOptOut: example.argument("location"),
-                        workingDirectory: example.argument("location"),
-                        idleTimeoutMinutes: example.argument("location"),
-                        displayName: example.argument("location"),
-                        retentionPeriodMinutes: example.argument("location")
-                    )
+            try await client.codespaces.createWithPrForAuthenticatedUser(
+                options: CodespacesMethods.CodespacesCreateWithPrForAuthenticatedUserOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    pullNumber: 1,
+                    location: example.argument("location"),
+                    geo: example.argument("location"),
+                    clientIp: example.argument("location"),
+                    machine: example.argument("location"),
+                    devcontainerPath: example.argument("location"),
+                    multiRepoPermissionsOptOut: example.argument("location"),
+                    workingDirectory: example.argument("location"),
+                    idleTimeoutMinutes: example.argument("location"),
+                    displayName: example.argument("location"),
+                    retentionPeriodMinutes: example.argument("location")
                 )
+            )
         }
     }
 }

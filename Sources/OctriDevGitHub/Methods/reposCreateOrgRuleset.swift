@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Creates a repository ruleset for an organization. Set the required `name` and `enforcement`, and optionally
     /// configure the target, bypass actors, conditions, and rules. Use `evaluate` to test rules before enforcing them;
     /// this enforcement level is available only with GitHub Enterprise.
@@ -30,7 +30,7 @@ extension ReposMethods {
     ///     policy rulesets, the conditions object should only contain the
     ///     `repository_name`, the `repository_id`, or the `repository_property`.
     ///   - rules: An array of rules within the ruleset.
-    public static func reposCreateOrgRuleset(
+    static func reposCreateOrgRuleset(
         config: ClientConfig,
         org: String,
         name: String,
@@ -86,11 +86,11 @@ struct ReposCreateOrgRulesetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.enforcement, forKey: SdkCodingKey("enforcement"))
-        try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
-        try keyedContainer.encodeIfPresent(self.bypassActors, forKey: SdkCodingKey("bypass_actors"))
-        try keyedContainer.encodeIfPresent(self.conditions, forKey: SdkCodingKey("conditions"))
-        try keyedContainer.encodeIfPresent(self.rules, forKey: SdkCodingKey("rules"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(enforcement, forKey: SdkCodingKey("enforcement"))
+        try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
+        try keyedContainer.encodeIfPresent(bypassActors, forKey: SdkCodingKey("bypass_actors"))
+        try keyedContainer.encodeIfPresent(conditions, forKey: SdkCodingKey("conditions"))
+        try keyedContainer.encodeIfPresent(rules, forKey: SdkCodingKey("rules"))
     }
 }

@@ -27,7 +27,7 @@ enum HostedComputeCommands: CommandGroup {
                 "--compute-service",
                 "--network-settings-ids",
                 "--failover-network-settings-ids",
-                "--failover-network-enabled"
+                "--failover-network-enabled",
             ],
             run: runHostedComputeUpdateNetworkConfigurationForOrg
         ),

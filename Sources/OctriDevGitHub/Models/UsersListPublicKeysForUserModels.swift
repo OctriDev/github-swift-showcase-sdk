@@ -32,17 +32,17 @@ public struct KeySimple: Codable, Sendable, SdkResource {
     }
 }
 
-extension KeySimple {
-    public init(from decoder: Decoder) throws {
+public extension KeySimple {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        lastUsed = try container.sdkDecodeIfPresent(.lastUsed)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.lastUsed {
+        if let value = lastUsed {
             try sdkValidateDateTime("last_used", sdkWireString(value))
         }
     }

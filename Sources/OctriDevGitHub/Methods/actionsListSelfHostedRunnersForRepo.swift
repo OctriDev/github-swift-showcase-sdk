@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
     /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
     /// use this endpoint.
@@ -22,7 +22,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListSelfHostedRunnersForRepo(
+    static func actionsListSelfHostedRunnersForRepo(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,14 +38,15 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/runners"
+                "/actions/runners",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("name", value: name),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListSelfHostedRunnersForRepo", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListSelfHostedRunnersForRepo", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -63,7 +64,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListSelfHostedRunnersForRepoPaginated(
+    static func actionsListSelfHostedRunnersForRepoPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -85,13 +86,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListSelfHostedRunnersForRepoPage: Sendable {
+    struct ActionsListSelfHostedRunnersForRepoPage: Sendable {
         public let data: ActionsListSelfHostedRunnersForRepoResponse
         public let items: [Runner]
         public let hasMore: Bool
     }
 
-    public static func actionsListSelfHostedRunnersForRepoPages(
+    static func actionsListSelfHostedRunnersForRepoPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -100,7 +101,7 @@ extension ActionsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListSelfHostedRunnersForRepoPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListSelfHostedRunnersForRepo(
@@ -113,12 +114,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.runners
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListSelfHostedRunnersForRepoPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

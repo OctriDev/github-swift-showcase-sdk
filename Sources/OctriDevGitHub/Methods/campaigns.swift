@@ -9,7 +9,7 @@ import Foundation
 
 public enum CampaignsMethods {}
 
-extension CampaignsMethods {
+public extension CampaignsMethods {
     /// Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
     /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
     /// `security_events` scope to use this endpoint.
@@ -23,7 +23,7 @@ extension CampaignsMethods {
     ///   - direction: The direction to sort the results by.
     ///   - state: If specified, only campaigns with this state will be returned.
     ///   - sort: The property by which to sort the results.
-    public static func campaignsListOrgCampaigns(
+    static func campaignsListOrgCampaigns(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -47,7 +47,8 @@ extension CampaignsMethods {
             decoder: .json,
             operationId: "campaignsListOrgCampaigns",
             options: requestOptions,
-            errors: ["404": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["404": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -64,7 +65,7 @@ extension CampaignsMethods {
     ///   - direction: The direction to sort the results by.
     ///   - state: If specified, only campaigns with this state will be returned.
     ///   - sort: The property by which to sort the results.
-    public static func campaignsListOrgCampaignsPaginated(
+    static func campaignsListOrgCampaignsPaginated(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -88,13 +89,13 @@ extension CampaignsMethods {
         ) { $0.items }
     }
 
-    public struct CampaignsListOrgCampaignsPage: Sendable {
+    struct CampaignsListOrgCampaignsPage: Sendable {
         public let data: [CampaignSummary]
         public let items: [CampaignSummary]
         public let hasMore: Bool
     }
 
-    public static func campaignsListOrgCampaignsPages(
+    static func campaignsListOrgCampaignsPages(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -104,7 +105,7 @@ extension CampaignsMethods {
         sort: CampaignsListOrgCampaignsSort? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CampaignsListOrgCampaignsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await campaignsListOrgCampaigns(
@@ -117,7 +118,9 @@ extension CampaignsMethods {
                     sort: sort,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(CampaignsListOrgCampaignsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

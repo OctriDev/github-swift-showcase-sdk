@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists all organization variables. Authenticated users must have collaborator access to a repository to create,
     /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
     /// use this endpoint. If the repository is private, the `repo` scope is also required.
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListOrgVariables(
+    static func actionsListOrgVariables(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -32,7 +32,8 @@ extension ActionsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListOrgVariables", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListOrgVariables", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension ActionsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func actionsListOrgVariablesPaginated(
+    static func actionsListOrgVariablesPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListOrgVariablesPage: Sendable {
+    struct ActionsListOrgVariablesPage: Sendable {
         public let data: ActionsListOrgVariablesResponse
         public let items: [OrganizationActionsVariable]
         public let hasMore: Bool
     }
 
-    public static func actionsListOrgVariablesPages(
+    static func actionsListOrgVariablesPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListOrgVariablesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListOrgVariables(
@@ -88,12 +89,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.variables
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListOrgVariablesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

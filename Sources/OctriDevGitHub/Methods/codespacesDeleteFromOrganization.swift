@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
     /// use this endpoint.
     ///
@@ -15,7 +15,7 @@ extension CodespacesMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
     ///   - codespaceName: The name of the codespace.
-    public static func codespacesDeleteFromOrganization(
+    static func codespacesDeleteFromOrganization(
         config: ClientConfig,
         org: String,
         username: String,
@@ -30,7 +30,7 @@ extension CodespacesMethods {
                 "/members/",
                 sdkPathParameter("username", username),
                 "/codespaces/",
-                sdkPathParameter("codespace_name", codespaceName)
+                sdkPathParameter("codespace_name", codespaceName),
             ].joined(),
             config: config,
             decoder: .json,

@@ -17,7 +17,6 @@ public indirect enum OrgsDeleteAttestationsBulkRequestBody: Sendable {
 }
 
 extension OrgsDeleteAttestationsBulkRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -47,11 +46,11 @@ extension OrgsDeleteAttestationsBulkRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests.self,
-            as: Self.orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests
+            as: orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests
         )
         closest.offer(
             OrgsDeleteAttestationsBulkRequestBodyWithAttestationIds.self,
-            as: Self.orgsDeleteAttestationsBulkRequestBodyWithAttestationIds
+            as: orgsDeleteAttestationsBulkRequestBodyWithAttestationIds
         )
     }
 }
@@ -61,12 +60,12 @@ extension OrgsDeleteAttestationsBulkRequestBody {
         if let value = try? container.decode(
             OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests.self
         ) {
-            return             .orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests(value)
+            return .orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests(value)
         }
         if let value = try? container.decode(
             OrgsDeleteAttestationsBulkRequestBodyWithAttestationIds.self
         ) {
-            return             .orgsDeleteAttestationsBulkRequestBodyWithAttestationIds(value)
+            return .orgsDeleteAttestationsBulkRequestBodyWithAttestationIds(value)
         }
         return nil
     }
@@ -87,10 +86,10 @@ public struct OrgsListAppInstallationsResponse: Codable, Sendable {
     }
 }
 
-extension OrgsListAppInstallationsResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrgsListAppInstallationsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.installations = try container.sdkDecodeRequired(.installations)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        installations = try container.sdkDecodeRequired(.installations)
     }
 }

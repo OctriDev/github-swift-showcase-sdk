@@ -10,27 +10,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdateInformationAboutPagesSite")
         _ = try await client.repos.updateInformationAboutPagesSite(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    cname: "octocatblog.com",
-                    httpsEnforced: example.argument("httpsEnforced"),
-                    buildType: example.argument("httpsEnforced"),
-                    source: example.argument("source")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            cname: "octocatblog.com",
+            httpsEnforced: example.argument("httpsEnforced"),
+            buildType: example.argument("httpsEnforced"),
+            source: example.argument("source")
+        )
     }
 
     func testReposUpdateInformationAboutPagesSite400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("reposUpdateInformationAboutPagesSite", "400")
         await example.expectError(400) {
-        try await client.repos.updateInformationAboutPagesSite(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    cname: "octocatblog.com",
-                    httpsEnforced: example.argument("httpsEnforced"),
-                    buildType: example.argument("httpsEnforced"),
-                    source: example.argument("source")
-                )
+            try await client.repos.updateInformationAboutPagesSite(
+                owner: "octocat",
+                repo: "Hello-World",
+                cname: "octocatblog.com",
+                httpsEnforced: example.argument("httpsEnforced"),
+                buildType: example.argument("httpsEnforced"),
+                source: example.argument("source")
+            )
         }
     }
 }

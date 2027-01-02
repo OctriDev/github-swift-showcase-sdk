@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Gets all autolinks that are configured for a repository. Information about autolinks are only available to
     /// repository administrators.
     ///
@@ -16,7 +16,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposListAutolinks(
+    static func reposListAutolinks(
         config: ClientConfig,
         owner: String,
         repo: String,

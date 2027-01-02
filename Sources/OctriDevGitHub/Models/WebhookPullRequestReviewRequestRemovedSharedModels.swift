@@ -13,7 +13,6 @@ public indirect enum WebhookPullRequestReviewRequestRemoved: Sendable {
 }
 
 extension WebhookPullRequestReviewRequestRemoved: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -43,11 +42,11 @@ extension WebhookPullRequestReviewRequestRemoved {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             WebhookPullRequestReviewRequestRemovedWithRequestedReviewer.self,
-            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedReviewer
+            as: webhookPullRequestReviewRequestRemovedWithRequestedReviewer
         )
         closest.offer(
             WebhookPullRequestReviewRequestRemovedWithRequestedTeam.self,
-            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedTeam
+            as: webhookPullRequestReviewRequestRemovedWithRequestedTeam
         )
     }
 }
@@ -57,12 +56,12 @@ extension WebhookPullRequestReviewRequestRemoved {
         if let value = try? container.decode(
             WebhookPullRequestReviewRequestRemovedWithRequestedReviewer.self
         ) {
-            return             .webhookPullRequestReviewRequestRemovedWithRequestedReviewer(value)
+            return .webhookPullRequestReviewRequestRemovedWithRequestedReviewer(value)
         }
         if let value = try? container.decode(
             WebhookPullRequestReviewRequestRemovedWithRequestedTeam.self
         ) {
-            return             .webhookPullRequestReviewRequestRemovedWithRequestedTeam(value)
+            return .webhookPullRequestReviewRequestRemovedWithRequestedTeam(value)
         }
         return nil
     }
@@ -80,10 +79,10 @@ public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequest
     }
 }
 
-extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -97,7 +96,6 @@ public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPull
 }
 
 extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -129,11 +127,11 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequ
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser.self,
-            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser
+            as: webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser
         )
         closest.offer(
             WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam.self,
-            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam
+            as: webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam
         )
     }
 }
@@ -143,12 +141,12 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequ
         if let value = try? container.decode(
             WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser.self
         ) {
-            return             .webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser(value)
+            return .webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser(value)
         }
         if let value = try? container.decode(
             WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam.self
         ) {
-            return             .webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam(value)
+            return .webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam(value)
         }
         return nil
     }
@@ -366,69 +364,69 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest {
+public extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.links),
-            activeLockReason: try container.sdkDecodeIfPresent(.activeLockReason),
-            assignee: try container.sdkDecodeIfPresent(.assignee),
-            assignees: try container.sdkDecodeRequired(.assignees),
-            authorAssociation: try container.sdkDecodeRequired(.authorAssociation),
-            autoMerge: try container.sdkDecodeIfPresent(.autoMerge),
-            base: try container.sdkDecodeRequired(.base),
-            body: try container.sdkDecodeIfPresent(.body),
-            closedAt: try container.sdkDecodeIfPresent(.closedAt),
-            commentsUrl: try container.sdkDecodeRequired(.commentsUrl),
-            commitsUrl: try container.sdkDecodeRequired(.commitsUrl),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            diffUrl: try container.sdkDecodeRequired(.diffUrl),
-            draft: try container.sdkDecodeRequired(.draft),
-            head: try container.sdkDecodeRequired(.head),
-            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
-            id: try container.sdkDecodeRequired(.id),
-            issueUrl: try container.sdkDecodeRequired(.issueUrl),
-            labels: try container.sdkDecodeRequired(.labels),
-            locked: try container.sdkDecodeRequired(.locked),
-            mergeCommitSha: try container.sdkDecodeIfPresent(.mergeCommitSha),
-            mergedAt: try container.sdkDecodeIfPresent(.mergedAt),
-            milestone: try container.sdkDecodeIfPresent(.milestone),
-            nodeId: try container.sdkDecodeRequired(.nodeId),
-            number: try container.sdkDecodeRequired(.number),
-            patchUrl: try container.sdkDecodeRequired(.patchUrl),
-            requestedReviewers: try container.sdkDecodeRequired(.requestedReviewers),
-            requestedTeams: try container.sdkDecodeRequired(.requestedTeams),
-            reviewCommentUrl: try container.sdkDecodeRequired(.reviewCommentUrl),
-            reviewCommentsUrl: try container.sdkDecodeRequired(.reviewCommentsUrl),
-            state: try container.sdkDecodeRequired(.state),
-            statusesUrl: try container.sdkDecodeRequired(.statusesUrl),
-            title: try container.sdkDecodeRequired(.title),
-            updatedAt: try container.sdkDecodeRequired(.updatedAt),
-            url: try container.sdkDecodeRequired(.url),
-            user: try container.sdkDecodeIfPresent(.user)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.links),
+            activeLockReason: container.sdkDecodeIfPresent(.activeLockReason),
+            assignee: container.sdkDecodeIfPresent(.assignee),
+            assignees: container.sdkDecodeRequired(.assignees),
+            authorAssociation: container.sdkDecodeRequired(.authorAssociation),
+            autoMerge: container.sdkDecodeIfPresent(.autoMerge),
+            base: container.sdkDecodeRequired(.base),
+            body: container.sdkDecodeIfPresent(.body),
+            closedAt: container.sdkDecodeIfPresent(.closedAt),
+            commentsUrl: container.sdkDecodeRequired(.commentsUrl),
+            commitsUrl: container.sdkDecodeRequired(.commitsUrl),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            diffUrl: container.sdkDecodeRequired(.diffUrl),
+            draft: container.sdkDecodeRequired(.draft),
+            head: container.sdkDecodeRequired(.head),
+            htmlUrl: container.sdkDecodeRequired(.htmlUrl),
+            id: container.sdkDecodeRequired(.id),
+            issueUrl: container.sdkDecodeRequired(.issueUrl),
+            labels: container.sdkDecodeRequired(.labels),
+            locked: container.sdkDecodeRequired(.locked),
+            mergeCommitSha: container.sdkDecodeIfPresent(.mergeCommitSha),
+            mergedAt: container.sdkDecodeIfPresent(.mergedAt),
+            milestone: container.sdkDecodeIfPresent(.milestone),
+            nodeId: container.sdkDecodeRequired(.nodeId),
+            number: container.sdkDecodeRequired(.number),
+            patchUrl: container.sdkDecodeRequired(.patchUrl),
+            requestedReviewers: container.sdkDecodeRequired(.requestedReviewers),
+            requestedTeams: container.sdkDecodeRequired(.requestedTeams),
+            reviewCommentUrl: container.sdkDecodeRequired(.reviewCommentUrl),
+            reviewCommentsUrl: container.sdkDecodeRequired(.reviewCommentsUrl),
+            state: container.sdkDecodeRequired(.state),
+            statusesUrl: container.sdkDecodeRequired(.statusesUrl),
+            title: container.sdkDecodeRequired(.title),
+            updatedAt: container.sdkDecodeRequired(.updatedAt),
+            url: container.sdkDecodeRequired(.url),
+            user: container.sdkDecodeIfPresent(.user)
         )
-        self.additions = try container.sdkDecodeIfPresent(.additions)
-        self.changedFiles = try container.sdkDecodeIfPresent(.changedFiles)
-        self.comments = try container.sdkDecodeIfPresent(.comments)
-        self.commits = try container.sdkDecodeIfPresent(.commits)
-        self.deletions = try container.sdkDecodeIfPresent(.deletions)
-        self.maintainerCanModify = try container.sdkDecodeIfPresent(.maintainerCanModify)
-        self.mergeable = try container.sdkDecodeIfPresent(.mergeable)
-        self.mergeableState = try container.sdkDecodeIfPresent(.mergeableState)
-        self.merged = try container.sdkDecodeIfPresent(.merged)
-        self.mergedBy = try container.sdkDecodeIfPresent(.mergedBy)
-        self.rebaseable = try container.sdkDecodeIfPresent(.rebaseable)
-        self.reviewComments = try container.sdkDecodeIfPresent(.reviewComments)
-        self.stack = try container.sdkDecodeIfPresent(.stack)
+        additions = try container.sdkDecodeIfPresent(.additions)
+        changedFiles = try container.sdkDecodeIfPresent(.changedFiles)
+        comments = try container.sdkDecodeIfPresent(.comments)
+        commits = try container.sdkDecodeIfPresent(.commits)
+        deletions = try container.sdkDecodeIfPresent(.deletions)
+        maintainerCanModify = try container.sdkDecodeIfPresent(.maintainerCanModify)
+        mergeable = try container.sdkDecodeIfPresent(.mergeable)
+        mergeableState = try container.sdkDecodeIfPresent(.mergeableState)
+        merged = try container.sdkDecodeIfPresent(.merged)
+        mergedBy = try container.sdkDecodeIfPresent(.mergedBy)
+        rebaseable = try container.sdkDecodeIfPresent(.rebaseable)
+        reviewComments = try container.sdkDecodeIfPresent(.reviewComments)
+        stack = try container.sdkDecodeIfPresent(.stack)
         try sdkValidateConstraintsFromClosedAt()
         try sdkValidateConstraintsFromUrl()
     }
 }
 
-extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest {
+public extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         links: WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks,
         activeLockReason: WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason?,
         assignee: WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee?,
@@ -537,28 +535,28 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
 
 extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest {
     func sdkValidateConstraintsFromClosedAt() throws {
-        if let value = self.closedAt {
+        if let value = closedAt {
             try sdkValidateDateTime("closed_at", sdkWireString(value))
         }
-            try sdkValidateUri("comments_url", self.commentsUrl)
-            try sdkValidateUri("commits_url", self.commitsUrl)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUri("diff_url", self.diffUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("issue_url", self.issueUrl)
-        if let value = self.mergedAt {
+        try sdkValidateUri("comments_url", commentsUrl)
+        try sdkValidateUri("commits_url", commitsUrl)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUri("diff_url", diffUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("issue_url", issueUrl)
+        if let value = mergedAt {
             try sdkValidateDateTime("merged_at", sdkWireString(value))
         }
-            try sdkValidateUri("patch_url", self.patchUrl)
-            try sdkValidateUri("review_comments_url", self.reviewCommentsUrl)
-            try sdkValidateUri("statuses_url", self.statusesUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUri("patch_url", patchUrl)
+        try sdkValidateUri("review_comments_url", reviewCommentsUrl)
+        try sdkValidateUri("statuses_url", statusesUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
 extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest {
     func sdkValidateConstraintsFromUrl() throws {
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -589,15 +587,15 @@ public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullReq
     }
 }
 
-extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoLicense {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoLicense {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.spdxId = try container.sdkDecodeRequired(.spdxId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        key = try container.sdkDecodeRequired(.key)
+        name = try container.sdkDecodeRequired(.name)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        spdxId = try container.sdkDecodeRequired(.spdxId)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }

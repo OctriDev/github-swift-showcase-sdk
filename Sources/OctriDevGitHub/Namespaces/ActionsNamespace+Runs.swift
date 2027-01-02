@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more
     /// information about using parameters, see Parameters. Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
     /// a private repository. This endpoint will return up to 1,000 results for each search when using the following
     /// parameters: `actor`, `branch`, `check_suite_id`, `created`, `event`, `head_sha`, `status`.
-    public func listWorkflowRunsForRepo(
+    func listWorkflowRunsForRepo(
         options: ActionsMethods.ActionsListWorkflowRunsForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListWorkflowRunsForRepoResponse {
-        return try await ActionsMethods.actionsListWorkflowRunsForRepo(
+        try await ActionsMethods.actionsListWorkflowRunsForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -29,11 +29,11 @@ extension ActionsNamespace {
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
     /// a private repository. This endpoint will return up to 1,000 results for each search when using the following
     /// parameters: `actor`, `branch`, `check_suite_id`, `created`, `event`, `head_sha`, `status`.
-    public func listWorkflowRunsForRepoPaginated(
+    func listWorkflowRunsForRepoPaginated(
         options: ActionsMethods.ActionsListWorkflowRunsForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<WorkflowRun, Swift.Error> {
-        return ActionsMethods.actionsListWorkflowRunsForRepoPaginated(
+        ActionsMethods.actionsListWorkflowRunsForRepoPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -42,14 +42,14 @@ extension ActionsNamespace {
 
     /// Gets a specific workflow run. Anyone with read access to the repository can use this endpoint. OAuth app tokens
     /// and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
-    public func getWorkflowRun(
+    func getWorkflowRun(
         owner: String,
         repo: String,
         runId: Int,
         excludePullRequests: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkflowRun {
-        return try await ActionsMethods.actionsGetWorkflowRun(
+        try await ActionsMethods.actionsGetWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -63,13 +63,13 @@ extension ActionsNamespace {
     /// repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
     @discardableResult
-    public func deleteWorkflowRun(
+    func deleteWorkflowRun(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteWorkflowRun(
+        try await ActionsMethods.actionsDeleteWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -80,13 +80,13 @@ extension ActionsNamespace {
 
     /// Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint with a private repository.
-    public func getReviewsForRun(
+    func getReviewsForRun(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> [EnvironmentApprovals] {
-        return try await ActionsMethods.actionsGetReviewsForRun(
+        try await ActionsMethods.actionsGetReviewsForRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -98,13 +98,13 @@ extension ActionsNamespace {
     /// Approves a workflow run for a pull request from a public fork of a first time contributor. For more information,
     /// see "Approving workflow runs from public forks." OAuth tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint.
-    public func approveWorkflowRun(
+    func approveWorkflowRun(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsApproveWorkflowRun(
+        try await ActionsMethods.actionsApproveWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -116,7 +116,7 @@ extension ActionsNamespace {
     /// Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func listWorkflowRunArtifacts(
+    func listWorkflowRunArtifacts(
         owner: String,
         repo: String,
         runId: Int,
@@ -126,7 +126,7 @@ extension ActionsNamespace {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListWorkflowRunArtifactsResponse {
-        return try await ActionsMethods.actionsListWorkflowRunArtifacts(
+        try await ActionsMethods.actionsListWorkflowRunArtifacts(
             config: config,
             owner: owner,
             repo: repo,
@@ -142,7 +142,7 @@ extension ActionsNamespace {
     /// Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func listWorkflowRunArtifactsPaginated(
+    func listWorkflowRunArtifactsPaginated(
         owner: String,
         repo: String,
         runId: Int,
@@ -152,7 +152,7 @@ extension ActionsNamespace {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Artifact, Swift.Error> {
-        return ActionsMethods.actionsListWorkflowRunArtifactsPaginated(
+        ActionsMethods.actionsListWorkflowRunArtifactsPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -166,11 +166,11 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Gets a specific workflow run attempt. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func getWorkflowRunAttempt(
+    func getWorkflowRunAttempt(
         owner: String,
         repo: String,
         runId: Int,
@@ -178,7 +178,7 @@ extension ActionsNamespace {
         excludePullRequests: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkflowRun {
-        return try await ActionsMethods.actionsGetWorkflowRunAttempt(
+        try await ActionsMethods.actionsGetWorkflowRunAttempt(
             config: config,
             owner: owner,
             repo: repo,
@@ -193,7 +193,7 @@ extension ActionsNamespace {
     /// information about using parameters, see Parameters. Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
     /// a private repository.
-    public func listJobsForWorkflowRunAttempt(
+    func listJobsForWorkflowRunAttempt(
         owner: String,
         repo: String,
         runId: Int,
@@ -202,7 +202,7 @@ extension ActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListJobsForWorkflowRunAttemptResponse {
-        return try await ActionsMethods.actionsListJobsForWorkflowRunAttempt(
+        try await ActionsMethods.actionsListJobsForWorkflowRunAttempt(
             config: config,
             owner: owner,
             repo: repo,
@@ -218,7 +218,7 @@ extension ActionsNamespace {
     /// information about using parameters, see Parameters. Anyone with read access to the repository can use this
     /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
     /// a private repository.
-    public func listJobsForWorkflowRunAttemptPaginated(
+    func listJobsForWorkflowRunAttemptPaginated(
         owner: String,
         repo: String,
         runId: Int,
@@ -227,7 +227,7 @@ extension ActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Job, Swift.Error> {
-        return ActionsMethods.actionsListJobsForWorkflowRunAttemptPaginated(
+        ActionsMethods.actionsListJobsForWorkflowRunAttemptPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -244,14 +244,14 @@ extension ActionsNamespace {
     /// access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func downloadWorkflowRunAttemptLogs(
+    func downloadWorkflowRunAttemptLogs(
         owner: String,
         repo: String,
         runId: Int,
         attemptNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDownloadWorkflowRunAttemptLogs(
+        try await ActionsMethods.actionsDownloadWorkflowRunAttemptLogs(
             config: config,
             owner: owner,
             repo: repo,
@@ -263,13 +263,13 @@ extension ActionsNamespace {
 
     /// Cancels a workflow run using its `id`. OAuth tokens and personal access tokens (classic) need the `repo` scope
     /// to use this endpoint.
-    public func cancelWorkflowRun(
+    func cancelWorkflowRun(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsCancelWorkflowRun(
+        try await ActionsMethods.actionsCancelWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -288,7 +288,7 @@ extension ActionsNamespace {
     /// pagination via `before` and `after`. The `after` cursor paginates forward only and does not emit a `rel="prev"`
     /// Link; use `before` to page backward from a forward page's `next` cursor. OAuth app tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint with a private repository.
-    public func listConcurrencyGroupsForWorkflowRun(
+    func listConcurrencyGroupsForWorkflowRun(
         owner: String,
         repo: String,
         runId: Int,
@@ -297,7 +297,7 @@ extension ActionsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConcurrencyGroupRunList {
-        return try await ActionsMethods.actionsListConcurrencyGroupsForWorkflowRun(
+        try await ActionsMethods.actionsListConcurrencyGroupsForWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -321,14 +321,14 @@ extension ActionsNamespace {
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
     @discardableResult
-    public func reviewCustomGatesForRun(
+    func reviewCustomGatesForRun(
         owner: String,
         repo: String,
         runId: Int,
         body: ActionsReviewCustomGatesForRunRequestBody,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsReviewCustomGatesForRun(
+        try await ActionsMethods.actionsReviewCustomGatesForRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -342,13 +342,13 @@ extension ActionsNamespace {
     /// as an `always()` condition on a job. You should only use this endpoint to cancel a workflow run when the
     /// workflow run is not responding to `POST /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and
     /// personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func forceCancelWorkflowRun(
+    func forceCancelWorkflowRun(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsForceCancelWorkflowRun(
+        try await ActionsMethods.actionsForceCancelWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -358,12 +358,12 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information about
     /// using parameters, see Parameters. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func listJobsForWorkflowRun(
+    func listJobsForWorkflowRun(
         owner: String,
         repo: String,
         runId: Int,
@@ -372,7 +372,7 @@ extension ActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListJobsForWorkflowRunResponse {
-        return try await ActionsMethods.actionsListJobsForWorkflowRun(
+        try await ActionsMethods.actionsListJobsForWorkflowRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -388,7 +388,7 @@ extension ActionsNamespace {
     /// using parameters, see Parameters. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
-    public func listJobsForWorkflowRunPaginated(
+    func listJobsForWorkflowRunPaginated(
         owner: String,
         repo: String,
         runId: Int,
@@ -397,7 +397,7 @@ extension ActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Job, Swift.Error> {
-        return ActionsMethods.actionsListJobsForWorkflowRunPaginated(
+        ActionsMethods.actionsListJobsForWorkflowRunPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -414,13 +414,13 @@ extension ActionsNamespace {
     /// repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func downloadWorkflowRunLogs(
+    func downloadWorkflowRunLogs(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDownloadWorkflowRunLogs(
+        try await ActionsMethods.actionsDownloadWorkflowRunLogs(
             config: config,
             owner: owner,
             repo: repo,
@@ -432,13 +432,13 @@ extension ActionsNamespace {
     /// Deletes all logs for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope to
     /// use this endpoint.
     @discardableResult
-    public func deleteWorkflowRunLogs(
+    func deleteWorkflowRunLogs(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDeleteWorkflowRunLogs(
+        try await ActionsMethods.actionsDeleteWorkflowRunLogs(
             config: config,
             owner: owner,
             repo: repo,
@@ -450,13 +450,13 @@ extension ActionsNamespace {
     /// Get all deployment environments for a workflow run that are waiting for protection rules to pass. Anyone with
     /// read access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getPendingDeploymentsForRun(
+    func getPendingDeploymentsForRun(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PendingDeployment] {
-        return try await ActionsMethods.actionsGetPendingDeploymentsForRun(
+        try await ActionsMethods.actionsGetPendingDeploymentsForRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -468,7 +468,7 @@ extension ActionsNamespace {
     /// Approve or reject pending deployments that are waiting on approval by a required reviewer. Required reviewers
     /// with read access to the repository contents and deployments can use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint.
-    public func reviewPendingDeploymentsForRun(
+    func reviewPendingDeploymentsForRun(
         owner: String,
         repo: String,
         runId: Int,
@@ -477,7 +477,7 @@ extension ActionsNamespace {
         comment: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Deployment] {
-        return try await ActionsMethods.actionsReviewPendingDeploymentsForRun(
+        try await ActionsMethods.actionsReviewPendingDeploymentsForRun(
             config: config,
             owner: owner,
             repo: repo,
@@ -491,14 +491,14 @@ extension ActionsNamespace {
 
     /// Re-runs your workflow run using its `id`. OAuth app tokens and personal access tokens (classic) need the `repo`
     /// scope to use this endpoint.
-    public func reRunWorkflow(
+    func reRunWorkflow(
         owner: String,
         repo: String,
         runId: Int,
         enableDebugLogging: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsReRunWorkflow(
+        try await ActionsMethods.actionsReRunWorkflow(
             config: config,
             owner: owner,
             repo: repo,
@@ -510,14 +510,14 @@ extension ActionsNamespace {
 
     /// Re-run all of the failed jobs and their dependent jobs in a workflow run using the `id` of the workflow run.
     /// OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func reRunWorkflowFailedJobs(
+    func reRunWorkflowFailedJobs(
         owner: String,
         repo: String,
         runId: Int,
         enableDebugLogging: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await ActionsMethods.actionsReRunWorkflowFailedJobs(
+        try await ActionsMethods.actionsReRunWorkflowFailedJobs(
             config: config,
             owner: owner,
             repo: repo,
@@ -528,7 +528,7 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// > [!WARNING] > This endpoint is in the process of closing down. Refer to "Actions Get workflow usage and Get
     /// workflow run usage endpoints closing down" for more information. Gets the number of billable minutes and total
     /// run time for a specific workflow run. Billable minutes only apply to workflows in private repositories that use
@@ -537,13 +537,13 @@ extension ActionsNamespace {
     /// and is not rounded up to the nearest whole minute. For more information, see "Managing billing for GitHub
     /// Actions". Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint with a private repository.
-    public func getWorkflowRunUsage(
+    func getWorkflowRunUsage(
         owner: String,
         repo: String,
         runId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkflowRunUsage {
-        return try await ActionsMethods.actionsGetWorkflowRunUsage(
+        try await ActionsMethods.actionsGetWorkflowRunUsage(
             config: config,
             owner: owner,
             repo: repo,

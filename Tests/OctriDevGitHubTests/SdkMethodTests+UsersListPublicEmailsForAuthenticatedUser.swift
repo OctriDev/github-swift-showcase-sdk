@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersListPublicEmailsForAuthenticatedUser")
         let actual = try await client.users.listPublicEmailsForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1
-                )
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersListPublicEmailsForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.listPublicEmailsForAuthenticatedUser(
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.users.listPublicEmailsForAuthenticatedUser(
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

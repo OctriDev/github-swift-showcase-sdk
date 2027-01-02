@@ -25,11 +25,11 @@ public struct ViewTraffic: Codable, Sendable, SdkResource {
     }
 }
 
-extension ViewTraffic {
-    public init(from decoder: Decoder) throws {
+public extension ViewTraffic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.uniques = try container.sdkDecodeRequired(.uniques)
-        self.views = try container.sdkDecodeRequired(.views)
+        count = try container.sdkDecodeRequired(.count)
+        uniques = try container.sdkDecodeRequired(.uniques)
+        views = try container.sdkDecodeRequired(.views)
     }
 }

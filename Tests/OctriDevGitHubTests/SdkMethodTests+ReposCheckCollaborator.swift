@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testReposCheckCollaborator() async throws {
         let client = try mockClient()
         _ = try await client.repos.checkCollaborator(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    username: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            username: "Example Name"
+        )
     }
 }

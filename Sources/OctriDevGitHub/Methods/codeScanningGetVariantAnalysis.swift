@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Gets the summary of a CodeQL variant analysis. OAuth app tokens and personal access tokens (classic) need the
     /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
     /// use this endpoint with only public repositories.
@@ -18,7 +18,7 @@ extension CodeScanningMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - codeqlVariantAnalysisId: The unique identifier of the variant analysis.
-    public static func codeScanningGetVariantAnalysis(
+    static func codeScanningGetVariantAnalysis(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -33,7 +33,7 @@ extension CodeScanningMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/code-scanning/codeql/variant-analyses/",
-                sdkPathParameter("codeql_variant_analysis_id", codeqlVariantAnalysisId)
+                sdkPathParameter("codeql_variant_analysis_id", codeqlVariantAnalysisId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -56,7 +56,7 @@ extension CodeScanningMethods {
     ///   - repoOwner: The account owner of the variant analysis repository. The name
     ///     is not case sensitive.
     ///   - repoName: The name of the variant analysis repository.
-    public static func codeScanningGetVariantAnalysisRepoTask(
+    static func codeScanningGetVariantAnalysisRepoTask(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -77,7 +77,7 @@ extension CodeScanningMethods {
                 "/repos/",
                 sdkPathParameter("repo_owner", repoOwner),
                 "/",
-                sdkPathParameter("repo_name", repoName)
+                sdkPathParameter("repo_name", repoName),
             ].joined(),
             config: config,
             decoder: .json,

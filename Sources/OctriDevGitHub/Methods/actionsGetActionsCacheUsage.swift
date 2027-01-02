@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets GitHub Actions cache usage for a repository. The data fetched using this API is refreshed approximately
     /// every 5 minutes, so values returned from this endpoint may take at least 5 minutes to get updated. Anyone with
     /// read access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetActionsCacheUsage(
+    static func actionsGetActionsCacheUsage(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,7 +31,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/cache/usage"
+                "/actions/cache/usage",
             ].joined(),
             config: config,
             decoder: .json,

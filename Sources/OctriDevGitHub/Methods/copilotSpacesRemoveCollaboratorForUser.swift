@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Removes a collaborator from a specific Copilot Space owned by a user. The authenticated user must be the owner
     /// of the space or have admin access to the space. OAuth app tokens and personal access tokens (classic) need the
     /// `user` scope to use this endpoint.
@@ -19,7 +19,7 @@ extension CopilotSpacesMethods {
     ///     will be rejected).
     ///   - actorIdentifier: The username of the collaborator. The numeric user ID is
     ///     also accepted.
-    public static func copilotSpacesRemoveCollaboratorForUser(
+    static func copilotSpacesRemoveCollaboratorForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -37,7 +37,7 @@ extension CopilotSpacesMethods {
                 "/collaborators/",
                 sdkPathParameter("actor_type", actorType),
                 "/",
-                sdkPathParameter("actor_identifier", actorIdentifier)
+                sdkPathParameter("actor_identifier", actorIdentifier),
             ].joined(),
             config: config,
             decoder: .empty,

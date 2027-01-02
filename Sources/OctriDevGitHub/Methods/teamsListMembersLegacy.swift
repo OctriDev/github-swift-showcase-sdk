@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new [`List team
     /// members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint. Team members will include the
@@ -25,7 +25,7 @@ extension TeamsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListMembersLegacy(
+    static func teamsListMembersLegacy(
         config: ClientConfig,
         teamId: Int,
         role: TeamsListMembersLegacyRole? = nil,
@@ -45,7 +45,8 @@ extension TeamsMethods {
             decoder: .json,
             operationId: "teamsListMembersLegacy",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -66,7 +67,7 @@ extension TeamsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListMembersLegacyPaginated(
+    static func teamsListMembersLegacyPaginated(
         config: ClientConfig,
         teamId: Int,
         role: TeamsListMembersLegacyRole? = nil,
@@ -86,14 +87,14 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct TeamsListMembersLegacyPage: Sendable {
+    struct TeamsListMembersLegacyPage: Sendable {
         public let data: [TeamMember]
         public let items: [TeamMember]
         public let hasMore: Bool
     }
 
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListMembersLegacyPages(
+    static func teamsListMembersLegacyPages(
         config: ClientConfig,
         teamId: Int,
         role: TeamsListMembersLegacyRole? = nil,
@@ -101,7 +102,7 @@ extension TeamsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamsListMembersLegacyPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await teamsListMembersLegacy(
@@ -112,7 +113,9 @@ extension TeamsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(TeamsListMembersLegacyPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

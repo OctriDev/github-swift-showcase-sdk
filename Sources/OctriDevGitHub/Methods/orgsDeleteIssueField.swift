@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Deletes an issue field for an organization. You can find out more about issue fields in Managing issue fields in
     /// an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
@@ -15,7 +15,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - issueFieldId: The unique identifier of the issue field.
-    public static func orgsDeleteIssueField(
+    static func orgsDeleteIssueField(
         config: ClientConfig,
         org: String,
         issueFieldId: Int,
@@ -27,7 +27,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/issue-fields/",
-                sdkPathParameter("issue_field_id", issueFieldId)
+                sdkPathParameter("issue_field_id", issueFieldId),
             ].joined(),
             config: config,
             decoder: .empty,

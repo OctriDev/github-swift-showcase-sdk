@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Add an issue or pull request item to the specified user owned project.
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension ProjectsMethods {
     ///   - owner: The repository owner login.
     ///   - repo: The repository name.
     ///   - number: The issue or pull request number.
-    public static func projectsAddItemForUser(
+    static func projectsAddItemForUser(
         config: ClientConfig,
         username: String,
         projectNumber: Int,
@@ -46,7 +46,7 @@ extension ProjectsMethods {
                 sdkPathParameter("username", username),
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
-                "/items"
+                "/items",
             ].joined(),
             config: config,
             body: requestBody,
@@ -78,10 +78,10 @@ struct ProjectsAddItemForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encodeIfPresent(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encodeIfPresent(self.owner, forKey: SdkCodingKey("owner"))
-        try keyedContainer.encodeIfPresent(self.repo, forKey: SdkCodingKey("repo"))
-        try keyedContainer.encodeIfPresent(self.number, forKey: SdkCodingKey("number"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encodeIfPresent(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(owner, forKey: SdkCodingKey("owner"))
+        try keyedContainer.encodeIfPresent(repo, forKey: SdkCodingKey("repo"))
+        try keyedContainer.encodeIfPresent(number, forKey: SdkCodingKey("number"))
     }
 }

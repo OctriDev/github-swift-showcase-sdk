@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// List webhooks for an organization. The authenticated user must be an organization owner to use this endpoint.
     /// OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
     /// or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
@@ -19,7 +19,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListWebhooks(
+    static func orgsListWebhooks(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -37,7 +37,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListWebhooks",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -52,7 +53,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListWebhooksPaginated(
+    static func orgsListWebhooksPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -70,20 +71,20 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListWebhooksPage: Sendable {
+    struct OrgsListWebhooksPage: Sendable {
         public let data: [OrgHook]
         public let items: [OrgHook]
         public let hasMore: Bool
     }
 
-    public static func orgsListWebhooksPages(
+    static func orgsListWebhooksPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListWebhooksPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListWebhooks(
@@ -93,7 +94,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsListWebhooksPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

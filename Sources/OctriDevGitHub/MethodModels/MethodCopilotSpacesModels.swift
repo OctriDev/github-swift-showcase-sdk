@@ -20,10 +20,10 @@ public struct CopilotSpacesListResourcesForOrgResponse: Codable, Sendable {
     }
 }
 
-extension CopilotSpacesListResourcesForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesListResourcesForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeRequired(.resources)
+        resources = try container.sdkDecodeRequired(.resources)
     }
 }
 
@@ -47,11 +47,11 @@ public struct CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem: Codab
     }
 }
 
-extension CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -83,10 +83,10 @@ public struct CopilotSpacesListForOrgResponse: Codable, Sendable {
     }
 }
 
-extension CopilotSpacesListForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesListForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spaces = try container.sdkDecodeRequired(.spaces)
+        spaces = try container.sdkDecodeRequired(.spaces)
     }
 }
 
@@ -126,14 +126,14 @@ public struct CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetada
     }
 }
 
-extension CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.filePath = try container.sdkDecodeIfPresent(.filePath)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.number = try container.sdkDecodeIfPresent(.number)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        filePath = try container.sdkDecodeIfPresent(.filePath)
+        text = try container.sdkDecodeIfPresent(.text)
+        name = try container.sdkDecodeIfPresent(.name)
+        number = try container.sdkDecodeIfPresent(.number)
     }
 }
 
@@ -157,11 +157,11 @@ public struct CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem: Coda
     }
 }
 
-extension CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -193,10 +193,10 @@ public struct CopilotSpacesListCollaboratorsForOrgResponse: Codable, Sendable {
     }
 }
 
-extension CopilotSpacesListCollaboratorsForOrgResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesListCollaboratorsForOrgResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.collaborators = try container.sdkDecodeRequired(.collaborators)
+        collaborators = try container.sdkDecodeRequired(.collaborators)
     }
 }
 
@@ -236,14 +236,14 @@ public struct CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItemMetadat
     }
 }
 
-extension CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItemMetadata {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItemMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.filePath = try container.sdkDecodeIfPresent(.filePath)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.number = try container.sdkDecodeIfPresent(.number)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        filePath = try container.sdkDecodeIfPresent(.filePath)
+        text = try container.sdkDecodeIfPresent(.text)
+        name = try container.sdkDecodeIfPresent(.name)
+        number = try container.sdkDecodeIfPresent(.number)
     }
 }
 
@@ -267,11 +267,11 @@ public struct CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem: Codab
     }
 }
 
-extension CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -326,14 +326,14 @@ public struct CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetada
     }
 }
 
-extension CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.filePath = try container.sdkDecodeIfPresent(.filePath)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.number = try container.sdkDecodeIfPresent(.number)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        filePath = try container.sdkDecodeIfPresent(.filePath)
+        text = try container.sdkDecodeIfPresent(.text)
+        name = try container.sdkDecodeIfPresent(.name)
+        number = try container.sdkDecodeIfPresent(.number)
     }
 }
 
@@ -373,14 +373,14 @@ public struct CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItemMetadat
     }
 }
 
-extension CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItemMetadata {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItemMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
-        self.filePath = try container.sdkDecodeIfPresent(.filePath)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.number = try container.sdkDecodeIfPresent(.number)
+        repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        filePath = try container.sdkDecodeIfPresent(.filePath)
+        text = try container.sdkDecodeIfPresent(.text)
+        name = try container.sdkDecodeIfPresent(.name)
+        number = try container.sdkDecodeIfPresent(.number)
     }
 }
 
@@ -397,10 +397,10 @@ public struct CopilotSpacesListResourcesForUserResponse: Codable, Sendable {
     }
 }
 
-extension CopilotSpacesListResourcesForUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesListResourcesForUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeRequired(.resources)
+        resources = try container.sdkDecodeRequired(.resources)
     }
 }
 
@@ -424,11 +424,11 @@ public struct CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem: Coda
     }
 }
 
-extension CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -460,10 +460,10 @@ public struct CopilotSpacesListForUserResponse: Codable, Sendable {
     }
 }
 
-extension CopilotSpacesListForUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesListForUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spaces = try container.sdkDecodeRequired(.spaces)
+        spaces = try container.sdkDecodeRequired(.spaces)
     }
 }
 
@@ -480,9 +480,9 @@ public struct CopilotSpacesListCollaboratorsForUserResponse: Codable, Sendable {
     }
 }
 
-extension CopilotSpacesListCollaboratorsForUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension CopilotSpacesListCollaboratorsForUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.collaborators = try container.sdkDecodeRequired(.collaborators)
+        collaborators = try container.sdkDecodeRequired(.collaborators)
     }
 }

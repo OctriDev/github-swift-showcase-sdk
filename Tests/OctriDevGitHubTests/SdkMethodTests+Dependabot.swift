@@ -9,23 +9,23 @@ extension SdkMethodTests {
     func testDependabotAddSelectedRepoToOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.dependabot.addSelectedRepoToOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    repositoryId: 1
-                )
+            org: "org",
+            secretName: "Example Name",
+            repositoryId: 1
+        )
     }
 
     func testDependabotCreateOrUpdateOrgSecret() async throws {
         let client = try mockClient()
         let example = try MethodExample("dependabotCreateOrUpdateOrgSecret")
         let actual = try await client.dependabot.createOrUpdateOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    visibility: example.argument("visibility"),
-                    encryptedValue: "c2VjcmV0",
-                    keyId: "012345678912345678",
-                    selectedRepositoryIds: example.argument("selectedRepositoryIds")
-                )
+            org: "org",
+            secretName: "Example Name",
+            visibility: example.argument("visibility"),
+            encryptedValue: "c2VjcmV0",
+            keyId: "012345678912345678",
+            selectedRepositoryIds: example.argument("selectedRepositoryIds")
+        )
         try example.expect(actual)
     }
 
@@ -33,40 +33,40 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotCreateOrUpdateRepoSecret")
         let actual = try await client.dependabot.createOrUpdateRepoSecret(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    secretName: "Example Name",
-                    encryptedValue: "c2VjcmV0",
-                    keyId: "012345678912345678"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            secretName: "Example Name",
+            encryptedValue: "c2VjcmV0",
+            keyId: "012345678912345678"
+        )
         try example.expect(actual)
     }
 
     func testDependabotDeleteOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.dependabot.deleteOrgSecret(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            org: "org",
+            secretName: "Example Name"
+        )
     }
 
     func testDependabotDeleteRepoSecret() async throws {
         let client = try mockClient()
         _ = try await client.dependabot.deleteRepoSecret(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    secretName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            secretName: "Example Name"
+        )
     }
 
     func testDependabotGetAlert() async throws {
         let client = try mockClient()
         let example = try MethodExample("dependabotGetAlert")
         let actual = try await client.dependabot.getAlert(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    alertNumber: example.argument("alertNumber")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            alertNumber: example.argument("alertNumber")
+        )
         try example.expect(actual)
     }
 
@@ -74,11 +74,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependabotGetAlert", "403")
         await example.expectError(403) {
-        try await client.dependabot.getAlert(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    alertNumber: example.argument("alertNumber")
-                )
+            try await client.dependabot.getAlert(
+                owner: "octocat",
+                repo: "Hello-World",
+                alertNumber: example.argument("alertNumber")
+            )
         }
     }
 
@@ -86,8 +86,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotGetOrgPublicKey")
         let actual = try await client.dependabot.getOrgPublicKey(
-                    org: "org"
-                )
+            org: "org"
+        )
         try example.expect(actual)
     }
 
@@ -95,9 +95,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotGetOrgSecret")
         let actual = try await client.dependabot.getOrgSecret(
-                    org: "org",
-                    secretName: "Example Name"
-                )
+            org: "org",
+            secretName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -105,9 +105,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotGetRepoPublicKey")
         let actual = try await client.dependabot.getRepoPublicKey(
-                    owner: "octocat",
-                    repo: "Hello-World"
-                )
+            owner: "octocat",
+            repo: "Hello-World"
+        )
         try example.expect(actual)
     }
 
@@ -115,10 +115,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotGetRepoSecret")
         let actual = try await client.dependabot.getRepoSecret(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    secretName: "Example Name"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            secretName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -126,25 +126,25 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotListAlertsForEnterprise")
         let actual = try await client.dependabot.listAlertsForEnterprise(
-                    options: DependabotMethods.DependabotListAlertsForEnterpriseOptions(
-                        enterprise: "enterprise",
-                        classification: "classification",
-                        state: "state",
-                        severity: "severity",
-                        ecosystem: "ecosystem",
-                        package: "package",
-                        epssPercentage: "epss_percentage",
-                        has: example.argument("has"),
-                        assignee: "assignee",
-                        scope: example.argument("scope"),
-                        relationship: "relationship",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after",
-                        perPage: 30
-                    )
-                )
+            options: DependabotMethods.DependabotListAlertsForEnterpriseOptions(
+                enterprise: "enterprise",
+                classification: "classification",
+                state: "state",
+                severity: "severity",
+                ecosystem: "ecosystem",
+                package: "package",
+                epssPercentage: "epss_percentage",
+                has: example.argument("has"),
+                assignee: "assignee",
+                scope: example.argument("scope"),
+                relationship: "relationship",
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                before: "before",
+                after: "after",
+                perPage: 30
+            )
+        )
         try example.expect(actual)
     }
 
@@ -152,26 +152,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependabotListAlertsForEnterprise", "403")
         await example.expectError(403) {
-        try await client.dependabot.listAlertsForEnterprise(
-                    options: DependabotMethods.DependabotListAlertsForEnterpriseOptions(
-                        enterprise: "enterprise",
-                        classification: "classification",
-                        state: "state",
-                        severity: "severity",
-                        ecosystem: "ecosystem",
-                        package: "package",
-                        epssPercentage: "epss_percentage",
-                        has: example.argument("has"),
-                        assignee: "assignee",
-                        scope: example.argument("scope"),
-                        relationship: "relationship",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after",
-                        perPage: 30
-                    )
+            try await client.dependabot.listAlertsForEnterprise(
+                options: DependabotMethods.DependabotListAlertsForEnterpriseOptions(
+                    enterprise: "enterprise",
+                    classification: "classification",
+                    state: "state",
+                    severity: "severity",
+                    ecosystem: "ecosystem",
+                    package: "package",
+                    epssPercentage: "epss_percentage",
+                    has: example.argument("has"),
+                    assignee: "assignee",
+                    scope: example.argument("scope"),
+                    relationship: "relationship",
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    before: "before",
+                    after: "after",
+                    perPage: 30
                 )
+            )
         }
     }
 
@@ -179,28 +179,28 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotListAlertsForOrg")
         let actual = try await client.dependabot.listAlertsForOrg(
-                    options: DependabotMethods.DependabotListAlertsForOrgOptions(
-                        org: "org",
-                        classification: "classification",
-                        state: "state",
-                        severity: "severity",
-                        ecosystem: "ecosystem",
-                        package: "package",
-                        epssPercentage: "epss_percentage",
-                        artifactRegistryUrl: "https://example.com",
-                        artifactRegistry: "artifact_registry",
-                        has: example.argument("has"),
-                        assignee: "assignee",
-                        runtimeRisk: "2024-01-01T00:00:00Z",
-                        scope: example.argument("scope"),
-                        relationship: "relationship",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after",
-                        perPage: 30
-                    )
-                )
+            options: DependabotMethods.DependabotListAlertsForOrgOptions(
+                org: "org",
+                classification: "classification",
+                state: "state",
+                severity: "severity",
+                ecosystem: "ecosystem",
+                package: "package",
+                epssPercentage: "epss_percentage",
+                artifactRegistryUrl: "https://example.com",
+                artifactRegistry: "artifact_registry",
+                has: example.argument("has"),
+                assignee: "assignee",
+                runtimeRisk: "2024-01-01T00:00:00Z",
+                scope: example.argument("scope"),
+                relationship: "relationship",
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                before: "before",
+                after: "after",
+                perPage: 30
+            )
+        )
         try example.expect(actual)
     }
 
@@ -208,29 +208,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("dependabotListAlertsForOrg", "400")
         await example.expectError(400) {
-        try await client.dependabot.listAlertsForOrg(
-                    options: DependabotMethods.DependabotListAlertsForOrgOptions(
-                        org: "org",
-                        classification: "classification",
-                        state: "state",
-                        severity: "severity",
-                        ecosystem: "ecosystem",
-                        package: "package",
-                        epssPercentage: "epss_percentage",
-                        artifactRegistryUrl: "https://example.com",
-                        artifactRegistry: "artifact_registry",
-                        has: example.argument("has"),
-                        assignee: "assignee",
-                        runtimeRisk: "2024-01-01T00:00:00Z",
-                        scope: example.argument("scope"),
-                        relationship: "relationship",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after",
-                        perPage: 30
-                    )
+            try await client.dependabot.listAlertsForOrg(
+                options: DependabotMethods.DependabotListAlertsForOrgOptions(
+                    org: "org",
+                    classification: "classification",
+                    state: "state",
+                    severity: "severity",
+                    ecosystem: "ecosystem",
+                    package: "package",
+                    epssPercentage: "epss_percentage",
+                    artifactRegistryUrl: "https://example.com",
+                    artifactRegistry: "artifact_registry",
+                    has: example.argument("has"),
+                    assignee: "assignee",
+                    runtimeRisk: "2024-01-01T00:00:00Z",
+                    scope: example.argument("scope"),
+                    relationship: "relationship",
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    before: "before",
+                    after: "after",
+                    perPage: 30
                 )
+            )
         }
     }
 
@@ -238,27 +238,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotListAlertsForRepo")
         let actual = try await client.dependabot.listAlertsForRepo(
-                    options: DependabotMethods.DependabotListAlertsForRepoOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        classification: "classification",
-                        state: "state",
-                        severity: "severity",
-                        ecosystem: "ecosystem",
-                        package: "package",
-                        manifest: "manifest",
-                        epssPercentage: "epss_percentage",
-                        has: example.argument("has"),
-                        assignee: "assignee",
-                        scope: example.argument("scope"),
-                        relationship: "relationship",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after",
-                        perPage: 30
-                    )
-                )
+            options: DependabotMethods.DependabotListAlertsForRepoOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                classification: "classification",
+                state: "state",
+                severity: "severity",
+                ecosystem: "ecosystem",
+                package: "package",
+                manifest: "manifest",
+                epssPercentage: "epss_percentage",
+                has: example.argument("has"),
+                assignee: "assignee",
+                scope: example.argument("scope"),
+                relationship: "relationship",
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                before: "before",
+                after: "after",
+                perPage: 30
+            )
+        )
         try example.expect(actual)
     }
 
@@ -266,28 +266,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("dependabotListAlertsForRepo", "400")
         await example.expectError(400) {
-        try await client.dependabot.listAlertsForRepo(
-                    options: DependabotMethods.DependabotListAlertsForRepoOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        classification: "classification",
-                        state: "state",
-                        severity: "severity",
-                        ecosystem: "ecosystem",
-                        package: "package",
-                        manifest: "manifest",
-                        epssPercentage: "epss_percentage",
-                        has: example.argument("has"),
-                        assignee: "assignee",
-                        scope: example.argument("scope"),
-                        relationship: "relationship",
-                        sort: example.argument("sort"),
-                        direction: example.argument("direction"),
-                        before: "before",
-                        after: "after",
-                        perPage: 30
-                    )
+            try await client.dependabot.listAlertsForRepo(
+                options: DependabotMethods.DependabotListAlertsForRepoOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    classification: "classification",
+                    state: "state",
+                    severity: "severity",
+                    ecosystem: "ecosystem",
+                    package: "package",
+                    manifest: "manifest",
+                    epssPercentage: "epss_percentage",
+                    has: example.argument("has"),
+                    assignee: "assignee",
+                    scope: example.argument("scope"),
+                    relationship: "relationship",
+                    sort: example.argument("sort"),
+                    direction: example.argument("direction"),
+                    before: "before",
+                    after: "after",
+                    perPage: 30
                 )
+            )
         }
     }
 
@@ -295,10 +295,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotListOrgSecrets")
         let actual = try await client.dependabot.listOrgSecrets(
-                    org: "org",
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -306,11 +306,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotListRepoSecrets")
         let actual = try await client.dependabot.listRepoSecrets(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -318,31 +318,31 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotListSelectedReposForOrgSecret")
         let actual = try await client.dependabot.listSelectedReposForOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    page: 1,
-                    perPage: 30
-                )
+            org: "org",
+            secretName: "Example Name",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
     func testDependabotRemoveSelectedRepoFromOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.dependabot.removeSelectedRepoFromOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    repositoryId: 1
-                )
+            org: "org",
+            secretName: "Example Name",
+            repositoryId: 1
+        )
     }
 
     func testDependabotRepositoryAccessForEnterprise() async throws {
         let client = try mockClient()
         let example = try MethodExample("dependabotRepositoryAccessForEnterprise")
         let actual = try await client.dependabot.repositoryAccessForEnterprise(
-                    enterprise: "enterprise",
-                    page: 1,
-                    perPage: 30
-                )
+            enterprise: "enterprise",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -350,11 +350,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependabotRepositoryAccessForEnterprise", "403")
         await example.expectError(403) {
-        try await client.dependabot.repositoryAccessForEnterprise(
-                    enterprise: "enterprise",
-                    page: 1,
-                    perPage: 30
-                )
+            try await client.dependabot.repositoryAccessForEnterprise(
+                enterprise: "enterprise",
+                page: 1,
+                perPage: 30
+            )
         }
     }
 
@@ -362,10 +362,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotRepositoryAccessForOrg")
         let actual = try await client.dependabot.repositoryAccessForOrg(
-                    org: "org",
-                    page: 1,
-                    perPage: 30
-                )
+            org: "org",
+            page: 1,
+            perPage: 30
+        )
         try example.expect(actual)
     }
 
@@ -373,11 +373,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependabotRepositoryAccessForOrg", "403")
         await example.expectError(403) {
-        try await client.dependabot.repositoryAccessForOrg(
-                    org: "org",
-                    page: 1,
-                    perPage: 30
-                )
+            try await client.dependabot.repositoryAccessForOrg(
+                org: "org",
+                page: 1,
+                perPage: 30
+            )
         }
     }
 
@@ -385,19 +385,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotSetRepositoryAccessDefaultLevel")
         _ = try await client.dependabot.setRepositoryAccessDefaultLevel(
-                    org: "org",
-                    defaultLevel: example.argument("defaultLevel")
-                )
+            org: "org",
+            defaultLevel: example.argument("defaultLevel")
+        )
     }
 
     func testDependabotSetRepositoryAccessDefaultLevel403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependabotSetRepositoryAccessDefaultLevel", "403")
         await example.expectError(403) {
-        try await client.dependabot.setRepositoryAccessDefaultLevel(
-                    org: "org",
-                    defaultLevel: example.argument("defaultLevel")
-                )
+            try await client.dependabot.setRepositoryAccessDefaultLevel(
+                org: "org",
+                defaultLevel: example.argument("defaultLevel")
+            )
         }
     }
 
@@ -405,46 +405,46 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotSetRepositoryAccessDefaultLevelForEnterprise")
         _ = try await client.dependabot.setRepositoryAccessDefaultLevelForEnterprise(
-                    enterprise: "enterprise",
-                    defaultLevel: example.argument("defaultLevel")
-                )
+            enterprise: "enterprise",
+            defaultLevel: example.argument("defaultLevel")
+        )
     }
 
     func testDependabotSetRepositoryAccessDefaultLevelForEnterprise403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependabotSetRepositoryAccessDefaultLevelForEnterprise", "403")
         await example.expectError(403) {
-        try await client.dependabot.setRepositoryAccessDefaultLevelForEnterprise(
-                    enterprise: "enterprise",
-                    defaultLevel: example.argument("defaultLevel")
-                )
+            try await client.dependabot.setRepositoryAccessDefaultLevelForEnterprise(
+                enterprise: "enterprise",
+                defaultLevel: example.argument("defaultLevel")
+            )
         }
     }
 
     func testDependabotSetSelectedReposForOrgSecret() async throws {
         let client = try mockClient()
         _ = try await client.dependabot.setSelectedReposForOrgSecret(
-                    org: "org",
-                    secretName: "Example Name",
-                    selectedRepositoryIds: [64780797]
-                )
+            org: "org",
+            secretName: "Example Name",
+            selectedRepositoryIds: [64_780_797]
+        )
     }
 
     func testDependabotUpdateAlert() async throws {
         let client = try mockClient()
         let example = try MethodExample("dependabotUpdateAlert")
         let actual = try await client.dependabot.updateAlert(
-                    options: DependabotMethods.DependabotUpdateAlertOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        alertNumber: example.argument("alertNumber"),
-                        state: example.argument("state"),
-                        dismissedReason: example.argument("dismissedReason"),
-                        dismissedComment: "This alert is accurate but we use a sanitizer.",
-                        assignees: example.argument("assignees"),
-                        agentAssignment: example.argument("assignees")
-                    )
-                )
+            options: DependabotMethods.DependabotUpdateAlertOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                alertNumber: example.argument("alertNumber"),
+                state: example.argument("state"),
+                dismissedReason: example.argument("dismissedReason"),
+                dismissedComment: "This alert is accurate but we use a sanitizer.",
+                assignees: example.argument("assignees"),
+                agentAssignment: example.argument("assignees")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -452,18 +452,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("dependabotUpdateAlert", "400")
         await example.expectError(400) {
-        try await client.dependabot.updateAlert(
-                    options: DependabotMethods.DependabotUpdateAlertOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        alertNumber: example.argument("alertNumber"),
-                        state: example.argument("state"),
-                        dismissedReason: example.argument("dismissedReason"),
-                        dismissedComment: "This alert is accurate but we use a sanitizer.",
-                        assignees: example.argument("assignees"),
-                        agentAssignment: example.argument("assignees")
-                    )
+            try await client.dependabot.updateAlert(
+                options: DependabotMethods.DependabotUpdateAlertOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    alertNumber: example.argument("alertNumber"),
+                    state: example.argument("state"),
+                    dismissedReason: example.argument("dismissedReason"),
+                    dismissedComment: "This alert is accurate but we use a sanitizer.",
+                    assignees: example.argument("assignees"),
+                    agentAssignment: example.argument("assignees")
                 )
+            )
         }
     }
 
@@ -471,21 +471,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotUpdateRepositoryAccessForEnterprise")
         _ = try await client.dependabot.updateRepositoryAccessForEnterprise(
-                    enterprise: "enterprise",
-                    repositoryIdsToAdd: [123, 456],
-                    repositoryIdsToRemove: example.argument("repositoryIdsToRemove")
-                )
+            enterprise: "enterprise",
+            repositoryIdsToAdd: [123, 456],
+            repositoryIdsToRemove: example.argument("repositoryIdsToRemove")
+        )
     }
 
     func testDependabotUpdateRepositoryAccessForEnterprise403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependabotUpdateRepositoryAccessForEnterprise", "403")
         await example.expectError(403) {
-        try await client.dependabot.updateRepositoryAccessForEnterprise(
-                    enterprise: "enterprise",
-                    repositoryIdsToAdd: [123, 456],
-                    repositoryIdsToRemove: example.argument("repositoryIdsToRemove")
-                )
+            try await client.dependabot.updateRepositoryAccessForEnterprise(
+                enterprise: "enterprise",
+                repositoryIdsToAdd: [123, 456],
+                repositoryIdsToRemove: example.argument("repositoryIdsToRemove")
+            )
         }
     }
 
@@ -493,21 +493,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dependabotUpdateRepositoryAccessForOrg")
         _ = try await client.dependabot.updateRepositoryAccessForOrg(
-                    org: "org",
-                    repositoryIdsToAdd: [123, 456],
-                    repositoryIdsToRemove: example.argument("repositoryIdsToRemove")
-                )
+            org: "org",
+            repositoryIdsToAdd: [123, 456],
+            repositoryIdsToRemove: example.argument("repositoryIdsToRemove")
+        )
     }
 
     func testDependabotUpdateRepositoryAccessForOrg403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependabotUpdateRepositoryAccessForOrg", "403")
         await example.expectError(403) {
-        try await client.dependabot.updateRepositoryAccessForOrg(
-                    org: "org",
-                    repositoryIdsToAdd: [123, 456],
-                    repositoryIdsToRemove: example.argument("repositoryIdsToRemove")
-                )
+            try await client.dependabot.updateRepositoryAccessForOrg(
+                org: "org",
+                repositoryIdsToAdd: [123, 456],
+                repositoryIdsToRemove: example.argument("repositoryIdsToRemove")
+            )
         }
     }
 }

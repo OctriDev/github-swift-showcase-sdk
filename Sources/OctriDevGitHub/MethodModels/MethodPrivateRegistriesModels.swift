@@ -26,11 +26,11 @@ public struct PrivateRegistriesGetOrgPublicKeyResponse: Codable, Sendable {
     }
 }
 
-extension PrivateRegistriesGetOrgPublicKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension PrivateRegistriesGetOrgPublicKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keyId = try container.sdkDecodeRequired(.keyId)
-        self.key = try container.sdkDecodeRequired(.key)
+        keyId = try container.sdkDecodeRequired(.keyId)
+        key = try container.sdkDecodeRequired(.key)
     }
 }
 
@@ -49,10 +49,10 @@ public struct PrivateRegistriesListOrgPrivateRegistriesResponse: Codable, Sendab
     }
 }
 
-extension PrivateRegistriesListOrgPrivateRegistriesResponse {
-    public init(from decoder: Decoder) throws {
+public extension PrivateRegistriesListOrgPrivateRegistriesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.configurations = try container.sdkDecodeRequired(.configurations)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        configurations = try container.sdkDecodeRequired(.configurations)
     }
 }

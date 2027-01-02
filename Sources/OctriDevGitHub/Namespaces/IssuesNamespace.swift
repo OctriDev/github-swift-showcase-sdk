@@ -36,7 +36,7 @@ public final class IssuesNamespace: Sendable {
         options: IssuesMethods.IssuesListOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Issue] {
-        return try await IssuesMethods.issuesList(config: config, options: options, requestOptions: requestOptions)
+        try await IssuesMethods.issuesList(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists issues assigned to the authenticated user across repositories the user can access, including owned,
@@ -62,7 +62,7 @@ public final class IssuesNamespace: Sendable {
         options: IssuesMethods.IssuesListOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Issue, Swift.Error> {
-        return IssuesMethods.issuesListPaginated(config: config, options: options, requestOptions: requestOptions)
+        IssuesMethods.issuesListPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// List issues in an organization assigned to the authenticated user. > [!NOTE] > GitHub's REST API considers every
@@ -81,7 +81,7 @@ public final class IssuesNamespace: Sendable {
         options: IssuesMethods.IssuesListForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Issue] {
-        return try await IssuesMethods.issuesListForOrg(
+        try await IssuesMethods.issuesListForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -104,7 +104,7 @@ public final class IssuesNamespace: Sendable {
         options: IssuesMethods.IssuesListForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Issue, Swift.Error> {
-        return IssuesMethods.issuesListForOrgPaginated(config: config, options: options, requestOptions: requestOptions)
+        IssuesMethods.issuesListForOrgPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// List issues in a repository. Only open issues will be listed. > [!NOTE] > GitHub's REST API considers every pull
@@ -123,7 +123,7 @@ public final class IssuesNamespace: Sendable {
         options: IssuesMethods.IssuesListForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Issue] {
-        return try await IssuesMethods.issuesListForRepo(
+        try await IssuesMethods.issuesListForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -146,7 +146,7 @@ public final class IssuesNamespace: Sendable {
         options: IssuesMethods.IssuesListForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Issue, Swift.Error> {
-        return IssuesMethods.issuesListForRepoPaginated(
+        IssuesMethods.issuesListForRepoPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -172,7 +172,7 @@ public final class IssuesNamespace: Sendable {
         options: IssuesMethods.IssuesCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesCreate(config: config, options: options, requestOptions: requestOptions)
+        try await IssuesMethods.issuesCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and `issue_number` to identify
@@ -201,7 +201,7 @@ public final class IssuesNamespace: Sendable {
         issueNumber: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Issue {
-        return try await IssuesMethods.issuesGet(
+        try await IssuesMethods.issuesGet(
             config: config,
             owner: owner,
             repo: repo,
@@ -211,7 +211,7 @@ public final class IssuesNamespace: Sendable {
     }
 }
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Updates the title, body, state, assignees, labels, milestone, type, or field values of an issue. Supply only the
     /// properties you want to change; `state_reason` applies only when you change `state`, and `duplicate_issue_id`
     /// applies only when `state_reason` is `duplicate`. Users with push access or the Triage role can edit issues, but
@@ -224,11 +224,11 @@ extension IssuesNamespace {
     /// Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the
     /// body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text,
     /// and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func update(
+    func update(
         options: IssuesMethods.IssuesUpdateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> IssuesUpdateResponse {
-        return try await IssuesMethods.issuesUpdate(config: config, options: options, requestOptions: requestOptions)
+        try await IssuesMethods.issuesUpdate(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// List issues across owned and member repositories assigned to the authenticated user. > [!NOTE] > GitHub's REST
@@ -243,11 +243,11 @@ extension IssuesNamespace {
     /// Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the
     /// body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text,
     /// and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listForAuthenticatedUser(
+    func listForAuthenticatedUser(
         options: IssuesMethods.IssuesListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Issue] {
-        return try await IssuesMethods.issuesListForAuthenticatedUser(
+        try await IssuesMethods.issuesListForAuthenticatedUser(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -266,11 +266,11 @@ extension IssuesNamespace {
     /// Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the
     /// body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text,
     /// and HTML representations. Response will include `body`, `body_text`, and `body_html`.
-    public func listForAuthenticatedUserPaginated(
+    func listForAuthenticatedUserPaginated(
         options: IssuesMethods.IssuesListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Issue, Swift.Error> {
-        return IssuesMethods.issuesListForAuthenticatedUserPaginated(
+        IssuesMethods.issuesListForAuthenticatedUserPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

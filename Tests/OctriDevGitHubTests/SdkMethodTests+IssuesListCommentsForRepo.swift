@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesListCommentsForRepo")
         let actual = try await client.issues.listCommentsForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            sort: example.argument("sort"),
+            direction: example.argument("direction"),
+            since: example.argument("since"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("issuesListCommentsForRepo", "404")
         await example.expectError(404) {
-        try await client.issues.listCommentsForRepo(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    since: example.argument("since"),
-                    perPage: 30,
-                    page: 1
-                )
+            try await client.issues.listCommentsForRepo(
+                owner: "octocat",
+                repo: "Hello-World",
+                sort: example.argument("sort"),
+                direction: example.argument("direction"),
+                since: example.argument("since"),
+                perPage: 30,
+                page: 1
+            )
         }
     }
 }

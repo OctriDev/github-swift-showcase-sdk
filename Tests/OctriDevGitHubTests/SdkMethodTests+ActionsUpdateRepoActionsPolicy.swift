@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsUpdateRepoActionsPolicy")
         let actual = try await client.actions.updateRepoActionsPolicy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    policyId: 1,
-                    name: "Updated policy name",
-                    enforcement: example.argument("enforcement"),
-                    conditions: example.argument("conditions"),
-                    rules: example.argument("conditions")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            policyId: 1,
+            name: "Updated policy name",
+            enforcement: example.argument("enforcement"),
+            conditions: example.argument("conditions"),
+            rules: example.argument("conditions")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsUpdateRepoActionsPolicy", "404")
         await example.expectError(404) {
-        try await client.actions.updateRepoActionsPolicy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    policyId: 1,
-                    name: "Updated policy name",
-                    enforcement: example.argument("enforcement"),
-                    conditions: example.argument("conditions"),
-                    rules: example.argument("conditions")
-                )
+            try await client.actions.updateRepoActionsPolicy(
+                owner: "octocat",
+                repo: "Hello-World",
+                policyId: 1,
+                name: "Updated policy name",
+                enforcement: example.argument("enforcement"),
+                conditions: example.argument("conditions"),
+                rules: example.argument("conditions")
+            )
         }
     }
 }

@@ -43,15 +43,15 @@ public struct WebhookProjectsV2ItemReordered: Codable, Sendable {
     }
 }
 
-extension WebhookProjectsV2ItemReordered {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemReordered {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.changes = try container.sdkDecodeRequired(.changes)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.projectsV2Item = try container.sdkDecodeRequired(.projectsV2Item)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
+        action = try container.sdkDecodeRequired(.action)
+        changes = try container.sdkDecodeRequired(.changes)
+        organization = try container.sdkDecodeRequired(.organization)
+        projectsV2Item = try container.sdkDecodeRequired(.projectsV2Item)
+        sender = try container.sdkDecodeRequired(.sender)
+        installation = try container.sdkDecodeIfPresent(.installation)
     }
 }
 
@@ -70,11 +70,11 @@ public struct WebhookProjectsV2ItemReorderedChangesPreviousProjectsV2ItemNodeId:
     }
 }
 
-extension WebhookProjectsV2ItemReorderedChangesPreviousProjectsV2ItemNodeId {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemReorderedChangesPreviousProjectsV2ItemNodeId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
     }
 }
 
@@ -92,10 +92,10 @@ public struct WebhookProjectsV2ItemReorderedChanges: Codable, Sendable {
     }
 }
 
-extension WebhookProjectsV2ItemReorderedChanges {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProjectsV2ItemReorderedChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.previousProjectsV2ItemNodeId = try container.sdkDecodeIfPresent(.previousProjectsV2ItemNodeId)
+        previousProjectsV2ItemNodeId = try container.sdkDecodeIfPresent(.previousProjectsV2ItemNodeId)
     }
 }
 

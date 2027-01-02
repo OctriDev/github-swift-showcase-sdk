@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testReposDeleteAccessRestrictions() async throws {
         let client = try mockClient()
         _ = try await client.repos.deleteAccessRestrictions(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    branch: "branch"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            branch: "branch"
+        )
     }
 }

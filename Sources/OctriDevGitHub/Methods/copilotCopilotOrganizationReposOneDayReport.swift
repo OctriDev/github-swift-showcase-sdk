@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// Use this endpoint to retrieve download links for the Copilot organization repository report for a specific day.
     /// The report provides per-repository pull request metrics for Copilot across the organization, with one entry per
     /// repository. The report contains repository-level pull request activity for the specified day, including the
@@ -23,7 +23,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - day: The day to request data for, in `YYYY-MM-DD` format.
-    public static func copilotCopilotOrganizationReposOneDayReport(
+    static func copilotCopilotOrganizationReposOneDayReport(
         config: ClientConfig,
         org: String,
         day: String,
@@ -41,7 +41,8 @@ extension CopilotMethods {
             decoder: .json,
             operationId: "copilotCopilotOrganizationReposOneDayReport",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension CopilotMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - day: The day to request data for, in `YYYY-MM-DD` format.
-    public static func copilotCopilotOrganizationUserTeamsOneDayReport(
+    static func copilotCopilotOrganizationUserTeamsOneDayReport(
         config: ClientConfig,
         org: String,
         day: String,
@@ -77,7 +78,8 @@ extension CopilotMethods {
             decoder: .json,
             operationId: "copilotCopilotOrganizationUserTeamsOneDayReport",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

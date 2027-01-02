@@ -51,17 +51,17 @@ public struct ApiInsightsUserStatsItem: Codable, Sendable {
     }
 }
 
-extension ApiInsightsUserStatsItem {
-    public init(from decoder: Decoder) throws {
+public extension ApiInsightsUserStatsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actorType = try container.sdkDecodeIfPresent(.actorType)
-        self.actorName = try container.sdkDecodeIfPresent(.actorName)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.integrationId = try container.sdkDecodeIfPresent(.integrationId)
-        self.oauthApplicationId = try container.sdkDecodeIfPresent(.oauthApplicationId)
-        self.totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
-        self.rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
-        self.lastRateLimitedTimestamp = try container.sdkDecodeIfPresent(.lastRateLimitedTimestamp)
-        self.lastRequestTimestamp = try container.sdkDecodeIfPresent(.lastRequestTimestamp)
+        actorType = try container.sdkDecodeIfPresent(.actorType)
+        actorName = try container.sdkDecodeIfPresent(.actorName)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        integrationId = try container.sdkDecodeIfPresent(.integrationId)
+        oauthApplicationId = try container.sdkDecodeIfPresent(.oauthApplicationId)
+        totalRequestCount = try container.sdkDecodeIfPresent(.totalRequestCount)
+        rateLimitedRequestCount = try container.sdkDecodeIfPresent(.rateLimitedRequestCount)
+        lastRateLimitedTimestamp = try container.sdkDecodeIfPresent(.lastRateLimitedTimestamp)
+        lastRequestTimestamp = try container.sdkDecodeIfPresent(.lastRequestTimestamp)
     }
 }

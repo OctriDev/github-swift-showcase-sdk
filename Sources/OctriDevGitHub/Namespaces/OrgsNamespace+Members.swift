@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// List all users who are members of an organization. If the authenticated user is also a member of this
     /// organization then both concealed and public members will be returned.
-    public func listMembers(
+    func listMembers(
         org: String,
         filter: OrgsListMembersFilter? = nil,
         role: OrgsListMembersRole? = nil,
@@ -18,7 +18,7 @@ extension OrgsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await OrgsMethods.orgsListMembers(
+        try await OrgsMethods.orgsListMembers(
             config: config,
             org: org,
             filter: filter,
@@ -31,7 +31,7 @@ extension OrgsNamespace {
 
     /// List all users who are members of an organization. If the authenticated user is also a member of this
     /// organization then both concealed and public members will be returned.
-    public func listMembersPaginated(
+    func listMembersPaginated(
         org: String,
         filter: OrgsListMembersFilter? = nil,
         role: OrgsListMembersRole? = nil,
@@ -39,7 +39,7 @@ extension OrgsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return OrgsMethods.orgsListMembersPaginated(
+        OrgsMethods.orgsListMembersPaginated(
             config: config,
             org: org,
             filter: filter,
@@ -52,12 +52,12 @@ extension OrgsNamespace {
 
     /// Check if a user is, publicly or privately, a member of the organization.
     @discardableResult
-    public func checkMembershipForUser(
+    func checkMembershipForUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsCheckMembershipForUser(
+        try await OrgsMethods.orgsCheckMembershipForUser(
             config: config,
             org: org,
             username: username,
@@ -70,12 +70,12 @@ extension OrgsNamespace {
     /// indirect membership via an enterprise team, only their direct membership will be removed. Their indirect
     /// membership via an enterprise team remains until the user is removed from the enterprise team.
     @discardableResult
-    public func removeMember(
+    func removeMember(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRemoveMember(
+        try await OrgsMethods.orgsRemoveMember(
             config: config,
             org: org,
             username: username,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Lists the files in a specified pull request. > [!NOTE] > Responses include a maximum of 3000 files. The
     /// paginated response returns 30 files per page by default. This endpoint supports the following custom media
     /// types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
@@ -27,7 +27,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListFiles(
+    static func pullsListFiles(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension PullsMethods {
                 sdkPathParameter("repo", repo),
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
-                "/files"
+                "/files",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension PullsMethods {
             decoder: .json,
             operationId: "pullsListFiles",
             options: requestOptions,
-            errors: ["422": ValidationError.self, "500": BasicError.self, "503": ServiceUnavailable.self])
+            errors: ["422": ValidationError.self, "500": BasicError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -78,7 +79,7 @@ extension PullsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func pullsListFilesPaginated(
+    static func pullsListFilesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -100,13 +101,13 @@ extension PullsMethods {
         ) { $0.items }
     }
 
-    public struct PullsListFilesPage: Sendable {
+    struct PullsListFilesPage: Sendable {
         public let data: [DiffEntry]
         public let items: [DiffEntry]
         public let hasMore: Bool
     }
 
-    public static func pullsListFilesPages(
+    static func pullsListFilesPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -115,7 +116,7 @@ extension PullsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PullsListFilesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await pullsListFiles(
@@ -127,7 +128,9 @@ extension PullsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(PullsListFilesPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

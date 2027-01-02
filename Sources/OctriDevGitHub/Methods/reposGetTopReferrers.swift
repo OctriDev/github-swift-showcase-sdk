@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves the top 10 referral sources for a repository over the last 14 days. Use this endpoint to review which
     /// sources drive visits to the repository.
     ///
@@ -18,7 +18,7 @@ extension ReposMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func reposGetTopReferrers(
+    static func reposGetTopReferrers(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,7 +31,7 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/traffic/popular/referrers"
+                "/traffic/popular/referrers",
             ].joined(),
             config: config,
             decoder: .json,
@@ -51,7 +51,7 @@ extension ReposMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - per: The time frame to display results for.
-    public static func reposGetViews(
+    static func reposGetViews(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -65,12 +65,13 @@ extension ReposMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/traffic/views"
+                "/traffic/views",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("per", value: per),
-            ], decoder: .json, operationId: "reposGetViews", options: requestOptions, errors: ["403": BasicError.self])
+            ], decoder: .json, operationId: "reposGetViews", options: requestOptions, errors: ["403": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

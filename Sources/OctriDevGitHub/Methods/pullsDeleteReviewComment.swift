@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Deletes a review comment from a pull request in a repository. Supply `owner` and `repo` to identify the
     /// repository and `comment_id` to select the comment. A 204 response confirms deletion without returning a response
     /// body.
@@ -20,7 +20,7 @@ extension PullsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - commentId: The unique identifier of the comment.
-    public static func pullsDeleteReviewComment(
+    static func pullsDeleteReviewComment(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -35,7 +35,7 @@ extension PullsMethods {
                 "/",
                 sdkPathParameter("repo", repo),
                 "/pulls/comments/",
-                sdkPathParameter("comment_id", commentId)
+                sdkPathParameter("comment_id", commentId),
             ].joined(),
             config: config,
             decoder: .empty,

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsGetOrgRole")
         await example.expectRefusal {
-        try await client.orgs.getOrgRole(
-                    org: "org",
-                    roleId: 1
-                )
+            try await client.orgs.getOrgRole(
+                org: "org",
+                roleId: 1
+            )
         }
     }
 
@@ -21,10 +21,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("orgsGetOrgRole", "404")
         await example.expectError(404) {
-        try await client.orgs.getOrgRole(
-                    org: "org",
-                    roleId: 1
-                )
+            try await client.orgs.getOrgRole(
+                org: "org",
+                roleId: 1
+            )
         }
     }
 }

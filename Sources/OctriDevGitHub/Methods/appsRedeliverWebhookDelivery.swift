@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id`
     /// to identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
     ///
     /// Redeliver a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
-    public static func appsRedeliverWebhookDelivery(
+    static func appsRedeliverWebhookDelivery(
         config: ClientConfig,
         deliveryId: Int,
         requestOptions: RequestOptions? = nil

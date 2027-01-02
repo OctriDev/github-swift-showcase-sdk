@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Returns the GitHub App associated with the authentication credentials used. To see how many app installations
     /// are associated with this GitHub App, see the `installations_count` in the response. For more details about your
     /// app's installations, see the "List installations for the authenticated app" endpoint. You must use a JWT to
     /// access this endpoint.
-    public static func appsGetAuthenticated(
+    static func appsGetAuthenticated(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> Integration {
@@ -29,7 +29,7 @@ extension AppsMethods {
 
     /// Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your
     /// app, see "Creating a GitHub App." You must use a JWT to access this endpoint.
-    public static func appsGetWebhookConfigForApp(
+    static func appsGetWebhookConfigForApp(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
@@ -58,7 +58,7 @@ extension AppsMethods {
     ///   - secret: If provided, the `secret` will be used as the `key` to generate
     ///     the HMAC hex digest value for [delivery signature
     ///     headers](https://docs.github.com/webhooks/event-payloads/#delivery-headers).
-    public static func appsUpdateWebhookConfigForApp(
+    static func appsUpdateWebhookConfigForApp(
         config: ClientConfig,
         url: WebhookConfigUrl? = nil,
         contentType: WebhookConfigContentType? = nil,
@@ -66,7 +66,7 @@ extension AppsMethods {
         insecureSsl: WebhookConfigInsecureSsl? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
-        if let url = url {
+        if let url {
             try sdkValidateUri("url", url)
         }
 
@@ -98,9 +98,9 @@ struct AppsUpdateWebhookConfigForAppRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.url, forKey: SdkCodingKey("url"))
-        try keyedContainer.encodeIfPresent(self.contentType, forKey: SdkCodingKey("content_type"))
-        try keyedContainer.encodeIfPresent(self.secret, forKey: SdkCodingKey("secret"))
-        try keyedContainer.encodeIfPresent(self.insecureSsl, forKey: SdkCodingKey("insecure_ssl"))
+        try keyedContainer.encodeIfPresent(url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encodeIfPresent(contentType, forKey: SdkCodingKey("content_type"))
+        try keyedContainer.encodeIfPresent(secret, forKey: SdkCodingKey("secret"))
+        try keyedContainer.encodeIfPresent(insecureSsl, forKey: SdkCodingKey("insecure_ssl"))
     }
 }

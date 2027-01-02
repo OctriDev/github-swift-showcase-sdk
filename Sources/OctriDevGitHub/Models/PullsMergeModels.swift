@@ -23,12 +23,12 @@ public struct PullRequestMergeResult: Codable, Sendable, SdkResource {
     }
 }
 
-extension PullRequestMergeResult {
-    public init(from decoder: Decoder) throws {
+public extension PullRequestMergeResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.merged = try container.sdkDecodeRequired(.merged)
-        self.message = try container.sdkDecodeRequired(.message)
+        sha = try container.sdkDecodeRequired(.sha)
+        merged = try container.sdkDecodeRequired(.merged)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -47,11 +47,11 @@ public struct PullsMergeConflictError: Codable, Sendable {
     }
 }
 
-extension PullsMergeConflictError {
-    public init(from decoder: Decoder) throws {
+public extension PullsMergeConflictError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
+        message = try container.sdkDecodeIfPresent(.message)
+        documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
     }
 }
 
@@ -70,10 +70,10 @@ public struct PullsMergeStatus405Error: Codable, Sendable {
     }
 }
 
-extension PullsMergeStatus405Error {
-    public init(from decoder: Decoder) throws {
+public extension PullsMergeStatus405Error {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
+        message = try container.sdkDecodeIfPresent(.message)
+        documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
     }
 }

@@ -51,16 +51,16 @@ public struct WebhookSponsorshipCancelled: Codable, Sendable {
     }
 }
 
-extension WebhookSponsorshipCancelled {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSponsorshipCancelled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.sponsorship = try container.sdkDecodeRequired(.sponsorship)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        sender = try container.sdkDecodeRequired(.sender)
+        sponsorship = try container.sdkDecodeRequired(.sponsorship)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 

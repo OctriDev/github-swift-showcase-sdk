@@ -52,17 +52,17 @@ public struct InstallationToken: Codable, Sendable, SdkResource {
     }
 }
 
-extension InstallationToken {
-    public init(from decoder: Decoder) throws {
+public extension InstallationToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.repositorySelection = try container.sdkDecodeIfPresent(.repositorySelection)
-        self.repositories = try container.sdkDecodeIfPresent(.repositories)
-        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
-        self.hasMultipleSingleFiles = try container.sdkDecodeIfPresent(.hasMultipleSingleFiles)
-        self.singleFilePaths = try container.sdkDecodeIfPresent(.singleFilePaths)
+        token = try container.sdkDecodeRequired(.token)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        repositorySelection = try container.sdkDecodeIfPresent(.repositorySelection)
+        repositories = try container.sdkDecodeIfPresent(.repositories)
+        singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        hasMultipleSingleFiles = try container.sdkDecodeIfPresent(.hasMultipleSingleFiles)
+        singleFilePaths = try container.sdkDecodeIfPresent(.singleFilePaths)
     }
 }
 

@@ -24,7 +24,7 @@ enum ReposBranchesCommands: CommandGroup {
                 "--required-status-checks",
                 "--enforce-admins",
                 "--required-pull-request-reviews",
-                "--restrictions"
+                "--restrictions",
             ],
             optional: [
                 "--required-linear-history",
@@ -33,7 +33,7 @@ enum ReposBranchesCommands: CommandGroup {
                 "--block-creations",
                 "--required-conversation-resolution",
                 "--lock-branch",
-                "--allow-fork-syncing"
+                "--allow-fork-syncing",
             ],
             run: runReposUpdateBranchProtection
         ),
@@ -65,7 +65,7 @@ enum ReposBranchesCommands: CommandGroup {
                 "--require-code-owner-reviews",
                 "--required-approving-review-count",
                 "--require-last-push-approval",
-                "--bypass-pull-request-allowances"
+                "--bypass-pull-request-allowances",
             ],
             run: runReposUpdatePullRequestReviewProtection
         ),

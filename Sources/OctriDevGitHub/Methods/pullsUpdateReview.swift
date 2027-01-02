@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsMethods {
+public extension PullsMethods {
     /// Updates the contents of a specified review summary comment. This endpoint supports the following custom media
     /// types. For more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns
     /// the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media
@@ -25,7 +25,7 @@ extension PullsMethods {
     ///   - pullNumber: The number that identifies the pull request.
     ///   - reviewId: The unique identifier of the review.
     ///   - body: The body text of the pull request review.
-    public static func pullsUpdateReview(
+    static func pullsUpdateReview(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -46,7 +46,7 @@ extension PullsMethods {
                 "/pulls/",
                 sdkPathParameter("pull_number", pullNumber),
                 "/reviews/",
-                sdkPathParameter("review_id", reviewId)
+                sdkPathParameter("review_id", reviewId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -64,6 +64,6 @@ struct PullsUpdateReviewRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotNamespace {
+public extension CopilotNamespace {
     /// Use this endpoint to retrieve download links for the Copilot enterprise usage metrics report for a specific day.
     /// The report provides comprehensive usage data for Copilot features across the enterprise. The report contains
     /// aggregated metrics for the specified day, including usage statistics for various Copilot features, user
@@ -19,12 +19,12 @@ extension CopilotNamespace {
     /// Copilot Metrics" permission can retrieve Copilot metrics reports for the enterprise. OAuth app tokens and
     /// personal access tokens (classic) need either the `manage_billing:copilot` or `read:enterprise` scopes to use
     /// this endpoint.
-    public func copilotEnterpriseOneDayUsageMetrics(
+    func copilotEnterpriseOneDayUsageMetrics(
         enterprise: String,
         day: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics1DayReport {
-        return try await CopilotMethods.copilotCopilotEnterpriseOneDayUsageMetrics(
+        try await CopilotMethods.copilotCopilotEnterpriseOneDayUsageMetrics(
             config: config,
             enterprise: enterprise,
             day: day,
@@ -42,11 +42,11 @@ extension CopilotNamespace {
     /// with fine-grained "View Enterprise Copilot Metrics" permission can retrieve Copilot metrics reports for the
     /// enterprise. OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or
     /// `read:enterprise` scopes to use this endpoint.
-    public func copilotEnterpriseUsageMetrics(
+    func copilotEnterpriseUsageMetrics(
         enterprise: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics28DayReport {
-        return try await CopilotMethods.copilotCopilotEnterpriseUsageMetrics(
+        try await CopilotMethods.copilotCopilotEnterpriseUsageMetrics(
             config: config,
             enterprise: enterprise,
             requestOptions: requestOptions
@@ -63,12 +63,12 @@ extension CopilotNamespace {
     /// billing managers, and authorized users with fine-grained "View Enterprise Copilot Metrics" permission can
     /// retrieve Copilot metrics reports for the enterprise. OAuth app tokens and personal access tokens (classic) need
     /// either the `manage_billing:copilot` or `read:enterprise` scopes to use this endpoint.
-    public func copilotEnterpriseReposOneDayReport(
+    func copilotEnterpriseReposOneDayReport(
         enterprise: String,
         day: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics1DayReport {
-        return try await CopilotMethods.copilotCopilotEnterpriseReposOneDayReport(
+        try await CopilotMethods.copilotCopilotEnterpriseReposOneDayReport(
             config: config,
             enterprise: enterprise,
             day: day,
@@ -86,12 +86,12 @@ extension CopilotNamespace {
     /// Copilot Metrics" permission can retrieve Copilot metrics reports for the enterprise. OAuth app tokens and
     /// personal access tokens (classic) need either the `manage_billing:copilot` or `read:enterprise` scopes to use
     /// this endpoint.
-    public func copilotEnterpriseUserTeamsOneDayReport(
+    func copilotEnterpriseUserTeamsOneDayReport(
         enterprise: String,
         day: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics1DayReport {
-        return try await CopilotMethods.copilotCopilotEnterpriseUserTeamsOneDayReport(
+        try await CopilotMethods.copilotCopilotEnterpriseUserTeamsOneDayReport(
             config: config,
             enterprise: enterprise,
             day: day,
@@ -112,12 +112,12 @@ extension CopilotNamespace {
     /// Metrics" permission can retrieve Copilot metrics reports for the enterprise. OAuth app tokens and personal
     /// access tokens (classic) need either the `manage_billing:copilot` or `read:enterprise` scopes to use this
     /// endpoint.
-    public func copilotUsersOneDayUsageMetrics(
+    func copilotUsersOneDayUsageMetrics(
         enterprise: String,
         day: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics1DayReport {
-        return try await CopilotMethods.copilotCopilotUsersOneDayUsageMetrics(
+        try await CopilotMethods.copilotCopilotUsersOneDayUsageMetrics(
             config: config,
             enterprise: enterprise,
             day: day,
@@ -137,11 +137,11 @@ extension CopilotNamespace {
     /// fine-grained "View Enterprise Copilot Metrics" permission can retrieve Copilot metrics reports for the
     /// enterprise. OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or
     /// `read:enterprise` scopes to use this endpoint.
-    public func copilotUsersUsageMetrics(
+    func copilotUsersUsageMetrics(
         enterprise: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics28DayReport {
-        return try await CopilotMethods.copilotCopilotUsersUsageMetrics(
+        try await CopilotMethods.copilotCopilotUsersUsageMetrics(
             config: config,
             enterprise: enterprise,
             requestOptions: requestOptions
@@ -158,12 +158,12 @@ extension CopilotNamespace {
     /// retrieve Copilot metrics reports for the organization. OAuth app tokens and personal access tokens (classic)
     /// need the `read:org` scope to use this endpoint. For more information about organization metrics attribution, see
     /// How are metrics attributed across organizations.
-    public func copilotOrganizationOneDayUsageMetrics(
+    func copilotOrganizationOneDayUsageMetrics(
         org: String,
         day: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics1DayReport {
-        return try await CopilotMethods.copilotCopilotOrganizationOneDayUsageMetrics(
+        try await CopilotMethods.copilotCopilotOrganizationOneDayUsageMetrics(
             config: config,
             org: org,
             day: day,
@@ -182,11 +182,11 @@ extension CopilotNamespace {
     /// organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
     /// endpoint. For more information about organization metrics attribution, see How are metrics attributed across
     /// organizations.
-    public func copilotOrganizationUsageMetrics(
+    func copilotOrganizationUsageMetrics(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics28DayReport {
-        return try await CopilotMethods.copilotCopilotOrganizationUsageMetrics(
+        try await CopilotMethods.copilotCopilotOrganizationUsageMetrics(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -194,7 +194,7 @@ extension CopilotNamespace {
     }
 }
 
-extension CopilotNamespace {
+public extension CopilotNamespace {
     /// Use this endpoint to retrieve download links for the Copilot organization repository report for a specific day.
     /// The report provides per-repository pull request metrics for Copilot across the organization, with one entry per
     /// repository. The report contains repository-level pull request activity for the specified day, including the
@@ -206,12 +206,12 @@ extension CopilotNamespace {
     /// reports for the organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to
     /// use this endpoint. For more information about organization metrics attribution, see How are metrics attributed
     /// across organizations.
-    public func copilotOrganizationReposOneDayReport(
+    func copilotOrganizationReposOneDayReport(
         org: String,
         day: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics1DayReport {
-        return try await CopilotMethods.copilotCopilotOrganizationReposOneDayReport(
+        try await CopilotMethods.copilotCopilotOrganizationReposOneDayReport(
             config: config,
             org: org,
             day: day,
@@ -229,12 +229,12 @@ extension CopilotNamespace {
     /// Metrics" permission can retrieve Copilot metrics reports for the organization. OAuth app tokens and personal
     /// access tokens (classic) need the `read:org` scope to use this endpoint. For more information about organization
     /// metrics attribution, see How are metrics attributed across organizations.
-    public func copilotOrganizationUserTeamsOneDayReport(
+    func copilotOrganizationUserTeamsOneDayReport(
         org: String,
         day: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics1DayReport {
-        return try await CopilotMethods.copilotCopilotOrganizationUserTeamsOneDayReport(
+        try await CopilotMethods.copilotCopilotOrganizationUserTeamsOneDayReport(
             config: config,
             org: org,
             day: day,
@@ -254,12 +254,12 @@ extension CopilotNamespace {
     /// retrieve Copilot metrics reports for the organization. OAuth app tokens and personal access tokens (classic)
     /// need the `read:org` scope to use this endpoint. For more information about organization metrics attribution, see
     /// How are metrics attributed across organizations.
-    public func copilotOrganizationUsersOneDayUsageMetrics(
+    func copilotOrganizationUsersOneDayUsageMetrics(
         org: String,
         day: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics1DayReport {
-        return try await CopilotMethods.copilotCopilotOrganizationUsersOneDayUsageMetrics(
+        try await CopilotMethods.copilotCopilotOrganizationUsersOneDayUsageMetrics(
             config: config,
             org: org,
             day: day,
@@ -279,11 +279,11 @@ extension CopilotNamespace {
     /// Organization Copilot Metrics" permission can retrieve Copilot metrics reports for the organization. OAuth app
     /// tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint. For more information
     /// about organization metrics attribution, see How are metrics attributed across organizations.
-    public func copilotOrganizationUsersUsageMetrics(
+    func copilotOrganizationUsersUsageMetrics(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotUsageMetrics28DayReport {
-        return try await CopilotMethods.copilotCopilotOrganizationUsersUsageMetrics(
+        try await CopilotMethods.copilotCopilotOrganizationUsersUsageMetrics(
             config: config,
             org: org,
             requestOptions: requestOptions

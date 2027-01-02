@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetOrgActionsPolicies")
         let actual = try await client.actions.getOrgActionsPolicies(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    hasParents: true
-                )
+            org: "org",
+            perPage: 30,
+            page: 1,
+            hasParents: true
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("actionsGetOrgActionsPolicies", "404")
         await example.expectError(404) {
-        try await client.actions.getOrgActionsPolicies(
-                    org: "org",
-                    perPage: 30,
-                    page: 1,
-                    hasParents: true
-                )
+            try await client.actions.getOrgActionsPolicies(
+                org: "org",
+                perPage: 30,
+                page: 1,
+                hasParents: true
+            )
         }
     }
 }

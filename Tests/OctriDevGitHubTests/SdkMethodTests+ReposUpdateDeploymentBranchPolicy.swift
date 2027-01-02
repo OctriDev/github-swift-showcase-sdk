@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposUpdateDeploymentBranchPolicy")
         let actual = try await client.repos.updateDeploymentBranchPolicy(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    environmentName: "Example Name",
-                    branchPolicyId: 1,
-                    name: "release/*"
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            environmentName: "Example Name",
+            branchPolicyId: 1,
+            name: "release/*"
+        )
         try example.expect(actual)
     }
 }

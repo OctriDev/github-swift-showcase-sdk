@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetPendingDeploymentsForRun")
         await example.expectRefusal {
-        try await client.actions.getPendingDeploymentsForRun(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    runId: 1
-                )
+            try await client.actions.getPendingDeploymentsForRun(
+                owner: "octocat",
+                repo: "Hello-World",
+                runId: 1
+            )
         }
     }
 }

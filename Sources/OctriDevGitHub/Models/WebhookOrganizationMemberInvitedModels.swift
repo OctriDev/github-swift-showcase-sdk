@@ -60,34 +60,34 @@ public struct WebhookOrganizationMemberInvitedInvitation: Codable, Sendable {
         self.role = role
         self.teamCount = teamCount
         self.invitationSource = invitationSource
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.failedAt {
             try sdkValidateDateTime("failed_at", sdkWireString(value))
         }
-            try sdkValidateUri("invitation_teams_url", self.invitationTeamsUrl)
+        try sdkValidateUri("invitation_teams_url", self.invitationTeamsUrl)
     }
 }
 
-extension WebhookOrganizationMemberInvitedInvitation {
-    public init(from decoder: Decoder) throws {
+public extension WebhookOrganizationMemberInvitedInvitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.failedAt = try container.sdkDecodeIfPresent(.failedAt)
-        self.failedReason = try container.sdkDecodeIfPresent(.failedReason)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.invitationTeamsUrl = try container.sdkDecodeRequired(.invitationTeamsUrl)
-        self.inviter = try container.sdkDecodeIfPresent(.inviter)
-        self.login = try container.sdkDecodeIfPresent(.login)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.teamCount = try container.sdkDecodeRequired(.teamCount)
-        self.invitationSource = try container.sdkDecodeIfPresent(.invitationSource)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.failedAt {
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        email = try container.sdkDecodeIfPresent(.email)
+        failedAt = try container.sdkDecodeIfPresent(.failedAt)
+        failedReason = try container.sdkDecodeIfPresent(.failedReason)
+        id = try container.sdkDecodeRequired(.id)
+        invitationTeamsUrl = try container.sdkDecodeRequired(.invitationTeamsUrl)
+        inviter = try container.sdkDecodeIfPresent(.inviter)
+        login = try container.sdkDecodeIfPresent(.login)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        role = try container.sdkDecodeRequired(.role)
+        teamCount = try container.sdkDecodeRequired(.teamCount)
+        invitationSource = try container.sdkDecodeIfPresent(.invitationSource)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = failedAt {
             try sdkValidateDateTime("failed_at", sdkWireString(value))
         }
-            try sdkValidateUri("invitation_teams_url", self.invitationTeamsUrl)
+        try sdkValidateUri("invitation_teams_url", invitationTeamsUrl)
     }
 }
 
@@ -190,59 +190,59 @@ public struct WebhookOrganizationMemberInvitedInvitationInviter: Codable, Sendab
     }
 }
 
-extension WebhookOrganizationMemberInvitedInvitationInviter {
-    public init(from decoder: Decoder) throws {
+public extension WebhookOrganizationMemberInvitedInvitationInviter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        userViewType = try container.sdkDecodeIfPresent(.userViewType)
         try sdkValidateConstraints()
     }
 }
 
 extension WebhookOrganizationMemberInvitedInvitationInviter {
     func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
+        if let value = avatarUrl {
             try sdkValidateUri("avatar_url", value)
         }
-        if let value = self.followersUrl {
+        if let value = followersUrl {
             try sdkValidateUri("followers_url", value)
         }
-        if let value = self.htmlUrl {
+        if let value = htmlUrl {
             try sdkValidateUri("html_url", value)
         }
-        if let value = self.organizationsUrl {
+        if let value = organizationsUrl {
             try sdkValidateUri("organizations_url", value)
         }
-        if let value = self.receivedEventsUrl {
+        if let value = receivedEventsUrl {
             try sdkValidateUri("received_events_url", value)
         }
-        if let value = self.reposUrl {
+        if let value = reposUrl {
             try sdkValidateUri("repos_url", value)
         }
-        if let value = self.subscriptionsUrl {
+        if let value = subscriptionsUrl {
             try sdkValidateUri("subscriptions_url", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -302,17 +302,17 @@ public struct WebhookOrganizationMemberInvited: Codable, Sendable {
     }
 }
 
-extension WebhookOrganizationMemberInvited {
-    public init(from decoder: Decoder) throws {
+public extension WebhookOrganizationMemberInvited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.invitation = try container.sdkDecodeRequired(.invitation)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        action = try container.sdkDecodeRequired(.action)
+        invitation = try container.sdkDecodeRequired(.invitation)
+        organization = try container.sdkDecodeRequired(.organization)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 

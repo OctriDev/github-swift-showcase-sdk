@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DependabotMethods {
+public extension DependabotMethods {
     /// Deletes a secret in an organization using the secret name. OAuth app tokens and personal access tokens (classic)
     /// need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func dependabotDeleteOrgSecret(
+    static func dependabotDeleteOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -26,7 +26,7 @@ extension DependabotMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/dependabot/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .empty,

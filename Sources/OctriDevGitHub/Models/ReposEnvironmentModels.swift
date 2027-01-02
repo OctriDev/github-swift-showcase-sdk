@@ -12,7 +12,6 @@ public indirect enum EnvironmentProtectionRulesItem: Sendable {
 }
 
 extension EnvironmentProtectionRulesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -34,7 +33,8 @@ extension EnvironmentProtectionRulesItem: Codable {
         switch self {
         case let .environmentProtectionRulesItemWithWaitTimer(value): try container.encode(value)
         case let .environmentProtectionRulesItemWithPreventSelfReview(value): try container.encode(value)
-        case let .environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview(value): try container.encode(value)
+        case let .environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview(value): try container
+            .encode(value)
         }
     }
 }
@@ -43,15 +43,15 @@ extension EnvironmentProtectionRulesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             EnvironmentProtectionRulesItemWithWaitTimer.self,
-            as: Self.environmentProtectionRulesItemWithWaitTimer
+            as: environmentProtectionRulesItemWithWaitTimer
         )
         closest.offer(
             EnvironmentProtectionRulesItemWithPreventSelfReview.self,
-            as: Self.environmentProtectionRulesItemWithPreventSelfReview
+            as: environmentProtectionRulesItemWithPreventSelfReview
         )
         closest.offer(
             EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview.self,
-            as: Self.environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview
+            as: environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview
         )
     }
 }
@@ -61,17 +61,17 @@ extension EnvironmentProtectionRulesItem {
         if let value = try? container.decode(
             EnvironmentProtectionRulesItemWithWaitTimer.self
         ) {
-            return             .environmentProtectionRulesItemWithWaitTimer(value)
+            return .environmentProtectionRulesItemWithWaitTimer(value)
         }
         if let value = try? container.decode(
             EnvironmentProtectionRulesItemWithPreventSelfReview.self
         ) {
-            return             .environmentProtectionRulesItemWithPreventSelfReview(value)
+            return .environmentProtectionRulesItemWithPreventSelfReview(value)
         }
         if let value = try? container.decode(
             EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview.self
         ) {
-            return             .environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview(value)
+            return .environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview(value)
         }
         return nil
     }
@@ -98,12 +98,12 @@ public struct EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfRe
     }
 }
 
-extension EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -134,13 +134,13 @@ public struct EnvironmentProtectionRulesItemWithWaitTimer: Codable, Sendable {
     }
 }
 
-extension EnvironmentProtectionRulesItemWithWaitTimer {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentProtectionRulesItemWithWaitTimer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.waitTimer = try container.sdkDecodeIfPresent(.waitTimer)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        type = try container.sdkDecodeRequired(.type)
+        waitTimer = try container.sdkDecodeIfPresent(.waitTimer)
     }
 }
 
@@ -150,7 +150,6 @@ public indirect enum EnvironmentProtectionRulesItemWithPreventSelfReviewReviewer
 }
 
 extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -178,15 +177,19 @@ extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReview
 
 extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SimpleUser.self, as: Self.simpleUser)
-        closest.offer(Team.self, as: Self.team)
+        closest.offer(SimpleUser.self, as: simpleUser)
+        closest.offer(Team.self, as: team)
     }
 }
 
 extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SimpleUser.self) { return .simpleUser(value) }
-        if let value = try? container.decode(Team.self) { return .team(value) }
+        if let value = try? container.decode(SimpleUser.self) {
+            return .simpleUser(value)
+        }
+        if let value = try? container.decode(Team.self) {
+            return .team(value)
+        }
         return nil
     }
 }
@@ -249,25 +252,25 @@ public struct Environment: Codable, Sendable, SdkResource {
         self.updatedAt = updatedAt
         self.protectionRules = protectionRules
         self.deploymentBranchPolicy = deploymentBranchPolicy
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension Environment {
-    public init(from decoder: Decoder) throws {
+public extension Environment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.protectionRules = try container.sdkDecodeIfPresent(.protectionRules)
-        self.deploymentBranchPolicy = try container.sdkDecodeIfPresent(.deploymentBranchPolicy)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        protectionRules = try container.sdkDecodeIfPresent(.protectionRules)
+        deploymentBranchPolicy = try container.sdkDecodeIfPresent(.deploymentBranchPolicy)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -291,11 +294,11 @@ public struct EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem: 
     }
 }
 
-extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.reviewer = try container.sdkDecodeIfPresent(.reviewer)
+        type = try container.sdkDecodeIfPresent(.type)
+        reviewer = try container.sdkDecodeIfPresent(.reviewer)
     }
 }
 
@@ -340,13 +343,13 @@ public struct EnvironmentProtectionRulesItemWithPreventSelfReview: Codable, Send
     }
 }
 
-extension EnvironmentProtectionRulesItemWithPreventSelfReview {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentProtectionRulesItemWithPreventSelfReview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.preventSelfReview = try container.sdkDecodeIfPresent(.preventSelfReview)
-        self.reviewers = try container.sdkDecodeIfPresent(.reviewers)
+        id = try container.sdkDecodeRequired(.id)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        type = try container.sdkDecodeRequired(.type)
+        preventSelfReview = try container.sdkDecodeIfPresent(.preventSelfReview)
+        reviewers = try container.sdkDecodeIfPresent(.reviewers)
     }
 }

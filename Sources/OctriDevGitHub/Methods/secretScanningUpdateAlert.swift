@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecretScanningMethods {
-    public struct SecretScanningUpdateAlertOptions: Codable, Sendable {
+public extension SecretScanningMethods {
+    struct SecretScanningUpdateAlertOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var alertNumber: AlertNumber
@@ -64,7 +64,7 @@ extension SecretScanningMethods {
     ///     to unassign the alert.
     ///   - validity: Sets the validity of the secret scanning alert. Can be `active`,
     ///     `inactive`, or `null` to clear the override.
-    public static func secretScanningUpdateAlert(
+    static func secretScanningUpdateAlert(
         config: ClientConfig,
         options: SecretScanningUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension SecretScanningMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/secret-scanning/alerts/",
-                sdkPathParameter("alert_number", options.alertNumber)
+                sdkPathParameter("alert_number", options.alertNumber),
             ].joined(),
             config: config,
             body: requestBody,
@@ -107,19 +107,19 @@ extension SecretScanningMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-            try keyedContainer.encodeIfPresent(self.resolution, forKey: SdkCodingKey("resolution"))
-            try keyedContainer.encodeIfPresent(self.resolutionComment, forKey: SdkCodingKey("resolution_comment"))
-            try keyedContainer.encodeIfPresent(self.assignee, forKey: SdkCodingKey("assignee"))
-            try keyedContainer.encodeIfPresent(self.validity, forKey: SdkCodingKey("validity"))
+            try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(resolution, forKey: SdkCodingKey("resolution"))
+            try keyedContainer.encodeIfPresent(resolutionComment, forKey: SdkCodingKey("resolution_comment"))
+            try keyedContainer.encodeIfPresent(assignee, forKey: SdkCodingKey("assignee"))
+            try keyedContainer.encodeIfPresent(validity, forKey: SdkCodingKey("validity"))
         }
 
         init(options: SecretScanningUpdateAlertOptions) {
-            self.state = options.state
-            self.resolution = options.resolution
-            self.resolutionComment = options.resolutionComment
-            self.assignee = options.assignee
-            self.validity = options.validity
+            state = options.state
+            resolution = options.resolution
+            resolutionComment = options.resolutionComment
+            assignee = options.assignee
+            validity = options.validity
         }
     }
 }

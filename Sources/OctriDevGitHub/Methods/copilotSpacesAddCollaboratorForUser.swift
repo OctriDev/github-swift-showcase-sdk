@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Adds a collaborator to a specific Copilot Space owned by a user. The authenticated user must be the owner of the
     /// space or have admin access to the space. Team collaborators are not supported for user-owned Copilot Spaces.
     /// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
@@ -20,7 +20,7 @@ extension CopilotSpacesMethods {
     ///   - actorIdentifier: The username of the collaborator. The numeric user ID is
     ///     also accepted.
     ///   - role: The role to grant to the collaborator.
-    public static func copilotSpacesAddCollaboratorForUser(
+    static func copilotSpacesAddCollaboratorForUser(
         config: ClientConfig,
         username: String,
         spaceNumber: Int,
@@ -42,7 +42,7 @@ extension CopilotSpacesMethods {
                 sdkPathParameter("username", username),
                 "/copilot-spaces/",
                 sdkPathParameter("space_number", spaceNumber),
-                "/collaborators"
+                "/collaborators",
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,8 +83,8 @@ struct CopilotSpacesAddCollaboratorForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.actorType, forKey: SdkCodingKey("actor_type"))
-        try keyedContainer.encode(self.actorIdentifier, forKey: SdkCodingKey("actor_identifier"))
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(actorType, forKey: SdkCodingKey("actor_type"))
+        try keyedContainer.encode(actorIdentifier, forKey: SdkCodingKey("actor_identifier"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

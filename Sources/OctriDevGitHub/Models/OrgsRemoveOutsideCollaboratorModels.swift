@@ -18,10 +18,10 @@ public struct OrgsRemoveOutsideCollaboratorUnprocessableEntityError: Codable, Se
     }
 }
 
-extension OrgsRemoveOutsideCollaboratorUnprocessableEntityError {
-    public init(from decoder: Decoder) throws {
+public extension OrgsRemoveOutsideCollaboratorUnprocessableEntityError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
+        message = try container.sdkDecodeIfPresent(.message)
+        documentationUrl = try container.sdkDecodeIfPresent(.documentationUrl)
     }
 }

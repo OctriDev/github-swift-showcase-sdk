@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
     /// `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
     /// time.
@@ -24,7 +24,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetRepoRulesetHistory(
+    static func reposGetRepoRulesetHistory(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -42,7 +42,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/rulesets/",
                 sdkPathParameter("ruleset_id", rulesetId),
-                "/history"
+                "/history",
             ].joined(),
             config: config,
             query: [
@@ -52,7 +52,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetRepoRulesetHistory",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -72,7 +73,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetRepoRulesetHistoryPaginated(
+    static func reposGetRepoRulesetHistoryPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -94,13 +95,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposGetRepoRulesetHistoryPage: Sendable {
+    struct ReposGetRepoRulesetHistoryPage: Sendable {
         public let data: [RulesetVersion]
         public let items: [RulesetVersion]
         public let hasMore: Bool
     }
 
-    public static func reposGetRepoRulesetHistoryPages(
+    static func reposGetRepoRulesetHistoryPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -109,7 +110,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposGetRepoRulesetHistoryPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposGetRepoRulesetHistory(
@@ -121,7 +122,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposGetRepoRulesetHistoryPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

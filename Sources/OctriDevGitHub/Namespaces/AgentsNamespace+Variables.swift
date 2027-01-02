@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsNamespace {
+public extension AgentsNamespace {
     /// Lists all agent variables available in an organization. Returned variables include their values. Authenticated
     /// users must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
     /// the `repo` scope is also required.
-    public func listOrgVariables(
+    func listOrgVariables(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListOrgVariablesResponse {
-        return try await AgentsMethods.agentsListOrgVariables(
+        try await AgentsMethods.agentsListOrgVariables(
             config: config,
             org: org,
             perPage: perPage,
@@ -31,13 +31,13 @@ extension AgentsNamespace {
     /// users must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
     /// the `repo` scope is also required.
-    public func listOrgVariablesPaginated(
+    func listOrgVariablesPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationActionsVariable, Swift.Error> {
-        return AgentsMethods.agentsListOrgVariablesPaginated(
+        AgentsMethods.agentsListOrgVariablesPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -50,7 +50,7 @@ extension AgentsNamespace {
     /// must have collaborator access to a repository to create, update, or read variables. OAuth tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, OAuth
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func createOrgVariable(
+    func createOrgVariable(
         org: String,
         name: String,
         value: String,
@@ -58,7 +58,7 @@ extension AgentsNamespace {
         selectedRepositoryIds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await AgentsMethods.agentsCreateOrgVariable(
+        try await AgentsMethods.agentsCreateOrgVariable(
             config: config,
             org: org,
             name: name,
@@ -73,12 +73,12 @@ extension AgentsNamespace {
     /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
     /// `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
-    public func getOrgVariable(
+    func getOrgVariable(
         org: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationActionsVariable {
-        return try await AgentsMethods.agentsGetOrgVariable(
+        try await AgentsMethods.agentsGetOrgVariable(
             config: config,
             org: org,
             name: name,
@@ -91,7 +91,7 @@ extension AgentsNamespace {
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
     /// the `repo` scope is also required.
     @discardableResult
-    public func updateOrgVariable(
+    func updateOrgVariable(
         org: String,
         name: String,
         name2: String? = nil,
@@ -100,7 +100,7 @@ extension AgentsNamespace {
         selectedRepositoryIds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsUpdateOrgVariable(
+        try await AgentsMethods.agentsUpdateOrgVariable(
             config: config,
             org: org,
             name: name,
@@ -117,12 +117,12 @@ extension AgentsNamespace {
     /// need the `admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func deleteOrgVariable(
+    func deleteOrgVariable(
         org: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsDeleteOrgVariable(
+        try await AgentsMethods.agentsDeleteOrgVariable(
             config: config,
             org: org,
             name: name,
@@ -134,14 +134,14 @@ extension AgentsNamespace {
     /// repositories. Authenticated users must have collaborator access to a repository to create, update, or read
     /// variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint. If the repository is private, the `repo` scope is also required.
-    public func listSelectedReposForOrgVariable(
+    func listSelectedReposForOrgVariable(
         org: String,
         name: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListSelectedReposForOrgVariableResponse {
-        return try await AgentsMethods.agentsListSelectedReposForOrgVariable(
+        try await AgentsMethods.agentsListSelectedReposForOrgVariable(
             config: config,
             org: org,
             name: name,
@@ -155,14 +155,14 @@ extension AgentsNamespace {
     /// repositories. Authenticated users must have collaborator access to a repository to create, update, or read
     /// variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint. If the repository is private, the `repo` scope is also required.
-    public func listSelectedReposForOrgVariablePaginated(
+    func listSelectedReposForOrgVariablePaginated(
         org: String,
         name: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
-        return AgentsMethods.agentsListSelectedReposForOrgVariablePaginated(
+        AgentsMethods.agentsListSelectedReposForOrgVariablePaginated(
             config: config,
             org: org,
             name: name,
@@ -173,20 +173,20 @@ extension AgentsNamespace {
     }
 }
 
-extension AgentsNamespace {
+public extension AgentsNamespace {
     /// Replaces all repositories for an organization agent variable that is available to selected repositories.
     /// Organization variables that are available to selected repositories have their `visibility` field set to
     /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
     /// variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint. If the repository is private, the `repo` scope is also required.
     @discardableResult
-    public func setSelectedReposForOrgVariable(
+    func setSelectedReposForOrgVariable(
         org: String,
         name: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsSetSelectedReposForOrgVariable(
+        try await AgentsMethods.agentsSetSelectedReposForOrgVariable(
             config: config,
             org: org,
             name: name,
@@ -206,13 +206,13 @@ extension AgentsNamespace {
     /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository
     /// is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func addSelectedRepoToOrgVariable(
+    func addSelectedRepoToOrgVariable(
         org: String,
         name: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsAddSelectedRepoToOrgVariable(
+        try await AgentsMethods.agentsAddSelectedRepoToOrgVariable(
             config: config,
             org: org,
             name: name,
@@ -232,13 +232,13 @@ extension AgentsNamespace {
     /// variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint. If the repository is private, the `repo` scope is also required.
     @discardableResult
-    public func removeSelectedRepoFromOrgVariable(
+    func removeSelectedRepoFromOrgVariable(
         org: String,
         name: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsRemoveSelectedRepoFromOrgVariable(
+        try await AgentsMethods.agentsRemoveSelectedRepoFromOrgVariable(
             config: config,
             org: org,
             name: name,
@@ -250,14 +250,14 @@ extension AgentsNamespace {
     /// Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
     /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
-    public func listRepoVariables(
+    func listRepoVariables(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListRepoVariablesResponse {
-        return try await AgentsMethods.agentsListRepoVariables(
+        try await AgentsMethods.agentsListRepoVariables(
             config: config,
             owner: owner,
             repo: repo,
@@ -270,14 +270,14 @@ extension AgentsNamespace {
     /// Lists all repository variables. Authenticated users must have collaborator access to a repository to create,
     /// update, or read variables. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
-    public func listRepoVariablesPaginated(
+    func listRepoVariablesPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsVariable, Swift.Error> {
-        return AgentsMethods.agentsListRepoVariablesPaginated(
+        AgentsMethods.agentsListRepoVariablesPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -290,14 +290,14 @@ extension AgentsNamespace {
     /// Creates a repository variable that you can reference in a GitHub Actions workflow. Authenticated users must have
     /// collaborator access to a repository to create, update, or read variables. OAuth tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint.
-    public func createRepoVariable(
+    func createRepoVariable(
         owner: String,
         repo: String,
         name: String,
         value: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyObject {
-        return try await AgentsMethods.agentsCreateRepoVariable(
+        try await AgentsMethods.agentsCreateRepoVariable(
             config: config,
             owner: owner,
             repo: repo,
@@ -310,13 +310,13 @@ extension AgentsNamespace {
     /// Gets a specific variable in a repository. The authenticated user must have collaborator access to the repository
     /// to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
     /// endpoint.
-    public func getRepoVariable(
+    func getRepoVariable(
         owner: String,
         repo: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsVariable {
-        return try await AgentsMethods.agentsGetRepoVariable(
+        try await AgentsMethods.agentsGetRepoVariable(
             config: config,
             owner: owner,
             repo: repo,
@@ -329,7 +329,7 @@ extension AgentsNamespace {
     /// collaborator access to a repository to create, update, or read variables. OAuth app tokens and personal access
     /// tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func updateRepoVariable(
+    func updateRepoVariable(
         owner: String,
         repo: String,
         name: String,
@@ -337,7 +337,7 @@ extension AgentsNamespace {
         value: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsUpdateRepoVariable(
+        try await AgentsMethods.agentsUpdateRepoVariable(
             config: config,
             owner: owner,
             repo: repo,
@@ -349,18 +349,18 @@ extension AgentsNamespace {
     }
 }
 
-extension AgentsNamespace {
+public extension AgentsNamespace {
     /// Deletes a repository variable using the variable name. Authenticated users must have collaborator access to a
     /// repository to create, update, or read variables. OAuth tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint.
     @discardableResult
-    public func deleteRepoVariable(
+    func deleteRepoVariable(
         owner: String,
         repo: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.agentsDeleteRepoVariable(
+        try await AgentsMethods.agentsDeleteRepoVariable(
             config: config,
             owner: owner,
             repo: repo,

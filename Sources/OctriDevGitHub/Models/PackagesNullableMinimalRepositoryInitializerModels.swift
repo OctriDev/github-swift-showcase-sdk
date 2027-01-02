@@ -3,15 +3,15 @@
 
 import Foundation
 
-extension NullableMinimalRepository {
+public extension NullableMinimalRepository {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         id: Int,
         nodeId: String,
         name: String,
         fullName: String,
         owner: SimpleUser,
-        `private`: Bool,
+        private: Bool,
         htmlUrl: String,
         description: String?,
         fork: Bool,
@@ -103,7 +103,7 @@ extension NullableMinimalRepository {
             name: name,
             fullName: fullName,
             owner: owner,
-            `private`: `private`,
+            private: `private`,
             htmlUrl: htmlUrl,
             description: description,
             fork: fork,
@@ -196,33 +196,33 @@ extension NullableMinimalRepository {
 
 extension NullableMinimalRepository {
     func sdkValidateConstraintsFromHtmlUrl() throws {
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("url", self.url)
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("url", url)
+        try sdkValidateUri("contributors_url", contributorsUrl)
+        try sdkValidateUri("deployments_url", deploymentsUrl)
+        try sdkValidateUri("downloads_url", downloadsUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("languages_url", languagesUrl)
+        try sdkValidateUri("merges_url", mergesUrl)
+        try sdkValidateUri("stargazers_url", stargazersUrl)
+        try sdkValidateUri("subscribers_url", subscribersUrl)
+        try sdkValidateUri("subscription_url", subscriptionUrl)
     }
 }
 
 extension NullableMinimalRepository {
     func sdkValidateConstraintsFromTagsUrl() throws {
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
-        if let value = self.pushedAt {
+        try sdkValidateUri("tags_url", tagsUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
+        try sdkValidateUri("hooks_url", hooksUrl)
+        if let value = pushedAt {
             try sdkValidateDateTime("pushed_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -258,14 +258,14 @@ public struct NullableMinimalRepositoryLicense: Codable, Sendable {
     }
 }
 
-extension NullableMinimalRepositoryLicense {
-    public init(from decoder: Decoder) throws {
+public extension NullableMinimalRepositoryLicense {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.spdxId = try container.sdkDecodeIfPresent(.spdxId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        key = try container.sdkDecodeIfPresent(.key)
+        name = try container.sdkDecodeIfPresent(.name)
+        spdxId = try container.sdkDecodeIfPresent(.spdxId)
+        url = try container.sdkDecodeIfPresent(.url)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
     }
 }
 
@@ -334,27 +334,27 @@ public struct Package: Codable, Sendable, SdkResource {
         self.updatedAt = updatedAt
         self.owner = owner
         self.repository = repository
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension Package {
-    public init(from decoder: Decoder) throws {
+public extension Package {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.packageType = try container.sdkDecodeRequired(.packageType)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
-        self.versionCount = try container.sdkDecodeRequired(.versionCount)
-        self.visibility = try container.sdkDecodeRequired(.visibility)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        packageType = try container.sdkDecodeRequired(.packageType)
+        url = try container.sdkDecodeRequired(.url)
+        htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        versionCount = try container.sdkDecodeRequired(.versionCount)
+        visibility = try container.sdkDecodeRequired(.visibility)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -370,10 +370,10 @@ public struct PackageVersionMetadataContainer: Codable, Sendable {
     }
 }
 
-extension PackageVersionMetadataContainer {
-    public init(from decoder: Decoder) throws {
+public extension PackageVersionMetadataContainer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tags = try container.sdkDecodeRequired(.tags)
+        tags = try container.sdkDecodeRequired(.tags)
     }
 }
 
@@ -401,14 +401,14 @@ public struct NullableMinimalRepositoryPermissions: Codable, Sendable {
     }
 }
 
-extension NullableMinimalRepositoryPermissions {
-    public init(from decoder: Decoder) throws {
+public extension NullableMinimalRepositoryPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.admin = try container.sdkDecodeIfPresent(.admin)
-        self.maintain = try container.sdkDecodeIfPresent(.maintain)
-        self.push = try container.sdkDecodeIfPresent(.push)
-        self.triage = try container.sdkDecodeIfPresent(.triage)
-        self.pull = try container.sdkDecodeIfPresent(.pull)
+        admin = try container.sdkDecodeIfPresent(.admin)
+        maintain = try container.sdkDecodeIfPresent(.maintain)
+        push = try container.sdkDecodeIfPresent(.push)
+        triage = try container.sdkDecodeIfPresent(.triage)
+        pull = try container.sdkDecodeIfPresent(.pull)
     }
 }
 

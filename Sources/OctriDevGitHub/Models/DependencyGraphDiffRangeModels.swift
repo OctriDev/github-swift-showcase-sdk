@@ -65,19 +65,19 @@ public struct DependencyGraphDiffItem: Codable, Sendable {
     }
 }
 
-extension DependencyGraphDiffItem {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphDiffItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.changeType = try container.sdkDecodeRequired(.changeType)
-        self.manifest = try container.sdkDecodeRequired(.manifest)
-        self.ecosystem = try container.sdkDecodeRequired(.ecosystem)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.packageUrl = try container.sdkDecodeIfPresent(.packageUrl)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.sourceRepositoryUrl = try container.sdkDecodeIfPresent(.sourceRepositoryUrl)
-        self.vulnerabilities = try container.sdkDecodeRequired(.vulnerabilities)
-        self.scope = try container.sdkDecodeRequired(.scope)
+        changeType = try container.sdkDecodeRequired(.changeType)
+        manifest = try container.sdkDecodeRequired(.manifest)
+        ecosystem = try container.sdkDecodeRequired(.ecosystem)
+        name = try container.sdkDecodeRequired(.name)
+        version = try container.sdkDecodeRequired(.version)
+        packageUrl = try container.sdkDecodeIfPresent(.packageUrl)
+        license = try container.sdkDecodeIfPresent(.license)
+        sourceRepositoryUrl = try container.sdkDecodeIfPresent(.sourceRepositoryUrl)
+        vulnerabilities = try container.sdkDecodeRequired(.vulnerabilities)
+        scope = try container.sdkDecodeRequired(.scope)
     }
 }
 
@@ -106,13 +106,13 @@ public struct DependencyGraphDiffItemVulnerabilitiesItem: Codable, Sendable {
     }
 }
 
-extension DependencyGraphDiffItemVulnerabilitiesItem {
-    public init(from decoder: Decoder) throws {
+public extension DependencyGraphDiffItemVulnerabilitiesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.severity = try container.sdkDecodeRequired(.severity)
-        self.advisoryGhsaId = try container.sdkDecodeRequired(.advisoryGhsaId)
-        self.advisorySummary = try container.sdkDecodeRequired(.advisorySummary)
-        self.advisoryUrl = try container.sdkDecodeRequired(.advisoryUrl)
+        severity = try container.sdkDecodeRequired(.severity)
+        advisoryGhsaId = try container.sdkDecodeRequired(.advisoryGhsaId)
+        advisorySummary = try container.sdkDecodeRequired(.advisorySummary)
+        advisoryUrl = try container.sdkDecodeRequired(.advisoryUrl)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens and personal access
     /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
     /// permissions for GitHub Packages."
@@ -29,7 +29,7 @@ extension PackagesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func packagesListPackagesForAuthenticatedUser(
+    static func packagesListPackagesForAuthenticatedUser(
         config: ClientConfig,
         packageType: PackagesListPackagesForAuthenticatedUserPackageType,
         visibility: PackagesListPackagesForOrganizationVisibility? = nil,
@@ -46,7 +46,8 @@ extension PackagesMethods {
                 SdkQueryParameter("visibility", value: visibility),
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "packagesListPackagesForAuthenticatedUser", options: requestOptions)
+            ], decoder: .json, operationId: "packagesListPackagesForAuthenticatedUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -71,7 +72,7 @@ extension PackagesMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func packagesListPackagesForAuthenticatedUserPaginated(
+    static func packagesListPackagesForAuthenticatedUserPaginated(
         config: ClientConfig,
         packageType: PackagesListPackagesForAuthenticatedUserPackageType,
         visibility: PackagesListPackagesForOrganizationVisibility? = nil,
@@ -91,13 +92,13 @@ extension PackagesMethods {
         ) { $0.items }
     }
 
-    public struct PackagesListPackagesForAuthenticatedUserPage: Sendable {
+    struct PackagesListPackagesForAuthenticatedUserPage: Sendable {
         public let data: [Package]
         public let items: [Package]
         public let hasMore: Bool
     }
 
-    public static func packagesListPackagesForAuthenticatedUserPages(
+    static func packagesListPackagesForAuthenticatedUserPages(
         config: ClientConfig,
         packageType: PackagesListPackagesForAuthenticatedUserPackageType,
         visibility: PackagesListPackagesForOrganizationVisibility? = nil,
@@ -105,7 +106,7 @@ extension PackagesMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PackagesListPackagesForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await packagesListPackagesForAuthenticatedUser(
@@ -116,7 +117,9 @@ extension PackagesMethods {
                     perPage: perPage,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     PackagesListPackagesForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

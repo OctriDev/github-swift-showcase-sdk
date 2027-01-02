@@ -53,22 +53,22 @@ public struct CopilotOrganizationDetails: Codable, Sendable {
     }
 }
 
-extension CopilotOrganizationDetails {
-    public init(from decoder: Decoder) throws {
+public extension CopilotOrganizationDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.seatBreakdown = try container.sdkDecodeRequired(.seatBreakdown)
-        self.publicCodeSuggestions = try container.sdkDecodeRequired(.publicCodeSuggestions)
-        self.seatManagementSetting = try container.sdkDecodeRequired(.seatManagementSetting)
-        self.ideChat = try container.sdkDecodeIfPresent(.ideChat)
-        self.platformChat = try container.sdkDecodeIfPresent(.platformChat)
-        self.cli = try container.sdkDecodeIfPresent(.cli)
-        self.planType = try container.sdkDecodeIfPresent(.planType)
+        seatBreakdown = try container.sdkDecodeRequired(.seatBreakdown)
+        publicCodeSuggestions = try container.sdkDecodeRequired(.publicCodeSuggestions)
+        seatManagementSetting = try container.sdkDecodeRequired(.seatManagementSetting)
+        ideChat = try container.sdkDecodeIfPresent(.ideChat)
+        platformChat = try container.sdkDecodeIfPresent(.platformChat)
+        cli = try container.sdkDecodeIfPresent(.cli)
+        planType = try container.sdkDecodeIfPresent(.planType)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension CopilotOrganizationDetails {
-    public func encode(to encoder: Encoder) throws {
+public extension CopilotOrganizationDetails {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(seatBreakdown, forKey: .seatBreakdown)
@@ -122,15 +122,15 @@ public struct CopilotOrganizationSeatBreakdown: Codable, Sendable {
     }
 }
 
-extension CopilotOrganizationSeatBreakdown {
-    public init(from decoder: Decoder) throws {
+public extension CopilotOrganizationSeatBreakdown {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeIfPresent(.total)
-        self.addedThisCycle = try container.sdkDecodeIfPresent(.addedThisCycle)
-        self.pendingCancellation = try container.sdkDecodeIfPresent(.pendingCancellation)
-        self.pendingInvitation = try container.sdkDecodeIfPresent(.pendingInvitation)
-        self.activeThisCycle = try container.sdkDecodeIfPresent(.activeThisCycle)
-        self.inactiveThisCycle = try container.sdkDecodeIfPresent(.inactiveThisCycle)
+        total = try container.sdkDecodeIfPresent(.total)
+        addedThisCycle = try container.sdkDecodeIfPresent(.addedThisCycle)
+        pendingCancellation = try container.sdkDecodeIfPresent(.pendingCancellation)
+        pendingInvitation = try container.sdkDecodeIfPresent(.pendingInvitation)
+        activeThisCycle = try container.sdkDecodeIfPresent(.activeThisCycle)
+        inactiveThisCycle = try container.sdkDecodeIfPresent(.inactiveThisCycle)
     }
 }
 

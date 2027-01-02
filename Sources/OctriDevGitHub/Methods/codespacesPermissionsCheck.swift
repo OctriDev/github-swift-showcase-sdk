@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Checks whether the permissions defined by a given devcontainer configuration have been accepted by the
     /// authenticated user. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this
     /// endpoint.
@@ -25,7 +25,7 @@ extension CodespacesMethods {
     ///     the Git documentation.
     ///   - devcontainerPath: Path to the devcontainer.json configuration to use for
     ///     the permission check.
-    public static func codespacesCheckPermissionsForDevcontainer(
+    static func codespacesCheckPermissionsForDevcontainer(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension CodespacesMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/codespaces/permissions_check"
+                "/codespaces/permissions_check",
             ].joined(),
             config: config,
             query: [
@@ -55,8 +55,9 @@ extension CodespacesMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "422": ValidationError.self,
-                "503": ServiceUnavailable.self
-            ])
+                "503": ServiceUnavailable.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

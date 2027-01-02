@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesNamespace {
+public extension IssuesNamespace {
     /// Lists the field values assigned to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
     /// the issue, and paginate the results with `page` and `per_page`.
     ///
     /// Lists all issue field values for an issue.
-    public func listIssueFieldValuesForIssue(
+    func listIssueFieldValuesForIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -20,7 +20,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueFieldValue] {
-        return try await IssuesMethods.issuesListIssueFieldValuesForIssue(
+        try await IssuesMethods.issuesListIssueFieldValuesForIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -35,7 +35,7 @@ extension IssuesNamespace {
     /// the issue, and paginate the results with `page` and `per_page`.
     ///
     /// Lists all issue field values for an issue.
-    public func listIssueFieldValuesForIssuePaginated(
+    func listIssueFieldValuesForIssuePaginated(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -43,7 +43,7 @@ extension IssuesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IssueFieldValue, Swift.Error> {
-        return IssuesMethods.issuesListIssueFieldValuesForIssuePaginated(
+        IssuesMethods.issuesListIssueFieldValuesForIssuePaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -63,14 +63,14 @@ extension IssuesNamespace {
     /// Forbidden` response. This endpoint triggers notifications. Creating content too quickly using this endpoint may
     /// result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best practices for
     /// using the REST API."
-    public func addIssueFieldValues(
+    func addIssueFieldValues(
         owner: String,
         repo: String,
         issueNumber: Int,
         issueFieldValues: [IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueFieldValue] {
-        return try await IssuesMethods.issuesAddIssueFieldValues(
+        try await IssuesMethods.issuesAddIssueFieldValues(
             config: config,
             owner: owner,
             repo: repo,
@@ -90,14 +90,14 @@ extension IssuesNamespace {
     /// permissions, you'll receive a `403 Forbidden` response. This endpoint triggers notifications. Creating content
     /// too quickly using this endpoint may result in secondary rate limiting. For more information, see "Rate limits
     /// for the API" and "Best practices for using the REST API."
-    public func setIssueFieldValues(
+    func setIssueFieldValues(
         owner: String,
         repo: String,
         issueNumber: Int,
         issueFieldValues: [IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IssueFieldValue] {
-        return try await IssuesMethods.issuesSetIssueFieldValues(
+        try await IssuesMethods.issuesSetIssueFieldValues(
             config: config,
             owner: owner,
             repo: repo,
@@ -113,14 +113,14 @@ extension IssuesNamespace {
     /// triggers notifications. Creating content too quickly using this endpoint may result in secondary rate limiting.
     /// For more information, see "Rate limits for the API" and "Best practices for using the REST API."
     @discardableResult
-    public func deleteIssueFieldValue(
+    func deleteIssueFieldValue(
         owner: String,
         repo: String,
         issueNumber: Int,
         issueFieldId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IssuesMethods.issuesDeleteIssueFieldValue(
+        try await IssuesMethods.issuesDeleteIssueFieldValue(
             config: config,
             owner: owner,
             repo: repo,

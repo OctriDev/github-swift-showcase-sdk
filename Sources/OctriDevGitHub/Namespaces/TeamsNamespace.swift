@@ -21,7 +21,7 @@ public final class TeamsNamespace: Sendable {
         teamType: TeamsListTeamType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
-        return try await TeamsMethods.teamsList(
+        try await TeamsMethods.teamsList(
             config: config,
             org: org,
             perPage: perPage,
@@ -39,7 +39,7 @@ public final class TeamsNamespace: Sendable {
         teamType: TeamsListTeamType? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Team, Swift.Error> {
-        return TeamsMethods.teamsListPaginated(
+        TeamsMethods.teamsListPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -58,7 +58,7 @@ public final class TeamsNamespace: Sendable {
         options: TeamsMethods.TeamsCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamFull {
-        return try await TeamsMethods.teamsCreate(config: config, options: options, requestOptions: requestOptions)
+        try await TeamsMethods.teamsCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters in the `name`
@@ -70,7 +70,7 @@ public final class TeamsNamespace: Sendable {
         teamSlug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamFull {
-        return try await TeamsMethods.teamsGetByName(
+        try await TeamsMethods.teamsGetByName(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -85,7 +85,7 @@ public final class TeamsNamespace: Sendable {
         options: TeamsMethods.TeamsUpdateInOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamFull {
-        return try await TeamsMethods.teamsUpdateInOrg(config: config, options: options, requestOptions: requestOptions)
+        try await TeamsMethods.teamsUpdateInOrg(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// To delete a team, the authenticated user must be an organization owner or team maintainer. If you are an
@@ -97,7 +97,7 @@ public final class TeamsNamespace: Sendable {
         teamSlug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsDeleteInOrg(
+        try await TeamsMethods.teamsDeleteInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -114,7 +114,7 @@ public final class TeamsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
-        return try await TeamsMethods.teamsListChildInOrg(
+        try await TeamsMethods.teamsListChildInOrg(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -133,7 +133,7 @@ public final class TeamsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Team, Swift.Error> {
-        return TeamsMethods.teamsListChildInOrgPaginated(
+        TeamsMethods.teamsListChildInOrgPaginated(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -144,15 +144,15 @@ public final class TeamsNamespace: Sendable {
     }
 }
 
-extension TeamsNamespace {
+public extension TeamsNamespace {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the [Get a team by
     /// name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func getLegacy(teamId: Int, requestOptions: RequestOptions? = nil) async throws -> TeamFull {
-        return try await TeamsMethods.teamsGetLegacy(config: config, teamId: teamId, requestOptions: requestOptions)
+    func getLegacy(teamId: Int, requestOptions: RequestOptions? = nil) async throws -> TeamFull {
+        try await TeamsMethods.teamsGetLegacy(config: config, teamId: teamId, requestOptions: requestOptions)
     }
 
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
@@ -163,11 +163,11 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func updateLegacy(
+    func updateLegacy(
         options: TeamsMethods.TeamsUpdateLegacyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamFull {
-        return try await TeamsMethods.teamsUpdateLegacy(
+        try await TeamsMethods.teamsUpdateLegacy(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -183,8 +183,8 @@ extension TeamsNamespace {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func deleteLegacy(teamId: Int, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await TeamsMethods.teamsDeleteLegacy(config: config, teamId: teamId, requestOptions: requestOptions)
+    func deleteLegacy(teamId: Int, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
+        try await TeamsMethods.teamsDeleteLegacy(config: config, teamId: teamId, requestOptions: requestOptions)
     }
 
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
@@ -193,13 +193,13 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func listChildLegacy(
+    func listChildLegacy(
         teamId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
-        return try await TeamsMethods.teamsListChildLegacy(
+        try await TeamsMethods.teamsListChildLegacy(
             config: config,
             teamId: teamId,
             perPage: perPage,
@@ -214,13 +214,13 @@ extension TeamsNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func listChildLegacyPaginated(
+    func listChildLegacyPaginated(
         teamId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Team, Swift.Error> {
-        return TeamsMethods.teamsListChildLegacyPaginated(
+        TeamsMethods.teamsListChildLegacyPaginated(
             config: config,
             teamId: teamId,
             perPage: perPage,
@@ -233,12 +233,12 @@ extension TeamsNamespace {
     /// and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When
     /// using a fine-grained personal access token, the resource owner of the token must be a single organization, and
     /// the response will only include the teams from that organization.
-    public func listForAuthenticatedUser(
+    func listForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [TeamFull] {
-        return try await TeamsMethods.teamsListForAuthenticatedUser(
+        try await TeamsMethods.teamsListForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -250,12 +250,12 @@ extension TeamsNamespace {
     /// and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When
     /// using a fine-grained personal access token, the resource owner of the token must be a single organization, and
     /// the response will only include the teams from that organization.
-    public func listForAuthenticatedUserPaginated(
+    func listForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamFull, Swift.Error> {
-        return TeamsMethods.teamsListForAuthenticatedUserPaginated(
+        TeamsMethods.teamsListForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,

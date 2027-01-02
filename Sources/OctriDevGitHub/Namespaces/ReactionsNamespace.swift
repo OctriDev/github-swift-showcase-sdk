@@ -23,7 +23,7 @@ public final class ReactionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForCommitComment(
+        try await ReactionsMethods.reactionsListForCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -45,7 +45,7 @@ public final class ReactionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Reaction, Swift.Error> {
-        return ReactionsMethods.reactionsListForCommitCommentPaginated(
+        ReactionsMethods.reactionsListForCommitCommentPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -66,7 +66,7 @@ public final class ReactionsNamespace: Sendable {
         content: ReactionsCreateForCommitCommentRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForCommitComment(
+        try await ReactionsMethods.reactionsCreateForCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -87,7 +87,7 @@ public final class ReactionsNamespace: Sendable {
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForCommitComment(
+        try await ReactionsMethods.reactionsDeleteForCommitComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -107,7 +107,7 @@ public final class ReactionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForIssueComment(
+        try await ReactionsMethods.reactionsListForIssueComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -129,7 +129,7 @@ public final class ReactionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Reaction, Swift.Error> {
-        return ReactionsMethods.reactionsListForIssueCommentPaginated(
+        ReactionsMethods.reactionsListForIssueCommentPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -150,7 +150,7 @@ public final class ReactionsNamespace: Sendable {
         content: ReactionsCreateForIssueCommentRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForIssueComment(
+        try await ReactionsMethods.reactionsCreateForIssueComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -171,7 +171,7 @@ public final class ReactionsNamespace: Sendable {
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForIssueComment(
+        try await ReactionsMethods.reactionsDeleteForIssueComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -182,12 +182,12 @@ public final class ReactionsNamespace: Sendable {
     }
 }
 
-extension ReactionsNamespace {
+public extension ReactionsNamespace {
     /// Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit
     /// it to list all reactions; use `page` and `per_page` to paginate the results.
     ///
     /// List the reactions to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
-    public func listForIssue(
+    func listForIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -196,7 +196,7 @@ extension ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForIssue(
+        try await ReactionsMethods.reactionsListForIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -212,7 +212,7 @@ extension ReactionsNamespace {
     /// it to list all reactions; use `page` and `per_page` to paginate the results.
     ///
     /// List the reactions to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
-    public func listForIssuePaginated(
+    func listForIssuePaginated(
         owner: String,
         repo: String,
         issueNumber: Int,
@@ -221,7 +221,7 @@ extension ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Reaction, Swift.Error> {
-        return ReactionsMethods.reactionsListForIssuePaginated(
+        ReactionsMethods.reactionsListForIssuePaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -235,14 +235,14 @@ extension ReactionsNamespace {
 
     /// Create a reaction to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue). A response with an
     /// HTTP `200` status means that you already added the reaction type to this issue.
-    public func createForIssue(
+    func createForIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
         content: ReactionsCreateForIssueRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForIssue(
+        try await ReactionsMethods.reactionsCreateForIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -256,14 +256,14 @@ extension ReactionsNamespace {
     /// /repositories/:repository_id/issues/:issue_number/reactions/:reaction_id`. Delete a reaction to an
     /// [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
     @discardableResult
-    public func deleteForIssue(
+    func deleteForIssue(
         owner: String,
         repo: String,
         issueNumber: Int,
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForIssue(
+        try await ReactionsMethods.reactionsDeleteForIssue(
             config: config,
             owner: owner,
             repo: repo,
@@ -274,7 +274,7 @@ extension ReactionsNamespace {
     }
 
     /// List the reactions to a pull request review comment.
-    public func listForPullRequestReviewComment(
+    func listForPullRequestReviewComment(
         owner: String,
         repo: String,
         commentId: Int,
@@ -283,7 +283,7 @@ extension ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForPullRequestReviewComment(
+        try await ReactionsMethods.reactionsListForPullRequestReviewComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -296,7 +296,7 @@ extension ReactionsNamespace {
     }
 
     /// List the reactions to a pull request review comment.
-    public func listForPullRequestReviewCommentPaginated(
+    func listForPullRequestReviewCommentPaginated(
         owner: String,
         repo: String,
         commentId: Int,
@@ -305,7 +305,7 @@ extension ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Reaction, Swift.Error> {
-        return ReactionsMethods.reactionsListForPullRequestReviewCommentPaginated(
+        ReactionsMethods.reactionsListForPullRequestReviewCommentPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -319,14 +319,14 @@ extension ReactionsNamespace {
 
     /// Create a reaction to a pull request review comment. A response with an HTTP `200` status means that you already
     /// added the reaction type to this pull request review comment.
-    public func createForPullRequestReviewComment(
+    func createForPullRequestReviewComment(
         owner: String,
         repo: String,
         commentId: Int,
         content: ReactionsCreateForPullRequestReviewCommentRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForPullRequestReviewComment(
+        try await ReactionsMethods.reactionsCreateForPullRequestReviewComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -340,14 +340,14 @@ extension ReactionsNamespace {
     /// /repositories/:repository_id/pulls/comments/:comment_id/reactions/:reaction_id.` Delete a reaction to a pull
     /// request review comment.
     @discardableResult
-    public func deleteForPullRequestComment(
+    func deleteForPullRequestComment(
         owner: String,
         repo: String,
         commentId: Int,
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForPullRequestComment(
+        try await ReactionsMethods.reactionsDeleteForPullRequestComment(
             config: config,
             owner: owner,
             repo: repo,
@@ -358,9 +358,9 @@ extension ReactionsNamespace {
     }
 }
 
-extension ReactionsNamespace {
+public extension ReactionsNamespace {
     /// List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
-    public func listForRelease(
+    func listForRelease(
         owner: String,
         repo: String,
         releaseId: Int,
@@ -369,7 +369,7 @@ extension ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Reaction] {
-        return try await ReactionsMethods.reactionsListForRelease(
+        try await ReactionsMethods.reactionsListForRelease(
             config: config,
             owner: owner,
             repo: repo,
@@ -382,7 +382,7 @@ extension ReactionsNamespace {
     }
 
     /// List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
-    public func listForReleasePaginated(
+    func listForReleasePaginated(
         owner: String,
         repo: String,
         releaseId: Int,
@@ -391,7 +391,7 @@ extension ReactionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Reaction, Swift.Error> {
-        return ReactionsMethods.reactionsListForReleasePaginated(
+        ReactionsMethods.reactionsListForReleasePaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -405,14 +405,14 @@ extension ReactionsNamespace {
 
     /// Create a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release). A response with
     /// a `Status: 200 OK` means that you already added the reaction type to this release.
-    public func createForRelease(
+    func createForRelease(
         owner: String,
         repo: String,
         releaseId: Int,
         content: ReactionsCreateForReleaseRequestBodyContent,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reaction {
-        return try await ReactionsMethods.reactionsCreateForRelease(
+        try await ReactionsMethods.reactionsCreateForRelease(
             config: config,
             owner: owner,
             repo: repo,
@@ -426,14 +426,14 @@ extension ReactionsNamespace {
     /// /repositories/:repository_id/releases/:release_id/reactions/:reaction_id`. Delete a reaction to a
     /// [release](https://docs.github.com/rest/releases/releases#get-a-release).
     @discardableResult
-    public func deleteForRelease(
+    func deleteForRelease(
         owner: String,
         repo: String,
         releaseId: Int,
         reactionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReactionsMethods.reactionsDeleteForRelease(
+        try await ReactionsMethods.reactionsDeleteForRelease(
             config: config,
             owner: owner,
             repo: repo,

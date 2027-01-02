@@ -22,7 +22,7 @@ enum MigrationsCommands: CommandGroup {
                 "--exclude-releases",
                 "--exclude-owner-projects",
                 "--org-metadata-only",
-                "--exclude"
+                "--exclude",
             ],
             run: runMigrationsStartForOrg
         ),
@@ -92,7 +92,7 @@ enum MigrationsCommands: CommandGroup {
                 "--exclude-releases",
                 "--exclude-owner-projects",
                 "--org-metadata-only",
-                "--exclude"
+                "--exclude",
             ],
             run: runMigrationsStartForAuthenticatedUser
         ),

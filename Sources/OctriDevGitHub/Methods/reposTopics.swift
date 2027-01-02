@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension ReposMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func reposGetAllTopics(
+    static func reposGetAllTopics(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetAllTopics",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension ReposMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func reposGetAllTopicsPaginated(
+    static func reposGetAllTopicsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -73,13 +74,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposGetAllTopicsPage: Sendable {
+    struct ReposGetAllTopicsPage: Sendable {
         public let data: Topic
         public let items: [String]
         public let hasMore: Bool
     }
 
-    public static func reposGetAllTopicsPages(
+    static func reposGetAllTopicsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -87,7 +88,7 @@ extension ReposMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposGetAllTopicsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await reposGetAllTopics(
@@ -99,10 +100,14 @@ extension ReposMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.names
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(ReposGetAllTopicsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

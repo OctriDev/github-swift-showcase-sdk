@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GistsMethods {
+public extension GistsMethods {
     /// Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the gist to fork; the
     /// response contains the created fork.
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsFork(
+    static func gistsFork(
         config: ClientConfig,
         gistId: String,
         requestOptions: RequestOptions? = nil

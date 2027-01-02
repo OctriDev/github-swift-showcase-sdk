@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
     /// the Teams API. We recommend migrating your existing code to use the new `List pending team invitations`
     /// endpoint. The return hash contains a `role` field which refers to the Organization Invitation role and will be
@@ -23,7 +23,7 @@ extension TeamsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListPendingInvitationsLegacy(
+    static func teamsListPendingInvitationsLegacy(
         config: ClientConfig,
         teamId: Int,
         perPage: Int? = nil,
@@ -37,7 +37,8 @@ extension TeamsMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListPendingInvitationsLegacy", options: requestOptions)
+            ], decoder: .json, operationId: "teamsListPendingInvitationsLegacy", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -56,7 +57,7 @@ extension TeamsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListPendingInvitationsLegacyPaginated(
+    static func teamsListPendingInvitationsLegacyPaginated(
         config: ClientConfig,
         teamId: Int,
         perPage: Int? = nil,
@@ -74,21 +75,21 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct TeamsListPendingInvitationsLegacyPage: Sendable {
+    struct TeamsListPendingInvitationsLegacyPage: Sendable {
         public let data: [OrganizationInvitation]
         public let items: [OrganizationInvitation]
         public let hasMore: Bool
     }
 
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func teamsListPendingInvitationsLegacyPages(
+    static func teamsListPendingInvitationsLegacyPages(
         config: ClientConfig,
         teamId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TeamsListPendingInvitationsLegacyPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await teamsListPendingInvitationsLegacy(
@@ -98,7 +99,9 @@ extension TeamsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     TeamsListPendingInvitationsLegacyPage(data: pageItems, items: pageItems, hasMore: true)
                 )

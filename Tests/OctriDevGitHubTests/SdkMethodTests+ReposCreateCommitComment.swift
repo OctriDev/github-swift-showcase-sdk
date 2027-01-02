@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateCommitComment")
         let actual = try await client.repos.createCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha",
-                    body: "Great stuff",
-                    path: "file1.txt",
-                    position: 4,
-                    line: 1
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            commitSha: "commit_sha",
+            body: "Great stuff",
+            path: "file1.txt",
+            position: 4,
+            line: 1
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("reposCreateCommitComment", "403")
         await example.expectError(403) {
-        try await client.repos.createCommitComment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    commitSha: "commit_sha",
-                    body: "Great stuff",
-                    path: "file1.txt",
-                    position: 4,
-                    line: 1
-                )
+            try await client.repos.createCommitComment(
+                owner: "octocat",
+                repo: "Hello-World",
+                commitSha: "commit_sha",
+                body: "Great stuff",
+                path: "file1.txt",
+                position: 4,
+                line: 1
+            )
         }
     }
 }

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Gets the GitHub Actions permissions policy for repositories and allowed actions and reusable workflows in an
     /// organization. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func getGithubActionsPermissionsOrganization(
+    func getGithubActionsPermissionsOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsOrganizationPermissions {
-        return try await ActionsMethods.actionsGetGithubActionsPermissionsOrganization(
+        try await ActionsMethods.actionsGetGithubActionsPermissionsOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -25,14 +25,14 @@ extension ActionsNamespace {
     /// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint.
     @discardableResult
-    public func setGithubActionsPermissionsOrganization(
+    func setGithubActionsPermissionsOrganization(
         org: String,
         enabledRepositories: EnabledRepositories,
         allowedActions: AllowedActions? = nil,
         shaPinningRequired: ShaPinningRequired? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetGithubActionsPermissionsOrganization(
+        try await ActionsMethods.actionsSetGithubActionsPermissionsOrganization(
             config: config,
             org: org,
             enabledRepositories: enabledRepositories,
@@ -47,11 +47,11 @@ extension ActionsNamespace {
     /// statuses created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app
     /// tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
     /// permission to use this endpoint.
-    public func getArtifactAndLogRetentionSettingsOrganization(
+    func getArtifactAndLogRetentionSettingsOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsArtifactAndLogRetentionResponse {
-        return try await ActionsMethods.actionsGetArtifactAndLogRetentionSettingsOrganization(
+        try await ActionsMethods.actionsGetArtifactAndLogRetentionSettingsOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -64,12 +64,12 @@ extension ActionsNamespace {
     /// tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained
     /// permission to use this endpoint.
     @discardableResult
-    public func setArtifactAndLogRetentionSettingsOrganization(
+    func setArtifactAndLogRetentionSettingsOrganization(
         org: String,
         days: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetArtifactAndLogRetentionSettingsOrganization(
+        try await ActionsMethods.actionsSetArtifactAndLogRetentionSettingsOrganization(
             config: config,
             org: org,
             days: days,
@@ -79,11 +79,11 @@ extension ActionsNamespace {
 
     /// Gets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
-    public func getForkPrContributorApprovalPermissionsOrganization(
+    func getForkPrContributorApprovalPermissionsOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsForkPrContributorApproval {
-        return try await ActionsMethods.actionsGetForkPrContributorApprovalPermissionsOrganization(
+        try await ActionsMethods.actionsGetForkPrContributorApprovalPermissionsOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -93,12 +93,12 @@ extension ActionsNamespace {
     /// Sets the fork PR contributor approval policy for an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setForkPrContributorApprovalPermissionsOrganization(
+    func setForkPrContributorApprovalPermissionsOrganization(
         org: String,
         approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetForkPrContributorApprovalPermissionsOrganization(
+        try await ActionsMethods.actionsSetForkPrContributorApprovalPermissionsOrganization(
             config: config,
             org: org,
             approvalPolicy: approvalPolicy,
@@ -108,11 +108,11 @@ extension ActionsNamespace {
 
     /// Gets the settings for whether workflows from fork pull requests can run on private repositories in an
     /// organization.
-    public func getPrivateRepoForkPrWorkflowsSettingsOrganization(
+    func getPrivateRepoForkPrWorkflowsSettingsOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsForkPrWorkflowsPrivateRepos {
-        return try await ActionsMethods.actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
+        try await ActionsMethods.actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -122,7 +122,7 @@ extension ActionsNamespace {
     /// Sets the settings for whether workflows from fork pull requests can run on private repositories in an
     /// organization.
     @discardableResult
-    public func setPrivateRepoForkPrWorkflowsSettingsOrganization(
+    func setPrivateRepoForkPrWorkflowsSettingsOrganization(
         org: String,
         runWorkflowsFromForkPullRequests: Bool,
         sendWriteTokensToWorkflows: Bool? = nil,
@@ -130,7 +130,7 @@ extension ActionsNamespace {
         requireApprovalForForkPrWorkflows: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
+        try await ActionsMethods.actionsSetPrivateRepoForkPrWorkflowsSettingsOrganization(
             config: config,
             org: org,
             runWorkflowsFromForkPullRequests: runWorkflowsFromForkPullRequests,
@@ -142,18 +142,18 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint,
     /// the organization permission policy for `enabled_repositories` must be configured to `selected`. For more
     /// information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
     /// tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listSelectedRepositoriesEnabledGithubActionsOrganization(
+    func listSelectedRepositoriesEnabledGithubActionsOrganization(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse {
-        return try await ActionsMethods.actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
+        try await ActionsMethods.actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
             config: config,
             org: org,
             perPage: perPage,
@@ -166,13 +166,13 @@ extension ActionsNamespace {
     /// the organization permission policy for `enabled_repositories` must be configured to `selected`. For more
     /// information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
     /// tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func listSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
+    func listSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Repository, Swift.Error> {
-        return ActionsMethods.actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
+        ActionsMethods.actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -186,12 +186,12 @@ extension ActionsNamespace {
     /// more information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
     /// tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setSelectedRepositoriesEnabledGithubActionsOrganization(
+    func setSelectedRepositoriesEnabledGithubActionsOrganization(
         org: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
+        try await ActionsMethods.actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
             config: config,
             org: org,
             selectedRepositoryIds: selectedRepositoryIds,
@@ -204,12 +204,12 @@ extension ActionsNamespace {
     /// to `selected`. For more information, see "Set GitHub Actions permissions for an organization." OAuth tokens and
     /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func enableSelectedRepositoryGithubActionsOrganization(
+    func enableSelectedRepositoryGithubActionsOrganization(
         org: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsEnableSelectedRepositoryGithubActionsOrganization(
+        try await ActionsMethods.actionsEnableSelectedRepositoryGithubActionsOrganization(
             config: config,
             org: org,
             repositoryId: repositoryId,
@@ -222,12 +222,12 @@ extension ActionsNamespace {
     /// configured to `selected`. For more information, see "Set GitHub Actions permissions for an organization." OAuth
     /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func disableSelectedRepositoryGithubActionsOrganization(
+    func disableSelectedRepositoryGithubActionsOrganization(
         org: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDisableSelectedRepositoryGithubActionsOrganization(
+        try await ActionsMethods.actionsDisableSelectedRepositoryGithubActionsOrganization(
             config: config,
             org: org,
             repositoryId: repositoryId,
@@ -239,11 +239,11 @@ extension ActionsNamespace {
     /// organization permission policy for `allowed_actions` must be configured to `selected`. For more information, see
     /// "Set GitHub Actions permissions for an organization." OAuth tokens and personal access tokens (classic) need the
     /// `admin:org` scope to use this endpoint.
-    public func getAllowedActionsOrganization(
+    func getAllowedActionsOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SelectedActions {
-        return try await ActionsMethods.actionsGetAllowedActionsOrganization(
+        try await ActionsMethods.actionsGetAllowedActionsOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -255,14 +255,14 @@ extension ActionsNamespace {
     /// "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access tokens (classic) need
     /// the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setAllowedActionsOrganization(
+    func setAllowedActionsOrganization(
         org: String,
         githubOwnedAllowed: Bool? = nil,
         verifiedAllowed: Bool? = nil,
         patternsAllowed: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetAllowedActionsOrganization(
+        try await ActionsMethods.actionsSetAllowedActionsOrganization(
             config: config,
             org: org,
             githubOwnedAllowed: githubOwnedAllowed,
@@ -274,11 +274,11 @@ extension ActionsNamespace {
 
     /// Gets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
-    public func getSelfHostedRunnersPermissionsOrganization(
+    func getSelfHostedRunnersPermissionsOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SelfHostedRunnersSettings {
-        return try await ActionsMethods.actionsGetSelfHostedRunnersPermissionsOrganization(
+        try await ActionsMethods.actionsGetSelfHostedRunnersPermissionsOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -286,16 +286,16 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Sets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
     @discardableResult
-    public func setSelfHostedRunnersPermissionsOrganization(
+    func setSelfHostedRunnersPermissionsOrganization(
         org: String,
         enabledRepositories: ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetSelfHostedRunnersPermissionsOrganization(
+        try await ActionsMethods.actionsSetSelfHostedRunnersPermissionsOrganization(
             config: config,
             org: org,
             enabledRepositories: enabledRepositories,
@@ -306,13 +306,13 @@ extension ActionsNamespace {
     /// Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
     /// endpoint.
-    public func listSelectedRepositoriesSelfHostedRunnersOrganization(
+    func listSelectedRepositoriesSelfHostedRunnersOrganization(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse {
-        return try await ActionsMethods.actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
+        try await ActionsMethods.actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
             config: config,
             org: org,
             perPage: perPage,
@@ -324,13 +324,13 @@ extension ActionsNamespace {
     /// Lists repositories that are allowed to use self-hosted runners in an organization. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
     /// endpoint.
-    public func listSelectedRepositoriesSelfHostedRunnersOrganizationPaginated(
+    func listSelectedRepositoriesSelfHostedRunnersOrganizationPaginated(
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Repository, Swift.Error> {
-        return ActionsMethods.actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPaginated(
+        ActionsMethods.actionsListSelectedRepositoriesSelfHostedRunnersOrganizationPaginated(
             config: config,
             org: org,
             perPage: perPage,
@@ -343,12 +343,12 @@ extension ActionsNamespace {
     /// access tokens (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this
     /// endpoint.
     @discardableResult
-    public func setSelectedRepositoriesSelfHostedRunnersOrganization(
+    func setSelectedRepositoriesSelfHostedRunnersOrganization(
         org: String,
         selectedRepositoryIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
+        try await ActionsMethods.actionsSetSelectedRepositoriesSelfHostedRunnersOrganization(
             config: config,
             org: org,
             selectedRepositoryIds: selectedRepositoryIds,
@@ -360,12 +360,12 @@ extension ActionsNamespace {
     /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions policies"
     /// fine-grained permission to use this endpoint.
     @discardableResult
-    public func enableSelectedRepositorySelfHostedRunnersOrganization(
+    func enableSelectedRepositorySelfHostedRunnersOrganization(
         org: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
+        try await ActionsMethods.actionsEnableSelectedRepositorySelfHostedRunnersOrganization(
             config: config,
             org: org,
             repositoryId: repositoryId,
@@ -377,12 +377,12 @@ extension ActionsNamespace {
     /// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope or the "Actions
     /// policies" fine-grained permission to use this endpoint.
     @discardableResult
-    public func disableSelectedRepositorySelfHostedRunnersOrganization(
+    func disableSelectedRepositorySelfHostedRunnersOrganization(
         org: String,
         repositoryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
+        try await ActionsMethods.actionsDisableSelectedRepositorySelfHostedRunnersOrganization(
             config: config,
             org: org,
             repositoryId: repositoryId,
@@ -394,11 +394,11 @@ extension ActionsNamespace {
     /// as well as whether GitHub Actions can submit approving pull request reviews. For more information, see "Setting
     /// the permissions of the GITHUB_TOKEN for your organization." OAuth tokens and personal access tokens (classic)
     /// need the `admin:org` scope to use this endpoint.
-    public func getGithubActionsDefaultWorkflowPermissionsOrganization(
+    func getGithubActionsDefaultWorkflowPermissionsOrganization(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsGetDefaultWorkflowPermissions {
-        return try await ActionsMethods.actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
+        try await ActionsMethods.actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
             config: config,
             org: org,
             requestOptions: requestOptions
@@ -410,13 +410,13 @@ extension ActionsNamespace {
     /// permissions of the GITHUB_TOKEN for your organization." OAuth app tokens and personal access tokens (classic)
     /// need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func setGithubActionsDefaultWorkflowPermissionsOrganization(
+    func setGithubActionsDefaultWorkflowPermissionsOrganization(
         org: String,
         defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions? = nil,
         canApprovePullRequestReviews: ActionsCanApprovePullRequestReviews? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
+        try await ActionsMethods.actionsSetGithubActionsDefaultWorkflowPermissionsOrganization(
             config: config,
             org: org,
             defaultWorkflowPermissions: defaultWorkflowPermissions,
@@ -426,16 +426,16 @@ extension ActionsNamespace {
     }
 }
 
-extension ActionsNamespace {
+public extension ActionsNamespace {
     /// Gets the GitHub Actions permissions policy for a repository, including whether GitHub Actions is enabled and the
     /// actions and reusable workflows allowed to run in the repository. OAuth tokens and personal access tokens
     /// (classic) need the `repo` scope to use this endpoint.
-    public func getGithubActionsPermissionsRepository(
+    func getGithubActionsPermissionsRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsRepositoryPermissions {
-        return try await ActionsMethods.actionsGetGithubActionsPermissionsRepository(
+        try await ActionsMethods.actionsGetGithubActionsPermissionsRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -447,7 +447,7 @@ extension ActionsNamespace {
     /// workflows in the repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
     /// this endpoint.
     @discardableResult
-    public func setGithubActionsPermissionsRepository(
+    func setGithubActionsPermissionsRepository(
         owner: String,
         repo: String,
         enabled: ActionsEnabled,
@@ -455,7 +455,7 @@ extension ActionsNamespace {
         shaPinningRequired: ShaPinningRequired? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetGithubActionsPermissionsRepository(
+        try await ActionsMethods.actionsSetGithubActionsPermissionsRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -470,12 +470,12 @@ extension ActionsNamespace {
     /// repository. This endpoint only applies to private repositories. For more information, see "Allowing access to
     /// components in a private repository." OAuth app tokens and personal access tokens (classic) need the `repo` scope
     /// to use this endpoint.
-    public func getWorkflowAccessToRepository(
+    func getWorkflowAccessToRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsWorkflowAccessToRepository {
-        return try await ActionsMethods.actionsGetWorkflowAccessToRepository(
+        try await ActionsMethods.actionsGetWorkflowAccessToRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -488,13 +488,13 @@ extension ActionsNamespace {
     /// components in a private repository". OAuth app tokens and personal access tokens (classic) need the `repo` scope
     /// to use this endpoint.
     @discardableResult
-    public func setWorkflowAccessToRepository(
+    func setWorkflowAccessToRepository(
         owner: String,
         repo: String,
         accessLevel: ActionsWorkflowAccessToRepositoryAccessLevel,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetWorkflowAccessToRepository(
+        try await ActionsMethods.actionsSetWorkflowAccessToRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -507,12 +507,12 @@ extension ActionsNamespace {
     /// include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
     /// created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
     /// personal access tokens (classic) need the `repo` scope to use this endpoint.
-    public func getArtifactAndLogRetentionSettingsRepository(
+    func getArtifactAndLogRetentionSettingsRepository(
         owner: String,
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionsArtifactAndLogRetentionResponse {
-        return try await ActionsMethods.actionsGetArtifactAndLogRetentionSettingsRepository(
+        try await ActionsMethods.actionsGetArtifactAndLogRetentionSettingsRepository(
             config: config,
             owner: owner,
             repo: repo,
@@ -525,13 +525,13 @@ extension ActionsNamespace {
     /// created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
     /// personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
-    public func setArtifactAndLogRetentionSettingsRepository(
+    func setArtifactAndLogRetentionSettingsRepository(
         owner: String,
         repo: String,
         days: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ActionsMethods.actionsSetArtifactAndLogRetentionSettingsRepository(
+        try await ActionsMethods.actionsSetArtifactAndLogRetentionSettingsRepository(
             config: config,
             owner: owner,
             repo: repo,

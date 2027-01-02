@@ -7,35 +7,36 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
-    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension OrgsNamespace {
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1,
+    /// 2026.
     /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func listSecurityManagerTeams(
+    func listSecurityManagerTeams(
         org: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [TeamSimple] {
-        return try await OrgsMethods.orgsListSecurityManagerTeams(
+        try await OrgsMethods.orgsListSecurityManagerTeams(
             config: config,
             org: org,
             requestOptions: requestOptions
         )
     }
 
-    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1,
+    /// 2026.
     /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func addSecurityManagerTeam(
+    func addSecurityManagerTeam(
         org: String,
         teamSlug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsAddSecurityManagerTeam(
+        try await OrgsMethods.orgsAddSecurityManagerTeam(
             config: config,
             org: org,
             teamSlug: teamSlug,
@@ -43,18 +44,18 @@ extension OrgsNamespace {
         )
     }
 
-    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1,
+    /// 2026.
     /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func removeSecurityManagerTeam(
+    func removeSecurityManagerTeam(
         org: String,
         teamSlug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRemoveSecurityManagerTeam(
+        try await OrgsMethods.orgsRemoveSecurityManagerTeam(
             config: config,
             org: org,
             teamSlug: teamSlug,

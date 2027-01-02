@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateOrUpdateEnvironment")
         let actual = try await client.repos.createOrUpdateEnvironment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    environmentName: "Example Name",
-                    waitTimer: example.argument("waitTimer"),
-                    preventSelfReview: example.argument("preventSelfReview"),
-                    reviewers: example.argument("reviewers"),
-                    deploymentBranchPolicy: example.argument("deploymentBranchPolicy")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            environmentName: "Example Name",
+            waitTimer: example.argument("waitTimer"),
+            preventSelfReview: example.argument("preventSelfReview"),
+            reviewers: example.argument("reviewers"),
+            deploymentBranchPolicy: example.argument("deploymentBranchPolicy")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("reposCreateOrUpdateEnvironment", "422")
         await example.expectError(422) {
-        try await client.repos.createOrUpdateEnvironment(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    environmentName: "Example Name",
-                    waitTimer: example.argument("waitTimer"),
-                    preventSelfReview: example.argument("preventSelfReview"),
-                    reviewers: example.argument("reviewers"),
-                    deploymentBranchPolicy: example.argument("deploymentBranchPolicy")
-                )
+            try await client.repos.createOrUpdateEnvironment(
+                owner: "octocat",
+                repo: "Hello-World",
+                environmentName: "Example Name",
+                waitTimer: example.argument("waitTimer"),
+                preventSelfReview: example.argument("preventSelfReview"),
+                reviewers: example.argument("reviewers"),
+                deploymentBranchPolicy: example.argument("deploymentBranchPolicy")
+            )
         }
     }
 }

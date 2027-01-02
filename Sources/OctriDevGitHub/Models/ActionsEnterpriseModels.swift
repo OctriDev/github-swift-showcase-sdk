@@ -16,10 +16,10 @@ public struct EnterpriseRulesetConditionsOrganizationIdTarget: Codable, Sendable
     }
 }
 
-extension EnterpriseRulesetConditionsOrganizationIdTarget {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseRulesetConditionsOrganizationIdTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
     }
 }
 
@@ -36,10 +36,10 @@ public struct EnterpriseRulesetConditionsOrganizationNameTarget: Codable, Sendab
     }
 }
 
-extension EnterpriseRulesetConditionsOrganizationNameTarget {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseRulesetConditionsOrganizationNameTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationName = try container.sdkDecodeRequired(.organizationName)
+        organizationName = try container.sdkDecodeRequired(.organizationName)
     }
 }
 
@@ -65,11 +65,11 @@ public struct EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationP
     }
 }
 
-extension EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.exclude = try container.sdkDecodeIfPresent(.exclude)
+        include = try container.sdkDecodeIfPresent(.include)
+        exclude = try container.sdkDecodeIfPresent(.exclude)
     }
 }
 
@@ -93,11 +93,11 @@ public struct EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName:
     }
 }
 
-extension EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.exclude = try container.sdkDecodeIfPresent(.exclude)
+        include = try container.sdkDecodeIfPresent(.include)
+        exclude = try container.sdkDecodeIfPresent(.exclude)
     }
 }
 
@@ -119,11 +119,11 @@ public struct EnterpriseRulesetConditionsOrganizationPropertySpec: Codable, Send
     }
 }
 
-extension EnterpriseRulesetConditionsOrganizationPropertySpec {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseRulesetConditionsOrganizationPropertySpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.propertyValues = try container.sdkDecodeRequired(.propertyValues)
+        name = try container.sdkDecodeRequired(.name)
+        propertyValues = try container.sdkDecodeRequired(.propertyValues)
     }
 }
 
@@ -140,10 +140,10 @@ public struct EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId: Cod
     }
 }
 
-extension EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationIds = try container.sdkDecodeIfPresent(.organizationIds)
+        organizationIds = try container.sdkDecodeIfPresent(.organizationIds)
     }
 }
 
@@ -160,9 +160,9 @@ public struct EnterpriseRulesetConditionsOrganizationPropertyTarget: Codable, Se
     }
 }
 
-extension EnterpriseRulesetConditionsOrganizationPropertyTarget {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseRulesetConditionsOrganizationPropertyTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationProperty = try container.sdkDecodeRequired(.organizationProperty)
+        organizationProperty = try container.sdkDecodeRequired(.organizationProperty)
     }
 }

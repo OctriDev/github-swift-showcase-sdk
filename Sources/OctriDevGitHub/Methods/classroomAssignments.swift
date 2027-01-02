@@ -9,7 +9,8 @@ import Foundation
 
 public enum ClassroomMethods {}
 
-extension ClassroomMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ClassroomMethods {
     /// Retrieves a classroom assignment by its unique identifier. This operation is closing down and will be removed on
     /// August 28, 2026. Use the `assignment_id` path parameter to identify the classroom assignment.
     ///
@@ -20,8 +21,7 @@ extension ClassroomMethods {
     ///   - assignmentId: The unique identifier of the classroom assignment.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func classroomGetAnAssignment(
+    static func classroomGetAnAssignment(
         config: ClientConfig,
         assignmentId: Int,
         requestOptions: RequestOptions? = nil
@@ -49,8 +49,7 @@ extension ClassroomMethods {
     ///   - assignmentId: The unique identifier of the classroom assignment.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func classroomListAcceptedAssignmentsForAnAssignment(
+    static func classroomListAcceptedAssignmentsForAnAssignment(
         config: ClientConfig,
         assignmentId: Int,
         requestOptions: RequestOptions? = nil

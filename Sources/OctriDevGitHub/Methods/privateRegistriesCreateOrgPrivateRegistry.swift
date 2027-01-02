@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PrivateRegistriesMethods {
-    public struct PrivateRegistriesCreateOrgPrivateRegistryOptions: Codable, Sendable {
+public extension PrivateRegistriesMethods {
+    struct PrivateRegistriesCreateOrgPrivateRegistryOptions: Codable, Sendable {
         public var org: String
         public var registryType: PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType
         public var url: String
@@ -161,7 +161,7 @@ extension PrivateRegistriesMethods {
     ///   - serviceAccount: The GCP service account email to impersonate. Optional for
     ///     `oidc_gcp` auth type. If omitted, the federated token is used directly
     ///     (direct WIF).
-    public static func privateRegistriesCreateOrgPrivateRegistry(
+    static func privateRegistriesCreateOrgPrivateRegistry(
         config: ClientConfig,
         options: PrivateRegistriesCreateOrgPrivateRegistryOptions,
         requestOptions: RequestOptions? = nil
@@ -180,15 +180,15 @@ extension PrivateRegistriesMethods {
 
         let responseEnvelope: SdkResponse<OrgPrivateRegistryConfigurationWithSelectedRepositories> =
             try await sdkRequest(
-            "POST",
-            ["/orgs/", sdkPathParameter("org", options.org), "/private-registries"].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: "privateRegistriesCreateOrgPrivateRegistry",
-            options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self]
-        )
+                "POST",
+                ["/orgs/", sdkPathParameter("org", options.org), "/private-registries"].joined(),
+                config: config,
+                body: requestBody,
+                decoder: .json,
+                operationId: "privateRegistriesCreateOrgPrivateRegistry",
+                options: requestOptions,
+                errors: ["404": BasicError.self, "422": ValidationError.self]
+            )
         return responseEnvelope.sdkResource()
     }
 
@@ -224,66 +224,66 @@ extension PrivateRegistriesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.registryType, forKey: SdkCodingKey("registry_type"))
-            try keyedContainer.encode(self.url, forKey: SdkCodingKey("url"))
-            try keyedContainer.encode(self.visibility, forKey: SdkCodingKey("visibility"))
-            try keyedContainer.encodeIfPresent(self.username, forKey: SdkCodingKey("username"))
-            try keyedContainer.encodeIfPresent(self.replacesBase, forKey: SdkCodingKey("replaces_base"))
-            try keyedContainer.encodeIfPresent(self.encryptedValue, forKey: SdkCodingKey("encrypted_value"))
-            try keyedContainer.encodeIfPresent(self.keyId, forKey: SdkCodingKey("key_id"))
+            try keyedContainer.encode(registryType, forKey: SdkCodingKey("registry_type"))
+            try keyedContainer.encode(url, forKey: SdkCodingKey("url"))
+            try keyedContainer.encode(visibility, forKey: SdkCodingKey("visibility"))
+            try keyedContainer.encodeIfPresent(username, forKey: SdkCodingKey("username"))
+            try keyedContainer.encodeIfPresent(replacesBase, forKey: SdkCodingKey("replaces_base"))
+            try keyedContainer.encodeIfPresent(encryptedValue, forKey: SdkCodingKey("encrypted_value"))
+            try keyedContainer.encodeIfPresent(keyId, forKey: SdkCodingKey("key_id"))
             try keyedContainer.encodeIfPresent(
-                self.selectedRepositoryIds,
+                selectedRepositoryIds,
                 forKey: SdkCodingKey("selected_repository_ids")
             )
-            try keyedContainer.encodeIfPresent(self.authType, forKey: SdkCodingKey("auth_type"))
-            try keyedContainer.encodeIfPresent(self.tenantId, forKey: SdkCodingKey("tenant_id"))
-            try keyedContainer.encodeIfPresent(self.clientId, forKey: SdkCodingKey("client_id"))
-            try keyedContainer.encodeIfPresent(self.awsRegion, forKey: SdkCodingKey("aws_region"))
-            try keyedContainer.encodeIfPresent(self.accountId, forKey: SdkCodingKey("account_id"))
-            try keyedContainer.encodeIfPresent(self.roleName, forKey: SdkCodingKey("role_name"))
-            try keyedContainer.encodeIfPresent(self.domain, forKey: SdkCodingKey("domain"))
-            try keyedContainer.encodeIfPresent(self.domainOwner, forKey: SdkCodingKey("domain_owner"))
+            try keyedContainer.encodeIfPresent(authType, forKey: SdkCodingKey("auth_type"))
+            try keyedContainer.encodeIfPresent(tenantId, forKey: SdkCodingKey("tenant_id"))
+            try keyedContainer.encodeIfPresent(clientId, forKey: SdkCodingKey("client_id"))
+            try keyedContainer.encodeIfPresent(awsRegion, forKey: SdkCodingKey("aws_region"))
+            try keyedContainer.encodeIfPresent(accountId, forKey: SdkCodingKey("account_id"))
+            try keyedContainer.encodeIfPresent(roleName, forKey: SdkCodingKey("role_name"))
+            try keyedContainer.encodeIfPresent(domain, forKey: SdkCodingKey("domain"))
+            try keyedContainer.encodeIfPresent(domainOwner, forKey: SdkCodingKey("domain_owner"))
             try keyedContainer.encodeIfPresent(
-                self.jfrogOidcProviderName,
+                jfrogOidcProviderName,
                 forKey: SdkCodingKey("jfrog_oidc_provider_name")
             )
-            try keyedContainer.encodeIfPresent(self.audience, forKey: SdkCodingKey("audience"))
-            try keyedContainer.encodeIfPresent(self.identityMappingName, forKey: SdkCodingKey("identity_mapping_name"))
-            try keyedContainer.encodeIfPresent(self.namespace, forKey: SdkCodingKey("namespace"))
-            try keyedContainer.encodeIfPresent(self.serviceSlug, forKey: SdkCodingKey("service_slug"))
-            try keyedContainer.encodeIfPresent(self.apiHost, forKey: SdkCodingKey("api_host"))
+            try keyedContainer.encodeIfPresent(audience, forKey: SdkCodingKey("audience"))
+            try keyedContainer.encodeIfPresent(identityMappingName, forKey: SdkCodingKey("identity_mapping_name"))
+            try keyedContainer.encodeIfPresent(namespace, forKey: SdkCodingKey("namespace"))
+            try keyedContainer.encodeIfPresent(serviceSlug, forKey: SdkCodingKey("service_slug"))
+            try keyedContainer.encodeIfPresent(apiHost, forKey: SdkCodingKey("api_host"))
             try keyedContainer.encodeIfPresent(
-                self.workloadIdentityProvider,
+                workloadIdentityProvider,
                 forKey: SdkCodingKey("workload_identity_provider")
             )
-            try keyedContainer.encodeIfPresent(self.serviceAccount, forKey: SdkCodingKey("service_account"))
+            try keyedContainer.encodeIfPresent(serviceAccount, forKey: SdkCodingKey("service_account"))
         }
 
         init(options: PrivateRegistriesCreateOrgPrivateRegistryOptions) {
-            self.registryType = options.registryType
-            self.url = options.url
-            self.visibility = options.visibility
-            self.username = options.username
-            self.replacesBase = options.replacesBase
-            self.encryptedValue = options.encryptedValue
-            self.keyId = options.keyId
-            self.selectedRepositoryIds = options.selectedRepositoryIds
-            self.authType = options.authType
-            self.tenantId = options.tenantId
-            self.clientId = options.clientId
-            self.awsRegion = options.awsRegion
-            self.accountId = options.accountId
-            self.roleName = options.roleName
-            self.domain = options.domain
-            self.domainOwner = options.domainOwner
-            self.jfrogOidcProviderName = options.jfrogOidcProviderName
-            self.audience = options.audience
-            self.identityMappingName = options.identityMappingName
-            self.namespace = options.namespace
-            self.serviceSlug = options.serviceSlug
-            self.apiHost = options.apiHost
-            self.workloadIdentityProvider = options.workloadIdentityProvider
-            self.serviceAccount = options.serviceAccount
+            registryType = options.registryType
+            url = options.url
+            visibility = options.visibility
+            username = options.username
+            replacesBase = options.replacesBase
+            encryptedValue = options.encryptedValue
+            keyId = options.keyId
+            selectedRepositoryIds = options.selectedRepositoryIds
+            authType = options.authType
+            tenantId = options.tenantId
+            clientId = options.clientId
+            awsRegion = options.awsRegion
+            accountId = options.accountId
+            roleName = options.roleName
+            domain = options.domain
+            domainOwner = options.domainOwner
+            jfrogOidcProviderName = options.jfrogOidcProviderName
+            audience = options.audience
+            identityMappingName = options.identityMappingName
+            namespace = options.namespace
+            serviceSlug = options.serviceSlug
+            apiHost = options.apiHost
+            workloadIdentityProvider = options.workloadIdentityProvider
+            serviceAccount = options.serviceAccount
         }
     }
 }

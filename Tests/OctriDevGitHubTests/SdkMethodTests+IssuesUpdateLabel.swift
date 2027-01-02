@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issuesUpdateLabel")
         let actual = try await client.issues.updateLabel(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    name: "Example Name",
-                    newName: "bug :bug:",
-                    color: "b01f26",
-                    description: "Small bug fix required",
-                    archived: example.argument("archived")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            name: "Example Name",
+            newName: "bug :bug:",
+            color: "b01f26",
+            description: "Small bug fix required",
+            archived: example.argument("archived")
+        )
         try example.expect(actual)
     }
 }

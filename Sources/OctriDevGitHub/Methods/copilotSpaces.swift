@@ -9,7 +9,7 @@ import Foundation
 
 public enum CopilotSpacesMethods {}
 
-extension CopilotSpacesMethods {
+public extension CopilotSpacesMethods {
     /// Lists Copilot Spaces owned by an organization. The authenticated user must have read access to the
     /// organization's Copilot Spaces. Only Spaces that are readable by the authenticated user are returned. This
     /// includes public Spaces and internal Spaces if the user is a member of the organization. OAuth app tokens and
@@ -25,7 +25,7 @@ extension CopilotSpacesMethods {
     ///     only searches for results before this cursor.
     ///   - after: A cursor, as given in the Link header. If specified, the query only
     ///     searches for results after this cursor.
-    public static func copilotSpacesListForOrg(
+    static func copilotSpacesListForOrg(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -33,7 +33,7 @@ extension CopilotSpacesMethods {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CopilotSpacesListForOrgResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -49,7 +49,8 @@ extension CopilotSpacesMethods {
             decoder: .json,
             operationId: "copilotSpacesListForOrg",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.data
     }
 }

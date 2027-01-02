@@ -10,7 +10,7 @@ enum GitignoreCommands: CommandGroup {
         "gitignore-get-template": CommandHandler(required: ["--name"], run: runGitignoreGetTemplate),
     ]
 
-    private static func runListTemplates(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runListTemplates(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(GitignoreMethods.listTemplates(config: config))
     }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Adds labels to an issue without removing its existing labels. Supply label names directly or use an object
     /// payload with a `labels` array; label objects can include `rationale`, `suggest`, and `confidence`. A suggested
     /// label is stored for human review rather than applied directly.
@@ -20,7 +20,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
-    public static func issuesAddLabels(
+    static func issuesAddLabels(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -37,10 +37,10 @@ extension IssuesMethods {
                 sdkPathParameter("repo", repo),
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
-                "/labels"
+                "/labels",
             ].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "issuesAddLabels",
             options: requestOptions,
@@ -48,7 +48,7 @@ extension IssuesMethods {
                 "301": BasicError.self,
                 "404": BasicError.self,
                 "410": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResources()

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Returns a token that you can pass to the `config` script to remove a self-hosted runner from an organization.
     /// The token expires after one hour. For example, you can replace `TOKEN` in the following example with the
     /// registration token provided by this endpoint to remove your self-hosted runner from an organization: ```
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsCreateRemoveTokenForOrg(
+    static func actionsCreateRemoveTokenForOrg(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsGetSelfHostedRunnerForOrg(
+    static func actionsGetSelfHostedRunnerForOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -53,7 +53,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/runners/",
-                sdkPathParameter("runner_id", runnerId)
+                sdkPathParameter("runner_id", runnerId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -72,7 +72,7 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerId: Unique identifier of the self-hosted runner.
-    public static func actionsDeleteSelfHostedRunnerFromOrg(
+    static func actionsDeleteSelfHostedRunnerFromOrg(
         config: ClientConfig,
         org: String,
         runnerId: Int,
@@ -84,7 +84,7 @@ extension ActionsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/actions/runners/",
-                sdkPathParameter("runner_id", runnerId)
+                sdkPathParameter("runner_id", runnerId),
             ].joined(),
             config: config,
             decoder: .empty,

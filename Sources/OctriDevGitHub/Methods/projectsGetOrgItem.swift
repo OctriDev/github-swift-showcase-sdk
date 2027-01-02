@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Get a specific item from an organization-owned project.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension ProjectsMethods {
     ///   - fields: Limit results to specific fields, by their IDs. If not specified,
     ///     the title field will be returned. Example:
     ///     fields[]=123&fields[]=456&fields[]=789 or fields=123,456,789
-    public static func projectsGetOrgItem(
+    static func projectsGetOrgItem(
         config: ClientConfig,
         projectNumber: Int,
         org: String,
@@ -33,7 +33,7 @@ extension ProjectsMethods {
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
                 "/items/",
-                sdkPathParameter("item_id", itemId)
+                sdkPathParameter("item_id", itemId),
             ].joined(),
             config: config,
             query: [
@@ -42,7 +42,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projectsGetOrgItem",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension ProjectsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - itemId: The unique identifier of the project item.
     ///   - fields: A list of field updates to apply.
-    public static func projectsUpdateItemForOrg(
+    static func projectsUpdateItemForOrg(
         config: ClientConfig,
         projectNumber: Int,
         org: String,
@@ -71,7 +72,7 @@ extension ProjectsMethods {
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
                 "/items/",
-                sdkPathParameter("item_id", itemId)
+                sdkPathParameter("item_id", itemId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -82,7 +83,7 @@ extension ProjectsMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -94,6 +95,6 @@ struct ProjectsUpdateItemForOrgRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.fields, forKey: SdkCodingKey("fields"))
+        try keyedContainer.encode(fields, forKey: SdkCodingKey("fields"))
     }
 }

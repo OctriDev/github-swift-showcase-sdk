@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets the settings for self-hosted runners for an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:org` scope or the "Actions policies" fine-grained permission to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetSelfHostedRunnersPermissionsOrganization(
+    static func actionsGetSelfHostedRunnersPermissionsOrganization(
         config: ClientConfig,
         org: String,
         requestOptions: RequestOptions? = nil
@@ -37,7 +37,7 @@ extension ActionsMethods {
     ///   - org: The organization name. The name is not case sensitive.
     ///   - enabledRepositories: The policy that controls whether self-hosted runners
     ///     can be used in the organization
-    public static func actionsSetSelfHostedRunnersPermissionsOrganization(
+    static func actionsSetSelfHostedRunnersPermissionsOrganization(
         config: ClientConfig,
         org: String,
         enabledRepositories: ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBodyEnabledRepositories,
@@ -59,7 +59,7 @@ extension ActionsMethods {
                 "403": BasicError.self,
                 "404": BasicError.self,
                 "409": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.data
@@ -82,6 +82,6 @@ struct ActionsSetSelfHostedRunnersPermissionsOrganizationRequestBody: Encodable 
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabledRepositories, forKey: SdkCodingKey("enabled_repositories"))
+        try keyedContainer.encode(enabledRepositories, forKey: SdkCodingKey("enabled_repositories"))
     }
 }

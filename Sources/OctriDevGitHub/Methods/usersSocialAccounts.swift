@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists social media accounts for a user. This endpoint is accessible by anyone.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListSocialAccountsForUser(
+    static func usersListSocialAccountsForUser(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -30,7 +30,8 @@ extension UsersMethods {
             query: [
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "usersListSocialAccountsForUser", options: requestOptions)
+            ], decoder: .json, operationId: "usersListSocialAccountsForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -42,7 +43,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListSocialAccountsForUserPaginated(
+    static func usersListSocialAccountsForUserPaginated(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
@@ -60,20 +61,20 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListSocialAccountsForUserPage: Sendable {
+    struct UsersListSocialAccountsForUserPage: Sendable {
         public let data: [SocialAccount]
         public let items: [SocialAccount]
         public let hasMore: Bool
     }
 
-    public static func usersListSocialAccountsForUserPages(
+    static func usersListSocialAccountsForUserPages(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListSocialAccountsForUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListSocialAccountsForUser(
@@ -83,7 +84,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     UsersListSocialAccountsForUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

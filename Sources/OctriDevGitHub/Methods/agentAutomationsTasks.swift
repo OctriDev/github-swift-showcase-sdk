@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentAutomationsMethods {
+public extension AgentAutomationsMethods {
     /// Returns a list of tasks triggered by the specified automation. User-owned automation history is available only
     /// to its creator, while repository-owned automation history is available to anyone with read access to the
     /// repository. Deleted and unlisted tasks are excluded. Tasks produced by private-session agents are excluded
@@ -30,7 +30,7 @@ extension AgentAutomationsMethods {
     ///   - isArchived: Filter by archived status. When `true`, returns only archived
     ///     tasks. When `false` or omitted, returns only non-archived tasks. Defaults to
     ///     `false`.
-    public static func agentAutomationsListAutomationTasks(
+    static func agentAutomationsListAutomationTasks(
         config: ClientConfig,
         automationId: String,
         perPage: Int? = nil,
@@ -41,11 +41,11 @@ extension AgentAutomationsMethods {
         isArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentAutomationsListAutomationTasksResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -67,8 +67,9 @@ extension AgentAutomationsMethods {
             errors: [
                 "401": AgentAutomationsListAutomationTasksUnauthorizedError.self,
                 "404": AgentAutomationsListAutomationTasksNotFoundError.self,
-                "422": AgentAutomationsListAutomationTasksUnprocessableEntityError.self
-            ])
+                "422": AgentAutomationsListAutomationTasksUnprocessableEntityError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -94,7 +95,7 @@ extension AgentAutomationsMethods {
     ///   - isArchived: Filter by archived status. When `true`, returns only archived
     ///     tasks. When `false` or omitted, returns only non-archived tasks. Defaults to
     ///     `false`.
-    public static func agentAutomationsListAutomationTasksPaginated(
+    static func agentAutomationsListAutomationTasksPaginated(
         config: ClientConfig,
         automationId: String,
         perPage: Int? = nil,
@@ -120,13 +121,13 @@ extension AgentAutomationsMethods {
         ) { $0.items }
     }
 
-    public struct AgentAutomationsListAutomationTasksPage: Sendable {
+    struct AgentAutomationsListAutomationTasksPage: Sendable {
         public let data: AgentAutomationsListAutomationTasksResponse
         public let items: [AgentAutomationsListAutomationTasksResponseTasksItem]
         public let hasMore: Bool
     }
 
-    public static func agentAutomationsListAutomationTasksPages(
+    static func agentAutomationsListAutomationTasksPages(
         config: ClientConfig,
         automationId: String,
         perPage: Int? = nil,
@@ -137,7 +138,7 @@ extension AgentAutomationsMethods {
         isArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentAutomationsListAutomationTasksPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await agentAutomationsListAutomationTasks(
@@ -152,12 +153,16 @@ extension AgentAutomationsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.tasks
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     AgentAutomationsListAutomationTasksPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

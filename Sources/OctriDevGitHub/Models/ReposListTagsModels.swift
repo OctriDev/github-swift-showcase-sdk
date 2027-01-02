@@ -29,21 +29,21 @@ public struct Tag: Codable, Sendable, SdkResource {
         self.zipballUrl = zipballUrl
         self.tarballUrl = tarballUrl
         self.nodeId = nodeId
-            try sdkValidateUri("zipball_url", self.zipballUrl)
-            try sdkValidateUri("tarball_url", self.tarballUrl)
+        try sdkValidateUri("zipball_url", self.zipballUrl)
+        try sdkValidateUri("tarball_url", self.tarballUrl)
     }
 }
 
-extension Tag {
-    public init(from decoder: Decoder) throws {
+public extension Tag {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.commit = try container.sdkDecodeRequired(.commit)
-        self.zipballUrl = try container.sdkDecodeRequired(.zipballUrl)
-        self.tarballUrl = try container.sdkDecodeRequired(.tarballUrl)
-        self.nodeId = try container.sdkDecodeRequired(.nodeId)
-            try sdkValidateUri("zipball_url", self.zipballUrl)
-            try sdkValidateUri("tarball_url", self.tarballUrl)
+        name = try container.sdkDecodeRequired(.name)
+        commit = try container.sdkDecodeRequired(.commit)
+        zipballUrl = try container.sdkDecodeRequired(.zipballUrl)
+        tarballUrl = try container.sdkDecodeRequired(.tarballUrl)
+        nodeId = try container.sdkDecodeRequired(.nodeId)
+        try sdkValidateUri("zipball_url", zipballUrl)
+        try sdkValidateUri("tarball_url", tarballUrl)
     }
 }
 
@@ -59,15 +59,15 @@ public struct TagCommit: Codable, Sendable {
     public init(sha: String, url: String) throws {
         self.sha = sha
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension TagCommit {
-    public init(from decoder: Decoder) throws {
+public extension TagCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        sha = try container.sdkDecodeRequired(.sha)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }

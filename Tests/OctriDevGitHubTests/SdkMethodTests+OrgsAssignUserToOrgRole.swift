@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testOrgsAssignUserToOrgRole() async throws {
         let client = try mockClient()
         _ = try await client.orgs.assignUserToOrgRole(
-                    org: "org",
-                    username: "Example Name",
-                    roleId: 1
-                )
+            org: "org",
+            username: "Example Name",
+            roleId: 1
+        )
     }
 }

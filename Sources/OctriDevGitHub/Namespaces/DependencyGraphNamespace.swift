@@ -22,7 +22,7 @@ public final class DependencyGraphNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependencyGraphDiff {
-        return try await DependencyGraphMethods.dependencyGraphDiffRange(
+        try await DependencyGraphMethods.dependencyGraphDiffRange(
             config: config,
             owner: owner,
             repo: repo,
@@ -45,7 +45,7 @@ public final class DependencyGraphNamespace: Sendable {
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependencyGraphSpdxSbom {
-        return try await DependencyGraphMethods.dependencyGraphExportSbom(
+        try await DependencyGraphMethods.dependencyGraphExportSbom(
             config: config,
             owner: owner,
             repo: repo,
@@ -64,7 +64,7 @@ public final class DependencyGraphNamespace: Sendable {
         sbomUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DependencyGraphMethods.dependencyGraphFetchSbomReport(
+        try await DependencyGraphMethods.dependencyGraphFetchSbomReport(
             config: config,
             owner: owner,
             repo: repo,
@@ -79,7 +79,7 @@ public final class DependencyGraphNamespace: Sendable {
         repo: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependencyGraphGenerateSbomReportResponse {
-        return try await DependencyGraphMethods.dependencyGraphGenerateSbomReport(
+        try await DependencyGraphMethods.dependencyGraphGenerateSbomReport(
             config: config,
             owner: owner,
             repo: repo,
@@ -98,7 +98,7 @@ public final class DependencyGraphNamespace: Sendable {
         options: DependencyGraphMethods.DependencyGraphCreateRepositorySnapshotOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DependencyGraphCreateRepositorySnapshotResponse {
-        return try await DependencyGraphMethods.dependencyGraphCreateRepositorySnapshot(
+        try await DependencyGraphMethods.dependencyGraphCreateRepositorySnapshot(
             config: config,
             options: options,
             requestOptions: requestOptions

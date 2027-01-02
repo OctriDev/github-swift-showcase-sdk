@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Removes a specified label from an issue and returns the labels that remain. Use `owner`, `repo`, and
     /// `issue_number` to identify the issue, and `name` to select the label to remove.
     ///
@@ -20,7 +20,7 @@ extension IssuesMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
-    public static func issuesRemoveLabel(
+    static func issuesRemoveLabel(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension IssuesMethods {
                 "/issues/",
                 sdkPathParameter("issue_number", issueNumber),
                 "/labels/",
-                sdkPathParameter("name", name)
+                sdkPathParameter("name", name),
             ].joined(),
             config: config,
             decoder: .json,

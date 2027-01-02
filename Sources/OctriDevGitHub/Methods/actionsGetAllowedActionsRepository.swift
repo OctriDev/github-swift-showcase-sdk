@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Gets the settings for selected actions and reusable workflows that are allowed in a repository. To use this
     /// endpoint, the repository policy for `allowed_actions` must be configured to `selected`. For more information,
     /// see "Set GitHub Actions permissions for a repository." OAuth tokens and personal access tokens (classic) need
@@ -18,7 +18,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetAllowedActionsRepository(
+    static func actionsGetAllowedActionsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -31,7 +31,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/selected-actions"
+                "/actions/permissions/selected-actions",
             ].joined(),
             config: config,
             decoder: .json,

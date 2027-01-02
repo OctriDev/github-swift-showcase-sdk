@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
     /// Each page returns up to 100 budgets.
     ///
@@ -21,7 +21,7 @@ extension BillingMethods {
     ///     organization. - `user`: Budgets scoped to an individual user.
     ///   - user: Filter consumed amount details for budgets by the specified user
     ///     login.
-    public static func billingGetAllBudgetsOrg(
+    static func billingGetAllBudgetsOrg(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -43,7 +43,8 @@ extension BillingMethods {
             decoder: .json,
             operationId: "billingGetAllBudgetsOrg",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -60,7 +61,7 @@ extension BillingMethods {
     ///     organization. - `user`: Budgets scoped to an individual user.
     ///   - user: Filter consumed amount details for budgets by the specified user
     ///     login.
-    public static func billingGetAllBudgetsOrgPaginated(
+    static func billingGetAllBudgetsOrgPaginated(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -82,13 +83,13 @@ extension BillingMethods {
         ) { $0.items }
     }
 
-    public struct BillingGetAllBudgetsOrgPage: Sendable {
+    struct BillingGetAllBudgetsOrgPage: Sendable {
         public let data: GetAllBudgets
         public let items: [Budget]
         public let hasMore: Bool
     }
 
-    public static func billingGetAllBudgetsOrgPages(
+    static func billingGetAllBudgetsOrgPages(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -97,7 +98,7 @@ extension BillingMethods {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BillingGetAllBudgetsOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await billingGetAllBudgetsOrg(
@@ -110,12 +111,16 @@ extension BillingMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.budgets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     BillingGetAllBudgetsOrgPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

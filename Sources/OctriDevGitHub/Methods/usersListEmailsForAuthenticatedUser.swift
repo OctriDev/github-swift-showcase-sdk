@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and
     /// personal access tokens (classic) need the `user:email` scope to use this endpoint.
     ///
@@ -16,7 +16,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListEmailsForAuthenticatedUser(
+    static func usersListEmailsForAuthenticatedUser(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -33,7 +33,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "usersListEmailsForAuthenticatedUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -45,7 +46,7 @@ extension UsersMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListEmailsForAuthenticatedUserPaginated(
+    static func usersListEmailsForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -61,19 +62,19 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct UsersListEmailsForAuthenticatedUserPage: Sendable {
+    struct UsersListEmailsForAuthenticatedUserPage: Sendable {
         public let data: [Email]
         public let items: [Email]
         public let hasMore: Bool
     }
 
-    public static func usersListEmailsForAuthenticatedUserPages(
+    static func usersListEmailsForAuthenticatedUserPages(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsersListEmailsForAuthenticatedUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await usersListEmailsForAuthenticatedUser(
@@ -82,7 +83,9 @@ extension UsersMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     UsersListEmailsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
                 )

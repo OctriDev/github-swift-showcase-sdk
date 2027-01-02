@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// In order to get a user's membership with an organization, the authenticated user must be an organization member.
     /// The `state` parameter in the response can be used to identify the user's membership status.
-    public func getMembershipForUser(
+    func getMembershipForUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgMembership {
-        return try await OrgsMethods.orgsGetMembershipForUser(
+        try await OrgsMethods.orgsGetMembershipForUser(
             config: config,
             org: org,
             username: username,
@@ -32,13 +32,13 @@ extension OrgsNamespace {
     /// sent. **Rate limits** To prevent abuse, organization owners are limited to creating 50 organization invitations
     /// for an organization within a 24 hour period. If the organization is more than one month old or on a paid plan,
     /// the limit is 500 invitations per 24 hour period.
-    public func setMembershipForUser(
+    func setMembershipForUser(
         org: String,
         username: String,
         role: OrgsSetMembershipForUserRequestBodyRole? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgMembership {
-        return try await OrgsMethods.orgsSetMembershipForUser(
+        try await OrgsMethods.orgsSetMembershipForUser(
             config: config,
             org: org,
             username: username,
@@ -55,12 +55,12 @@ extension OrgsNamespace {
     /// membership will be removed. Their indirect membership via an enterprise team remains until the user is removed
     /// from the enterprise team.
     @discardableResult
-    public func removeMembershipForUser(
+    func removeMembershipForUser(
         org: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsRemoveMembershipForUser(
+        try await OrgsMethods.orgsRemoveMembershipForUser(
             config: config,
             org: org,
             username: username,

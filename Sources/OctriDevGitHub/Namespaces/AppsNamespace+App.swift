@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// Returns the GitHub App associated with the authentication credentials used. To see how many app installations
     /// are associated with this GitHub App, see the `installations_count` in the response. For more details about your
     /// app's installations, see the "List installations for the authenticated app" endpoint. You must use a JWT to
     /// access this endpoint.
-    public func getAuthenticated(requestOptions: RequestOptions? = nil) async throws -> Integration {
-        return try await AppsMethods.appsGetAuthenticated(config: config, requestOptions: requestOptions)
+    func getAuthenticated(requestOptions: RequestOptions? = nil) async throws -> Integration {
+        try await AppsMethods.appsGetAuthenticated(config: config, requestOptions: requestOptions)
     }
 
     /// Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your
     /// app, see "Creating a GitHub App." You must use a JWT to access this endpoint.
-    public func getWebhookConfigForApp(requestOptions: RequestOptions? = nil) async throws -> WebhookConfig {
-        return try await AppsMethods.appsGetWebhookConfigForApp(config: config, requestOptions: requestOptions)
+    func getWebhookConfigForApp(requestOptions: RequestOptions? = nil) async throws -> WebhookConfig {
+        try await AppsMethods.appsGetWebhookConfigForApp(config: config, requestOptions: requestOptions)
     }
 
     /// Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply
@@ -28,14 +28,14 @@ extension AppsNamespace {
     ///
     /// Updates the webhook configuration for a GitHub App. For more information about configuring a webhook for your
     /// app, see "Creating a GitHub App." You must use a JWT to access this endpoint.
-    public func updateWebhookConfigForApp(
+    func updateWebhookConfigForApp(
         url: WebhookConfigUrl? = nil,
         contentType: WebhookConfigContentType? = nil,
         secret: WebhookConfigSecret? = nil,
         insecureSsl: WebhookConfigInsecureSsl? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
-        return try await AppsMethods.appsUpdateWebhookConfigForApp(
+        try await AppsMethods.appsUpdateWebhookConfigForApp(
             config: config,
             url: url,
             contentType: contentType,
@@ -47,13 +47,13 @@ extension AppsNamespace {
 
     /// Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must use a JWT to access
     /// this endpoint.
-    public func listWebhookDeliveries(
+    func listWebhookDeliveries(
         perPage: Int? = nil,
         cursor: String? = nil,
         status: AppsListWebhookDeliveriesStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [HookDeliveryItem] {
-        return try await AppsMethods.appsListWebhookDeliveries(
+        try await AppsMethods.appsListWebhookDeliveries(
             config: config,
             perPage: perPage,
             cursor: cursor,
@@ -67,11 +67,11 @@ extension AppsNamespace {
     /// endpoint.
     ///
     /// Returns a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
-    public func getWebhookDelivery(
+    func getWebhookDelivery(
         deliveryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> HookDelivery {
-        return try await AppsMethods.appsGetWebhookDelivery(
+        try await AppsMethods.appsGetWebhookDelivery(
             config: config,
             deliveryId: deliveryId,
             requestOptions: requestOptions
@@ -82,11 +82,11 @@ extension AppsNamespace {
     /// to identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
     ///
     /// Redeliver a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
-    public func redeliverWebhookDelivery(
+    func redeliverWebhookDelivery(
         deliveryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await AppsMethods.appsRedeliverWebhookDelivery(
+        try await AppsMethods.appsRedeliverWebhookDelivery(
             config: config,
             deliveryId: deliveryId,
             requestOptions: requestOptions
@@ -94,12 +94,12 @@ extension AppsNamespace {
     }
 
     /// Lists all the pending installation requests for the authenticated GitHub App.
-    public func listInstallationRequestsForAuthenticatedApp(
+    func listInstallationRequestsForAuthenticatedApp(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [IntegrationInstallationRequest] {
-        return try await AppsMethods.appsListInstallationRequestsForAuthenticatedApp(
+        try await AppsMethods.appsListInstallationRequestsForAuthenticatedApp(
             config: config,
             perPage: perPage,
             page: page,
@@ -108,12 +108,12 @@ extension AppsNamespace {
     }
 
     /// Lists all the pending installation requests for the authenticated GitHub App.
-    public func listInstallationRequestsForAuthenticatedAppPaginated(
+    func listInstallationRequestsForAuthenticatedAppPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<IntegrationInstallationRequest, Swift.Error> {
-        return AppsMethods.appsListInstallationRequestsForAuthenticatedAppPaginated(
+        AppsMethods.appsListInstallationRequestsForAuthenticatedAppPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -122,21 +122,21 @@ extension AppsNamespace {
     }
 }
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
     /// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
     /// permissions; authenticate with a GitHub App JWT to access this endpoint.
     ///
     /// The permissions the installation has are included under the `permissions` key. You must use a JWT to access this
     /// endpoint.
-    public func listInstallations(
+    func listInstallations(
         perPage: Int? = nil,
         page: Int? = nil,
         since: Date? = nil,
         outdated: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Installation] {
-        return try await AppsMethods.appsListInstallations(
+        try await AppsMethods.appsListInstallations(
             config: config,
             perPage: perPage,
             page: page,
@@ -152,14 +152,14 @@ extension AppsNamespace {
     ///
     /// The permissions the installation has are included under the `permissions` key. You must use a JWT to access this
     /// endpoint.
-    public func listInstallationsPaginated(
+    func listInstallationsPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         since: Date? = nil,
         outdated: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Installation, Swift.Error> {
-        return AppsMethods.appsListInstallationsPaginated(
+        AppsMethods.appsListInstallationsPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -171,11 +171,11 @@ extension AppsNamespace {
 
     /// Enables an authenticated GitHub App to find an installation's information using the installation id. You must
     /// use a JWT to access this endpoint.
-    public func getInstallation(
+    func getInstallation(
         installationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Installation {
-        return try await AppsMethods.appsGetInstallation(
+        try await AppsMethods.appsGetInstallation(
             config: config,
             installationId: installationId,
             requestOptions: requestOptions
@@ -187,11 +187,11 @@ extension AppsNamespace {
     /// installation](https://docs.github.com/rest/apps/apps#suspend-an-app-installation)" endpoint. You must use a JWT
     /// to access this endpoint.
     @discardableResult
-    public func deleteInstallation(
+    func deleteInstallation(
         installationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AppsMethods.appsDeleteInstallation(
+        try await AppsMethods.appsDeleteInstallation(
             config: config,
             installationId: installationId,
             requestOptions: requestOptions
@@ -216,14 +216,14 @@ extension AppsNamespace {
     /// the installation access token should have. If `permissions` is not specified, the installation access token will
     /// have all of the permissions that were granted to the app. The installation access token cannot be granted
     /// permissions that the app…
-    public func createInstallationAccessToken(
+    func createInstallationAccessToken(
         installationId: Int,
         repositories: [String]? = nil,
         repositoryIds: [Int]? = nil,
         permissions: AppPermissions? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstallationToken {
-        return try await AppsMethods.appsCreateInstallationAccessToken(
+        try await AppsMethods.appsCreateInstallationAccessToken(
             config: config,
             installationId: installationId,
             repositories: repositories,
@@ -237,11 +237,11 @@ extension AppsNamespace {
     /// account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is
     /// blocked for that account. You must use a JWT to access this endpoint.
     @discardableResult
-    public func suspendInstallation(
+    func suspendInstallation(
         installationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AppsMethods.appsSuspendInstallation(
+        try await AppsMethods.appsSuspendInstallation(
             config: config,
             installationId: installationId,
             requestOptions: requestOptions
@@ -250,11 +250,11 @@ extension AppsNamespace {
 
     /// Removes a GitHub App installation suspension. You must use a JWT to access this endpoint.
     @discardableResult
-    public func unsuspendInstallation(
+    func unsuspendInstallation(
         installationId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AppsMethods.appsUnsuspendInstallation(
+        try await AppsMethods.appsUnsuspendInstallation(
             config: config,
             installationId: installationId,
             requestOptions: requestOptions

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Get the public key for an environment, which you need to encrypt environment secrets. You need to encrypt a
     /// secret before you can create or update secrets. Anyone with read access to the repository can use this endpoint.
     /// If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use
@@ -20,7 +20,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
-    public static func actionsGetEnvironmentPublicKey(
+    static func actionsGetEnvironmentPublicKey(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
-                "/secrets/public-key"
+                "/secrets/public-key",
             ].joined(),
             config: config,
             decoder: .json,
@@ -58,7 +58,7 @@ extension ActionsMethods {
     ///   - environmentName: The name of the environment. The name must be URL
     ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
     ///   - secretName: The name of the secret.
-    public static func actionsGetEnvironmentSecret(
+    static func actionsGetEnvironmentSecret(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -76,7 +76,7 @@ extension ActionsMethods {
                 "/environments/",
                 sdkPathParameter("environment_name", environmentName),
                 "/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .json,

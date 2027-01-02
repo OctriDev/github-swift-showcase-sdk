@@ -63,21 +63,21 @@ public struct CustomPropertySetPayload: Codable, Sendable {
     }
 }
 
-extension CustomPropertySetPayload {
-    public init(from decoder: Decoder) throws {
+public extension CustomPropertySetPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.valueType = try container.sdkDecodeRequired(.valueType)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.allowedValues = try container.sdkDecodeIfPresent(.allowedValues)
-        self.valuesEditableBy = try container.sdkDecodeIfPresent(.valuesEditableBy)
-        self.requireExplicitValues = try container.sdkDecodeIfPresent(.requireExplicitValues)
+        valueType = try container.sdkDecodeRequired(.valueType)
+        required = try container.sdkDecodeIfPresent(.required)
+        defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
+        description = try container.sdkDecodeIfPresent(.description)
+        allowedValues = try container.sdkDecodeIfPresent(.allowedValues)
+        valuesEditableBy = try container.sdkDecodeIfPresent(.valuesEditableBy)
+        requireExplicitValues = try container.sdkDecodeIfPresent(.requireExplicitValues)
     }
 }
 
-extension CustomPropertySetPayload {
-    public func encode(to encoder: Encoder) throws {
+public extension CustomPropertySetPayload {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(valueType, forKey: .valueType)
         try container.encodeIfPresent(required, forKey: .required)
@@ -96,7 +96,6 @@ public indirect enum CustomPropertySetPayloadDefaultValue: Sendable {
 }
 
 extension CustomPropertySetPayloadDefaultValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

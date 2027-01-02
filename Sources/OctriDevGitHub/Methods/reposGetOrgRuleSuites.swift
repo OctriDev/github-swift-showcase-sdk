@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposGetOrgRuleSuitesOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposGetOrgRuleSuitesOptions: Codable, Sendable {
         public var org: String
         public var ref: String?
         public var repositoryName: String?
@@ -69,7 +69,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetOrgRuleSuites(
+    static func reposGetOrgRuleSuites(
         config: ClientConfig,
         options: ReposGetOrgRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -91,7 +91,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposGetOrgRuleSuites",
             options: requestOptions,
-            errors: ["404": BasicError.self, "500": BasicError.self])
+            errors: ["404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -122,7 +123,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposGetOrgRuleSuitesPaginated(
+    static func reposGetOrgRuleSuitesPaginated(
         config: ClientConfig,
         options: ReposGetOrgRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -132,13 +133,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposGetOrgRuleSuitesPage: Sendable {
+    struct ReposGetOrgRuleSuitesPage: Sendable {
         public let data: RuleSuites
         public let items: [RuleSuitesItem]
         public let hasMore: Bool
     }
 
-    public static func reposGetOrgRuleSuitesPages(
+    static func reposGetOrgRuleSuitesPages(
         config: ClientConfig,
         options: ReposGetOrgRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -154,7 +155,9 @@ extension ReposMethods {
                     options: nextOptions,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposGetOrgRuleSuitesPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

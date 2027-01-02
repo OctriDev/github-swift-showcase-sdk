@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposListForOrg")
         let actual = try await client.repos.listForOrg(
-                    org: "org",
-                    type: example.argument("type"),
-                    sort: example.argument("sort"),
-                    direction: example.argument("direction"),
-                    perPage: 30,
-                    page: 1
-                )
+            org: "org",
+            type: example.argument("type"),
+            sort: example.argument("sort"),
+            direction: example.argument("direction"),
+            perPage: 30,
+            page: 1
+        )
         try example.expect(actual)
     }
 }

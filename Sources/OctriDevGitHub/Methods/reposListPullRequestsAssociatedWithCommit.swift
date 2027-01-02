@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists the merged pull request that introduced the commit to the repository. If the commit is not present in the
     /// default branch, it will return merged and open pull requests associated with the commit. To list the open or
     /// merged pull requests associated with a branch, you can set the `commit_sha` parameter to the branch name.
@@ -22,7 +22,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListPullRequestsAssociatedWithCommit(
+    static func reposListPullRequestsAssociatedWithCommit(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension ReposMethods {
                 sdkPathParameter("repo", repo),
                 "/commits/",
                 sdkPathParameter("commit_sha", commitSha),
-                "/pulls"
+                "/pulls",
             ].joined(),
             config: config,
             query: [
@@ -50,7 +50,8 @@ extension ReposMethods {
             decoder: .json,
             operationId: "reposListPullRequestsAssociatedWithCommit",
             options: requestOptions,
-            errors: ["409": BasicError.self])
+            errors: ["409": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -68,7 +69,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListPullRequestsAssociatedWithCommitPaginated(
+    static func reposListPullRequestsAssociatedWithCommitPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -90,13 +91,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListPullRequestsAssociatedWithCommitPage: Sendable {
+    struct ReposListPullRequestsAssociatedWithCommitPage: Sendable {
         public let data: [PullRequestSimple]
         public let items: [PullRequestSimple]
         public let hasMore: Bool
     }
 
-    public static func reposListPullRequestsAssociatedWithCommitPages(
+    static func reposListPullRequestsAssociatedWithCommitPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -105,7 +106,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListPullRequestsAssociatedWithCommitPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListPullRequestsAssociatedWithCommit(
@@ -117,7 +118,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     ReposListPullRequestsAssociatedWithCommitPage(data: pageItems, items: pageItems, hasMore: true)
                 )

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("markdownRender")
         let actual = try await client.markdown.render(
-                    text: "Hello **world**",
-                    mode: example.argument("mode"),
-                    context: example.argument("mode")
-                )
+            text: "Hello **world**",
+            mode: example.argument("mode"),
+            context: example.argument("mode")
+        )
         try example.expect(actual)
     }
 
@@ -21,8 +21,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("markdownRenderRaw")
         let actual = try await client.markdown.renderRaw(
-                    body: "string"
-                )
+            body: "string"
+        )
         try example.expect(actual)
     }
 
@@ -30,9 +30,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("markdownRenderRaw", "text/x-markdown")
         let actual = try await client.markdown.renderRaw(
-                    body: "string",
-                    contentType: "text/x-markdown"
-                )
+            body: "string",
+            contentType: "text/x-markdown"
+        )
         try example.expect(actual)
     }
 }

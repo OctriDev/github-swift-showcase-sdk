@@ -30,7 +30,6 @@ public indirect enum OrgRules: Sendable {
 }
 
 extension OrgRules: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -50,8 +49,12 @@ extension OrgRules: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromRepositoryRuleCreation(to: encoder) { return }
-        if try encodeBranchesFromRepositoryRuleBranchNamePattern(to: encoder) { return }
+        if try encodeBranchesFromRepositoryRuleCreation(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromRepositoryRuleBranchNamePattern(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -65,47 +68,47 @@ extension OrgRules {
         from decoder: Decoder
     ) throws -> Self? {
         switch discriminator {
-        case "creation": return .repositoryRuleCreation(try RepositoryRuleCreation(from: decoder))
-        case "update": return .repositoryRuleUpdate(try RepositoryRuleUpdate(from: decoder))
-        case "deletion": return .repositoryRuleDeletion(try RepositoryRuleDeletion(from: decoder))
-        case "required_linear_history": return .repositoryRuleRequiredLinearHistory(
-            try RepositoryRuleRequiredLinearHistory(from: decoder)
-        )
-        case "required_deployments": return .repositoryRuleRequiredDeployments(
-            try RepositoryRuleRequiredDeployments(from: decoder)
-        )
-        case "required_signatures": return .repositoryRuleRequiredSignatures(
-            try RepositoryRuleRequiredSignatures(from: decoder)
-        )
-        case "pull_request": return .repositoryRulePullRequest(try RepositoryRulePullRequest(from: decoder))
-        case "required_status_checks": return .repositoryRuleRequiredStatusChecks(
-            try RepositoryRuleRequiredStatusChecks(from: decoder)
-        )
-        case "non_fast_forward": return .repositoryRuleNonFastForward(try RepositoryRuleNonFastForward(from: decoder))
-        case "commit_message_pattern": return .repositoryRuleCommitMessagePattern(
-            try RepositoryRuleCommitMessagePattern(from: decoder)
-        )
+        case "creation": try .repositoryRuleCreation(RepositoryRuleCreation(from: decoder))
+        case "update": try .repositoryRuleUpdate(RepositoryRuleUpdate(from: decoder))
+        case "deletion": try .repositoryRuleDeletion(RepositoryRuleDeletion(from: decoder))
+        case "required_linear_history": try .repositoryRuleRequiredLinearHistory(
+                RepositoryRuleRequiredLinearHistory(from: decoder)
+            )
+        case "required_deployments": try .repositoryRuleRequiredDeployments(
+                RepositoryRuleRequiredDeployments(from: decoder)
+            )
+        case "required_signatures": try .repositoryRuleRequiredSignatures(
+                RepositoryRuleRequiredSignatures(from: decoder)
+            )
+        case "pull_request": try .repositoryRulePullRequest(RepositoryRulePullRequest(from: decoder))
+        case "required_status_checks": try .repositoryRuleRequiredStatusChecks(
+                RepositoryRuleRequiredStatusChecks(from: decoder)
+            )
+        case "non_fast_forward": try .repositoryRuleNonFastForward(RepositoryRuleNonFastForward(from: decoder))
+        case "commit_message_pattern": try .repositoryRuleCommitMessagePattern(
+                RepositoryRuleCommitMessagePattern(from: decoder)
+            )
         case "commit_author_email_pattern":
-        return .repositoryRuleCommitAuthorEmailPattern(try RepositoryRuleCommitAuthorEmailPattern(from: decoder))
-        case "committer_email_pattern": return .repositoryRuleCommitterEmailPattern(
-            try RepositoryRuleCommitterEmailPattern(from: decoder)
-        )
-        case "branch_name_pattern": return .repositoryRuleBranchNamePattern(
-            try RepositoryRuleBranchNamePattern(from: decoder)
-        )
-        case "tag_name_pattern": return .repositoryRuleTagNamePattern(try RepositoryRuleTagNamePattern(from: decoder))
-        case "file_path_restriction": return .repositoryRuleFilePathRestriction(
-            try RepositoryRuleFilePathRestriction(from: decoder)
-        )
-        case "max_file_path_length": return .repositoryRuleMaxFilePathLength(
-            try RepositoryRuleMaxFilePathLength(from: decoder)
-        )
+            try .repositoryRuleCommitAuthorEmailPattern(RepositoryRuleCommitAuthorEmailPattern(from: decoder))
+        case "committer_email_pattern": try .repositoryRuleCommitterEmailPattern(
+                RepositoryRuleCommitterEmailPattern(from: decoder)
+            )
+        case "branch_name_pattern": try .repositoryRuleBranchNamePattern(
+                RepositoryRuleBranchNamePattern(from: decoder)
+            )
+        case "tag_name_pattern": try .repositoryRuleTagNamePattern(RepositoryRuleTagNamePattern(from: decoder))
+        case "file_path_restriction": try .repositoryRuleFilePathRestriction(
+                RepositoryRuleFilePathRestriction(from: decoder)
+            )
+        case "max_file_path_length": try .repositoryRuleMaxFilePathLength(
+                RepositoryRuleMaxFilePathLength(from: decoder)
+            )
         case "file_extension_restriction":
-        return .repositoryRuleFileExtensionRestriction(try RepositoryRuleFileExtensionRestriction(from: decoder))
-        case "max_file_size": return .repositoryRuleMaxFileSize(try RepositoryRuleMaxFileSize(from: decoder))
-        case "workflows": return .repositoryRuleWorkflows(try RepositoryRuleWorkflows(from: decoder))
-        case "code_scanning": return .repositoryRuleCodeScanning(try RepositoryRuleCodeScanning(from: decoder))
-        default: return nil
+            try .repositoryRuleFileExtensionRestriction(RepositoryRuleFileExtensionRestriction(from: decoder))
+        case "max_file_size": try .repositoryRuleMaxFileSize(RepositoryRuleMaxFileSize(from: decoder))
+        case "workflows": try .repositoryRuleWorkflows(RepositoryRuleWorkflows(from: decoder))
+        case "code_scanning": try .repositoryRuleCodeScanning(RepositoryRuleCodeScanning(from: decoder))
+        default: nil
         }
     }
 }
@@ -116,10 +119,10 @@ extension OrgRules {
         from decoder: Decoder
     ) throws -> Self? {
         switch discriminator {
-        case "copilot_code_review": return .repositoryRuleCopilotCodeReview(
-            try RepositoryRuleCopilotCodeReview(from: decoder)
-        )
-        default: return nil
+        case "copilot_code_review": try .repositoryRuleCopilotCodeReview(
+                RepositoryRuleCopilotCodeReview(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -168,7 +171,6 @@ public indirect enum OrgRulesetConditions: Sendable {
 }
 
 extension OrgRulesetConditions: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -205,11 +207,11 @@ public struct OrgRulesetConditionsRepositoryIdAndRefName: Codable, Sendable {
     }
 }
 
-extension OrgRulesetConditionsRepositoryIdAndRefName {
-    public init(from decoder: Decoder) throws {
+public extension OrgRulesetConditionsRepositoryIdAndRefName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.refName = try container.sdkDecodeIfPresent(.refName)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        refName = try container.sdkDecodeIfPresent(.refName)
     }
 }
 
@@ -232,11 +234,11 @@ public struct OrgRulesetConditionsRepositoryNameAndRefName: Codable, Sendable {
     }
 }
 
-extension OrgRulesetConditionsRepositoryNameAndRefName {
-    public init(from decoder: Decoder) throws {
+public extension OrgRulesetConditionsRepositoryNameAndRefName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryName = try container.sdkDecodeRequired(.repositoryName)
-        self.refName = try container.sdkDecodeIfPresent(.refName)
+        repositoryName = try container.sdkDecodeRequired(.repositoryName)
+        refName = try container.sdkDecodeIfPresent(.refName)
     }
 }
 
@@ -259,10 +261,10 @@ public struct OrgRulesetConditionsRepositoryPropertyAndRefName: Codable, Sendabl
     }
 }
 
-extension OrgRulesetConditionsRepositoryPropertyAndRefName {
-    public init(from decoder: Decoder) throws {
+public extension OrgRulesetConditionsRepositoryPropertyAndRefName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
-        self.refName = try container.sdkDecodeIfPresent(.refName)
+        repositoryProperty = try container.sdkDecodeRequired(.repositoryProperty)
+        refName = try container.sdkDecodeIfPresent(.refName)
     }
 }

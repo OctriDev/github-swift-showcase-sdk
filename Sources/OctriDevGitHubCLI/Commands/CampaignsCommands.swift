@@ -18,7 +18,7 @@ enum CampaignsCommands: CommandGroup {
                 "--team-managers",
                 "--contact-link",
                 "--code-scanning-alerts",
-                "--generate-issues"
+                "--generate-issues",
             ],
             run: runCampaignsCreateCampaign
         ),
@@ -35,7 +35,7 @@ enum CampaignsCommands: CommandGroup {
                 "--team-managers",
                 "--ends-at",
                 "--contact-link",
-                "--state"
+                "--state",
             ],
             run: runCampaignsUpdateCampaign
         ),

@@ -3,9 +3,9 @@
 
 import Foundation
 
-extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepo {
+public extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepo {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         archiveUrl: String,
         archived: Bool,
         assigneesUrl: String,
@@ -60,7 +60,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadR
         openIssues: Int,
         openIssuesCount: Int,
         owner: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoOwner?,
-        `private`: Bool,
+        private: Bool,
         pullsUrl: String,
         pushedAt: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPushedAt?,
         releasesUrl: String,
@@ -90,147 +90,146 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadR
         deleteBranchOnMerge: Bool? = nil,
         disabled: Bool? = nil,
         hasPullRequests: Bool? = nil,
-        pullRequestCreationPolicy:
-                WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPullRequestCreationPolicy? =
-                    nil,
-                isTemplate: Bool? = nil,
-                primaryBranch: String? = nil,
-                mergeCommitMessage: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoMergeCommitMessage? =
-                    nil,
-                mergeCommitTitle: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoMergeCommitTitle? =
-                    nil,
-                organization: String? = nil,
-                permissions: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPermissions? =
-                    nil,
-                `public`: Bool? = nil,
-                roleName: String? = nil,
-                squashMergeCommitMessage:
-                WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoSquashMergeCommitMessage? =
-                    nil,
-                squashMergeCommitTitle: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoSquashMergeCommitTitle? =
-                    nil,
-                stargazers: Int? = nil,
-                useSquashPrTitleAsDefault: Bool? = nil,
-                webCommitSignoffRequired: Bool? = nil) throws {
-            self.init(
-                sdkRequiredFields: archiveUrl,
-                archived: archived,
-                assigneesUrl: assigneesUrl,
-                blobsUrl: blobsUrl,
-                branchesUrl: branchesUrl,
-                cloneUrl: cloneUrl,
-                collaboratorsUrl: collaboratorsUrl,
-                commentsUrl: commentsUrl,
-                commitsUrl: commitsUrl,
-                compareUrl: compareUrl,
-                contentsUrl: contentsUrl,
-                contributorsUrl: contributorsUrl,
-                createdAt: createdAt,
-                defaultBranch: defaultBranch,
-                deploymentsUrl: deploymentsUrl,
-                description: description,
-                downloadsUrl: downloadsUrl,
-                eventsUrl: eventsUrl,
-                fork: fork,
-                forks: forks,
-                forksCount: forksCount,
-                forksUrl: forksUrl,
-                fullName: fullName,
-                gitCommitsUrl: gitCommitsUrl,
-                gitRefsUrl: gitRefsUrl,
-                gitTagsUrl: gitTagsUrl,
-                gitUrl: gitUrl,
-                hasDownloads: hasDownloads,
-                hasIssues: hasIssues,
-                hasPages: hasPages,
-                hasProjects: hasProjects,
-                hasWiki: hasWiki,
-                hasDiscussions: hasDiscussions,
-                homepage: homepage,
-                hooksUrl: hooksUrl,
-                htmlUrl: htmlUrl,
-                id: id,
-                issueCommentUrl: issueCommentUrl,
-                issueEventsUrl: issueEventsUrl,
-                issuesUrl: issuesUrl,
-                keysUrl: keysUrl,
-                labelsUrl: labelsUrl,
-                language: language,
-                languagesUrl: languagesUrl,
-                license: license,
-                mergesUrl: mergesUrl,
-                milestonesUrl: milestonesUrl,
-                mirrorUrl: mirrorUrl,
-                name: name,
-                nodeId: nodeId,
-                notificationsUrl: notificationsUrl,
-                openIssues: openIssues,
-                openIssuesCount: openIssuesCount,
-                owner: owner,
-                `private`: `private`,
-                pullsUrl: pullsUrl,
-                pushedAt: pushedAt,
-                releasesUrl: releasesUrl,
-                size: size,
-                sshUrl: sshUrl,
-                stargazersCount: stargazersCount,
-                stargazersUrl: stargazersUrl,
-                statusesUrl: statusesUrl,
-                subscribersUrl: subscribersUrl,
-                subscriptionUrl: subscriptionUrl,
-                svnUrl: svnUrl,
-                tagsUrl: tagsUrl,
-                teamsUrl: teamsUrl,
-                topics: topics,
-                treesUrl: treesUrl,
-                updatedAt: updatedAt,
-                url: url,
-                visibility: visibility,
-                watchers: watchers,
-                watchersCount: watchersCount
-            )
-            self.allowAutoMerge = allowAutoMerge
-            self.allowForking = allowForking
-            self.allowMergeCommit = allowMergeCommit
-            self.allowRebaseMerge = allowRebaseMerge
-            self.allowSquashMerge = allowSquashMerge
-            self.allowUpdateBranch = allowUpdateBranch
-            self.deleteBranchOnMerge = deleteBranchOnMerge
-            self.disabled = disabled
-            self.hasPullRequests = hasPullRequests
-            self.pullRequestCreationPolicy = pullRequestCreationPolicy
-            self.isTemplate = isTemplate
-            self.primaryBranch = primaryBranch
-            self.mergeCommitMessage = mergeCommitMessage
-            self.mergeCommitTitle = mergeCommitTitle
-            self.organization = organization
-            self.permissions = permissions
-            self.`public` = `public`
-            self.roleName = roleName
-            self.squashMergeCommitMessage = squashMergeCommitMessage
-            self.squashMergeCommitTitle = squashMergeCommitTitle
-            self.stargazers = stargazers
-            self.useSquashPrTitleAsDefault = useSquashPrTitleAsDefault
-            self.webCommitSignoffRequired = webCommitSignoffRequired
-            try sdkValidateConstraintsFromCloneUrl()
-            try sdkValidateConstraintsFromStargazersUrl()
-        }
+        pullRequestCreationPolicy: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPullRequestCreationPolicy? =
+            nil,
+        isTemplate: Bool? = nil,
+        primaryBranch: String? = nil,
+        mergeCommitMessage: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoMergeCommitMessage? =
+            nil,
+        mergeCommitTitle: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoMergeCommitTitle? =
+            nil,
+        organization: String? = nil,
+        permissions: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPermissions? =
+            nil,
+        public: Bool? = nil,
+        roleName: String? = nil,
+        squashMergeCommitMessage: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoSquashMergeCommitMessage? =
+            nil,
+        squashMergeCommitTitle: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoSquashMergeCommitTitle? =
+            nil,
+        stargazers: Int? = nil,
+        useSquashPrTitleAsDefault: Bool? = nil,
+        webCommitSignoffRequired: Bool? = nil
+    ) throws {
+        self.init(
+            sdkRequiredFields: archiveUrl,
+            archived: archived,
+            assigneesUrl: assigneesUrl,
+            blobsUrl: blobsUrl,
+            branchesUrl: branchesUrl,
+            cloneUrl: cloneUrl,
+            collaboratorsUrl: collaboratorsUrl,
+            commentsUrl: commentsUrl,
+            commitsUrl: commitsUrl,
+            compareUrl: compareUrl,
+            contentsUrl: contentsUrl,
+            contributorsUrl: contributorsUrl,
+            createdAt: createdAt,
+            defaultBranch: defaultBranch,
+            deploymentsUrl: deploymentsUrl,
+            description: description,
+            downloadsUrl: downloadsUrl,
+            eventsUrl: eventsUrl,
+            fork: fork,
+            forks: forks,
+            forksCount: forksCount,
+            forksUrl: forksUrl,
+            fullName: fullName,
+            gitCommitsUrl: gitCommitsUrl,
+            gitRefsUrl: gitRefsUrl,
+            gitTagsUrl: gitTagsUrl,
+            gitUrl: gitUrl,
+            hasDownloads: hasDownloads,
+            hasIssues: hasIssues,
+            hasPages: hasPages,
+            hasProjects: hasProjects,
+            hasWiki: hasWiki,
+            hasDiscussions: hasDiscussions,
+            homepage: homepage,
+            hooksUrl: hooksUrl,
+            htmlUrl: htmlUrl,
+            id: id,
+            issueCommentUrl: issueCommentUrl,
+            issueEventsUrl: issueEventsUrl,
+            issuesUrl: issuesUrl,
+            keysUrl: keysUrl,
+            labelsUrl: labelsUrl,
+            language: language,
+            languagesUrl: languagesUrl,
+            license: license,
+            mergesUrl: mergesUrl,
+            milestonesUrl: milestonesUrl,
+            mirrorUrl: mirrorUrl,
+            name: name,
+            nodeId: nodeId,
+            notificationsUrl: notificationsUrl,
+            openIssues: openIssues,
+            openIssuesCount: openIssuesCount,
+            owner: owner,
+            private: `private`,
+            pullsUrl: pullsUrl,
+            pushedAt: pushedAt,
+            releasesUrl: releasesUrl,
+            size: size,
+            sshUrl: sshUrl,
+            stargazersCount: stargazersCount,
+            stargazersUrl: stargazersUrl,
+            statusesUrl: statusesUrl,
+            subscribersUrl: subscribersUrl,
+            subscriptionUrl: subscriptionUrl,
+            svnUrl: svnUrl,
+            tagsUrl: tagsUrl,
+            teamsUrl: teamsUrl,
+            topics: topics,
+            treesUrl: treesUrl,
+            updatedAt: updatedAt,
+            url: url,
+            visibility: visibility,
+            watchers: watchers,
+            watchersCount: watchersCount
+        )
+        self.allowAutoMerge = allowAutoMerge
+        self.allowForking = allowForking
+        self.allowMergeCommit = allowMergeCommit
+        self.allowRebaseMerge = allowRebaseMerge
+        self.allowSquashMerge = allowSquashMerge
+        self.allowUpdateBranch = allowUpdateBranch
+        self.deleteBranchOnMerge = deleteBranchOnMerge
+        self.disabled = disabled
+        self.hasPullRequests = hasPullRequests
+        self.pullRequestCreationPolicy = pullRequestCreationPolicy
+        self.isTemplate = isTemplate
+        self.primaryBranch = primaryBranch
+        self.mergeCommitMessage = mergeCommitMessage
+        self.mergeCommitTitle = mergeCommitTitle
+        self.organization = organization
+        self.permissions = permissions
+        self.public = `public`
+        self.roleName = roleName
+        self.squashMergeCommitMessage = squashMergeCommitMessage
+        self.squashMergeCommitTitle = squashMergeCommitTitle
+        self.stargazers = stargazers
+        self.useSquashPrTitleAsDefault = useSquashPrTitleAsDefault
+        self.webCommitSignoffRequired = webCommitSignoffRequired
+        try sdkValidateConstraintsFromCloneUrl()
+        try sdkValidateConstraintsFromStargazersUrl()
+    }
 }
 
 extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepo {
     func sdkValidateConstraintsFromCloneUrl() throws {
-            try sdkValidateUri("clone_url", self.cloneUrl)
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("git_url", self.gitUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-        if let value = self.mirrorUrl {
+        try sdkValidateUri("clone_url", cloneUrl)
+        try sdkValidateUri("contributors_url", contributorsUrl)
+        try sdkValidateUri("deployments_url", deploymentsUrl)
+        try sdkValidateUri("downloads_url", downloadsUrl)
+        try sdkValidateUri("events_url", eventsUrl)
+        try sdkValidateUri("forks_url", forksUrl)
+        try sdkValidateUri("git_url", gitUrl)
+        try sdkValidateUri("hooks_url", hooksUrl)
+        try sdkValidateUri("html_url", htmlUrl)
+        try sdkValidateUri("languages_url", languagesUrl)
+        try sdkValidateUri("merges_url", mergesUrl)
+        if let value = mirrorUrl {
             try sdkValidateUri("mirror_url", value)
         }
     }
@@ -238,14 +237,14 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadR
 
 extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepo {
     func sdkValidateConstraintsFromStargazersUrl() throws {
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
-            try sdkValidateUri("svn_url", self.svnUrl)
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("stargazers_url", stargazersUrl)
+        try sdkValidateUri("subscribers_url", subscribersUrl)
+        try sdkValidateUri("subscription_url", subscriptionUrl)
+        try sdkValidateUri("svn_url", svnUrl)
+        try sdkValidateUri("tags_url", tagsUrl)
+        try sdkValidateUri("teams_url", teamsUrl)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -261,10 +260,10 @@ public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestL
     }
 }
 
-extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksHtml {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksHtml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -280,10 +279,10 @@ public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinks
     }
 }
 
-extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksCommits {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksCommits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 
@@ -299,10 +298,10 @@ public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestL
     }
 }
 
-extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksReviewComment {
-    public init(from decoder: Decoder) throws {
+public extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksReviewComment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
+        href = try container.sdkDecodeRequired(.href)
     }
 }
 

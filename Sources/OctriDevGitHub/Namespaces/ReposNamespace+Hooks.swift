@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
     /// days.
-    public func listWebhooks(
+    func listWebhooks(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Hook] {
-        return try await ReposMethods.reposListWebhooks(
+        try await ReposMethods.reposListWebhooks(
             config: config,
             owner: owner,
             repo: repo,
@@ -29,14 +29,14 @@ extension ReposNamespace {
 
     /// Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30
     /// days.
-    public func listWebhooksPaginated(
+    func listWebhooksPaginated(
         owner: String,
         repo: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Hook, Swift.Error> {
-        return ReposMethods.reposListWebhooksPaginated(
+        ReposMethods.reposListWebhooksPaginated(
             config: config,
             owner: owner,
             repo: repo,
@@ -48,7 +48,7 @@ extension ReposNamespace {
 
     /// Repositories can have multiple webhooks installed. Each webhook should have a unique `config`. Multiple webhooks
     /// can share the same `config` as long as those webhooks do not have any `events` that overlap.
-    public func createWebhook(
+    func createWebhook(
         owner: String,
         repo: String,
         name: String? = nil,
@@ -57,7 +57,7 @@ extension ReposNamespace {
         active: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Hook {
-        return try await ReposMethods.reposCreateWebhook(
+        try await ReposMethods.reposCreateWebhook(
             config: self.config,
             owner: owner,
             repo: repo,
@@ -71,13 +71,13 @@ extension ReposNamespace {
 
     /// Returns a webhook configured in a repository. To get only the webhook `config` properties, see "Get a webhook
     /// configuration for a repository."
-    public func getWebhook(
+    func getWebhook(
         owner: String,
         repo: String,
         hookId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Hook {
-        return try await ReposMethods.reposGetWebhook(
+        try await ReposMethods.reposGetWebhook(
             config: config,
             owner: owner,
             repo: repo,
@@ -89,11 +89,11 @@ extension ReposNamespace {
     /// Updates a webhook configured in a repository. If you previously had a `secret` set, you must provide the same
     /// `secret` or set a new `secret` or the secret will be removed. If you are only updating individual webhook
     /// `config` properties, use "Update a webhook configuration for a repository."
-    public func updateWebhook(
+    func updateWebhook(
         options: ReposMethods.ReposUpdateWebhookOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Hook {
-        return try await ReposMethods.reposUpdateWebhook(
+        try await ReposMethods.reposUpdateWebhook(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -103,13 +103,13 @@ extension ReposNamespace {
     /// Delete a webhook for an organization. The authenticated user must be a repository owner, or have admin access in
     /// the repository, to delete the webhook.
     @discardableResult
-    public func deleteWebhook(
+    func deleteWebhook(
         owner: String,
         repo: String,
         hookId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposDeleteWebhook(
+        try await ReposMethods.reposDeleteWebhook(
             config: config,
             owner: owner,
             repo: repo,
@@ -121,13 +121,13 @@ extension ReposNamespace {
     /// Returns the webhook configuration for a repository. To get more information about the webhook, including the
     /// `active` state and `events`, use "Get a repository webhook." OAuth app tokens and personal access tokens
     /// (classic) need the `read:repo_hook` or `repo` scope to use this endpoint.
-    public func getWebhookConfigForRepo(
+    func getWebhookConfigForRepo(
         owner: String,
         repo: String,
         hookId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
-        return try await ReposMethods.reposGetWebhookConfigForRepo(
+        try await ReposMethods.reposGetWebhookConfigForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -143,7 +143,7 @@ extension ReposNamespace {
     /// Updates the webhook configuration for a repository. To update more information about the webhook, including the
     /// `active` state and `events`, use "Update a repository webhook." OAuth app tokens and personal access tokens
     /// (classic) need the `write:repo_hook` or `repo` scope to use this endpoint.
-    public func updateWebhookConfigForRepo(
+    func updateWebhookConfigForRepo(
         owner: String,
         repo: String,
         hookId: Int,
@@ -153,7 +153,7 @@ extension ReposNamespace {
         insecureSsl: WebhookConfigInsecureSsl? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookConfig {
-        return try await ReposMethods.reposUpdateWebhookConfigForRepo(
+        try await ReposMethods.reposUpdateWebhookConfigForRepo(
             config: config,
             owner: owner,
             repo: repo,
@@ -167,9 +167,9 @@ extension ReposNamespace {
     }
 }
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Returns a list of webhook deliveries for a webhook configured in a repository.
-    public func listWebhookDeliveries(
+    func listWebhookDeliveries(
         owner: String,
         repo: String,
         hookId: Int,
@@ -178,7 +178,7 @@ extension ReposNamespace {
         status: AppsListWebhookDeliveriesStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [HookDeliveryItem] {
-        return try await ReposMethods.reposListWebhookDeliveries(
+        try await ReposMethods.reposListWebhookDeliveries(
             config: config,
             owner: owner,
             repo: repo,
@@ -194,14 +194,14 @@ extension ReposNamespace {
     /// hook ID, and delivery ID to inspect the delivery status, event metadata, and request and response details.
     ///
     /// Returns a delivery for a webhook configured in a repository.
-    public func getWebhookDelivery(
+    func getWebhookDelivery(
         owner: String,
         repo: String,
         hookId: Int,
         deliveryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> HookDelivery {
-        return try await ReposMethods.reposGetWebhookDelivery(
+        try await ReposMethods.reposGetWebhookDelivery(
             config: config,
             owner: owner,
             repo: repo,
@@ -216,14 +216,14 @@ extension ReposNamespace {
     /// the redelivery request was accepted.
     ///
     /// Redeliver a webhook delivery for a webhook configured in a repository.
-    public func redeliverWebhookDelivery(
+    func redeliverWebhookDelivery(
         owner: String,
         repo: String,
         hookId: Int,
         deliveryId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await ReposMethods.reposRedeliverWebhookDelivery(
+        try await ReposMethods.reposRedeliverWebhookDelivery(
             config: config,
             owner: owner,
             repo: repo,
@@ -235,13 +235,13 @@ extension ReposNamespace {
 
     /// This will trigger a [ping event](https://docs.github.com/webhooks/#ping-event) to be sent to the hook.
     @discardableResult
-    public func pingWebhook(
+    func pingWebhook(
         owner: String,
         repo: String,
         hookId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposPingWebhook(
+        try await ReposMethods.reposPingWebhook(
             config: config,
             owner: owner,
             repo: repo,
@@ -254,13 +254,13 @@ extension ReposNamespace {
     /// events. If the hook is not subscribed to `push` events, the server will respond with 204 but no test POST will
     /// be generated. > [!NOTE] > Previously `/repos/:owner/:repo/hooks/:hook_id/test`
     @discardableResult
-    public func testPushWebhook(
+    func testPushWebhook(
         owner: String,
         repo: String,
         hookId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReposMethods.reposTestPushWebhook(
+        try await ReposMethods.reposTestPushWebhook(
             config: config,
             owner: owner,
             repo: repo,

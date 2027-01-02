@@ -53,19 +53,19 @@ public struct WebhookRubygemsMetadata: Codable, Sendable {
     }
 }
 
-extension WebhookRubygemsMetadata {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRubygemsMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.readme = try container.sdkDecodeIfPresent(.readme)
-        self.homepage = try container.sdkDecodeIfPresent(.homepage)
-        self.versionInfo = try container.sdkDecodeIfPresent(.versionInfo)
-        self.platform = try container.sdkDecodeIfPresent(.platform)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.dependencies = try container.sdkDecodeIfPresent(.dependencies)
-        self.commitOid = try container.sdkDecodeIfPresent(.commitOid)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        readme = try container.sdkDecodeIfPresent(.readme)
+        homepage = try container.sdkDecodeIfPresent(.homepage)
+        versionInfo = try container.sdkDecodeIfPresent(.versionInfo)
+        platform = try container.sdkDecodeIfPresent(.platform)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        dependencies = try container.sdkDecodeIfPresent(.dependencies)
+        commitOid = try container.sdkDecodeIfPresent(.commitOid)
     }
 }
 
@@ -81,9 +81,9 @@ public struct WebhookRubygemsMetadataVersionInfo: Codable, Sendable {
     }
 }
 
-extension WebhookRubygemsMetadataVersionInfo {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRubygemsMetadataVersionInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }

@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningNamespace {
+public extension CodeScanningNamespace {
     /// Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
     /// repositories are repositories that are owned by organizations that you own or for which you are a security
     /// manager. For more information, see "Managing security managers in your organization." The authenticated user
     /// must be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `security_events` or `repo`s cope to use this endpoint with private or public
     /// repositories, or the `public_repo` scope to use this endpoint with only public repositories.
-    public func listAlertsForOrg(
+    func listAlertsForOrg(
         options: CodeScanningMethods.CodeScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningOrganizationAlertItems] {
-        return try await CodeScanningMethods.codeScanningListAlertsForOrg(
+        try await CodeScanningMethods.codeScanningListAlertsForOrg(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -31,11 +31,11 @@ extension CodeScanningNamespace {
     /// must be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal
     /// access tokens (classic) need the `security_events` or `repo`s cope to use this endpoint with private or public
     /// repositories, or the `public_repo` scope to use this endpoint with only public repositories.
-    public func listAlertsForOrgPaginated(
+    func listAlertsForOrgPaginated(
         options: CodeScanningMethods.CodeScanningListAlertsForOrgOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodeScanningOrganizationAlertItems, Swift.Error> {
-        return CodeScanningMethods.codeScanningListAlertsForOrgPaginated(
+        CodeScanningMethods.codeScanningListAlertsForOrgPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -47,11 +47,11 @@ extension CodeScanningNamespace {
     /// in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
     /// this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
     /// public repositories.
-    public func listAlertsForRepo(
+    func listAlertsForRepo(
         options: CodeScanningMethods.CodeScanningListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningAlertItems] {
-        return try await CodeScanningMethods.codeScanningListAlertsForRepo(
+        try await CodeScanningMethods.codeScanningListAlertsForRepo(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -63,11 +63,11 @@ extension CodeScanningNamespace {
     /// in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
     /// this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
     /// public repositories.
-    public func listAlertsForRepoPaginated(
+    func listAlertsForRepoPaginated(
         options: CodeScanningMethods.CodeScanningListAlertsForRepoOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodeScanningAlertItems, Swift.Error> {
-        return CodeScanningMethods.codeScanningListAlertsForRepoPaginated(
+        CodeScanningMethods.codeScanningListAlertsForRepoPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -77,13 +77,13 @@ extension CodeScanningNamespace {
     /// Gets a single code scanning alert. OAuth app tokens and personal access tokens (classic) need the
     /// `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to
     /// use this endpoint with only public repositories.
-    public func getAlert(
+    func getAlert(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAlert {
-        return try await CodeScanningMethods.codeScanningGetAlert(
+        try await CodeScanningMethods.codeScanningGetAlert(
             config: config,
             owner: owner,
             repo: repo,
@@ -95,11 +95,11 @@ extension CodeScanningNamespace {
     /// Updates the status of a single code scanning alert. OAuth app tokens and personal access tokens (classic) need
     /// the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope
     /// to use this endpoint with only public repositories.
-    public func updateAlert(
+    func updateAlert(
         options: CodeScanningMethods.CodeScanningUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAlert {
-        return try await CodeScanningMethods.codeScanningUpdateAlert(
+        try await CodeScanningMethods.codeScanningUpdateAlert(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -109,13 +109,13 @@ extension CodeScanningNamespace {
     /// Gets the status and description of an autofix for a code scanning alert on the repository's default branch.
     /// OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with
     /// private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
-    public func getAutofix(
+    func getAutofix(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAutofix {
-        return try await CodeScanningMethods.codeScanningGetAutofix(
+        try await CodeScanningMethods.codeScanningGetAutofix(
             config: config,
             owner: owner,
             repo: repo,
@@ -135,13 +135,13 @@ extension CodeScanningNamespace {
     /// response. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this
     /// endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public
     /// repositories.
-    public func createAutofix(
+    func createAutofix(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAutofix {
-        return try await CodeScanningMethods.codeScanningCreateAutofix(
+        try await CodeScanningMethods.codeScanningCreateAutofix(
             config: config,
             owner: owner,
             repo: repo,
@@ -151,12 +151,12 @@ extension CodeScanningNamespace {
     }
 }
 
-extension CodeScanningNamespace {
+public extension CodeScanningNamespace {
     /// Commits an autofix for a code scanning alert from the repository's default branch. If an autofix is committed as
     /// a result of this request, then this endpoint will return a 201 Created response. OAuth app tokens and personal
     /// access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the
     /// `public_repo` scope to use this endpoint with only public repositories.
-    public func commitAutofix(
+    func commitAutofix(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
@@ -164,7 +164,7 @@ extension CodeScanningNamespace {
         message: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodeScanningAutofixCommitsResponse {
-        return try await CodeScanningMethods.codeScanningCommitAutofix(
+        try await CodeScanningMethods.codeScanningCommitAutofix(
             config: config,
             owner: owner,
             repo: repo,
@@ -178,7 +178,7 @@ extension CodeScanningNamespace {
     /// Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
     /// need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
     /// scope to use this endpoint with only public repositories.
-    public func listAlertInstances(
+    func listAlertInstances(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
@@ -188,7 +188,7 @@ extension CodeScanningNamespace {
         pr: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [CodeScanningAlertInstanceList] {
-        return try await CodeScanningMethods.codeScanningListAlertInstances(
+        try await CodeScanningMethods.codeScanningListAlertInstances(
             config: config,
             owner: owner,
             repo: repo,
@@ -204,7 +204,7 @@ extension CodeScanningNamespace {
     /// Lists all instances of the specified code scanning alert. OAuth app tokens and personal access tokens (classic)
     /// need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo`
     /// scope to use this endpoint with only public repositories.
-    public func listAlertInstancesPaginated(
+    func listAlertInstancesPaginated(
         owner: String,
         repo: String,
         alertNumber: AlertNumber,
@@ -214,7 +214,7 @@ extension CodeScanningNamespace {
         pr: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CodeScanningAlertInstanceList, Swift.Error> {
-        return CodeScanningMethods.codeScanningListAlertInstancesPaginated(
+        CodeScanningMethods.codeScanningListAlertInstancesPaginated(
             config: config,
             owner: owner,
             repo: repo,

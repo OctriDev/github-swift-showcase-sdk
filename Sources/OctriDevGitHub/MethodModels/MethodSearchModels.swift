@@ -25,12 +25,12 @@ public struct SearchLabelsResponse: Codable, Sendable {
     }
 }
 
-extension SearchLabelsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchLabelsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
-        self.items = try container.sdkDecodeRequired(.items)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
+        items = try container.sdkDecodeRequired(.items)
     }
 }
 
@@ -52,12 +52,12 @@ public struct SearchTopicsResponse: Codable, Sendable {
     }
 }
 
-extension SearchTopicsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchTopicsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
-        self.items = try container.sdkDecodeRequired(.items)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
+        items = try container.sdkDecodeRequired(.items)
     }
 }
 
@@ -79,12 +79,12 @@ public struct SearchCommitsResponse: Codable, Sendable {
     }
 }
 
-extension SearchCommitsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchCommitsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
-        self.items = try container.sdkDecodeRequired(.items)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
+        items = try container.sdkDecodeRequired(.items)
     }
 }
 
@@ -121,14 +121,14 @@ public struct SearchIssuesAndPullRequestsResponse: Codable, Sendable {
     }
 }
 
-extension SearchIssuesAndPullRequestsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchIssuesAndPullRequestsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
-        self.items = try container.sdkDecodeRequired(.items)
-        self.searchType = try container.sdkDecodeRequired(.searchType)
-        self.lexicalFallbackReason = try container.sdkDecodeIfPresent(.lexicalFallbackReason)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
+        items = try container.sdkDecodeRequired(.items)
+        searchType = try container.sdkDecodeRequired(.searchType)
+        lexicalFallbackReason = try container.sdkDecodeIfPresent(.lexicalFallbackReason)
     }
 }
 
@@ -176,12 +176,12 @@ public struct SearchReposResponse: Codable, Sendable {
     }
 }
 
-extension SearchReposResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchReposResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
-        self.items = try container.sdkDecodeRequired(.items)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
+        items = try container.sdkDecodeRequired(.items)
     }
 }
 
@@ -203,12 +203,12 @@ public struct SearchCodeResponse: Codable, Sendable {
     }
 }
 
-extension SearchCodeResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchCodeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
-        self.items = try container.sdkDecodeRequired(.items)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
+        items = try container.sdkDecodeRequired(.items)
     }
 }
 
@@ -230,11 +230,11 @@ public struct SearchUsersResponse: Codable, Sendable {
     }
 }
 
-extension SearchUsersResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchUsersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
-        self.items = try container.sdkDecodeRequired(.items)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        incompleteResults = try container.sdkDecodeRequired(.incompleteResults)
+        items = try container.sdkDecodeRequired(.items)
     }
 }

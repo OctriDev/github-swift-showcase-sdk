@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usersDeleteEmailForAuthenticatedUser")
         _ = try await client.users.deleteEmailForAuthenticatedUser(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
     }
 
     func testUsersDeleteEmailForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersDeleteEmailForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.deleteEmailForAuthenticatedUser(
-                    body: example.argument("body")
-                )
+            try await client.users.deleteEmailForAuthenticatedUser(
+                body: example.argument("body")
+            )
         }
     }
 }

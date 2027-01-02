@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testUsersDeletePublicSshKeyForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.users.deletePublicSshKeyForAuthenticatedUser(
-                    keyId: 1
-                )
+            keyId: 1
+        )
     }
 
     func testUsersDeletePublicSshKeyForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersDeletePublicSshKeyForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.deletePublicSshKeyForAuthenticatedUser(
-                    keyId: 1
-                )
+            try await client.users.deletePublicSshKeyForAuthenticatedUser(
+                keyId: 1
+            )
         }
     }
 }

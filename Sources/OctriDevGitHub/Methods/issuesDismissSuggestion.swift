@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IssuesMethods {
+public extension IssuesMethods {
     /// Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without applying any
     /// change or creating a timeline event. Requires triage access to the repository. This endpoint only supports
     /// issues, not pull requests.
@@ -19,7 +19,7 @@ extension IssuesMethods {
     ///     not case sensitive.
     ///   - issueNumber: The number that identifies the issue.
     ///   - suggestionId: The unique identifier of the suggestion.
-    public static func issuesDismissSuggestion(
+    static func issuesDismissSuggestion(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -38,7 +38,7 @@ extension IssuesMethods {
                 sdkPathParameter("issue_number", issueNumber),
                 "/suggestions/",
                 sdkPathParameter("suggestion_id", suggestionId),
-                "/dismiss"
+                "/dismiss",
             ].joined(),
             config: config,
             decoder: .json,

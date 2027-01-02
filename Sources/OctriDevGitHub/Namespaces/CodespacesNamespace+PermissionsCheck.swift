@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesNamespace {
+public extension CodespacesNamespace {
     /// Checks whether the permissions defined by a given devcontainer configuration have been accepted by the
     /// authenticated user. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this
     /// endpoint.
-    public func checkPermissionsForDevcontainer(
+    func checkPermissionsForDevcontainer(
         owner: String,
         repo: String,
         ref: String,
         devcontainerPath: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesPermissionsCheckForDevcontainer {
-        return try await CodespacesMethods.codespacesCheckPermissionsForDevcontainer(
+        try await CodespacesMethods.codespacesCheckPermissionsForDevcontainer(
             config: config,
             owner: owner,
             repo: repo,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodeScanningMethods {
+public extension CodeScanningMethods {
     /// Gets a code scanning default setup configuration. OAuth app tokens and personal access tokens (classic) need the
     /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
     /// endpoint with only public repositories.
@@ -17,7 +17,7 @@ extension CodeScanningMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func codeScanningGetDefaultSetup(
+    static func codeScanningGetDefaultSetup(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -30,7 +30,7 @@ extension CodeScanningMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/code-scanning/default-setup"
+                "/code-scanning/default-setup",
             ].joined(),
             config: config,
             decoder: .json,

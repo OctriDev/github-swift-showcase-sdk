@@ -52,16 +52,16 @@ public struct WebhookOrgBlockBlocked: Codable, Sendable {
     }
 }
 
-extension WebhookOrgBlockBlocked {
-    public init(from decoder: Decoder) throws {
+public extension WebhookOrgBlockBlocked {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.blockedUser = try container.sdkDecodeIfPresent(.blockedUser)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.sender = try container.sdkDecodeRequired(.sender)
-        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
-        self.installation = try container.sdkDecodeIfPresent(.installation)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
+        action = try container.sdkDecodeRequired(.action)
+        blockedUser = try container.sdkDecodeIfPresent(.blockedUser)
+        organization = try container.sdkDecodeRequired(.organization)
+        sender = try container.sdkDecodeRequired(.sender)
+        enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        installation = try container.sdkDecodeIfPresent(.installation)
+        repository = try container.sdkDecodeIfPresent(.repository)
     }
 }
 

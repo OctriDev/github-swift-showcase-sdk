@@ -99,7 +99,7 @@ public struct AgentTasksGetTaskByRepoAndIdResponse: Codable, Sendable {
         self.updatedAt = updatedAt
         self.customAgent = customAgent
         self.sessions = sessions
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
@@ -109,31 +109,31 @@ public struct AgentTasksGetTaskByRepoAndIdResponse: Codable, Sendable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.creatorType = try container.sdkDecodeIfPresent(.creatorType)
-        self.userCollaborators = try container.sdkDecodeIfPresent(.userCollaborators)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sessionCount = try container.sdkDecodeIfPresent(.sessionCount)
-        self.artifacts = try container.sdkDecodeIfPresent(.artifacts)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.customAgent = try container.sdkDecodeIfPresent(.customAgent)
-        self.sessions = try container.sdkDecodeIfPresent(.sessions)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.archivedAt {
+        id = try container.sdkDecodeRequired(.id)
+        state = try container.sdkDecodeRequired(.state)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        creatorType = try container.sdkDecodeIfPresent(.creatorType)
+        userCollaborators = try container.sdkDecodeIfPresent(.userCollaborators)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sessionCount = try container.sdkDecodeIfPresent(.sessionCount)
+        artifacts = try container.sdkDecodeIfPresent(.artifacts)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        customAgent = try container.sdkDecodeIfPresent(.customAgent)
+        sessions = try container.sdkDecodeIfPresent(.sessions)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -179,10 +179,10 @@ public struct AgentTasksGetTaskByIdResponseSessionsItemError: Codable, Sendable 
     }
 }
 
-extension AgentTasksGetTaskByIdResponseSessionsItemError {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByIdResponseSessionsItemError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -200,10 +200,10 @@ public struct AgentTasksGetTaskByRepoAndIdResponseCreator: Codable, Sendable {
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdResponseCreator {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdResponseCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -221,10 +221,10 @@ public struct AgentTasksCreateTaskInRepoResponseCreator: Codable, Sendable {
     }
 }
 
-extension AgentTasksCreateTaskInRepoResponseCreator {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksCreateTaskInRepoResponseCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -319,7 +319,7 @@ public struct AgentTasksListTasksForRepoResponseTasksItem: Codable, Sendable {
         self.archivedAt = archivedAt
         self.updatedAt = updatedAt
         self.customAgent = customAgent
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
@@ -329,30 +329,30 @@ public struct AgentTasksListTasksForRepoResponseTasksItem: Codable, Sendable {
     }
 }
 
-extension AgentTasksListTasksForRepoResponseTasksItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksListTasksForRepoResponseTasksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.creatorType = try container.sdkDecodeIfPresent(.creatorType)
-        self.userCollaborators = try container.sdkDecodeIfPresent(.userCollaborators)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.sessionCount = try container.sdkDecodeIfPresent(.sessionCount)
-        self.artifacts = try container.sdkDecodeIfPresent(.artifacts)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.customAgent = try container.sdkDecodeIfPresent(.customAgent)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.archivedAt {
+        id = try container.sdkDecodeRequired(.id)
+        state = try container.sdkDecodeRequired(.state)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        creatorType = try container.sdkDecodeIfPresent(.creatorType)
+        userCollaborators = try container.sdkDecodeIfPresent(.userCollaborators)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        sessionCount = try container.sdkDecodeIfPresent(.sessionCount)
+        artifacts = try container.sdkDecodeIfPresent(.artifacts)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        customAgent = try container.sdkDecodeIfPresent(.customAgent)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -399,10 +399,10 @@ public struct AgentTasksListTasksResponseTasksItemCustomAgent: Codable, Sendable
     }
 }
 
-extension AgentTasksListTasksResponseTasksItemCustomAgent {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksListTasksResponseTasksItemCustomAgent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -416,7 +416,6 @@ public indirect enum AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData: Send
 }
 
 extension AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -446,11 +445,11 @@ extension AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId.self,
-            as: Self.agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId
+            as: agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId
         )
         closest.offer(
             AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef.self,
-            as: Self.agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef
+            as: agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef
         )
     }
 }
@@ -460,12 +459,12 @@ extension AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData {
         if let value = try? container.decode(
             AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId.self
         ) {
-            return             .agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId(value)
+            return .agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId(value)
         }
         if let value = try? container.decode(
             AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef.self
         ) {
-            return             .agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef(value)
+            return .agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef(value)
         }
         return nil
     }
@@ -479,7 +478,6 @@ public indirect enum AgentTasksGetTaskByIdResponseArtifactsItemData: Sendable {
 }
 
 extension AgentTasksGetTaskByIdResponseArtifactsItemData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -509,11 +507,11 @@ extension AgentTasksGetTaskByIdResponseArtifactsItemData {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             AgentTasksGetTaskByIdResponseArtifactsItemDataWithId.self,
-            as: Self.agentTasksGetTaskByIdResponseArtifactsItemDataWithId
+            as: agentTasksGetTaskByIdResponseArtifactsItemDataWithId
         )
         closest.offer(
             AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef.self,
-            as: Self.agentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef
+            as: agentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef
         )
     }
 }
@@ -523,12 +521,12 @@ extension AgentTasksGetTaskByIdResponseArtifactsItemData {
         if let value = try? container.decode(
             AgentTasksGetTaskByIdResponseArtifactsItemDataWithId.self
         ) {
-            return             .agentTasksGetTaskByIdResponseArtifactsItemDataWithId(value)
+            return .agentTasksGetTaskByIdResponseArtifactsItemDataWithId(value)
         }
         if let value = try? container.decode(
             AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef.self
         ) {
-            return             .agentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef(value)
+            return .agentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef(value)
         }
         return nil
     }
@@ -548,10 +546,10 @@ public struct AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner: Codable, Se
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -569,10 +567,10 @@ public struct AgentTasksGetTaskByRepoAndIdResponseUserCollaboratorsItem: Codable
     }
 }
 
-extension AgentTasksGetTaskByRepoAndIdResponseUserCollaboratorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByRepoAndIdResponseUserCollaboratorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -590,9 +588,9 @@ public struct AgentTasksGetTaskByIdResponseUserCollaboratorsItem: Codable, Senda
     }
 }
 
-extension AgentTasksGetTaskByIdResponseUserCollaboratorsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentTasksGetTaskByIdResponseUserCollaboratorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }

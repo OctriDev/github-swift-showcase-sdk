@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CodespacesMethods {
+public extension CodespacesMethods {
     /// Deletes an organization development environment secret using the secret name. OAuth app tokens and personal
     /// access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - secretName: The name of the secret.
-    public static func codespacesDeleteOrgSecret(
+    static func codespacesDeleteOrgSecret(
         config: ClientConfig,
         org: String,
         secretName: String,
@@ -26,7 +26,7 @@ extension CodespacesMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/codespaces/secrets/",
-                sdkPathParameter("secret_name", secretName)
+                sdkPathParameter("secret_name", secretName),
             ].joined(),
             config: config,
             decoder: .empty,

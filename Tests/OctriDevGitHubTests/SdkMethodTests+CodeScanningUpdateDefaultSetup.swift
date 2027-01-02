@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("codeScanningUpdateDefaultSetup")
         let actual = try await client.codeScanning.updateDefaultSetup(
-                    options: CodeScanningMethods.CodeScanningUpdateDefaultSetupOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        state: example.argument("state"),
-                        runnerType: example.argument("runnerType"),
-                        runnerLabel: example.argument("runnerType"),
-                        querySuite: example.argument("runnerType"),
-                        threatModel: example.argument("threatModel"),
-                        languages: example.argument("runnerType")
-                    )
-                )
+            options: CodeScanningMethods.CodeScanningUpdateDefaultSetupOptions(
+                owner: "octocat",
+                repo: "Hello-World",
+                state: example.argument("state"),
+                runnerType: example.argument("runnerType"),
+                runnerLabel: example.argument("runnerType"),
+                querySuite: example.argument("runnerType"),
+                threatModel: example.argument("threatModel"),
+                languages: example.argument("runnerType")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("codeScanningUpdateDefaultSetup", "403")
         await example.expectError(403) {
-        try await client.codeScanning.updateDefaultSetup(
-                    options: CodeScanningMethods.CodeScanningUpdateDefaultSetupOptions(
-                        owner: "octocat",
-                        repo: "Hello-World",
-                        state: example.argument("state"),
-                        runnerType: example.argument("runnerType"),
-                        runnerLabel: example.argument("runnerType"),
-                        querySuite: example.argument("runnerType"),
-                        threatModel: example.argument("threatModel"),
-                        languages: example.argument("runnerType")
-                    )
+            try await client.codeScanning.updateDefaultSetup(
+                options: CodeScanningMethods.CodeScanningUpdateDefaultSetupOptions(
+                    owner: "octocat",
+                    repo: "Hello-World",
+                    state: example.argument("state"),
+                    runnerType: example.argument("runnerType"),
+                    runnerLabel: example.argument("runnerType"),
+                    querySuite: example.argument("runnerType"),
+                    threatModel: example.argument("threatModel"),
+                    languages: example.argument("runnerType")
                 )
+            )
         }
     }
 }

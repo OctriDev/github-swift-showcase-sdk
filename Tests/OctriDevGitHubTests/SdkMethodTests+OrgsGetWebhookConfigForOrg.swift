@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("orgsGetWebhookConfigForOrg")
         let actual = try await client.orgs.getWebhookConfigForOrg(
-                    org: "org",
-                    hookId: 1
-                )
+            org: "org",
+            hookId: 1
+        )
         try example.expect(actual)
     }
 }

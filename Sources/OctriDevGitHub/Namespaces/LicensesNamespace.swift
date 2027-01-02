@@ -23,7 +23,7 @@ public final class LicensesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [LicenseSimple] {
-        return try await LicensesMethods.licensesGetAllCommonlyUsed(
+        try await LicensesMethods.licensesGetAllCommonlyUsed(
             config: config,
             featured: featured,
             perPage: perPage,
@@ -42,7 +42,7 @@ public final class LicensesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<LicenseSimple, Swift.Error> {
-        return LicensesMethods.licensesGetAllCommonlyUsedPaginated(
+        LicensesMethods.licensesGetAllCommonlyUsedPaginated(
             config: config,
             featured: featured,
             perPage: perPage,
@@ -56,7 +56,7 @@ public final class LicensesNamespace: Sendable {
     ///
     /// Gets information about a specific license. For more information, see "Licensing a repository ."
     public func get(license: String, requestOptions: RequestOptions? = nil) async throws -> License {
-        return try await LicensesMethods.licensesGet(config: config, license: license, requestOptions: requestOptions)
+        try await LicensesMethods.licensesGet(config: config, license: license, requestOptions: requestOptions)
     }
 
     /// This method returns the contents of the repository's license file, if one is detected. This endpoint supports
@@ -70,7 +70,7 @@ public final class LicensesNamespace: Sendable {
         ref: CodeScanningRef? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> LicenseContent {
-        return try await LicensesMethods.licensesGetForRepo(
+        try await LicensesMethods.licensesGetForRepo(
             config: config,
             owner: owner,
             repo: repo,

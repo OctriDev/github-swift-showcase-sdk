@@ -18,7 +18,7 @@ enum OrgsPersonalAccessTokenRequestsCommands: CommandGroup {
                 "--permission",
                 "--last-used-before",
                 "--last-used-after",
-                "--token-id"
+                "--token-id",
             ],
             run: runOrgsListPatGrantRequests
         ),

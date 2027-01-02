@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Creates a deploy key that grants access to a repository. Provide the public key in `key` and optionally set
     /// `title` and `read_only` to name the key and control its access. A 201 response returns the created deploy key.
     ///
@@ -26,7 +26,7 @@ extension ReposMethods {
     ///     with admin access, or a collaborator on a personal repository. For more
     ///     information, see "Repository permission levels for an organization" and
     ///     "Permission levels for a user account repository."
-    public static func reposCreateDeployKey(
+    static func reposCreateDeployKey(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -58,8 +58,8 @@ struct ReposCreateDeployKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.key, forKey: SdkCodingKey("key"))
-        try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encodeIfPresent(self.readOnly, forKey: SdkCodingKey("read_only"))
+        try keyedContainer.encode(key, forKey: SdkCodingKey("key"))
+        try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encodeIfPresent(readOnly, forKey: SdkCodingKey("read_only"))
     }
 }

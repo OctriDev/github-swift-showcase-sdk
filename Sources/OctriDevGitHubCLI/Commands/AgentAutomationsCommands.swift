@@ -41,7 +41,7 @@ enum AgentAutomationsCommands: CommandGroup {
                 "--enabled",
                 "--owner-type",
                 "--write-scope",
-                "--require-actor-write-permission"
+                "--require-actor-write-permission",
             ],
             run: runAgentAutomationsCreateRepoAutomation
         ),
@@ -61,7 +61,7 @@ enum AgentAutomationsCommands: CommandGroup {
                 "--triggers",
                 "--prompt",
                 "--tools",
-                "--allowed-custom-agents"
+                "--allowed-custom-agents",
             ],
             run: runAgentAutomationsEditRepoAutomation
         ),
@@ -86,14 +86,14 @@ enum AgentAutomationsCommands: CommandGroup {
     }
 
     private static func runAgentAutomationsListAvailableAutomationTools(
-        _ arguments: CLIArguments,
+        _: CLIArguments,
         config: ClientConfig
     ) async throws {
         try await printAnswer(AgentAutomationsMethods.agentAutomationsListAvailableAutomationTools(config: config))
     }
 
     private static func runAgentAutomationsListAvailableAutomationTriggers(
-        _ arguments: CLIArguments,
+        _: CLIArguments,
         config: ClientConfig
     ) async throws {
         try await printAnswer(AgentAutomationsMethods.agentAutomationsListAvailableAutomationTriggers(config: config))

@@ -18,6 +18,6 @@ public final class EmojisNamespace: Sendable {
     ///
     /// Lists all the emojis available to use on GitHub.
     public func get(requestOptions: RequestOptions? = nil) async throws -> [String: String] {
-        return try await EmojisMethods.emojisGet(config: config, requestOptions: requestOptions)
+        try await EmojisMethods.emojisGet(config: config, requestOptions: requestOptions)
     }
 }

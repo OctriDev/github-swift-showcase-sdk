@@ -31,7 +31,7 @@ enum ActionsGetArtifactAndLogRetentionSettingsRepositoryCommands: CommandGroup {
             optional: [
                 "--send-write-tokens-to-workflows",
                 "--send-secrets-and-variables",
-                "--require-approval-for-fork-pr-workflows"
+                "--require-approval-for-fork-pr-workflows",
             ],
             run: runActionsSetPrivateRepoForkPrWorkflowsSettingsRepository
         ),

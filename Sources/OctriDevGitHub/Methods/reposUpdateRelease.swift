@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposUpdateReleaseOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposUpdateReleaseOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var releaseId: Int
@@ -84,7 +84,7 @@ extension ReposMethods {
     ///     that already exists in the repository. If there is already a discussion
     ///     linked to the release, this parameter is ignored. For more information, see
     ///     "Managing categories for discussions in your repository."
-    public static func reposUpdateRelease(
+    static func reposUpdateRelease(
         config: ClientConfig,
         options: ReposUpdateReleaseOptions,
         requestOptions: RequestOptions? = nil
@@ -99,7 +99,7 @@ extension ReposMethods {
                 "/",
                 sdkPathParameter("repo", options.repo),
                 "/releases/",
-                sdkPathParameter("release_id", options.releaseId)
+                sdkPathParameter("release_id", options.releaseId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -137,27 +137,27 @@ struct ReposUpdateReleaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.tagName, forKey: SdkCodingKey("tag_name"))
-        try keyedContainer.encodeIfPresent(self.targetCommitish, forKey: SdkCodingKey("target_commitish"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.draft, forKey: SdkCodingKey("draft"))
-        try keyedContainer.encodeIfPresent(self.prerelease, forKey: SdkCodingKey("prerelease"))
-        try keyedContainer.encodeIfPresent(self.makeLatest, forKey: SdkCodingKey("make_latest"))
+        try keyedContainer.encodeIfPresent(tagName, forKey: SdkCodingKey("tag_name"))
+        try keyedContainer.encodeIfPresent(targetCommitish, forKey: SdkCodingKey("target_commitish"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(draft, forKey: SdkCodingKey("draft"))
+        try keyedContainer.encodeIfPresent(prerelease, forKey: SdkCodingKey("prerelease"))
+        try keyedContainer.encodeIfPresent(makeLatest, forKey: SdkCodingKey("make_latest"))
         try keyedContainer.encodeIfPresent(
-            self.discussionCategoryName,
+            discussionCategoryName,
             forKey: SdkCodingKey("discussion_category_name")
         )
     }
 
     init(options: ReposMethods.ReposUpdateReleaseOptions) {
-        self.tagName = options.tagName
-        self.targetCommitish = options.targetCommitish
-        self.name = options.name
-        self.body = options.body
-        self.draft = options.draft
-        self.prerelease = options.prerelease
-        self.makeLatest = options.makeLatest
-        self.discussionCategoryName = options.discussionCategoryName
+        tagName = options.tagName
+        targetCommitish = options.targetCommitish
+        name = options.name
+        body = options.body
+        draft = options.draft
+        prerelease = options.prerelease
+        makeLatest = options.makeLatest
+        discussionCategoryName = options.discussionCategoryName
     }
 }

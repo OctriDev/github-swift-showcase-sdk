@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PullsNamespace {
+public extension PullsNamespace {
     /// Merges a pull request into the base branch in the background or adds it to a merge queue. Background processing
     /// allows certain types of errors to be retried and reduces the risk of timeouts for complex merges. This is the
     /// required API for merging stacked pull requests. For a stacked pull request, the operation includes all open
@@ -19,11 +19,11 @@ extension PullsNamespace {
     /// merged. If the pull request cannot be merged (e.g. because it is closed, or still a draft) this result will be
     /// returned immediately with a `400` response status. Branch protection rules and repository rules are not run at
     /// this stage, only basic pull request state checks are performed.
-    public func mergeAsync(
+    func mergeAsync(
         options: PullsMethods.PullsMergeAsyncOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestMergeAsyncResult {
-        return try await PullsMethods.pullsMergeAsync(config: config, options: options, requestOptions: requestOptions)
+        try await PullsMethods.pullsMergeAsync(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Fetches the current result of an asynchronous merge request, identified by the UUID that was returned when the
@@ -36,14 +36,14 @@ extension PullsNamespace {
     /// the eventual merge status, check if a pull request has been merged. The result of an asynchronous merge request
     /// is retained for 24 hours after its most recent update. After this window the request expires and this endpoint
     /// returns a `404` response for its UUID.
-    public func getMergeAsyncResult(
+    func getMergeAsyncResult(
         owner: String,
         repo: String,
         pullNumber: Int,
         uuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PullRequestMergeAsyncResult {
-        return try await PullsMethods.pullsGetMergeAsyncResult(
+        try await PullsMethods.pullsGetMergeAsyncResult(
             config: config,
             owner: owner,
             repo: repo,

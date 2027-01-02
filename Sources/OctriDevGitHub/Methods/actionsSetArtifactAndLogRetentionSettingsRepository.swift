@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Sets retention settings for checks, workflow runs, commit statuses, artifacts, and logs for a repository. Checks
     /// include check suites, check runs, and check annotations. These settings also apply to checks and commit statuses
     /// created by third-party integrations, and are not limited to data created by GitHub Actions. OAuth app tokens and
@@ -20,7 +20,7 @@ extension ActionsMethods {
     ///     not case sensitive.
     ///   - days: The number of days to retain checks, workflow runs, commit statuses,
     ///     artifacts, and logs
-    public static func actionsSetArtifactAndLogRetentionSettingsRepository(
+    static func actionsSetArtifactAndLogRetentionSettingsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -36,7 +36,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/artifact-and-log-retention"
+                "/actions/permissions/artifact-and-log-retention",
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,7 +56,7 @@ extension ActionsMethods {
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func actionsGetForkPrContributorApprovalPermissionsRepository(
+    static func actionsGetForkPrContributorApprovalPermissionsRepository(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -69,7 +69,7 @@ extension ActionsMethods {
                 sdkPathParameter("owner", owner),
                 "/",
                 sdkPathParameter("repo", repo),
-                "/actions/permissions/fork-pr-contributor-approval"
+                "/actions/permissions/fork-pr-contributor-approval",
             ].joined(),
             config: config,
             decoder: .json,
@@ -86,6 +86,6 @@ struct ActionsSetArtifactAndLogRetentionSettingsRepositoryRequestBody: Encodable
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.days, forKey: SdkCodingKey("days"))
+        try keyedContainer.encode(days, forKey: SdkCodingKey("days"))
     }
 }

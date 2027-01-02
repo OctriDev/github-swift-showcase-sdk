@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
+public extension ReposMethods {
     /// Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
     /// `direction`; use `page` and `per_page` to paginate the results.
     ///
@@ -23,7 +23,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListForUser(
+    static func reposListForUser(
         config: ClientConfig,
         username: String,
         type: ReposListForUserType? = nil,
@@ -43,7 +43,8 @@ extension ReposMethods {
                 SdkQueryParameter("direction", value: direction),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListForUser", options: requestOptions)
+            ], decoder: .json, operationId: "reposListForUser", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -62,7 +63,7 @@ extension ReposMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func reposListForUserPaginated(
+    static func reposListForUserPaginated(
         config: ClientConfig,
         username: String,
         type: ReposListForUserType? = nil,
@@ -86,13 +87,13 @@ extension ReposMethods {
         ) { $0.items }
     }
 
-    public struct ReposListForUserPage: Sendable {
+    struct ReposListForUserPage: Sendable {
         public let data: [MinimalRepository]
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func reposListForUserPages(
+    static func reposListForUserPages(
         config: ClientConfig,
         username: String,
         type: ReposListForUserType? = nil,
@@ -102,7 +103,7 @@ extension ReposMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReposListForUserPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await reposListForUser(
@@ -115,7 +116,9 @@ extension ReposMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(ReposListForUserPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

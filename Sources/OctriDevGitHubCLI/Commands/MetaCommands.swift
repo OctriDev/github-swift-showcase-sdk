@@ -13,11 +13,11 @@ enum MetaCommands: CommandGroup {
         "meta-get-zen": CommandHandler(run: runMetaGetZen),
     ]
 
-    private static func runMetaRoot(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runMetaRoot(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(MetaMethods.metaRoot(config: config))
     }
 
-    private static func runMetaGet(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runMetaGet(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(MetaMethods.metaGet(config: config))
     }
 
@@ -25,11 +25,11 @@ enum MetaCommands: CommandGroup {
         try await printAnswer(MetaMethods.metaGetOctocat(config: config, s: arguments.optionalString("--s")))
     }
 
-    private static func runMetaGetAllVersions(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runMetaGetAllVersions(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(MetaMethods.metaGetAllVersions(config: config))
     }
 
-    private static func runMetaGetZen(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runMetaGetZen(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(MetaMethods.metaGetZen(config: config))
     }
 }

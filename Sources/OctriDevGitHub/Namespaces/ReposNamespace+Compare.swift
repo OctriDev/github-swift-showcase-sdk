@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
     /// repository, or you can compare refs and commit SHAs that exist in different repositories within the same
     /// repository network, including fork branches. For more information about how to view a repository's network, see
@@ -25,7 +25,7 @@ extension ReposNamespace {
     /// is the most recent of the entire comparison. **Working with large comparisons** To process a response with a
     /// large number of commits, use a query parameter (`per_page` or `page`) to paginate the results. When using
     /// pagination: - The list of changed files…
-    public func compareCommits(
+    func compareCommits(
         owner: String,
         repo: String,
         basehead: String,
@@ -33,7 +33,7 @@ extension ReposNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommitComparison {
-        return try await ReposMethods.reposCompareCommits(
+        try await ReposMethods.reposCompareCommits(
             config: config,
             owner: owner,
             repo: repo,
@@ -61,7 +61,7 @@ extension ReposNamespace {
     /// is the most recent of the entire comparison. **Working with large comparisons** To process a response with a
     /// large number of commits, use a query parameter (`per_page` or `page`) to paginate the results. When using
     /// pagination: - The list of changed files…
-    public func compareCommitsPaginated(
+    func compareCommitsPaginated(
         owner: String,
         repo: String,
         basehead: String,
@@ -69,7 +69,7 @@ extension ReposNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Commit, Swift.Error> {
-        return ReposMethods.reposCompareCommitsPaginated(
+        ReposMethods.reposCompareCommitsPaginated(
             config: config,
             owner: owner,
             repo: repo,

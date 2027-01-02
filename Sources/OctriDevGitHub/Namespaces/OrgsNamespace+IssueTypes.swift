@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsNamespace {
+public extension OrgsNamespace {
     /// Lists all issue types for an organization. OAuth app tokens and personal access tokens (classic) need the
     /// read:org scope to use this endpoint.
-    public func listIssueTypes(org: String, requestOptions: RequestOptions? = nil) async throws -> [IssueType?] {
-        return try await OrgsMethods.orgsListIssueTypes(config: config, org: org, requestOptions: requestOptions)
+    func listIssueTypes(org: String, requestOptions: RequestOptions? = nil) async throws -> [IssueType?] {
+        try await OrgsMethods.orgsListIssueTypes(config: config, org: org, requestOptions: requestOptions)
     }
 
     /// Create a new issue type for an organization. You can find out more about issue types in Managing issue types in
     /// an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
     /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func createIssueType(
+    func createIssueType(
         org: String,
         name: String,
         isEnabled: Bool,
@@ -25,7 +25,7 @@ extension OrgsNamespace {
         color: OrganizationCreateIssueTypeColor? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> IssueType {
-        return try await OrgsMethods.orgsCreateIssueType(
+        try await OrgsMethods.orgsCreateIssueType(
             config: config,
             org: org,
             name: name,
@@ -39,7 +39,7 @@ extension OrgsNamespace {
     /// Updates an issue type for an organization. You can find out more about issue types in Managing issue types in an
     /// organization. To use this endpoint, the authenticated user must be an administrator for the organization. OAuth
     /// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    public func updateIssueType(
+    func updateIssueType(
         org: String,
         issueTypeId: Int,
         name: String,
@@ -48,7 +48,7 @@ extension OrgsNamespace {
         color: OrganizationUpdateIssueTypeColor? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> IssueType {
-        return try await OrgsMethods.orgsUpdateIssueType(
+        try await OrgsMethods.orgsUpdateIssueType(
             config: config,
             org: org,
             issueTypeId: issueTypeId,
@@ -64,12 +64,12 @@ extension OrgsNamespace {
     /// organization. To use this endpoint, the authenticated user must be an administrator for the organization. OAuth
     /// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
-    public func deleteIssueType(
+    func deleteIssueType(
         org: String,
         issueTypeId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrgsMethods.orgsDeleteIssueType(
+        try await OrgsMethods.orgsDeleteIssueType(
             config: config,
             org: org,
             issueTypeId: issueTypeId,

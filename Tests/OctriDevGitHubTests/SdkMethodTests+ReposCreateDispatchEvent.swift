@@ -10,23 +10,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reposCreateDispatchEvent")
         _ = try await client.repos.createDispatchEvent(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    eventType: "on-demand-test",
-                    clientPayload: example.argument("clientPayload")
-                )
+            owner: "octocat",
+            repo: "Hello-World",
+            eventType: "on-demand-test",
+            clientPayload: example.argument("clientPayload")
+        )
     }
 
     func testReposCreateDispatchEvent404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("reposCreateDispatchEvent", "404")
         await example.expectError(404) {
-        try await client.repos.createDispatchEvent(
-                    owner: "octocat",
-                    repo: "Hello-World",
-                    eventType: "on-demand-test",
-                    clientPayload: example.argument("clientPayload")
-                )
+            try await client.repos.createDispatchEvent(
+                owner: "octocat",
+                repo: "Hello-World",
+                eventType: "on-demand-test",
+                clientPayload: example.argument("clientPayload")
+            )
         }
     }
 }

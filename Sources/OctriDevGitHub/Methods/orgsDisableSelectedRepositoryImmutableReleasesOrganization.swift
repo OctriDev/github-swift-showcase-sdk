@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Removes a repository from the list of selected repositories that are enforced for immutable releases in an
     /// organization. To use this endpoint, the organization immutable releases policy for `enforced_repositories` must
     /// be configured to `selected`. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use
@@ -16,7 +16,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - repositoryId: The unique identifier of the repository.
-    public static func orgsDisableSelectedRepositoryImmutableReleasesOrganization(
+    static func orgsDisableSelectedRepositoryImmutableReleasesOrganization(
         config: ClientConfig,
         org: String,
         repositoryId: Int,
@@ -28,7 +28,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/settings/immutable-releases/repositories/",
-                sdkPathParameter("repository_id", repositoryId)
+                sdkPathParameter("repository_id", repositoryId),
             ].joined(),
             config: config,
             decoder: .empty,

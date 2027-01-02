@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Retrieves a short-lived redirect URL for downloading an artifact archive from a repository. Use `owner`, `repo`,
     /// and `artifact_id` to identify the repository and artifact; the download URL expires after one minute. Send
     /// `archive_format` as `zip`, and use an OAuth token or personal access token (classic) with the `repo` scope.
@@ -22,7 +22,7 @@ extension ActionsMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - artifactId: The unique identifier of the artifact.
-    public static func actionsDownloadArtifact(
+    static func actionsDownloadArtifact(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -40,7 +40,7 @@ extension ActionsMethods {
                 "/actions/artifacts/",
                 sdkPathParameter("artifact_id", artifactId),
                 "/",
-                sdkPathParameter("archive_format", archiveFormat)
+                sdkPathParameter("archive_format", archiveFormat),
             ].joined(),
             config: config,
             decoder: .empty,

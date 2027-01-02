@@ -33,13 +33,13 @@ public struct CodeScanningSarifsStatus: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeScanningSarifsStatus {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningSarifsStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.processingStatus = try container.sdkDecodeIfPresent(.processingStatus)
-        self.analysesUrl = try container.sdkDecodeIfPresent(.analysesUrl)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
-        if let value = self.analysesUrl {
+        processingStatus = try container.sdkDecodeIfPresent(.processingStatus)
+        analysesUrl = try container.sdkDecodeIfPresent(.analysesUrl)
+        errors = try container.sdkDecodeIfPresent(.errors)
+        if let value = analysesUrl {
             try sdkValidateUri("analyses_url", value)
         }
     }
@@ -67,12 +67,12 @@ public struct CodeScanningSarifsReceipt: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeScanningSarifsReceipt {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningSarifsReceipt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        id = try container.sdkDecodeIfPresent(.id)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }

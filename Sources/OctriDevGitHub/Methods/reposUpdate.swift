@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposMethods {
-    public struct ReposUpdateOptions: Codable, Sendable {
+public extension ReposMethods {
+    struct ReposUpdateOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var name: String?
@@ -75,7 +75,7 @@ extension ReposMethods {
             self.name = name
             self.description = description
             self.homepage = homepage
-            self.`private` = `private`
+            self.private = `private`
             self.visibility = visibility
             self.securityAndAnalysis = securityAndAnalysis
             self.hasIssues = hasIssues
@@ -182,7 +182,7 @@ extension ReposMethods {
     ///   - webCommitSignoffRequired: Either `true` to require contributors to sign
     ///     off on web-based commits, or `false` to not require contributors to sign off
     ///     on web-based commits.
-    public static func reposUpdate(
+    static func reposUpdate(
         config: ClientConfig,
         options: ReposUpdateOptions,
         requestOptions: RequestOptions? = nil
@@ -201,7 +201,7 @@ extension ReposMethods {
                 "307": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -242,78 +242,78 @@ extension ReposMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.homepage, forKey: SdkCodingKey("homepage"))
-            try keyedContainer.encodeIfPresent(self.`private`, forKey: SdkCodingKey("private"))
-            try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
-            try keyedContainer.encodeIfPresent(self.securityAndAnalysis, forKey: SdkCodingKey("security_and_analysis"))
-            try keyedContainer.encodeIfPresent(self.hasIssues, forKey: SdkCodingKey("has_issues"))
-            try keyedContainer.encodeIfPresent(self.hasProjects, forKey: SdkCodingKey("has_projects"))
-            try keyedContainer.encodeIfPresent(self.hasWiki, forKey: SdkCodingKey("has_wiki"))
-            try keyedContainer.encodeIfPresent(self.hasPullRequests, forKey: SdkCodingKey("has_pull_requests"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(homepage, forKey: SdkCodingKey("homepage"))
+            try keyedContainer.encodeIfPresent(self.private, forKey: SdkCodingKey("private"))
+            try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
+            try keyedContainer.encodeIfPresent(securityAndAnalysis, forKey: SdkCodingKey("security_and_analysis"))
+            try keyedContainer.encodeIfPresent(hasIssues, forKey: SdkCodingKey("has_issues"))
+            try keyedContainer.encodeIfPresent(hasProjects, forKey: SdkCodingKey("has_projects"))
+            try keyedContainer.encodeIfPresent(hasWiki, forKey: SdkCodingKey("has_wiki"))
+            try keyedContainer.encodeIfPresent(hasPullRequests, forKey: SdkCodingKey("has_pull_requests"))
             try keyedContainer.encodeIfPresent(
-                self.pullRequestCreationPolicy,
+                pullRequestCreationPolicy,
                 forKey: SdkCodingKey("pull_request_creation_policy")
             )
-            try keyedContainer.encodeIfPresent(self.isTemplate, forKey: SdkCodingKey("is_template"))
-            try keyedContainer.encodeIfPresent(self.defaultBranch, forKey: SdkCodingKey("default_branch"))
-            try keyedContainer.encodeIfPresent(self.allowSquashMerge, forKey: SdkCodingKey("allow_squash_merge"))
-            try keyedContainer.encodeIfPresent(self.allowMergeCommit, forKey: SdkCodingKey("allow_merge_commit"))
-            try keyedContainer.encodeIfPresent(self.allowRebaseMerge, forKey: SdkCodingKey("allow_rebase_merge"))
-            try keyedContainer.encodeIfPresent(self.allowAutoMerge, forKey: SdkCodingKey("allow_auto_merge"))
-            try keyedContainer.encodeIfPresent(self.deleteBranchOnMerge, forKey: SdkCodingKey("delete_branch_on_merge"))
-            try keyedContainer.encodeIfPresent(self.allowUpdateBranch, forKey: SdkCodingKey("allow_update_branch"))
+            try keyedContainer.encodeIfPresent(isTemplate, forKey: SdkCodingKey("is_template"))
+            try keyedContainer.encodeIfPresent(defaultBranch, forKey: SdkCodingKey("default_branch"))
+            try keyedContainer.encodeIfPresent(allowSquashMerge, forKey: SdkCodingKey("allow_squash_merge"))
+            try keyedContainer.encodeIfPresent(allowMergeCommit, forKey: SdkCodingKey("allow_merge_commit"))
+            try keyedContainer.encodeIfPresent(allowRebaseMerge, forKey: SdkCodingKey("allow_rebase_merge"))
+            try keyedContainer.encodeIfPresent(allowAutoMerge, forKey: SdkCodingKey("allow_auto_merge"))
+            try keyedContainer.encodeIfPresent(deleteBranchOnMerge, forKey: SdkCodingKey("delete_branch_on_merge"))
+            try keyedContainer.encodeIfPresent(allowUpdateBranch, forKey: SdkCodingKey("allow_update_branch"))
             try keyedContainer.encodeIfPresent(
-                self.useSquashPrTitleAsDefault,
+                useSquashPrTitleAsDefault,
                 forKey: SdkCodingKey("use_squash_pr_title_as_default")
             )
             try keyedContainer.encodeIfPresent(
-                self.squashMergeCommitTitle,
+                squashMergeCommitTitle,
                 forKey: SdkCodingKey("squash_merge_commit_title")
             )
             try keyedContainer.encodeIfPresent(
-                self.squashMergeCommitMessage,
+                squashMergeCommitMessage,
                 forKey: SdkCodingKey("squash_merge_commit_message")
             )
-            try keyedContainer.encodeIfPresent(self.mergeCommitTitle, forKey: SdkCodingKey("merge_commit_title"))
-            try keyedContainer.encodeIfPresent(self.mergeCommitMessage, forKey: SdkCodingKey("merge_commit_message"))
-            try keyedContainer.encodeIfPresent(self.archived, forKey: SdkCodingKey("archived"))
-            try keyedContainer.encodeIfPresent(self.allowForking, forKey: SdkCodingKey("allow_forking"))
+            try keyedContainer.encodeIfPresent(mergeCommitTitle, forKey: SdkCodingKey("merge_commit_title"))
+            try keyedContainer.encodeIfPresent(mergeCommitMessage, forKey: SdkCodingKey("merge_commit_message"))
+            try keyedContainer.encodeIfPresent(archived, forKey: SdkCodingKey("archived"))
+            try keyedContainer.encodeIfPresent(allowForking, forKey: SdkCodingKey("allow_forking"))
             try keyedContainer.encodeIfPresent(
-                self.webCommitSignoffRequired,
+                webCommitSignoffRequired,
                 forKey: SdkCodingKey("web_commit_signoff_required")
             )
         }
 
         init(options: ReposUpdateOptions) {
-            self.name = options.name
-            self.description = options.description
-            self.homepage = options.homepage
-            self.`private` = options.`private`
-            self.visibility = options.visibility
-            self.securityAndAnalysis = options.securityAndAnalysis
-            self.hasIssues = options.hasIssues
-            self.hasProjects = options.hasProjects
-            self.hasWiki = options.hasWiki
-            self.hasPullRequests = options.hasPullRequests
-            self.pullRequestCreationPolicy = options.pullRequestCreationPolicy
-            self.isTemplate = options.isTemplate
-            self.defaultBranch = options.defaultBranch
-            self.allowSquashMerge = options.allowSquashMerge
-            self.allowMergeCommit = options.allowMergeCommit
-            self.allowRebaseMerge = options.allowRebaseMerge
-            self.allowAutoMerge = options.allowAutoMerge
-            self.deleteBranchOnMerge = options.deleteBranchOnMerge
-            self.allowUpdateBranch = options.allowUpdateBranch
-            self.useSquashPrTitleAsDefault = options.useSquashPrTitleAsDefault
-            self.squashMergeCommitTitle = options.squashMergeCommitTitle
-            self.squashMergeCommitMessage = options.squashMergeCommitMessage
-            self.mergeCommitTitle = options.mergeCommitTitle
-            self.mergeCommitMessage = options.mergeCommitMessage
-            self.archived = options.archived
-            self.allowForking = options.allowForking
-            self.webCommitSignoffRequired = options.webCommitSignoffRequired
+            name = options.name
+            description = options.description
+            homepage = options.homepage
+            self.private = options.private
+            visibility = options.visibility
+            securityAndAnalysis = options.securityAndAnalysis
+            hasIssues = options.hasIssues
+            hasProjects = options.hasProjects
+            hasWiki = options.hasWiki
+            hasPullRequests = options.hasPullRequests
+            pullRequestCreationPolicy = options.pullRequestCreationPolicy
+            isTemplate = options.isTemplate
+            defaultBranch = options.defaultBranch
+            allowSquashMerge = options.allowSquashMerge
+            allowMergeCommit = options.allowMergeCommit
+            allowRebaseMerge = options.allowRebaseMerge
+            allowAutoMerge = options.allowAutoMerge
+            deleteBranchOnMerge = options.deleteBranchOnMerge
+            allowUpdateBranch = options.allowUpdateBranch
+            useSquashPrTitleAsDefault = options.useSquashPrTitleAsDefault
+            squashMergeCommitTitle = options.squashMergeCommitTitle
+            squashMergeCommitMessage = options.squashMergeCommitMessage
+            mergeCommitTitle = options.mergeCommitTitle
+            mergeCommitMessage = options.mergeCommitMessage
+            archived = options.archived
+            allowForking = options.allowForking
+            webCommitSignoffRequired = options.webCommitSignoffRequired
         }
     }
 }

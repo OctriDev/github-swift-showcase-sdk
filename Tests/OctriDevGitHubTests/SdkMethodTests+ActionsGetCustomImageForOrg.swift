@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actionsGetCustomImageForOrg")
         let actual = try await client.actions.getCustomImageForOrg(
-                    org: "org",
-                    imageDefinitionId: 30
-                )
+            org: "org",
+            imageDefinitionId: 30
+        )
         try example.expect(actual)
     }
 }

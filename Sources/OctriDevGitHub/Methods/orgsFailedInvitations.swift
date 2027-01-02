@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
     /// failed and the reason for the failure.
     ///
@@ -17,7 +17,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListFailedInvitations(
+    static func orgsListFailedInvitations(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -35,7 +35,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListFailedInvitations",
             options: requestOptions,
-            errors: ["404": BasicError.self])
+            errors: ["404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -48,7 +49,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListFailedInvitationsPaginated(
+    static func orgsListFailedInvitationsPaginated(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
@@ -66,20 +67,20 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListFailedInvitationsPage: Sendable {
+    struct OrgsListFailedInvitationsPage: Sendable {
         public let data: [OrganizationInvitation]
         public let items: [OrganizationInvitation]
         public let hasMore: Bool
     }
 
-    public static func orgsListFailedInvitationsPages(
+    static func orgsListFailedInvitationsPages(
         config: ClientConfig,
         org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListFailedInvitationsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListFailedInvitations(
@@ -89,7 +90,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(OrgsListFailedInvitationsPage(data: pageItems, items: pageItems, hasMore: true))
                 pageNumber += 1
             }

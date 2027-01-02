@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Delete an artifact attestation by unique ID that is associated with a repository owned by a user.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
     ///   - attestationId: Attestation ID
-    public static func usersDeleteAttestationsById(
+    static func usersDeleteAttestationsById(
         config: ClientConfig,
         username: String,
         attestationId: Int,
@@ -25,7 +25,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("username", username),
                 "/attestations/",
-                sdkPathParameter("attestation_id", attestationId)
+                sdkPathParameter("attestation_id", attestationId),
             ].joined(),
             config: config,
             decoder: .empty,

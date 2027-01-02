@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
     /// values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
     /// returns the updated project item.
@@ -19,7 +19,7 @@ extension ProjectsMethods {
     ///   - username: The handle for the GitHub user account.
     ///   - itemId: The unique identifier of the project item.
     ///   - fields: A list of field updates to apply.
-    public static func projectsUpdateItemForUser(
+    static func projectsUpdateItemForUser(
         config: ClientConfig,
         projectNumber: Int,
         username: String,
@@ -37,7 +37,7 @@ extension ProjectsMethods {
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
                 "/items/",
-                sdkPathParameter("item_id", itemId)
+                sdkPathParameter("item_id", itemId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -48,7 +48,7 @@ extension ProjectsMethods {
                 "401": BasicError.self,
                 "403": BasicError.self,
                 "404": BasicError.self,
-                "422": ValidationError.self
+                "422": ValidationError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -64,7 +64,7 @@ extension ProjectsMethods {
     ///   - projectNumber: The project's number.
     ///   - username: The handle for the GitHub user account.
     ///   - itemId: The unique identifier of the project item.
-    public static func projectsDeleteItemForUser(
+    static func projectsDeleteItemForUser(
         config: ClientConfig,
         projectNumber: Int,
         username: String,
@@ -79,7 +79,7 @@ extension ProjectsMethods {
                 "/projectsV2/",
                 sdkPathParameter("project_number", projectNumber),
                 "/items/",
-                sdkPathParameter("item_id", itemId)
+                sdkPathParameter("item_id", itemId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -96,6 +96,6 @@ struct ProjectsUpdateItemForUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.fields, forKey: SdkCodingKey("fields"))
+        try keyedContainer.encode(fields, forKey: SdkCodingKey("fields"))
     }
 }

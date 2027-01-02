@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CopilotMethods {
+public extension CopilotMethods {
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Lists all Copilot seats for which an
     /// organization with a Copilot Business or Copilot Enterprise subscription is currently being billed. Only
     /// organization owners can view assigned seats. Each seat object contains information about the assigned user's
@@ -22,7 +22,7 @@ extension CopilotMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func copilotListCopilotSeats(
+    static func copilotListCopilotSeats(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -40,7 +40,8 @@ extension CopilotMethods {
             decoder: .json,
             operationId: "copilotListCopilotSeats",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -58,7 +59,7 @@ extension CopilotMethods {
     ///     "Using pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func copilotListCopilotSeatsPaginated(
+    static func copilotListCopilotSeatsPaginated(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
@@ -76,20 +77,20 @@ extension CopilotMethods {
         ) { $0.items }
     }
 
-    public struct CopilotListCopilotSeatsPage: Sendable {
+    struct CopilotListCopilotSeatsPage: Sendable {
         public let data: CopilotListCopilotSeatsResponse
         public let items: [CopilotSeatDetails]
         public let hasMore: Bool
     }
 
-    public static func copilotListCopilotSeatsPages(
+    static func copilotListCopilotSeatsPages(
         config: ClientConfig,
         org: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CopilotListCopilotSeatsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await copilotListCopilotSeats(
@@ -100,12 +101,16 @@ extension CopilotMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.seats ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     CopilotListCopilotSeatsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

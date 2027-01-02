@@ -9,7 +9,7 @@ import Foundation
 
 public enum SearchMethods {}
 
-extension SearchMethods {
+public extension SearchMethods {
     /// Searches for query terms inside of a file. This method returns up to 100 results [per
     /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for code, you can
     /// get text match metadata for the file **content** and file **path** fields when you pass the `text-match` media
@@ -42,7 +42,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchCode(
+    static func searchCode(
         config: ClientConfig,
         q: String,
         sort: SearchCodeSort? = nil,
@@ -65,7 +65,8 @@ extension SearchMethods {
             decoder: .json,
             operationId: "searchCode",
             options: requestOptions,
-            errors: ["403": BasicError.self, "422": ValidationError.self, "503": ServiceUnavailable.self])
+            errors: ["403": BasicError.self, "422": ValidationError.self, "503": ServiceUnavailable.self]
+        )
         return responseEnvelope.data
     }
 
@@ -101,7 +102,7 @@ extension SearchMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func searchCodePaginated(
+    static func searchCodePaginated(
         config: ClientConfig,
         q: String,
         sort: SearchCodeSort? = nil,
@@ -123,13 +124,13 @@ extension SearchMethods {
         ) { $0.items }
     }
 
-    public struct SearchCodePage: Sendable {
+    struct SearchCodePage: Sendable {
         public let data: SearchCodeResponse
         public let items: [CodeSearchResultItem]
         public let hasMore: Bool
     }
 
-    public static func searchCodePages(
+    static func searchCodePages(
         config: ClientConfig,
         q: String,
         sort: SearchCodeSort? = nil,
@@ -138,7 +139,7 @@ extension SearchMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SearchCodePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await searchCode(
@@ -151,10 +152,14 @@ extension SearchMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.items
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(SearchCodePage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

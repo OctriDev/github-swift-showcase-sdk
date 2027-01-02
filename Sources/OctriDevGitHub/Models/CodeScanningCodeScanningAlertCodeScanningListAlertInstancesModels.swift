@@ -66,19 +66,19 @@ public struct CodeScanningAlertInstanceList: Codable, Sendable, SdkResource {
     }
 }
 
-extension CodeScanningAlertInstanceList {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAlertInstanceList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.analysisKey = try container.sdkDecodeIfPresent(.analysisKey)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.commitSha = try container.sdkDecodeIfPresent(.commitSha)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.location = try container.sdkDecodeIfPresent(.location)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.classifications = try container.sdkDecodeIfPresent(.classifications)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        analysisKey = try container.sdkDecodeIfPresent(.analysisKey)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        category = try container.sdkDecodeIfPresent(.category)
+        state = try container.sdkDecodeIfPresent(.state)
+        commitSha = try container.sdkDecodeIfPresent(.commitSha)
+        message = try container.sdkDecodeIfPresent(.message)
+        location = try container.sdkDecodeIfPresent(.location)
+        htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        classifications = try container.sdkDecodeIfPresent(.classifications)
     }
 }
 
@@ -94,10 +94,10 @@ public struct CodeScanningAlertInstanceListMessage: Codable, Sendable {
     }
 }
 
-extension CodeScanningAlertInstanceListMessage {
-    public init(from decoder: Decoder) throws {
+public extension CodeScanningAlertInstanceListMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 

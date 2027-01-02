@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// When an organization member is converted to an outside collaborator, they'll only have access to the
     /// repositories that their current team membership allows. The user will no longer be a member of the organization.
     /// For more information, see "Converting an organization member to an outside collaborator". Converting an
@@ -19,7 +19,7 @@ extension OrgsMethods {
     ///   - username: The handle for the GitHub user account.
     ///   - async: When set to `true`, the request will be performed asynchronously.
     ///     Returns a 202 status code when the job is successfully queued.
-    public static func orgsConvertMemberToOutsideCollaborator(
+    static func orgsConvertMemberToOutsideCollaborator(
         config: ClientConfig,
         org: String,
         username: String,
@@ -34,7 +34,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/outside_collaborators/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             body: requestBody,
@@ -51,7 +51,7 @@ extension OrgsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - username: The handle for the GitHub user account.
-    public static func orgsRemoveOutsideCollaborator(
+    static func orgsRemoveOutsideCollaborator(
         config: ClientConfig,
         org: String,
         username: String,
@@ -63,7 +63,7 @@ extension OrgsMethods {
                 "/orgs/",
                 sdkPathParameter("org", org),
                 "/outside_collaborators/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -80,6 +80,6 @@ struct OrgsConvertMemberToOutsideCollaboratorRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.async, forKey: SdkCodingKey("async"))
+        try keyedContainer.encodeIfPresent(async, forKey: SdkCodingKey("async"))
     }
 }

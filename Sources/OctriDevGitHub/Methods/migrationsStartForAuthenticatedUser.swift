@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MigrationsMethods {
-    public struct MigrationsStartForAuthenticatedUserOptions: Codable, Sendable {
+public extension MigrationsMethods {
+    struct MigrationsStartForAuthenticatedUserOptions: Codable, Sendable {
         public var repositories: [String]
         public var lockRepositories: Bool?
         public var excludeMetadata: Bool?
@@ -62,7 +62,7 @@ extension MigrationsMethods {
     ///   - orgMetadataOnly: Indicates whether this should only include organization
     ///     metadata (repositories array should be empty and will ignore other flags).
     ///   - exclude: Exclude attributes from the API response to improve performance
-    public static func migrationsStartForAuthenticatedUser(
+    static func migrationsStartForAuthenticatedUser(
         config: ClientConfig,
         options: MigrationsStartForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -105,26 +105,26 @@ struct MigrationsStartForAuthenticatedUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.repositories, forKey: SdkCodingKey("repositories"))
-        try keyedContainer.encodeIfPresent(self.lockRepositories, forKey: SdkCodingKey("lock_repositories"))
-        try keyedContainer.encodeIfPresent(self.excludeMetadata, forKey: SdkCodingKey("exclude_metadata"))
-        try keyedContainer.encodeIfPresent(self.excludeGitData, forKey: SdkCodingKey("exclude_git_data"))
-        try keyedContainer.encodeIfPresent(self.excludeAttachments, forKey: SdkCodingKey("exclude_attachments"))
-        try keyedContainer.encodeIfPresent(self.excludeReleases, forKey: SdkCodingKey("exclude_releases"))
-        try keyedContainer.encodeIfPresent(self.excludeOwnerProjects, forKey: SdkCodingKey("exclude_owner_projects"))
-        try keyedContainer.encodeIfPresent(self.orgMetadataOnly, forKey: SdkCodingKey("org_metadata_only"))
-        try keyedContainer.encodeIfPresent(self.exclude, forKey: SdkCodingKey("exclude"))
+        try keyedContainer.encode(repositories, forKey: SdkCodingKey("repositories"))
+        try keyedContainer.encodeIfPresent(lockRepositories, forKey: SdkCodingKey("lock_repositories"))
+        try keyedContainer.encodeIfPresent(excludeMetadata, forKey: SdkCodingKey("exclude_metadata"))
+        try keyedContainer.encodeIfPresent(excludeGitData, forKey: SdkCodingKey("exclude_git_data"))
+        try keyedContainer.encodeIfPresent(excludeAttachments, forKey: SdkCodingKey("exclude_attachments"))
+        try keyedContainer.encodeIfPresent(excludeReleases, forKey: SdkCodingKey("exclude_releases"))
+        try keyedContainer.encodeIfPresent(excludeOwnerProjects, forKey: SdkCodingKey("exclude_owner_projects"))
+        try keyedContainer.encodeIfPresent(orgMetadataOnly, forKey: SdkCodingKey("org_metadata_only"))
+        try keyedContainer.encodeIfPresent(exclude, forKey: SdkCodingKey("exclude"))
     }
 
     init(options: MigrationsMethods.MigrationsStartForAuthenticatedUserOptions) {
-        self.repositories = options.repositories
-        self.lockRepositories = options.lockRepositories
-        self.excludeMetadata = options.excludeMetadata
-        self.excludeGitData = options.excludeGitData
-        self.excludeAttachments = options.excludeAttachments
-        self.excludeReleases = options.excludeReleases
-        self.excludeOwnerProjects = options.excludeOwnerProjects
-        self.orgMetadataOnly = options.orgMetadataOnly
-        self.exclude = options.exclude
+        repositories = options.repositories
+        lockRepositories = options.lockRepositories
+        excludeMetadata = options.excludeMetadata
+        excludeGitData = options.excludeGitData
+        excludeAttachments = options.excludeAttachments
+        excludeReleases = options.excludeReleases
+        excludeOwnerProjects = options.excludeOwnerProjects
+        orgMetadataOnly = options.orgMetadataOnly
+        exclude = options.exclude
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionsMethods {
+public extension ActionsMethods {
     /// Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
     /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
     /// repository.
@@ -25,7 +25,7 @@ extension ActionsMethods {
     ///   - name: The name field of an artifact. When specified, only artifacts with
     ///     this name will be returned.
     ///   - direction: The direction to sort the results by.
-    public static func actionsListWorkflowRunArtifacts(
+    static func actionsListWorkflowRunArtifacts(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -45,7 +45,7 @@ extension ActionsMethods {
                 sdkPathParameter("repo", repo),
                 "/actions/runs/",
                 sdkPathParameter("run_id", runId),
-                "/artifacts"
+                "/artifacts",
             ].joined(),
             config: config,
             query: [
@@ -53,7 +53,8 @@ extension ActionsMethods {
                 SdkQueryParameter("page", value: page),
                 SdkQueryParameter("name", value: name),
                 SdkQueryParameter("direction", value: direction),
-            ], decoder: .json, operationId: "actionsListWorkflowRunArtifacts", options: requestOptions)
+            ], decoder: .json, operationId: "actionsListWorkflowRunArtifacts", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -74,7 +75,7 @@ extension ActionsMethods {
     ///   - name: The name field of an artifact. When specified, only artifacts with
     ///     this name will be returned.
     ///   - direction: The direction to sort the results by.
-    public static func actionsListWorkflowRunArtifactsPaginated(
+    static func actionsListWorkflowRunArtifactsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -100,13 +101,13 @@ extension ActionsMethods {
         ) { $0.items }
     }
 
-    public struct ActionsListWorkflowRunArtifactsPage: Sendable {
+    struct ActionsListWorkflowRunArtifactsPage: Sendable {
         public let data: ActionsListWorkflowRunArtifactsResponse
         public let items: [Artifact]
         public let hasMore: Bool
     }
 
-    public static func actionsListWorkflowRunArtifactsPages(
+    static func actionsListWorkflowRunArtifactsPages(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -117,7 +118,7 @@ extension ActionsMethods {
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ActionsListWorkflowRunArtifactsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await actionsListWorkflowRunArtifacts(
@@ -132,12 +133,16 @@ extension ActionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.artifacts
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = true
                 pageContinuation.yield(
                     ActionsListWorkflowRunArtifactsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

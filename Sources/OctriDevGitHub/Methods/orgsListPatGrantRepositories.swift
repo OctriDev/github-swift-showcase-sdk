@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrgsMethods {
+public extension OrgsMethods {
     /// Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this
     /// endpoint.
     ///
@@ -18,7 +18,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListPatGrantRepositories(
+    static func orgsListPatGrantRepositories(
         config: ClientConfig,
         org: String,
         patId: Int,
@@ -33,7 +33,7 @@ extension OrgsMethods {
                 sdkPathParameter("org", org),
                 "/personal-access-tokens/",
                 sdkPathParameter("pat_id", patId),
-                "/repositories"
+                "/repositories",
             ].joined(),
             config: config,
             query: [
@@ -43,7 +43,8 @@ extension OrgsMethods {
             decoder: .json,
             operationId: "orgsListPatGrantRepositories",
             options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
+            errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -57,7 +58,7 @@ extension OrgsMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func orgsListPatGrantRepositoriesPaginated(
+    static func orgsListPatGrantRepositoriesPaginated(
         config: ClientConfig,
         org: String,
         patId: Int,
@@ -77,13 +78,13 @@ extension OrgsMethods {
         ) { $0.items }
     }
 
-    public struct OrgsListPatGrantRepositoriesPage: Sendable {
+    struct OrgsListPatGrantRepositoriesPage: Sendable {
         public let data: [MinimalRepository]
         public let items: [MinimalRepository]
         public let hasMore: Bool
     }
 
-    public static func orgsListPatGrantRepositoriesPages(
+    static func orgsListPatGrantRepositoriesPages(
         config: ClientConfig,
         org: String,
         patId: Int,
@@ -91,7 +92,7 @@ extension OrgsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrgsListPatGrantRepositoriesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await orgsListPatGrantRepositories(
@@ -102,7 +103,9 @@ extension OrgsMethods {
                     page: pageNumber,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     OrgsListPatGrantRepositoriesPage(data: pageItems, items: pageItems, hasMore: true)
                 )

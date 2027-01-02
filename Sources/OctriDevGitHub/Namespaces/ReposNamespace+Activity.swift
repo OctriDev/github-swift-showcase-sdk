@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReposNamespace {
+public extension ReposNamespace {
     /// Lists a detailed history of changes to a repository, such as pushes, merges, force pushes, and branch changes,
     /// and associates these changes with commits and users. For more information about viewing repository activity, see
     /// "Viewing activity and data for your repository."
-    public func listActivities(
+    func listActivities(
         options: ReposMethods.ReposListActivitiesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Activity] {
-        return try await ReposMethods.reposListActivities(
+        try await ReposMethods.reposListActivities(
             config: config,
             options: options,
             requestOptions: requestOptions

@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testUsersDeleteGpgKeyForAuthenticatedUser() async throws {
         let client = try mockClient()
         _ = try await client.users.deleteGpgKeyForAuthenticatedUser(
-                    gpgKeyId: 1
-                )
+            gpgKeyId: 1
+        )
     }
 
     func testUsersDeleteGpgKeyForAuthenticatedUser401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("usersDeleteGpgKeyForAuthenticatedUser", "401")
         await example.expectError(401) {
-        try await client.users.deleteGpgKeyForAuthenticatedUser(
-                    gpgKeyId: 1
-                )
+            try await client.users.deleteGpgKeyForAuthenticatedUser(
+                gpgKeyId: 1
+            )
         }
     }
 }

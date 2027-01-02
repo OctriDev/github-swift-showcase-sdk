@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// List all projects owned by a specific user accessible by the authenticated user.
     ///
     /// - Parameters:
@@ -21,7 +21,7 @@ extension ProjectsMethods {
     ///     pagination in the REST API."
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
-    public static func projectsListForUser(
+    static func projectsListForUser(
         config: ClientConfig,
         username: String,
         q: String? = nil,
@@ -43,7 +43,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projectsListForUser",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -55,7 +56,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - projectNumber: The project's number.
     ///   - username: The handle for the GitHub user account.
-    public static func projectsGetForUser(
+    static func projectsGetForUser(
         config: ClientConfig,
         projectNumber: Int,
         username: String,
@@ -67,7 +68,7 @@ extension ProjectsMethods {
                 "/users/",
                 sdkPathParameter("username", username),
                 "/projectsV2/",
-                sdkPathParameter("project_number", projectNumber)
+                sdkPathParameter("project_number", projectNumber),
             ].joined(),
             config: config,
             decoder: .json,

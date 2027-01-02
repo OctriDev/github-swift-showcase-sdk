@@ -40,7 +40,7 @@ enum OrgsCommands: CommandGroup {
                 "--secret-scanning-push-protection-enabled-for-new-repositories",
                 "--secret-scanning-push-protection-custom-link-enabled",
                 "--secret-scanning-push-protection-custom-link",
-                "--deploy-keys-enabled-for-repositories"
+                "--deploy-keys-enabled-for-repositories",
             ],
             run: runOrgsUpdate
         ),

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PackagesMethods {
+public extension PackagesMethods {
     /// Lists package versions for a package owned by an organization. OAuth app tokens and personal access tokens
     /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
     /// GitHub Packages."
@@ -26,7 +26,7 @@ extension PackagesMethods {
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - state: The state of the package, either active or deleted.
-    public static func packagesGetAllPackageVersionsForPackageOwnedByOrg(
+    static func packagesGetAllPackageVersionsForPackageOwnedByOrg(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -45,7 +45,7 @@ extension PackagesMethods {
                 sdkPathParameter("package_type", packageType),
                 "/",
                 sdkPathParameter("package_name", packageName),
-                "/versions"
+                "/versions",
             ].joined(),
             config: config,
             query: [
@@ -56,7 +56,8 @@ extension PackagesMethods {
             decoder: .json,
             operationId: "packagesGetAllPackageVersionsForPackageOwnedByOrg",
             options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
+            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -78,7 +79,7 @@ extension PackagesMethods {
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - state: The state of the package, either active or deleted.
-    public static func packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated(
+    static func packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -102,13 +103,13 @@ extension PackagesMethods {
         ) { $0.items }
     }
 
-    public struct PackagesGetAllPackageVersionsForPackageOwnedByOrgPage: Sendable {
+    struct PackagesGetAllPackageVersionsForPackageOwnedByOrgPage: Sendable {
         public let data: [PackageVersion]
         public let items: [PackageVersion]
         public let hasMore: Bool
     }
 
-    public static func packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
+    static func packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
         config: ClientConfig,
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -118,7 +119,7 @@ extension PackagesMethods {
         state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PackagesGetAllPackageVersionsForPackageOwnedByOrgPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageItems = try await packagesGetAllPackageVersionsForPackageOwnedByOrg(
@@ -131,7 +132,9 @@ extension PackagesMethods {
                     state: state,
                     requestOptions: requestOptions
                 )
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 pageContinuation.yield(
                     PackagesGetAllPackageVersionsForPackageOwnedByOrgPage(
                         data: pageItems,

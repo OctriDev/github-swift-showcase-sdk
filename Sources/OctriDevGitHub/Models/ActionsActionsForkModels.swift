@@ -36,13 +36,13 @@ public struct ActionsForkPrWorkflowsPrivateRepos: Codable, Sendable, SdkResource
     }
 }
 
-extension ActionsForkPrWorkflowsPrivateRepos {
-    public init(from decoder: Decoder) throws {
+public extension ActionsForkPrWorkflowsPrivateRepos {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runWorkflowsFromForkPullRequests = try container.sdkDecodeRequired(.runWorkflowsFromForkPullRequests)
-        self.sendWriteTokensToWorkflows = try container.sdkDecodeRequired(.sendWriteTokensToWorkflows)
-        self.sendSecretsAndVariables = try container.sdkDecodeRequired(.sendSecretsAndVariables)
-        self.requireApprovalForForkPrWorkflows = try container.sdkDecodeRequired(.requireApprovalForForkPrWorkflows)
+        runWorkflowsFromForkPullRequests = try container.sdkDecodeRequired(.runWorkflowsFromForkPullRequests)
+        sendWriteTokensToWorkflows = try container.sdkDecodeRequired(.sendWriteTokensToWorkflows)
+        sendSecretsAndVariables = try container.sdkDecodeRequired(.sendSecretsAndVariables)
+        requireApprovalForForkPrWorkflows = try container.sdkDecodeRequired(.requireApprovalForForkPrWorkflows)
     }
 }
 
@@ -60,10 +60,10 @@ public struct ActionsForkPrContributorApproval: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActionsForkPrContributorApproval {
-    public init(from decoder: Decoder) throws {
+public extension ActionsForkPrContributorApproval {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.approvalPolicy = try container.sdkDecodeRequired(.approvalPolicy)
+        approvalPolicy = try container.sdkDecodeRequired(.approvalPolicy)
     }
 }
 
@@ -99,13 +99,13 @@ public struct ActionsForkPrWorkflowsPrivateReposRequest: Codable, Sendable {
     }
 }
 
-extension ActionsForkPrWorkflowsPrivateReposRequest {
-    public init(from decoder: Decoder) throws {
+public extension ActionsForkPrWorkflowsPrivateReposRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runWorkflowsFromForkPullRequests = try container.sdkDecodeRequired(.runWorkflowsFromForkPullRequests)
-        self.sendWriteTokensToWorkflows = try container.sdkDecodeIfPresent(.sendWriteTokensToWorkflows)
-        self.sendSecretsAndVariables = try container.sdkDecodeIfPresent(.sendSecretsAndVariables)
-        self.requireApprovalForForkPrWorkflows = try container.sdkDecodeIfPresent(.requireApprovalForForkPrWorkflows)
+        runWorkflowsFromForkPullRequests = try container.sdkDecodeRequired(.runWorkflowsFromForkPullRequests)
+        sendWriteTokensToWorkflows = try container.sdkDecodeIfPresent(.sendWriteTokensToWorkflows)
+        sendSecretsAndVariables = try container.sdkDecodeIfPresent(.sendSecretsAndVariables)
+        requireApprovalForForkPrWorkflows = try container.sdkDecodeIfPresent(.requireApprovalForForkPrWorkflows)
     }
 }
 

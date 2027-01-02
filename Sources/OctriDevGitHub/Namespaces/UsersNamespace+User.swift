@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// OAuth app tokens and personal access tokens (classic) need the `read:user` scope, or the broader `user` scope,
     /// for this endpoint to return the private user response. The private user response includes additional fields such
     /// as `private_gists`, `total_private_repos`, `owned_private_repos`, `disk_usage`, `collaborators`, and
@@ -15,18 +15,18 @@ extension UsersNamespace {
     /// public user response types are unrelated to the private profile setting. A token without scopes still
     /// authenticates as the token's owner, so values subject to private profile visibility, such as `followers` and
     /// `following`, may differ from an unauthenticated response.
-    public func getAuthenticated(requestOptions: RequestOptions? = nil) async throws -> UsersGetAuthenticatedResponse {
-        return try await UsersMethods.usersGetAuthenticated(config: config, requestOptions: requestOptions)
+    func getAuthenticated(requestOptions: RequestOptions? = nil) async throws -> UsersGetAuthenticatedResponse {
+        try await UsersMethods.usersGetAuthenticated(config: config, requestOptions: requestOptions)
     }
 
     /// **Note:** If your email is set to private and you send an `email` parameter as part of this request to update
     /// your profile, your privacy settings are still enforced: the email address will not be displayed on your public
     /// profile or via the API.
-    public func updateAuthenticated(
+    func updateAuthenticated(
         options: UsersMethods.UsersUpdateAuthenticatedOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrivateUser {
-        return try await UsersMethods.usersUpdateAuthenticated(
+        try await UsersMethods.usersUpdateAuthenticated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,12 +34,12 @@ extension UsersNamespace {
     }
 
     /// List the users you've blocked on your personal account.
-    public func listBlockedByAuthenticatedUser(
+    func listBlockedByAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await UsersMethods.usersListBlockedByAuthenticatedUser(
+        try await UsersMethods.usersListBlockedByAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -48,12 +48,12 @@ extension UsersNamespace {
     }
 
     /// List the users you've blocked on your personal account.
-    public func listBlockedByAuthenticatedUserPaginated(
+    func listBlockedByAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return UsersMethods.usersListBlockedByAuthenticatedUserPaginated(
+        UsersMethods.usersListBlockedByAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -64,8 +64,8 @@ extension UsersNamespace {
     /// Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the given user is not
     /// blocked by the authenticated user, or if the given user account has been identified as spam by GitHub.
     @discardableResult
-    public func checkBlocked(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersCheckBlocked(
+    func checkBlocked(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
+        try await UsersMethods.usersCheckBlocked(
             config: config,
             username: username,
             requestOptions: requestOptions
@@ -75,8 +75,8 @@ extension UsersNamespace {
     /// Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is
     /// returned.
     @discardableResult
-    public func block(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersBlock(config: config, username: username, requestOptions: requestOptions)
+    func block(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
+        try await UsersMethods.usersBlock(config: config, username: username, requestOptions: requestOptions)
     }
 
     /// Removes a user from the authenticated user's block list. Use `username` to identify the account to unblock; the
@@ -84,16 +84,16 @@ extension UsersNamespace {
     ///
     /// Unblocks the given user and returns a 204.
     @discardableResult
-    public func unblock(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersUnblock(config: config, username: username, requestOptions: requestOptions)
+    func unblock(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
+        try await UsersMethods.usersUnblock(config: config, username: username, requestOptions: requestOptions)
     }
 
     /// Sets the visibility for your primary email addresses.
-    public func setPrimaryEmailVisibilityForAuthenticatedUser(
+    func setPrimaryEmailVisibilityForAuthenticatedUser(
         visibility: UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Email] {
-        return try await UsersMethods.usersSetPrimaryEmailVisibilityForAuthenticatedUser(
+        try await UsersMethods.usersSetPrimaryEmailVisibilityForAuthenticatedUser(
             config: config,
             visibility: visibility,
             requestOptions: requestOptions
@@ -101,15 +101,15 @@ extension UsersNamespace {
     }
 }
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and
     /// personal access tokens (classic) need the `user:email` scope to use this endpoint.
-    public func listEmailsForAuthenticatedUser(
+    func listEmailsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Email] {
-        return try await UsersMethods.usersListEmailsForAuthenticatedUser(
+        try await UsersMethods.usersListEmailsForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -119,12 +119,12 @@ extension UsersNamespace {
 
     /// Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and
     /// personal access tokens (classic) need the `user:email` scope to use this endpoint.
-    public func listEmailsForAuthenticatedUserPaginated(
+    func listEmailsForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Email, Swift.Error> {
-        return UsersMethods.usersListEmailsForAuthenticatedUserPaginated(
+        UsersMethods.usersListEmailsForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -137,11 +137,11 @@ extension UsersNamespace {
     /// access tokens (classic) need the `user` scope.
     ///
     /// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
-    public func addEmailForAuthenticatedUser(
+    func addEmailForAuthenticatedUser(
         body: UsersAddEmailForAuthenticatedUserRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Email] {
-        return try await UsersMethods.usersAddEmailForAuthenticatedUser(
+        try await UsersMethods.usersAddEmailForAuthenticatedUser(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -154,11 +154,11 @@ extension UsersNamespace {
     ///
     /// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
     @discardableResult
-    public func deleteEmailForAuthenticatedUser(
+    func deleteEmailForAuthenticatedUser(
         body: UsersDeleteEmailForAuthenticatedUserRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteEmailForAuthenticatedUser(
+        try await UsersMethods.usersDeleteEmailForAuthenticatedUser(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -166,12 +166,12 @@ extension UsersNamespace {
     }
 
     /// Lists the people following the authenticated user.
-    public func listFollowersForAuthenticatedUser(
+    func listFollowersForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await UsersMethods.usersListFollowersForAuthenticatedUser(
+        try await UsersMethods.usersListFollowersForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -180,12 +180,12 @@ extension UsersNamespace {
     }
 
     /// Lists the people following the authenticated user.
-    public func listFollowersForAuthenticatedUserPaginated(
+    func listFollowersForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return UsersMethods.usersListFollowersForAuthenticatedUserPaginated(
+        UsersMethods.usersListFollowersForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -194,12 +194,12 @@ extension UsersNamespace {
     }
 
     /// Lists the people who the authenticated user follows.
-    public func listFollowedByAuthenticatedUser(
+    func listFollowedByAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SimpleUser] {
-        return try await UsersMethods.usersListFollowedByAuthenticatedUser(
+        try await UsersMethods.usersListFollowedByAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -208,12 +208,12 @@ extension UsersNamespace {
     }
 
     /// Lists the people who the authenticated user follows.
-    public func listFollowedByAuthenticatedUserPaginated(
+    func listFollowedByAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
-        return UsersMethods.usersListFollowedByAuthenticatedUserPaginated(
+        UsersMethods.usersListFollowedByAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -222,15 +222,15 @@ extension UsersNamespace {
     }
 }
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Verifies whether the authenticated user follows a specified GitHub user account. Use `username` to identify the
     /// account whose follow status you want to check; the response distinguishes followed from not followed.
     @discardableResult
-    public func checkPersonIsFollowedByAuthenticated(
+    func checkPersonIsFollowedByAuthenticated(
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersCheckPersonIsFollowedByAuthenticated(
+        try await UsersMethods.usersCheckPersonIsFollowedByAuthenticated(
             config: config,
             username: username,
             requestOptions: requestOptions
@@ -241,24 +241,24 @@ extension UsersNamespace {
     /// see "HTTP verbs." OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this
     /// endpoint.
     @discardableResult
-    public func follow(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersFollow(config: config, username: username, requestOptions: requestOptions)
+    func follow(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
+        try await UsersMethods.usersFollow(config: config, username: username, requestOptions: requestOptions)
     }
 
     /// OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
     @discardableResult
-    public func unfollow(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersUnfollow(config: config, username: username, requestOptions: requestOptions)
+    func unfollow(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
+        try await UsersMethods.usersUnfollow(config: config, username: username, requestOptions: requestOptions)
     }
 
     /// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
     /// scope to use this endpoint.
-    public func listGpgKeysForAuthenticatedUser(
+    func listGpgKeysForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GpgKey] {
-        return try await UsersMethods.usersListGpgKeysForAuthenticatedUser(
+        try await UsersMethods.usersListGpgKeysForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -268,12 +268,12 @@ extension UsersNamespace {
 
     /// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
     /// scope to use this endpoint.
-    public func listGpgKeysForAuthenticatedUserPaginated(
+    func listGpgKeysForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GpgKey, Swift.Error> {
-        return UsersMethods.usersListGpgKeysForAuthenticatedUserPaginated(
+        UsersMethods.usersListGpgKeysForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -283,12 +283,12 @@ extension UsersNamespace {
 
     /// Adds a GPG key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens (classic)
     /// need the `write:gpg_key` scope to use this endpoint.
-    public func createGpgKeyForAuthenticatedUser(
+    func createGpgKeyForAuthenticatedUser(
         armoredPublicKey: String,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GpgKey {
-        return try await UsersMethods.usersCreateGpgKeyForAuthenticatedUser(
+        try await UsersMethods.usersCreateGpgKeyForAuthenticatedUser(
             config: config,
             armoredPublicKey: armoredPublicKey,
             name: name,
@@ -298,11 +298,11 @@ extension UsersNamespace {
 
     /// View extended details for a single GPG key. OAuth app tokens and personal access tokens (classic) need the
     /// `read:gpg_key` scope to use this endpoint.
-    public func getGpgKeyForAuthenticatedUser(
+    func getGpgKeyForAuthenticatedUser(
         gpgKeyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> GpgKey {
-        return try await UsersMethods.usersGetGpgKeyForAuthenticatedUser(
+        try await UsersMethods.usersGetGpgKeyForAuthenticatedUser(
             config: config,
             gpgKeyId: gpgKeyId,
             requestOptions: requestOptions
@@ -312,11 +312,11 @@ extension UsersNamespace {
     /// Removes a GPG key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
     /// (classic) need the `admin:gpg_key` scope to use this endpoint.
     @discardableResult
-    public func deleteGpgKeyForAuthenticatedUser(
+    func deleteGpgKeyForAuthenticatedUser(
         gpgKeyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteGpgKeyForAuthenticatedUser(
+        try await UsersMethods.usersDeleteGpgKeyForAuthenticatedUser(
             config: config,
             gpgKeyId: gpgKeyId,
             requestOptions: requestOptions
@@ -324,15 +324,15 @@ extension UsersNamespace {
     }
 }
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `read:public_key` scope to use this endpoint.
-    public func listPublicSshKeysForAuthenticatedUser(
+    func listPublicSshKeysForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Key] {
-        return try await UsersMethods.usersListPublicSshKeysForAuthenticatedUser(
+        try await UsersMethods.usersListPublicSshKeysForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -342,12 +342,12 @@ extension UsersNamespace {
 
     /// Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `read:public_key` scope to use this endpoint.
-    public func listPublicSshKeysForAuthenticatedUserPaginated(
+    func listPublicSshKeysForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Key, Swift.Error> {
-        return UsersMethods.usersListPublicSshKeysForAuthenticatedUserPaginated(
+        UsersMethods.usersListPublicSshKeysForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -357,12 +357,12 @@ extension UsersNamespace {
 
     /// Adds a public SSH key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens
     /// (classic) need the `write:public_key` scope to use this endpoint.
-    public func createPublicSshKeyForAuthenticatedUser(
+    func createPublicSshKeyForAuthenticatedUser(
         key: String,
         title: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Key {
-        return try await UsersMethods.usersCreatePublicSshKeyForAuthenticatedUser(
+        try await UsersMethods.usersCreatePublicSshKeyForAuthenticatedUser(
             config: config,
             key: key,
             title: title,
@@ -372,11 +372,11 @@ extension UsersNamespace {
 
     /// View extended details for a single public SSH key. OAuth app tokens and personal access tokens (classic) need
     /// the `read:public_key` scope to use this endpoint.
-    public func getPublicSshKeyForAuthenticatedUser(
+    func getPublicSshKeyForAuthenticatedUser(
         keyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> Key {
-        return try await UsersMethods.usersGetPublicSshKeyForAuthenticatedUser(
+        try await UsersMethods.usersGetPublicSshKeyForAuthenticatedUser(
             config: config,
             keyId: keyId,
             requestOptions: requestOptions
@@ -386,11 +386,11 @@ extension UsersNamespace {
     /// Removes a public SSH key from the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `admin:public_key` scope to use this endpoint.
     @discardableResult
-    public func deletePublicSshKeyForAuthenticatedUser(
+    func deletePublicSshKeyForAuthenticatedUser(
         keyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeletePublicSshKeyForAuthenticatedUser(
+        try await UsersMethods.usersDeletePublicSshKeyForAuthenticatedUser(
             config: config,
             keyId: keyId,
             requestOptions: requestOptions
@@ -400,12 +400,12 @@ extension UsersNamespace {
     /// Lists your publicly visible email address, which you can set with the Set primary email visibility for the
     /// authenticated user endpoint. OAuth app tokens and personal access tokens (classic) need the `user:email` scope
     /// to use this endpoint.
-    public func listPublicEmailsForAuthenticatedUser(
+    func listPublicEmailsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Email] {
-        return try await UsersMethods.usersListPublicEmailsForAuthenticatedUser(
+        try await UsersMethods.usersListPublicEmailsForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -416,12 +416,12 @@ extension UsersNamespace {
     /// Lists your publicly visible email address, which you can set with the Set primary email visibility for the
     /// authenticated user endpoint. OAuth app tokens and personal access tokens (classic) need the `user:email` scope
     /// to use this endpoint.
-    public func listPublicEmailsForAuthenticatedUserPaginated(
+    func listPublicEmailsForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Email, Swift.Error> {
-        return UsersMethods.usersListPublicEmailsForAuthenticatedUserPaginated(
+        UsersMethods.usersListPublicEmailsForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -432,12 +432,12 @@ extension UsersNamespace {
     /// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
     ///
     /// Lists all of your social accounts.
-    public func listSocialAccountsForAuthenticatedUser(
+    func listSocialAccountsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SocialAccount] {
-        return try await UsersMethods.usersListSocialAccountsForAuthenticatedUser(
+        try await UsersMethods.usersListSocialAccountsForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -446,16 +446,16 @@ extension UsersNamespace {
     }
 }
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
     ///
     /// Lists all of your social accounts.
-    public func listSocialAccountsForAuthenticatedUserPaginated(
+    func listSocialAccountsForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SocialAccount, Swift.Error> {
-        return UsersMethods.usersListSocialAccountsForAuthenticatedUserPaginated(
+        UsersMethods.usersListSocialAccountsForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -465,11 +465,11 @@ extension UsersNamespace {
 
     /// Add one or more social accounts to the authenticated user's profile. OAuth app tokens and personal access tokens
     /// (classic) need the `user` scope to use this endpoint.
-    public func addSocialAccountForAuthenticatedUser(
+    func addSocialAccountForAuthenticatedUser(
         accountUrls: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> [SocialAccount] {
-        return try await UsersMethods.usersAddSocialAccountForAuthenticatedUser(
+        try await UsersMethods.usersAddSocialAccountForAuthenticatedUser(
             config: config,
             accountUrls: accountUrls,
             requestOptions: requestOptions
@@ -479,11 +479,11 @@ extension UsersNamespace {
     /// Deletes one or more social accounts from the authenticated user's profile. OAuth app tokens and personal access
     /// tokens (classic) need the `user` scope to use this endpoint.
     @discardableResult
-    public func deleteSocialAccountForAuthenticatedUser(
+    func deleteSocialAccountForAuthenticatedUser(
         accountUrls: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteSocialAccountForAuthenticatedUser(
+        try await UsersMethods.usersDeleteSocialAccountForAuthenticatedUser(
             config: config,
             accountUrls: accountUrls,
             requestOptions: requestOptions
@@ -492,12 +492,12 @@ extension UsersNamespace {
 
     /// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
-    public func listSshSigningKeysForAuthenticatedUser(
+    func listSshSigningKeysForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [SshSigningKey] {
-        return try await UsersMethods.usersListSshSigningKeysForAuthenticatedUser(
+        try await UsersMethods.usersListSshSigningKeysForAuthenticatedUser(
             config: config,
             perPage: perPage,
             page: page,
@@ -507,12 +507,12 @@ extension UsersNamespace {
 
     /// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
-    public func listSshSigningKeysForAuthenticatedUserPaginated(
+    func listSshSigningKeysForAuthenticatedUserPaginated(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SshSigningKey, Swift.Error> {
-        return UsersMethods.usersListSshSigningKeysForAuthenticatedUserPaginated(
+        UsersMethods.usersListSshSigningKeysForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,
@@ -522,12 +522,12 @@ extension UsersNamespace {
 
     /// Creates an SSH signing key for the authenticated user's GitHub account. OAuth app tokens and personal access
     /// tokens (classic) need the `write:ssh_signing_key` scope to use this endpoint.
-    public func createSshSigningKeyForAuthenticatedUser(
+    func createSshSigningKeyForAuthenticatedUser(
         key: String,
         title: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SshSigningKey {
-        return try await UsersMethods.usersCreateSshSigningKeyForAuthenticatedUser(
+        try await UsersMethods.usersCreateSshSigningKeyForAuthenticatedUser(
             config: config,
             key: key,
             title: title,
