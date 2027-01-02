@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Lists languages for the specified repository. The value shown for each language is the number of bytes of code
-/// written in that language.
+    /// Lists languages for the specified repository. The value shown for each language is the number of bytes of code
+    /// written in that language.
     public func listLanguages(
         owner: String,
         repo: String,

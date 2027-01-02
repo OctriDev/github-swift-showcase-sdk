@@ -3,31 +3,20 @@
 
 import Foundation
 
-// ReposProtected domain models
-
 /// Branch protections protect branches
-public struct ProtectedBranch: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct ProtectedBranch: Codable, Sendable, SdkResource {
     public var url: String
     /// Status Check Policy
     public var requiredStatusChecks: StatusCheckPolicy?
-    /// Optional object value serialized in the `required_pull_request_reviews` wire field.
     public var requiredPullRequestReviews: ProtectedBranchRequiredPullRequestReviews?
-    /// Optional object value serialized in the `required_signatures` wire field.
     public var requiredSignatures: ProtectedBranchRequiredSignatures?
-    /// Optional object value serialized in the `enforce_admins` wire field.
     public var enforceAdmins: ProtectedBranchEnforceAdmins?
-    /// Optional object value serialized in the `required_linear_history` wire field.
     public var requiredLinearHistory: ProtectedBranchRequiredLinearHistory?
-    /// Optional object value serialized in the `allow_force_pushes` wire field.
     public var allowForcePushes: ProtectedBranchAllowForcePushes?
-    /// Optional object value serialized in the `allow_deletions` wire field.
     public var allowDeletions: ProtectedBranchAllowDeletions?
     /// Branch Restriction Policy
     public var restrictions: BranchRestrictionPolicy?
-    /// Optional object value serialized in the `required_conversation_resolution` wire field.
     public var requiredConversationResolution: ProtectedBranchRequiredConversationResolution?
-    /// Optional object value serialized in the `block_creations` wire field.
     public var blockCreations: ProtectedBranchBlockCreations?
     /// Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
     public var lockBranch: ProtectedBranchLockBranch?
@@ -104,13 +93,9 @@ extension ProtectedBranch {
     }
 }
 
-/// Optional object value serialized in the `bypass_pull_request_allowances` wire field.
-public struct ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances: Codable {
-    /// Required array value serialized in the `users` wire field.
+public struct ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances: Codable, Sendable {
     public var users: [SimpleUser]
-    /// Required array value serialized in the `teams` wire field.
     public var teams: [Team]
-    /// Optional array value serialized in the `apps` wire field.
     public var apps: [Integration?]?
 
     enum CodingKeys: String, CodingKey {
@@ -135,11 +120,8 @@ extension ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances {
     }
 }
 
-/// Optional object value serialized in the `enforce_admins` wire field.
-public struct ProtectedBranchEnforceAdmins: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct ProtectedBranchEnforceAdmins: Codable, Sendable {
     public var url: String
-    /// Required `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -163,9 +145,7 @@ extension ProtectedBranchEnforceAdmins {
     }
 }
 
-/// Optional object value serialized in the `required_linear_history` wire field.
-public struct ProtectedBranchRequiredLinearHistory: Codable {
-    /// Required `boolean` value serialized in the `enabled` wire field.
+public struct ProtectedBranchRequiredLinearHistory: Codable, Sendable {
     public var enabled: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -184,9 +164,7 @@ extension ProtectedBranchRequiredLinearHistory {
     }
 }
 
-/// Optional object value serialized in the `required_conversation_resolution` wire field.
-public struct ProtectedBranchRequiredConversationResolution: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct ProtectedBranchRequiredConversationResolution: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -207,8 +185,7 @@ extension ProtectedBranchRequiredConversationResolution {
 
 /// Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set
 /// to `false` to prevent fork syncing.
-public struct ProtectedBranchAllowForkSyncing: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct ProtectedBranchAllowForkSyncing: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -227,19 +204,12 @@ extension ProtectedBranchAllowForkSyncing {
     }
 }
 
-/// Optional object value serialized in the `dismissal_restrictions` wire field.
-public struct ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions: Codable, Sendable {
     public var url: String
-    /// Required `uri`-formatted value serialized in the `users_url` wire field.
     public var usersUrl: String
-    /// Required `uri`-formatted value serialized in the `teams_url` wire field.
     public var teamsUrl: String
-    /// Required array value serialized in the `users` wire field.
     public var users: [SimpleUser]
-    /// Required array value serialized in the `teams` wire field.
     public var teams: [Team]
-    /// Optional array value serialized in the `apps` wire field.
     public var apps: [Integration?]?
 
     enum CodingKeys: String, CodingKey {
@@ -286,9 +256,7 @@ extension ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions {
     }
 }
 
-/// Optional object value serialized in the `block_creations` wire field.
-public struct ProtectedBranchBlockCreations: Codable {
-    /// Required `boolean` value serialized in the `enabled` wire field.
+public struct ProtectedBranchBlockCreations: Codable, Sendable {
     public var enabled: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -308,8 +276,7 @@ extension ProtectedBranchBlockCreations {
 }
 
 /// Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
-public struct ProtectedBranchLockBranch: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct ProtectedBranchLockBranch: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -328,9 +295,7 @@ extension ProtectedBranchLockBranch {
     }
 }
 
-/// Optional object value serialized in the `allow_deletions` wire field.
-public struct ProtectedBranchAllowDeletions: Codable {
-    /// Required `boolean` value serialized in the `enabled` wire field.
+public struct ProtectedBranchAllowDeletions: Codable, Sendable {
     public var enabled: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -349,9 +314,7 @@ extension ProtectedBranchAllowDeletions {
     }
 }
 
-/// Optional object value serialized in the `allow_force_pushes` wire field.
-public struct ProtectedBranchAllowForcePushes: Codable {
-    /// Required `boolean` value serialized in the `enabled` wire field.
+public struct ProtectedBranchAllowForcePushes: Codable, Sendable {
     public var enabled: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -370,21 +333,14 @@ extension ProtectedBranchAllowForcePushes {
     }
 }
 
-/// Optional object value serialized in the `required_pull_request_reviews` wire field.
-public struct ProtectedBranchRequiredPullRequestReviews: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct ProtectedBranchRequiredPullRequestReviews: Codable, Sendable {
     public var url: String
-    /// Optional `boolean` value serialized in the `dismiss_stale_reviews` wire field.
     public var dismissStaleReviews: Bool?
-    /// Optional `boolean` value serialized in the `require_code_owner_reviews` wire field.
     public var requireCodeOwnerReviews: Bool?
-    /// Optional `integer` value serialized in the `required_approving_review_count` wire field.
     public var requiredApprovingReviewCount: Int?
     /// Whether the most recent push must be approved by someone other than the person who pushed it.
     public var requireLastPushApproval: Bool?
-    /// Optional object value serialized in the `dismissal_restrictions` wire field.
     public var dismissalRestrictions: ProtectedBranchRequiredPullRequestReviewsDismissalRestrictions?
-    /// Optional object value serialized in the `bypass_pull_request_allowances` wire field.
     public var bypassPullRequestAllowances: ProtectedBranchRequiredPullRequestReviewsBypassPullRequestAllowances?
 
     enum CodingKeys: String, CodingKey {
@@ -431,12 +387,9 @@ extension ProtectedBranchRequiredPullRequestReviews {
     }
 }
 
-/// Optional object value serialized in the `required_signatures` wire field.
-public struct ProtectedBranchRequiredSignatures: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct ProtectedBranchRequiredSignatures: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_signatures"
     public var url: String
-    /// Required `boolean` value serialized in the `enabled` wire field.
     /// - Example: true
     public var enabled: Bool
 

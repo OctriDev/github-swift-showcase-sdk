@@ -3,9 +3,7 @@
 
 import Foundation
 
-// AgentAutomations domain models
-
-public indirect enum AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData {
+public indirect enum AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData: Sendable {
     case agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId(
         AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId
     )
@@ -18,9 +16,10 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData:
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -41,20 +40,15 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData:
 }
 
 extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(
-            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId(value)
-        }
-        if let value = try? container.decode(
-            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId.self,
+            as: Self.agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId
+        )
+        closest.offer(
+            AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef.self,
+            as: Self.agentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef
+        )
     }
 }
 
@@ -75,7 +69,7 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemData 
 }
 
 /// A GitHub resource (pull request, issue, etc.)
-public struct AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId: Codable {
+public struct AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithId: Codable, Sendable {
     /// GitHub resource ID
     public var id: Int
     /// GraphQL global ID
@@ -101,7 +95,7 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataW
 }
 
 /// A Git branch reference
-public struct AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef: Codable {
+public struct AgentAutomationsListAutomationTasksResponseTasksItemArtifactsItemDataWithHeadRef: Codable, Sendable {
     /// Head branch name
     public var headRef: String
     /// Base branch name
@@ -132,7 +126,7 @@ public typealias AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsList 
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListAutomationTasksUnauthorizedError: Codable {
+public struct AgentAutomationsListAutomationTasksUnauthorizedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -172,7 +166,7 @@ public typealias AgentAutomationsListAutomationTasksUnprocessableEntityErrorErro
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListAutomationTasksUnprocessableEntityError: Codable {
+public struct AgentAutomationsListAutomationTasksUnprocessableEntityError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -207,7 +201,7 @@ extension AgentAutomationsListAutomationTasksUnprocessableEntityError {
 }
 
 /// A single validation error
-public struct AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem: Codable {
+public struct AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListAutomationTasksNotFoundErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -233,7 +227,7 @@ extension AgentAutomationsListAutomationTasksNotFoundErrorErrorsItem {
 }
 
 /// A single validation error
-public struct AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItem: Codable {
+public struct AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -263,7 +257,7 @@ extension AgentAutomationsListAutomationTasksUnprocessableEntityErrorErrorsItem 
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListAutomationTasksNotFoundError: Codable {
+public struct AgentAutomationsListAutomationTasksNotFoundError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -298,7 +292,7 @@ extension AgentAutomationsListAutomationTasksNotFoundError {
 }
 
 /// A single validation error
-public struct AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem: Codable {
+public struct AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListAutomationTasksUnauthorizedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")

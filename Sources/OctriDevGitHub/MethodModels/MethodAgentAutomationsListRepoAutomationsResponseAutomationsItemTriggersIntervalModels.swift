@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersInterval: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersInterval: Codable, Sendable {
     /// One or more schedules on which the Automation runs.
     public var cadence: AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIntervalCadenceList
     /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to
@@ -114,7 +114,7 @@ public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestOpened: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestOpened: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -172,7 +172,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestOpene
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersIssueComment: Codable, Sendable {
     /// A case-insensitive substring matched against the event body.
     public var bodySubstring: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -212,7 +212,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersIssueCommentWr
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAdded: Codable {
+public struct AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAdded: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -258,7 +258,7 @@ public struct AgentAutomationsGetRepoAutomationResponseTriggersSubIssueAddedWrit
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestSynchronize: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -316,7 +316,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequest
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdated: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionUpdated: Codable, Sendable {
     /// Discussion category names matched case-insensitively.
     public var categories: [String]?
     /// A case-insensitive substring matched against the event body.
@@ -382,7 +382,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersIntervalCadenc
     public static let weekly: Self = "weekly"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersInterval: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersInterval: Codable, Sendable {
     /// One or more schedules on which the Automation runs.
     public var cadence: AgentAutomationsCreateRepoAutomationResponseTriggersIntervalCadenceList
     /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to
@@ -503,7 +503,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIntervalCad
     public static let weekly: Self = "weekly"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersInterval: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersInterval: Codable, Sendable {
     /// One or more schedules on which the Automation runs.
     public var cadence: AgentAutomationsCreateRepoAutomationRequestBodyTriggersIntervalCadenceList
     /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to

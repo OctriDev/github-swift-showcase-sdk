@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedInstallation domain models
-
-public indirect enum InstallationAccount {
+public indirect enum InstallationAccount: Sendable {
     case simpleUser(SimpleUser)
     case enterprise(Enterprise)
 }
@@ -14,9 +12,10 @@ extension InstallationAccount: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension InstallationAccount: Codable {
 }
 
 extension InstallationAccount {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SimpleUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .simpleUser(value)
-        }
-        if let value = try? container.decode(Enterprise.self), sdkKeepsEveryKey(value, of: raw) {
-            return .enterprise(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SimpleUser.self, as: Self.simpleUser)
+        closest.offer(Enterprise.self, as: Self.enterprise)
     }
 }
 
@@ -57,60 +51,44 @@ extension InstallationAccount {
 }
 
 /// Installation
-public struct Installation: Codable, SdkResource {
+public struct Installation: Codable, Sendable, SdkResource {
     /// The ID of the installation.
     /// - Example: 1
     public var id: Int
-    /// Required API value serialized in the `account` wire field.
     public var account: InstallationAccount?
     /// Describe whether all repositories have been selected or there's a selection involved
     public var repositorySelection: InstallationRepositorySelection
-    /// Required `uri`-formatted value serialized in the `access_tokens_url` wire field.
     /// - Example: "https://api.github.com/app/installations/1/access_tokens"
     public var accessTokensUrl: String
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     /// - Example: "https://api.github.com/installation/repositories"
     public var repositoriesUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/organizations/github/settings/installations/1"
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `app_id` wire field.
     /// - Example: 1
     public var appId: Int
     /// The ID of the user or organization this token is being scoped to.
     public var targetId: Int
-    /// Required `string` value serialized in the `target_type` wire field.
     /// - Example: "Organization"
     public var targetType: String
     /// The permissions granted to the fine-grained access token.
     /// - Example: {"contents":"read","issues":"read","deployments":"write","single_file":"read"}
     public var permissions: AppPermissions
-    /// Required array value serialized in the `events` wire field.
     public var events: [String]
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `string` value serialized in the `single_file_name` wire field.
     /// - Example: "config.yaml"
     public var singleFileName: String?
-    /// Required `string` value serialized in the `app_slug` wire field.
     /// - Example: "github-actions"
     public var appSlug: String
     /// A GitHub user.
     public var suspendedBy: NullableSimpleUser?
-    /// Required `date-time`-formatted value serialized in the `suspended_at` wire field.
     public var suspendedAt: Date?
-    /// Optional `string` value serialized in the `client_id` wire field.
     /// - Example: "Iv1.ab1112223334445c"
     public var clientId: String?
-    /// Optional `boolean` value serialized in the `has_multiple_single_files` wire field.
     /// - Example: true
     public var hasMultipleSingleFiles: Bool?
-    /// Optional array value serialized in the `single_file_paths` wire field.
     /// - Example: ["config.yml",".github/issue_TEMPLATE.md"]
     public var singleFilePaths: [String]?
-    /// Optional `string` value serialized in the `contact_email` wire field.
     /// - Example: "\"test_13f1e99741e3e004@d7e1eb0bc0a1ba12.com\""
     public var contactEmail: String?
     public var sdkResource = SdkResourceContext()

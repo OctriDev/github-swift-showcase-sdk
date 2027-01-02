@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedSimple domain models
-
 /// A GitHub repository.
-public struct SimpleRepository: Codable {
+public struct SimpleRepository: Codable, Sendable {
     /// A unique identifier of the repository.
     /// - Example: 1296269
     public var id: Int

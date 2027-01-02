@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SecretScanningSecretScanningLocation domain models
-
-public indirect enum SecretScanningLocationDetails {
+public indirect enum SecretScanningLocationDetails: Sendable {
     case secretScanningLocationCommit(SecretScanningLocationCommit)
     case secretScanningLocationWikiCommit(SecretScanningLocationWikiCommit)
     case secretScanningLocationIssueTitle(SecretScanningLocationIssueTitle)
@@ -25,13 +23,11 @@ extension SecretScanningLocationDetails: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLosslessFromSecretScanningLocationCommit(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromSecretScanningLocationPullRequestTitle(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembersFromSecretScanningLocationCommit(to: &closest)
+            Self.offerMembersFromSecretScanningLocationPullRequestTitle(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -53,68 +49,28 @@ extension SecretScanningLocationDetails: Codable {
 }
 
 extension SecretScanningLocationDetails {
-    static func decodeLosslessFromSecretScanningLocationCommit(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(SecretScanningLocationCommit.self), sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationCommit(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationWikiCommit.self), sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationWikiCommit(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationIssueTitle.self), sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationIssueTitle(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationIssueBody.self), sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationIssueBody(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationIssueComment.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationIssueComment(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationDiscussionTitle.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationDiscussionTitle(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationDiscussionBody.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationDiscussionBody(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationDiscussionComment.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationDiscussionComment(value)
-        }
-        return nil
+    static func offerMembersFromSecretScanningLocationCommit(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SecretScanningLocationCommit.self, as: Self.secretScanningLocationCommit)
+        closest.offer(SecretScanningLocationWikiCommit.self, as: Self.secretScanningLocationWikiCommit)
+        closest.offer(SecretScanningLocationIssueTitle.self, as: Self.secretScanningLocationIssueTitle)
+        closest.offer(SecretScanningLocationIssueBody.self, as: Self.secretScanningLocationIssueBody)
+        closest.offer(SecretScanningLocationIssueComment.self, as: Self.secretScanningLocationIssueComment)
+        closest.offer(SecretScanningLocationDiscussionTitle.self, as: Self.secretScanningLocationDiscussionTitle)
+        closest.offer(SecretScanningLocationDiscussionBody.self, as: Self.secretScanningLocationDiscussionBody)
+        closest.offer(SecretScanningLocationDiscussionComment.self, as: Self.secretScanningLocationDiscussionComment)
     }
 }
 
 extension SecretScanningLocationDetails {
-    static func decodeLosslessFromSecretScanningLocationPullRequestTitle(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(SecretScanningLocationPullRequestTitle.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationPullRequestTitle(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationPullRequestBody.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationPullRequestBody(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationPullRequestComment.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationPullRequestComment(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationPullRequestReview.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationPullRequestReview(value)
-        }
-        if let value = try? container.decode(SecretScanningLocationPullRequestReviewComment.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .secretScanningLocationPullRequestReviewComment(value)
-        }
-        return nil
+    static func offerMembersFromSecretScanningLocationPullRequestTitle(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SecretScanningLocationPullRequestTitle.self, as: Self.secretScanningLocationPullRequestTitle)
+        closest.offer(SecretScanningLocationPullRequestBody.self, as: Self.secretScanningLocationPullRequestBody)
+        closest.offer(SecretScanningLocationPullRequestComment.self, as: Self.secretScanningLocationPullRequestComment)
+        closest.offer(SecretScanningLocationPullRequestReview.self, as: Self.secretScanningLocationPullRequestReview)
+        closest.offer(
+            SecretScanningLocationPullRequestReviewComment.self,
+            as: Self.secretScanningLocationPullRequestReviewComment
+        )
     }
 }
 
@@ -218,13 +174,11 @@ extension SecretScanningLocationDetails {
     }
 }
 
-/// Typed representation of the `SecretScanningLocation` API schema.
-public struct SecretScanningLocation: Codable, SdkResource {
+public struct SecretScanningLocation: Codable, Sendable, SdkResource {
     /// The location type. Because secrets may be found in different types of resources (ie. code, comments, issues,
     /// pull requests, discussions), this field identifies the type of resource where the secret was found.
     /// - Example: "commit"
     public var type: SecretScanningLocationType?
-    /// Optional API value serialized in the `details` wire field.
     public var details: SecretScanningLocationDetails?
     public var sdkResource = SdkResourceContext()
 

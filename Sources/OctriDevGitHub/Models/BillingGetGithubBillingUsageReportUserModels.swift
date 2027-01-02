@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Required object value serialized in the `usageItems[]` wire field.
-public struct BillingUsageReportUserUsageItemsItem: Codable {
+public struct BillingUsageReportUserUsageItemsItem: Codable, Sendable {
     /// Date of the usage line item.
     public var date: String
     /// Product name.
@@ -82,9 +79,7 @@ extension BillingUsageReportUserUsageItemsItem {
     }
 }
 
-/// Typed representation of the `BillingUsageReportUser` API schema.
-public struct BillingUsageReportUser: Codable, SdkResource {
-    /// Optional array value serialized in the `usageItems` wire field.
+public struct BillingUsageReportUser: Codable, Sendable, SdkResource {
     public var usageItems: [BillingUsageReportUserUsageItemsItem]?
     public var sdkResource = SdkResourceContext()
 

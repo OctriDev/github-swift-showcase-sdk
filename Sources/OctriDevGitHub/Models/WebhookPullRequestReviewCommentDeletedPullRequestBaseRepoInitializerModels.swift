@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewCommentDeleted domain models
-
 extension WebhookPullRequestReviewCommentDeletedPullRequestBaseRepo {
     // swiftlint:disable:next function_body_length
     public init(
@@ -246,17 +244,11 @@ extension WebhookPullRequestReviewCommentDeletedPullRequestBaseRepo {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -299,7 +291,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoMergeComm
     public static let mergeMessage: Self = "MERGE_MESSAGE"
 }
 
-/// Required enumerated value serialized in the `state` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestState: SdkOpenEnum {
     public let rawValue: String
 
@@ -321,7 +312,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoSquashMer
     public static let blank: Self = "BLANK"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestAssigneeType: SdkOpenEnum {
     public let rawValue: String
 
@@ -332,7 +322,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestAssigneeType: Sdk
     public static let organization: Self = "Organization"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestAssigneesItemType: SdkOpenEnum {
     public let rawValue: String
 
@@ -370,7 +359,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestAuthorAssociation
     public static let owner: Self = "OWNER"
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoVisibility: SdkOpenEnum {
     public let rawValue: String
 
@@ -381,7 +369,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoVisibilit
     public static let `internal`: Self = "internal"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPullRequestReviewCommentDeletedAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -402,7 +389,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoSquashMer
     public static let commitOrPrTitle: Self = "COMMIT_OR_PR_TITLE"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -425,7 +411,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoSquashMer
     public static let commitOrPrTitle: Self = "COMMIT_OR_PR_TITLE"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -436,7 +421,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadUserType: Sdk
     public static let organization: Self = "Organization"
 }
 
-/// Optional enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestRequestedTeamsItemPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -447,7 +431,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestRequestedTeamsIte
     public static let secret: Self = "secret"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -458,7 +441,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoOwnerType
     public static let organization: Self = "Organization"
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestRequestedTeamsItemParentPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -503,7 +485,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoMergeComm
     public static let mergeMessage: Self = "MERGE_MESSAGE"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestAutoMergeEnabledByType: SdkOpenEnum {
     public let rawValue: String
 
@@ -514,7 +495,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestAutoMergeEnabledB
     public static let organization: Self = "Organization"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestMilestoneCreatorType: SdkOpenEnum {
     public let rawValue: String
 
@@ -525,7 +505,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestMilestoneCreatorT
     public static let organization: Self = "Organization"
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestActiveLockReason: SdkOpenEnum {
     public let rawValue: String
 
@@ -537,7 +516,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestActiveLockReason:
     public static let spam: Self = "spam"
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoVisibility: SdkOpenEnum {
     public let rawValue: String
 
@@ -548,7 +526,6 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoVisibilit
     public static let `internal`: Self = "internal"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -569,4 +546,26 @@ public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoSquashMer
     public static let prBody: Self = "PR_BODY"
     public static let commitMessages: Self = "COMMIT_MESSAGES"
     public static let blank: Self = "BLANK"
+}
+
+/// The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. -
+/// `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message.
+public struct WebhookPullRequestReviewCommentDeletedPullRequestHeadRepoMergeCommitMessage: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let prBody: Self = "PR_BODY"
+    public static let prTitle: Self = "PR_TITLE"
+    public static let blank: Self = "BLANK"
+}
+
+/// The policy controlling who can create pull requests: all or collaborators_only.
+public struct WebhookPullRequestReviewCommentDeletedPullRequestBaseRepoPullRequestCreationPolicy: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let all: Self = "all"
+    public static let collaboratorsOnly: Self = "collaborators_only"
 }

@@ -55,4 +55,77 @@ extension ReposMethods {
             errors: ["403": BasicError.self, "404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists contributors to the specified repository and sorts them by the number of commits per contributor in
+    /// descending order. This endpoint may return information that is a few hours old because the GitHub REST API
+    /// caches contributor data to improve performance. GitHub identifies contributors by author email address. This
+    /// endpoint groups contribution counts by GitHub user, which includes all associated email addresses. To improve
+    /// performance, only the first 500 author email addresses in the repository link to GitHub users. The rest will
+    /// appear as anonymous contributors without associated GitHub user information.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - anon: Set to `1` or `true` to include anonymous contributors in results.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListContributorsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        anon: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Contributor, Swift.Error> {
+        sdkItems(
+            reposListContributorsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                anon: anon,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposListContributorsPage: Sendable {
+        public let data: [Contributor]
+        public let items: [Contributor]
+        public let hasMore: Bool
+    }
+
+    public static func reposListContributorsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        anon: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListContributorsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListContributors(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    anon: anon,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposListContributorsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

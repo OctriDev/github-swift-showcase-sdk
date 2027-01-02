@@ -24,6 +24,7 @@ extension TeamsMethods {
     ///     "Using pagination in the REST API."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func teamsListMembersLegacy(
         config: ClientConfig,
         teamId: Int,
@@ -48,34 +49,73 @@ extension TeamsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// The "Get team member" endpoint (described below) is closing down. We recommend using the Get team membership for
-    /// a user endpoint instead. It allows you to get both active and pending memberships. To list members in a team,
-    /// the team must be visible to the authenticated user.
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the Teams API. We recommend migrating your existing code to use the new [`List team
+    /// members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint. Team members will include the
+    /// members of child teams. Each member includes their `role` on the team (`member` or `maintainer`) and an
+    /// `inherited` flag indicating whether the membership is inherited from a child team (`true`) or is a direct
+    /// membership (`false`).
     ///
     /// - Parameters:
     ///   - teamId: The unique identifier of the team.
-    ///   - username: The handle for the GitHub user account.
+    ///   - role: Filters members returned by their role in the team.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsGetMemberLegacy(
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+    public static func teamsListMembersLegacyPaginated(
         config: ClientConfig,
         teamId: Int,
-        username: String,
+        role: TeamsListMembersLegacyRole? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "GET",
-            [
-                "/teams/",
-                sdkPathParameter("team_id", teamId),
-                "/members/",
-                sdkPathParameter("username", username)
-            ].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "teamsGetMemberLegacy",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<TeamMember, Swift.Error> {
+        sdkItems(
+            teamsListMembersLegacyPages(
+                config: config,
+                teamId: teamId,
+                role: role,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct TeamsListMembersLegacyPage: Sendable {
+        public let data: [TeamMember]
+        public let items: [TeamMember]
+        public let hasMore: Bool
+    }
+
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+    public static func teamsListMembersLegacyPages(
+        config: ClientConfig,
+        teamId: Int,
+        role: TeamsListMembersLegacyRole? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamsListMembersLegacyPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await teamsListMembersLegacy(
+                    config: config,
+                    teamId: teamId,
+                    role: role,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(TeamsListMembersLegacyPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

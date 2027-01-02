@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ChecksCreateRequestBodyActionsItem: Codable {
+public struct ChecksCreateRequestBodyActionsItem: Codable, Sendable {
     /// The text to be displayed on a button in the web UI. The maximum size is 20 characters.
     public var label: String
     /// A short explanation of what this action would do. The maximum size is 40 characters.
@@ -43,7 +43,7 @@ extension ChecksCreateRequestBodyActionsItem {
     }
 }
 
-public struct ChecksCreateRequestBodyWithStatusQueued: Codable {
+public struct ChecksCreateRequestBodyWithStatusQueued: Codable, Sendable {
     public var status: ChecksCreateRequestBodyWithStatusQueuedStatus?
     /// Keys the schema admits beside the declared fields.
     public var additionalProperties: [String: JSONValue] = [:]
@@ -87,7 +87,7 @@ extension ChecksCreateRequestBodyWithStatusQueued {
     }
 }
 
-public enum ChecksCreateRequestBodyWithStatusQueuedStatus: String, CaseIterable, Codable {
+public enum ChecksCreateRequestBodyWithStatusQueuedStatus: String, CaseIterable, Codable, Sendable {
     case queued
     case inProgress = "in_progress"
     public init(from decoder: Decoder) throws {
@@ -105,7 +105,7 @@ public enum ChecksCreateRequestBodyWithStatusQueuedStatus: String, CaseIterable,
     }
 }
 
-public indirect enum ChecksUpdateRequestBody {
+public indirect enum ChecksUpdateRequestBody: Sendable {
     case checksUpdateRequestBodyCompleted(ChecksUpdateRequestBodyCompleted)
     case checksUpdateRequestBodyWithStatusQueued(ChecksUpdateRequestBodyWithStatusQueued)
 }
@@ -114,9 +114,10 @@ extension ChecksUpdateRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -137,15 +138,17 @@ extension ChecksUpdateRequestBody: Codable {
 }
 
 extension ChecksUpdateRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ChecksUpdateRequestBodyCompleted.self), sdkKeepsEveryKey(value, of: raw) {
-            return .checksUpdateRequestBodyCompleted(value)
-        }
-        if let value = try? container.decode(ChecksUpdateRequestBodyWithStatusQueued.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .checksUpdateRequestBodyWithStatusQueued(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            ChecksUpdateRequestBodyCompleted.self,
+            as: Self.checksUpdateRequestBodyCompleted,
+            keeping: \.additionalProperties
+        )
+        closest.offer(
+            ChecksUpdateRequestBodyWithStatusQueued.self,
+            as: Self.checksUpdateRequestBodyWithStatusQueued,
+            keeping: \.additionalProperties
+        )
     }
 }
 
@@ -165,7 +168,7 @@ extension ChecksUpdateRequestBody {
 
 /// Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can
 /// optionally provide descriptive details about the run.
-public struct ChecksUpdateRequestBodyCompletedOutput: Codable {
+public struct ChecksUpdateRequestBodyCompletedOutput: Codable, Sendable {
     /// Can contain Markdown.
     public var summary: String
     /// **Required**.
@@ -229,7 +232,7 @@ extension ChecksUpdateRequestBodyCompletedOutput {
     }
 }
 
-public struct ChecksCreateRequestBodyCompleted: Codable {
+public struct ChecksCreateRequestBodyCompleted: Codable, Sendable {
     public var status: ChecksCreateRequestBodyCompletedStatus
     /// Keys the schema admits beside the declared fields.
     public var additionalProperties: [String: JSONValue] = [:]
@@ -269,7 +272,7 @@ extension ChecksCreateRequestBodyCompleted {
     }
 }
 
-public enum ChecksCreateRequestBodyCompletedStatus: String, CaseIterable, Codable {
+public enum ChecksCreateRequestBodyCompletedStatus: String, CaseIterable, Codable, Sendable {
     case completed
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -286,7 +289,7 @@ public enum ChecksCreateRequestBodyCompletedStatus: String, CaseIterable, Codabl
     }
 }
 
-public struct ChecksUpdateRequestBodyCompletedActionsItem: Codable {
+public struct ChecksUpdateRequestBodyCompletedActionsItem: Codable, Sendable {
     /// The text to be displayed on a button in the web UI. The maximum size is 20 characters.
     public var label: String
     /// A short explanation of what this action would do. The maximum size is 40 characters.
@@ -322,7 +325,7 @@ extension ChecksUpdateRequestBodyCompletedActionsItem {
     }
 }
 
-public struct ChecksUpdateRequestBodyWithStatusQueuedOutputImagesItem: Codable {
+public struct ChecksUpdateRequestBodyWithStatusQueuedOutputImagesItem: Codable, Sendable {
     /// The alternative text for the image.
     public var alt: String
     /// The full URL of the image.
@@ -352,7 +355,7 @@ extension ChecksUpdateRequestBodyWithStatusQueuedOutputImagesItem {
     }
 }
 
-public struct ChecksListSuitesForRefResponse: Codable {
+public struct ChecksListSuitesForRefResponse: Codable, Sendable {
     public var totalCount: Int
     public var checkSuites: [CheckSuite]
 
@@ -375,7 +378,7 @@ extension ChecksListSuitesForRefResponse {
     }
 }
 
-public struct ChecksCreateRequestBodyOutputAnnotationsItem: Codable {
+public struct ChecksCreateRequestBodyOutputAnnotationsItem: Codable, Sendable {
     /// The path of the file to add an annotation to. For example, `assets/css/main.css`.
     public var path: String
     /// The start line of the annotation. Line numbers start at 1.
@@ -458,7 +461,7 @@ public struct ChecksCreateRequestBodyOutputAnnotationsItemAnnotationLevel: SdkOp
     public static let failure: Self = "failure"
 }
 
-public struct ChecksUpdateRequestBodyWithStatusQueuedOutputAnnotationsItem: Codable {
+public struct ChecksUpdateRequestBodyWithStatusQueuedOutputAnnotationsItem: Codable, Sendable {
     /// The path of the file to add an annotation to. For example, `assets/css/main.css`.
     public var path: String
     /// The start line of the annotation. Line numbers start at 1.
@@ -541,7 +544,7 @@ public struct ChecksUpdateRequestBodyWithStatusQueuedOutputAnnotationsItemAnnota
     public static let failure: Self = "failure"
 }
 
-public struct ChecksUpdateRequestBodyWithStatusQueuedActionsItem: Codable {
+public struct ChecksUpdateRequestBodyWithStatusQueuedActionsItem: Codable, Sendable {
     /// The text to be displayed on a button in the web UI. The maximum size is 20 characters.
     public var label: String
     /// A short explanation of what this action would do. The maximum size is 40 characters.
@@ -577,7 +580,7 @@ extension ChecksUpdateRequestBodyWithStatusQueuedActionsItem {
     }
 }
 
-public struct ChecksUpdateRequestBodyCompletedOutputImagesItem: Codable {
+public struct ChecksUpdateRequestBodyCompletedOutputImagesItem: Codable, Sendable {
     /// The alternative text for the image.
     public var alt: String
     /// The full URL of the image.

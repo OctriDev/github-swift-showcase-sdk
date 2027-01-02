@@ -3,44 +3,29 @@
 
 import Foundation
 
-// Misc domain models
-
-/// Typed representation of the `PullRequestWebhook` API schema.
-public struct PullRequestWebhook: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct PullRequestWebhook: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/1347"
     public var url: String
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDExOlB1bGxSZXF1ZXN0MQ=="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/pull/1347"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/pull/1347.diff"
     public var diffUrl: String
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/pull/1347.patch"
     public var patchUrl: String
-    /// Required `uri`-formatted value serialized in the `issue_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/issues/1347"
     public var issueUrl: String
-    /// Required `uri`-formatted value serialized in the `commits_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/1347/commits"
     public var commitsUrl: String
-    /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/1347/comments"
     public var reviewCommentsUrl: String
-    /// Required `string` value serialized in the `review_comment_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/comments{/number}"
     public var reviewCommentUrl: String
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/issues/1347/comments"
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
     /// - Example:
     /// "https://api.github.com/repos/octocat/Hello-World/statuses/6dcb09b5b57875f334f61aebed695e2e4193db5e"
     public var statusesUrl: String
@@ -50,7 +35,6 @@ public struct PullRequestWebhook: Codable {
     /// State of this Pull Request. Either `open` or `closed`.
     /// - Example: "open"
     public var state: PullRequestState
-    /// Required `boolean` value serialized in the `locked` wire field.
     /// - Example: true
     public var locked: Bool
     /// The title of the pull request.
@@ -58,85 +42,61 @@ public struct PullRequestWebhook: Codable {
     public var title: String
     /// A GitHub user.
     public var user: SimpleUser
-    /// Required `string` value serialized in the `body` wire field.
     /// - Example: "Please pull these awesome changes"
     public var body: String?
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [PullRequestLabelsItem]
     /// A collection of related issues and pull requests.
     public var milestone: NullableMilestone?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var updatedAt: Date
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var closedAt: Date?
-    /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var mergedAt: Date?
-    /// Required `string` value serialized in the `merge_commit_sha` wire field.
     /// - Example: "e5bd3914e2e596debea16f433f57875b5b90bcd6"
     public var mergeCommitSha: String?
     /// A GitHub user.
     public var assignee: NullableSimpleUser?
-    /// Required object value serialized in the `head` wire field.
     public var head: PullRequestHead
-    /// Required object value serialized in the `base` wire field.
     public var base: PullRequestBase
-    /// Required object value serialized in the `_links` wire field.
     public var links: PullRequestLinks
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation
     /// The status of auto merging a pull request.
     public var autoMerge: AutoMerge?
-    /// Required `boolean` value serialized in the `merged` wire field.
     public var merged: Bool
-    /// Required `boolean` value serialized in the `mergeable` wire field.
     /// - Example: true
     public var mergeable: Bool?
-    /// Required `string` value serialized in the `mergeable_state` wire field.
     /// - Example: "clean"
     public var mergeableState: String
     /// A GitHub user.
     public var mergedBy: NullableSimpleUser?
-    /// Required `integer` value serialized in the `comments` wire field.
     /// - Example: 10
     public var comments: Int
-    /// Required `integer` value serialized in the `review_comments` wire field.
     public var reviewComments: Int
     /// Indicates whether maintainers can modify the pull request.
     /// - Example: true
     public var maintainerCanModify: Bool
-    /// Required `integer` value serialized in the `commits` wire field.
     /// - Example: 3
     public var commits: Int
-    /// Required `integer` value serialized in the `additions` wire field.
     /// - Example: 100
     public var additions: Int
-    /// Required `integer` value serialized in the `deletions` wire field.
     /// - Example: 3
     public var deletions: Int
-    /// Required `integer` value serialized in the `changed_files` wire field.
     /// - Example: 5
     public var changedFiles: Int
-    /// Optional `string` value serialized in the `active_lock_reason` wire field.
     /// - Example: "too heated"
     public var activeLockReason: String? = .none
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]? = .none
-    /// Optional array value serialized in the `requested_reviewers` wire field.
     public var requestedReviewers: [SimpleUser]? = .none
-    /// Optional array value serialized in the `requested_teams` wire field.
     public var requestedTeams: [TeamSimple]? = .none
     /// The stack information associated with a pull request.
     public var stack: PullRequestStack? = .none
     /// Indicates whether or not the pull request is a draft.
     public var draft: Bool? = .none
-    /// Optional `boolean` value serialized in the `rebaseable` wire field.
     /// - Example: true
     public var rebaseable: Bool? = .none
     /// Whether to allow auto-merge for pull requests.
@@ -535,7 +495,7 @@ extension PullRequestWebhook {
 }
 
 /// The type of the referenced issue.
-public struct IssueReferenceIssueType: Codable {
+public struct IssueReferenceIssueType: Codable, Sendable {
     /// The unique identifier of the issue type.
     public var id: Int
     /// The node identifier of the issue type.
@@ -571,7 +531,7 @@ extension IssueReferenceIssueType {
 }
 
 /// A group of pull requests that the merge queue has grouped together to be merged.
-public struct MergeGroup: Codable {
+public struct MergeGroup: Codable, Sendable {
     /// The SHA of the merge group.
     public var headSha: String
     /// The full ref of the merge group.

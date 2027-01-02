@@ -3,17 +3,12 @@
 
 import Foundation
 
-// Repos domain models
-
 /// Referrer Traffic
-public struct ReferrerTraffic: Codable, SdkResource {
-    /// Required `string` value serialized in the `referrer` wire field.
+public struct ReferrerTraffic: Codable, Sendable, SdkResource {
     /// - Example: "Google"
     public var referrer: String
-    /// Required `integer` value serialized in the `count` wire field.
     /// - Example: 4
     public var count: Int
-    /// Required `integer` value serialized in the `uniques` wire field.
     /// - Example: 3
     public var uniques: Int
     public var sdkResource = SdkResourceContext()

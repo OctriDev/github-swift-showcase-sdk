@@ -3,21 +3,13 @@
 
 import Foundation
 
-// ReposProtected domain models
-
 /// Protected Branch Required Status Check
-public struct ProtectedBranchRequiredStatusCheck: Codable {
-    /// Required array value serialized in the `contexts` wire field.
+public struct ProtectedBranchRequiredStatusCheck: Codable, Sendable {
     public var contexts: [String]
-    /// Required array value serialized in the `checks` wire field.
     public var checks: [ProtectedBranchRequiredStatusCheckChecksItem]
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `enforcement_level` wire field.
     public var enforcementLevel: String?
-    /// Optional `string` value serialized in the `contexts_url` wire field.
     public var contextsUrl: String?
-    /// Optional `boolean` value serialized in the `strict` wire field.
     public var strict: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -59,7 +51,7 @@ extension ProtectedBranchRequiredStatusCheck {
 }
 
 /// Allow specific users, teams, or apps to bypass pull request requirements.
-public struct ProtectedBranchPullRequestReviewBypassPullRequestAllowances: Codable {
+public struct ProtectedBranchPullRequestReviewBypassPullRequestAllowances: Codable, Sendable {
     /// The list of users allowed to bypass pull request requirements.
     public var users: [SimpleUser]?
     /// The list of teams allowed to bypass pull request requirements.
@@ -90,11 +82,9 @@ extension ProtectedBranchPullRequestReviewBypassPullRequestAllowances {
 }
 
 /// Protected Branch Admin Enforced
-public struct ProtectedBranchAdminEnforced: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct ProtectedBranchAdminEnforced: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/enforce_admins"
     public var url: String
-    /// Required `boolean` value serialized in the `enabled` wire field.
     /// - Example: true
     public var enabled: Bool
     public var sdkResource = SdkResourceContext()
@@ -120,11 +110,8 @@ extension ProtectedBranchAdminEnforced {
     }
 }
 
-/// Required object value serialized in the `checks[]` wire field.
-public struct ProtectedBranchRequiredStatusCheckChecksItem: Codable {
-    /// Required `string` value serialized in the `context` wire field.
+public struct ProtectedBranchRequiredStatusCheckChecksItem: Codable, Sendable {
     public var context: String
-    /// Required `integer` value serialized in the `app_id` wire field.
     public var appId: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -146,27 +133,21 @@ extension ProtectedBranchRequiredStatusCheckChecksItem {
     }
 }
 
-/// Optional object value serialized in the `dismissal_restrictions` wire field.
-public struct ProtectedBranchPullRequestReviewDismissalRestrictions: Codable {
+public struct ProtectedBranchPullRequestReviewDismissalRestrictions: Codable, Sendable {
     /// The list of users with review dismissal access.
     public var users: [SimpleUser]?
     /// The list of teams with review dismissal access.
     public var teams: [Team]?
     /// The list of apps with review dismissal access.
     public var apps: [Integration?]?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example:
     /// "\"https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions\""
     public var url: String?
-    /// Optional `string` value serialized in the `users_url` wire field.
     /// - Example:
-    /// "\"https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions/users\
-    /// ""
+    /// "\"https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions/users\""
     public var usersUrl: String?
-    /// Optional `string` value serialized in the `teams_url` wire field.
     /// - Example:
-    /// "\"https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions/teams\
-    /// ""
+    /// "\"https://api.github.com/repos/the-org/an-org-repo/branches/master/protection/dismissal_restrictions/teams\""
     public var teamsUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -208,22 +189,17 @@ extension ProtectedBranchPullRequestReviewDismissalRestrictions {
 }
 
 /// Protected Branch Pull Request Review
-public struct ProtectedBranchPullRequestReview: Codable, SdkResource {
-    /// Required `boolean` value serialized in the `dismiss_stale_reviews` wire field.
+public struct ProtectedBranchPullRequestReview: Codable, Sendable, SdkResource {
     /// - Example: true
     public var dismissStaleReviews: Bool
-    /// Required `boolean` value serialized in the `require_code_owner_reviews` wire field.
     /// - Example: true
     public var requireCodeOwnerReviews: Bool
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     /// - Example:
     /// "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/dismissal_restrictions"
     public var url: String?
-    /// Optional object value serialized in the `dismissal_restrictions` wire field.
     public var dismissalRestrictions: ProtectedBranchPullRequestReviewDismissalRestrictions?
     /// Allow specific users, teams, or apps to bypass pull request requirements.
     public var bypassPullRequestAllowances: ProtectedBranchPullRequestReviewBypassPullRequestAllowances?
-    /// Optional `integer` value serialized in the `required_approving_review_count` wire field.
     /// - Example: 2
     public var requiredApprovingReviewCount: Int?
     /// Whether the most recent push must be approved by someone other than the person who pushed it.

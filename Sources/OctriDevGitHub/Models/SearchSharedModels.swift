@@ -3,21 +3,13 @@
 
 import Foundation
 
-// Search domain models
-
 public typealias SearchResultTextMatches = [SearchResultTextMatchesItem]
 
-/// Required object value serialized in the `text_matches[]` wire field.
-public struct SearchResultTextMatchesItem: Codable {
-    /// Optional `string` value serialized in the `object_url` wire field.
+public struct SearchResultTextMatchesItem: Codable, Sendable {
     public var objectUrl: String?
-    /// Optional `string` value serialized in the `object_type` wire field.
     public var objectType: String?
-    /// Optional `string` value serialized in the `property` wire field.
     public var property: String?
-    /// Optional `string` value serialized in the `fragment` wire field.
     public var fragment: String?
-    /// Optional array value serialized in the `matches` wire field.
     public var matches: [SearchResultTextMatchesItemMatchesItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -54,11 +46,8 @@ extension SearchResultTextMatchesItem {
     }
 }
 
-/// Required object value serialized in the `matches[]` wire field.
-public struct SearchResultTextMatchesItemMatchesItem: Codable {
-    /// Optional `string` value serialized in the `text` wire field.
+public struct SearchResultTextMatchesItemMatchesItem: Codable, Sendable {
     public var text: String?
-    /// Optional array value serialized in the `indices` wire field.
     public var indices: [Int]?
 
     enum CodingKeys: String, CodingKey {

@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Orgs domain models
-
 public typealias ApiInsightsRouteStats = [ApiInsightsRouteStatsItem]
 
-public struct ApiInsightsRouteStatsItem: Codable {
+public struct ApiInsightsRouteStatsItem: Codable, Sendable {
     /// The HTTP method
     public var httpMethod: String?
     /// The API path's route template

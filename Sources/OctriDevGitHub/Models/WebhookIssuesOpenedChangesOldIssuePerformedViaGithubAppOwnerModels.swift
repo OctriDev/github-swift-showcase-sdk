@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookIssuesOpened domain models
-
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookIssuesOpenedChangesOldIssuePerformedViaGithubAppOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookIssuesOpenedChangesOldIssuePerformedViaGithubAppOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookIssuesOpenedChangesOldIssuePerformedViaGithubAppOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,17 +160,11 @@ extension WebhookIssuesOpenedChangesOldIssuePerformedViaGithubAppOwner {
     }
 }
 
-/// Required object value serialized in the `license` wire field.
-public struct WebhookIssuesOpenedChangesOldRepositoryLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookIssuesOpenedChangesOldRepositoryLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -239,24 +208,18 @@ public typealias WebhookIssuesOpenedChangesOldIssuePerformedViaGithubAppEventsLi
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts
 /// and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub
 /// apps are first class actors within GitHub.
-public struct WebhookIssuesOpenedChangesOldIssuePerformedViaGithubApp: Codable {
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
+public struct WebhookIssuesOpenedChangesOldIssuePerformedViaGithubApp: Codable, Sendable {
     public var createdAt: Date?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `external_url` wire field.
     public var externalUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the GitHub app
     public var id: Int?
     /// The name of the GitHub app
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookIssuesOpenedChangesOldIssuePerformedViaGithubAppOwner?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     /// The list of events for the GitHub app
     public var events: WebhookIssuesOpenedChangesOldIssuePerformedViaGithubAppEventsList?
@@ -347,19 +310,14 @@ extension WebhookIssuesOpenedChangesOldIssuePerformedViaGithubApp {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookIssuesOpenedIssueLabelsItem: Codable {
+public struct WebhookIssuesOpenedIssueLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -405,5 +363,265 @@ extension WebhookIssuesOpenedIssueLabelsItem {
         self.nodeId = try container.sdkDecodeRequired(.nodeId)
         self.url = try container.sdkDecodeRequired(.url)
             try sdkValidateUri("url", self.url)
+    }
+}
+
+/// The set of permissions for the GitHub app
+public struct WebhookIssuesOpenedIssuePerformedViaGithubAppPermissions: Codable, Sendable {
+    public var actions: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsActions?
+    public var administration: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsAdministration?
+    public var checks: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsChecks?
+    public var contentReferences: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsContentReferences?
+    public var contents: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsContents?
+    public var deployments: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsDeployments?
+    public var discussions: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsDiscussions?
+    public var emails: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsEmails?
+    public var environments: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsEnvironments?
+    public var issues: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsIssues?
+    public var keys: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsKeys?
+    public var members: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsMembers?
+    public var metadata: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsMetadata?
+    public var organizationAdministration:
+        WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationAdministration?
+    public var organizationHooks: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationHooks?
+    public var organizationPackages: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationPackages?
+    public var organizationPlan: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationPlan?
+    public var organizationProjects: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationProjects?
+    public var organizationSecrets: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationSecrets?
+    public var organizationSelfHostedRunners:
+        WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners?
+    public var organizationUserBlocking:
+        WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking?
+    public var packages: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPackages?
+    public var pages: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPages?
+    public var pullRequests: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPullRequests?
+    public var repositoryHooks: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsRepositoryHooks?
+    public var repositoryProjects: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsRepositoryProjects?
+    public var secretScanningAlerts: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecretScanningAlerts?
+    public var secrets: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecrets?
+    public var securityEvents: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecurityEvents?
+    public var securityScanningAlert: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecurityScanningAlert?
+    public var singleFile: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSingleFile?
+    public var statuses: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsStatuses?
+    public var vulnerabilityAlerts: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts?
+    public var workflows: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsWorkflows?
+
+    enum CodingKeys: String, CodingKey {
+        case actions
+        case administration
+        case checks
+        case contentReferences = "content_references"
+        case contents
+        case deployments
+        case discussions
+        case emails
+        case environments
+        case issues
+        case keys
+        case members
+        case metadata
+        case organizationAdministration = "organization_administration"
+        case organizationHooks = "organization_hooks"
+        case organizationPackages = "organization_packages"
+        case organizationPlan = "organization_plan"
+        case organizationProjects = "organization_projects"
+        case organizationSecrets = "organization_secrets"
+        case organizationSelfHostedRunners = "organization_self_hosted_runners"
+        case organizationUserBlocking = "organization_user_blocking"
+        case packages
+        case pages
+        case pullRequests = "pull_requests"
+        case repositoryHooks = "repository_hooks"
+        case repositoryProjects = "repository_projects"
+        case secretScanningAlerts = "secret_scanning_alerts"
+        case secrets
+        case securityEvents = "security_events"
+        case securityScanningAlert = "security_scanning_alert"
+        case singleFile = "single_file"
+        case statuses
+        case vulnerabilityAlerts = "vulnerability_alerts"
+        case workflows
+    }
+
+    public init(
+        actions: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsActions? = nil,
+        administration: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsAdministration? = nil,
+        checks: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsChecks? = nil,
+        contentReferences: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsContentReferences? = nil,
+        contents: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsContents? = nil,
+        deployments: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsDeployments? = nil,
+        discussions: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsDiscussions? = nil,
+        emails: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsEmails? = nil,
+        environments: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsEnvironments? = nil,
+        issues: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsIssues? = nil,
+        keys: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsKeys? = nil,
+        members: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsMembers? = nil,
+        metadata: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsMetadata? = nil,
+        organizationAdministration: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationAdministration? =
+            nil,
+        organizationHooks: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationHooks? = nil,
+        organizationPackages: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationPackages? = nil,
+        organizationPlan: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationPlan? = nil,
+        organizationProjects: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationProjects? = nil,
+        organizationSecrets: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationSecrets? = nil,
+        organizationSelfHostedRunners: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners? =
+            nil,
+        organizationUserBlocking: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking? =
+            nil,
+        packages: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPackages? = nil,
+        pages: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPages? = nil,
+        pullRequests: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsPullRequests? = nil,
+        repositoryHooks: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsRepositoryHooks? = nil,
+        repositoryProjects: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsRepositoryProjects? = nil,
+        secretScanningAlerts: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecretScanningAlerts? = nil,
+        secrets: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecrets? = nil,
+        securityEvents: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecurityEvents? = nil,
+        securityScanningAlert: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSecurityScanningAlert? = nil,
+        singleFile: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsSingleFile? = nil,
+        statuses: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsStatuses? = nil,
+        vulnerabilityAlerts: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts? = nil,
+        workflows: WebhookIssuesOpenedIssuePerformedViaGithubAppPermissionsWorkflows? = nil
+    ) {
+        self.actions = actions
+        self.administration = administration
+        self.checks = checks
+        self.contentReferences = contentReferences
+        self.contents = contents
+        self.deployments = deployments
+        self.discussions = discussions
+        self.emails = emails
+        self.environments = environments
+        self.issues = issues
+        self.keys = keys
+        self.members = members
+        self.metadata = metadata
+        self.organizationAdministration = organizationAdministration
+        self.organizationHooks = organizationHooks
+        self.organizationPackages = organizationPackages
+        self.organizationPlan = organizationPlan
+        self.organizationProjects = organizationProjects
+        self.organizationSecrets = organizationSecrets
+        self.organizationSelfHostedRunners = organizationSelfHostedRunners
+        self.organizationUserBlocking = organizationUserBlocking
+        self.packages = packages
+        self.pages = pages
+        self.pullRequests = pullRequests
+        self.repositoryHooks = repositoryHooks
+        self.repositoryProjects = repositoryProjects
+        self.secretScanningAlerts = secretScanningAlerts
+        self.secrets = secrets
+        self.securityEvents = securityEvents
+        self.securityScanningAlert = securityScanningAlert
+        self.singleFile = singleFile
+        self.statuses = statuses
+        self.vulnerabilityAlerts = vulnerabilityAlerts
+        self.workflows = workflows
+    }
+}
+
+extension WebhookIssuesOpenedIssuePerformedViaGithubAppPermissions {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.actions = try container.sdkDecodeIfPresent(.actions)
+        self.administration = try container.sdkDecodeIfPresent(.administration)
+        self.checks = try container.sdkDecodeIfPresent(.checks)
+        self.contentReferences = try container.sdkDecodeIfPresent(.contentReferences)
+        self.contents = try container.sdkDecodeIfPresent(.contents)
+        self.deployments = try container.sdkDecodeIfPresent(.deployments)
+        self.discussions = try container.sdkDecodeIfPresent(.discussions)
+        self.emails = try container.sdkDecodeIfPresent(.emails)
+        self.environments = try container.sdkDecodeIfPresent(.environments)
+        self.issues = try container.sdkDecodeIfPresent(.issues)
+        self.keys = try container.sdkDecodeIfPresent(.keys)
+        self.members = try container.sdkDecodeIfPresent(.members)
+        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        self.organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
+        self.organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
+        self.organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
+        self.organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
+        self.organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
+        self.organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
+        self.organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
+        self.organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
+        self.packages = try container.sdkDecodeIfPresent(.packages)
+        self.pages = try container.sdkDecodeIfPresent(.pages)
+        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        self.repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
+        self.repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
+        self.secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
+        self.secrets = try container.sdkDecodeIfPresent(.secrets)
+        self.securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
+        self.securityScanningAlert = try container.sdkDecodeIfPresent(.securityScanningAlert)
+        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        self.statuses = try container.sdkDecodeIfPresent(.statuses)
+        self.vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
+        self.workflows = try container.sdkDecodeIfPresent(.workflows)
+    }
+}
+
+public struct WebhookIssuesOpened: Codable, Sendable {
+    public var action: WebhookIssuesOpenedAction
+    /// The issue itself.
+    public var issue: WebhookIssuesOpenedIssue
+    /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
+    /// the event occurs from activity in a repository.
+    public var repository: RepositoryWebhooks
+    /// A GitHub user.
+    public var sender: SimpleUser
+    public var changes: WebhookIssuesOpenedChanges?
+    /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
+    /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
+    /// "About enterprise accounts."
+    public var enterprise: EnterpriseWebhooks?
+    /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
+    /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+    public var installation: SimpleInstallation?
+    /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
+    /// for an organization, or when the event occurs from activity in a repository owned by an organization.
+    public var organization: OrganizationSimpleWebhooks?
+
+    enum CodingKeys: String, CodingKey {
+        case action
+        case issue
+        case repository
+        case sender
+        case changes
+        case enterprise
+        case installation
+        case organization
+    }
+
+    public init(
+        action: WebhookIssuesOpenedAction,
+        issue: WebhookIssuesOpenedIssue,
+        repository: RepositoryWebhooks,
+        sender: SimpleUser,
+        changes: WebhookIssuesOpenedChanges? = nil,
+        enterprise: EnterpriseWebhooks? = nil,
+        installation: SimpleInstallation? = nil,
+        organization: OrganizationSimpleWebhooks? = nil
+    ) {
+        self.action = action
+        self.issue = issue
+        self.repository = repository
+        self.sender = sender
+        self.changes = changes
+        self.enterprise = enterprise
+        self.installation = installation
+        self.organization = organization
+    }
+}
+
+extension WebhookIssuesOpened {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.action = try container.sdkDecodeRequired(.action)
+        self.issue = try container.sdkDecodeRequired(.issue)
+        self.repository = try container.sdkDecodeRequired(.repository)
+        self.sender = try container.sdkDecodeRequired(.sender)
+        self.changes = try container.sdkDecodeIfPresent(.changes)
+        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        self.installation = try container.sdkDecodeIfPresent(.installation)
+        self.organization = try container.sdkDecodeIfPresent(.organization)
     }
 }

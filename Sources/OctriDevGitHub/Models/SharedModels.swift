@@ -3,21 +3,13 @@
 
 import Foundation
 
-// Shared domain models
-
 public typealias SecretScanningPushProtectionBypassPlaceholderId = String
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct MinimalRepositoryPermissions: Codable {
-    /// Optional `boolean` value serialized in the `admin` wire field.
+public struct MinimalRepositoryPermissions: Codable, Sendable {
     public var admin: Bool?
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `push` wire field.
     public var push: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
-    /// Optional `boolean` value serialized in the `pull` wire field.
     public var pull: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -48,8 +40,7 @@ extension MinimalRepositoryPermissions {
     }
 }
 
-/// Optional object value serialized in the `cvss_v3` wire field.
-public struct CvssSeveritiesCvssV3: Codable {
+public struct CvssSeveritiesCvssV3: Codable, Sendable {
     /// The CVSS 3 vector string.
     public var vectorString: String?
     /// The CVSS 3 score.
@@ -97,14 +88,12 @@ extension CvssSeveritiesCvssV3 {
 }
 
 /// An enterprise on GitHub.
-public struct Enterprise: Codable {
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
+public struct Enterprise: Codable, Sendable {
     /// - Example: "https://github.com/enterprises/octo-business"
     public var htmlUrl: String
     /// Unique identifier of the enterprise
     /// - Example: 42
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
     public var nodeId: String
     /// The name of the enterprise.
@@ -113,13 +102,10 @@ public struct Enterprise: Codable {
     /// The slug url identifier for the enterprise.
     /// - Example: "octo-business"
     public var slug: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2019-01-26T19:01:12Z"
     public var createdAt: Date?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2019-01-26T19:14:43Z"
     public var updatedAt: Date?
-    /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String
     /// A short description of the enterprise.
     public var description: String?
@@ -202,11 +188,8 @@ extension Enterprise {
     }
 }
 
-/// Typed representation of the `CvssSeverities` API schema.
-public struct CvssSeverities: Codable {
-    /// Optional object value serialized in the `cvss_v3` wire field.
+public struct CvssSeverities: Codable, Sendable {
     public var cvssV3: CvssSeveritiesCvssV3?
-    /// Optional object value serialized in the `cvss_v4` wire field.
     public var cvssV4: CvssSeveritiesCvssV4?
 
     enum CodingKeys: String, CodingKey {
@@ -228,17 +211,11 @@ extension CvssSeverities {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct FullRepositoryPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct FullRepositoryPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -266,5 +243,371 @@ extension FullRepositoryPermissions {
         self.pull = try container.sdkDecodeRequired(.pull)
         self.maintain = try container.sdkDecodeIfPresent(.maintain)
         self.triage = try container.sdkDecodeIfPresent(.triage)
+    }
+}
+
+/// Full Repository
+public struct FullRepository: Codable, Sendable, SdkResource {
+    /// - Example: 1296269
+    public var id: Int
+    /// - Example: "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
+    public var nodeId: String
+    /// - Example: "Hello-World"
+    public var name: String
+    /// - Example: "octocat/Hello-World"
+    public var fullName: String
+    /// A GitHub user.
+    public var owner: SimpleUser
+    public var `private`: Bool
+    /// - Example: "https://github.com/octocat/Hello-World"
+    public var htmlUrl: String
+    /// - Example: "This your first repo!"
+    public var description: String?
+    public var fork: Bool
+    /// - Example: "https://api.github.com/repos/octocat/Hello-World"
+    public var url: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/{archive_format}{/ref}"
+    public var archiveUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/assignees{/user}"
+    public var assigneesUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/blobs{/sha}"
+    public var blobsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/branches{/branch}"
+    public var branchesUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/collaborators{/collaborator}"
+    public var collaboratorsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/comments{/number}"
+    public var commentsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/commits{/sha}"
+    public var commitsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/compare/{base}...{head}"
+    public var compareUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/contents/{+path}"
+    public var contentsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/contributors"
+    public var contributorsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/deployments"
+    public var deploymentsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/downloads"
+    public var downloadsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/events"
+    public var eventsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/forks"
+    public var forksUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/commits{/sha}"
+    public var gitCommitsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/refs{/sha}"
+    public var gitRefsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/tags{/sha}"
+    public var gitTagsUrl: String
+    /// - Example: "git:github.com/octocat/Hello-World.git"
+    public var gitUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/issues/comments{/number}"
+    public var issueCommentUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/issues/events{/number}"
+    public var issueEventsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/issues{/number}"
+    public var issuesUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/keys{/key_id}"
+    public var keysUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/labels{/name}"
+    public var labelsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/languages"
+    public var languagesUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/merges"
+    public var mergesUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/milestones{/number}"
+    public var milestonesUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}"
+    public var notificationsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/pulls{/number}"
+    public var pullsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/releases{/id}"
+    public var releasesUrl: String
+    /// - Example: "git@github.com:octocat/Hello-World.git"
+    public var sshUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/stargazers"
+    public var stargazersUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/statuses/{sha}"
+    public var statusesUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/subscribers"
+    public var subscribersUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/subscription"
+    public var subscriptionUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/tags"
+    public var tagsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/teams"
+    public var teamsUrl: String
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/trees{/sha}"
+    public var treesUrl: String
+    /// - Example: "https://github.com/octocat/Hello-World.git"
+    public var cloneUrl: String
+    /// - Example: "git:git.example.com/octocat/Hello-World"
+    public var mirrorUrl: String?
+    /// - Example: "http://api.github.com/repos/octocat/Hello-World/hooks"
+    public var hooksUrl: String
+    /// - Example: "https://svn.github.com/octocat/Hello-World"
+    public var svnUrl: String
+    /// - Example: "https://github.com"
+    public var homepage: String?
+    public var language: String?
+    /// - Example: 9
+    public var forksCount: Int
+    /// - Example: 80
+    public var stargazersCount: Int
+    /// - Example: 80
+    public var watchersCount: Int
+    /// The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created,
+    /// the size is 0.
+    /// - Example: 108
+    public var size: Int
+    /// - Example: "master"
+    public var defaultBranch: String
+    public var openIssuesCount: Int
+    /// - Example: true
+    public var hasIssues: Bool
+    /// - Example: true
+    public var hasProjects: Bool
+    /// - Example: true
+    public var hasWiki: Bool
+    public var hasPages: Bool
+    /// - Example: true
+    public var hasDiscussions: Bool
+    public var archived: Bool
+    /// Returns whether or not this repository disabled.
+    public var disabled: Bool
+    /// - Example: "2011-01-26T19:06:43Z"
+    public var pushedAt: Date
+    /// - Example: "2011-01-26T19:01:12Z"
+    public var createdAt: Date
+    /// - Example: "2011-01-26T19:14:43Z"
+    public var updatedAt: Date
+    /// - Example: 42
+    public var subscribersCount: Int
+    public var networkCount: Int
+    /// License Simple
+    public var license: NullableLicenseSimple?
+    public var forks: Int
+    public var openIssues: Int
+    public var watchers: Int
+    /// - Example: true
+    public var isTemplate: Bool? = .none
+    /// - Example: ["octocat","atom","electron","API"]
+    public var topics: [String]? = .none
+    /// - Example: true
+    public var hasDownloads: Bool? = .none
+    /// - Example: true
+    public var hasPullRequests: Bool? = .none
+    /// The policy controlling who can create pull requests: all or collaborators_only.
+    /// - Example: "all"
+    public var pullRequestCreationPolicy: FullRepositoryPullRequestCreationPolicy? = .none
+    /// The repository visibility: public, private, or internal.
+    /// - Example: "public"
+    public var visibility: String? = .none
+    public var permissions: FullRepositoryPermissions? = .none
+    /// - Example: true
+    public var allowRebaseMerge: Bool? = .none
+    /// A repository on GitHub.
+    public var templateRepository: NullableRepository? = .none
+    public var tempCloneToken: String? = .none
+    /// - Example: true
+    public var allowSquashMerge: Bool? = .none
+    public var allowAutoMerge: Bool? = .none
+    public var deleteBranchOnMerge: Bool? = .none
+    /// - Example: true
+    public var allowMergeCommit: Bool? = .none
+    /// - Example: true
+    public var allowUpdateBranch: Bool? = .none
+    public var useSquashPrTitleAsDefault: Bool? = .none
+    /// The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
+    /// `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when
+    /// more than one commit).
+    /// - Example: "PR_TITLE"
+    public var squashMergeCommitTitle: FullRepositorySquashMergeCommitTitle? = .none
+    /// The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
+    /// `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+    /// - Example: "PR_BODY"
+    public var squashMergeCommitMessage: FullRepositorySquashMergeCommitMessage? = .none
+    /// The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+    /// `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
+    /// branch-name).
+    /// - Example: "PR_TITLE"
+    public var mergeCommitTitle: FullRepositoryMergeCommitTitle? = .none
+    /// The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. -
+    /// `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message.
+    /// - Example: "PR_BODY"
+    public var mergeCommitMessage: FullRepositoryMergeCommitMessage? = .none
+    /// - Example: true
+    public var allowForking: Bool? = .none
+    public var webCommitSignoffRequired: Bool? = .none
+    /// A GitHub user.
+    public var organization: NullableSimpleUser? = .none
+    /// A repository on GitHub.
+    public var parent: Repository? = .none
+    /// A repository on GitHub.
+    public var source: Repository? = .none
+    public var primaryBranch: String? = .none
+    /// Whether anonymous git access is allowed.
+    public var anonymousAccessEnabled: Bool? = .none
+    /// Code of Conduct Simple
+    public var codeOfConduct: CodeOfConductSimple? = .none
+    public var securityAndAnalysis: SecurityAndAnalysis? = .none
+    /// The custom properties that were defined for the repository. The keys are the custom property names, and the
+    /// values are the corresponding custom property values.
+    public var customProperties: [String: JSONValue]? = .none
+    public var sdkResource = SdkResourceContext()
+
+    init(
+        sdkRequiredFields id: Int,
+        nodeId: String,
+        name: String,
+        fullName: String,
+        owner: SimpleUser,
+        `private`: Bool,
+        htmlUrl: String,
+        description: String?,
+        fork: Bool,
+        url: String,
+        archiveUrl: String,
+        assigneesUrl: String,
+        blobsUrl: String,
+        branchesUrl: String,
+        collaboratorsUrl: String,
+        commentsUrl: String,
+        commitsUrl: String,
+        compareUrl: String,
+        contentsUrl: String,
+        contributorsUrl: String,
+        deploymentsUrl: String,
+        downloadsUrl: String,
+        eventsUrl: String,
+        forksUrl: String,
+        gitCommitsUrl: String,
+        gitRefsUrl: String,
+        gitTagsUrl: String,
+        gitUrl: String,
+        issueCommentUrl: String,
+        issueEventsUrl: String,
+        issuesUrl: String,
+        keysUrl: String,
+        labelsUrl: String,
+        languagesUrl: String,
+        mergesUrl: String,
+        milestonesUrl: String,
+        notificationsUrl: String,
+        pullsUrl: String,
+        releasesUrl: String,
+        sshUrl: String,
+        stargazersUrl: String,
+        statusesUrl: String,
+        subscribersUrl: String,
+        subscriptionUrl: String,
+        tagsUrl: String,
+        teamsUrl: String,
+        treesUrl: String,
+        cloneUrl: String,
+        mirrorUrl: String?,
+        hooksUrl: String,
+        svnUrl: String,
+        homepage: String?,
+        language: String?,
+        forksCount: Int,
+        stargazersCount: Int,
+        watchersCount: Int,
+        size: Int,
+        defaultBranch: String,
+        openIssuesCount: Int,
+        hasIssues: Bool,
+        hasProjects: Bool,
+        hasWiki: Bool,
+        hasPages: Bool,
+        hasDiscussions: Bool,
+        archived: Bool,
+        disabled: Bool,
+        pushedAt: Date,
+        createdAt: Date,
+        updatedAt: Date,
+        subscribersCount: Int,
+        networkCount: Int,
+        license: NullableLicenseSimple?,
+        forks: Int,
+        openIssues: Int,
+        watchers: Int
+    ) {
+        self.id = id
+        self.nodeId = nodeId
+        self.name = name
+        self.fullName = fullName
+        self.owner = owner
+        self.`private` = `private`
+        self.htmlUrl = htmlUrl
+        self.description = description
+        self.fork = fork
+        self.url = url
+        self.archiveUrl = archiveUrl
+        self.assigneesUrl = assigneesUrl
+        self.blobsUrl = blobsUrl
+        self.branchesUrl = branchesUrl
+        self.collaboratorsUrl = collaboratorsUrl
+        self.commentsUrl = commentsUrl
+        self.commitsUrl = commitsUrl
+        self.compareUrl = compareUrl
+        self.contentsUrl = contentsUrl
+        self.contributorsUrl = contributorsUrl
+        self.deploymentsUrl = deploymentsUrl
+        self.downloadsUrl = downloadsUrl
+        self.eventsUrl = eventsUrl
+        self.forksUrl = forksUrl
+        self.gitCommitsUrl = gitCommitsUrl
+        self.gitRefsUrl = gitRefsUrl
+        self.gitTagsUrl = gitTagsUrl
+        self.gitUrl = gitUrl
+        self.issueCommentUrl = issueCommentUrl
+        self.issueEventsUrl = issueEventsUrl
+        self.issuesUrl = issuesUrl
+        self.keysUrl = keysUrl
+        self.labelsUrl = labelsUrl
+        self.languagesUrl = languagesUrl
+        self.mergesUrl = mergesUrl
+        self.milestonesUrl = milestonesUrl
+        self.notificationsUrl = notificationsUrl
+        self.pullsUrl = pullsUrl
+        self.releasesUrl = releasesUrl
+        self.sshUrl = sshUrl
+        self.stargazersUrl = stargazersUrl
+        self.statusesUrl = statusesUrl
+        self.subscribersUrl = subscribersUrl
+        self.subscriptionUrl = subscriptionUrl
+        self.tagsUrl = tagsUrl
+        self.teamsUrl = teamsUrl
+        self.treesUrl = treesUrl
+        self.cloneUrl = cloneUrl
+        self.mirrorUrl = mirrorUrl
+        self.hooksUrl = hooksUrl
+        self.svnUrl = svnUrl
+        self.homepage = homepage
+        self.language = language
+        self.forksCount = forksCount
+        self.stargazersCount = stargazersCount
+        self.watchersCount = watchersCount
+        self.size = size
+        self.defaultBranch = defaultBranch
+        self.openIssuesCount = openIssuesCount
+        self.hasIssues = hasIssues
+        self.hasProjects = hasProjects
+        self.hasWiki = hasWiki
+        self.hasPages = hasPages
+        self.hasDiscussions = hasDiscussions
+        self.archived = archived
+        self.disabled = disabled
+        self.pushedAt = pushedAt
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+        self.subscribersCount = subscribersCount
+        self.networkCount = networkCount
+        self.license = license
+        self.forks = forks
+        self.openIssues = openIssues
+        self.watchers = watchers
     }
 }

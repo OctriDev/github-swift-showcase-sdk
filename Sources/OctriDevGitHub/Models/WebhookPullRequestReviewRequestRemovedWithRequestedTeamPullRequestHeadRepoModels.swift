@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
 extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepo {
     enum CodingKeys: String, CodingKey {
         case archiveUrl = "archive_url"
@@ -463,7 +461,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHead
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedTeamsItemParent: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedTeamsItemParent: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String

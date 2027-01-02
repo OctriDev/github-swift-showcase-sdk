@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLabeled: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -74,7 +74,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestLab
 
 /// Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
 /// trigger-specific configuration schema.
-public struct AgentAutomationsGetRepoAutomationResponseTriggers: Codable {
+public struct AgentAutomationsGetRepoAutomationResponseTriggers: Codable, Sendable {
     public var interval: AgentAutomationsGetRepoAutomationResponseTriggersInterval?
     public var issueOpened: AgentAutomationsGetRepoAutomationResponseTriggersIssueOpened?
     public var issueLabeled: AgentAutomationsGetRepoAutomationResponseTriggersIssueLabeled?
@@ -196,7 +196,7 @@ extension AgentAutomationsGetRepoAutomationResponseTriggers {
 }
 
 /// A full representation of an automation including all configuration fields.
-public struct AgentAutomationsGetRepoAutomationResponse: Codable {
+public struct AgentAutomationsGetRepoAutomationResponse: Codable, Sendable {
     /// The unique identifier of the automation.
     public var id: String
     /// The name of the automation.
@@ -350,7 +350,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersWorkflowRunConc
     public static let failure: Self = "failure"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersWorkflowRun: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersWorkflowRun: Codable, Sendable {
     /// Workflow names matched against the name in each workflow YAML file.
     public var workflows: [String]
     /// Workflow conclusions to match. The current trigger supports failure.
@@ -424,7 +424,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun
     public static let failure: Self = "failure"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun: Codable, Sendable {
     /// Workflow names matched against the name in each workflow YAML file.
     public var workflows: [String]
     /// Workflow conclusions to match. The current trigger supports failure.
@@ -486,7 +486,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersWorkflowRun
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueComment: Codable, Sendable {
     /// A case-insensitive substring matched against the event body.
     public var bodySubstring: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -539,7 +539,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersDiscussionCommentComm
     public static let reply: Self = "reply"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersDiscussionComment: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersDiscussionComment: Codable, Sendable {
     /// Top-level discussion comments and replies to match. Omit to match both.
     public var commentTypes: AgentAutomationsGetAutomationResponseTriggersDiscussionCommentCommentTypesList?
     /// Discussion category names matched case-insensitively.

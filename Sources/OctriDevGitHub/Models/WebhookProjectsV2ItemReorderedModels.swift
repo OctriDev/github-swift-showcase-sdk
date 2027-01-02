@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookProjectsV2ItemReordered domain models
-
-/// Typed representation of the `WebhookProjectsV2ItemReordered` API schema.
-public struct WebhookProjectsV2ItemReordered: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectsV2ItemReordered: Codable, Sendable {
     public var action: WebhookProjectsV2ItemReorderedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookProjectsV2ItemReorderedChanges
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -60,11 +55,8 @@ extension WebhookProjectsV2ItemReordered {
     }
 }
 
-/// Optional object value serialized in the `previous_projects_v2_item_node_id` wire field.
-public struct WebhookProjectsV2ItemReorderedChangesPreviousProjectsV2ItemNodeId: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookProjectsV2ItemReorderedChangesPreviousProjectsV2ItemNodeId: Codable, Sendable {
     public var from: String?
-    /// Optional `string` value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -86,9 +78,7 @@ extension WebhookProjectsV2ItemReorderedChangesPreviousProjectsV2ItemNodeId {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookProjectsV2ItemReorderedChanges: Codable {
-    /// Optional object value serialized in the `previous_projects_v2_item_node_id` wire field.
+public struct WebhookProjectsV2ItemReorderedChanges: Codable, Sendable {
     public var previousProjectsV2ItemNodeId: WebhookProjectsV2ItemReorderedChangesPreviousProjectsV2ItemNodeId?
 
     enum CodingKeys: String, CodingKey {
@@ -109,7 +99,6 @@ extension WebhookProjectsV2ItemReorderedChanges {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectsV2ItemReorderedAction: SdkOpenEnum {
     public let rawValue: String
 

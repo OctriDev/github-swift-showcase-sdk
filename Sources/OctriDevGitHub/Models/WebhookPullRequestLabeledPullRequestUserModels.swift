@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookPullRequestLabeled domain models
-
-/// Required object value serialized in the `user` wire field.
-public struct WebhookPullRequestLabeledPullRequestUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhookPullRequestLabeledPullRequestUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestLabeledPullRequestUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,51 +160,28 @@ extension WebhookPullRequestLabeledPullRequestUser {
     }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookPullRequestLabeledPullRequestBaseRepoOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestLabeledPullRequestBaseRepoOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestLabeledPullRequestBaseRepoOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -366,38 +318,26 @@ extension WebhookPullRequestLabeledPullRequestBaseRepoOwner {
 }
 
 /// A collection of related issues and pull requests.
-public struct WebhookPullRequestLabeledPullRequestMilestone: Codable {
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
+public struct WebhookPullRequestLabeledPullRequestMilestone: Codable, Sendable {
     public var closedAt: Date?
-    /// Required `integer` value serialized in the `closed_issues` wire field.
     public var closedIssues: Int
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required object value serialized in the `creator` wire field.
+    /// User
     public var creator: WebhookPullRequestLabeledPullRequestMilestoneCreator?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `date-time`-formatted value serialized in the `due_on` wire field.
     public var dueOn: Date?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// The number of the milestone.
     public var number: Int
-    /// Required `integer` value serialized in the `open_issues` wire field.
     public var openIssues: Int
     /// The state of the milestone.
     public var state: WebhookPullRequestLabeledPullRequestMilestoneState
     /// The title of the milestone.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -493,5 +433,162 @@ extension WebhookPullRequestLabeledPullRequestMilestone {
             try sdkValidateUri("labels_url", self.labelsUrl)
             try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
             try sdkValidateUri("url", self.url)
+    }
+}
+
+public struct WebhookPullRequestLabeledPullRequestHeadRepoOwner: Codable, Sendable {
+    public var id: Int
+    public var login: String
+    public var avatarUrl: String?
+    public var deleted: Bool?
+    public var email: String?
+    public var eventsUrl: String?
+    public var followersUrl: String?
+    public var followingUrl: String?
+    public var gistsUrl: String?
+    public var gravatarId: String?
+    public var htmlUrl: String?
+    public var name: String?
+    public var nodeId: String?
+    public var organizationsUrl: String?
+    public var receivedEventsUrl: String?
+    public var reposUrl: String?
+    public var siteAdmin: Bool?
+    public var starredUrl: String?
+    public var subscriptionsUrl: String?
+    public var type: WebhookPullRequestLabeledPullRequestHeadRepoOwnerType?
+    public var url: String?
+    public var userViewType: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case login
+        case avatarUrl = "avatar_url"
+        case deleted
+        case email
+        case eventsUrl = "events_url"
+        case followersUrl = "followers_url"
+        case followingUrl = "following_url"
+        case gistsUrl = "gists_url"
+        case gravatarId = "gravatar_id"
+        case htmlUrl = "html_url"
+        case name
+        case nodeId = "node_id"
+        case organizationsUrl = "organizations_url"
+        case receivedEventsUrl = "received_events_url"
+        case reposUrl = "repos_url"
+        case siteAdmin = "site_admin"
+        case starredUrl = "starred_url"
+        case subscriptionsUrl = "subscriptions_url"
+        case type
+        case url
+        case userViewType = "user_view_type"
+    }
+
+    public init(
+        id: Int,
+        login: String,
+        avatarUrl: String? = nil,
+        deleted: Bool? = nil,
+        email: String? = nil,
+        eventsUrl: String? = nil,
+        followersUrl: String? = nil,
+        followingUrl: String? = nil,
+        gistsUrl: String? = nil,
+        gravatarId: String? = nil,
+        htmlUrl: String? = nil,
+        name: String? = nil,
+        nodeId: String? = nil,
+        organizationsUrl: String? = nil,
+        receivedEventsUrl: String? = nil,
+        reposUrl: String? = nil,
+        siteAdmin: Bool? = nil,
+        starredUrl: String? = nil,
+        subscriptionsUrl: String? = nil,
+        type: WebhookPullRequestLabeledPullRequestHeadRepoOwnerType? = nil,
+        url: String? = nil,
+        userViewType: String? = nil
+    ) throws {
+        self.id = id
+        self.login = login
+        self.avatarUrl = avatarUrl
+        self.deleted = deleted
+        self.email = email
+        self.eventsUrl = eventsUrl
+        self.followersUrl = followersUrl
+        self.followingUrl = followingUrl
+        self.gistsUrl = gistsUrl
+        self.gravatarId = gravatarId
+        self.htmlUrl = htmlUrl
+        self.name = name
+        self.nodeId = nodeId
+        self.organizationsUrl = organizationsUrl
+        self.receivedEventsUrl = receivedEventsUrl
+        self.reposUrl = reposUrl
+        self.siteAdmin = siteAdmin
+        self.starredUrl = starredUrl
+        self.subscriptionsUrl = subscriptionsUrl
+        self.type = type
+        self.url = url
+        self.userViewType = userViewType
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookPullRequestLabeledPullRequestHeadRepoOwner {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.login = try container.sdkDecodeRequired(.login)
+        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        self.email = try container.sdkDecodeIfPresent(.email)
+        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookPullRequestLabeledPullRequestHeadRepoOwner {
+    func sdkValidateConstraints() throws {
+        if let value = self.avatarUrl {
+            try sdkValidateUri("avatar_url", value)
+        }
+        if let value = self.followersUrl {
+            try sdkValidateUri("followers_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.organizationsUrl {
+            try sdkValidateUri("organizations_url", value)
+        }
+        if let value = self.receivedEventsUrl {
+            try sdkValidateUri("received_events_url", value)
+        }
+        if let value = self.reposUrl {
+            try sdkValidateUri("repos_url", value)
+        }
+        if let value = self.subscriptionsUrl {
+            try sdkValidateUri("subscriptions_url", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
     }
 }

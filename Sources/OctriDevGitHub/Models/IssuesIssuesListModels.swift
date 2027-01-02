@@ -3,8 +3,6 @@
 
 import Foundation
 
-// IssuesIssues domain models
-
 public struct IssuesListFilter: SdkOpenEnum {
     public let rawValue: String
 

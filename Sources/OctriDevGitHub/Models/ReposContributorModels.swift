@@ -3,16 +3,12 @@
 
 import Foundation
 
-// ReposContributor domain models
-
 /// Contributor Activity
-public struct ContributorActivity: Codable, SdkResource {
+public struct ContributorActivity: Codable, Sendable, SdkResource {
     /// A GitHub user.
     public var author: NullableSimpleUser?
-    /// Required `integer` value serialized in the `total` wire field.
     /// - Example: 135
     public var total: Int
-    /// Required array value serialized in the `weeks` wire field.
     /// - Example: [{"w":"1367712000","a":6898,"d":77,"c":10}]
     public var weeks: [ContributorActivityWeeksItem]
     public var sdkResource = SdkResourceContext()
@@ -39,15 +35,10 @@ extension ContributorActivity {
     }
 }
 
-/// Required object value serialized in the `weeks[]` wire field.
-public struct ContributorActivityWeeksItem: Codable {
-    /// Optional `integer` value serialized in the `w` wire field.
+public struct ContributorActivityWeeksItem: Codable, Sendable {
     public var w: Int?
-    /// Optional `integer` value serialized in the `a` wire field.
     public var a: Int?
-    /// Optional `integer` value serialized in the `d` wire field.
     public var d: Int?
-    /// Optional `integer` value serialized in the `c` wire field.
     public var c: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -76,50 +67,28 @@ extension ContributorActivityWeeksItem {
 }
 
 /// Contributor
-public struct Contributor: Codable, SdkResource {
-    /// Required `string` value serialized in the `type` wire field.
+public struct Contributor: Codable, Sendable, SdkResource {
     public var type: String
-    /// Required `integer` value serialized in the `contributions` wire field.
     public var contributions: Int
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
     public var sdkResource = SdkResourceContext()
 

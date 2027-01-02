@@ -3,13 +3,8 @@
 
 import Foundation
 
-// Users domain models
-
-/// Required object value serialized in the `contexts[]` wire field.
-public struct HovercardContextsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct HovercardContextsItem: Codable, Sendable {
     public var message: String
-    /// Required `string` value serialized in the `octicon` wire field.
     public var octicon: String
 
     enum CodingKeys: String, CodingKey {
@@ -32,8 +27,7 @@ extension HovercardContextsItem {
 }
 
 /// Hovercard
-public struct Hovercard: Codable, SdkResource {
-    /// Required array value serialized in the `contexts` wire field.
+public struct Hovercard: Codable, Sendable, SdkResource {
     public var contexts: [HovercardContextsItem]
     public var sdkResource = SdkResourceContext()
 

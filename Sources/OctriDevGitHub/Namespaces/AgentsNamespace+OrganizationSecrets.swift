@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension AgentsNamespace {
-/// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
-/// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
-/// personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
+    /// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
+    /// personal access tokens (classic) need the `repo` scope to use this endpoint.
     public func listRepoOrganizationSecrets(
         owner: String,
         repo: String,
@@ -19,6 +19,26 @@ extension AgentsNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentsListRepoOrganizationSecretsResponse {
         return try await AgentsMethods.agentsListRepoOrganizationSecrets(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists all organization secrets shared with a repository without revealing their encrypted values. Authenticated
+    /// users must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and
+    /// personal access tokens (classic) need the `repo` scope to use this endpoint.
+    public func listRepoOrganizationSecretsPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsSecret, Swift.Error> {
+        return AgentsMethods.agentsListRepoOrganizationSecretsPaginated(
             config: config,
             owner: owner,
             repo: repo,

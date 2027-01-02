@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class PackagesNamespace {
+public final class PackagesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists packages in an organization readable by the user. OAuth app tokens and personal access tokens (classic) need
-/// the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub Packages."
+    /// Lists packages in an organization readable by the user. OAuth app tokens and personal access tokens (classic)
+    /// need the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
+    /// Packages."
     public func listPackagesForOrganization(
         org: String,
         packageType: PackagesListPackagesForOrganizationPackageType,
@@ -34,8 +35,30 @@ public class PackagesNamespace {
         )
     }
 
-/// Gets a specific package in an organization. OAuth app tokens and personal access tokens (classic) need the
-/// `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub Packages."
+    /// Lists packages in an organization readable by the user. OAuth app tokens and personal access tokens (classic)
+    /// need the `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub
+    /// Packages."
+    public func listPackagesForOrganizationPaginated(
+        org: String,
+        packageType: PackagesListPackagesForOrganizationPackageType,
+        visibility: PackagesListPackagesForOrganizationVisibility? = nil,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Package, Swift.Error> {
+        return PackagesMethods.packagesListPackagesForOrganizationPaginated(
+            config: config,
+            org: org,
+            packageType: packageType,
+            visibility: visibility,
+            page: page,
+            perPage: perPage,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets a specific package in an organization. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:packages` scope to use this endpoint. For more information, see "About permissions for GitHub Packages."
     public func getPackageForOrganization(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -51,13 +74,13 @@ public class PackagesNamespace {
         )
     }
 
-/// Deletes an entire package in an organization. You cannot delete a public package if any version of the package has
-/// more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. The authenticated user
-/// must have admin permissions in the organization to use this endpoint. If the `package_type` belongs to a GitHub
-/// Packages registry that supports granular permissions, the authenticated user must also have admin permissions to the
-/// package. For the list of these registries, see "About permissions for GitHub Packages." OAuth app tokens and
-/// personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to use this endpoint. For
-/// more information, see "About permissions for GitHub Packages."
+    /// Deletes an entire package in an organization. You cannot delete a public package if any version of the package
+    /// has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. The
+    /// authenticated user must have admin permissions in the organization to use this endpoint. If the `package_type`
+    /// belongs to a GitHub Packages registry that supports granular permissions, the authenticated user must also have
+    /// admin permissions to the package. For the list of these registries, see "About permissions for GitHub Packages."
+    /// OAuth app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to
+    /// use this endpoint. For more information, see "About permissions for GitHub Packages."
     @discardableResult
     public func deletePackageForOrg(
         packageType: PackagesGetPackageForOrganizationPackageType,
@@ -74,9 +97,9 @@ public class PackagesNamespace {
         )
     }
 
-/// Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens and personal access
-/// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions
-/// for GitHub Packages."
+    /// Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions for GitHub Packages."
     public func listPackagesForAuthenticatedUser(
         packageType: PackagesListPackagesForAuthenticatedUserPackageType,
         visibility: PackagesListPackagesForOrganizationVisibility? = nil,
@@ -94,9 +117,29 @@ public class PackagesNamespace {
         )
     }
 
-/// Gets a specific package for a package owned by the authenticated user. OAuth app tokens and personal access tokens
-/// (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
-/// GitHub Packages."
+    /// Lists packages owned by the authenticated user within the user's namespace. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions for GitHub Packages."
+    public func listPackagesForAuthenticatedUserPaginated(
+        packageType: PackagesListPackagesForAuthenticatedUserPackageType,
+        visibility: PackagesListPackagesForOrganizationVisibility? = nil,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Package, Swift.Error> {
+        return PackagesMethods.packagesListPackagesForAuthenticatedUserPaginated(
+            config: config,
+            packageType: packageType,
+            visibility: visibility,
+            page: page,
+            perPage: perPage,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets a specific package for a package owned by the authenticated user. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions for GitHub Packages."
     public func getPackageForAuthenticatedUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -110,10 +153,10 @@ public class PackagesNamespace {
         )
     }
 
-/// Deletes a package owned by the authenticated user. You cannot delete a public package if any version of the package
-/// has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. OAuth app tokens and
-/// personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to use this endpoint. For
-/// more information, see "About permissions for GitHub Packages."
+    /// Deletes a package owned by the authenticated user. You cannot delete a public package if any version of the
+    /// package has more than 5,000 downloads. In this scenario, contact GitHub support for further assistance. OAuth
+    /// app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to use
+    /// this endpoint. For more information, see "About permissions for GitHub Packages."
     @discardableResult
     public func deletePackageForAuthenticatedUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
@@ -127,10 +170,12 @@ public class PackagesNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
-/// access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
-/// permissions for GitHub Packages."
+extension PackagesNamespace {
+    /// Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions for GitHub Packages."
     public func listPackagesForUser(
         username: String,
         packageType: PackagesListPackagesForUserPackageType,
@@ -150,9 +195,31 @@ public class PackagesNamespace {
         )
     }
 
-/// Gets a specific package metadata for a public package owned by a user. OAuth app tokens and personal access tokens
-/// (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
-/// GitHub Packages."
+    /// Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions for GitHub Packages."
+    public func listPackagesForUserPaginated(
+        username: String,
+        packageType: PackagesListPackagesForUserPackageType,
+        visibility: PackagesListPackagesForOrganizationVisibility? = nil,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Package, Swift.Error> {
+        return PackagesMethods.packagesListPackagesForUserPaginated(
+            config: config,
+            username: username,
+            packageType: packageType,
+            visibility: visibility,
+            page: page,
+            perPage: perPage,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets a specific package metadata for a public package owned by a user. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions for GitHub Packages."
     public func getPackageForUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
         packageName: String,
@@ -167,15 +234,13 @@ public class PackagesNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension PackagesNamespace {
-/// Deletes an entire package for a user. You cannot delete a public package if any version of the package has more than
-/// 5,000 downloads. In this scenario, contact GitHub support for further assistance. If the `package_type` belongs to a
-/// GitHub Packages registry that supports granular permissions, the authenticated user must have admin permissions to
-/// the package. For the list of these registries, see "About permissions for GitHub Packages." OAuth app tokens and
-/// personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to use this endpoint. For
-/// more information, see "About permissions for GitHub Packages."
+    /// Deletes an entire package for a user. You cannot delete a public package if any version of the package has more
+    /// than 5,000 downloads. In this scenario, contact GitHub support for further assistance. If the `package_type`
+    /// belongs to a GitHub Packages registry that supports granular permissions, the authenticated user must have admin
+    /// permissions to the package. For the list of these registries, see "About permissions for GitHub Packages." OAuth
+    /// app tokens and personal access tokens (classic) need the `read:packages` and `delete:packages` scopes to use
+    /// this endpoint. For more information, see "About permissions for GitHub Packages."
     @discardableResult
     public func deletePackageForUser(
         packageType: PackagesGetPackageForOrganizationPackageType,

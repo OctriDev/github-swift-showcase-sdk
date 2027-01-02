@@ -10,7 +10,7 @@ import Foundation
 public enum SecurityAdvisoriesMethods {}
 
 extension SecurityAdvisoriesMethods {
-    public struct SecurityAdvisoriesListGlobalAdvisoriesOptions: Codable {
+    public struct SecurityAdvisoriesListGlobalAdvisoriesOptions: Codable, Sendable {
         public var ghsaId: String?
         public var type: SecurityAdvisoriesListGlobalAdvisoriesType?
         public var cveId: String?
@@ -144,9 +144,9 @@ extension SecurityAdvisoriesMethods {
                 SdkQueryParameter("cve_id", value: options.cveId),
                 SdkQueryParameter("ecosystem", value: options.ecosystem),
                 SdkQueryParameter("severity", value: options.severity),
-                SdkQueryParameter("cwes", value: options.cwes),
+                SdkQueryParameter("cwes", object: options.cwes, style: "form", explode: true),
                 SdkQueryParameter("is_withdrawn", value: options.isWithdrawn),
-                SdkQueryParameter("affects", value: options.affects),
+                SdkQueryParameter("affects", object: options.affects, style: "form", explode: true),
                 SdkQueryParameter("published", value: options.published),
                 SdkQueryParameter("updated", value: options.updated),
                 SdkQueryParameter("modified", value: options.modified),

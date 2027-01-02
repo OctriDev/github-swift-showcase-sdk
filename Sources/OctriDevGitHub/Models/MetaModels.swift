@@ -3,61 +3,41 @@
 
 import Foundation
 
-// Meta domain models
-
 /// Api Overview
-public struct ApiOverview: Codable, SdkResource {
-    /// Required `boolean` value serialized in the `verifiable_password_authentication` wire field.
+public struct ApiOverview: Codable, Sendable, SdkResource {
     /// - Example: true
     public var verifiablePasswordAuthentication: Bool
-    /// Optional object value serialized in the `ssh_key_fingerprints` wire field.
     public var sshKeyFingerprints: ApiOverviewSshKeyFingerprints?
-    /// Optional array value serialized in the `ssh_keys` wire field.
     /// - Example: ["ssh-ed25519 ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
     public var sshKeys: [String]?
-    /// Optional array value serialized in the `hooks` wire field.
     /// - Example: ["192.0.2.1"]
     public var hooks: [String]?
-    /// Optional array value serialized in the `github_enterprise_importer` wire field.
     /// - Example: ["192.0.2.1"]
     public var githubEnterpriseImporter: [String]?
-    /// Optional array value serialized in the `web` wire field.
     /// - Example: ["192.0.2.1"]
     public var web: [String]?
-    /// Optional array value serialized in the `api` wire field.
     /// - Example: ["192.0.2.1"]
     public var api: [String]?
-    /// Optional array value serialized in the `git` wire field.
     /// - Example: ["192.0.2.1"]
     public var git: [String]?
-    /// Optional array value serialized in the `packages` wire field.
     /// - Example: ["192.0.2.1"]
     public var packages: [String]?
-    /// Optional array value serialized in the `pages` wire field.
     /// - Example: ["192.0.2.1"]
     public var pages: [String]?
-    /// Optional array value serialized in the `importer` wire field.
     /// - Example: ["192.0.2.1"]
     public var importer: [String]?
-    /// Optional array value serialized in the `actions` wire field.
     /// - Example: ["192.0.2.1"]
     public var actions: [String]?
-    /// Optional array value serialized in the `actions_macos` wire field.
     /// - Example: ["192.0.2.1"]
     public var actionsMacos: [String]?
-    /// Optional array value serialized in the `codespaces` wire field.
     /// - Example: ["192.0.2.1"]
     public var codespaces: [String]?
-    /// Optional array value serialized in the `dependabot` wire field.
     /// - Example: ["192.0.2.1"]
     public var dependabot: [String]?
-    /// Optional array value serialized in the `copilot` wire field.
     /// - Example: ["192.0.2.1"]
     public var copilot: [String]?
-    /// Optional array value serialized in the `commit_signing_keys` wire field.
     /// - Example: ["ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
     public var commitSigningKeys: [String]?
-    /// Optional object value serialized in the `domains` wire field.
     public var domains: ApiOverviewDomains?
     public var sdkResource = SdkResourceContext()
 
@@ -147,15 +127,10 @@ extension ApiOverview {
     }
 }
 
-/// Optional object value serialized in the `ssh_key_fingerprints` wire field.
-public struct ApiOverviewSshKeyFingerprints: Codable {
-    /// Optional `string` value serialized in the `SHA256_RSA` wire field.
+public struct ApiOverviewSshKeyFingerprints: Codable, Sendable {
     public var sha256Rsa: String?
-    /// Optional `string` value serialized in the `SHA256_DSA` wire field.
     public var sha256Dsa: String?
-    /// Optional `string` value serialized in the `SHA256_ECDSA` wire field.
     public var sha256Ecdsa: String?
-    /// Optional `string` value serialized in the `SHA256_ED25519` wire field.
     public var sha256Ed25519: String?
 
     enum CodingKeys: String, CodingKey {
@@ -188,23 +163,14 @@ extension ApiOverviewSshKeyFingerprints {
     }
 }
 
-/// Optional object value serialized in the `domains` wire field.
-public struct ApiOverviewDomains: Codable {
-    /// Optional array value serialized in the `website` wire field.
+public struct ApiOverviewDomains: Codable, Sendable {
     public var website: [String]?
-    /// Optional array value serialized in the `codespaces` wire field.
     public var codespaces: [String]?
-    /// Optional array value serialized in the `copilot` wire field.
     public var copilot: [String]?
-    /// Optional array value serialized in the `packages` wire field.
     public var packages: [String]?
-    /// Optional array value serialized in the `storage` wire field.
     public var storage: [String]?
-    /// Optional array value serialized in the `actions` wire field.
     public var actions: [String]?
-    /// Optional object value serialized in the `actions_inbound` wire field.
     public var actionsInbound: ApiOverviewDomainsActionsInbound?
-    /// Optional object value serialized in the `artifact_attestations` wire field.
     public var artifactAttestations: ApiOverviewDomainsArtifactAttestations?
 
     enum CodingKeys: String, CodingKey {
@@ -253,11 +219,8 @@ extension ApiOverviewDomains {
     }
 }
 
-/// Optional object value serialized in the `actions_inbound` wire field.
-public struct ApiOverviewDomainsActionsInbound: Codable {
-    /// Optional array value serialized in the `full_domains` wire field.
+public struct ApiOverviewDomainsActionsInbound: Codable, Sendable {
     public var fullDomains: [String]?
-    /// Optional array value serialized in the `wildcard_domains` wire field.
     public var wildcardDomains: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -279,12 +242,9 @@ extension ApiOverviewDomainsActionsInbound {
     }
 }
 
-/// Optional object value serialized in the `artifact_attestations` wire field.
-public struct ApiOverviewDomainsArtifactAttestations: Codable {
-    /// Optional `string` value serialized in the `trust_domain` wire field.
+public struct ApiOverviewDomainsArtifactAttestations: Codable, Sendable {
     /// - Example: ["example"]
     public var trustDomain: String?
-    /// Optional array value serialized in the `services` wire field.
     public var services: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -306,73 +266,39 @@ extension ApiOverviewDomainsArtifactAttestations {
     }
 }
 
-/// Typed representation of the `Root` API schema.
-public struct Root: Codable, SdkResource {
-    /// Required `uri-template`-formatted value serialized in the `current_user_url` wire field.
+public struct Root: Codable, Sendable, SdkResource {
     public var currentUserUrl: String
-    /// Required `uri-template`-formatted value serialized in the `current_user_authorizations_html_url` wire field.
     public var currentUserAuthorizationsHtmlUrl: String
-    /// Required `uri-template`-formatted value serialized in the `authorizations_url` wire field.
     public var authorizationsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `code_search_url` wire field.
     public var codeSearchUrl: String
-    /// Required `uri-template`-formatted value serialized in the `commit_search_url` wire field.
     public var commitSearchUrl: String
-    /// Required `uri-template`-formatted value serialized in the `emails_url` wire field.
     public var emailsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `emojis_url` wire field.
     public var emojisUrl: String
-    /// Required `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `feeds_url` wire field.
     public var feedsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String
-    /// Required `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String
-    /// Required `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `issue_search_url` wire field.
     public var issueSearchUrl: String
-    /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
     public var issuesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
     public var keysUrl: String
-    /// Required `uri-template`-formatted value serialized in the `label_search_url` wire field.
     public var labelSearchUrl: String
-    /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
     public var notificationsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `organization_url` wire field.
     public var organizationUrl: String
-    /// Required `uri-template`-formatted value serialized in the `organization_repositories_url` wire field.
     public var organizationRepositoriesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `organization_teams_url` wire field.
     public var organizationTeamsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `public_gists_url` wire field.
     public var publicGistsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `rate_limit_url` wire field.
     public var rateLimitUrl: String
-    /// Required `uri-template`-formatted value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
-    /// Required `uri-template`-formatted value serialized in the `repository_search_url` wire field.
     public var repositorySearchUrl: String
-    /// Required `uri-template`-formatted value serialized in the `current_user_repositories_url` wire field.
     public var currentUserRepositoriesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String
-    /// Required `uri-template`-formatted value serialized in the `starred_gists_url` wire field.
     public var starredGistsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `user_url` wire field.
     public var userUrl: String
-    /// Required `uri-template`-formatted value serialized in the `user_organizations_url` wire field.
     public var userOrganizationsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `user_repositories_url` wire field.
     public var userRepositoriesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `user_search_url` wire field.
     public var userSearchUrl: String
-    /// Optional `uri-template`-formatted value serialized in the `hub_url` wire field.
     public var hubUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `topic_search_url` wire field.
     public var topicSearchUrl: String?
     public var sdkResource = SdkResourceContext()
 

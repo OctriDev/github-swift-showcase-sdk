@@ -3,11 +3,7 @@
 
 import Foundation
 
-// SharedSecurity domain models
-
-/// Optional object value serialized in the `secret_scanning_non_provider_patterns` wire field.
-public struct SecurityAndAnalysisSecretScanningNonProviderPatterns: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct SecurityAndAnalysisSecretScanningNonProviderPatterns: Codable, Sendable {
     public var status: SecurityAndAnalysisSecretScanningNonProviderPatternsStatus?
 
     enum CodingKeys: String, CodingKey {
@@ -26,8 +22,7 @@ extension SecurityAndAnalysisSecretScanningNonProviderPatterns {
     }
 }
 
-/// Required object value serialized in the `reviewers[]` wire field.
-public struct SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem: Codable {
+public struct SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem: Codable, Sendable {
     /// The ID of the team or role selected as a bypass reviewer
     public var reviewerId: Int
     /// The type of the bypass reviewer
@@ -61,9 +56,7 @@ extension SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem {
     }
 }
 
-/// Optional object value serialized in the `secret_scanning_delegated_bypass` wire field.
-public struct SecurityAndAnalysisSecretScanningDelegatedBypass: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct SecurityAndAnalysisSecretScanningDelegatedBypass: Codable, Sendable {
     public var status: SecurityAndAnalysisSecretScanningDelegatedBypassStatus?
 
     enum CodingKeys: String, CodingKey {
@@ -82,9 +75,7 @@ extension SecurityAndAnalysisSecretScanningDelegatedBypass {
     }
 }
 
-/// Optional object value serialized in the `code_security` wire field.
-public struct SecurityAndAnalysisCodeSecurity: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct SecurityAndAnalysisCodeSecurity: Codable, Sendable {
     public var status: SecurityAndAnalysisCodeSecurityStatus?
 
     enum CodingKeys: String, CodingKey {
@@ -103,28 +94,19 @@ extension SecurityAndAnalysisCodeSecurity {
     }
 }
 
-/// Typed representation of the `SecurityAndAnalysis` API schema.
-public struct SecurityAndAnalysis: Codable {
+public struct SecurityAndAnalysis: Codable, Sendable {
     /// Enable or disable GitHub Advanced Security for the repository. For standalone Code Scanning or Secret
     /// Protection products, this parameter cannot be used.
     public var advancedSecurity: SecurityAndAnalysisAdvancedSecurity?
-    /// Optional object value serialized in the `code_security` wire field.
     public var codeSecurity: SecurityAndAnalysisCodeSecurity?
     /// Enable or disable Dependabot security updates for the repository.
     public var dependabotSecurityUpdates: SecurityAndAnalysisDependabotSecurityUpdates?
-    /// Optional object value serialized in the `secret_scanning` wire field.
     public var secretScanning: SecurityAndAnalysisSecretScanning?
-    /// Optional object value serialized in the `secret_scanning_push_protection` wire field.
     public var secretScanningPushProtection: SecurityAndAnalysisSecretScanningPushProtection?
-    /// Optional object value serialized in the `secret_scanning_non_provider_patterns` wire field.
     public var secretScanningNonProviderPatterns: SecurityAndAnalysisSecretScanningNonProviderPatterns?
-    /// Optional object value serialized in the `secret_scanning_ai_detection` wire field.
     public var secretScanningAiDetection: SecurityAndAnalysisSecretScanningAiDetection?
-    /// Optional object value serialized in the `secret_scanning_delegated_alert_dismissal` wire field.
     public var secretScanningDelegatedAlertDismissal: SecurityAndAnalysisSecretScanningDelegatedAlertDismissal?
-    /// Optional object value serialized in the `secret_scanning_delegated_bypass` wire field.
     public var secretScanningDelegatedBypass: SecurityAndAnalysisSecretScanningDelegatedBypass?
-    /// Optional object value serialized in the `secret_scanning_delegated_bypass_options` wire field.
     public var secretScanningDelegatedBypassOptions: SecurityAndAnalysisSecretScanningDelegatedBypassOptions?
 
     enum CodingKeys: String, CodingKey {
@@ -183,9 +165,7 @@ extension SecurityAndAnalysis {
     }
 }
 
-/// Optional object value serialized in the `secret_scanning_push_protection` wire field.
-public struct SecurityAndAnalysisSecretScanningPushProtection: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct SecurityAndAnalysisSecretScanningPushProtection: Codable, Sendable {
     public var status: SecurityAndAnalysisSecretScanningPushProtectionStatus?
 
     enum CodingKeys: String, CodingKey {
@@ -204,9 +184,7 @@ extension SecurityAndAnalysisSecretScanningPushProtection {
     }
 }
 
-/// Optional object value serialized in the `secret_scanning_delegated_alert_dismissal` wire field.
-public struct SecurityAndAnalysisSecretScanningDelegatedAlertDismissal: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct SecurityAndAnalysisSecretScanningDelegatedAlertDismissal: Codable, Sendable {
     public var status: SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus?
 
     enum CodingKeys: String, CodingKey {
@@ -227,8 +205,7 @@ extension SecurityAndAnalysisSecretScanningDelegatedAlertDismissal {
 
 /// Enable or disable GitHub Advanced Security for the repository. For standalone Code Scanning or Secret Protection
 /// products, this parameter cannot be used.
-public struct SecurityAndAnalysisAdvancedSecurity: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct SecurityAndAnalysisAdvancedSecurity: Codable, Sendable {
     public var status: SecurityAndAnalysisAdvancedSecurityStatus?
 
     enum CodingKeys: String, CodingKey {
@@ -251,8 +228,7 @@ public typealias SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewer
     SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem
 ]
 
-/// Optional object value serialized in the `secret_scanning_delegated_bypass_options` wire field.
-public struct SecurityAndAnalysisSecretScanningDelegatedBypassOptions: Codable {
+public struct SecurityAndAnalysisSecretScanningDelegatedBypassOptions: Codable, Sendable {
     /// The bypass reviewers for secret scanning delegated bypass
     public var reviewers: SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersList?
 
@@ -272,9 +248,7 @@ extension SecurityAndAnalysisSecretScanningDelegatedBypassOptions {
     }
 }
 
-/// Optional object value serialized in the `secret_scanning` wire field.
-public struct SecurityAndAnalysisSecretScanning: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct SecurityAndAnalysisSecretScanning: Codable, Sendable {
     public var status: SecurityAndAnalysisSecretScanningStatus?
 
     enum CodingKeys: String, CodingKey {
@@ -294,10 +268,8 @@ extension SecurityAndAnalysisSecretScanning {
 }
 
 /// The EPSS scores as calculated by the Exploit Prediction Scoring System.
-public struct SecurityAdvisoryEpss: Codable {
-    /// Optional `number` value serialized in the `percentage` wire field.
+public struct SecurityAdvisoryEpss: Codable, Sendable {
     public var percentage: Double?
-    /// Optional `number` value serialized in the `percentile` wire field.
     public var percentile: Double?
 
     enum CodingKeys: String, CodingKey {
@@ -364,7 +336,7 @@ extension SecurityAdvisoryEpss {
 }
 
 /// Enable or disable Dependabot security updates for the repository.
-public struct SecurityAndAnalysisDependabotSecurityUpdates: Codable {
+public struct SecurityAndAnalysisDependabotSecurityUpdates: Codable, Sendable {
     /// The enablement status of Dependabot security updates for the repository.
     public var status: SecurityAndAnalysisDependabotSecurityUpdatesStatus?
 
@@ -384,9 +356,7 @@ extension SecurityAndAnalysisDependabotSecurityUpdates {
     }
 }
 
-/// Optional object value serialized in the `secret_scanning_ai_detection` wire field.
-public struct SecurityAndAnalysisSecretScanningAiDetection: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct SecurityAndAnalysisSecretScanningAiDetection: Codable, Sendable {
     public var status: SecurityAndAnalysisSecretScanningAiDetectionStatus?
 
     enum CodingKeys: String, CodingKey {
@@ -405,7 +375,6 @@ extension SecurityAndAnalysisSecretScanningAiDetection {
     }
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SecurityAndAnalysisSecretScanningDelegatedBypassStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -425,7 +394,6 @@ public struct SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersIt
     public static let role: Self = "ROLE"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SecurityAndAnalysisSecretScanningAiDetectionStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -435,7 +403,6 @@ public struct SecurityAndAnalysisSecretScanningAiDetectionStatus: SdkOpenEnum {
     public static let disabled: Self = "disabled"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SecurityAndAnalysisSecretScanningNonProviderPatternsStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -445,7 +412,6 @@ public struct SecurityAndAnalysisSecretScanningNonProviderPatternsStatus: SdkOpe
     public static let disabled: Self = "disabled"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SecurityAndAnalysisAdvancedSecurityStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -465,7 +431,6 @@ public struct SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersIt
     public static let exempt: Self = "EXEMPT"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -475,7 +440,6 @@ public struct SecurityAndAnalysisSecretScanningDelegatedAlertDismissalStatus: Sd
     public static let disabled: Self = "disabled"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SecurityAndAnalysisSecretScanningStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -485,7 +449,6 @@ public struct SecurityAndAnalysisSecretScanningStatus: SdkOpenEnum {
     public static let disabled: Self = "disabled"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SecurityAndAnalysisCodeSecurityStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -504,7 +467,6 @@ public struct SecurityAdvisoriesListGlobalAdvisoriesDirection: SdkOpenEnum {
     public static let desc: Self = "desc"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SecurityAndAnalysisSecretScanningPushProtectionStatus: SdkOpenEnum {
     public let rawValue: String
 

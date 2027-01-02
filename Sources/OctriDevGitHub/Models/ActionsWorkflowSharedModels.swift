@@ -3,41 +3,28 @@
 
 import Foundation
 
-// ActionsWorkflow domain models
-
 /// A GitHub Actions workflow
-public struct Workflow: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct Workflow: Codable, Sendable, SdkResource {
     /// - Example: 5
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDg6V29ya2Zsb3cxMg=="
     public var nodeId: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "CI"
     public var name: String
-    /// Required `string` value serialized in the `path` wire field.
     /// - Example: "ruby.yaml"
     public var path: String
-    /// Required enumerated value serialized in the `state` wire field.
     /// - Example: "active"
     public var state: WorkflowState
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2019-12-06T14:20:20.000Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2019-12-06T14:20:20.000Z"
     public var updatedAt: Date
-    /// Required `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/actions/setup-ruby/workflows/5"
     public var url: String
-    /// Required `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/actions/setup-ruby/blob/master/.github/workflows/ruby.yaml"
     public var htmlUrl: String
-    /// Required `string` value serialized in the `badge_url` wire field.
     /// - Example: "https://github.com/actions/setup-ruby/workflows/CI/badge.svg"
     public var badgeUrl: String
-    /// Optional `date-time`-formatted value serialized in the `deleted_at` wire field.
     /// - Example: "2019-12-06T14:20:20.000Z"
     public var deletedAt: Date?
     public var sdkResource = SdkResourceContext()
@@ -111,14 +98,12 @@ extension Workflow {
 }
 
 /// An invocation of a workflow
-public struct WorkflowRun: Codable, SdkResource {
+public struct WorkflowRun: Codable, Sendable, SdkResource {
     /// The ID of the workflow run.
     /// - Example: 5
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOkNoZWNrU3VpdGU1"
     public var nodeId: String
-    /// Required `string` value serialized in the `head_branch` wire field.
     /// - Example: "master"
     public var headBranch: String?
     /// The SHA of the head commit that points to the version of the workflow being run.
@@ -130,13 +115,10 @@ public struct WorkflowRun: Codable, SdkResource {
     /// The auto incrementing run number for the workflow run.
     /// - Example: 106
     public var runNumber: Int
-    /// Required `string` value serialized in the `event` wire field.
     /// - Example: "push"
     public var event: String
-    /// Required `string` value serialized in the `status` wire field.
     /// - Example: "completed"
     public var status: String?
-    /// Required `string` value serialized in the `conclusion` wire field.
     /// - Example: "neutral"
     public var conclusion: String?
     /// The ID of the parent workflow.
@@ -145,15 +127,12 @@ public struct WorkflowRun: Codable, SdkResource {
     /// The URL to the workflow run.
     /// - Example: "https://api.github.com/repos/github/hello-world/actions/runs/5"
     public var url: String
-    /// Required `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/hello-world/suites/4"
     public var htmlUrl: String
     /// Pull requests that are open with a `head_sha` or `head_branch` that matches the workflow run. The returned
     /// pull requests do not necessarily indicate pull requests that triggered the run.
     public var pullRequests: [PullRequestMinimal]?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// The URL to the jobs for the workflow run.
     /// - Example: "https://api.github.com/repos/github/hello-world/actions/runs/5/jobs"
@@ -198,7 +177,6 @@ public struct WorkflowRun: Codable, SdkResource {
     /// Attempt number of the run, 1 for first attempt and higher if the workflow was re-run.
     /// - Example: 1
     public var runAttempt: Int?
-    /// Optional array value serialized in the `referenced_workflows` wire field.
     public var referencedWorkflows: [ReferencedWorkflow]?
     /// A GitHub user.
     public var actor: SimpleUser?
@@ -209,7 +187,6 @@ public struct WorkflowRun: Codable, SdkResource {
     /// The URL to the previous attempted run of this workflow, if one exists.
     /// - Example: "https://api.github.com/repos/github/hello-world/actions/runs/5/attempts/3"
     public var previousAttemptUrl: String?
-    /// Optional `integer` value serialized in the `head_repository_id` wire field.
     /// - Example: 5
     public var headRepositoryId: Int?
     public var sdkResource = SdkResourceContext()
@@ -382,7 +359,6 @@ extension WorkflowRun {
     }
 }
 
-/// Required enumerated value serialized in the `state` wire field.
 public struct WorkflowState: SdkOpenEnum {
     public let rawValue: String
 

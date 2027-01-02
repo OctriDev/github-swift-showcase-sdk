@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookRepositoryRulesetDeleted domain models
-
-/// Typed representation of the `WebhookRepositoryRulesetDeleted` API schema.
-public struct WebhookRepositoryRulesetDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookRepositoryRulesetDeleted: Codable, Sendable {
     public var action: WebhookRepositoryRulesetDeletedAction
     /// A set of rules to apply when specified conditions are met.
     public var repositoryRuleset: RepositoryRuleset
@@ -69,7 +65,6 @@ extension WebhookRepositoryRulesetDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookRepositoryRulesetDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

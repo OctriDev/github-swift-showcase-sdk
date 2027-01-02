@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinks: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinks: Codable, Sendable {
     /// Link
     public var comments: WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksComments
     /// Link
@@ -69,7 +67,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinks {
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoLicense: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
     public var name: String
     public var nodeId: String
@@ -110,7 +108,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseR
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHead: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHead: Codable, Sendable {
     public var label: String
     public var ref: String
     /// A git repository
@@ -153,7 +151,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHead 
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadUser: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -311,7 +309,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadU
 }
 
 /// A git repository
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepo: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepo: Codable, Sendable {
     public var archiveUrl: String
     /// Whether the repository is archived.
     public var archived: Bool

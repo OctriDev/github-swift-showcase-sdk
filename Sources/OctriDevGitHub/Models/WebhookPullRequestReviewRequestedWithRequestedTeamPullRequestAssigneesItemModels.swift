@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAssigneesItem: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAssigneesItem: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -162,7 +160,8 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAssignees
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -245,7 +244,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestReque
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseUser: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -402,7 +401,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseUser 
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMilestoneCreator: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMilestoneCreator: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -559,7 +558,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMiles
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPermissions: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPermissions: Codable, Sendable {
     public var admin: Bool
     public var pull: Bool
     public var push: Bool

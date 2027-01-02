@@ -3,21 +3,12 @@
 
 import Foundation
 
-// Pulls domain models
-
-/// Required object value serialized in the `errors[]` wire field.
-public struct PullRequestStacksAddUnprocessableEntityErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `code` wire field.
+public struct PullRequestStacksAddUnprocessableEntityErrorErrorsItem: Codable, Sendable {
     public var code: String
-    /// Optional `string` value serialized in the `resource` wire field.
     public var resource: String?
-    /// Optional `string` value serialized in the `field` wire field.
     public var field: String?
-    /// Optional `string` value serialized in the `message` wire field.
     public var message: String?
-    /// Optional `integer` value serialized in the `index` wire field.
     public var index: Int?
-    /// Optional API value serialized in the `value` wire field.
     public var value: PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue?
 
     enum CodingKeys: String, CodingKey {
@@ -59,12 +50,9 @@ extension PullRequestStacksAddUnprocessableEntityErrorErrorsItem {
 }
 
 /// Validation Error
-public struct PullRequestStacksAddUnprocessableEntityError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct PullRequestStacksAddUnprocessableEntityError: Codable, Sendable {
     public var message: String
-    /// Required `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String
-    /// Optional array value serialized in the `errors` wire field.
     public var errors: [PullRequestStacksAddUnprocessableEntityErrorErrorsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -93,7 +81,7 @@ extension PullRequestStacksAddUnprocessableEntityError {
     }
 }
 
-public indirect enum PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem {
+public indirect enum PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -139,7 +127,7 @@ extension PullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItem: Expre
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue {
+public indirect enum PullRequestStacksAddUnprocessableEntityErrorErrorsItemValue: Sendable {
     case stringValue(String)
     case intValue(Int)
     case pullRequestStacksAddUnprocessableEntityErrorErrorsItemValueItemList(

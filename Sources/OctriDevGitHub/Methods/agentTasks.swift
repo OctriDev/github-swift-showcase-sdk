@@ -10,7 +10,7 @@ import Foundation
 public enum AgentTasksMethods {}
 
 extension AgentTasksMethods {
-    public struct AgentTasksListTasksForRepoOptions: Codable {
+    public struct AgentTasksListTasksForRepoOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var perPage: Int?
@@ -117,5 +117,71 @@ extension AgentTasksMethods {
                 "422": AgentTasksListTasksForRepoUnprocessableEntityError.self
             ])
         return responseEnvelope.data
+    }
+
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for a specific
+    /// repository **Fine-grained access tokens for "List tasks for repository"** This endpoint works with the following
+    /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
+    /// token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+    /// installation access tokens are not supported for this endpoint.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100).
+    ///   - page: The page number of the results to fetch.
+    ///   - sort: The field to sort results by. Can be `updated_at` or `created_at`.
+    ///   - direction: The direction to sort results. Can be `asc` or `desc`.
+    ///   - state: Comma-separated list of task states to filter by. Can be any
+    ///     combination of: `queued`, `in_progress`, `completed`, `failed`, `idle`,
+    ///     `waiting_for_user`, `timed_out`, `cancelled`.
+    ///   - isArchived: Filter by archived status. When `true`, returns only archived
+    ///     tasks. When `false` or omitted, returns only non-archived tasks. Defaults to
+    ///     `false`.
+    ///   - since: Only show tasks updated at or after this time (ISO 8601 timestamp)
+    ///   - creatorId: Filter tasks by creator user ID. Accepts one or more user IDs.
+    public static func agentTasksListTasksForRepoPaginated(
+        config: ClientConfig,
+        options: AgentTasksListTasksForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentTasksListTasksForRepoResponseTasksItem, Swift.Error> {
+        sdkItems(
+            agentTasksListTasksForRepoPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct AgentTasksListTasksForRepoPage: Sendable {
+        public let data: AgentTasksListTasksForRepoResponse
+        public let items: [AgentTasksListTasksForRepoResponseTasksItem]
+        public let hasMore: Bool
+    }
+
+    public static func agentTasksListTasksForRepoPages(
+        config: ClientConfig,
+        options: AgentTasksListTasksForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentTasksListTasksForRepoPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageResponse = try await agentTasksListTasksForRepo(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.tasks
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    AgentTasksListTasksForRepoPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

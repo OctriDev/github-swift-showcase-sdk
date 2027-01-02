@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SecurityAdvisoriesNamespace {
+public final class SecurityAdvisoriesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists all global security advisories that match the specified parameters. If no other parameters are defined, the
-/// request will return only GitHub-reviewed advisories that are not malware. By default, all responses will exclude
-/// advisories for malware, because malware are not standard vulnerabilities. To list advisories for malware, you must
-/// include the `type` parameter in your request, with the value `malware`. For more information about the different
-/// types of security advisories, see "About the GitHub Advisory database."
+    /// Lists all global security advisories that match the specified parameters. If no other parameters are defined,
+    /// the request will return only GitHub-reviewed advisories that are not malware. By default, all responses will
+    /// exclude advisories for malware, because malware are not standard vulnerabilities. To list advisories for
+    /// malware, you must include the `type` parameter in your request, with the value `malware`. For more information
+    /// about the different types of security advisories, see "About the GitHub Advisory database."
     public func listGlobalAdvisories(
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesListGlobalAdvisoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ public class SecurityAdvisoriesNamespace {
         )
     }
 
-/// Gets a global security advisory using its GitHub Security Advisory (GHSA) identifier.
+    /// Gets a global security advisory using its GitHub Security Advisory (GHSA) identifier.
     public func getGlobalAdvisory(
         ghsaId: String,
         requestOptions: RequestOptions? = nil
@@ -41,9 +41,9 @@ public class SecurityAdvisoriesNamespace {
         )
     }
 
-/// Lists repository security advisories for an organization. The authenticated user must be an owner or security
-/// manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-/// `repo` or `repository_advisories:write` scope to use this endpoint.
+    /// Lists repository security advisories for an organization. The authenticated user must be an owner or security
+    /// manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need
+    /// the `repo` or `repository_advisories:write` scope to use this endpoint.
     public func listOrgRepositoryAdvisories(
         org: String,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
@@ -67,11 +67,11 @@ public class SecurityAdvisoriesNamespace {
         )
     }
 
-/// Lists security advisories in a repository. The authenticated user can access unpublished security advisories from a
-/// repository if they are a security manager or administrator of that repository, or if they are a collaborator on any
-/// security advisory. OAuth app tokens and personal access tokens (classic) need the `repo` or
-/// `repository_advisories:read` scope to to get a published security advisory in a private repository, or any
-/// unpublished security advisory that the authenticated user has access to.
+    /// Lists security advisories in a repository. The authenticated user can access unpublished security advisories
+    /// from a repository if they are a security manager or administrator of that repository, or if they are a
+    /// collaborator on any security advisory. OAuth app tokens and personal access tokens (classic) need the `repo` or
+    /// `repository_advisories:read` scope to to get a published security advisory in a private repository, or any
+    /// unpublished security advisory that the authenticated user has access to.
     public func listRepositoryAdvisories(
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesListRepositoryAdvisoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -83,9 +83,9 @@ public class SecurityAdvisoriesNamespace {
         )
     }
 
-/// Creates a new repository security advisory. In order to create a draft repository security advisory, the
-/// authenticated user must be a security manager or administrator of that repository. OAuth app tokens and personal
-/// access tokens (classic) need the `repo` or `repository_advisories:write` scope to use this endpoint.
+    /// Creates a new repository security advisory. In order to create a draft repository security advisory, the
+    /// authenticated user must be a security manager or administrator of that repository. OAuth app tokens and personal
+    /// access tokens (classic) need the `repo` or `repository_advisories:write` scope to use this endpoint.
     public func createRepositoryAdvisory(
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreateRepositoryAdvisoryOptions,
         requestOptions: RequestOptions? = nil
@@ -97,8 +97,8 @@ public class SecurityAdvisoriesNamespace {
         )
     }
 
-/// Report a security vulnerability to the maintainers of the repository. See "Privately reporting a security
-/// vulnerability" for more information about private vulnerability reporting.
+    /// Report a security vulnerability to the maintainers of the repository. See "Privately reporting a security
+    /// vulnerability" for more information about private vulnerability reporting.
     public func createPrivateVulnerabilityReport(
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesCreatePrivateVulnerabilityReportOptions,
         requestOptions: RequestOptions? = nil
@@ -110,12 +110,12 @@ public class SecurityAdvisoriesNamespace {
         )
     }
 
-/// Get a repository security advisory using its GitHub Security Advisory (GHSA) identifier. Anyone can access any
-/// published security advisory on a public repository. The authenticated user can access an unpublished security
-/// advisory from a repository if they are a security manager or administrator of that repository, or if they are a
-/// collaborator on the security advisory. OAuth app tokens and personal access tokens (classic) need the `repo` or
-/// `repository_advisories:read` scope to to get a published security advisory in a private repository, or any
-/// unpublished security advisory that the authenticated user has access to.
+    /// Get a repository security advisory using its GitHub Security Advisory (GHSA) identifier. Anyone can access any
+    /// published security advisory on a public repository. The authenticated user can access an unpublished security
+    /// advisory from a repository if they are a security manager or administrator of that repository, or if they are a
+    /// collaborator on the security advisory. OAuth app tokens and personal access tokens (classic) need the `repo` or
+    /// `repository_advisories:read` scope to to get a published security advisory in a private repository, or any
+    /// unpublished security advisory that the authenticated user has access to.
     public func getRepositoryAdvisory(
         owner: String,
         repo: String,
@@ -131,10 +131,10 @@ public class SecurityAdvisoriesNamespace {
         )
     }
 
-/// Update a repository security advisory using its GitHub Security Advisory (GHSA) identifier. In order to update any
-/// security advisory, the authenticated user must be a security manager or administrator of that repository, or a
-/// collaborator on the repository security advisory. OAuth app tokens and personal access tokens (classic) need the
-/// `repo` or `repository_advisories:write` scope to use this endpoint.
+    /// Update a repository security advisory using its GitHub Security Advisory (GHSA) identifier. In order to update
+    /// any security advisory, the authenticated user must be a security manager or administrator of that repository, or
+    /// a collaborator on the repository security advisory. OAuth app tokens and personal access tokens (classic) need
+    /// the `repo` or `repository_advisories:write` scope to use this endpoint.
     public func updateRepositoryAdvisory(
         options: SecurityAdvisoriesMethods.SecurityAdvisoriesUpdateRepositoryAdvisoryOptions,
         requestOptions: RequestOptions? = nil
@@ -148,12 +148,12 @@ public class SecurityAdvisoriesNamespace {
 }
 
 extension SecurityAdvisoriesNamespace {
-/// If you want a CVE identification number for the security vulnerability in your project, and don't already have one,
-/// you can request a CVE identification number from GitHub. For more information see "Requesting a CVE identification
-/// number." You may request a CVE for public repositories, but cannot do so for private repositories. In order to
-/// request a CVE for a repository security advisory, the authenticated user must be a security manager or administrator
-/// of that repository. OAuth app tokens and personal access tokens (classic) need the `repo` or
-/// `repository_advisories:write` scope to use this endpoint.
+    /// If you want a CVE identification number for the security vulnerability in your project, and don't already have
+    /// one, you can request a CVE identification number from GitHub. For more information see "Requesting a CVE
+    /// identification number." You may request a CVE for public repositories, but cannot do so for private
+    /// repositories. In order to request a CVE for a repository security advisory, the authenticated user must be a
+    /// security manager or administrator of that repository. OAuth app tokens and personal access tokens (classic) need
+    /// the `repo` or `repository_advisories:write` scope to use this endpoint.
     public func createRepositoryAdvisoryCveRequest(
         owner: String,
         repo: String,
@@ -169,11 +169,11 @@ extension SecurityAdvisoriesNamespace {
         )
     }
 
-/// Create a temporary private fork to collaborate on fixing a security vulnerability in a repository. Repository
-/// administrators, organization owners, and security managers can create a temporary private fork. The original
-/// reporter of a privately reported vulnerability can also create one while they remain a collaborator on the security
-/// advisory. > [!NOTE] > Forking a repository happens asynchronously. You may have to wait up to 5 minutes before you
-/// can access the fork.
+    /// Create a temporary private fork to collaborate on fixing a security vulnerability in a repository. Repository
+    /// administrators, organization owners, and security managers can create a temporary private fork. The original
+    /// reporter of a privately reported vulnerability can also create one while they remain a collaborator on the
+    /// security advisory. > [!NOTE] > Forking a repository happens asynchronously. You may have to wait up to 5 minutes
+    /// before you can access the fork.
     public func createFork(
         owner: String,
         repo: String,

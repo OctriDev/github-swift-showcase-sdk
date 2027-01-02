@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum IssuesUpdateRequestBodyIssueFieldValuesItemValue {
+public indirect enum IssuesUpdateRequestBodyIssueFieldValuesItemValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case stringList([String])
@@ -59,7 +59,7 @@ extension IssuesUpdateRequestBodyIssueFieldValuesItemValue: ExpressibleByArrayLi
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public struct IssuesCreateRequestBodyIssueFieldValuesItem: Codable {
+public struct IssuesCreateRequestBodyIssueFieldValuesItem: Codable, Sendable {
     /// The ID of the issue field to set
     public var fieldId: Int
     /// The value to set for the field. For multi-select fields, provide an array of option names.
@@ -84,7 +84,7 @@ extension IssuesCreateRequestBodyIssueFieldValuesItem {
     }
 }
 
-public indirect enum IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItemValue {
+public indirect enum IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItemValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -129,7 +129,7 @@ extension IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItemValue: Express
 /// Pending suggestions for each suggestible field (`type`, `issue_field_values`, `labels`, `assignees`, `state`)
 /// the request touched. Omitted for fields not in the request or with no pending or ignored suggestions. Items
 /// tagged `ignored` are echoes of the current request's inputs that were not persisted as pending suggestions.
-public struct IssuesUpdateResponseSuggestions: Codable {
+public struct IssuesUpdateResponseSuggestions: Codable, Sendable {
     public var type: [IssuesUpdateResponseSuggestionsTypeItem]?
     public var issueFieldValues: [IssuesUpdateResponseSuggestionsIssueFieldValuesItem]?
     public var labels: [IssuesUpdateResponseSuggestionsLabelsItem]?
@@ -170,7 +170,7 @@ extension IssuesUpdateResponseSuggestions {
     }
 }
 
-public struct IssuesUpdateResponseSuggestionsIssueFieldValuesItem: Codable {
+public struct IssuesUpdateResponseSuggestionsIssueFieldValuesItem: Codable, Sendable {
     public var fieldId: Int?
     public var value: IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue?
     public var rationale: String?
@@ -240,7 +240,7 @@ public struct IssuesUpdateResponseSuggestionsIssueFieldValuesItemIgnoredReason: 
     public static let issueAlreadyClosed: Self = "issue_already_closed"
 }
 
-public indirect enum IssuesSetLabelsRequestBody {
+public indirect enum IssuesSetLabelsRequestBody: Sendable {
     case issuesSetLabelsRequestBodyWithStringListLabels(IssuesSetLabelsRequestBodyWithStringListLabels)
     case stringList([String])
     case issuesSetLabelsRequestBodyWithObjectListLabels(IssuesSetLabelsRequestBodyWithObjectListLabels)
@@ -252,9 +252,10 @@ extension IssuesSetLabelsRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -278,16 +279,15 @@ extension IssuesSetLabelsRequestBody: Codable {
 }
 
 extension IssuesSetLabelsRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(IssuesSetLabelsRequestBodyWithStringListLabels.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .issuesSetLabelsRequestBodyWithStringListLabels(value)
-        }
-        if let value = try? container.decode(IssuesSetLabelsRequestBodyWithObjectListLabels.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .issuesSetLabelsRequestBodyWithObjectListLabels(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            IssuesSetLabelsRequestBodyWithStringListLabels.self,
+            as: Self.issuesSetLabelsRequestBodyWithStringListLabels
+        )
+        closest.offer(
+            IssuesSetLabelsRequestBodyWithObjectListLabels.self,
+            as: Self.issuesSetLabelsRequestBodyWithObjectListLabels
+        )
     }
 }
 
@@ -322,7 +322,7 @@ extension IssuesSetLabelsRequestBody: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum IssuesUpdateRequestBodyTitle {
+public indirect enum IssuesUpdateRequestBodyTitle: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -368,7 +368,7 @@ extension IssuesUpdateRequestBodyTitle: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct IssuesAddLabelsRequestBodyObjectListItem: Codable {
+public struct IssuesAddLabelsRequestBodyObjectListItem: Codable, Sendable {
     public var name: String
     /// Optional reasoning for adding this label.
     public var rationale: String?
@@ -418,7 +418,7 @@ public struct IssuesAddLabelsRequestBodyObjectListItemConfidence: SdkOpenEnum {
     public static let high: Self = "high"
 }
 
-public struct IssuesSetLabelsRequestBodyWithStringListLabels: Codable {
+public struct IssuesSetLabelsRequestBodyWithStringListLabels: Codable, Sendable {
     /// The names of the labels to set for the issue. The labels you set replace any existing labels. You can pass
     /// an empty array to remove all labels. Alternatively, you can pass a single label as a `string` or an `array`
     /// of labels directly, but GitHub recommends passing an object with the `labels` key. You can also add labels
@@ -447,7 +447,7 @@ extension IssuesSetLabelsRequestBodyWithStringListLabels {
     }
 }
 
-public struct IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem: Codable {
+public struct IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem: Codable, Sendable {
     /// The ID of the issue field to set
     /// - Example: 123
     public var fieldId: Int
@@ -476,7 +476,7 @@ extension IssuesSetIssueFieldValuesRequestBodyIssueFieldValuesItem {
     }
 }
 
-public struct IssuesSetLabelsRequestBodyWithObjectListLabels: Codable {
+public struct IssuesSetLabelsRequestBodyWithObjectListLabels: Codable, Sendable {
     public var labels: [IssuesSetLabelsRequestBodyWithObjectListLabelsLabelsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -501,7 +501,7 @@ extension IssuesSetLabelsRequestBodyWithObjectListLabels {
     }
 }
 
-public struct IssuesAddLabelsRequestBodyObjectLabelsItemObject: Codable {
+public struct IssuesAddLabelsRequestBodyObjectLabelsItemObject: Codable, Sendable {
     /// The name of the label to add.
     public var name: String
     /// Optional reasoning for adding this label.
@@ -552,7 +552,7 @@ public struct IssuesAddLabelsRequestBodyObjectLabelsItemObjectConfidence: SdkOpe
     public static let high: Self = "high"
 }
 
-public struct IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem: Codable {
+public struct IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItem: Codable, Sendable {
     /// The ID of the issue field to set
     /// - Example: 123
     public var fieldId: Int

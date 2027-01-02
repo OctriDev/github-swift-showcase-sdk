@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Simple domain models
-
 /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
 /// for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
-public struct SimpleInstallation: Codable {
+public struct SimpleInstallation: Codable, Sendable {
     /// The ID of the installation.
     /// - Example: 1
     public var id: Int
@@ -35,44 +33,33 @@ extension SimpleInstallation {
 }
 
 /// A suite of checks performed on the code of a given code change
-public struct SimpleCheckSuite: Codable {
-    /// Optional `string` value serialized in the `after` wire field.
+public struct SimpleCheckSuite: Codable, Sendable {
     /// - Example: "d6fde92930d4715a2b49857d24b940956b26d2d3"
     public var after: String?
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var app: Integration?
-    /// Optional `string` value serialized in the `before` wire field.
     /// - Example: "146e867f55c26428e5f9fade55a9bbf5e95a7912"
     public var before: String?
-    /// Optional enumerated value serialized in the `conclusion` wire field.
     /// - Example: "neutral"
     public var conclusion: SimpleCheckSuiteConclusion?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Optional `string` value serialized in the `head_branch` wire field.
     /// - Example: "master"
     public var headBranch: String?
     /// The SHA of the head commit that is being checked.
     /// - Example: "009b8a3a9ccbb128af87f9b1c0f4c62e8a304f6d"
     public var headSha: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     /// - Example: 5
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOkNoZWNrU3VpdGU1"
     public var nodeId: String?
-    /// Optional array value serialized in the `pull_requests` wire field.
     public var pullRequests: [PullRequestMinimal]?
     /// Minimal Repository
     public var repository: MinimalRepository?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "completed"
     public var status: SimpleCheckSuiteStatus?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/check-suites/5"
     public var url: String?
 
@@ -158,7 +145,6 @@ extension SimpleCheckSuite {
     }
 }
 
-/// Optional enumerated value serialized in the `conclusion` wire field.
 public struct SimpleCheckSuiteConclusion: SdkOpenEnum {
     public let rawValue: String
 
@@ -175,7 +161,6 @@ public struct SimpleCheckSuiteConclusion: SdkOpenEnum {
     public static let startupFailure: Self = "startup_failure"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct SimpleCheckSuiteStatus: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookCodeScanningAlertFixed domain models
-
-/// Optional object value serialized in the `message` wire field.
-public struct WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage: Codable {
-    /// Optional `string` value serialized in the `text` wire field.
+public struct WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage: Codable, Sendable {
     public var text: String?
 
     enum CodingKeys: String, CodingKey {
@@ -26,13 +22,11 @@ extension WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage {
     }
 }
 
-/// Required object value serialized in the `tool` wire field.
-public struct WebhookCodeScanningAlertFixedAlertTool: Codable {
+public struct WebhookCodeScanningAlertFixedAlertTool: Codable, Sendable {
     /// The name of the tool used to generate the code scanning analysis alert.
     public var name: String
     /// The version of the tool used to detect the alert.
     public var version: String?
-    /// Optional `string` value serialized in the `guid` wire field.
     public var guid: String?
 
     enum CodingKeys: String, CodingKey {
@@ -57,17 +51,11 @@ extension WebhookCodeScanningAlertFixedAlertTool {
     }
 }
 
-/// Optional object value serialized in the `location` wire field.
-public struct WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation: Codable {
-    /// Optional `integer` value serialized in the `end_column` wire field.
+public struct WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation: Codable, Sendable {
     public var endColumn: Int?
-    /// Optional `integer` value serialized in the `end_line` wire field.
     public var endLine: Int?
-    /// Optional `string` value serialized in the `path` wire field.
     public var path: String?
-    /// Optional `integer` value serialized in the `start_column` wire field.
     public var startColumn: Int?
-    /// Optional `integer` value serialized in the `start_line` wire field.
     public var startLine: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -104,9 +92,7 @@ extension WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation {
     }
 }
 
-/// Typed representation of the `WebhookCodeScanningAlertFixed` API schema.
-public struct WebhookCodeScanningAlertFixed: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookCodeScanningAlertFixed: Codable, Sendable {
     public var action: WebhookCodeScanningAlertFixedAction
     /// The code scanning alert involved in the event.
     public var alert: WebhookCodeScanningAlertFixedAlert
@@ -182,51 +168,28 @@ extension WebhookCodeScanningAlertFixed {
     }
 }
 
-/// Required object value serialized in the `dismissed_by` wire field.
-public struct WebhookCodeScanningAlertFixedAlertDismissedBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookCodeScanningAlertFixedAlertDismissedBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookCodeScanningAlertFixedAlertDismissedByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -362,8 +325,7 @@ extension WebhookCodeScanningAlertFixedAlertDismissedBy {
     }
 }
 
-/// Optional object value serialized in the `most_recent_instance` wire field.
-public struct WebhookCodeScanningAlertFixedAlertMostRecentInstance: Codable {
+public struct WebhookCodeScanningAlertFixedAlertMostRecentInstance: Codable, Sendable {
     /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this
     /// includes the workflow filename and job name.
     public var analysisKey: String
@@ -376,13 +338,9 @@ public struct WebhookCodeScanningAlertFixedAlertMostRecentInstance: Codable {
     public var state: WebhookCodeScanningAlertFixedAlertMostRecentInstanceState
     /// Identifies the configuration under which the analysis was executed.
     public var category: String?
-    /// Optional array value serialized in the `classifications` wire field.
     public var classifications: [String]?
-    /// Optional `string` value serialized in the `commit_sha` wire field.
     public var commitSha: String?
-    /// Optional object value serialized in the `location` wire field.
     public var location: WebhookCodeScanningAlertFixedAlertMostRecentInstanceLocation?
-    /// Optional object value serialized in the `message` wire field.
     public var message: WebhookCodeScanningAlertFixedAlertMostRecentInstanceMessage?
 
     enum CodingKeys: String, CodingKey {
@@ -436,12 +394,12 @@ extension WebhookCodeScanningAlertFixedAlertMostRecentInstance {
 }
 
 /// The code scanning alert involved in the event.
-public struct WebhookCodeScanningAlertFixedAlert: Codable {
+public struct WebhookCodeScanningAlertFixedAlert: Codable, Sendable {
     /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.`
     public var createdAt: Date
     /// The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
     public var dismissedAt: Date?
-    /// Required object value serialized in the `dismissed_by` wire field.
+    /// User
     public var dismissedBy: WebhookCodeScanningAlertFixedAlertDismissedBy?
     /// The reason for dismissing or closing the alert.
     public var dismissedReason: WebhookCodeScanningAlertFixedAlertDismissedReason?
@@ -449,24 +407,19 @@ public struct WebhookCodeScanningAlertFixedAlert: Codable {
     public var htmlUrl: String
     /// The code scanning alert number.
     public var number: Int
-    /// Required object value serialized in the `rule` wire field.
     public var rule: WebhookCodeScanningAlertFixedAlertRule
     /// State of a code scanning alert. Events for alerts found outside the default branch will return a `null`
     /// value until they are dismissed or fixed.
     public var state: WebhookCodeScanningAlertFixedAlertState?
-    /// Required object value serialized in the `tool` wire field.
     public var tool: WebhookCodeScanningAlertFixedAlertTool
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]?
     /// The dismissal comment associated with the dismissal of the alert.
     public var dismissedComment: CodeScanningAlertDismissedComment?
     /// The time that the alert was fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
     public var fixedAt: JSONValue?
-    /// Optional `uri`-formatted value serialized in the `instances_url` wire field.
     public var instancesUrl: String?
-    /// Optional object value serialized in the `most_recent_instance` wire field.
+    /// Alert Instance
     public var mostRecentInstance: WebhookCodeScanningAlertFixedAlertMostRecentInstance?
 
     enum CodingKeys: String, CodingKey {
@@ -565,4 +518,96 @@ extension WebhookCodeScanningAlertFixedAlert {
             try sdkValidateUri("instances_url", value)
         }
     }
+}
+
+public struct WebhookCodeScanningAlertFixedAlertRule: Codable, Sendable {
+    /// A short description of the rule used to detect the alert.
+    public var description: String
+    /// A unique identifier for the rule used to detect the alert.
+    public var id: String
+    /// The severity of the alert.
+    public var severity: WebhookCodeScanningAlertFixedAlertRuleSeverity?
+    public var fullDescription: String?
+    public var help: String?
+    /// A link to the documentation for the rule used to detect the alert.
+    public var helpUri: String?
+    public var name: String?
+    public var tags: [String]?
+
+    enum CodingKeys: String, CodingKey {
+        case description
+        case id
+        case severity
+        case fullDescription = "full_description"
+        case help
+        case helpUri = "help_uri"
+        case name
+        case tags
+    }
+
+    public init(
+        description: String,
+        id: String,
+        severity: WebhookCodeScanningAlertFixedAlertRuleSeverity?,
+        fullDescription: String? = nil,
+        help: String? = nil,
+        helpUri: String? = nil,
+        name: String? = nil,
+        tags: [String]? = nil
+    ) {
+        self.description = description
+        self.id = id
+        self.severity = severity
+        self.fullDescription = fullDescription
+        self.help = help
+        self.helpUri = helpUri
+        self.name = name
+        self.tags = tags
+    }
+}
+
+extension WebhookCodeScanningAlertFixedAlertRule {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.description = try container.sdkDecodeRequired(.description)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.severity = try container.sdkDecodeIfPresent(.severity)
+        self.fullDescription = try container.sdkDecodeIfPresent(.fullDescription)
+        self.help = try container.sdkDecodeIfPresent(.help)
+        self.helpUri = try container.sdkDecodeIfPresent(.helpUri)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.tags = try container.sdkDecodeIfPresent(.tags)
+    }
+}
+
+/// The reason for dismissing or closing the alert.
+public struct WebhookCodeScanningAlertFixedAlertDismissedReason: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let falsePositive: Self = "false positive"
+    public static let wonTFix: Self = "won't fix"
+    public static let usedInTests: Self = "used in tests"
+    public static let mitigated: Self = "mitigated"
+}
+
+/// State of a code scanning alert. Events for alerts found outside the default branch will return a `null`
+/// value until they are dismissed or fixed.
+public struct WebhookCodeScanningAlertFixedAlertState: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let fixed: Self = "fixed"
+}
+
+public struct WebhookCodeScanningAlertFixedAlertDismissedByType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
 }

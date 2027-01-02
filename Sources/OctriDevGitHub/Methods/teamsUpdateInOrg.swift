@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension TeamsMethods {
-    public struct TeamsUpdateInOrgOptions: Codable {
+    public struct TeamsUpdateInOrgOptions: Codable, Sendable {
         public var org: String
         public var teamSlug: String
         public var name: String?

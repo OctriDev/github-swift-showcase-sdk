@@ -18,6 +18,7 @@ extension ClassroomMethods {
     ///   - assignmentId: The unique identifier of the classroom assignment.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func classroomGetAssignmentGrades(
         config: ClientConfig,
         assignmentId: Int,

@@ -3,15 +3,11 @@
 
 import Foundation
 
-// WebhookPullRequestUnlocked domain models
-
-/// Typed representation of the `WebhookPullRequestUnlocked` API schema.
-public struct WebhookPullRequestUnlocked: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPullRequestUnlocked: Codable, Sendable {
     public var action: WebhookPullRequestUnlockedAction
     /// The pull request number.
     public var number: WebhooksNumber
-    /// Required object value serialized in the `pull_request` wire field.
+    /// Pull Request
     public var pullRequest: WebhookPullRequestUnlockedPullRequest
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -75,17 +71,11 @@ extension WebhookPullRequestUnlocked {
     }
 }
 
-/// Required object value serialized in the `license` wire field.
-public struct WebhookPullRequestUnlockedPullRequestBaseRepoLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookPullRequestUnlockedPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -122,17 +112,13 @@ extension WebhookPullRequestUnlockedPullRequestBaseRepoLicense {
     }
 }
 
-/// Required object value serialized in the `head` wire field.
-public struct WebhookPullRequestUnlockedPullRequestHead: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct WebhookPullRequestUnlockedPullRequestHead: Codable, Sendable {
     public var label: String
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A git repository
     public var repo: WebhookPullRequestUnlockedPullRequestHeadRepo?
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestUnlockedPullRequestHeadUser?
 
     enum CodingKeys: String, CodingKey {
@@ -169,9 +155,7 @@ extension WebhookPullRequestUnlockedPullRequestHead {
     }
 }
 
-/// Required object value serialized in the `review_comment` wire field.
-public struct WebhookPullRequestUnlockedPullRequestLinksReviewComment: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestUnlockedPullRequestLinksReviewComment: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -190,51 +174,28 @@ extension WebhookPullRequestUnlockedPullRequestLinksReviewComment {
     }
 }
 
-/// Required object value serialized in the `creator` wire field.
-public struct WebhookPullRequestUnlockedPullRequestMilestoneCreator: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestUnlockedPullRequestMilestoneCreator: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestUnlockedPullRequestMilestoneCreatorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -370,51 +331,28 @@ extension WebhookPullRequestUnlockedPullRequestMilestoneCreator {
     }
 }
 
-/// Optional object value serialized in the `merged_by` wire field.
-public struct WebhookPullRequestUnlockedPullRequestMergedBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestUnlockedPullRequestMergedBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestUnlockedPullRequestMergedByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -550,9 +488,7 @@ extension WebhookPullRequestUnlockedPullRequestMergedBy {
     }
 }
 
-/// Required object value serialized in the `html` wire field.
-public struct WebhookPullRequestUnlockedPullRequestLinksHtml: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestUnlockedPullRequestLinksHtml: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -571,9 +507,7 @@ extension WebhookPullRequestUnlockedPullRequestLinksHtml {
     }
 }
 
-/// Required object value serialized in the `comments` wire field.
-public struct WebhookPullRequestUnlockedPullRequestLinksComments: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestUnlockedPullRequestLinksComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -592,9 +526,7 @@ extension WebhookPullRequestUnlockedPullRequestLinksComments {
     }
 }
 
-/// Required object value serialized in the `self` wire field.
-public struct WebhookPullRequestUnlockedPullRequestLinksSelf: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestUnlockedPullRequestLinksSelf: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {

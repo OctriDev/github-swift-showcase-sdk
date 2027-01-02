@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Checks domain models
-
-/// Required object value serialized in the `preferences` wire field.
-public struct CheckSuitePreferencePreferences: Codable {
-    /// Optional array value serialized in the `auto_trigger_checks` wire field.
+public struct CheckSuitePreferencePreferences: Codable, Sendable {
     public var autoTriggerChecks: [CheckSuitePreferencePreferencesAutoTriggerChecksItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -27,8 +23,7 @@ extension CheckSuitePreferencePreferences {
 }
 
 /// Check suite configuration preferences for a repository.
-public struct CheckSuitePreference: Codable, SdkResource {
-    /// Required object value serialized in the `preferences` wire field.
+public struct CheckSuitePreference: Codable, Sendable, SdkResource {
     public var preferences: CheckSuitePreferencePreferences
     /// Minimal Repository
     public var repository: MinimalRepository
@@ -53,11 +48,8 @@ extension CheckSuitePreference {
     }
 }
 
-/// Required object value serialized in the `auto_trigger_checks[]` wire field.
-public struct CheckSuitePreferencePreferencesAutoTriggerChecksItem: Codable {
-    /// Required `integer` value serialized in the `app_id` wire field.
+public struct CheckSuitePreferencePreferencesAutoTriggerChecksItem: Codable, Sendable {
     public var appId: Int
-    /// Required `boolean` value serialized in the `setting` wire field.
     public var setting: Bool
 
     enum CodingKeys: String, CodingKey {

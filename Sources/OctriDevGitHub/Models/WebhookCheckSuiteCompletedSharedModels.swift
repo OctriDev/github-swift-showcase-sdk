@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookCheckSuiteCompleted domain models
-
-/// Required object value serialized in the `base` wire field.
-public struct WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBase: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBase: Codable, Sendable {
     public var ref: String
-    /// Required object value serialized in the `repo` wire field.
+    /// Repo Ref
     public var repo: WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBaseRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
 
     enum CodingKeys: String, CodingKey {
@@ -36,19 +31,14 @@ extension WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBase {
     }
 }
 
-/// Required object value serialized in the `head_commit` wire field.
-public struct WebhookCheckSuiteCompletedCheckSuiteHeadCommit: Codable {
+public struct WebhookCheckSuiteCompletedCheckSuiteHeadCommit: Codable, Sendable {
     /// Metaproperties for Git author/committer information.
     public var author: WebhookCheckSuiteCompletedCheckSuiteHeadCommitAuthor
     /// Metaproperties for Git author/committer information.
     public var committer: WebhookCheckSuiteCompletedCheckSuiteHeadCommitCommitter
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
-    /// Required `string` value serialized in the `timestamp` wire field.
     public var timestamp: String
-    /// Required `string` value serialized in the `tree_id` wire field.
     public var treeId: String
 
     enum CodingKeys: String, CodingKey {
@@ -90,14 +80,11 @@ extension WebhookCheckSuiteCompletedCheckSuiteHeadCommit {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookCheckSuiteCompletedCheckSuiteHeadCommitAuthor: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookCheckSuiteCompletedCheckSuiteHeadCommitAuthor: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -137,51 +124,28 @@ extension WebhookCheckSuiteCompletedCheckSuiteHeadCommitAuthor {
     }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookCheckSuiteCompletedCheckSuiteAppOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookCheckSuiteCompletedCheckSuiteAppOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookCheckSuiteCompletedCheckSuiteAppOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -318,33 +282,26 @@ extension WebhookCheckSuiteCompletedCheckSuiteAppOwner {
 }
 
 /// The check_suite.
-public struct WebhookCheckSuiteCompletedCheckSuite: Codable {
-    /// Required `string` value serialized in the `after` wire field.
+public struct WebhookCheckSuiteCompletedCheckSuite: Codable, Sendable {
     public var after: String?
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var app: WebhookCheckSuiteCompletedCheckSuiteApp
-    /// Required `string` value serialized in the `before` wire field.
     public var before: String?
-    /// Required `uri`-formatted value serialized in the `check_runs_url` wire field.
     public var checkRunsUrl: String
     /// The summary conclusion for all check runs that are part of the check suite. This value will be `null` until
     /// the check run has `completed`.
     public var conclusion: WebhookCheckSuiteCompletedCheckSuiteConclusion?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
     /// The head branch name the changes are on.
     public var headBranch: String?
-    /// Required object value serialized in the `head_commit` wire field.
+    /// SimpleCommit
     public var headCommit: WebhookCheckSuiteCompletedCheckSuiteHeadCommit
     /// The SHA of the head commit that is being checked.
     public var headSha: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `integer` value serialized in the `latest_check_runs_count` wire field.
     public var latestCheckRunsCount: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// An array of pull requests that match this check suite. A pull request matches a check suite if they have the
     /// same `head_sha` and `head_branch`. When the check suite's `head_branch` is in a forked repository it will be
@@ -353,13 +310,10 @@ public struct WebhookCheckSuiteCompletedCheckSuite: Codable {
     /// The summary status for all check runs that are part of the check suite. Can be `requested`, `in_progress`,
     /// or `completed`.
     public var status: WebhookCheckSuiteCompletedCheckSuiteStatus?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// URL that points to the check suite API resource.
     public var url: String
-    /// Optional `boolean` value serialized in the `rerequestable` wire field.
     public var rerequestable: Bool?
-    /// Optional `boolean` value serialized in the `runs_rerequestable` wire field.
     public var runsRerequestable: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -456,13 +410,9 @@ extension WebhookCheckSuiteCompletedCheckSuite {
     }
 }
 
-/// Required object value serialized in the `repo` wire field.
-public struct WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBaseRepo: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBaseRepo: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -490,14 +440,11 @@ extension WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBaseRepo {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookCheckSuiteCompletedCheckSuiteHeadCommitCommitter: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookCheckSuiteCompletedCheckSuiteHeadCommitCommitter: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -537,9 +484,7 @@ extension WebhookCheckSuiteCompletedCheckSuiteHeadCommitCommitter {
     }
 }
 
-/// Typed representation of the `WebhookCheckSuiteCompleted` API schema.
-public struct WebhookCheckSuiteCompleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookCheckSuiteCompleted: Codable, Sendable {
     public var action: WebhookCheckSuiteCompletedAction
     /// The check_suite.
     public var checkSuite: WebhookCheckSuiteCompletedCheckSuite
@@ -598,5 +543,77 @@ extension WebhookCheckSuiteCompleted {
         self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
         self.installation = try container.sdkDecodeIfPresent(.installation)
         self.organization = try container.sdkDecodeIfPresent(.organization)
+    }
+}
+
+public struct WebhookCheckSuiteCompletedCheckSuitePullRequestsItem: Codable, Sendable {
+    public var base: WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBase
+    public var head: WebhookCheckSuiteCompletedCheckSuitePullRequestsItemHead
+    public var id: Int
+    public var number: Int
+    public var url: String
+
+    enum CodingKeys: String, CodingKey {
+        case base
+        case head
+        case id
+        case number
+        case url
+    }
+
+    public init(
+        base: WebhookCheckSuiteCompletedCheckSuitePullRequestsItemBase,
+        head: WebhookCheckSuiteCompletedCheckSuitePullRequestsItemHead,
+        id: Int,
+        number: Int,
+        url: String
+    ) throws {
+        self.base = base
+        self.head = head
+        self.id = id
+        self.number = number
+        self.url = url
+            try sdkValidateUri("url", self.url)
+    }
+}
+
+extension WebhookCheckSuiteCompletedCheckSuitePullRequestsItem {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.base = try container.sdkDecodeRequired(.base)
+        self.head = try container.sdkDecodeRequired(.head)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.number = try container.sdkDecodeRequired(.number)
+        self.url = try container.sdkDecodeRequired(.url)
+            try sdkValidateUri("url", self.url)
+    }
+}
+
+public struct WebhookCheckSuiteCompletedCheckSuitePullRequestsItemHeadRepo: Codable, Sendable {
+    public var id: Int
+    public var name: String
+    public var url: String
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case name
+        case url
+    }
+
+    public init(id: Int, name: String, url: String) throws {
+        self.id = id
+        self.name = name
+        self.url = url
+            try sdkValidateUri("url", self.url)
+    }
+}
+
+extension WebhookCheckSuiteCompletedCheckSuitePullRequestsItemHeadRepo {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.name = try container.sdkDecodeRequired(.name)
+        self.url = try container.sdkDecodeRequired(.url)
+            try sdkValidateUri("url", self.url)
     }
 }

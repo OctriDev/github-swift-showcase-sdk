@@ -38,4 +38,61 @@ extension GistsMethods {
             errors: ["403": BasicError.self, "404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
+    /// `per_page` to paginate the results.
+    ///
+    /// - Parameters:
+    ///   - gistId: The unique identifier of the gist.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func gistsListCommitsPaginated(
+        config: ClientConfig,
+        gistId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistCommit, Swift.Error> {
+        sdkItems(
+            gistsListCommitsPages(
+                config: config,
+                gistId: gistId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct GistsListCommitsPage: Sendable {
+        public let data: [GistCommit]
+        public let items: [GistCommit]
+        public let hasMore: Bool
+    }
+
+    public static func gistsListCommitsPages(
+        config: ClientConfig,
+        gistId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistsListCommitsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await gistsListCommits(
+                    config: config,
+                    gistId: gistId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(GistsListCommitsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

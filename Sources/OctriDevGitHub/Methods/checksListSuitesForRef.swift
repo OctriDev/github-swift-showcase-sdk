@@ -61,4 +61,95 @@ extension ChecksMethods {
             ], decoder: .json, operationId: "checksListSuitesForRef", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The
+    /// endpoints to manage checks only look for pushes in the repository where the check suite or check run were
+    /// created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array
+    /// and a `null` value for `head_branch`. OAuth app tokens and personal access tokens (classic) need the `repo`
+    /// scope to use this endpoint on a private repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - ref: The commit reference. Can be a commit SHA, branch name
+    ///     (`heads/BRANCH_NAME`), or tag name (`tags/TAG_NAME`). For more information,
+    ///     see "[Git
+    ///     References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
+    ///     the Git documentation.
+    ///   - appId: Filters check suites by GitHub App `id`.
+    ///   - checkName: Returns check runs with the specified `name`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func checksListSuitesForRefPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        ref: String,
+        appId: Int? = nil,
+        checkName: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CheckSuite, Swift.Error> {
+        sdkItems(
+            checksListSuitesForRefPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                ref: ref,
+                appId: appId,
+                checkName: checkName,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ChecksListSuitesForRefPage: Sendable {
+        public let data: ChecksListSuitesForRefResponse
+        public let items: [CheckSuite]
+        public let hasMore: Bool
+    }
+
+    public static func checksListSuitesForRefPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        ref: String,
+        appId: Int? = nil,
+        checkName: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ChecksListSuitesForRefPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await checksListSuitesForRef(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    ref: ref,
+                    appId: appId,
+                    checkName: checkName,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.checkSuites
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ChecksListSuitesForRefPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

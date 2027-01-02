@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Orgs domain models
-
 public typealias ApiInsightsSubjectStats = [ApiInsightsSubjectStatsItem]
 
-public struct ApiInsightsSubjectStatsItem: Codable {
+public struct ApiInsightsSubjectStatsItem: Codable, Sendable {
     public var subjectType: String?
     public var subjectName: String?
     public var subjectId: Int?

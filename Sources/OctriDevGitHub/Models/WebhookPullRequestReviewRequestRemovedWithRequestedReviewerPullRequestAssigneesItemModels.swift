@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssigneesItem: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -162,7 +160,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem: Sendable {
     case webhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemUser(
         WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemUser
     )
@@ -175,9 +173,10 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -200,20 +199,15 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
 }
 
 extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(
-            WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemUser.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemUser(value)
-        }
-        if let value = try? container.decode(
-            WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemTeam.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemUser.self,
+            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemUser
+        )
+        closest.offer(
+            WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemTeam.self,
+            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemTeam
+        )
     }
 }
 
@@ -233,7 +227,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser: Codable,
+    Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -390,7 +385,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequ
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMergeEnabledBy: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAutoMergeEnabledBy: Codable,
+    Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -547,7 +543,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }

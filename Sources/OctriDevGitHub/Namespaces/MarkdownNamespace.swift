@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class MarkdownNamespace {
+public final class MarkdownNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Depending on what is rendered in the Markdown, you may need to provide additional token scopes for labels, such as
-/// `issues:read` or `pull_requests:read`.
+    /// Depending on what is rendered in the Markdown, you may need to provide additional token scopes for labels, such
+    /// as `issues:read` or `pull_requests:read`.
     public func render(
         text: String,
         mode: MarkdownRenderRequestBodyMode? = nil,
@@ -30,9 +30,9 @@ public class MarkdownNamespace {
         )
     }
 
-/// Renders Markdown submitted as plain text into HTML. Send the Markdown in the request body with a `Content-Type` of
-/// `text/plain` or `text/x-markdown`; raw mode does not support GitHub Flavored Markdown, and the content must be 400
-/// KB or less.
+    /// Renders Markdown submitted as plain text into HTML. Send the Markdown in the request body with a `Content-Type`
+    /// of `text/plain` or `text/x-markdown`; raw mode does not support GitHub Flavored Markdown, and the content must
+    /// be 400 KB or less.
     ///
     /// You must send Markdown as plain text (using a `Content-Type` header of `text/plain` or `text/x-markdown`) to
     /// this endpoint, rather than using JSON format. In raw mode, [GitHub Flavored

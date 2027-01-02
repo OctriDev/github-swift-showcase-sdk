@@ -58,4 +58,83 @@ extension IssuesMethods {
             errors: ["400": BasicError.self, "404": BasicError.self, "410": BasicError.self])
         return responseEnvelope.data
     }
+
+    /// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page`
+    /// and `per_page` to paginate the results.
+    ///
+    /// List all timeline events for an issue.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - issueNumber: The number that identifies the issue.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - exclude: A comma-separated list of timeline event names to exclude from
+    ///     the response.
+    public static func issuesListEventsForTimelinePaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        exclude: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TimelineIssueEvents, Swift.Error> {
+        sdkItems(
+            issuesListEventsForTimelinePages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                issueNumber: issueNumber,
+                perPage: perPage,
+                page: page,
+                exclude: exclude,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct IssuesListEventsForTimelinePage: Sendable {
+        public let data: [TimelineIssueEvents]
+        public let items: [TimelineIssueEvents]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListEventsForTimelinePages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        exclude: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListEventsForTimelinePage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await issuesListEventsForTimeline(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    issueNumber: issueNumber,
+                    perPage: perPage,
+                    page: pageNumber,
+                    exclude: exclude,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    IssuesListEventsForTimelinePage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

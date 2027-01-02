@@ -3,26 +3,16 @@
 
 import Foundation
 
-// WebhookMetaDeleted domain models
-
 /// The deleted webhook. This will contain different keys based on the type of webhook it is: repository,
 /// organization, business, app, or GitHub Marketplace.
-public struct WebhookMetaDeletedHook: Codable {
-    /// Required `boolean` value serialized in the `active` wire field.
+public struct WebhookMetaDeletedHook: Codable, Sendable {
     public var active: Bool
-    /// Required object value serialized in the `config` wire field.
     public var config: WebhookMetaDeletedHookConfig
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required array value serialized in the `events` wire field.
     public var events: [WebhookMetaDeletedHookEventsItem]
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
 
     enum CodingKeys: String, CodingKey {
@@ -71,15 +61,10 @@ extension WebhookMetaDeletedHook {
     }
 }
 
-/// Required object value serialized in the `config` wire field.
-public struct WebhookMetaDeletedHookConfig: Codable {
-    /// Required enumerated value serialized in the `content_type` wire field.
+public struct WebhookMetaDeletedHookConfig: Codable, Sendable {
     public var contentType: WebhookMetaDeletedHookConfigContentType
-    /// Required `string` value serialized in the `insecure_ssl` wire field.
     public var insecureSsl: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Optional `string` value serialized in the `secret` wire field.
     public var secret: String?
 
     enum CodingKeys: String, CodingKey {
@@ -114,9 +99,7 @@ extension WebhookMetaDeletedHookConfig {
     }
 }
 
-/// Typed representation of the `WebhookMetaDeleted` API schema.
-public struct WebhookMetaDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMetaDeleted: Codable, Sendable {
     public var action: WebhookMetaDeletedAction
     /// The deleted webhook. This will contain different keys based on the type of webhook it is: repository,
     /// organization, business, app, or GitHub Marketplace.
@@ -185,7 +168,6 @@ extension WebhookMetaDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMetaDeletedAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -194,7 +176,6 @@ public struct WebhookMetaDeletedAction: SdkOpenEnum {
     public static let deleted: Self = "deleted"
 }
 
-/// Required enumerated value serialized in the `events[]` wire field.
 public struct WebhookMetaDeletedHookEventsItem: SdkOpenEnum {
     public let rawValue: String
 
@@ -254,7 +235,6 @@ public struct WebhookMetaDeletedHookEventsItem: SdkOpenEnum {
     public static let projectsV2Item: Self = "projects_v2_item"
 }
 
-/// Required enumerated value serialized in the `content_type` wire field.
 public struct WebhookMetaDeletedHookConfigContentType: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookPush domain models
-
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookPushRepositoryOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPushRepositoryOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPushRepositoryOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,11 +160,9 @@ extension WebhookPushRepositoryOwner {
     }
 }
 
-/// Typed representation of the `WebhookPush` API schema.
-public struct WebhookPush: Codable {
+public struct WebhookPush: Codable, Sendable {
     /// The SHA of the most recent commit on `ref` after the push.
     public var after: String
-    /// Required `string` value serialized in the `base_ref` wire field.
     public var baseRef: WebhooksNullableString?
     /// The SHA of the most recent commit on `ref` before the push.
     public var before: String
@@ -207,7 +180,7 @@ public struct WebhookPush: Codable {
     public var deleted: Bool
     /// Whether this push was a force push of the `ref`.
     public var forced: Bool
-    /// Required object value serialized in the `head_commit` wire field.
+    /// Commit
     public var headCommit: WebhookPushHeadCommit?
     /// Metaproperties for Git author/committer information.
     public var pusher: WebhookPushPusher
@@ -306,21 +279,18 @@ extension WebhookPush {
     }
 }
 
-/// Required object value serialized in the `head_commit` wire field.
-public struct WebhookPushHeadCommit: Codable {
+public struct WebhookPushHeadCommit: Codable, Sendable {
     /// Metaproperties for Git author/committer information.
     public var author: WebhookPushHeadCommitAuthor
     /// Metaproperties for Git author/committer information.
     public var committer: WebhookPushHeadCommitCommitter
     /// Whether this commit is distinct from any that have been pushed before.
     public var distinct: Bool
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
     /// The commit message.
     public var message: String
     /// The ISO 8601 timestamp of the commit.
     public var timestamp: Date
-    /// Required `string` value serialized in the `tree_id` wire field.
     public var treeId: String
     /// URL that points to the commit API resource.
     public var url: String
@@ -393,7 +363,7 @@ extension WebhookPushHeadCommit {
     }
 }
 
-public indirect enum WebhookPushRepositoryPushedAt {
+public indirect enum WebhookPushRepositoryPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -436,14 +406,11 @@ extension WebhookPushRepositoryPushedAt: ExpressibleByIntegerLiteral {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookPushHeadCommitAuthor: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookPushHeadCommitAuthor: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -483,21 +450,18 @@ extension WebhookPushHeadCommitAuthor {
     }
 }
 
-/// Required object value serialized in the `commits[]` wire field.
-public struct WebhookPushCommitsItem: Codable {
+public struct WebhookPushCommitsItem: Codable, Sendable {
     /// Metaproperties for Git author/committer information.
     public var author: WebhookPushCommitsItemAuthor
     /// Metaproperties for Git author/committer information.
     public var committer: WebhookPushCommitsItemCommitter
     /// Whether this commit is distinct from any that have been pushed before.
     public var distinct: Bool
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
     /// The commit message.
     public var message: String
     /// The ISO 8601 timestamp of the commit.
     public var timestamp: Date
-    /// Required `string` value serialized in the `tree_id` wire field.
     public var treeId: String
     /// URL that points to the commit API resource.
     public var url: String
@@ -570,7 +534,7 @@ extension WebhookPushCommitsItem {
     }
 }
 
-public indirect enum WebhookPushRepositoryCreatedAt {
+public indirect enum WebhookPushRepositoryCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }

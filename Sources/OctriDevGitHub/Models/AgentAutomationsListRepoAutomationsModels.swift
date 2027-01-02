@@ -3,11 +3,9 @@
 
 import Foundation
 
-// AgentAutomations domain models
-
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListRepoAutomationsNotFoundError: Codable {
+public struct AgentAutomationsListRepoAutomationsNotFoundError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -42,7 +40,7 @@ extension AgentAutomationsListRepoAutomationsNotFoundError {
 }
 
 /// A single validation error
-public struct AgentAutomationsListRepoAutomationsBadRequestErrorErrorsItem: Codable {
+public struct AgentAutomationsListRepoAutomationsBadRequestErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListRepoAutomationsBadRequestErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -73,7 +71,7 @@ public typealias AgentAutomationsListRepoAutomationsUnauthorizedErrorErrorsList 
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListRepoAutomationsUnauthorizedError: Codable {
+public struct AgentAutomationsListRepoAutomationsUnauthorizedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -109,7 +107,7 @@ extension AgentAutomationsListRepoAutomationsUnauthorizedError {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListRepoAutomationsBadRequestError: Codable {
+public struct AgentAutomationsListRepoAutomationsBadRequestError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -144,7 +142,7 @@ extension AgentAutomationsListRepoAutomationsBadRequestError {
 }
 
 /// A single validation error
-public struct AgentAutomationsListRepoAutomationsNotFoundErrorErrorsItem: Codable {
+public struct AgentAutomationsListRepoAutomationsNotFoundErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListRepoAutomationsNotFoundErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -170,7 +168,7 @@ extension AgentAutomationsListRepoAutomationsNotFoundErrorErrorsItem {
 }
 
 /// A single validation error
-public struct AgentAutomationsListRepoAutomationsUnauthorizedErrorErrorsItem: Codable {
+public struct AgentAutomationsListRepoAutomationsUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListRepoAutomationsUnauthorizedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")

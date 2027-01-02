@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension CodespacesNamespace {
-/// Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
-/// this endpoint.
+    /// Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+    /// use this endpoint.
     public func stopInOrganization(
         org: String,
         username: String,
@@ -25,8 +25,8 @@ extension CodespacesNamespace {
         )
     }
 
-/// Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
-/// this endpoint.
+    /// Stops a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
+    /// use this endpoint.
     public func stopForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class PrivateRegistriesNamespace {
+public final class PrivateRegistriesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists all private registry configurations available at the organization-level without revealing their encrypted
-/// values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Lists all private registry configurations available at the organization-level without revealing their encrypted
+    /// values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     public func listOrgPrivateRegistries(
         org: String,
         perPage: Int? = nil,
@@ -30,12 +30,29 @@ public class PrivateRegistriesNamespace {
         )
     }
 
-/// Creates a private registry configuration with an encrypted value for an organization. Encrypt your secret using
-/// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "Encrypting
-/// secrets for the REST API." For OIDC-based registries (`oidc_azure`, `oidc_aws`, `oidc_jfrog`, `oidc_cloudsmith`, or
-/// `oidc_gcp`), the `encrypted_value` and `key_id` fields should be omitted. For anonymous registries (`anonymous`),
-/// the `username`, `encrypted_value`, and `key_id` fields must be omitted. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:org` scope to use this endpoint.
+    /// Lists all private registry configurations available at the organization-level without revealing their encrypted
+    /// values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    public func listOrgPrivateRegistriesPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgPrivateRegistryConfiguration, Swift.Error> {
+        return PrivateRegistriesMethods.privateRegistriesListOrgPrivateRegistriesPaginated(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a private registry configuration with an encrypted value for an organization. Encrypt your secret using
+    /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
+    /// "Encrypting secrets for the REST API." For OIDC-based registries (`oidc_azure`, `oidc_aws`, `oidc_jfrog`,
+    /// `oidc_cloudsmith`, or `oidc_gcp`), the `encrypted_value` and `key_id` fields should be omitted. For anonymous
+    /// registries (`anonymous`), the `username`, `encrypted_value`, and `key_id` fields must be omitted. OAuth app
+    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     public func createOrgPrivateRegistry(
         options: PrivateRegistriesMethods.PrivateRegistriesCreateOrgPrivateRegistryOptions,
         requestOptions: RequestOptions? = nil
@@ -47,9 +64,9 @@ public class PrivateRegistriesNamespace {
         )
     }
 
-/// Gets the org public key, which is needed to encrypt private registry secrets. You need to encrypt a secret before
-/// you can create or update secrets. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to
-/// use this endpoint.
+    /// Gets the org public key, which is needed to encrypt private registry secrets. You need to encrypt a secret
+    /// before you can create or update secrets. OAuth tokens and personal access tokens (classic) need the `admin:org`
+    /// scope to use this endpoint.
     public func getOrgPublicKey(
         org: String,
         requestOptions: RequestOptions? = nil
@@ -61,8 +78,8 @@ public class PrivateRegistriesNamespace {
         )
     }
 
-/// Get the configuration of a single private registry defined for an organization, omitting its encrypted value. OAuth
-/// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Get the configuration of a single private registry defined for an organization, omitting its encrypted value.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     public func getOrgPrivateRegistry(
         org: String,
         secretName: String,
@@ -76,12 +93,13 @@ public class PrivateRegistriesNamespace {
         )
     }
 
-/// Updates a private registry configuration with an encrypted value for an organization. Encrypt your secret using
-/// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see "Encrypting
-/// secrets for the REST API." For OIDC-based registries (`oidc_azure`, `oidc_aws`, `oidc_jfrog`, `oidc_cloudsmith`, or
-/// `oidc_gcp`), the `encrypted_value` and `key_id` fields should be omitted. For anonymous registries (`anonymous`),
-/// the `username`, `encrypted_value`, and `key_id` fields must be omitted, and `auth_type` cannot be changed to or from
-/// `anonymous`. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Updates a private registry configuration with an encrypted value for an organization. Encrypt your secret using
+    /// [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages). For more information, see
+    /// "Encrypting secrets for the REST API." For OIDC-based registries (`oidc_azure`, `oidc_aws`, `oidc_jfrog`,
+    /// `oidc_cloudsmith`, or `oidc_gcp`), the `encrypted_value` and `key_id` fields should be omitted. For anonymous
+    /// registries (`anonymous`), the `username`, `encrypted_value`, and `key_id` fields must be omitted, and
+    /// `auth_type` cannot be changed to or from `anonymous`. OAuth app tokens and personal access tokens (classic) need
+    /// the `admin:org` scope to use this endpoint.
     @discardableResult
     public func updateOrgPrivateRegistry(
         options: PrivateRegistriesMethods.PrivateRegistriesUpdateOrgPrivateRegistryOptions,
@@ -94,8 +112,8 @@ public class PrivateRegistriesNamespace {
         )
     }
 
-/// Delete a private registry configuration at the organization-level. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:org` scope to use this endpoint.
+    /// Delete a private registry configuration at the organization-level. OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
     public func deleteOrgPrivateRegistry(
         org: String,

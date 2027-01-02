@@ -3,55 +3,31 @@
 
 import Foundation
 
-// Migrations domain models
-
 /// A repository import from an external source.
-public struct Import: Codable, SdkResource {
-    /// Required `string` value serialized in the `vcs` wire field.
+public struct Import: Codable, Sendable, SdkResource {
     public var vcs: String?
     /// The URL of the originating repository.
     public var vcsUrl: String
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: ImportStatus
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `authors_url` wire field.
     public var authorsUrl: String
-    /// Required `uri`-formatted value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
-    /// Optional `boolean` value serialized in the `use_lfs` wire field.
     public var useLfs: Bool?
-    /// Optional `string` value serialized in the `svc_root` wire field.
     public var svcRoot: String?
-    /// Optional `string` value serialized in the `tfvc_project` wire field.
     public var tfvcProject: String?
-    /// Optional `string` value serialized in the `status_text` wire field.
     public var statusText: String?
-    /// Optional `string` value serialized in the `failed_step` wire field.
     public var failedStep: String?
-    /// Optional `string` value serialized in the `error_message` wire field.
     public var errorMessage: String?
-    /// Optional `integer` value serialized in the `import_percent` wire field.
     public var importPercent: Int?
-    /// Optional `integer` value serialized in the `commit_count` wire field.
     public var commitCount: Int?
-    /// Optional `integer` value serialized in the `push_percent` wire field.
     public var pushPercent: Int?
-    /// Optional `boolean` value serialized in the `has_large_files` wire field.
     public var hasLargeFiles: Bool?
-    /// Optional `integer` value serialized in the `large_files_size` wire field.
     public var largeFilesSize: Int?
-    /// Optional `integer` value serialized in the `large_files_count` wire field.
     public var largeFilesCount: Int?
-    /// Optional array value serialized in the `project_choices` wire field.
     public var projectChoices: [ImportProjectChoicesItem]?
-    /// Optional `string` value serialized in the `message` wire field.
     public var message: String?
-    /// Optional `integer` value serialized in the `authors_count` wire field.
     public var authorsCount: Int?
-    /// Optional `string` value serialized in the `svn_root` wire field.
     public var svnRoot: String?
     public var sdkResource = SdkResourceContext()
 
@@ -169,13 +145,9 @@ extension Import {
     }
 }
 
-/// Required object value serialized in the `project_choices[]` wire field.
-public struct ImportProjectChoicesItem: Codable {
-    /// Optional `string` value serialized in the `vcs` wire field.
+public struct ImportProjectChoicesItem: Codable, Sendable {
     public var vcs: String?
-    /// Optional `string` value serialized in the `tfvc_project` wire field.
     public var tfvcProject: String?
-    /// Optional `string` value serialized in the `human_name` wire field.
     public var humanName: String?
 
     enum CodingKeys: String, CodingKey {
@@ -201,47 +173,32 @@ extension ImportProjectChoicesItem {
 }
 
 /// A migration.
-public struct Migration: Codable, SdkResource {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct Migration: Codable, Sendable, SdkResource {
     /// - Example: 79
     public var id: Int
     /// A GitHub user.
     public var owner: NullableSimpleUser?
-    /// Required `string` value serialized in the `guid` wire field.
     /// - Example: "0b989ba4-242f-11e5-81e1-c7b6966d2516"
     public var guid: String
-    /// Required `string` value serialized in the `state` wire field.
     /// - Example: "pending"
     public var state: String
-    /// Required `boolean` value serialized in the `lock_repositories` wire field.
     /// - Example: true
     public var lockRepositories: Bool
-    /// Required `boolean` value serialized in the `exclude_metadata` wire field.
     public var excludeMetadata: Bool
-    /// Required `boolean` value serialized in the `exclude_git_data` wire field.
     public var excludeGitData: Bool
-    /// Required `boolean` value serialized in the `exclude_attachments` wire field.
     public var excludeAttachments: Bool
-    /// Required `boolean` value serialized in the `exclude_releases` wire field.
     public var excludeReleases: Bool
-    /// Required `boolean` value serialized in the `exclude_owner_projects` wire field.
     public var excludeOwnerProjects: Bool
-    /// Required `boolean` value serialized in the `org_metadata_only` wire field.
     public var orgMetadataOnly: Bool
     /// The repositories included in the migration. Only returned for export migrations.
     public var repositories: [Repository]
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/orgs/octo-org/migrations/79"
     public var url: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2015-07-06T15:33:38-07:00"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2015-07-06T15:33:38-07:00"
     public var updatedAt: Date
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Optional `uri`-formatted value serialized in the `archive_url` wire field.
     public var archiveUrl: String?
     /// Exclude related items from being returned in the response in order to improve performance of the request.
     /// The array can include any of: `"repositories"`.
@@ -347,20 +304,13 @@ extension Migration {
 }
 
 /// Porter Author
-public struct PorterAuthor: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct PorterAuthor: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `string` value serialized in the `remote_id` wire field.
     public var remoteId: String
-    /// Required `string` value serialized in the `remote_name` wire field.
     public var remoteName: String
-    /// Required `string` value serialized in the `email` wire field.
     public var email: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `import_url` wire field.
     public var importUrl: String
     public var sdkResource = SdkResourceContext()
 
@@ -411,14 +361,10 @@ extension PorterAuthor {
 }
 
 /// Porter Large File
-public struct PorterLargeFile: Codable, SdkResource {
-    /// Required `string` value serialized in the `ref_name` wire field.
+public struct PorterLargeFile: Codable, Sendable, SdkResource {
     public var refName: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `string` value serialized in the `oid` wire field.
     public var oid: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
     public var sdkResource = SdkResourceContext()
 
@@ -456,7 +402,6 @@ public struct MigrationsGetStatusForOrgExclude: SdkOpenEnum {
     public static let repositories: Self = "repositories"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct ImportStatus: SdkOpenEnum {
     public let rawValue: String
 

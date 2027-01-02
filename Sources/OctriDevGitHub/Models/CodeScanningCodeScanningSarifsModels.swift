@@ -3,10 +3,7 @@
 
 import Foundation
 
-// CodeScanningCodeScanningSarifs domain models
-
-/// Typed representation of the `CodeScanningSarifsStatus` API schema.
-public struct CodeScanningSarifsStatus: Codable, SdkResource {
+public struct CodeScanningSarifsStatus: Codable, Sendable, SdkResource {
     /// `pending` files have not yet been processed, while `complete` means results from the SARIF have been stored.
     /// `failed` files have either not been processed at all, or could only be partially processed.
     public var processingStatus: CodeScanningSarifsStatusProcessingStatus?
@@ -48,8 +45,7 @@ extension CodeScanningSarifsStatus {
     }
 }
 
-/// Typed representation of the `CodeScanningSarifsReceipt` API schema.
-public struct CodeScanningSarifsReceipt: Codable, SdkResource {
+public struct CodeScanningSarifsReceipt: Codable, Sendable, SdkResource {
     /// An identifier for the upload.
     /// - Example: "6c81cd8e-b078-4ac3-a3be-1dad7dbd0b53"
     public var id: CodeScanningAnalysisSarifId?

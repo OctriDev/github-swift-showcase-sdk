@@ -38,34 +38,68 @@ extension ActivityMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Gets information about whether the authenticated user is subscribed to the repository.
+    /// Lists the people watching the specified repository.
     ///
     /// - Parameters:
     ///   - owner: The account owner of the repository. The name is not case
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func activityGetRepoSubscription(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func activityListWatchersForRepoPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> RepositorySubscription {
-        let responseEnvelope: SdkResponse<RepositorySubscription> = try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/subscription"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "activityGetRepoSubscription",
-            options: requestOptions,
-            errors: ["403": BasicError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            activityListWatchersForRepoPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityListWatchersForRepoPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
+
+    public static func activityListWatchersForRepoPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListWatchersForRepoPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityListWatchersForRepo(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ActivityListWatchersForRepoPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ProjectsNamespace {
+public final class ProjectsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// List all projects owned by a specific organization accessible by the authenticated user.
+    /// List all projects owned by a specific organization accessible by the authenticated user.
     public func listForOrg(
         org: String,
         q: String? = nil,
@@ -33,8 +33,8 @@ public class ProjectsNamespace {
         )
     }
 
-/// Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the organization
-/// and project. The response includes project details such as its title, owner, visibility, and state.
+    /// Retrieves a specific project owned by an organization. Use `org` and `project_number` to identify the
+    /// organization and project. The response includes project details such as its title, owner, visibility, and state.
     ///
     /// Get a specific organization-owned project.
     public func getForOrg(
@@ -50,7 +50,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// Create draft issue item for the specified organization owned project.
+    /// Create draft issue item for the specified organization owned project.
     public func createDraftItemForOrg(
         org: String,
         projectNumber: Int,
@@ -68,7 +68,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// List all fields for a specific organization-owned project.
+    /// List all fields for a specific organization-owned project.
     public func listFieldsForOrg(
         projectNumber: Int,
         org: String,
@@ -88,9 +88,9 @@ public class ProjectsNamespace {
         )
     }
 
-/// Creates a field in an organization-owned project. Supply a request body matching a supported field configuration,
-/// such as an issue field reference or a named field with its data type. A single-select field configuration includes
-/// its available options.
+    /// Creates a field in an organization-owned project. Supply a request body matching a supported field
+    /// configuration, such as an issue field reference or a named field with its data type. A single-select field
+    /// configuration includes its available options.
     ///
     /// Add a field to an organization-owned project.
     public func addFieldForOrg(
@@ -108,7 +108,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// Get a specific field for an organization-owned project.
+    /// Get a specific field for an organization-owned project.
     public func getFieldForOrg(
         projectNumber: Int,
         fieldId: Int,
@@ -124,7 +124,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// List all items for a specific organization-owned project accessible by the authenticated user.
+    /// List all items for a specific organization-owned project accessible by the authenticated user.
     public func listItemsForOrg(
         projectNumber: Int,
         org: String,
@@ -148,7 +148,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// Add an issue or pull request item to the specified organization owned project.
+    /// Add an issue or pull request item to the specified organization owned project.
     public func addItemForOrg(
         org: String,
         projectNumber: Int,
@@ -174,7 +174,7 @@ public class ProjectsNamespace {
 }
 
 extension ProjectsNamespace {
-/// Get a specific item from an organization-owned project.
+    /// Get a specific item from an organization-owned project.
     public func getOrgItem(
         projectNumber: Int,
         org: String,
@@ -192,7 +192,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// Update a specific item in an organization-owned project.
+    /// Update a specific item in an organization-owned project.
     public func updateItemForOrg(
         projectNumber: Int,
         org: String,
@@ -210,7 +210,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// Delete a specific item from an organization-owned project.
+    /// Delete a specific item from an organization-owned project.
     @discardableResult
     public func deleteItemForOrg(
         projectNumber: Int,
@@ -227,8 +227,8 @@ extension ProjectsNamespace {
         )
     }
 
-/// Create a new view in an organization-owned project. Views allow you to customize how items in a project are
-/// displayed and filtered.
+    /// Create a new view in an organization-owned project. Views allow you to customize how items in a project are
+    /// displayed and filtered.
     public func createViewForOrg(
         options: ProjectsMethods.ProjectsCreateViewForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -240,7 +240,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// List items in an organization project with the saved view's filter applied.
+    /// List items in an organization project with the saved view's filter applied.
     public func listViewItemsForOrg(
         projectNumber: Int,
         org: String,
@@ -264,7 +264,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// Create draft issue item for the specified user owned project.
+    /// Create draft issue item for the specified user owned project.
     public func createDraftItemForAuthenticatedUser(
         userId: String,
         projectNumber: Int,
@@ -282,8 +282,8 @@ extension ProjectsNamespace {
         )
     }
 
-/// Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
-/// filtered.
+    /// Create a new view in a user-owned project. Views allow you to customize how items in a project are displayed and
+    /// filtered.
     public func createViewForUser(
         options: ProjectsMethods.ProjectsCreateViewForUserOptions,
         requestOptions: RequestOptions? = nil
@@ -295,7 +295,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// List all projects owned by a specific user accessible by the authenticated user.
+    /// List all projects owned by a specific user accessible by the authenticated user.
     public func listForUser(
         username: String,
         q: String? = nil,
@@ -317,8 +317,8 @@ extension ProjectsNamespace {
 }
 
 extension ProjectsNamespace {
-/// Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to identify
-/// the user and project; the response includes project metadata and ownership details.
+    /// Retrieves a Projects v2 project owned by a specified GitHub user. Use `username` and `project_number` to
+    /// identify the user and project; the response includes project metadata and ownership details.
     ///
     /// Get a specific user-owned project.
     public func getForUser(
@@ -334,7 +334,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// List all fields for a specific user-owned project.
+    /// List all fields for a specific user-owned project.
     public func listFieldsForUser(
         projectNumber: Int,
         username: String,
@@ -354,9 +354,9 @@ extension ProjectsNamespace {
         )
     }
 
-/// Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date, single_select,
-/// or iteration and provide the configuration required for that type. A 201 response returns the created field,
-/// including its identifier and project URL.
+    /// Creates a field in a project owned by the specified user. Choose a `data_type` of text, number, date,
+    /// single_select, or iteration and provide the configuration required for that type. A 201 response returns the
+    /// created field, including its identifier and project URL.
     ///
     /// Add a field to a specified user owned project.
     public func addFieldForUser(
@@ -374,9 +374,9 @@ extension ProjectsNamespace {
         )
     }
 
-/// Retrieves a specific field from a project owned by the specified user. Use the project number and field identifier
-/// to select the field to inspect. The response includes the field's name, data type, project URL, and any field
-/// configuration.
+    /// Retrieves a specific field from a project owned by the specified user. Use the project number and field
+    /// identifier to select the field to inspect. The response includes the field's name, data type, project URL, and
+    /// any field configuration.
     ///
     /// Get a specific field for a user-owned project.
     public func getFieldForUser(
@@ -394,7 +394,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// List all items for a specific user-owned project accessible by the authenticated user.
+    /// List all items for a specific user-owned project accessible by the authenticated user.
     public func listItemsForUser(
         projectNumber: Int,
         username: String,
@@ -418,7 +418,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// Add an issue or pull request item to the specified user owned project.
+    /// Add an issue or pull request item to the specified user owned project.
     public func addItemForUser(
         username: String,
         projectNumber: Int,
@@ -442,9 +442,9 @@ extension ProjectsNamespace {
         )
     }
 
-/// Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
-/// values; when omitted, the response includes the title field. The item response also identifies its content type and
-/// includes item and project details.
+    /// Retrieves a specific item from a project owned by the specified user. Use `fields` to limit the returned field
+    /// values; when omitted, the response includes the title field. The item response also identifies its content type
+    /// and includes item and project details.
     ///
     /// Get a specific item from a user-owned project.
     public func getUserItem(
@@ -464,9 +464,9 @@ extension ProjectsNamespace {
         )
     }
 
-/// Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
-/// values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
-/// returns the updated project item.
+    /// Updates field values on a specific item in a project owned by the specified user. Supply the field IDs and new
+    /// values in `fields`; only text, number, date, single-select, and iteration fields are supported. A 200 response
+    /// returns the updated project item.
     ///
     /// Update a specific item in a user-owned project.
     public func updateItemForUser(
@@ -488,8 +488,9 @@ extension ProjectsNamespace {
 }
 
 extension ProjectsNamespace {
-/// Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
-/// item identifier to select the item to remove. A 204 response confirms the deletion and contains no response body.
+    /// Deletes a specific item from a project owned by the specified user. Provide the project number, user handle, and
+    /// item identifier to select the item to remove. A 204 response confirms the deletion and contains no response
+    /// body.
     ///
     /// Delete a specific item from a user-owned project.
     @discardableResult
@@ -508,7 +509,7 @@ extension ProjectsNamespace {
         )
     }
 
-/// List items in a user project with the saved view's filter applied.
+    /// List items in a user project with the saved view's filter applied.
     public func listViewItemsForUser(
         projectNumber: Int,
         username: String,

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// RepositoryRuleParams domain models
-
 /// Restricted commit
-public struct RepositoryRuleParamsRestrictedCommits: Codable {
+public struct RepositoryRuleParamsRestrictedCommits: Codable, Sendable {
     /// Full or abbreviated commit hash to reject
     public var oid: String
     /// Reason for restriction
@@ -32,7 +30,7 @@ extension RepositoryRuleParamsRestrictedCommits {
 }
 
 /// Require a fresh authentication before a pull request can be merged.
-public struct RepositoryRuleParamsProofOfPresence: Codable {
+public struct RepositoryRuleParamsProofOfPresence: Codable, Sendable {
     /// The level of authentication required before a pull request can be merged.
     public var requiredAuthenticationLevel: RepositoryRuleParamsProofOfPresenceRequiredAuthenticationLevel
 

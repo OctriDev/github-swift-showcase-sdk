@@ -3,29 +3,21 @@
 
 import Foundation
 
-// WebhookIssuesLabeled domain models
-
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts
 /// and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub
 /// apps are first class actors within GitHub.
-public struct WebhookIssuesLabeledIssuePerformedViaGithubApp: Codable {
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
+public struct WebhookIssuesLabeledIssuePerformedViaGithubApp: Codable, Sendable {
     public var createdAt: Date?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `external_url` wire field.
     public var externalUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the GitHub app
     public var id: Int?
     /// The name of the GitHub app
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookIssuesLabeledIssuePerformedViaGithubAppOwner?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     /// The list of events for the GitHub app
     public var events: [WebhookIssuesLabeledIssuePerformedViaGithubAppEventsItem]?
@@ -117,38 +109,26 @@ extension WebhookIssuesLabeledIssuePerformedViaGithubApp {
 }
 
 /// A collection of related issues and pull requests.
-public struct WebhookIssuesLabeledIssueMilestone: Codable {
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
+public struct WebhookIssuesLabeledIssueMilestone: Codable, Sendable {
     public var closedAt: Date?
-    /// Required `integer` value serialized in the `closed_issues` wire field.
     public var closedIssues: Int
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required object value serialized in the `creator` wire field.
+    /// User
     public var creator: WebhookIssuesLabeledIssueMilestoneCreator?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `date-time`-formatted value serialized in the `due_on` wire field.
     public var dueOn: Date?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// The number of the milestone.
     public var number: Int
-    /// Required `integer` value serialized in the `open_issues` wire field.
     public var openIssues: Int
     /// The state of the milestone.
     public var state: WebhookIssuesLabeledIssueMilestoneState
     /// The title of the milestone.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -247,7 +227,6 @@ extension WebhookIssuesLabeledIssueMilestone {
     }
 }
 
-/// Optional enumerated value serialized in the `checks` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsChecks: SdkOpenEnum {
     public let rawValue: String
 
@@ -267,7 +246,6 @@ public struct WebhookIssuesLabeledIssueMilestoneState: SdkOpenEnum {
     public static let closed: Self = "closed"
 }
 
-/// Optional enumerated value serialized in the `administration` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsAdministration: SdkOpenEnum {
     public let rawValue: String
 
@@ -277,7 +255,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsAdministr
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `repository_hooks` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsRepositoryHooks: SdkOpenEnum {
     public let rawValue: String
 
@@ -297,7 +274,6 @@ public struct WebhookIssuesLabeledIssueState: SdkOpenEnum {
     public static let closed: Self = "closed"
 }
 
-/// Optional enumerated value serialized in the `environments` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsEnvironments: SdkOpenEnum {
     public let rawValue: String
 
@@ -307,7 +283,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsEnvironme
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `organization_user_blocking` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking: SdkOpenEnum {
     public let rawValue: String
 
@@ -333,7 +308,6 @@ public struct WebhookIssuesLabeledIssueAuthorAssociation: SdkOpenEnum {
     public static let owner: Self = "OWNER"
 }
 
-/// Optional enumerated value serialized in the `vulnerability_alerts` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts: SdkOpenEnum {
     public let rawValue: String
 
@@ -343,7 +317,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsVulnerabi
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `actions` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsActions: SdkOpenEnum {
     public let rawValue: String
 
@@ -353,7 +326,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsActions: 
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `content_references` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsContentReferences: SdkOpenEnum {
     public let rawValue: String
 
@@ -363,7 +335,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsContentRe
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `organization_projects` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationProjects: SdkOpenEnum {
     public let rawValue: String
 
@@ -374,7 +345,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizat
     public static let admin: Self = "admin"
 }
 
-/// Required enumerated value serialized in the `events[]` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppEventsItem: SdkOpenEnum {
     public let rawValue: String
 
@@ -429,7 +399,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppEventsItem: SdkOpenE
     public static let reminder: Self = "reminder"
 }
 
-/// Optional enumerated value serialized in the `statuses` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsStatuses: SdkOpenEnum {
     public let rawValue: String
 
@@ -439,7 +408,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsStatuses:
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `secrets` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecrets: SdkOpenEnum {
     public let rawValue: String
 
@@ -449,7 +417,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecrets: 
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `organization_packages` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationPackages: SdkOpenEnum {
     public let rawValue: String
 
@@ -459,7 +426,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizat
     public static let write: Self = "write"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookIssuesLabeledAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -468,7 +434,6 @@ public struct WebhookIssuesLabeledAction: SdkOpenEnum {
     public static let labeled: Self = "labeled"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookIssuesLabeledIssueAssigneeType: SdkOpenEnum {
     public let rawValue: String
 
@@ -480,7 +445,6 @@ public struct WebhookIssuesLabeledIssueAssigneeType: SdkOpenEnum {
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Optional enumerated value serialized in the `discussions` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsDiscussions: SdkOpenEnum {
     public let rawValue: String
 
@@ -490,7 +454,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsDiscussio
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookIssuesLabeledIssueUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -502,7 +465,6 @@ public struct WebhookIssuesLabeledIssueUserType: SdkOpenEnum {
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookIssuesLabeledIssueAssigneesItemType: SdkOpenEnum {
     public let rawValue: String
 
@@ -514,7 +476,6 @@ public struct WebhookIssuesLabeledIssueAssigneesItemType: SdkOpenEnum {
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Optional enumerated value serialized in the `packages` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsPackages: SdkOpenEnum {
     public let rawValue: String
 
@@ -524,7 +485,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsPackages:
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `workflows` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsWorkflows: SdkOpenEnum {
     public let rawValue: String
 
@@ -534,7 +494,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsWorkflows
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `security_events` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecurityEvents: SdkOpenEnum {
     public let rawValue: String
 
@@ -544,7 +503,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecurityE
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners: SdkOpenEnum {
     public let rawValue: String
 
@@ -554,7 +512,6 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizat
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookIssuesLabeledIssuePerformedViaGithubAppOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -563,4 +520,42 @@ public struct WebhookIssuesLabeledIssuePerformedViaGithubAppOwnerType: SdkOpenEn
     public static let bot: Self = "Bot"
     public static let user: Self = "User"
     public static let organization: Self = "Organization"
+}
+
+public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsIssues: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let read: Self = "read"
+    public static let write: Self = "write"
+}
+
+public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationPlan: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let read: Self = "read"
+    public static let write: Self = "write"
+}
+
+public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecurityScanningAlert: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let read: Self = "read"
+    public static let write: Self = "write"
+}
+
+public struct WebhookIssuesLabeledIssueActiveLockReason: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let resolved: Self = "resolved"
+    public static let offTopic: Self = "off-topic"
+    public static let tooHeated: Self = "too heated"
+    public static let spam: Self = "spam"
 }

@@ -33,4 +33,60 @@ extension UsersMethods {
             ], decoder: .json, operationId: "usersListGpgKeysForUser", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the GPG keys for a user. This information is accessible by anyone.
+    ///
+    /// - Parameters:
+    ///   - username: The handle for the GitHub user account.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func usersListGpgKeysForUserPaginated(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GpgKey, Swift.Error> {
+        sdkItems(
+            usersListGpgKeysForUserPages(
+                config: config,
+                username: username,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct UsersListGpgKeysForUserPage: Sendable {
+        public let data: [GpgKey]
+        public let items: [GpgKey]
+        public let hasMore: Bool
+    }
+
+    public static func usersListGpgKeysForUserPages(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<UsersListGpgKeysForUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await usersListGpgKeysForUser(
+                    config: config,
+                    username: username,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(UsersListGpgKeysForUserPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

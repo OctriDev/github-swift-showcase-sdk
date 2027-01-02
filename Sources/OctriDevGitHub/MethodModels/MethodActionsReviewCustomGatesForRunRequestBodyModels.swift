@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum ActionsReviewCustomGatesForRunRequestBody {
+public indirect enum ActionsReviewCustomGatesForRunRequestBody: Sendable {
     case reviewCustomGatesCommentRequired(ReviewCustomGatesCommentRequired)
     case reviewCustomGatesStateRequired(ReviewCustomGatesStateRequired)
 }
@@ -16,9 +16,10 @@ extension ActionsReviewCustomGatesForRunRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,14 +40,9 @@ extension ActionsReviewCustomGatesForRunRequestBody: Codable {
 }
 
 extension ActionsReviewCustomGatesForRunRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ReviewCustomGatesCommentRequired.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reviewCustomGatesCommentRequired(value)
-        }
-        if let value = try? container.decode(ReviewCustomGatesStateRequired.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reviewCustomGatesStateRequired(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ReviewCustomGatesCommentRequired.self, as: Self.reviewCustomGatesCommentRequired)
+        closest.offer(ReviewCustomGatesStateRequired.self, as: Self.reviewCustomGatesStateRequired)
     }
 }
 
@@ -62,7 +58,7 @@ extension ActionsReviewCustomGatesForRunRequestBody {
     }
 }
 
-public struct ActionsListSelfHostedRunnersForOrgResponse: Codable {
+public struct ActionsListSelfHostedRunnersForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var runners: [Runner]
 
@@ -85,7 +81,7 @@ extension ActionsListSelfHostedRunnersForOrgResponse {
     }
 }
 
-public struct ActionsListGithubHostedRunnersInGroupForOrgResponse: Codable {
+public struct ActionsListGithubHostedRunnersInGroupForOrgResponse: Codable, Sendable {
     public var totalCount: Double
     public var runners: [ActionsHostedRunner]
 
@@ -108,7 +104,7 @@ extension ActionsListGithubHostedRunnersInGroupForOrgResponse {
     }
 }
 
-public struct ActionsListJobsForWorkflowRunResponse: Codable {
+public struct ActionsListJobsForWorkflowRunResponse: Codable, Sendable {
     public var totalCount: Int
     public var jobs: [Job]
 
@@ -131,7 +127,7 @@ extension ActionsListJobsForWorkflowRunResponse {
     }
 }
 
-public struct ActionsListCustomImagesForOrgResponse: Codable {
+public struct ActionsListCustomImagesForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var images: [ActionsHostedRunnerCustomImage]
 
@@ -154,7 +150,7 @@ extension ActionsListCustomImagesForOrgResponse {
     }
 }
 
-public struct ActionsGetRepoActionsPoliciesResponse: Codable {
+public struct ActionsGetRepoActionsPoliciesResponse: Codable, Sendable {
     /// The total number of Actions policies.
     public var totalCount: Int
     /// An array of Actions policies.
@@ -179,7 +175,7 @@ extension ActionsGetRepoActionsPoliciesResponse {
     }
 }
 
-public struct ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse: Codable {
+public struct ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse: Codable, Sendable {
     public var totalCount: Double
     public var repositories: [Repository]
 
@@ -202,7 +198,7 @@ extension ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationRespons
     }
 }
 
-public struct ActionsListHostedRunnersForOrgResponse: Codable {
+public struct ActionsListHostedRunnersForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var runners: [ActionsHostedRunner]
 
@@ -225,7 +221,7 @@ extension ActionsListHostedRunnersForOrgResponse {
     }
 }
 
-public struct ActionsListSelfHostedRunnersForRepoResponse: Codable {
+public struct ActionsListSelfHostedRunnersForRepoResponse: Codable, Sendable {
     public var totalCount: Int
     public var runners: [Runner]
 
@@ -248,7 +244,7 @@ extension ActionsListSelfHostedRunnersForRepoResponse {
     }
 }
 
-public struct ActionsListSelfHostedRunnerGroupsForOrgResponse: Codable {
+public struct ActionsListSelfHostedRunnerGroupsForOrgResponse: Codable, Sendable {
     public var totalCount: Double
     public var runnerGroups: [RunnerGroupsOrg]
 
@@ -271,7 +267,7 @@ extension ActionsListSelfHostedRunnerGroupsForOrgResponse {
     }
 }
 
-public struct ActionsListRepoOrganizationSecretsResponse: Codable {
+public struct ActionsListRepoOrganizationSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [ActionsSecret]
 
@@ -294,7 +290,7 @@ extension ActionsListRepoOrganizationSecretsResponse {
     }
 }
 
-public struct ActionsListWorkflowRunsResponse: Codable {
+public struct ActionsListWorkflowRunsResponse: Codable, Sendable {
     public var totalCount: Int
     public var workflowRuns: [WorkflowRun]
 
@@ -317,7 +313,7 @@ extension ActionsListWorkflowRunsResponse {
     }
 }
 
-public struct ActionsGetRunnerVersionDeprecationForRepoResponse: Codable {
+public struct ActionsGetRunnerVersionDeprecationForRepoResponse: Codable, Sendable {
     /// The runner version string.
     /// - Example: "2.300.0"
     public var runnerVersion: String
@@ -364,7 +360,7 @@ extension ActionsGetRunnerVersionDeprecationForRepoResponse {
 
 /// The image of runner. To list all available images, use `GET /actions/hosted-runners/images/github-owned` or `GET
 /// /actions/hosted-runners/images/partner`.
-public struct ActionsCreateHostedRunnerForOrgRequestBodyImage: Codable {
+public struct ActionsCreateHostedRunnerForOrgRequestBodyImage: Codable, Sendable {
     /// The unique identifier of the runner image.
     public var id: String?
     /// The source of the runner image.
@@ -381,7 +377,7 @@ public struct ActionsCreateHostedRunnerForOrgRequestBodyImage: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case version
     }
 

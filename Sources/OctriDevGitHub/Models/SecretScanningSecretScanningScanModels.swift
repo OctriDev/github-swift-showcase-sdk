@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SecretScanningSecretScanningScan domain models
-
 /// Information on a single scan performed by secret scanning on the repository
-public struct SecretScanningScan: Codable {
+public struct SecretScanningScan: Codable, Sendable {
     /// The type of scan
     public var type: String?
     /// The state of the scan. Either "completed", "running", "pending", "failed", or "unknown". "failed": this scan
@@ -56,17 +54,11 @@ extension SecretScanningScan {
     }
 }
 
-/// Typed representation of the `SecretScanningScanHistory` API schema.
-public struct SecretScanningScanHistory: Codable, SdkResource {
-    /// Optional array value serialized in the `incremental_scans` wire field.
+public struct SecretScanningScanHistory: Codable, Sendable, SdkResource {
     public var incrementalScans: [SecretScanningScan]?
-    /// Optional array value serialized in the `pattern_update_scans` wire field.
     public var patternUpdateScans: [SecretScanningScan]?
-    /// Optional array value serialized in the `backfill_scans` wire field.
     public var backfillScans: [SecretScanningScan]?
-    /// Optional array value serialized in the `custom_pattern_backfill_scans` wire field.
     public var customPatternBackfillScans: [SecretScanningScanHistoryCustomPatternBackfillScansItem]?
-    /// Optional array value serialized in the `generic_secrets_backfill_scans` wire field.
     public var genericSecretsBackfillScans: [SecretScanningScan]?
     public var sdkResource = SdkResourceContext()
 
@@ -104,8 +96,7 @@ extension SecretScanningScanHistory {
     }
 }
 
-/// Required object value serialized in the `custom_pattern_backfill_scans[]` wire field.
-public struct SecretScanningScanHistoryCustomPatternBackfillScansItem: Codable {
+public struct SecretScanningScanHistoryCustomPatternBackfillScansItem: Codable, Sendable {
     /// The type of scan
     public var type: String?
     /// The state of the scan. Either "completed", "running", "pending", "failed", or "unknown". "failed": this scan

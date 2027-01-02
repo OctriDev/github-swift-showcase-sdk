@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestLocked domain models
-
 extension WebhookPullRequestLockedPullRequestHeadRepo {
     // swiftlint:disable:next function_body_length
     public init(
@@ -244,19 +242,14 @@ extension WebhookPullRequestLockedPullRequestHeadRepo {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookPullRequestLockedPullRequestLabelsItem: Codable {
+public struct WebhookPullRequestLockedPullRequestLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -302,5 +295,295 @@ extension WebhookPullRequestLockedPullRequestLabelsItem {
         self.nodeId = try container.sdkDecodeRequired(.nodeId)
         self.url = try container.sdkDecodeRequired(.url)
             try sdkValidateUri("url", self.url)
+    }
+}
+
+/// A git repository
+public struct WebhookPullRequestLockedPullRequestBaseRepo: Codable, Sendable {
+    public var archiveUrl: String
+    /// Whether the repository is archived.
+    public var archived: Bool
+    public var assigneesUrl: String
+    public var blobsUrl: String
+    public var branchesUrl: String
+    public var cloneUrl: String
+    public var collaboratorsUrl: String
+    public var commentsUrl: String
+    public var commitsUrl: String
+    public var compareUrl: String
+    public var contentsUrl: String
+    public var contributorsUrl: String
+    public var createdAt: WebhookPullRequestLockedPullRequestBaseRepoCreatedAt
+    /// The default branch of the repository.
+    public var defaultBranch: String
+    public var deploymentsUrl: String
+    public var description: String?
+    public var downloadsUrl: String
+    public var eventsUrl: String
+    public var fork: Bool
+    public var forks: Int
+    public var forksCount: Int
+    public var forksUrl: String
+    public var fullName: String
+    public var gitCommitsUrl: String
+    public var gitRefsUrl: String
+    public var gitTagsUrl: String
+    public var gitUrl: String
+    /// Whether downloads are enabled.
+    public var hasDownloads: Bool
+    /// Whether issues are enabled.
+    public var hasIssues: Bool
+    public var hasPages: Bool
+    /// Whether projects are enabled.
+    public var hasProjects: Bool
+    /// Whether the wiki is enabled.
+    public var hasWiki: Bool
+    /// Whether discussions are enabled.
+    public var hasDiscussions: Bool
+    public var homepage: String?
+    public var hooksUrl: String
+    public var htmlUrl: String
+    /// Unique identifier of the repository
+    public var id: Int
+    public var issueCommentUrl: String
+    public var issueEventsUrl: String
+    public var issuesUrl: String
+    public var keysUrl: String
+    public var labelsUrl: String
+    public var language: String?
+    public var languagesUrl: String
+    /// License
+    public var license: WebhookPullRequestLockedPullRequestBaseRepoLicense?
+    public var mergesUrl: String
+    public var milestonesUrl: String
+    public var mirrorUrl: String?
+    /// The name of the repository.
+    public var name: String
+    public var nodeId: String
+    public var notificationsUrl: String
+    public var openIssues: Int
+    public var openIssuesCount: Int
+    /// User
+    public var owner: WebhookPullRequestLockedPullRequestBaseRepoOwner?
+    /// Whether the repository is private or public.
+    public var `private`: Bool
+    public var pullsUrl: String
+    public var pushedAt: WebhookPullRequestLockedPullRequestBaseRepoPushedAt?
+    public var releasesUrl: String
+    public var size: Int
+    public var sshUrl: String
+    public var stargazersCount: Int
+    public var stargazersUrl: String
+    public var statusesUrl: String
+    public var subscribersUrl: String
+    public var subscriptionUrl: String
+    public var svnUrl: String
+    public var tagsUrl: String
+    public var teamsUrl: String
+    public var topics: [String]
+    public var treesUrl: String
+    public var updatedAt: Date
+    public var url: String
+    public var visibility: WebhookPullRequestLockedPullRequestBaseRepoVisibility
+    public var watchers: Int
+    public var watchersCount: Int
+    /// Whether to allow auto-merge for pull requests.
+    public var allowAutoMerge: Bool? = .none
+    /// Whether to allow private forks
+    public var allowForking: Bool? = .none
+    /// Whether to allow merge commits for pull requests.
+    public var allowMergeCommit: Bool? = .none
+    /// Whether to allow rebase merges for pull requests.
+    public var allowRebaseMerge: Bool? = .none
+    /// Whether to allow squash merges for pull requests.
+    public var allowSquashMerge: Bool? = .none
+    public var allowUpdateBranch: Bool? = .none
+    /// Whether to delete head branches when pull requests are merged
+    public var deleteBranchOnMerge: Bool? = .none
+    /// Returns whether or not this repository is disabled.
+    public var disabled: Bool? = .none
+    /// Whether pull requests are enabled.
+    public var hasPullRequests: Bool? = .none
+    /// The policy controlling who can create pull requests: all or collaborators_only.
+    public var pullRequestCreationPolicy: WebhookPullRequestLockedPullRequestBaseRepoPullRequestCreationPolicy? = .none
+    public var isTemplate: Bool? = .none
+    public var primaryBranch: String? = .none
+    /// The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. -
+    /// `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message.
+    public var mergeCommitMessage: WebhookPullRequestLockedPullRequestBaseRepoMergeCommitMessage? = .none
+    /// The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+    /// `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
+    /// branch-name).
+    public var mergeCommitTitle: WebhookPullRequestLockedPullRequestBaseRepoMergeCommitTitle? = .none
+    public var organization: String? = .none
+    public var permissions: WebhookPullRequestLockedPullRequestBaseRepoPermissions? = .none
+    public var `public`: Bool? = .none
+    public var roleName: String? = .none
+    /// The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
+    /// `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+    public var squashMergeCommitMessage: WebhookPullRequestLockedPullRequestBaseRepoSquashMergeCommitMessage? = .none
+    /// The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
+    /// `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when
+    /// more than one commit).
+    public var squashMergeCommitTitle: WebhookPullRequestLockedPullRequestBaseRepoSquashMergeCommitTitle? = .none
+    public var stargazers: Int? = .none
+    /// Whether a squash merge commit can use the pull request title as default. **This property is closing down.
+    /// Please use `squash_merge_commit_title` instead.
+    public var useSquashPrTitleAsDefault: Bool? = .none
+    /// Whether to require contributors to sign off on web-based commits
+    public var webCommitSignoffRequired: Bool? = .none
+
+    init(
+        sdkRequiredFields archiveUrl: String,
+        archived: Bool,
+        assigneesUrl: String,
+        blobsUrl: String,
+        branchesUrl: String,
+        cloneUrl: String,
+        collaboratorsUrl: String,
+        commentsUrl: String,
+        commitsUrl: String,
+        compareUrl: String,
+        contentsUrl: String,
+        contributorsUrl: String,
+        createdAt: WebhookPullRequestLockedPullRequestBaseRepoCreatedAt,
+        defaultBranch: String,
+        deploymentsUrl: String,
+        description: String?,
+        downloadsUrl: String,
+        eventsUrl: String,
+        fork: Bool,
+        forks: Int,
+        forksCount: Int,
+        forksUrl: String,
+        fullName: String,
+        gitCommitsUrl: String,
+        gitRefsUrl: String,
+        gitTagsUrl: String,
+        gitUrl: String,
+        hasDownloads: Bool,
+        hasIssues: Bool,
+        hasPages: Bool,
+        hasProjects: Bool,
+        hasWiki: Bool,
+        hasDiscussions: Bool,
+        homepage: String?,
+        hooksUrl: String,
+        htmlUrl: String,
+        id: Int,
+        issueCommentUrl: String,
+        issueEventsUrl: String,
+        issuesUrl: String,
+        keysUrl: String,
+        labelsUrl: String,
+        language: String?,
+        languagesUrl: String,
+        license: WebhookPullRequestLockedPullRequestBaseRepoLicense?,
+        mergesUrl: String,
+        milestonesUrl: String,
+        mirrorUrl: String?,
+        name: String,
+        nodeId: String,
+        notificationsUrl: String,
+        openIssues: Int,
+        openIssuesCount: Int,
+        owner: WebhookPullRequestLockedPullRequestBaseRepoOwner?,
+        `private`: Bool,
+        pullsUrl: String,
+        pushedAt: WebhookPullRequestLockedPullRequestBaseRepoPushedAt?,
+        releasesUrl: String,
+        size: Int,
+        sshUrl: String,
+        stargazersCount: Int,
+        stargazersUrl: String,
+        statusesUrl: String,
+        subscribersUrl: String,
+        subscriptionUrl: String,
+        svnUrl: String,
+        tagsUrl: String,
+        teamsUrl: String,
+        topics: [String],
+        treesUrl: String,
+        updatedAt: Date,
+        url: String,
+        visibility: WebhookPullRequestLockedPullRequestBaseRepoVisibility,
+        watchers: Int,
+        watchersCount: Int
+    ) {
+        self.archiveUrl = archiveUrl
+        self.archived = archived
+        self.assigneesUrl = assigneesUrl
+        self.blobsUrl = blobsUrl
+        self.branchesUrl = branchesUrl
+        self.cloneUrl = cloneUrl
+        self.collaboratorsUrl = collaboratorsUrl
+        self.commentsUrl = commentsUrl
+        self.commitsUrl = commitsUrl
+        self.compareUrl = compareUrl
+        self.contentsUrl = contentsUrl
+        self.contributorsUrl = contributorsUrl
+        self.createdAt = createdAt
+        self.defaultBranch = defaultBranch
+        self.deploymentsUrl = deploymentsUrl
+        self.description = description
+        self.downloadsUrl = downloadsUrl
+        self.eventsUrl = eventsUrl
+        self.fork = fork
+        self.forks = forks
+        self.forksCount = forksCount
+        self.forksUrl = forksUrl
+        self.fullName = fullName
+        self.gitCommitsUrl = gitCommitsUrl
+        self.gitRefsUrl = gitRefsUrl
+        self.gitTagsUrl = gitTagsUrl
+        self.gitUrl = gitUrl
+        self.hasDownloads = hasDownloads
+        self.hasIssues = hasIssues
+        self.hasPages = hasPages
+        self.hasProjects = hasProjects
+        self.hasWiki = hasWiki
+        self.hasDiscussions = hasDiscussions
+        self.homepage = homepage
+        self.hooksUrl = hooksUrl
+        self.htmlUrl = htmlUrl
+        self.id = id
+        self.issueCommentUrl = issueCommentUrl
+        self.issueEventsUrl = issueEventsUrl
+        self.issuesUrl = issuesUrl
+        self.keysUrl = keysUrl
+        self.labelsUrl = labelsUrl
+        self.language = language
+        self.languagesUrl = languagesUrl
+        self.license = license
+        self.mergesUrl = mergesUrl
+        self.milestonesUrl = milestonesUrl
+        self.mirrorUrl = mirrorUrl
+        self.name = name
+        self.nodeId = nodeId
+        self.notificationsUrl = notificationsUrl
+        self.openIssues = openIssues
+        self.openIssuesCount = openIssuesCount
+        self.owner = owner
+        self.`private` = `private`
+        self.pullsUrl = pullsUrl
+        self.pushedAt = pushedAt
+        self.releasesUrl = releasesUrl
+        self.size = size
+        self.sshUrl = sshUrl
+        self.stargazersCount = stargazersCount
+        self.stargazersUrl = stargazersUrl
+        self.statusesUrl = statusesUrl
+        self.subscribersUrl = subscribersUrl
+        self.subscriptionUrl = subscriptionUrl
+        self.svnUrl = svnUrl
+        self.tagsUrl = tagsUrl
+        self.teamsUrl = teamsUrl
+        self.topics = topics
+        self.treesUrl = treesUrl
+        self.updatedAt = updatedAt
+        self.url = url
+        self.visibility = visibility
+        self.watchers = watchers
+        self.watchersCount = watchersCount
     }
 }

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPackagePublishedPackagePackageVersionBody domain models
-
-public indirect enum WebhookPackagePublishedPackagePackageVersionBody {
+public indirect enum WebhookPackagePublishedPackagePackageVersionBody: Sendable {
     case stringValue(String)
     case jsonValue([String: JSONValue])
 }

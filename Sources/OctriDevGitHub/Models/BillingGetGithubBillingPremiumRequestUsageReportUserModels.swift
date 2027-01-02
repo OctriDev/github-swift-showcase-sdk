@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Required object value serialized in the `usageItems[]` wire field.
-public struct BillingPremiumRequestUsageReportUserUsageItemsItem: Codable {
+public struct BillingPremiumRequestUsageReportUserUsageItemsItem: Codable, Sendable {
     /// Product name.
     public var product: String
     /// SKU name.
@@ -88,8 +85,7 @@ extension BillingPremiumRequestUsageReportUserUsageItemsItem {
     }
 }
 
-/// Required object value serialized in the `timePeriod` wire field.
-public struct BillingPremiumRequestUsageReportUserTimePeriod: Codable {
+public struct BillingPremiumRequestUsageReportUserTimePeriod: Codable, Sendable {
     /// The year for the usage report.
     public var year: Int
     /// The month for the usage report.
@@ -119,13 +115,10 @@ extension BillingPremiumRequestUsageReportUserTimePeriod {
     }
 }
 
-/// Typed representation of the `BillingPremiumRequestUsageReportUser` API schema.
-public struct BillingPremiumRequestUsageReportUser: Codable, SdkResource {
-    /// Required object value serialized in the `timePeriod` wire field.
+public struct BillingPremiumRequestUsageReportUser: Codable, Sendable, SdkResource {
     public var timePeriod: BillingPremiumRequestUsageReportUserTimePeriod
     /// The unique identifier of the user.
     public var user: String
-    /// Required array value serialized in the `usageItems` wire field.
     public var usageItems: [BillingPremiumRequestUsageReportUserUsageItemsItem]
     /// The product for the usage report.
     public var product: String?

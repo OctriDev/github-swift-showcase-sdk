@@ -49,4 +49,70 @@ extension GistsMethods {
             errors: ["422": ValidationError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
+    /// `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
+    ///
+    /// Lists public gists for the specified user:
+    ///
+    /// - Parameters:
+    ///   - username: The handle for the GitHub user account.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func gistsListForUserPaginated(
+        config: ClientConfig,
+        username: String,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<BaseGist, Swift.Error> {
+        sdkItems(
+            gistsListForUserPages(
+                config: config,
+                username: username,
+                since: since,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct GistsListForUserPage: Sendable {
+        public let data: [BaseGist]
+        public let items: [BaseGist]
+        public let hasMore: Bool
+    }
+
+    public static func gistsListForUserPages(
+        config: ClientConfig,
+        username: String,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistsListForUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await gistsListForUser(
+                    config: config,
+                    username: username,
+                    since: since,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(GistsListForUserPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

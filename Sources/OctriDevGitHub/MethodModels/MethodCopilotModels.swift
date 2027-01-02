@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CopilotGetCopilotCodingAgentPermissionsOrganizationResponse: Codable {
+public struct CopilotGetCopilotCodingAgentPermissionsOrganizationResponse: Codable, Sendable {
     /// The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`, or `none`.
     public var enabledRepositories: CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabledRepositories
     /// The URL for the selected repositories endpoint. Only present when `enabled_repositories` is `selected`.
@@ -46,7 +46,7 @@ public struct CopilotGetCopilotCodingAgentPermissionsOrganizationResponseEnabled
     public static let noneValue: Self = "none"
 }
 
-public struct CopilotSetCopilotContentExclusionForOrganizationResponse: Codable {
+public struct CopilotSetCopilotContentExclusionForOrganizationResponse: Codable, Sendable {
     public var message: String?
 
     enum CodingKeys: String, CodingKey {
@@ -66,7 +66,7 @@ extension CopilotSetCopilotContentExclusionForOrganizationResponse {
 }
 
 /// The total number of seats set to "pending cancellation" for the specified users.
-public struct CopilotCancelCopilotSeatAssignmentForUsersResponse: Codable {
+public struct CopilotCancelCopilotSeatAssignmentForUsersResponse: Codable, Sendable {
     public var seatsCancelled: Int
 
     enum CodingKeys: String, CodingKey {
@@ -86,7 +86,7 @@ extension CopilotCancelCopilotSeatAssignmentForUsersResponse {
 }
 
 /// The total number of seats set to "pending cancellation" for members of the specified team(s).
-public struct CopilotCancelCopilotSeatAssignmentForTeamsResponse: Codable {
+public struct CopilotCancelCopilotSeatAssignmentForTeamsResponse: Codable, Sendable {
     public var seatsCancelled: Int
 
     enum CodingKeys: String, CodingKey {
@@ -105,7 +105,7 @@ extension CopilotCancelCopilotSeatAssignmentForTeamsResponse {
     }
 }
 
-public struct CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch: Codable {
+public struct CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch: Codable, Sendable {
     public var ifAnyMatch: [String]
 
     enum CodingKeys: String, CodingKey {
@@ -124,7 +124,7 @@ extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWi
     }
 }
 
-public struct CopilotListCopilotSeatsResponse: Codable {
+public struct CopilotListCopilotSeatsResponse: Codable, Sendable {
     /// Total number of Copilot seats for the organization currently being billed.
     public var totalSeats: Int?
     public var seats: [CopilotSeatDetails]?
@@ -148,7 +148,7 @@ extension CopilotListCopilotSeatsResponse {
     }
 }
 
-public struct CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch: Codable {
+public struct CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch: Codable, Sendable {
     public var ifNoneMatch: [String]
 
     enum CodingKeys: String, CodingKey {
@@ -168,7 +168,7 @@ extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWi
 }
 
 /// The enabled review tools for Copilot cloud agent.
-public struct CopilotGetCopilotCloudAgentConfigurationResponseEnabledTools: Codable {
+public struct CopilotGetCopilotCloudAgentConfigurationResponseEnabledTools: Codable, Sendable {
     /// Whether the CodeQL tool is enabled for the Copilot cloud agent.
     public var codeql: Bool
     /// Whether the Copilot code review tool is enabled for the Copilot cloud agent.
@@ -203,7 +203,7 @@ extension CopilotGetCopilotCloudAgentConfigurationResponseEnabledTools {
     }
 }
 
-public struct CopilotGetCopilotCloudAgentConfigurationResponse: Codable {
+public struct CopilotGetCopilotCloudAgentConfigurationResponse: Codable, Sendable {
     /// The user-supplied MCP server configuration for the repository, as a free-form JSON object. This will be set
     /// to `null` if no configuration has been set. The shape of a valid MCP configuration may evolve over time, so
     /// this property is intentionally not strictly typed. Clients should not assume a fixed schema.
@@ -276,7 +276,7 @@ extension CopilotGetCopilotCloudAgentConfigurationResponse {
     }
 }
 
-public struct CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem: Codable {
+public struct CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem: Codable, Sendable {
     /// The name of the custom property to filter by.
     public var propertyName: String
     /// The values of the custom property to match.
@@ -301,7 +301,8 @@ extension CopilotAddOrganizationsToEnterpriseCodingAgentPolicyRequestBodyCustomP
     }
 }
 
-public struct CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem: Codable {
+public struct CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCustomPropertiesItem: Codable,
+    Sendable {
     /// The name of the custom property to filter by.
     public var propertyName: String
     /// The values of the custom property to match.
@@ -327,7 +328,7 @@ extension CopilotRemoveOrganizationsFromEnterpriseCodingAgentPolicyRequestBodyCu
 }
 
 /// The total number of seats created for members of the specified team(s).
-public struct CopilotAddCopilotSeatsForTeamsResponse: Codable {
+public struct CopilotAddCopilotSeatsForTeamsResponse: Codable, Sendable {
     public var seatsCreated: Int
 
     enum CodingKeys: String, CodingKey {
@@ -346,7 +347,7 @@ extension CopilotAddCopilotSeatsForTeamsResponse {
     }
 }
 
-public struct CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse: Codable {
+public struct CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 
@@ -370,7 +371,7 @@ extension CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationRespon
 }
 
 /// The total number of seats created for the specified user(s).
-public struct CopilotAddCopilotSeatsForUsersResponse: Codable {
+public struct CopilotAddCopilotSeatsForUsersResponse: Codable, Sendable {
     public var seatsCreated: Int
 
     enum CodingKeys: String, CodingKey {
@@ -389,7 +390,7 @@ extension CopilotAddCopilotSeatsForUsersResponse {
     }
 }
 
-public indirect enum CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem {
+public indirect enum CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem: Sendable {
     case stringValue(String)
     case copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch(
         CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch
@@ -403,9 +404,10 @@ extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem: 
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -427,20 +429,15 @@ extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem: 
 }
 
 extension CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(
-            CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch(value)
-        }
-        if let value = try? container.decode(
-            CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch.self,
+            as: Self.copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfAnyMatch
+        )
+        closest.offer(
+            CopilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch.self,
+            as: Self.copilotSetCopilotContentExclusionForOrganizationRequestBodyValueItemWithIfNoneMatch
+        )
     }
 }
 

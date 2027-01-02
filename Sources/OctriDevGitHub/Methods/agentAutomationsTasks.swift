@@ -71,4 +71,95 @@ extension AgentAutomationsMethods {
             ])
         return responseEnvelope.data
     }
+
+    /// Returns a list of tasks triggered by the specified automation. User-owned automation history is available only
+    /// to its creator, while repository-owned automation history is available to anyone with read access to the
+    /// repository. Deleted and unlisted tasks are excluded. Tasks produced by private-session agents are excluded
+    /// unless the caller created the task, is a task collaborator, or the task is shared. **Fine-grained access tokens
+    /// for "List tasks for an automation"** This endpoint works with the following fine-grained token types: * GitHub
+    /// App user access tokens * Fine-grained personal access tokens The fine-grained token must have one of the
+    /// following permission sets for each repository accessed by this request: * "Agent tasks" repository permissions
+    /// (read) * "Contents" repository permissions (read) The required permission set depends on each repository's
+    /// Automation permission configuration. GitHub App installation access tokens are not supported for this endpoint.
+    ///
+    /// - Parameters:
+    ///   - automationId: The unique identifier of the automation.
+    ///   - perPage: The number of results per page (max 100).
+    ///   - page: The page number of the results to fetch.
+    ///   - sort: The field to sort results by. Can be `updated_at` or `created_at`.
+    ///   - direction: The direction to sort results. Can be `asc` or `desc`.
+    ///   - state: Comma-separated list of task states to filter by. Can be any
+    ///     combination of: `queued`, `in_progress`, `completed`, `failed`, `idle`,
+    ///     `waiting_for_user`, `timed_out`, `cancelled`.
+    ///   - isArchived: Filter by archived status. When `true`, returns only archived
+    ///     tasks. When `false` or omitted, returns only non-archived tasks. Defaults to
+    ///     `false`.
+    public static func agentAutomationsListAutomationTasksPaginated(
+        config: ClientConfig,
+        automationId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        sort: AgentAutomationsListAutomationTasksSort? = nil,
+        direction: AgentAutomationsListAutomationTasksDirection? = nil,
+        state: String? = nil,
+        isArchived: Bool? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentAutomationsListAutomationTasksResponseTasksItem, Swift.Error> {
+        sdkItems(
+            agentAutomationsListAutomationTasksPages(
+                config: config,
+                automationId: automationId,
+                perPage: perPage,
+                page: page,
+                sort: sort,
+                direction: direction,
+                state: state,
+                isArchived: isArchived,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct AgentAutomationsListAutomationTasksPage: Sendable {
+        public let data: AgentAutomationsListAutomationTasksResponse
+        public let items: [AgentAutomationsListAutomationTasksResponseTasksItem]
+        public let hasMore: Bool
+    }
+
+    public static func agentAutomationsListAutomationTasksPages(
+        config: ClientConfig,
+        automationId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        sort: AgentAutomationsListAutomationTasksSort? = nil,
+        direction: AgentAutomationsListAutomationTasksDirection? = nil,
+        state: String? = nil,
+        isArchived: Bool? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentAutomationsListAutomationTasksPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await agentAutomationsListAutomationTasks(
+                    config: config,
+                    automationId: automationId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    sort: sort,
+                    direction: direction,
+                    state: state,
+                    isArchived: isArchived,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.tasks
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    AgentAutomationsListAutomationTasksPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

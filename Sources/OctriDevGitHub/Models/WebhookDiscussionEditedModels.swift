@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookDiscussionEdited domain models
-
-/// Optional object value serialized in the `body` wire field.
-public struct WebhookDiscussionEditedChangesBody: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookDiscussionEditedChangesBody: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -26,11 +22,8 @@ extension WebhookDiscussionEditedChangesBody {
     }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookDiscussionEditedChanges: Codable {
-    /// Optional object value serialized in the `body` wire field.
+public struct WebhookDiscussionEditedChanges: Codable, Sendable {
     public var body: WebhookDiscussionEditedChangesBody?
-    /// Optional object value serialized in the `title` wire field.
     public var title: WebhookDiscussionEditedChangesTitle?
 
     enum CodingKeys: String, CodingKey {
@@ -52,9 +45,7 @@ extension WebhookDiscussionEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `title` wire field.
-public struct WebhookDiscussionEditedChangesTitle: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookDiscussionEditedChangesTitle: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -73,9 +64,7 @@ extension WebhookDiscussionEditedChangesTitle {
     }
 }
 
-/// Typed representation of the `WebhookDiscussionEdited` API schema.
-public struct WebhookDiscussionEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDiscussionEdited: Codable, Sendable {
     public var action: WebhookDiscussionEditedAction
     /// A Discussion in a repository.
     public var discussion: Discussion
@@ -84,7 +73,6 @@ public struct WebhookDiscussionEdited: Codable {
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Optional object value serialized in the `changes` wire field.
     public var changes: WebhookDiscussionEditedChanges?
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -143,7 +131,6 @@ extension WebhookDiscussionEdited {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDiscussionEditedAction: SdkOpenEnum {
     public let rawValue: String
 

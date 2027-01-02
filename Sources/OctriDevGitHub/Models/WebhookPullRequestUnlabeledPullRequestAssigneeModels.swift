@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookPullRequestUnlabeled domain models
-
-/// Required object value serialized in the `assignee` wire field.
-public struct WebhookPullRequestUnlabeledPullRequestAssignee: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestUnlabeledPullRequestAssignee: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestUnlabeledPullRequestAssigneeType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,7 +160,6 @@ extension WebhookPullRequestUnlabeledPullRequestAssignee {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestHeadUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -206,7 +180,6 @@ public struct WebhookPullRequestUnlabeledPullRequestState: SdkOpenEnum {
     public static let closed: Self = "closed"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestAssigneesItemType: SdkOpenEnum {
     public let rawValue: String
 
@@ -230,7 +203,6 @@ public struct WebhookPullRequestUnlabeledPullRequestBaseRepoSquashMergeCommitTit
     public static let commitOrPrTitle: Self = "COMMIT_OR_PR_TITLE"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -252,7 +224,6 @@ public struct WebhookPullRequestUnlabeledPullRequestMilestoneState: SdkOpenEnum 
     public static let closed: Self = "closed"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestMilestoneCreatorType: SdkOpenEnum {
     public let rawValue: String
 
@@ -264,7 +235,6 @@ public struct WebhookPullRequestUnlabeledPullRequestMilestoneCreatorType: SdkOpe
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestActiveLockReason: SdkOpenEnum {
     public let rawValue: String
 
@@ -302,7 +272,6 @@ public struct WebhookPullRequestUnlabeledPullRequestHeadRepoPullRequestCreationP
     public static let collaboratorsOnly: Self = "collaborators_only"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPullRequestUnlabeledAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -354,7 +323,6 @@ public struct WebhookPullRequestUnlabeledPullRequestHeadRepoMergeCommitMessage: 
     public static let blank: Self = "BLANK"
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestRequestedTeamsItemParentPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -376,7 +344,6 @@ public struct WebhookPullRequestUnlabeledPullRequestAutoMergeMergeMethod: SdkOpe
     public static let rebase: Self = "rebase"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestHeadRepoOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -387,7 +354,6 @@ public struct WebhookPullRequestUnlabeledPullRequestHeadRepoOwnerType: SdkOpenEn
     public static let organization: Self = "Organization"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestBaseUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -398,7 +364,6 @@ public struct WebhookPullRequestUnlabeledPullRequestBaseUserType: SdkOpenEnum {
     public static let organization: Self = "Organization"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestMergedByType: SdkOpenEnum {
     public let rawValue: String
 
@@ -421,7 +386,6 @@ public struct WebhookPullRequestUnlabeledPullRequestBaseRepoSquashMergeCommitMes
     public static let blank: Self = "BLANK"
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestBaseRepoVisibility: SdkOpenEnum {
     public let rawValue: String
 
@@ -432,7 +396,6 @@ public struct WebhookPullRequestUnlabeledPullRequestBaseRepoVisibility: SdkOpenE
     public static let `internal`: Self = "internal"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestAutoMergeEnabledByType: SdkOpenEnum {
     public let rawValue: String
 
@@ -467,7 +430,6 @@ public struct WebhookPullRequestUnlabeledPullRequestBaseRepoMergeCommitTitle: Sd
     public static let mergeMessage: Self = "MERGE_MESSAGE"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestAssigneeType: SdkOpenEnum {
     public let rawValue: String
 
@@ -479,7 +441,6 @@ public struct WebhookPullRequestUnlabeledPullRequestAssigneeType: SdkOpenEnum {
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestBaseRepoOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -490,7 +451,6 @@ public struct WebhookPullRequestUnlabeledPullRequestBaseRepoOwnerType: SdkOpenEn
     public static let organization: Self = "Organization"
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestHeadRepoVisibility: SdkOpenEnum {
     public let rawValue: String
 
@@ -513,7 +473,6 @@ public struct WebhookPullRequestUnlabeledPullRequestBaseRepoMergeCommitMessage: 
     public static let blank: Self = "BLANK"
 }
 
-/// Optional enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestUnlabeledPullRequestRequestedTeamsItemPrivacy: SdkOpenEnum {
     public let rawValue: String
 

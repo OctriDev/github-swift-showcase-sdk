@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookProjectColumnCreated domain models
-
-/// Typed representation of the `WebhookProjectColumnCreated` API schema.
-public struct WebhookProjectColumnCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectColumnCreated: Codable, Sendable {
     public var action: WebhookProjectColumnCreatedAction
-    /// Required object value serialized in the `project_column` wire field.
+    /// Project Column
     public var projectColumn: WebhooksProjectColumn
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -69,7 +65,6 @@ extension WebhookProjectColumnCreated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectColumnCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

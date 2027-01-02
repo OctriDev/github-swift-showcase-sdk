@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedHook domain models
-
 /// Delivery made by a webhook, without request and response information.
-public struct HookDeliveryItem: Codable, SdkResource {
+public struct HookDeliveryItem: Codable, Sendable, SdkResource {
     /// Unique identifier of the webhook delivery.
     /// - Example: 42
     public var id: Int
@@ -114,8 +112,7 @@ extension HookDeliveryItem {
     }
 }
 
-/// Required object value serialized in the `request` wire field.
-public struct HookDeliveryRequest: Codable {
+public struct HookDeliveryRequest: Codable, Sendable {
     /// The request headers sent with the webhook delivery.
     public var headers: [String: JSONValue]?
     /// The webhook payload.
@@ -141,7 +138,7 @@ extension HookDeliveryRequest {
 }
 
 /// Delivery made by a webhook.
-public struct HookDelivery: Codable, SdkResource {
+public struct HookDelivery: Codable, Sendable, SdkResource {
     /// Unique identifier of the delivery.
     /// - Example: 42
     public var id: Int
@@ -174,9 +171,7 @@ public struct HookDelivery: Codable, SdkResource {
     /// The id of the repository associated with this event.
     /// - Example: 123
     public var repositoryId: Int?
-    /// Required object value serialized in the `request` wire field.
     public var request: HookDeliveryRequest
-    /// Required object value serialized in the `response` wire field.
     public var response: HookDeliveryResponse
     /// Time when the webhook delivery was throttled.
     /// - Example: "2021-05-12T20:33:44Z"
@@ -268,8 +263,7 @@ extension HookDelivery {
     }
 }
 
-/// Required object value serialized in the `response` wire field.
-public struct HookDeliveryResponse: Codable {
+public struct HookDeliveryResponse: Codable, Sendable {
     /// The response headers received when the delivery was made.
     public var headers: [String: JSONValue]?
     /// The response payload received.

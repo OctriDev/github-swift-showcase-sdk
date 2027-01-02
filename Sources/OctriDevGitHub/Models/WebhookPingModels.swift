@@ -3,15 +3,11 @@
 
 import Foundation
 
-// WebhookPing domain models
-
-/// Required object value serialized in the `config` wire field.
-public struct WebhookPingHookConfig: Codable {
+public struct WebhookPingHookConfig: Codable, Sendable {
     /// The media type used to serialize the payloads. Supported values include `json` and `form`. The default is
     /// `form`.
     /// - Example: "\"json\""
     public var contentType: WebhookConfigContentType?
-    /// Optional API value serialized in the `insecure_ssl` wire field.
     public var insecureSsl: WebhookConfigInsecureSsl?
     /// If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value for delivery
     /// signature headers.
@@ -57,8 +53,7 @@ extension WebhookPingHookConfig {
     }
 }
 
-/// Typed representation of the `WebhookPing` API schema.
-public struct WebhookPing: Codable {
+public struct WebhookPing: Codable, Sendable {
     /// The webhook that is being pinged
     public var hook: WebhookPingHook?
     /// The ID of the webhook that triggered the ping.
@@ -113,12 +108,10 @@ extension WebhookPing {
 }
 
 /// The webhook that is being pinged
-public struct WebhookPingHook: Codable {
+public struct WebhookPingHook: Codable, Sendable {
     /// Determines whether the hook is actually triggered for the events it subscribes to.
     public var active: Bool
-    /// Required object value serialized in the `config` wire field.
     public var config: WebhookPingHookConfig
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
     /// Determines what events the hook is triggered for. Default: ['push'].
     public var events: [String]
@@ -126,23 +119,17 @@ public struct WebhookPingHook: Codable {
     public var id: Int
     /// The type of webhook. The only valid value is 'web'.
     public var name: WebhookPingHookName
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// Only included for GitHub Apps. When you register a new GitHub App, GitHub sends a ping event to the webhook
     /// URL you specified during registration. The GitHub App ID sent in this field is required for authenticating
     /// an app.
     public var appId: Int?
-    /// Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
     public var deliveriesUrl: String?
-    /// Optional object value serialized in the `last_response` wire field.
+    /// Hook Response
     public var lastResponse: HookResponse?
-    /// Optional `uri`-formatted value serialized in the `ping_url` wire field.
     public var pingUrl: String?
-    /// Optional `uri`-formatted value serialized in the `test_url` wire field.
     public var testUrl: String?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {

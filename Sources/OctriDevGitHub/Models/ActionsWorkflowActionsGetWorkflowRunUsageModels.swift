@@ -3,13 +3,8 @@
 
 import Foundation
 
-// ActionsWorkflow domain models
-
-/// Required object value serialized in the `job_runs[]` wire field.
-public struct WorkflowRunUsageBillableWINDOWSJobRunsItem: Codable {
-    /// Required `integer` value serialized in the `job_id` wire field.
+public struct WorkflowRunUsageBillableWINDOWSJobRunsItem: Codable, Sendable {
     public var jobId: Int
-    /// Required `integer` value serialized in the `duration_ms` wire field.
     public var durationMs: Int
 
     enum CodingKeys: String, CodingKey {
@@ -31,13 +26,9 @@ extension WorkflowRunUsageBillableWINDOWSJobRunsItem {
     }
 }
 
-/// Optional object value serialized in the `WINDOWS` wire field.
-public struct WorkflowRunUsageBillableWINDOWS: Codable {
-    /// Required `integer` value serialized in the `total_ms` wire field.
+public struct WorkflowRunUsageBillableWINDOWS: Codable, Sendable {
     public var totalMs: Int
-    /// Required `integer` value serialized in the `jobs` wire field.
     public var jobs: Int
-    /// Optional array value serialized in the `job_runs` wire field.
     public var jobRuns: [WorkflowRunUsageBillableWINDOWSJobRunsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -62,13 +53,9 @@ extension WorkflowRunUsageBillableWINDOWS {
     }
 }
 
-/// Optional object value serialized in the `UBUNTU` wire field.
-public struct WorkflowRunUsageBillableUBUNTU: Codable {
-    /// Required `integer` value serialized in the `total_ms` wire field.
+public struct WorkflowRunUsageBillableUBUNTU: Codable, Sendable {
     public var totalMs: Int
-    /// Required `integer` value serialized in the `jobs` wire field.
     public var jobs: Int
-    /// Optional array value serialized in the `job_runs` wire field.
     public var jobRuns: [WorkflowRunUsageBillableUBUNTUJobRunsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -93,13 +80,9 @@ extension WorkflowRunUsageBillableUBUNTU {
     }
 }
 
-/// Optional object value serialized in the `MACOS` wire field.
-public struct WorkflowRunUsageBillableMACOS: Codable {
-    /// Required `integer` value serialized in the `total_ms` wire field.
+public struct WorkflowRunUsageBillableMACOS: Codable, Sendable {
     public var totalMs: Int
-    /// Required `integer` value serialized in the `jobs` wire field.
     public var jobs: Int
-    /// Optional array value serialized in the `job_runs` wire field.
     public var jobRuns: [WorkflowRunUsageBillableMACOSJobRunsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -124,11 +107,8 @@ extension WorkflowRunUsageBillableMACOS {
     }
 }
 
-/// Required object value serialized in the `job_runs[]` wire field.
-public struct WorkflowRunUsageBillableUBUNTUJobRunsItem: Codable {
-    /// Required `integer` value serialized in the `job_id` wire field.
+public struct WorkflowRunUsageBillableUBUNTUJobRunsItem: Codable, Sendable {
     public var jobId: Int
-    /// Required `integer` value serialized in the `duration_ms` wire field.
     public var durationMs: Int
 
     enum CodingKeys: String, CodingKey {
@@ -150,11 +130,8 @@ extension WorkflowRunUsageBillableUBUNTUJobRunsItem {
     }
 }
 
-/// Required object value serialized in the `job_runs[]` wire field.
-public struct WorkflowRunUsageBillableMACOSJobRunsItem: Codable {
-    /// Required `integer` value serialized in the `job_id` wire field.
+public struct WorkflowRunUsageBillableMACOSJobRunsItem: Codable, Sendable {
     public var jobId: Int
-    /// Required `integer` value serialized in the `duration_ms` wire field.
     public var durationMs: Int
 
     enum CodingKeys: String, CodingKey {
@@ -176,13 +153,9 @@ extension WorkflowRunUsageBillableMACOSJobRunsItem {
     }
 }
 
-/// Required object value serialized in the `billable` wire field.
-public struct WorkflowRunUsageBillable: Codable {
-    /// Optional object value serialized in the `UBUNTU` wire field.
+public struct WorkflowRunUsageBillable: Codable, Sendable {
     public var ubuntu: WorkflowRunUsageBillableUBUNTU?
-    /// Optional object value serialized in the `MACOS` wire field.
     public var macos: WorkflowRunUsageBillableMACOS?
-    /// Optional object value serialized in the `WINDOWS` wire field.
     public var windows: WorkflowRunUsageBillableWINDOWS?
 
     enum CodingKeys: String, CodingKey {
@@ -212,10 +185,8 @@ extension WorkflowRunUsageBillable {
 }
 
 /// Workflow Run Usage
-public struct WorkflowRunUsage: Codable, SdkResource {
-    /// Required object value serialized in the `billable` wire field.
+public struct WorkflowRunUsage: Codable, Sendable, SdkResource {
     public var billable: WorkflowRunUsageBillable
-    /// Optional `integer` value serialized in the `run_duration_ms` wire field.
     public var runDurationMs: Int?
     public var sdkResource = SdkResourceContext()
 

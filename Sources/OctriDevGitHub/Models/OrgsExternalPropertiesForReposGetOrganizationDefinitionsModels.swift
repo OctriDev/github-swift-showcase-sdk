@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Orgs domain models
-
 /// External custom property defined for a GitHub App installation
-public struct ExternalProperty: Codable, SdkResource {
+public struct ExternalProperty: Codable, Sendable, SdkResource {
     /// The name of the external property
     public var propertyName: String
     public var sdkResource = SdkResourceContext()

@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// This returns a list of releases, which does not include regular Git tags that have not been associated with a
-/// release. To get a list of Git tags, use the [Repository Tags
-/// API](https://docs.github.com/rest/repos/repos#list-repository-tags). Information about published releases are
-/// available to everyone. Only users with push access will receive listings for draft releases.
+    /// This returns a list of releases, which does not include regular Git tags that have not been associated with a
+    /// release. To get a list of Git tags, use the [Repository Tags
+    /// API](https://docs.github.com/rest/repos/repos#list-repository-tags). Information about published releases are
+    /// available to everyone. Only users with push access will receive listings for draft releases.
     public func listReleases(
         owner: String,
         repo: String,
@@ -29,16 +29,38 @@ extension ReposNamespace {
         )
     }
 
-/// Users with push access to the repository can create a release. > [!NOTE] > If the commit identified by
-/// `target_commitish` (or, when `target_commitish` is omitted, the latest commit on the default branch) adds or
-/// modifies any file under `.github/workflows/` relative to the repository's default branch, the authenticating token
-/// must be authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some authentication paths
-/// surface `403 Resource not accessible by integration` instead. OAuth app tokens and personal access tokens (classic)
-/// need the `workflow` scope when the resolved target commit modifies workflow files. Fine-grained access tokens and
-/// GitHub App installation tokens also need the "Workflows" repository permission (write). The `GITHUB_TOKEN` available
-/// to GitHub Actions cannot be authorized for this; for more information, see "Automatic token authentication". This
-/// endpoint triggers notifications. Creating content too quickly using this endpoint may result in secondary rate
-/// limiting. For more information, see "Rate limits for the API" and "Best practices for using the REST API."
+    /// This returns a list of releases, which does not include regular Git tags that have not been associated with a
+    /// release. To get a list of Git tags, use the [Repository Tags
+    /// API](https://docs.github.com/rest/repos/repos#list-repository-tags). Information about published releases are
+    /// available to everyone. Only users with push access will receive listings for draft releases.
+    public func listReleasesPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Release, Swift.Error> {
+        return ReposMethods.reposListReleasesPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Users with push access to the repository can create a release. > [!NOTE] > If the commit identified by
+    /// `target_commitish` (or, when `target_commitish` is omitted, the latest commit on the default branch) adds or
+    /// modifies any file under `.github/workflows/` relative to the repository's default branch, the authenticating
+    /// token must be authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some
+    /// authentication paths surface `403 Resource not accessible by integration` instead. OAuth app tokens and personal
+    /// access tokens (classic) need the `workflow` scope when the resolved target commit modifies workflow files.
+    /// Fine-grained access tokens and GitHub App installation tokens also need the "Workflows" repository permission
+    /// (write). The `GITHUB_TOKEN` available to GitHub Actions cannot be authorized for this; for more information, see
+    /// "Automatic token authentication". This endpoint triggers notifications. Creating content too quickly using this
+    /// endpoint may result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best
+    /// practices for using the REST API."
     public func createRelease(
         options: ReposMethods.ReposCreateReleaseOptions,
         requestOptions: RequestOptions? = nil
@@ -50,10 +72,10 @@ extension ReposNamespace {
         )
     }
 
-/// To download the asset's binary content: - If within a browser, fetch the location specified in the
-/// `browser_download_url` key provided in the response. - Alternatively, set the `Accept` header of the request to
-/// `application/octet-stream`. The API will either redirect the client to the location, or stream it directly if
-/// possible. API clients should handle both a `200` or `302` response.
+    /// To download the asset's binary content: - If within a browser, fetch the location specified in the
+    /// `browser_download_url` key provided in the response. - Alternatively, set the `Accept` header of the request to
+    /// `application/octet-stream`. The API will either redirect the client to the location, or stream it directly if
+    /// possible. API clients should handle both a `200` or `302` response.
     public func getReleaseAsset(
         owner: String,
         repo: String,
@@ -69,9 +91,9 @@ extension ReposNamespace {
         )
     }
 
-/// Updates the name, label, or state of a release asset in a repository. The authenticated user must have push access
-/// to the repository; supply any of `name`, `label`, or `state` that you want to change. The response includes the
-/// updated release asset details.
+    /// Updates the name, label, or state of a release asset in a repository. The authenticated user must have push
+    /// access to the repository; supply any of `name`, `label`, or `state` that you want to change. The response
+    /// includes the updated release asset details.
     ///
     /// Users with push access to the repository can edit a release asset.
     public func updateReleaseAsset(
@@ -95,8 +117,8 @@ extension ReposNamespace {
         )
     }
 
-/// Deletes a release asset from a repository. Use this operation when you no longer want the asset associated with the
-/// repository's release. The authenticated user must have permission to modify the repository.
+    /// Deletes a release asset from a repository. Use this operation when you no longer want the asset associated with
+    /// the repository's release. The authenticated user must have permission to modify the repository.
     @discardableResult
     public func deleteReleaseAsset(
         owner: String,
@@ -113,10 +135,10 @@ extension ReposNamespace {
         )
     }
 
-/// Generate a name and body describing a [release](https://docs.github.com/rest/releases/releases#get-a-release). The
-/// body content will be markdown formatted and contain information like the changes since last release and users who
-/// contributed. The generated release notes are not saved anywhere. They are intended to be generated and used when
-/// creating a new release.
+    /// Generate a name and body describing a [release](https://docs.github.com/rest/releases/releases#get-a-release).
+    /// The body content will be markdown formatted and contain information like the changes since last release and
+    /// users who contributed. The generated release notes are not saved anywhere. They are intended to be generated and
+    /// used when creating a new release.
     public func generateReleaseNotes(
         owner: String,
         repo: String,
@@ -138,9 +160,9 @@ extension ReposNamespace {
         )
     }
 
-/// View the latest published full release for the repository. The latest release is the most recent non-prerelease,
-/// non-draft release, sorted by the `created_at` attribute. The `created_at` attribute is the date of the commit used
-/// for the release, and not the date when the release was drafted or published.
+    /// View the latest published full release for the repository. The latest release is the most recent non-prerelease,
+    /// non-draft release, sorted by the `created_at` attribute. The `created_at` attribute is the date of the commit
+    /// used for the release, and not the date when the release was drafted or published.
     public func getLatestRelease(
         owner: String,
         repo: String,
@@ -153,9 +175,11 @@ extension ReposNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Retrieves a published release from a repository by its tag name. Use `tag` to identify the release you want to
-/// retrieve.
+extension ReposNamespace {
+    /// Retrieves a published release from a repository by its tag name. Use `tag` to identify the release you want to
+    /// retrieve.
     ///
     /// Get a published release with the specified tag.
     public func getReleaseByTag(
@@ -172,12 +196,10 @@ extension ReposNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension ReposNamespace {
-/// Gets a public release with the specified release ID. > [!NOTE] > This returns an `upload_url` key corresponding to
-/// the endpoint for uploading release assets. This key is a hypermedia resource. For more information, see "Getting
-/// started with the REST API."
+    /// Gets a public release with the specified release ID. > [!NOTE] > This returns an `upload_url` key corresponding
+    /// to the endpoint for uploading release assets. This key is a hypermedia resource. For more information, see
+    /// "Getting started with the REST API."
     public func getRelease(
         owner: String,
         repo: String,
@@ -193,14 +215,15 @@ extension ReposNamespace {
         )
     }
 
-/// Users with push access to the repository can edit a release. > [!NOTE] > If the resolved target commit (the new
-/// value of `target_commitish` if you are changing it, otherwise the existing target) adds or modifies any file under
-/// `.github/workflows/` relative to the repository's default branch, the authenticating token must be authorized to
-/// modify workflows. Otherwise, this endpoint returns `404 Not Found`; some authentication paths surface `403 Resource
-/// not accessible by integration` instead. OAuth app tokens and personal access tokens (classic) need the `workflow`
-/// scope when the resolved target commit modifies workflow files. Fine-grained access tokens and GitHub App
-/// installation tokens also need the "Workflows" repository permission (write). The `GITHUB_TOKEN` available to GitHub
-/// Actions cannot be authorized for this; for more information, see "Automatic token authentication".
+    /// Users with push access to the repository can edit a release. > [!NOTE] > If the resolved target commit (the new
+    /// value of `target_commitish` if you are changing it, otherwise the existing target) adds or modifies any file
+    /// under `.github/workflows/` relative to the repository's default branch, the authenticating token must be
+    /// authorized to modify workflows. Otherwise, this endpoint returns `404 Not Found`; some authentication paths
+    /// surface `403 Resource not accessible by integration` instead. OAuth app tokens and personal access tokens
+    /// (classic) need the `workflow` scope when the resolved target commit modifies workflow files. Fine-grained access
+    /// tokens and GitHub App installation tokens also need the "Workflows" repository permission (write). The
+    /// `GITHUB_TOKEN` available to GitHub Actions cannot be authorized for this; for more information, see "Automatic
+    /// token authentication".
     public func updateRelease(
         options: ReposMethods.ReposUpdateReleaseOptions,
         requestOptions: RequestOptions? = nil
@@ -212,7 +235,7 @@ extension ReposNamespace {
         )
     }
 
-/// Users with push access to the repository can delete a release.
+    /// Users with push access to the repository can delete a release.
     @discardableResult
     public func deleteRelease(
         owner: String,
@@ -229,7 +252,8 @@ extension ReposNamespace {
         )
     }
 
-/// Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the results.
+    /// Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
+    /// results.
     public func listReleaseAssets(
         owner: String,
         repo: String,
@@ -249,9 +273,31 @@ extension ReposNamespace {
         )
     }
 
-/// Uploads a binary asset to a specific release in a repository. Use the release-specific `upload_url` returned when
-/// creating the release, provide the asset filename in `name`, and send the raw file data with a media-type
-/// `Content-Type` header. The API may rename filenames containing special characters or leading or trailing periods.
+    /// Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
+    /// results.
+    public func listReleaseAssetsPaginated(
+        owner: String,
+        repo: String,
+        releaseId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReleaseAsset, Swift.Error> {
+        return ReposMethods.reposListReleaseAssetsPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            releaseId: releaseId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Uploads a binary asset to a specific release in a repository. Use the release-specific `upload_url` returned
+    /// when creating the release, provide the asset filename in `name`, and send the raw file data with a media-type
+    /// `Content-Type` header. The API may rename filenames containing special characters or leading or trailing
+    /// periods.
     ///
     /// This endpoint makes use of a Hypermedia relation to determine which URL to access. The endpoint you call to
     /// upload release assets is specific to your release. Use the `upload_url` returned in the response of the [Create

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension UsersNamespace {
-/// Lists social media accounts for a user. This endpoint is accessible by anyone.
+    /// Lists social media accounts for a user. This endpoint is accessible by anyone.
     public func listSocialAccountsForUser(
         username: String,
         perPage: Int? = nil,
@@ -16,6 +16,22 @@ extension UsersNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [SocialAccount] {
         return try await UsersMethods.usersListSocialAccountsForUser(
+            config: config,
+            username: username,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists social media accounts for a user. This endpoint is accessible by anyone.
+    public func listSocialAccountsForUserPaginated(
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SocialAccount, Swift.Error> {
+        return UsersMethods.usersListSocialAccountsForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,

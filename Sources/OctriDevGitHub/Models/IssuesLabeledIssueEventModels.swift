@@ -3,31 +3,21 @@
 
 import Foundation
 
-// Issues domain models
-
 /// Labeled Issue Event
-public struct LabeledIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct LabeledIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Required object value serialized in the `label` wire field.
     public var label: LabeledIssueEventLabel
     /// The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null`
     /// when the event carried no agent intent) on supported event types while the issue suggestions feature is
@@ -93,19 +83,12 @@ extension LabeledIssueEvent {
     }
 }
 
-/// Optional object value serialized in the `project_card` wire field.
-public struct AddedToProjectIssueEventProjectCard: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct AddedToProjectIssueEventProjectCard: Codable, Sendable {
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `integer` value serialized in the `project_id` wire field.
     public var projectId: Int
-    /// Required `uri`-formatted value serialized in the `project_url` wire field.
     public var projectUrl: String
-    /// Required `string` value serialized in the `column_name` wire field.
     public var columnName: String
-    /// Optional `string` value serialized in the `previous_column_name` wire field.
     public var previousColumnName: String?
 
     enum CodingKeys: String, CodingKey {
@@ -151,20 +134,15 @@ extension AddedToProjectIssueEventProjectCard {
 }
 
 /// A collection of related issues and pull requests.
-public struct Milestone: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct Milestone: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/milestones/1"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/milestones/v1.0"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `labels_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/milestones/1/labels"
     public var labelsUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     /// - Example: 1002604
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDk6TWlsZXN0b25lMTAwMjYwNA=="
     public var nodeId: String
     /// The number of the milestone.
@@ -176,27 +154,20 @@ public struct Milestone: Codable, SdkResource {
     /// The title of the milestone.
     /// - Example: "v1.0"
     public var title: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "Tracking milestone for version 1.0"
     public var description: String?
     /// A GitHub user.
     public var creator: NullableSimpleUser?
-    /// Required `integer` value serialized in the `open_issues` wire field.
     /// - Example: 4
     public var openIssues: Int
-    /// Required `integer` value serialized in the `closed_issues` wire field.
     /// - Example: 8
     public var closedIssues: Int
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-04-10T20:09:31Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2014-03-03T18:58:10Z"
     public var updatedAt: Date
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     /// - Example: "2013-02-12T13:22:01Z"
     public var closedAt: Date?
-    /// Required `date-time`-formatted value serialized in the `due_on` wire field.
     /// - Example: "2012-10-09T23:39:01Z"
     public var dueOn: Date?
     public var sdkResource = SdkResourceContext()
@@ -297,11 +268,8 @@ extension Milestone {
     }
 }
 
-/// Required object value serialized in the `label` wire field.
-public struct UnlabeledIssueEventLabel: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct UnlabeledIssueEventLabel: Codable, Sendable {
     public var name: String
-    /// Required `string` value serialized in the `color` wire field.
     public var color: String
 
     enum CodingKeys: String, CodingKey {
@@ -324,28 +292,20 @@ extension UnlabeledIssueEventLabel {
 }
 
 /// Renamed Issue Event
-public struct RenamedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct RenamedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Required object value serialized in the `rename` wire field.
     public var rename: RenamedIssueEventRename
 
     enum CodingKeys: String, CodingKey {
@@ -402,19 +362,12 @@ extension RenamedIssueEvent {
     }
 }
 
-/// Optional object value serialized in the `project_card` wire field.
-public struct MovedColumnInProjectIssueEventProjectCard: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct MovedColumnInProjectIssueEventProjectCard: Codable, Sendable {
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `integer` value serialized in the `project_id` wire field.
     public var projectId: Int
-    /// Required `uri`-formatted value serialized in the `project_url` wire field.
     public var projectUrl: String
-    /// Required `string` value serialized in the `column_name` wire field.
     public var columnName: String
-    /// Optional `string` value serialized in the `previous_column_name` wire field.
     public var previousColumnName: String?
 
     enum CodingKeys: String, CodingKey {
@@ -460,28 +413,20 @@ extension MovedColumnInProjectIssueEventProjectCard {
 }
 
 /// Demilestoned Issue Event
-public struct DemilestonedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct DemilestonedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Required object value serialized in the `milestone` wire field.
     public var milestone: DemilestonedIssueEventMilestone
 
     enum CodingKeys: String, CodingKey {
@@ -539,28 +484,20 @@ extension DemilestonedIssueEvent {
 }
 
 /// Converted Note to Issue Issue Event
-public struct ConvertedNoteToIssueIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct ConvertedNoteToIssueIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: Integration?
-    /// Optional object value serialized in the `project_card` wire field.
     public var projectCard: ConvertedNoteToIssueIssueEventProjectCard?
 
     enum CodingKeys: String, CodingKey {
@@ -614,5 +551,74 @@ extension ConvertedNoteToIssueIssueEvent {
         self.createdAt = try container.sdkDecodeRequired(.createdAt)
         self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
         self.projectCard = try container.sdkDecodeIfPresent(.projectCard)
+    }
+}
+
+public struct MilestonedIssueEventMilestone: Codable, Sendable {
+    public var title: String
+
+    enum CodingKeys: String, CodingKey {
+        case title
+    }
+
+    public init(title: String) {
+        self.title = title
+    }
+}
+
+extension MilestonedIssueEventMilestone {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.title = try container.sdkDecodeRequired(.title)
+    }
+}
+
+public struct RemovedFromProjectIssueEventProjectCard: Codable, Sendable {
+    public var id: Int
+    public var url: String
+    public var projectId: Int
+    public var projectUrl: String
+    public var columnName: String
+    public var previousColumnName: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case url
+        case projectId = "project_id"
+        case projectUrl = "project_url"
+        case columnName = "column_name"
+        case previousColumnName = "previous_column_name"
+    }
+
+    public init(
+        id: Int,
+        url: String,
+        projectId: Int,
+        projectUrl: String,
+        columnName: String,
+        previousColumnName: String? = nil
+    ) throws {
+        self.id = id
+        self.url = url
+        self.projectId = projectId
+        self.projectUrl = projectUrl
+        self.columnName = columnName
+        self.previousColumnName = previousColumnName
+            try sdkValidateUri("url", self.url)
+            try sdkValidateUri("project_url", self.projectUrl)
+    }
+}
+
+extension RemovedFromProjectIssueEventProjectCard {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.url = try container.sdkDecodeRequired(.url)
+        self.projectId = try container.sdkDecodeRequired(.projectId)
+        self.projectUrl = try container.sdkDecodeRequired(.projectUrl)
+        self.columnName = try container.sdkDecodeRequired(.columnName)
+        self.previousColumnName = try container.sdkDecodeIfPresent(.previousColumnName)
+            try sdkValidateUri("url", self.url)
+            try sdkValidateUri("project_url", self.projectUrl)
     }
 }

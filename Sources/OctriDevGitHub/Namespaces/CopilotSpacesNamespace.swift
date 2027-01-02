@@ -7,18 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class CopilotSpacesNamespace {
+public final class CopilotSpacesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists Copilot Spaces owned by an organization. The authenticated user must have read access to the organization's
-/// Copilot Spaces. Only Spaces that are readable by the authenticated user are returned. This includes public Spaces
-/// and internal Spaces if the user is a member of the organization. OAuth app tokens and personal access tokens
-/// (classic) need the `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must
-/// have been granted access to the organization that owns the space. They must also have been granted access to every
-/// repository referenced by resources in a space; spaces with inaccessible resources are omitted from the response.
+    /// Lists Copilot Spaces owned by an organization. The authenticated user must have read access to the
+    /// organization's Copilot Spaces. Only Spaces that are readable by the authenticated user are returned. This
+    /// includes public Spaces and internal Spaces if the user is a member of the organization. OAuth app tokens and
+    /// personal access tokens (classic) need the `read:org` scope to use this endpoint. Fine-grained tokens and GitHub
+    /// App user access tokens must have been granted access to the organization that owns the space. They must also
+    /// have been granted access to every repository referenced by resources in a space; spaces with inaccessible
+    /// resources are omitted from the response.
     public func listForOrg(
         org: String,
         perPage: Int? = nil,
@@ -36,12 +37,12 @@ public class CopilotSpacesNamespace {
         )
     }
 
-/// Creates a new Copilot Space owned by an organization. The authenticated user must have permissions to create spaces
-/// in the organization. Organization members with appropriate permissions can create Copilot Spaces to be shared within
-/// their organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
-/// endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization
-/// that owns the space. They must also have been granted access to every repository referenced by the submitted
-/// resources.
+    /// Creates a new Copilot Space owned by an organization. The authenticated user must have permissions to create
+    /// spaces in the organization. Organization members with appropriate permissions can create Copilot Spaces to be
+    /// shared within their organization. OAuth app tokens and personal access tokens (classic) need the `read:org`
+    /// scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access
+    /// to the organization that owns the space. They must also have been granted access to every repository referenced
+    /// by the submitted resources.
     public func createForOrg(
         org: String,
         name: String,
@@ -63,12 +64,12 @@ public class CopilotSpacesNamespace {
         )
     }
 
-/// Gets details about a specific Copilot Space owned by an organization. The authenticated user must have read access
-/// to the Space. Internal Spaces require the authenticated user to be a member of the organization or have been granted
-/// read permissions. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
-/// endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization
-/// that owns the space. They must also have been granted access to every repository referenced by resources in the
-/// space.
+    /// Gets details about a specific Copilot Space owned by an organization. The authenticated user must have read
+    /// access to the Space. Internal Spaces require the authenticated user to be a member of the organization or have
+    /// been granted read permissions. OAuth app tokens and personal access tokens (classic) need the `read:org` scope
+    /// to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+    /// organization that owns the space. They must also have been granted access to every repository referenced by
+    /// resources in the space.
     public func getForOrg(
         org: String,
         spaceNumber: Int,
@@ -82,12 +83,12 @@ public class CopilotSpacesNamespace {
         )
     }
 
-/// Updates a Copilot Space owned by an organization. The authenticated user must have permissions to update spaces in
-/// the organization. Organization members with appropriate permissions can update Copilot Spaces owned by their
-/// organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
-/// Fine-grained tokens and GitHub App user access tokens must have been granted access to the organization that owns
-/// the space. They must also have been granted access to every repository referenced by resources in the space,
-/// including any being added or updated.
+    /// Updates a Copilot Space owned by an organization. The authenticated user must have permissions to update spaces
+    /// in the organization. Organization members with appropriate permissions can update Copilot Spaces owned by their
+    /// organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
+    /// endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+    /// organization that owns the space. They must also have been granted access to every repository referenced by
+    /// resources in the space, including any being added or updated.
     public func updateForOrg(
         org: String,
         spaceNumber: Int,
@@ -111,13 +112,13 @@ public class CopilotSpacesNamespace {
         )
     }
 
-/// Deletes a Copilot Space owned by an organization. The authenticated user must have permissions to delete spaces in
-/// the organization. **Warning:** This action is permanent and cannot be undone. Deleting a Copilot Space will remove
-/// all associated resources and configurations. Organization members with appropriate permissions can delete Copilot
-/// Spaces owned by their organization. OAuth app tokens and personal access tokens (classic) need both the `read:org`
-/// and `repo` scopes to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted
-/// access to the organization that owns the space. They must also have been granted access to every repository
-/// referenced by resources in the space.
+    /// Deletes a Copilot Space owned by an organization. The authenticated user must have permissions to delete spaces
+    /// in the organization. **Warning:** This action is permanent and cannot be undone. Deleting a Copilot Space will
+    /// remove all associated resources and configurations. Organization members with appropriate permissions can delete
+    /// Copilot Spaces owned by their organization. OAuth app tokens and personal access tokens (classic) need both the
+    /// `read:org` and `repo` scopes to use this endpoint. Fine-grained tokens and GitHub App user access tokens must
+    /// have been granted access to the organization that owns the space. They must also have been granted access to
+    /// every repository referenced by resources in the space.
     @discardableResult
     public func deleteForOrg(
         org: String,
@@ -132,10 +133,10 @@ public class CopilotSpacesNamespace {
         )
     }
 
-/// Lists Copilot Spaces owned by a user. The authenticated user must have read access to the user's Copilot Spaces.
-/// Only Spaces that are readable by the authenticated user are returned. This includes the user's own spaces, and
-/// public user spaces when accessing another user's spaces. OAuth app tokens and personal access tokens (classic) need
-/// the `read:user` scope to use this endpoint.
+    /// Lists Copilot Spaces owned by a user. The authenticated user must have read access to the user's Copilot Spaces.
+    /// Only Spaces that are readable by the authenticated user are returned. This includes the user's own spaces, and
+    /// public user spaces when accessing another user's spaces. OAuth app tokens and personal access tokens (classic)
+    /// need the `read:user` scope to use this endpoint.
     public func listForUser(
         username: String,
         perPage: Int? = nil,
@@ -153,9 +154,9 @@ public class CopilotSpacesNamespace {
         )
     }
 
-/// Creates a new Copilot Space owned by a user. Only the authenticated user can create spaces for their own account.
-/// Users can create personal Copilot Spaces for their individual use. OAuth app tokens and personal access tokens
-/// (classic) need the `read:user` scope to use this endpoint.
+    /// Creates a new Copilot Space owned by a user. Only the authenticated user can create spaces for their own
+    /// account. Users can create personal Copilot Spaces for their individual use. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:user` scope to use this endpoint.
     public func createForUser(
         username: String,
         name: String,
@@ -177,10 +178,10 @@ public class CopilotSpacesNamespace {
         )
     }
 
-/// Gets details about a specific Copilot Space owned by a user. The authenticated user must have read access to the
-/// Space. Private user spaces require the authenticated user to be the owner of the space. Public user spaces are
-/// accessible to any authenticated user. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-/// use this endpoint.
+    /// Gets details about a specific Copilot Space owned by a user. The authenticated user must have read access to the
+    /// Space. Private user spaces require the authenticated user to be the owner of the space. Public user spaces are
+    /// accessible to any authenticated user. OAuth app tokens and personal access tokens (classic) need the `repo`
+    /// scope to use this endpoint.
     public func getForUser(
         username: String,
         spaceNumber: Int,
@@ -196,9 +197,9 @@ public class CopilotSpacesNamespace {
 }
 
 extension CopilotSpacesNamespace {
-/// Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for their own account. Users
-/// can update their personal Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the `read:user`
-/// scope to use this endpoint.
+    /// Updates a Copilot Space owned by a user. Only the authenticated user can update spaces for their own account.
+    /// Users can update their personal Copilot Spaces. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:user` scope to use this endpoint.
     public func updateForUser(
         username: String,
         spaceNumber: Int,
@@ -222,9 +223,10 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the space. **Warning:** This
-/// action is permanent and cannot be undone. Deleting a space will remove all associated resources and configurations.
-/// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
+    /// Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the space. **Warning:**
+    /// This action is permanent and cannot be undone. Deleting a space will remove all associated resources and
+    /// configurations. OAuth app tokens and personal access tokens (classic) need the `user` scope to use this
+    /// endpoint.
     @discardableResult
     public func deleteForUser(
         username: String,

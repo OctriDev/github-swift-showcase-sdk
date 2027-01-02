@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookTeamEdited domain models
-
 extension WebhookTeamEditedRepository {
     // swiftlint:disable:next function_body_length
     public init(
@@ -228,7 +226,7 @@ extension WebhookTeamEditedRepository {
     }
 }
 
-public indirect enum WebhookTeamEditedRepositoryPushedAt {
+public indirect enum WebhookTeamEditedRepositoryPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -270,9 +268,7 @@ extension WebhookTeamEditedRepositoryPushedAt: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-/// Optional object value serialized in the `repository` wire field.
-public struct WebhookTeamEditedChangesRepository: Codable {
-    /// Required object value serialized in the `permissions` wire field.
+public struct WebhookTeamEditedChangesRepository: Codable, Sendable {
     public var permissions: WebhookTeamEditedChangesRepositoryPermissions
 
     enum CodingKeys: String, CodingKey {
@@ -291,8 +287,7 @@ extension WebhookTeamEditedChangesRepository {
     }
 }
 
-/// Optional object value serialized in the `name` wire field.
-public struct WebhookTeamEditedChangesName: Codable {
+public struct WebhookTeamEditedChangesName: Codable, Sendable {
     /// The previous version of the name if the action was `edited`.
     public var from: String
 
@@ -312,17 +307,11 @@ extension WebhookTeamEditedChangesName {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct WebhookTeamEditedRepositoryPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct WebhookTeamEditedRepositoryPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -353,51 +342,28 @@ extension WebhookTeamEditedRepositoryPermissions {
     }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookTeamEditedRepositoryOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookTeamEditedRepositoryOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookTeamEditedRepositoryOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -533,9 +499,7 @@ extension WebhookTeamEditedRepositoryOwner {
     }
 }
 
-/// Required object value serialized in the `permissions` wire field.
-public struct WebhookTeamEditedChangesRepositoryPermissions: Codable {
-    /// Required object value serialized in the `from` wire field.
+public struct WebhookTeamEditedChangesRepositoryPermissions: Codable, Sendable {
     public var from: WebhookTeamEditedChangesRepositoryPermissionsFrom
 
     enum CodingKeys: String, CodingKey {
@@ -555,16 +519,11 @@ extension WebhookTeamEditedChangesRepositoryPermissions {
 }
 
 /// The changes to the team if the action was `edited`.
-public struct WebhookTeamEditedChanges: Codable {
-    /// Optional object value serialized in the `description` wire field.
+public struct WebhookTeamEditedChanges: Codable, Sendable {
     public var description: WebhookTeamEditedChangesDescription?
-    /// Optional object value serialized in the `name` wire field.
     public var name: WebhookTeamEditedChangesName?
-    /// Optional object value serialized in the `privacy` wire field.
     public var privacy: WebhookTeamEditedChangesPrivacy?
-    /// Optional object value serialized in the `notification_setting` wire field.
     public var notificationSetting: WebhookTeamEditedChangesNotificationSetting?
-    /// Optional object value serialized in the `repository` wire field.
     public var repository: WebhookTeamEditedChangesRepository?
 
     enum CodingKeys: String, CodingKey {
@@ -598,5 +557,66 @@ extension WebhookTeamEditedChanges {
         self.privacy = try container.sdkDecodeIfPresent(.privacy)
         self.notificationSetting = try container.sdkDecodeIfPresent(.notificationSetting)
         self.repository = try container.sdkDecodeIfPresent(.repository)
+    }
+}
+
+public struct WebhookTeamEditedRepositoryLicense: Codable, Sendable {
+    public var key: String
+    public var name: String
+    public var nodeId: String
+    public var spdxId: String
+    public var url: String?
+
+    enum CodingKeys: String, CodingKey {
+        case key
+        case name
+        case nodeId = "node_id"
+        case spdxId = "spdx_id"
+        case url
+    }
+
+    public init(key: String, name: String, nodeId: String, spdxId: String, url: String?) throws {
+        self.key = key
+        self.name = name
+        self.nodeId = nodeId
+        self.spdxId = spdxId
+        self.url = url
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
+    }
+}
+
+extension WebhookTeamEditedRepositoryLicense {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.key = try container.sdkDecodeRequired(.key)
+        self.name = try container.sdkDecodeRequired(.name)
+        self.nodeId = try container.sdkDecodeRequired(.nodeId)
+        self.spdxId = try container.sdkDecodeRequired(.spdxId)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
+    }
+}
+
+public struct WebhookTeamEditedChangesPrivacy: Codable, Sendable {
+    /// The previous version of the team's privacy if the action was `edited`.
+    public var from: String
+
+    enum CodingKeys: String, CodingKey {
+        case from
+    }
+
+    public init(from: String) {
+        self.from = from
+    }
+}
+
+extension WebhookTeamEditedChangesPrivacy {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.from = try container.sdkDecodeRequired(.from)
     }
 }

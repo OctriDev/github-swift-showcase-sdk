@@ -3,11 +3,7 @@
 
 import Foundation
 
-// ReposBranch domain models
-
-/// Optional object value serialized in the `allow_force_pushes` wire field.
-public struct BranchProtectionAllowForcePushes: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct BranchProtectionAllowForcePushes: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -27,8 +23,7 @@ extension BranchProtectionAllowForcePushes {
 }
 
 /// Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
-public struct BranchProtectionLockBranch: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct BranchProtectionLockBranch: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -47,9 +42,7 @@ extension BranchProtectionLockBranch {
     }
 }
 
-/// Optional object value serialized in the `block_creations` wire field.
-public struct BranchProtectionBlockCreations: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct BranchProtectionBlockCreations: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -68,9 +61,7 @@ extension BranchProtectionBlockCreations {
     }
 }
 
-/// Optional object value serialized in the `required_conversation_resolution` wire field.
-public struct BranchProtectionRequiredConversationResolution: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct BranchProtectionRequiredConversationResolution: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -90,10 +81,8 @@ extension BranchProtectionRequiredConversationResolution {
 }
 
 /// Branch Protection
-public struct BranchProtection: Codable, SdkResource {
-    /// Optional `string` value serialized in the `url` wire field.
+public struct BranchProtection: Codable, Sendable, SdkResource {
     public var url: String?
-    /// Optional `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool?
     /// Protected Branch Required Status Check
     public var requiredStatusChecks: ProtectedBranchRequiredStatusCheck?
@@ -103,25 +92,16 @@ public struct BranchProtection: Codable, SdkResource {
     public var requiredPullRequestReviews: ProtectedBranchPullRequestReview?
     /// Branch Restriction Policy
     public var restrictions: BranchRestrictionPolicy?
-    /// Optional object value serialized in the `required_linear_history` wire field.
     public var requiredLinearHistory: BranchProtectionRequiredLinearHistory?
-    /// Optional object value serialized in the `allow_force_pushes` wire field.
     public var allowForcePushes: BranchProtectionAllowForcePushes?
-    /// Optional object value serialized in the `allow_deletions` wire field.
     public var allowDeletions: BranchProtectionAllowDeletions?
-    /// Optional object value serialized in the `block_creations` wire field.
     public var blockCreations: BranchProtectionBlockCreations?
-    /// Optional object value serialized in the `required_conversation_resolution` wire field.
     public var requiredConversationResolution: BranchProtectionRequiredConversationResolution?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "\"branch/with/protection\""
     public var name: String?
-    /// Optional `string` value serialized in the `protection_url` wire field.
     /// - Example:
-    /// "\"https://api.github.com/repos/owner-79e94e2d36b3fd06a32bb213/AAA_Public_Repo/branches/branch/with/protecti
-    /// on/protection\""
+    /// "\"https://api.github.com/repos/owner-79e94e2d36b3fd06a32bb213/AAA_Public_Repo/branches/branch/with/protection/protection\""
     public var protectionUrl: String?
-    /// Optional object value serialized in the `required_signatures` wire field.
     public var requiredSignatures: BranchProtectionRequiredSignatures?
     /// Whether to set the branch as read-only. If this is true, users will not be able to push to the branch.
     public var lockBranch: BranchProtectionLockBranch?
@@ -208,15 +188,10 @@ extension BranchProtection {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct BranchRestrictionPolicyAppsItemPermissions: Codable {
-    /// Optional `string` value serialized in the `metadata` wire field.
+public struct BranchRestrictionPolicyAppsItemPermissions: Codable, Sendable {
     public var metadata: String?
-    /// Optional `string` value serialized in the `contents` wire field.
     public var contents: String?
-    /// Optional `string` value serialized in the `issues` wire field.
     public var issues: String?
-    /// Optional `string` value serialized in the `single_file` wire field.
     public var singleFile: String?
 
     enum CodingKeys: String, CodingKey {
@@ -244,12 +219,9 @@ extension BranchRestrictionPolicyAppsItemPermissions {
     }
 }
 
-/// Optional object value serialized in the `required_signatures` wire field.
-public struct BranchProtectionRequiredSignatures: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct BranchProtectionRequiredSignatures: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_signatures"
     public var url: String
-    /// Required `boolean` value serialized in the `enabled` wire field.
     /// - Example: true
     public var enabled: Bool
 
@@ -274,9 +246,7 @@ extension BranchProtectionRequiredSignatures {
     }
 }
 
-/// Optional object value serialized in the `allow_deletions` wire field.
-public struct BranchProtectionAllowDeletions: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct BranchProtectionAllowDeletions: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -297,8 +267,7 @@ extension BranchProtectionAllowDeletions {
 
 /// Whether users can pull changes from upstream when the branch is locked. Set to `true` to allow fork syncing. Set
 /// to `false` to prevent fork syncing.
-public struct BranchProtectionAllowForkSyncing: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct BranchProtectionAllowForkSyncing: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -317,9 +286,7 @@ extension BranchProtectionAllowForkSyncing {
     }
 }
 
-/// Optional object value serialized in the `required_linear_history` wire field.
-public struct BranchProtectionRequiredLinearHistory: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct BranchProtectionRequiredLinearHistory: Codable, Sendable {
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -338,11 +305,8 @@ extension BranchProtectionRequiredLinearHistory {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct BranchWithProtectionLinks: Codable {
-    /// Required `string` value serialized in the `html` wire field.
+public struct BranchWithProtectionLinks: Codable, Sendable {
     public var html: String
-    /// Required `uri`-formatted value serialized in the `self` wire field.
     public var `self`: String
 
     enum CodingKeys: String, CodingKey {
@@ -366,65 +330,40 @@ extension BranchWithProtectionLinks {
     }
 }
 
-/// Optional object value serialized in the `owner` wire field.
-public struct BranchRestrictionPolicyAppsItemOwner: Codable {
-    /// Optional `string` value serialized in the `login` wire field.
+public struct BranchRestrictionPolicyAppsItemOwner: Codable, Sendable {
     public var login: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `string` value serialized in the `hooks_url` wire field.
     public var hooksUrl: String?
-    /// Optional `string` value serialized in the `issues_url` wire field.
     public var issuesUrl: String?
-    /// Optional `string` value serialized in the `members_url` wire field.
     public var membersUrl: String?
-    /// Optional `string` value serialized in the `public_members_url` wire field.
     public var publicMembersUrl: String?
-    /// Optional `string` value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     /// - Example: "\"\""
     public var gravatarId: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     /// - Example: "\"https://github.com/testorg-ea8ec76d71c3af4b\""
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     /// - Example: "\"https://api.github.com/users/testorg-ea8ec76d71c3af4b/followers\""
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     /// - Example: "\"https://api.github.com/users/testorg-ea8ec76d71c3af4b/following{/other_user}\""
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     /// - Example: "\"https://api.github.com/users/testorg-ea8ec76d71c3af4b/gists{/gist_id}\""
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     /// - Example: "\"https://api.github.com/users/testorg-ea8ec76d71c3af4b/starred{/owner}{/repo}\""
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     /// - Example: "\"https://api.github.com/users/testorg-ea8ec76d71c3af4b/subscriptions\""
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     /// - Example: "\"https://api.github.com/users/testorg-ea8ec76d71c3af4b/orgs\""
     public var organizationsUrl: String?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     /// - Example: "\"https://api.github.com/users/testorg-ea8ec76d71c3af4b/received_events\""
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     /// - Example: "\"Organization\""
     public var type: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     /// - Example: "public"
     public var userViewType: String?
 
@@ -535,5 +474,86 @@ extension BranchRestrictionPolicyAppsItemOwner {
         self.type = try container.sdkDecodeIfPresent(.type)
         self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
         self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+    }
+}
+
+public struct BranchRestrictionPolicyAppsItem: Codable, Sendable {
+    public var id: Int?
+    public var slug: String?
+    public var nodeId: String?
+    public var owner: BranchRestrictionPolicyAppsItemOwner?
+    public var name: String?
+    public var clientId: String?
+    public var description: String?
+    public var externalUrl: String?
+    public var htmlUrl: String?
+    public var createdAt: String?
+    public var updatedAt: String?
+    public var permissions: BranchRestrictionPolicyAppsItemPermissions?
+    public var events: [String]?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case slug
+        case nodeId = "node_id"
+        case owner
+        case name
+        case clientId = "client_id"
+        case description
+        case externalUrl = "external_url"
+        case htmlUrl = "html_url"
+        case createdAt = "created_at"
+        case updatedAt = "updated_at"
+        case permissions
+        case events
+    }
+
+    public init(
+        id: Int? = nil,
+        slug: String? = nil,
+        nodeId: String? = nil,
+        owner: BranchRestrictionPolicyAppsItemOwner? = nil,
+        name: String? = nil,
+        clientId: String? = nil,
+        description: String? = nil,
+        externalUrl: String? = nil,
+        htmlUrl: String? = nil,
+        createdAt: String? = nil,
+        updatedAt: String? = nil,
+        permissions: BranchRestrictionPolicyAppsItemPermissions? = nil,
+        events: [String]? = nil
+    ) {
+        self.id = id
+        self.slug = slug
+        self.nodeId = nodeId
+        self.owner = owner
+        self.name = name
+        self.clientId = clientId
+        self.description = description
+        self.externalUrl = externalUrl
+        self.htmlUrl = htmlUrl
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+        self.permissions = permissions
+        self.events = events
+    }
+}
+
+extension BranchRestrictionPolicyAppsItem {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeIfPresent(.id)
+        self.slug = try container.sdkDecodeIfPresent(.slug)
+        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        self.owner = try container.sdkDecodeIfPresent(.owner)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.clientId = try container.sdkDecodeIfPresent(.clientId)
+        self.description = try container.sdkDecodeIfPresent(.description)
+        self.externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
+        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        self.permissions = try container.sdkDecodeIfPresent(.permissions)
+        self.events = try container.sdkDecodeIfPresent(.events)
     }
 }

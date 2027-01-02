@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItem domain models
-
-public indirect enum WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItem {
+public indirect enum WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItem: Sendable {
     case webhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser(
         WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser
     )
@@ -18,9 +16,10 @@ extension WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersIte
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -41,20 +40,15 @@ extension WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersIte
 }
 
 extension WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(
-            WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser(value)
-        }
-        if let value = try? container.decode(
-            WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeam.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser.self,
+            as: Self.webhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser
+        )
+        closest.offer(
+            WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeam.self,
+            as: Self.webhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeam
+        )
     }
 }
 
@@ -74,51 +68,28 @@ extension WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersIte
     }
 }
 
-/// Required object value serialized in the `requested_reviewers[]` wire field.
-public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -255,32 +226,24 @@ extension WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersIte
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeam: Codable {
+public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeam: Codable, Sendable {
     /// Description of the team
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the team
     public var id: Int
-    /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
     public var membersUrl: String
     /// Name of the team
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Permission that the team will have for its repositories
     public var permission: String
-    /// Required enumerated value serialized in the `privacy` wire field.
     public var privacy: WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamPrivacy
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
     /// URL for the team
     public var url: String
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional object value serialized in the `parent` wire field.
     public var parent: WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamParent?
 
     enum CodingKeys: String, CodingKey {
@@ -355,27 +318,20 @@ extension WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersIte
     }
 }
 
-/// Optional object value serialized in the `parent` wire field.
-public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamParent: Codable {
+public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamParent: Codable, Sendable {
     /// Description of the team
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the team
     public var id: Int
-    /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
     public var membersUrl: String
     /// Name of the team
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Permission that the team will have for its repositories
     public var permission: String
-    /// Required enumerated value serialized in the `privacy` wire field.
     public var privacy: WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamParentPrivacy
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
     /// URL for the team
     public var url: String
@@ -444,7 +400,6 @@ extension WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersIte
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -456,7 +411,6 @@ public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewer
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamParentPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -467,7 +421,6 @@ public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewer
     public static let secret: Self = "secret"
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestReviewThreadResolvedPullRequestRequestedReviewersItemTeamPrivacy: SdkOpenEnum {
     public let rawValue: String
 

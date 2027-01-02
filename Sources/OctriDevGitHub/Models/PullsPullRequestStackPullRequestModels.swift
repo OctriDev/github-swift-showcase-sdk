@@ -3,19 +3,11 @@
 
 import Foundation
 
-// Pulls domain models
-
-/// Typed representation of the `PullRequestStackPullRequest` API schema.
-public struct PullRequestStackPullRequest: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct PullRequestStackPullRequest: Codable, Sendable {
     public var id: Int
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `head` wire field.
     public var head: PullRequestMinimalHead
-    /// Required object value serialized in the `base` wire field.
     public var base: PullRequestMinimalBase
     public var nodeId: String
     public var title: String
@@ -97,11 +89,10 @@ extension PullRequestStackPullRequest {
 }
 
 /// Pull Request Reviews are reviews on pull requests.
-public struct PullRequestReview: Codable, SdkResource {
+public struct PullRequestReview: Codable, Sendable, SdkResource {
     /// Unique identifier of the review
     /// - Example: 42
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3ODA="
     public var nodeId: String
     /// A GitHub user.
@@ -109,16 +100,12 @@ public struct PullRequestReview: Codable, SdkResource {
     /// The text of the review.
     /// - Example: "This looks great."
     public var body: String
-    /// Required `string` value serialized in the `state` wire field.
     /// - Example: "CHANGES_REQUESTED"
     public var state: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/pull/12#pullrequestreview-80"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `pull_request_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/12"
     public var pullRequestUrl: String
-    /// Required object value serialized in the `_links` wire field.
     public var links: PullRequestReviewLinks
     /// A commit SHA for the review. If the commit object was garbage collected or forcibly deleted, then it no
     /// longer exists in Git and this value will be `null`.
@@ -127,11 +114,8 @@ public struct PullRequestReview: Codable, SdkResource {
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation
-    /// Optional `date-time`-formatted value serialized in the `submitted_at` wire field.
     public var submittedAt: Date?
-    /// Optional `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String?
-    /// Optional `string` value serialized in the `body_text` wire field.
     public var bodyText: String?
     public var sdkResource = SdkResourceContext()
 
@@ -211,9 +195,7 @@ extension PullRequestReview {
     }
 }
 
-/// Required object value serialized in the `html` wire field.
-public struct PullRequestReviewLinksHtml: Codable {
-    /// Required `string` value serialized in the `href` wire field.
+public struct PullRequestReviewLinksHtml: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -233,8 +215,7 @@ extension PullRequestReviewLinksHtml {
 }
 
 /// When the pull request is in a merge queue
-public struct PullRequestMergeAsyncResultDetailsWithOnlyMessage: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct PullRequestMergeAsyncResultDetailsWithOnlyMessage: Codable, Sendable {
     public var message: String
 
     enum CodingKeys: String, CodingKey {
@@ -253,7 +234,6 @@ extension PullRequestMergeAsyncResultDetailsWithOnlyMessage {
     }
 }
 
-/// Required enumerated value serialized in the `merge_method` wire field.
 public struct PullRequestMergeAsyncResultDetailsWithUuidMergeMethod: SdkOpenEnum {
     public let rawValue: String
 
@@ -265,7 +245,6 @@ public struct PullRequestMergeAsyncResultDetailsWithUuidMergeMethod: SdkOpenEnum
     public static let rebase: Self = "rebase"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct PullRequestMergeAsyncResultStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -277,7 +256,6 @@ public struct PullRequestMergeAsyncResultStatus: SdkOpenEnum {
     public static let failed: Self = "failed"
 }
 
-/// Required enumerated value serialized in the `merge_action` wire field.
 public struct PullRequestMergeAsyncResultDetailsWithUuidMergeAction: SdkOpenEnum {
     public let rawValue: String
 

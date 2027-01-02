@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsMethods {
-    public struct OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions: Codable {
+    public struct OrgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitionOptions: Codable, Sendable {
         public var org: String
         public var customPropertyName: String
         public var valueType: CustomPropertySetPayloadValueType

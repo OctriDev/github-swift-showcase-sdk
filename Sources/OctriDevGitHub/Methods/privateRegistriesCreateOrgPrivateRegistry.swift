@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension PrivateRegistriesMethods {
-    public struct PrivateRegistriesCreateOrgPrivateRegistryOptions: Codable {
+    public struct PrivateRegistriesCreateOrgPrivateRegistryOptions: Codable, Sendable {
         public var org: String
         public var registryType: PrivateRegistriesCreateOrgPrivateRegistryRequestBodyRegistryType
         public var url: String

@@ -65,32 +65,4 @@ extension AppsMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists the active subscriptions for the authenticated user.
-    ///
-    /// - Parameters:
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func appsListSubscriptionsForAuthenticatedUser(
-        config: ClientConfig,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [UserMarketplacePurchase] {
-        let responseEnvelope: SdkResponse<[UserMarketplacePurchase]> = try await sdkRequest(
-            "GET",
-            "/user/marketplace_purchases",
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "appsListSubscriptionsForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "404": BasicError.self])
-        return responseEnvelope.sdkResources()
-    }
 }

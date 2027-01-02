@@ -43,46 +43,74 @@ extension ActionsMethods {
         return responseEnvelope.data
     }
 
-    /// Replaces the list of self-hosted runners that are part of an organization runner group. OAuth app tokens and
-    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Lists self-hosted runners that are in a specific organization group. OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
-    ///   - runners: List of runner IDs to add to the runner group.
-    public static func actionsSetSelfHostedRunnersInGroupForOrg(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func actionsListSelfHostedRunnersInGroupForOrgPaginated(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
-        runners: [Int],
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let requestBody = ActionsSetSelfHostedRunnersInGroupForOrgRequestBody(runners: runners)
-
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/actions/runner-groups/",
-                sdkPathParameter("runner_group_id", runnerGroupId),
-                "/runners"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .empty,
-            operationId: "actionsSetSelfHostedRunnersInGroupForOrg",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<Runner, Swift.Error> {
+        sdkItems(
+            actionsListSelfHostedRunnersInGroupForOrgPages(
+                config: config,
+                org: org,
+                runnerGroupId: runnerGroupId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct ActionsSetSelfHostedRunnersInGroupForOrgRequestBody: Encodable {
-    let runners: [Int]
+    public struct ActionsListSelfHostedRunnersInGroupForOrgPage: Sendable {
+        public let data: ActionsListSelfHostedRunnersInGroupForOrgResponse
+        public let items: [Runner]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.runners, forKey: SdkCodingKey("runners"))
+    public static func actionsListSelfHostedRunnersInGroupForOrgPages(
+        config: ClientConfig,
+        org: String,
+        runnerGroupId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListSelfHostedRunnersInGroupForOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListSelfHostedRunnersInGroupForOrg(
+                    config: config,
+                    org: org,
+                    runnerGroupId: runnerGroupId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.runners
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListSelfHostedRunnersInGroupForOrgPage(
+                        data: pageResponse,
+                        items: pageItems,
+                        hasMore: hasMore
+                    )
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

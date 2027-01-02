@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookProjectsV2ItemCreated domain models
-
-/// Typed representation of the `WebhookProjectsV2ItemCreated` API schema.
-public struct WebhookProjectsV2ItemCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectsV2ItemCreated: Codable, Sendable {
     public var action: WebhookProjectsV2ItemCreatedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -54,7 +50,6 @@ extension WebhookProjectsV2ItemCreated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectsV2ItemCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

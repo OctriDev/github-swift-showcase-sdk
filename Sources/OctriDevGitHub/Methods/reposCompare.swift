@@ -75,4 +75,95 @@ extension ReposMethods {
             ])
         return responseEnvelope.sdkResource()
     }
+
+    /// Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same
+    /// repository, or you can compare refs and commit SHAs that exist in different repositories within the same
+    /// repository network, including fork branches. For more information about how to view a repository's network, see
+    /// "Understanding connections between repositories." This endpoint is equivalent to running the `git log
+    /// BASE..HEAD` command, but it returns commits in a different order. The `git log BASE..HEAD` command returns
+    /// commits in reverse chronological order, whereas the API returns commits in chronological order. This endpoint
+    /// supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.diff`**: Returns the diff of the commit. - **`application/vnd.github.patch`**: Returns
+    /// the patch of the commit. Diffs with binary data will have no `patch` property. The API response includes details
+    /// about the files that were changed between the two commits. This includes the status of the change (if a file was
+    /// added, removed, modified, or renamed), and details of the change itself. For example, files with a `renamed`
+    /// status have a `previous_filename` field showing the previous filename of the file, and files with a `modified`
+    /// status have a `patch` field showing the changes made to the file. When calling this endpoint without any paging
+    /// parameter (`per_page` or `page`), the returned list is limited to 250 commits, and the last commit in the list
+    /// is the most recent of the entire comparison. **Working with large comparisons** To process a response with a
+    /// large number of commits, use a query parameter (`per_page` or `page`) to paginate the results. When using
+    /// pagination: - The list of changed files…
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - basehead: The base branch and head branch to compare. This parameter
+    ///     expects the format `BASE...HEAD`. Both must be branch names in `repo`. To
+    ///     compare with a branch that exists in a different repository in the same
+    ///     network as `repo`, the `basehead` parameter expects the format
+    ///     `USERNAME:BASE...USERNAME:HEAD`.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func reposCompareCommitsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        basehead: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Commit, Swift.Error> {
+        sdkItems(
+            reposCompareCommitsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                basehead: basehead,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposCompareCommitsPage: Sendable {
+        public let data: CommitComparison
+        public let items: [Commit]
+        public let hasMore: Bool
+    }
+
+    public static func reposCompareCommitsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        basehead: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposCompareCommitsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await reposCompareCommits(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    basehead: basehead,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.commits
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(ReposCompareCommitsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

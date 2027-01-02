@@ -3,14 +3,11 @@
 
 import Foundation
 
-// CodeScanningCodeScanningAlert domain models
-
 public typealias CodeScanningAlertDismissedComment = String
 
 public typealias CodeScanningAlertEnvironment = String
 
-/// Typed representation of the `CodeScanningAlertRule` API schema.
-public struct CodeScanningAlertRule: Codable {
+public struct CodeScanningAlertRule: Codable, Sendable {
     /// A unique identifier for the rule used to detect the alert.
     public var id: String?
     /// The name of the rule used to detect the alert.
@@ -80,8 +77,7 @@ extension CodeScanningAlertRule {
     }
 }
 
-/// Typed representation of the `CodeScanningAlertRuleSummary` API schema.
-public struct CodeScanningAlertRuleSummary: Codable {
+public struct CodeScanningAlertRuleSummary: Codable, Sendable {
     /// A unique identifier for the rule used to detect the alert.
     public var id: String?
     /// The name of the rule used to detect the alert.
@@ -151,8 +147,7 @@ extension CodeScanningAlertRuleSummary {
     }
 }
 
-/// Typed representation of the `CodeScanningAlert` API schema.
-public struct CodeScanningAlert: Codable, SdkResource {
+public struct CodeScanningAlert: Codable, Sendable, SdkResource {
     /// The security alert number.
     public var number: AlertNumber
     /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -171,11 +166,8 @@ public struct CodeScanningAlert: Codable, SdkResource {
     public var dismissedAt: AlertDismissedAt?
     /// **Required when the state is dismissed.** The reason for dismissing or closing the alert.
     public var dismissedReason: CodeScanningAlertDismissedReason?
-    /// Required object value serialized in the `rule` wire field.
     public var rule: CodeScanningAlertRule
-    /// Required object value serialized in the `tool` wire field.
     public var tool: CodeScanningAnalysisTool
-    /// Required object value serialized in the `most_recent_instance` wire field.
     public var mostRecentInstance: CodeScanningAlertInstance
     /// The time that the alert was last updated in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
     public var updatedAt: AlertUpdatedAt?
@@ -186,7 +178,6 @@ public struct CodeScanningAlert: Codable, SdkResource {
     public var dismissedComment: CodeScanningAlertDismissedComment?
     /// A GitHub user.
     public var dismissalApprovedBy: NullableSimpleUser?
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]?
     /// Pull requests linked to this alert.
     public var linkedPullRequests: [PullRequestSimple]?
@@ -301,8 +292,7 @@ extension CodeScanningAlert {
     }
 }
 
-/// Typed representation of the `CodeScanningAlertInstance` API schema.
-public struct CodeScanningAlertInstance: Codable {
+public struct CodeScanningAlertInstance: Codable, Sendable {
     /// The Git reference, formatted as `refs/pull/<number>/merge`, `refs/pull/<number>/head`, `refs/heads/<branch
     /// name>` or simply `<branch name>`.
     public var ref: CodeScanningRef?
@@ -317,13 +307,10 @@ public struct CodeScanningAlertInstance: Codable {
     public var category: CodeScanningAnalysisCategory?
     /// State of a code scanning alert.
     public var state: CodeScanningAlertState?
-    /// Optional `string` value serialized in the `commit_sha` wire field.
     public var commitSha: String?
-    /// Optional object value serialized in the `message` wire field.
     public var message: CodeScanningAlertInstanceMessage?
     /// Describe a region within a file for the alert.
     public var location: CodeScanningAlertLocation?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
     /// Classifications that have been applied to the file that triggered the alert. For example identifying it as
     /// documentation, or a generated file.
@@ -383,9 +370,7 @@ extension CodeScanningAlertInstance {
     }
 }
 
-/// Optional object value serialized in the `message` wire field.
-public struct CodeScanningAlertInstanceMessage: Codable {
-    /// Optional `string` value serialized in the `text` wire field.
+public struct CodeScanningAlertInstanceMessage: Codable, Sendable {
     public var text: String?
     /// The message text as GitHub-flavored Markdown, with placeholder links for related locations replaced by links
     /// to the relevant code. Only populated when related locations are available for the alert instance.
@@ -411,16 +396,11 @@ extension CodeScanningAlertInstanceMessage {
 }
 
 /// Describe a region within a file for the alert.
-public struct CodeScanningAlertLocation: Codable {
-    /// Optional `string` value serialized in the `path` wire field.
+public struct CodeScanningAlertLocation: Codable, Sendable {
     public var path: String?
-    /// Optional `integer` value serialized in the `start_line` wire field.
     public var startLine: Int?
-    /// Optional `integer` value serialized in the `end_line` wire field.
     public var endLine: Int?
-    /// Optional `integer` value serialized in the `start_column` wire field.
     public var startColumn: Int?
-    /// Optional `integer` value serialized in the `end_column` wire field.
     public var endColumn: Int?
 
     enum CodingKeys: String, CodingKey {

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookSecurityAdvisoryWithdrawn domain models
-
-/// Required object value serialized in the `references[]` wire field.
-public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesItem: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesItem: Codable, Sendable {
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -28,11 +24,8 @@ extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesItem {
     }
 }
 
-/// Required object value serialized in the `cwes[]` wire field.
-public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCwesItem: Codable {
-    /// Required `string` value serialized in the `cwe_id` wire field.
+public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCwesItem: Codable, Sendable {
     public var cweId: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
 
     enum CodingKeys: String, CodingKey {
@@ -67,32 +60,19 @@ public typealias WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilities
 ]
 
 /// The details of the security advisory, including summary, description, and severity.
-public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisory: Codable {
-    /// Required object value serialized in the `cvss` wire field.
+public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisory: Codable, Sendable {
     public var cvss: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss
-    /// Required array value serialized in the `cwes` wire field.
     public var cwes: [WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCwesItem]
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String
-    /// Required `string` value serialized in the `ghsa_id` wire field.
     public var ghsaId: String
-    /// Required array value serialized in the `identifiers` wire field.
     public var identifiers: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIdentifiersList
-    /// Required `string` value serialized in the `published_at` wire field.
     public var publishedAt: String
-    /// Required array value serialized in the `references` wire field.
     public var references: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryReferencesList
-    /// Required `string` value serialized in the `severity` wire field.
     public var severity: String
-    /// Required `string` value serialized in the `summary` wire field.
     public var summary: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required array value serialized in the `vulnerabilities` wire field.
     public var vulnerabilities: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesList
-    /// Required `string` value serialized in the `withdrawn_at` wire field.
     public var withdrawnAt: String
-    /// Optional object value serialized in the `cvss_severities` wire field.
     public var cvssSeverities: CvssSeverities?
 
     enum CodingKeys: String, CodingKey {
@@ -161,11 +141,8 @@ extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisory {
     }
 }
 
-/// Required object value serialized in the `cvss` wire field.
-public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss: Codable {
-    /// Required `number` value serialized in the `score` wire field.
+public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss: Codable, Sendable {
     public var score: Double
-    /// Required `string` value serialized in the `vector_string` wire field.
     public var vectorString: String?
 
     enum CodingKeys: String, CodingKey {
@@ -187,9 +164,8 @@ extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryCvss {
     }
 }
 
-/// Required object value serialized in the `first_patched_version` wire field.
-public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion: Codable {
-    /// Required `string` value serialized in the `identifier` wire field.
+public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion: Codable,
+    Sendable {
     public var identifier: String
 
     enum CodingKeys: String, CodingKey {
@@ -208,11 +184,8 @@ extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFir
     }
 }
 
-/// Required object value serialized in the `package` wire field.
-public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPackage: Codable {
-    /// Required `string` value serialized in the `ecosystem` wire field.
+public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPackage: Codable, Sendable {
     public var ecosystem: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
 
     enum CodingKeys: String, CodingKey {
@@ -234,11 +207,8 @@ extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPac
     }
 }
 
-/// Required object value serialized in the `identifiers[]` wire field.
-public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIdentifiersItem: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIdentifiersItem: Codable, Sendable {
     public var type: String
-    /// Required `string` value serialized in the `value` wire field.
     public var value: String
 
     enum CodingKeys: String, CodingKey {
@@ -260,9 +230,7 @@ extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIdentifiersItem {
     }
 }
 
-/// Typed representation of the `WebhookSecurityAdvisoryWithdrawn` API schema.
-public struct WebhookSecurityAdvisoryWithdrawn: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSecurityAdvisoryWithdrawn: Codable, Sendable {
     public var action: WebhookSecurityAdvisoryWithdrawnAction
     /// The details of the security advisory, including summary, description, and severity.
     public var securityAdvisory: WebhookSecurityAdvisoryWithdrawnSecurityAdvisory
@@ -324,16 +292,11 @@ extension WebhookSecurityAdvisoryWithdrawn {
     }
 }
 
-/// Required object value serialized in the `vulnerabilities[]` wire field.
-public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItem: Codable {
-    /// Required object value serialized in the `first_patched_version` wire field.
+public struct WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItem: Codable, Sendable {
     public var firstPatchedVersion:
         WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?
-    /// Required object value serialized in the `package` wire field.
     public var package: WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItemPackage
-    /// Required `string` value serialized in the `severity` wire field.
     public var severity: String
-    /// Required `string` value serialized in the `vulnerable_version_range` wire field.
     public var vulnerableVersionRange: String
 
     enum CodingKeys: String, CodingKey {
@@ -366,7 +329,6 @@ extension WebhookSecurityAdvisoryWithdrawnSecurityAdvisoryVulnerabilitiesItem {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSecurityAdvisoryWithdrawnAction: SdkOpenEnum {
     public let rawValue: String
 

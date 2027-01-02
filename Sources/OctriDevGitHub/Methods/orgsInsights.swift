@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsMethods {
-    public struct ApiInsightsGetRouteStatsByActorOptions: Codable {
+    public struct ApiInsightsGetRouteStatsByActorOptions: Codable, Sendable {
         public var org: String
         public var actorType: ApiInsightsGetRouteStatsByActorActorType
         public var actorId: Int
@@ -94,5 +94,69 @@ extension OrgsMethods {
                 SdkQueryParameter("api_route_substring", value: options.apiRouteSubstring),
             ], decoder: .json, operationId: "apiInsightsGetRouteStatsByActor", options: requestOptions)
         return responseEnvelope.data
+    }
+
+    /// Get API request count statistics for an actor broken down by route within a specified time frame. Under normal
+    /// conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
+    /// periods of unusually high volume, it may take longer to show up.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - actorType: The type of the actor
+    ///   - actorId: The ID of the actor
+    ///   - minTimestamp: The minimum timestamp to query for stats. This is a
+    ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - maxTimestamp: The maximum timestamp to query for stats. Defaults to the
+    ///     time 30 days ago. This is a timestamp in [ISO
+    ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - direction: The direction to sort the results by.
+    ///   - sort: The property to sort the results by.
+    ///   - apiRouteSubstring: Providing a substring will filter results where the API
+    ///     route contains the substring. This is a case-insensitive search.
+    public static func apiInsightsGetRouteStatsByActorPaginated(
+        config: ClientConfig,
+        options: ApiInsightsGetRouteStatsByActorOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ApiInsightsRouteStatsItem, Swift.Error> {
+        sdkItems(
+            apiInsightsGetRouteStatsByActorPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ApiInsightsGetRouteStatsByActorPage: Sendable {
+        public let data: ApiInsightsRouteStats
+        public let items: [ApiInsightsRouteStatsItem]
+        public let hasMore: Bool
+    }
+
+    public static func apiInsightsGetRouteStatsByActorPages(
+        config: ClientConfig,
+        options: ApiInsightsGetRouteStatsByActorOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ApiInsightsGetRouteStatsByActorPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await apiInsightsGetRouteStatsByActor(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ApiInsightsGetRouteStatsByActorPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

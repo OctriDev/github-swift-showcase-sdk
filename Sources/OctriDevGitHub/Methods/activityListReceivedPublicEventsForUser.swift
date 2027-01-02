@@ -35,41 +35,62 @@ extension ActivityMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Lists repositories a user has starred. If the specified user has a private profile, this endpoint returns an
-    /// empty list unless the request is authenticated as that user. A request authenticated as the specified user
-    /// returns starred repositories visible to the token even if the token has no OAuth scopes. This endpoint supports
-    /// the following custom media types. For more information, see "Media types." -
-    /// **`application/vnd.github.star+json`**: Includes a timestamp of when the star was created.
+    /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
+    /// be anywhere from 30s to 6h.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    ///   - sort: The property to sort the results by. `created` means when the
-    ///     repository was starred. `updated` means when the repository was last pushed
-    ///     to.
-    ///   - direction: The direction to sort the results by.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReposStarredByUser(
+    public static func activityListReceivedPublicEventsForUserPaginated(
         config: ClientConfig,
         username: String,
-        sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
-        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> ActivityListReposStarredByUserResponse {
-        let responseEnvelope: SdkResponse<ActivityListReposStarredByUserResponse> = try await sdkRequest(
-            "GET",
-            ["/users/", sdkPathParameter("username", username), "/starred"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("sort", value: sort),
-                SdkQueryParameter("direction", value: direction),
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListReposStarredByUser", options: requestOptions)
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<Event, Swift.Error> {
+        sdkItems(
+            activityListReceivedPublicEventsForUserPages(
+                config: config,
+                username: username,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityListReceivedPublicEventsForUserPage: Sendable {
+        public let data: [Event]
+        public let items: [Event]
+        public let hasMore: Bool
+    }
+
+    public static func activityListReceivedPublicEventsForUserPages(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListReceivedPublicEventsForUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityListReceivedPublicEventsForUser(
+                    config: config,
+                    username: username,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ActivityListReceivedPublicEventsForUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

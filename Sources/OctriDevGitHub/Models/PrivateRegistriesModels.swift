@@ -3,10 +3,8 @@
 
 import Foundation
 
-// PrivateRegistries domain models
-
 /// Private registry configuration for an organization
-public struct OrgPrivateRegistryConfiguration: Codable, SdkResource {
+public struct OrgPrivateRegistryConfiguration: Codable, Sendable, SdkResource {
     /// The name of the private registry configuration.
     /// - Example: "MAVEN_REPOSITORY_SECRET"
     public var name: String
@@ -14,9 +12,7 @@ public struct OrgPrivateRegistryConfiguration: Codable, SdkResource {
     public var registryType: OrgPrivateRegistryConfigurationRegistryType
     /// Which type of organization repositories have access to the private registry.
     public var visibility: OrgPrivateRegistryConfigurationVisibility
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// The authentication type for the private registry.
     public var authType: OrgPrivateRegistryConfigurationAuthType?
@@ -184,7 +180,7 @@ extension OrgPrivateRegistryConfiguration {
 }
 
 /// Private registry configuration for an organization
-public struct OrgPrivateRegistryConfigurationWithSelectedRepositories: Codable, SdkResource {
+public struct OrgPrivateRegistryConfigurationWithSelectedRepositories: Codable, Sendable, SdkResource {
     /// The name of the private registry configuration.
     /// - Example: "MAVEN_REPOSITORY_SECRET"
     public var name: String
@@ -193,9 +189,7 @@ public struct OrgPrivateRegistryConfigurationWithSelectedRepositories: Codable, 
     /// Which type of organization repositories have access to the private registry. `selected` means only the
     /// repositories specified by `selected_repository_ids` can access the private registry.
     public var visibility: OrgPrivateRegistryConfigurationWithSelectedRepositoriesVisibility
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// The authentication type for the private registry.
     public var authType: OrgPrivateRegistryConfigurationWithSelectedRepositoriesAuthType?

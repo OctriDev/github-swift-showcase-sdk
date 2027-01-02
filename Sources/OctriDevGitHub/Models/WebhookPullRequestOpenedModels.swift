@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookPullRequestOpened domain models
-
-/// Typed representation of the `WebhookPullRequestOpened` API schema.
-public struct WebhookPullRequestOpened: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPullRequestOpened: Codable, Sendable {
     public var action: WebhookPullRequestOpenedAction
     /// The pull request number.
     public var number: WebhooksNumber
-    /// Required API value serialized in the `pull_request` wire field.
     public var pullRequest: PullRequestWebhook
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -75,7 +70,6 @@ extension WebhookPullRequestOpened {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPullRequestOpenedAction: SdkOpenEnum {
     public let rawValue: String
 

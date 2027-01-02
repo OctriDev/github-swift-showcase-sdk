@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookSubIssuesParentIssueRemoved domain models
-
-/// Typed representation of the `WebhookSubIssuesParentIssueRemoved` API schema.
-public struct WebhookSubIssuesParentIssueRemoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSubIssuesParentIssueRemoved: Codable, Sendable {
     public var action: WebhookSubIssuesParentIssueRemovedAction
     /// The ID of the sub-issue.
     public var subIssueId: Double
@@ -85,7 +81,6 @@ extension WebhookSubIssuesParentIssueRemoved {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSubIssuesParentIssueRemovedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
-/// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a GitHub
-/// member, the `login` field in the return hash will be `null`.
+    /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
+    /// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a
+    /// GitHub member, the `login` field in the return hash will be `null`.
     public func listPendingInvitations(
         org: String,
         perPage: Int? = nil,
@@ -30,10 +30,32 @@ extension OrgsNamespace {
         )
     }
 
-/// Invite people to an organization by using their GitHub user ID or their email address. In order to create
-/// invitations in an organization, the authenticated user must be an organization owner. This endpoint triggers
-/// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-/// information, see "Rate limits for the API" and "Best practices for using the REST API."
+    /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
+    /// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a
+    /// GitHub member, the `login` field in the return hash will be `null`.
+    public func listPendingInvitationsPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        role: OrgsListPendingInvitationsRole? = nil,
+        invitationSource: OrgsListPendingInvitationsInvitationSource? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationInvitation, Swift.Error> {
+        return OrgsMethods.orgsListPendingInvitationsPaginated(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            role: role,
+            invitationSource: invitationSource,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Invite people to an organization by using their GitHub user ID or their email address. In order to create
+    /// invitations in an organization, the authenticated user must be an organization owner. This endpoint triggers
+    /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
+    /// information, see "Rate limits for the API" and "Best practices for using the REST API."
     public func createInvitation(
         org: String,
         inviteeId: Int? = nil,
@@ -53,8 +75,8 @@ extension OrgsNamespace {
         )
     }
 
-/// Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be an
-/// organization owner. This endpoint triggers notifications.
+    /// Cancel an organization invitation. In order to cancel an organization invitation, the authenticated user must be
+    /// an organization owner. This endpoint triggers notifications.
     @discardableResult
     public func cancelInvitation(
         org: String,
@@ -69,8 +91,8 @@ extension OrgsNamespace {
         )
     }
 
-/// List all teams associated with an invitation. In order to see invitations in an organization, the authenticated user
-/// must be an organization owner.
+    /// List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
+    /// user must be an organization owner.
     public func listInvitationTeams(
         org: String,
         invitationId: Int,
@@ -79,6 +101,25 @@ extension OrgsNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [Team] {
         return try await OrgsMethods.orgsListInvitationTeams(
+            config: config,
+            org: org,
+            invitationId: invitationId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
+    /// user must be an organization owner.
+    public func listInvitationTeamsPaginated(
+        org: String,
+        invitationId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Team, Swift.Error> {
+        return OrgsMethods.orgsListInvitationTeamsPaginated(
             config: config,
             org: org,
             invitationId: invitationId,

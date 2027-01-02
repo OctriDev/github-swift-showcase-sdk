@@ -3,20 +3,14 @@
 
 import Foundation
 
-// WebhookSecretScanningAlertLocationCreated domain models
-
-/// Typed representation of the `WebhookSecretScanningAlertLocationCreated` API schema.
-public struct WebhookSecretScanningAlertLocationCreated: Codable {
-    /// Required object value serialized in the `alert` wire field.
+public struct WebhookSecretScanningAlertLocationCreated: Codable, Sendable {
     public var alert: SecretScanningAlertWebhook
-    /// Required object value serialized in the `location` wire field.
     public var location: SecretScanningLocation
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Optional enumerated value serialized in the `action` wire field.
     public var action: WebhookSecretScanningAlertLocationCreatedAction?
     /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
     /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
@@ -67,7 +61,6 @@ extension WebhookSecretScanningAlertLocationCreated {
     }
 }
 
-/// Optional enumerated value serialized in the `action` wire field.
 public struct WebhookSecretScanningAlertLocationCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -37,40 +37,4 @@ extension CopilotMethods {
         )
         return responseEnvelope.data
     }
-
-    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Lists all Copilot seats for which an
-    /// organization with a Copilot Business or Copilot Enterprise subscription is currently being billed. Only
-    /// organization owners can view assigned seats. Each seat object contains information about the assigned user's
-    /// most recent Copilot activity. Users must have telemetry enabled in their IDE for Copilot in the IDE activity to
-    /// be reflected in `last_activity_at`. For more information about activity data, see [Metrics data properties for
-    /// GitHub Copilot](https://docs.github.com/copilot/reference/metrics-data). OAuth app tokens and personal access
-    /// tokens (classic) need either the `manage_billing:copilot` or `read:org` scopes to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    public static func copilotListCopilotSeats(
-        config: ClientConfig,
-        org: String,
-        page: Int? = nil,
-        perPage: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> CopilotListCopilotSeatsResponse {
-        let responseEnvelope: SdkResponse<CopilotListCopilotSeatsResponse> = try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/copilot/billing/seats"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("page", value: page),
-                SdkQueryParameter("per_page", value: perPage),
-            ],
-            decoder: .json,
-            operationId: "copilotListCopilotSeats",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
-        return responseEnvelope.data
-    }
 }

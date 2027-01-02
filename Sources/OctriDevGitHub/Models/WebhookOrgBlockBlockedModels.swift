@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookOrgBlockBlocked domain models
-
-/// Typed representation of the `WebhookOrgBlockBlocked` API schema.
-public struct WebhookOrgBlockBlocked: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookOrgBlockBlocked: Codable, Sendable {
     public var action: WebhookOrgBlockBlockedAction
-    /// Required object value serialized in the `blocked_user` wire field.
+    /// User
     public var blockedUser: WebhooksUser?
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -69,7 +65,6 @@ extension WebhookOrgBlockBlocked {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookOrgBlockBlockedAction: SdkOpenEnum {
     public let rawValue: String
 

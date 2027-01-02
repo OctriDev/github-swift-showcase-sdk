@@ -3,22 +3,15 @@
 
 import Foundation
 
-// Repos domain models
-
 /// Tag
-public struct Tag: Codable, SdkResource {
-    /// Required `string` value serialized in the `name` wire field.
+public struct Tag: Codable, Sendable, SdkResource {
     /// - Example: "v0.1"
     public var name: String
-    /// Required object value serialized in the `commit` wire field.
     public var commit: TagCommit
-    /// Required `uri`-formatted value serialized in the `zipball_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/zipball/v0.1"
     public var zipballUrl: String
-    /// Required `uri`-formatted value serialized in the `tarball_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/tarball/v0.1"
     public var tarballUrl: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     public var sdkResource = SdkResourceContext()
 
@@ -54,11 +47,8 @@ extension Tag {
     }
 }
 
-/// Required object value serialized in the `commit` wire field.
-public struct TagCommit: Codable {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct TagCommit: Codable, Sendable {
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {

@@ -3,12 +3,9 @@
 
 import Foundation
 
-// ActionsSelected domain models
-
 public typealias SelectedActionsUrl = String
 
-/// Typed representation of the `SelectedActions` API schema.
-public struct SelectedActions: Codable, SdkResource {
+public struct SelectedActions: Codable, Sendable, SdkResource {
     /// Whether GitHub-owned actions are allowed. For example, this includes the actions in the `actions`
     /// organization.
     public var githubOwnedAllowed: Bool?

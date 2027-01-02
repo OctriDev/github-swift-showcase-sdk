@@ -42,48 +42,4 @@ extension CodespacesMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists all development environment secrets available for a user's codespaces without revealing their encrypted
-    /// values. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and personal
-    /// access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func codespacesListSecretsForAuthenticatedUser(
-        config: ClientConfig,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> CodespacesListSecretsForAuthenticatedUserResponse {
-        let responseEnvelope: SdkResponse<CodespacesListSecretsForAuthenticatedUserResponse> = try await sdkRequest(
-            "GET",
-            "/user/codespaces/secrets",
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "codespacesListSecretsForAuthenticatedUser", options: requestOptions)
-        return responseEnvelope.data
-    }
-
-    /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-    /// update secrets. The authenticated user must have Codespaces access to use this endpoint. OAuth app tokens and
-    /// personal access tokens (classic) need the `codespace` or `codespace:secrets` scope to use this endpoint.
-    public static func codespacesGetPublicKeyForAuthenticatedUser(
-        config: ClientConfig,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> CodespacesUserPublicKey {
-        let responseEnvelope: SdkResponse<CodespacesUserPublicKey> = try await sdkRequest(
-            "GET",
-            "/user/codespaces/secrets/public-key",
-            config: config,
-            decoder: .json,
-            operationId: "codespacesGetPublicKeyForAuthenticatedUser",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
-    }
 }

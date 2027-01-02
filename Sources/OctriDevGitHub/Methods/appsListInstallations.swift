@@ -48,25 +48,70 @@ extension AppsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Enables an authenticated GitHub App to find an installation's information using the installation id. You must
-    /// use a JWT to access this endpoint.
+    /// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
+    /// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
+    /// permissions; authenticate with a GitHub App JWT to access this endpoint.
+    ///
+    /// The permissions the installation has are included under the `permissions` key. You must use a JWT to access this
+    /// endpoint.
     ///
     /// - Parameters:
-    ///   - installationId: The unique identifier of the installation.
-    public static func appsGetInstallation(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    public static func appsListInstallationsPaginated(
         config: ClientConfig,
-        installationId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        since: Date? = nil,
+        outdated: String? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> Installation {
-        let responseEnvelope: SdkResponse<Installation> = try await sdkRequest(
-            "GET",
-            ["/app/installations/", sdkPathParameter("installation_id", installationId)].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "appsGetInstallation",
-            options: requestOptions,
-            errors: ["404": BasicError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<Installation, Swift.Error> {
+        sdkItems(
+            appsListInstallationsPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                since: since,
+                outdated: outdated,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct AppsListInstallationsPage: Sendable {
+        public let data: [Installation]
+        public let items: [Installation]
+        public let hasMore: Bool
+    }
+
+    public static func appsListInstallationsPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        since: Date? = nil,
+        outdated: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AppsListInstallationsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await appsListInstallations(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    since: since,
+                    outdated: outdated,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(AppsListInstallationsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

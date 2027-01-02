@@ -3,21 +3,14 @@
 
 import Foundation
 
-// WebhookCheckSuiteRequested domain models
-
-/// Required object value serialized in the `head_commit` wire field.
-public struct WebhookCheckSuiteRequestedCheckSuiteHeadCommit: Codable {
+public struct WebhookCheckSuiteRequestedCheckSuiteHeadCommit: Codable, Sendable {
     /// Metaproperties for Git author/committer information.
     public var author: WebhookCheckSuiteRequestedCheckSuiteHeadCommitAuthor
     /// Metaproperties for Git author/committer information.
     public var committer: WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
-    /// Required `string` value serialized in the `timestamp` wire field.
     public var timestamp: String
-    /// Required `string` value serialized in the `tree_id` wire field.
     public var treeId: String
 
     enum CodingKeys: String, CodingKey {
@@ -59,14 +52,11 @@ extension WebhookCheckSuiteRequestedCheckSuiteHeadCommit {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -106,13 +96,10 @@ extension WebhookCheckSuiteRequestedCheckSuiteHeadCommitCommitter {
     }
 }
 
-/// Required object value serialized in the `head` wire field.
-public struct WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHead: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHead: Codable, Sendable {
     public var ref: String
-    /// Required object value serialized in the `repo` wire field.
+    /// Repo Ref
     public var repo: WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
 
     enum CodingKeys: String, CodingKey {
@@ -137,9 +124,7 @@ extension WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHead {
     }
 }
 
-/// Typed representation of the `WebhookCheckSuiteRequested` API schema.
-public struct WebhookCheckSuiteRequested: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookCheckSuiteRequested: Codable, Sendable {
     public var action: WebhookCheckSuiteRequestedAction
     /// The check_suite.
     public var checkSuite: WebhookCheckSuiteRequestedCheckSuite
@@ -202,33 +187,26 @@ extension WebhookCheckSuiteRequested {
 }
 
 /// The check_suite.
-public struct WebhookCheckSuiteRequestedCheckSuite: Codable {
-    /// Required `string` value serialized in the `after` wire field.
+public struct WebhookCheckSuiteRequestedCheckSuite: Codable, Sendable {
     public var after: String?
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var app: WebhookCheckSuiteRequestedCheckSuiteApp
-    /// Required `string` value serialized in the `before` wire field.
     public var before: String?
-    /// Required `uri`-formatted value serialized in the `check_runs_url` wire field.
     public var checkRunsUrl: String
     /// The summary conclusion for all check runs that are part of the check suite. This value will be `null` until
     /// the check run has completed.
     public var conclusion: WebhookCheckSuiteRequestedCheckSuiteConclusion?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
     /// The head branch name the changes are on.
     public var headBranch: String?
-    /// Required object value serialized in the `head_commit` wire field.
+    /// SimpleCommit
     public var headCommit: WebhookCheckSuiteRequestedCheckSuiteHeadCommit
     /// The SHA of the head commit that is being checked.
     public var headSha: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `integer` value serialized in the `latest_check_runs_count` wire field.
     public var latestCheckRunsCount: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// An array of pull requests that match this check suite. A pull request matches a check suite if they have the
     /// same `head_sha` and `head_branch`. When the check suite's `head_branch` is in a forked repository it will be
@@ -237,13 +215,10 @@ public struct WebhookCheckSuiteRequestedCheckSuite: Codable {
     /// The summary status for all check runs that are part of the check suite. Can be `requested`, `in_progress`,
     /// or `completed`.
     public var status: WebhookCheckSuiteRequestedCheckSuiteStatus?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// URL that points to the check suite API resource.
     public var url: String
-    /// Optional `boolean` value serialized in the `rerequestable` wire field.
     public var rerequestable: Bool?
-    /// Optional `boolean` value serialized in the `runs_rerequestable` wire field.
     public var runsRerequestable: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -340,13 +315,10 @@ extension WebhookCheckSuiteRequestedCheckSuite {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase: Codable, Sendable {
     public var ref: String
-    /// Required object value serialized in the `repo` wire field.
+    /// Repo Ref
     public var repo: WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBaseRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
 
     enum CodingKeys: String, CodingKey {
@@ -368,5 +340,270 @@ extension WebhookCheckSuiteRequestedCheckSuitePullRequestsItemBase {
         self.ref = try container.sdkDecodeRequired(.ref)
         self.repo = try container.sdkDecodeRequired(.repo)
         self.sha = try container.sdkDecodeRequired(.sha)
+    }
+}
+
+/// The set of permissions for the GitHub app
+public struct WebhookCheckSuiteRequestedCheckSuiteAppPermissions: Codable, Sendable {
+    public var actions: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsActions? = .none
+    public var administration: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsAdministration? = .none
+    public var artifactMetadata: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsArtifactMetadata? = .none
+    public var attestations: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsAttestations? = .none
+    public var checks: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsChecks? = .none
+    public var codeQuality: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsCodeQuality? = .none
+    public var contentReferences: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsContentReferences? = .none
+    public var contents: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsContents? = .none
+    public var copilotRequests: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsCopilotRequests? = .none
+    public var deployments: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsDeployments? = .none
+    public var discussions: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsDiscussions? = .none
+    public var drives: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsDrives? = .none
+    public var emails: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsEmails? = .none
+    public var environments: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsEnvironments? = .none
+    public var issues: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsIssues? = .none
+    public var keys: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsKeys? = .none
+    public var members: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsMembers? = .none
+    public var mergeQueues: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsMergeQueues? = .none
+    public var metadata: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsMetadata? = .none
+    public var models: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsModels? = .none
+    public var organizationAdministration: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationAdministration? =
+        .none
+    public var organizationHooks: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationHooks? = .none
+    public var organizationPackages: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationPackages? = .none
+    public var organizationPlan: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationPlan? = .none
+    public var organizationProjects: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationProjects? = .none
+    public var organizationSecrets: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationSecrets? = .none
+    public var organizationSelfHostedRunners:
+        WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationSelfHostedRunners? = .none
+    public var organizationUserBlocking: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationUserBlocking? =
+        .none
+    public var packages: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsPackages? = .none
+    public var pages: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsPages? = .none
+    public var pullRequests: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsPullRequests? = .none
+    public var repositoryHooks: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsRepositoryHooks? = .none
+    public var repositoryProjects: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsRepositoryProjects? = .none
+    public var secretScanningAlerts: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSecretScanningAlerts? = .none
+    public var secrets: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSecrets? = .none
+    public var securityEvents: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSecurityEvents? = .none
+    public var securityScanningAlert: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSecurityScanningAlert? = .none
+    public var singleFile: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSingleFile? = .none
+    public var statuses: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsStatuses? = .none
+    public var vulnerabilityAlerts: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsVulnerabilityAlerts? = .none
+    public var workflows: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsWorkflows? = .none
+
+    init(sdkDefaults _: Void) {}
+}
+
+extension WebhookCheckSuiteRequestedCheckSuiteAppPermissions {
+    enum CodingKeys: String, CodingKey {
+        case actions
+        case administration
+        case artifactMetadata = "artifact_metadata"
+        case attestations
+        case checks
+        case codeQuality = "code_quality"
+        case contentReferences = "content_references"
+        case contents
+        case copilotRequests = "copilot_requests"
+        case deployments
+        case discussions
+        case drives
+        case emails
+        case environments
+        case issues
+        case keys
+        case members
+        case mergeQueues = "merge_queues"
+        case metadata
+        case models
+        case organizationAdministration = "organization_administration"
+        case organizationHooks = "organization_hooks"
+        case organizationPackages = "organization_packages"
+        case organizationPlan = "organization_plan"
+        case organizationProjects = "organization_projects"
+        case organizationSecrets = "organization_secrets"
+        case organizationSelfHostedRunners = "organization_self_hosted_runners"
+        case organizationUserBlocking = "organization_user_blocking"
+        case packages
+        case pages
+        case pullRequests = "pull_requests"
+        case repositoryHooks = "repository_hooks"
+        case repositoryProjects = "repository_projects"
+        case secretScanningAlerts = "secret_scanning_alerts"
+        case secrets
+        case securityEvents = "security_events"
+        case securityScanningAlert = "security_scanning_alert"
+        case singleFile = "single_file"
+        case statuses
+        case vulnerabilityAlerts = "vulnerability_alerts"
+        case workflows
+    }
+}
+
+extension WebhookCheckSuiteRequestedCheckSuiteAppPermissions {
+    // swiftlint:disable:next function_body_length
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(sdkDefaults: ())
+        self.actions = try container.sdkDecodeIfPresent(.actions)
+        self.administration = try container.sdkDecodeIfPresent(.administration)
+        self.artifactMetadata = try container.sdkDecodeIfPresent(.artifactMetadata)
+        self.attestations = try container.sdkDecodeIfPresent(.attestations)
+        self.checks = try container.sdkDecodeIfPresent(.checks)
+        self.codeQuality = try container.sdkDecodeIfPresent(.codeQuality)
+        self.contentReferences = try container.sdkDecodeIfPresent(.contentReferences)
+        self.contents = try container.sdkDecodeIfPresent(.contents)
+        self.copilotRequests = try container.sdkDecodeIfPresent(.copilotRequests)
+        self.deployments = try container.sdkDecodeIfPresent(.deployments)
+        self.discussions = try container.sdkDecodeIfPresent(.discussions)
+        self.drives = try container.sdkDecodeIfPresent(.drives)
+        self.emails = try container.sdkDecodeIfPresent(.emails)
+        self.environments = try container.sdkDecodeIfPresent(.environments)
+        self.issues = try container.sdkDecodeIfPresent(.issues)
+        self.keys = try container.sdkDecodeIfPresent(.keys)
+        self.members = try container.sdkDecodeIfPresent(.members)
+        self.mergeQueues = try container.sdkDecodeIfPresent(.mergeQueues)
+        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        self.models = try container.sdkDecodeIfPresent(.models)
+        self.organizationAdministration = try container.sdkDecodeIfPresent(.organizationAdministration)
+        self.organizationHooks = try container.sdkDecodeIfPresent(.organizationHooks)
+        self.organizationPackages = try container.sdkDecodeIfPresent(.organizationPackages)
+        self.organizationPlan = try container.sdkDecodeIfPresent(.organizationPlan)
+        self.organizationProjects = try container.sdkDecodeIfPresent(.organizationProjects)
+        self.organizationSecrets = try container.sdkDecodeIfPresent(.organizationSecrets)
+        self.organizationSelfHostedRunners = try container.sdkDecodeIfPresent(.organizationSelfHostedRunners)
+        self.organizationUserBlocking = try container.sdkDecodeIfPresent(.organizationUserBlocking)
+        self.packages = try container.sdkDecodeIfPresent(.packages)
+        self.pages = try container.sdkDecodeIfPresent(.pages)
+        self.pullRequests = try container.sdkDecodeIfPresent(.pullRequests)
+        self.repositoryHooks = try container.sdkDecodeIfPresent(.repositoryHooks)
+        self.repositoryProjects = try container.sdkDecodeIfPresent(.repositoryProjects)
+        self.secretScanningAlerts = try container.sdkDecodeIfPresent(.secretScanningAlerts)
+        self.secrets = try container.sdkDecodeIfPresent(.secrets)
+        self.securityEvents = try container.sdkDecodeIfPresent(.securityEvents)
+        self.securityScanningAlert = try container.sdkDecodeIfPresent(.securityScanningAlert)
+        self.singleFile = try container.sdkDecodeIfPresent(.singleFile)
+        self.statuses = try container.sdkDecodeIfPresent(.statuses)
+        self.vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
+        self.workflows = try container.sdkDecodeIfPresent(.workflows)
+    }
+}
+
+extension WebhookCheckSuiteRequestedCheckSuiteAppPermissions {
+    // swiftlint:disable:next function_body_length
+    public init(
+        actions: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsActions? = nil,
+        administration: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsAdministration? = nil,
+        artifactMetadata: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsArtifactMetadata? = nil,
+        attestations: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsAttestations? = nil,
+        checks: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsChecks? = nil,
+        codeQuality: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsCodeQuality? = nil,
+        contentReferences: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsContentReferences? = nil,
+        contents: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsContents? = nil,
+        copilotRequests: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsCopilotRequests? = nil,
+        deployments: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsDeployments? = nil,
+        discussions: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsDiscussions? = nil,
+        drives: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsDrives? = nil,
+        emails: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsEmails? = nil,
+        environments: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsEnvironments? = nil,
+        issues: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsIssues? = nil,
+        keys: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsKeys? = nil,
+        members: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsMembers? = nil,
+        mergeQueues: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsMergeQueues? = nil,
+        metadata: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsMetadata? = nil,
+        models: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsModels? = nil,
+        organizationAdministration: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationAdministration? = nil,
+        organizationHooks: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationHooks? = nil,
+        organizationPackages: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationPackages? = nil,
+        organizationPlan: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationPlan? = nil,
+        organizationProjects: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationProjects? = nil,
+        organizationSecrets: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationSecrets? = nil,
+        organizationSelfHostedRunners: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationSelfHostedRunners? =
+            nil,
+        organizationUserBlocking: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsOrganizationUserBlocking? = nil,
+        packages: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsPackages? = nil,
+        pages: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsPages? = nil,
+        pullRequests: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsPullRequests? = nil,
+        repositoryHooks: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsRepositoryHooks? = nil,
+        repositoryProjects: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsRepositoryProjects? = nil,
+        secretScanningAlerts: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSecretScanningAlerts? = nil,
+        secrets: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSecrets? = nil,
+        securityEvents: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSecurityEvents? = nil,
+        securityScanningAlert: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSecurityScanningAlert? = nil,
+        singleFile: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsSingleFile? = nil,
+        statuses: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsStatuses? = nil,
+        vulnerabilityAlerts: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsVulnerabilityAlerts? = nil,
+        workflows: WebhookCheckSuiteRequestedCheckSuiteAppPermissionsWorkflows? = nil
+    ) {
+        self.init(sdkDefaults: ())
+        self.actions = actions
+        self.administration = administration
+        self.artifactMetadata = artifactMetadata
+        self.attestations = attestations
+        self.checks = checks
+        self.codeQuality = codeQuality
+        self.contentReferences = contentReferences
+        self.contents = contents
+        self.copilotRequests = copilotRequests
+        self.deployments = deployments
+        self.discussions = discussions
+        self.drives = drives
+        self.emails = emails
+        self.environments = environments
+        self.issues = issues
+        self.keys = keys
+        self.members = members
+        self.mergeQueues = mergeQueues
+        self.metadata = metadata
+        self.models = models
+        self.organizationAdministration = organizationAdministration
+        self.organizationHooks = organizationHooks
+        self.organizationPackages = organizationPackages
+        self.organizationPlan = organizationPlan
+        self.organizationProjects = organizationProjects
+        self.organizationSecrets = organizationSecrets
+        self.organizationSelfHostedRunners = organizationSelfHostedRunners
+        self.organizationUserBlocking = organizationUserBlocking
+        self.packages = packages
+        self.pages = pages
+        self.pullRequests = pullRequests
+        self.repositoryHooks = repositoryHooks
+        self.repositoryProjects = repositoryProjects
+        self.secretScanningAlerts = secretScanningAlerts
+        self.secrets = secrets
+        self.securityEvents = securityEvents
+        self.securityScanningAlert = securityScanningAlert
+        self.singleFile = singleFile
+        self.statuses = statuses
+        self.vulnerabilityAlerts = vulnerabilityAlerts
+        self.workflows = workflows
+    }
+}
+
+public struct WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo: Codable, Sendable {
+    public var id: Int
+    public var name: String
+    public var url: String
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case name
+        case url
+    }
+
+    public init(id: Int, name: String, url: String) throws {
+        self.id = id
+        self.name = name
+        self.url = url
+            try sdkValidateUri("url", self.url)
+    }
+}
+
+extension WebhookCheckSuiteRequestedCheckSuitePullRequestsItemHeadRepo {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.name = try container.sdkDecodeRequired(.name)
+        self.url = try container.sdkDecodeRequired(.url)
+            try sdkValidateUri("url", self.url)
     }
 }

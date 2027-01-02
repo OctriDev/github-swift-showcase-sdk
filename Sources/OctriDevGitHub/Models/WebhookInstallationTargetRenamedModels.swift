@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookInstallationTargetRenamed domain models
-
-/// Optional object value serialized in the `login` wire field.
-public struct WebhookInstallationTargetRenamedChangesLogin: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookInstallationTargetRenamedChangesLogin: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -26,81 +22,43 @@ extension WebhookInstallationTargetRenamedChangesLogin {
     }
 }
 
-/// Required object value serialized in the `account` wire field.
-public struct WebhookInstallationTargetRenamedAccount: Codable {
-    /// Required `string` value serialized in the `avatar_url` wire field.
+public struct WebhookInstallationTargetRenamedAccount: Codable, Sendable {
     public var avatarUrl: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Optional `string` value serialized in the `archived_at` wire field.
     public var archivedAt: String?
-    /// Optional `string` value serialized in the `created_at` wire field.
     public var createdAt: String?
-    /// Optional API value serialized in the `description` wire field.
     public var description: JSONValue?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `integer` value serialized in the `followers` wire field.
     public var followers: Int?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `integer` value serialized in the `following` wire field.
     public var following: Int?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `boolean` value serialized in the `has_organization_projects` wire field.
     public var hasOrganizationProjects: Bool?
-    /// Optional `boolean` value serialized in the `has_repository_projects` wire field.
     public var hasRepositoryProjects: Bool?
-    /// Optional `string` value serialized in the `hooks_url` wire field.
     public var hooksUrl: String?
-    /// Optional `boolean` value serialized in the `is_verified` wire field.
     public var isVerified: Bool?
-    /// Optional `string` value serialized in the `issues_url` wire field.
     public var issuesUrl: String?
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `string` value serialized in the `members_url` wire field.
     public var membersUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `integer` value serialized in the `public_gists` wire field.
     public var publicGists: Int?
-    /// Optional `string` value serialized in the `public_members_url` wire field.
     public var publicMembersUrl: String?
-    /// Optional `integer` value serialized in the `public_repos` wire field.
     public var publicRepos: Int?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `slug` wire field.
     public var slug: String?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional API value serialized in the `website_url` wire field.
     public var websiteUrl: JSONValue?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -265,18 +223,13 @@ extension WebhookInstallationTargetRenamedAccount {
     }
 }
 
-/// Typed representation of the `WebhookInstallationTargetRenamed` API schema.
-public struct WebhookInstallationTargetRenamed: Codable {
-    /// Required object value serialized in the `account` wire field.
+public struct WebhookInstallationTargetRenamed: Codable, Sendable {
     public var account: WebhookInstallationTargetRenamedAccount
-    /// Required enumerated value serialized in the `action` wire field.
     public var action: WebhookInstallationTargetRenamedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookInstallationTargetRenamedChanges
     /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
     /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
     public var installation: SimpleInstallation
-    /// Required `string` value serialized in the `target_type` wire field.
     public var targetType: String
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -341,11 +294,8 @@ extension WebhookInstallationTargetRenamed {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookInstallationTargetRenamedChanges: Codable {
-    /// Optional object value serialized in the `login` wire field.
+public struct WebhookInstallationTargetRenamedChanges: Codable, Sendable {
     public var login: WebhookInstallationTargetRenamedChangesLogin?
-    /// Optional object value serialized in the `slug` wire field.
     public var slug: WebhookInstallationTargetRenamedChangesSlug?
 
     enum CodingKeys: String, CodingKey {
@@ -370,9 +320,7 @@ extension WebhookInstallationTargetRenamedChanges {
     }
 }
 
-/// Optional object value serialized in the `slug` wire field.
-public struct WebhookInstallationTargetRenamedChangesSlug: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookInstallationTargetRenamedChangesSlug: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -391,7 +339,6 @@ extension WebhookInstallationTargetRenamedChangesSlug {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookInstallationTargetRenamedAction: SdkOpenEnum {
     public let rawValue: String
 

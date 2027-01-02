@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Codespaces domain models
-
 /// The public key used for setting user Codespaces' Secrets.
-public struct CodespacesUserPublicKey: Codable, SdkResource {
+public struct CodespacesUserPublicKey: Codable, Sendable, SdkResource {
     /// The identifier for the key.
     /// - Example: "1234567"
     public var keyId: String

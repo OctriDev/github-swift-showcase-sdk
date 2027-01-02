@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionOpened: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersDiscussionOpened: Codable, Sendable {
     /// Discussion category names matched case-insensitively.
     public var categories: [String]?
     /// A case-insensitive substring matched against the event body.
@@ -71,7 +71,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRunCo
     public static let failure: Self = "failure"
 }
 
-public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun: Codable {
+public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRun: Codable, Sendable {
     /// Workflow names matched against the name in each workflow YAML file.
     public var workflows: [String]
     /// Workflow conclusions to match. The current trigger supports failure.
@@ -133,7 +133,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersWorkflowRunWr
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersSubIssueAdded: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersSubIssueAdded: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -179,7 +179,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersSubIssueAddedWriteSco
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergeConflict: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMergeConflict: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -237,7 +237,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMerge
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersAutomationCompleted: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersAutomationCompleted: Codable, Sendable {
     /// Upstream Automation IDs in the same repository.
     public var automationIds: [String]
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's

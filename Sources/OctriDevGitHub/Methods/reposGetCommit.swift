@@ -78,4 +78,96 @@ extension ReposMethods {
             ])
         return responseEnvelope.sdkResource()
     }
+
+    /// Returns the contents of a single commit reference. You must have `read` access for the repository to use this
+    /// endpoint. > [!NOTE] > If there are more than 300 files in the commit diff and the default JSON media type is
+    /// requested, the response will include pagination link headers for the remaining files, up to a limit of 3000
+    /// files. Each page contains the static commit information, and the only changes are to the file listing. This
+    /// endpoint supports the following custom media types. For more information, see "Media types." Pagination query
+    /// parameters are not supported for these media types. - **`application/vnd.github.diff`**: Returns the diff of the
+    /// commit. Larger diffs may time out and return a 5xx status code. - **`application/vnd.github.patch`**: Returns
+    /// the patch of the commit. Diffs with binary data will have no `patch` property. Larger diffs may time out and
+    /// return a 5xx status code. - **`application/vnd.github.sha`**: Returns the commit's SHA-1 hash. You can use this
+    /// endpoint to check if a remote reference's SHA-1 hash is the same as your local reference's SHA-1 hash by
+    /// providing the local SHA-1 reference as the ETag. **Signature verification object** The response will include a
+    /// `verification` object that describes the result of verifying the commit's signature. The following fields are
+    /// included in the `verification` object: | Name | Type | Description | | ---- | ---- | ----------- | | `verified` |
+    /// `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. | | `reason` |
+    /// `string` | The reason for verified value. Possible values and their meanings are enumerated in table below. | |
+    /// `signature` | `string` | The signature that was extracted from the commit. | | `payload` | `string` | The value
+    /// that was signed. | | `verified_at` | `string` | The date the signature was verified by GitHub. | These are the
+    /// possible values for `reason` in…
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - ref: The commit reference. Can be a commit SHA, branch name
+    ///     (`heads/BRANCH_NAME`), or tag name (`tags/TAG_NAME`). For more information,
+    ///     see "[Git
+    ///     References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
+    ///     the Git documentation.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func reposGetCommitPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        ref: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CommitParentsItem, Swift.Error> {
+        sdkItems(
+            reposGetCommitPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                ref: ref,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposGetCommitPage: Sendable {
+        public let data: Commit
+        public let items: [CommitParentsItem]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetCommitPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        ref: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetCommitPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await reposGetCommit(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    ref: ref,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.parents
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(ReposGetCommitPage(data: pageResponse, items: pageItems, hasMore: hasMore))
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

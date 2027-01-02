@@ -8,15 +8,15 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// List a collection of artifact attestations associated with any entry in a list of subject digests owned by an
-/// organization. The collection of attestations returned by this endpoint is filtered according to the authenticated
-/// user's permissions; if the authenticated user cannot read a repository, the attestations associated with that
-/// repository will not be included in the response. In addition, when using a fine-grained access token the
-/// `attestations:read` permission is required. **Please note:** in order to offer meaningful security benefits, an
-/// attestation's signature and timestamps **must** be cryptographically verified, and the identity of the attestation
-/// signer **must** be validated. Attestations can be verified using the [GitHub CLI `attestation verify`
-/// command](https://cli.github.com/manual/gh_attestation_verify). For more information, see our guide on how to use
-/// artifact attestations to establish a build's provenance.
+    /// List a collection of artifact attestations associated with any entry in a list of subject digests owned by an
+    /// organization. The collection of attestations returned by this endpoint is filtered according to the
+    /// authenticated user's permissions; if the authenticated user cannot read a repository, the attestations
+    /// associated with that repository will not be included in the response. In addition, when using a fine-grained
+    /// access token the `attestations:read` permission is required. **Please note:** in order to offer meaningful
+    /// security benefits, an attestation's signature and timestamps **must** be cryptographically verified, and the
+    /// identity of the attestation signer **must** be validated. Attestations can be verified using the [GitHub CLI
+    /// `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify). For more information, see
+    /// our guide on how to use artifact attestations to establish a build's provenance.
     public func listAttestationsBulk(
         org: String,
         subjectDigests: [String],
@@ -38,9 +38,9 @@ extension OrgsNamespace {
         )
     }
 
-/// Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one of `subject_digests`
-/// or `attestation_ids` to identify the attestations to remove, but not both. A 200 response confirms the bulk deletion
-/// request was processed.
+    /// Deletes artifact attestations in bulk by subject digest or unique attestation ID. Provide one of
+    /// `subject_digests` or `attestation_ids` to identify the attestations to remove, but not both. A 200 response
+    /// confirms the bulk deletion request was processed.
     ///
     /// Delete artifact attestations in bulk by either subject digests or unique ID.
     @discardableResult
@@ -57,8 +57,8 @@ extension OrgsNamespace {
         )
     }
 
-/// Deletes artifact attestations associated with a subject digest. Use `org` and `subject_digest` to identify the
-/// organization and the artifact whose attestations you want to remove.
+    /// Deletes artifact attestations associated with a subject digest. Use `org` and `subject_digest` to identify the
+    /// organization and the artifact whose attestations you want to remove.
     ///
     /// Delete an artifact attestation by subject digest.
     @discardableResult
@@ -75,8 +75,8 @@ extension OrgsNamespace {
         )
     }
 
-/// List repositories owned by the provided organization that have created at least one attested artifact Results will
-/// be sorted in ascending order by repository ID
+    /// List repositories owned by the provided organization that have created at least one attested artifact Results
+    /// will be sorted in ascending order by repository ID
     public func listAttestationRepositories(
         org: String,
         perPage: Int? = nil,
@@ -96,7 +96,7 @@ extension OrgsNamespace {
         )
     }
 
-/// Delete an artifact attestation by unique ID that is associated with a repository owned by an org.
+    /// Delete an artifact attestation by unique ID that is associated with a repository owned by an org.
     @discardableResult
     public func deleteAttestationsById(
         org: String,
@@ -111,15 +111,15 @@ extension OrgsNamespace {
         )
     }
 
-/// List a collection of artifact attestations with a given subject digest that are associated with repositories owned
-/// by an organization. The collection of attestations returned by this endpoint is filtered according to the
-/// authenticated user's permissions; if the authenticated user cannot read a repository, the attestations associated
-/// with that repository will not be included in the response. In addition, when using a fine-grained access token the
-/// `attestations:read` permission is required. **Please note:** in order to offer meaningful security benefits, an
-/// attestation's signature and timestamps **must** be cryptographically verified, and the identity of the attestation
-/// signer **must** be validated. Attestations can be verified using the [GitHub CLI `attestation verify`
-/// command](https://cli.github.com/manual/gh_attestation_verify). For more information, see our guide on how to use
-/// artifact attestations to establish a build's provenance.
+    /// List a collection of artifact attestations with a given subject digest that are associated with repositories
+    /// owned by an organization. The collection of attestations returned by this endpoint is filtered according to the
+    /// authenticated user's permissions; if the authenticated user cannot read a repository, the attestations
+    /// associated with that repository will not be included in the response. In addition, when using a fine-grained
+    /// access token the `attestations:read` permission is required. **Please note:** in order to offer meaningful
+    /// security benefits, an attestation's signature and timestamps **must** be cryptographically verified, and the
+    /// identity of the attestation signer **must** be validated. Attestations can be verified using the [GitHub CLI
+    /// `attestation verify` command](https://cli.github.com/manual/gh_attestation_verify). For more information, see
+    /// our guide on how to use artifact attestations to establish a build's provenance.
     public func listAttestations(
         org: String,
         subjectDigest: String,

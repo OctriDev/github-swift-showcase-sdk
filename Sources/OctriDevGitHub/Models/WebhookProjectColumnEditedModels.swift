@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookProjectColumnEdited domain models
-
-/// Typed representation of the `WebhookProjectColumnEdited` API schema.
-public struct WebhookProjectColumnEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectColumnEdited: Codable, Sendable {
     public var action: WebhookProjectColumnEditedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookProjectColumnEditedChanges
-    /// Required object value serialized in the `project_column` wire field.
+    /// Project Column
     public var projectColumn: WebhooksProjectColumn
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -75,9 +70,7 @@ extension WebhookProjectColumnEdited {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookProjectColumnEditedChanges: Codable {
-    /// Optional object value serialized in the `name` wire field.
+public struct WebhookProjectColumnEditedChanges: Codable, Sendable {
     public var name: WebhookProjectColumnEditedChangesName?
 
     enum CodingKeys: String, CodingKey {
@@ -96,9 +89,7 @@ extension WebhookProjectColumnEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `name` wire field.
-public struct WebhookProjectColumnEditedChangesName: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookProjectColumnEditedChangesName: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -117,7 +108,6 @@ extension WebhookProjectColumnEditedChangesName {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectColumnEditedAction: SdkOpenEnum {
     public let rawValue: String
 

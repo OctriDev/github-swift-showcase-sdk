@@ -35,4 +35,62 @@ extension OrgsMethods {
             ], decoder: .json, operationId: "orgsListForUser", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// List public organization memberships for the specified user. This method only lists _public_ memberships,
+    /// regardless of authentication. If you need to fetch all of the organization memberships (public and private) for
+    /// the authenticated user, use the List organizations for the authenticated user API instead.
+    ///
+    /// - Parameters:
+    ///   - username: The handle for the GitHub user account.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListForUserPaginated(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationSimple, Swift.Error> {
+        sdkItems(
+            orgsListForUserPages(
+                config: config,
+                username: username,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsListForUserPage: Sendable {
+        public let data: [OrganizationSimple]
+        public let items: [OrganizationSimple]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListForUserPages(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListForUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListForUser(
+                    config: config,
+                    username: username,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsListForUserPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

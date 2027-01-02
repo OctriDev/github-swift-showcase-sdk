@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestLabeled domain models
-
 extension WebhookPullRequestLabeledPullRequestBaseRepo {
     // swiftlint:disable:next function_body_length
     public init(
@@ -244,9 +242,7 @@ extension WebhookPullRequestLabeledPullRequestBaseRepo {
     }
 }
 
-/// Required object value serialized in the `html` wire field.
-public struct WebhookPullRequestLabeledPullRequestLinksHtml: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestLabeledPullRequestLinksHtml: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -311,7 +307,6 @@ public struct WebhookPullRequestLabeledPullRequestState: SdkOpenEnum {
     public static let closed: Self = "closed"
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 public struct WebhookPullRequestLabeledPullRequestBaseRepoVisibility: SdkOpenEnum {
     public let rawValue: String
 
@@ -322,7 +317,6 @@ public struct WebhookPullRequestLabeledPullRequestBaseRepoVisibility: SdkOpenEnu
     public static let `internal`: Self = "internal"
 }
 
-/// Optional enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestLabeledPullRequestRequestedTeamsItemPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -343,7 +337,6 @@ public struct WebhookPullRequestLabeledPullRequestMilestoneState: SdkOpenEnum {
     public static let closed: Self = "closed"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestLabeledPullRequestMilestoneCreatorType: SdkOpenEnum {
     public let rawValue: String
 
@@ -366,7 +359,6 @@ public struct WebhookPullRequestLabeledPullRequestAutoMergeMergeMethod: SdkOpenE
     public static let rebase: Self = "rebase"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPullRequestLabeledAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -375,7 +367,6 @@ public struct WebhookPullRequestLabeledAction: SdkOpenEnum {
     public static let labeled: Self = "labeled"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestLabeledPullRequestMergedByType: SdkOpenEnum {
     public let rawValue: String
 
@@ -387,7 +378,6 @@ public struct WebhookPullRequestLabeledPullRequestMergedByType: SdkOpenEnum {
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestLabeledPullRequestHeadRepoOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -398,7 +388,6 @@ public struct WebhookPullRequestLabeledPullRequestHeadRepoOwnerType: SdkOpenEnum
     public static let organization: Self = "Organization"
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 public struct WebhookPullRequestLabeledPullRequestActiveLockReason: SdkOpenEnum {
     public let rawValue: String
 
@@ -432,7 +421,6 @@ public struct WebhookPullRequestLabeledPullRequestHeadRepoPullRequestCreationPol
     public static let collaboratorsOnly: Self = "collaborators_only"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestLabeledPullRequestBaseUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -453,7 +441,6 @@ public struct WebhookPullRequestLabeledPullRequestBaseRepoPullRequestCreationPol
     public static let collaboratorsOnly: Self = "collaborators_only"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestLabeledPullRequestUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -489,7 +476,6 @@ public struct WebhookPullRequestLabeledPullRequestHeadRepoSquashMergeCommitTitle
     public static let commitOrPrTitle: Self = "COMMIT_OR_PR_TITLE"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestLabeledPullRequestAutoMergeEnabledByType: SdkOpenEnum {
     public let rawValue: String
 
@@ -500,7 +486,6 @@ public struct WebhookPullRequestLabeledPullRequestAutoMergeEnabledByType: SdkOpe
     public static let organization: Self = "Organization"
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestLabeledPullRequestRequestedTeamsItemParentPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -523,7 +508,6 @@ public struct WebhookPullRequestLabeledPullRequestBaseRepoMergeCommitTitle: SdkO
     public static let mergeMessage: Self = "MERGE_MESSAGE"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestLabeledPullRequestAssigneeType: SdkOpenEnum {
     public let rawValue: String
 
@@ -535,7 +519,6 @@ public struct WebhookPullRequestLabeledPullRequestAssigneeType: SdkOpenEnum {
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestLabeledPullRequestAssigneesItemType: SdkOpenEnum {
     public let rawValue: String
 
@@ -561,4 +544,24 @@ public struct WebhookPullRequestLabeledPullRequestAuthorAssociation: SdkOpenEnum
     public static let member: Self = "MEMBER"
     public static let noneValue: Self = "NONE"
     public static let owner: Self = "OWNER"
+}
+
+public struct WebhookPullRequestLabeledPullRequestHeadRepoVisibility: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let `public`: Self = "public"
+    public static let `private`: Self = "private"
+    public static let `internal`: Self = "internal"
+}
+
+public struct WebhookPullRequestLabeledPullRequestHeadUserType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
 }

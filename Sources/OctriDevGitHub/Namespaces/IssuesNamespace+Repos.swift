@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension IssuesNamespace {
-/// Lists the available assignees for issues in a repository.
+    /// Lists the available assignees for issues in a repository.
     public func listAssignees(
         owner: String,
         repo: String,
@@ -26,8 +26,26 @@ extension IssuesNamespace {
         )
     }
 
-/// Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to identify the repository
-/// and `assignee` to identify the user; a 204 response has no body when assignment is allowed.
+    /// Lists the available assignees for issues in a repository.
+    public func listAssigneesPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return IssuesMethods.issuesListAssigneesPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to identify the
+    /// repository and `assignee` to identify the user; a 204 response has no body when assignment is allowed.
     ///
     /// Checks if a user has permission to be assigned to an issue in this repository. If the `assignee` can be assigned
     /// to issues in the repository, a `204` header with no content is returned. Otherwise a `404` status code is
@@ -48,8 +66,8 @@ extension IssuesNamespace {
         )
     }
 
-/// Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page` to
-/// paginate the results.
+    /// Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page`
+    /// to paginate the results.
     ///
     /// Lists all labels for a repository.
     public func listLabelsForRepo(
@@ -69,8 +87,29 @@ extension IssuesNamespace {
         )
     }
 
-/// Creates a label for the specified repository with the given name and color. The name and color parameters are
-/// required. The color must be a valid [hexadecimal color code](http://www.color-hex.com/).
+    /// Lists labels in a repository. Use `owner` and `repo` to identify the repository, and use `page` and `per_page`
+    /// to paginate the results.
+    ///
+    /// Lists all labels for a repository.
+    public func listLabelsForRepoPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Label, Swift.Error> {
+        return IssuesMethods.issuesListLabelsForRepoPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a label for the specified repository with the given name and color. The name and color parameters are
+    /// required. The color must be a valid [hexadecimal color code](http://www.color-hex.com/).
     public func createLabel(
         owner: String,
         repo: String,
@@ -90,8 +129,8 @@ extension IssuesNamespace {
         )
     }
 
-/// Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the repository and `name` to
-/// specify the label.
+    /// Retrieves a label from a repository by its name. Use `owner` and `repo` to identify the repository and `name` to
+    /// specify the label.
     ///
     /// Gets a label using the given name.
     public func getLabel(
@@ -109,8 +148,9 @@ extension IssuesNamespace {
         )
     }
 
-/// Updates a label in a repository using its current name. Supply any fields you want to change; all body fields are
-/// optional, and `description` can contain at most 100 characters. Set `archived` to archive or unarchive the label.
+    /// Updates a label in a repository using its current name. Supply any fields you want to change; all body fields
+    /// are optional, and `description` can contain at most 100 characters. Set `archived` to archive or unarchive the
+    /// label.
     ///
     /// Updates a label using the given label name.
     public func updateLabel(
@@ -135,9 +175,11 @@ extension IssuesNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Deletes a label from a repository using its name. Identify the repository with `owner` and `repo`, and specify the
-/// label to remove with `name`.
+extension IssuesNamespace {
+    /// Deletes a label from a repository using its name. Identify the repository with `owner` and `repo`, and specify
+    /// the label to remove with `name`.
     ///
     /// Deletes a label using the given label name.
     @discardableResult
@@ -156,8 +198,8 @@ extension IssuesNamespace {
         )
     }
 
-/// Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use `page`
-/// and `per_page` to paginate the results.
+    /// Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use
+    /// `page` and `per_page` to paginate the results.
     ///
     /// Lists milestones for a repository.
     public func listMilestones(
@@ -182,11 +224,36 @@ extension IssuesNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension IssuesNamespace {
-/// Creates a milestone in a repository. Provide a `title` and optionally set its `state`, `description`, and `due_on`
-/// date. A 201 response returns the created milestone with its generated identifier and milestone details.
+    /// Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use
+    /// `page` and `per_page` to paginate the results.
+    ///
+    /// Lists milestones for a repository.
+    public func listMilestonesPaginated(
+        owner: String,
+        repo: String,
+        state: IssuesListMilestonesState? = nil,
+        sort: IssuesListMilestonesSort? = nil,
+        direction: IssuesListMilestonesDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Milestone, Swift.Error> {
+        return IssuesMethods.issuesListMilestonesPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            state: state,
+            sort: sort,
+            direction: direction,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a milestone in a repository. Provide a `title` and optionally set its `state`, `description`, and
+    /// `due_on` date. A 201 response returns the created milestone with its generated identifier and milestone details.
     ///
     /// Creates a milestone.
     public func createMilestone(
@@ -210,7 +277,7 @@ extension IssuesNamespace {
         )
     }
 
-/// Gets a milestone using the given milestone number.
+    /// Gets a milestone using the given milestone number.
     public func getMilestone(
         owner: String,
         repo: String,
@@ -226,8 +293,8 @@ extension IssuesNamespace {
         )
     }
 
-/// Updates an existing milestone in a repository. Identify it with `milestone_number` and provide only the milestone
-/// properties you want to change; `state` can be `open` or `closed`.
+    /// Updates an existing milestone in a repository. Identify it with `milestone_number` and provide only the
+    /// milestone properties you want to change; `state` can be `open` or `closed`.
     public func updateMilestone(
         owner: String,
         repo: String,
@@ -251,7 +318,7 @@ extension IssuesNamespace {
         )
     }
 
-/// Deletes a milestone using the given milestone number.
+    /// Deletes a milestone using the given milestone number.
     @discardableResult
     public func deleteMilestone(
         owner: String,
@@ -268,7 +335,7 @@ extension IssuesNamespace {
         )
     }
 
-/// Lists labels for issues in a milestone.
+    /// Lists labels for issues in a milestone.
     public func listLabelsForMilestone(
         owner: String,
         repo: String,
@@ -278,6 +345,28 @@ extension IssuesNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [Label] {
         return try await IssuesMethods.issuesListLabelsForMilestone(
+            config: config,
+            owner: owner,
+            repo: repo,
+            milestoneNumber: milestoneNumber,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+}
+
+extension IssuesNamespace {
+    /// Lists labels for issues in a milestone.
+    public func listLabelsForMilestonePaginated(
+        owner: String,
+        repo: String,
+        milestoneNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Label, Swift.Error> {
+        return IssuesMethods.issuesListLabelsForMilestonePaginated(
             config: config,
             owner: owner,
             repo: repo,

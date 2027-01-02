@@ -56,4 +56,79 @@ extension ReactionsMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// List the reactions to a [release](https://docs.github.com/rest/releases/releases#get-a-release).
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - releaseId: The unique identifier of the release.
+    ///   - content: Returns a single [reaction
+    ///     type](https://docs.github.com/rest/reactions/reactions#about-reactions).
+    ///     Omit this parameter to list all reactions to a release.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reactionsListForReleasePaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        releaseId: Int,
+        content: ReactionsListForReleaseContent? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Reaction, Swift.Error> {
+        sdkItems(
+            reactionsListForReleasePages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                releaseId: releaseId,
+                content: content,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReactionsListForReleasePage: Sendable {
+        public let data: [Reaction]
+        public let items: [Reaction]
+        public let hasMore: Bool
+    }
+
+    public static func reactionsListForReleasePages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        releaseId: Int,
+        content: ReactionsListForReleaseContent? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReactionsListForReleasePage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reactionsListForRelease(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    releaseId: releaseId,
+                    content: content,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReactionsListForReleasePage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

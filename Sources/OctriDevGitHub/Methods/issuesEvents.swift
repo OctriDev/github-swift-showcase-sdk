@@ -50,4 +50,70 @@ extension IssuesMethods {
             errors: ["422": ValidationError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists issue events for a repository, including event details and associated issue information. Use `page` and
+    /// `per_page` to paginate the results.
+    ///
+    /// Lists events for a repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListEventsForRepoPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssueEvent, Swift.Error> {
+        sdkItems(
+            issuesListEventsForRepoPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct IssuesListEventsForRepoPage: Sendable {
+        public let data: [IssueEvent]
+        public let items: [IssueEvent]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListEventsForRepoPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListEventsForRepoPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await issuesListEventsForRepo(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListEventsForRepoPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

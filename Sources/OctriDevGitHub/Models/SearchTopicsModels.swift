@@ -3,17 +3,10 @@
 
 import Foundation
 
-// Search domain models
-
-/// Optional object value serialized in the `topic_relation` wire field.
-public struct TopicSearchResultItemRelatedItemTopicRelation: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct TopicSearchResultItemRelatedItemTopicRelation: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `integer` value serialized in the `topic_id` wire field.
     public var topicId: Int?
-    /// Optional `string` value serialized in the `relation_type` wire field.
     public var relationType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -42,38 +35,23 @@ extension TopicSearchResultItemRelatedItemTopicRelation {
 }
 
 /// Topic Search Result Item
-public struct TopicSearchResultItem: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct TopicSearchResultItem: Codable, Sendable {
     public var name: String
-    /// Required `string` value serialized in the `display_name` wire field.
     public var displayName: String?
-    /// Required `string` value serialized in the `short_description` wire field.
     public var shortDescription: String?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `string` value serialized in the `created_by` wire field.
     public var createdBy: String?
-    /// Required `string` value serialized in the `released` wire field.
     public var released: String?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `boolean` value serialized in the `featured` wire field.
     public var featured: Bool
-    /// Required `boolean` value serialized in the `curated` wire field.
     public var curated: Bool
-    /// Required `number` value serialized in the `score` wire field.
     public var score: Double
-    /// Optional `integer` value serialized in the `repository_count` wire field.
     public var repositoryCount: Int?
-    /// Optional `uri`-formatted value serialized in the `logo_url` wire field.
     public var logoUrl: String?
-    /// Optional array value serialized in the `text_matches` wire field.
+    /// Search Result Text Matches
     public var textMatches: SearchResultTextMatches?
-    /// Optional array value serialized in the `related` wire field.
     public var related: [TopicSearchResultItemRelatedItem]?
-    /// Optional array value serialized in the `aliases` wire field.
     public var aliases: [TopicSearchResultItemAliasesItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -164,9 +142,7 @@ extension TopicSearchResultItem {
     }
 }
 
-/// Required object value serialized in the `related[]` wire field.
-public struct TopicSearchResultItemRelatedItem: Codable {
-    /// Optional object value serialized in the `topic_relation` wire field.
+public struct TopicSearchResultItemRelatedItem: Codable, Sendable {
     public var topicRelation: TopicSearchResultItemRelatedItemTopicRelation?
 
     enum CodingKeys: String, CodingKey {
@@ -185,9 +161,7 @@ extension TopicSearchResultItemRelatedItem {
     }
 }
 
-/// Required object value serialized in the `aliases[]` wire field.
-public struct TopicSearchResultItemAliasesItem: Codable {
-    /// Optional object value serialized in the `topic_relation` wire field.
+public struct TopicSearchResultItemAliasesItem: Codable, Sendable {
     public var topicRelation: TopicSearchResultItemAliasesItemTopicRelation?
 
     enum CodingKeys: String, CodingKey {
@@ -206,15 +180,10 @@ extension TopicSearchResultItemAliasesItem {
     }
 }
 
-/// Optional object value serialized in the `topic_relation` wire field.
-public struct TopicSearchResultItemAliasesItemTopicRelation: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct TopicSearchResultItemAliasesItemTopicRelation: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `integer` value serialized in the `topic_id` wire field.
     public var topicId: Int?
-    /// Optional `string` value serialized in the `relation_type` wire field.
     public var relationType: String?
 
     enum CodingKeys: String, CodingKey {

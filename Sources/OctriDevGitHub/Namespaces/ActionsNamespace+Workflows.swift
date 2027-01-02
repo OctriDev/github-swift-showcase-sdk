@@ -8,8 +8,9 @@ import Foundation
 #endif
 
 extension ActionsNamespace {
-/// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-/// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+    /// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
     public func listRepoWorkflows(
         owner: String,
         repo: String,
@@ -27,9 +28,29 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could use
-/// `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal access
-/// tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+    /// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
+    public func listRepoWorkflowsPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Workflow, Swift.Error> {
+        return ActionsMethods.actionsListRepoWorkflowsPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could use
+    /// `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
+    /// access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
     public func getWorkflow(
         owner: String,
         repo: String,
@@ -45,9 +66,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can replace `workflow_id` with
-/// the workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint.
+    /// Disables a workflow and sets the `state` of the workflow to `disabled_manually`. You can replace `workflow_id`
+    /// with the workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens
+    /// (classic) need the `repo` scope to use this endpoint.
     @discardableResult
     public func disableWorkflow(
         owner: String,
@@ -64,11 +85,12 @@ extension ActionsNamespace {
         )
     }
 
-/// You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace `workflow_id` with the
-/// workflow file name. For example, you could use `main.yaml`. You must configure your GitHub Actions workflow to run
-/// when the `workflow_dispatch` webhook event occurs. The `inputs` are configured in the workflow file. For more
-/// information about how to configure the `workflow_dispatch` event in the workflow file, see "Events that trigger
-/// workflows." OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// You can use this endpoint to manually trigger a GitHub Actions workflow run. You can replace `workflow_id` with
+    /// the workflow file name. For example, you could use `main.yaml`. You must configure your GitHub Actions workflow
+    /// to run when the `workflow_dispatch` webhook event occurs. The `inputs` are configured in the workflow file. For
+    /// more information about how to configure the `workflow_dispatch` event in the workflow file, see "Events that
+    /// trigger workflows." OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+    /// endpoint.
     public func createWorkflowDispatch(
         owner: String,
         repo: String,
@@ -90,9 +112,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Enables a workflow and sets the `state` of the workflow to `active`. You can replace `workflow_id` with the workflow
-/// file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic) need the `repo`
-/// scope to use this endpoint.
+    /// Enables a workflow and sets the `state` of the workflow to `active`. You can replace `workflow_id` with the
+    /// workflow file name. For example, you could use `main.yaml`. OAuth tokens and personal access tokens (classic)
+    /// need the `repo` scope to use this endpoint.
     @discardableResult
     public func enableWorkflow(
         owner: String,
@@ -109,12 +131,12 @@ extension ActionsNamespace {
         )
     }
 
-/// List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example, you
-/// could use `main.yaml`. You can use parameters to narrow the list of results. For more information about using
-/// parameters, see Parameters. Anyone with read access to the repository can use this endpoint OAuth app tokens and
-/// personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. This endpoint
-/// will return up to 1,000 results for each search when using the following parameters: `actor`, `branch`,
-/// `check_suite_id`, `created`, `event`, `head_sha`, `status`.
+    /// List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example,
+    /// you could use `main.yaml`. You can use parameters to narrow the list of results. For more information about
+    /// using parameters, see Parameters. Anyone with read access to the repository can use this endpoint OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository. This endpoint will return up to 1,000 results for each search when using the following parameters:
+    /// `actor`, `branch`, `check_suite_id`, `created`, `event`, `head_sha`, `status`.
     public func listWorkflowRuns(
         options: ActionsMethods.ActionsListWorkflowRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -126,15 +148,34 @@ extension ActionsNamespace {
         )
     }
 
-/// > [!WARNING] > This endpoint is in the process of closing down. Refer to "Actions Get workflow usage and Get
-/// workflow run usage endpoints closing down" for more information. Gets the number of billable minutes used by a
-/// specific workflow during the current billing cycle. Billable minutes only apply to workflows in private repositories
-/// that use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in milliseconds. Any
-/// job re-runs are also included in the usage. The usage does not include the multiplier for macOS and Windows runners
-/// and is not rounded up to the nearest whole minute. For more information, see "Managing billing for GitHub Actions".
-/// You can replace `workflow_id` with the workflow file name. For example, you could use `main.yaml`. Anyone with read
-/// access to the repository can use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-/// `repo` scope to use this endpoint with a private repository.
+    /// List all workflow runs for a workflow. You can replace `workflow_id` with the workflow file name. For example,
+    /// you could use `main.yaml`. You can use parameters to narrow the list of results. For more information about
+    /// using parameters, see Parameters. Anyone with read access to the repository can use this endpoint OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository. This endpoint will return up to 1,000 results for each search when using the following parameters:
+    /// `actor`, `branch`, `check_suite_id`, `created`, `event`, `head_sha`, `status`.
+    public func listWorkflowRunsPaginated(
+        options: ActionsMethods.ActionsListWorkflowRunsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<WorkflowRun, Swift.Error> {
+        return ActionsMethods.actionsListWorkflowRunsPaginated(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+}
+
+extension ActionsNamespace {
+    /// > [!WARNING] > This endpoint is in the process of closing down. Refer to "Actions Get workflow usage and Get
+    /// workflow run usage endpoints closing down" for more information. Gets the number of billable minutes used by a
+    /// specific workflow during the current billing cycle. Billable minutes only apply to workflows in private
+    /// repositories that use GitHub-hosted runners. Usage is listed for each GitHub-hosted runner operating system in
+    /// milliseconds. Any job re-runs are also included in the usage. The usage does not include the multiplier for
+    /// macOS and Windows runners and is not rounded up to the nearest whole minute. For more information, see "Managing
+    /// billing for GitHub Actions". You can replace `workflow_id` with the workflow file name. For example, you could
+    /// use `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
+    /// access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
     public func getWorkflowUsage(
         owner: String,
         repo: String,

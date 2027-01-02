@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookRepositoryTransferred domain models
-
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookRepositoryTransferredChanges: Codable {
-    /// Required object value serialized in the `owner` wire field.
+public struct WebhookRepositoryTransferredChanges: Codable, Sendable {
     public var owner: WebhookRepositoryTransferredChangesOwner
 
     enum CodingKeys: String, CodingKey {
@@ -26,11 +22,8 @@ extension WebhookRepositoryTransferredChanges {
     }
 }
 
-/// Typed representation of the `WebhookRepositoryTransferred` API schema.
-public struct WebhookRepositoryTransferred: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookRepositoryTransferred: Codable, Sendable {
     public var action: WebhookRepositoryTransferredAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookRepositoryTransferredChanges
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -90,9 +83,7 @@ extension WebhookRepositoryTransferred {
     }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookRepositoryTransferredChangesOwner: Codable {
-    /// Required object value serialized in the `from` wire field.
+public struct WebhookRepositoryTransferredChangesOwner: Codable, Sendable {
     public var from: WebhookRepositoryTransferredChangesOwnerFrom
 
     enum CodingKeys: String, CodingKey {
@@ -111,51 +102,28 @@ extension WebhookRepositoryTransferredChangesOwner {
     }
 }
 
-/// Optional object value serialized in the `user` wire field.
-public struct WebhookRepositoryTransferredChangesOwnerFromUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhookRepositoryTransferredChangesOwnerFromUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookRepositoryTransferredChangesOwnerFromUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -291,11 +259,10 @@ extension WebhookRepositoryTransferredChangesOwnerFromUser {
     }
 }
 
-/// Required object value serialized in the `from` wire field.
-public struct WebhookRepositoryTransferredChangesOwnerFrom: Codable {
-    /// Optional object value serialized in the `organization` wire field.
+public struct WebhookRepositoryTransferredChangesOwnerFrom: Codable, Sendable {
+    /// Organization
     public var organization: WebhookRepositoryTransferredChangesOwnerFromOrganization?
-    /// Optional object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookRepositoryTransferredChangesOwnerFromUser?
 
     enum CodingKeys: String, CodingKey {
@@ -320,33 +287,19 @@ extension WebhookRepositoryTransferredChangesOwnerFrom {
     }
 }
 
-/// Optional object value serialized in the `organization` wire field.
-public struct WebhookRepositoryTransferredChangesOwnerFromOrganization: Codable {
-    /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
+public struct WebhookRepositoryTransferredChangesOwnerFromOrganization: Codable, Sendable {
     public var avatarUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
     public var hooksUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `issues_url` wire field.
     public var issuesUrl: String
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
     public var membersUrl: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri-template`-formatted value serialized in the `public_members_url` wire field.
     public var publicMembersUrl: String
-    /// Required `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -431,7 +384,6 @@ extension WebhookRepositoryTransferredChangesOwnerFromOrganization {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookRepositoryTransferredAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -440,7 +392,6 @@ public struct WebhookRepositoryTransferredAction: SdkOpenEnum {
     public static let transferred: Self = "transferred"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookRepositoryTransferredChangesOwnerFromUserType: SdkOpenEnum {
     public let rawValue: String
 

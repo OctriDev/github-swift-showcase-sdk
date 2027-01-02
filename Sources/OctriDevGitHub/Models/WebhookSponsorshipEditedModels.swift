@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookSponsorshipEdited domain models
-
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookSponsorshipEditedChanges: Codable {
-    /// Optional object value serialized in the `privacy_level` wire field.
+public struct WebhookSponsorshipEditedChanges: Codable, Sendable {
     public var privacyLevel: WebhookSponsorshipEditedChangesPrivacyLevel?
 
     enum CodingKeys: String, CodingKey {
@@ -26,15 +22,11 @@ extension WebhookSponsorshipEditedChanges {
     }
 }
 
-/// Typed representation of the `WebhookSponsorshipEdited` API schema.
-public struct WebhookSponsorshipEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSponsorshipEdited: Codable, Sendable {
     public var action: WebhookSponsorshipEditedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookSponsorshipEditedChanges
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required object value serialized in the `sponsorship` wire field.
     public var sponsorship: WebhooksSponsorship
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -96,8 +88,7 @@ extension WebhookSponsorshipEdited {
     }
 }
 
-/// Optional object value serialized in the `privacy_level` wire field.
-public struct WebhookSponsorshipEditedChangesPrivacyLevel: Codable {
+public struct WebhookSponsorshipEditedChangesPrivacyLevel: Codable, Sendable {
     /// The `edited` event types include the details about the change when someone edits a sponsorship to change the
     /// privacy.
     public var from: String
@@ -118,7 +109,6 @@ extension WebhookSponsorshipEditedChangesPrivacyLevel {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSponsorshipEditedAction: SdkOpenEnum {
     public let rawValue: String
 

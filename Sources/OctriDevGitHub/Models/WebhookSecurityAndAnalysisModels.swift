@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookSecurityAndAnalysis domain models
-
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookSecurityAndAnalysisChanges: Codable {
-    /// Optional object value serialized in the `from` wire field.
+public struct WebhookSecurityAndAnalysisChanges: Codable, Sendable {
     public var from: WebhookSecurityAndAnalysisChangesFrom?
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension WebhookSecurityAndAnalysisChanges {
     }
 }
 
-/// Typed representation of the `WebhookSecurityAndAnalysis` API schema.
-public struct WebhookSecurityAndAnalysis: Codable {
-    /// Required object value serialized in the `changes` wire field.
+public struct WebhookSecurityAndAnalysis: Codable, Sendable {
     public var changes: WebhookSecurityAndAnalysisChanges
     /// Full Repository
     public var repository: FullRepository
@@ -83,9 +77,7 @@ extension WebhookSecurityAndAnalysis {
     }
 }
 
-/// Optional object value serialized in the `from` wire field.
-public struct WebhookSecurityAndAnalysisChangesFrom: Codable {
-    /// Optional object value serialized in the `security_and_analysis` wire field.
+public struct WebhookSecurityAndAnalysisChangesFrom: Codable, Sendable {
     public var securityAndAnalysis: SecurityAndAnalysis?
 
     enum CodingKeys: String, CodingKey {

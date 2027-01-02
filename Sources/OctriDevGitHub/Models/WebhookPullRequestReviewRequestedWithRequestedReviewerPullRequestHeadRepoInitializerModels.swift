@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
 extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepo {
     // swiftlint:disable:next function_body_length
     public init(
@@ -251,7 +249,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadR
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksHtml: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksHtml: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -270,7 +268,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinks
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksCommits: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksCommits: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -289,7 +287,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksComm
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksReviewComment: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksReviewComment: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {

@@ -35,4 +35,57 @@ extension ActivityMethods {
             errors: ["401": BasicError.self, "403": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists repositories the authenticated user is watching.
+    ///
+    /// - Parameters:
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func activityListWatchedReposForAuthenticatedUserPaginated(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            activityListWatchedReposForAuthenticatedUserPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityListWatchedReposForAuthenticatedUserPage: Sendable {
+        public let data: [MinimalRepository]
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
+
+    public static func activityListWatchedReposForAuthenticatedUserPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListWatchedReposForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityListWatchedReposForAuthenticatedUser(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ActivityListWatchedReposForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

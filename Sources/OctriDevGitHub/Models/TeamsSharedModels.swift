@@ -3,13 +3,10 @@
 
 import Foundation
 
-// Teams domain models
-
 public typealias LdapDn = String
 
 /// Team Membership
-public struct TeamMembership: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct TeamMembership: Codable, Sendable, SdkResource {
     public var url: String
     /// The role of the user in the team.
     /// - Example: "member"
@@ -42,17 +39,11 @@ extension TeamMembership {
     }
 }
 
-/// Optional object value serialized in the `plan` wire field.
-public struct TeamOrganizationPlan: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct TeamOrganizationPlan: Codable, Sendable {
     public var name: String
-    /// Required `integer` value serialized in the `space` wire field.
     public var space: Int
-    /// Required `integer` value serialized in the `private_repos` wire field.
     public var privateRepos: Int
-    /// Optional `integer` value serialized in the `filled_seats` wire field.
     public var filledSeats: Int?
-    /// Optional `integer` value serialized in the `seats` wire field.
     public var seats: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -84,146 +75,97 @@ extension TeamOrganizationPlan {
 }
 
 /// Team Organization
-public struct TeamOrganization: Codable {
-    /// Required `string` value serialized in the `login` wire field.
+public struct TeamOrganization: Codable, Sendable {
     /// - Example: "github"
     public var login: String
-    /// Required `integer` value serialized in the `id` wire field.
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEyOk9yZ2FuaXphdGlvbjE="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/orgs/github"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `repos_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/repos"
     public var reposUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/events"
     public var eventsUrl: String
-    /// Required `string` value serialized in the `hooks_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/hooks"
     public var hooksUrl: String
-    /// Required `string` value serialized in the `issues_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/issues"
     public var issuesUrl: String
-    /// Required `string` value serialized in the `members_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/members{/member}"
     public var membersUrl: String
-    /// Required `string` value serialized in the `public_members_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/public_members{/member}"
     public var publicMembersUrl: String
-    /// Required `string` value serialized in the `avatar_url` wire field.
     /// - Example: "https://github.com/images/error/octocat_happy.gif"
     public var avatarUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "A great organization"
     public var description: String?
-    /// Required `boolean` value serialized in the `has_organization_projects` wire field.
     /// - Example: true
     public var hasOrganizationProjects: Bool
-    /// Required `boolean` value serialized in the `has_repository_projects` wire field.
     /// - Example: true
     public var hasRepositoryProjects: Bool
-    /// Required `integer` value serialized in the `public_repos` wire field.
     /// - Example: 2
     public var publicRepos: Int
-    /// Required `integer` value serialized in the `public_gists` wire field.
     /// - Example: 1
     public var publicGists: Int
-    /// Required `integer` value serialized in the `followers` wire field.
     /// - Example: 20
     public var followers: Int
-    /// Required `integer` value serialized in the `following` wire field.
     public var following: Int
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat"
     public var htmlUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2008-01-14T04:33:35Z"
     public var createdAt: Date
-    /// Required `string` value serialized in the `type` wire field.
     /// - Example: "Organization"
     public var type: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `date-time`-formatted value serialized in the `archived_at` wire field.
     public var archivedAt: Date?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "github"
     public var name: String? = .none
-    /// Optional `string` value serialized in the `company` wire field.
     /// - Example: "GitHub"
     public var company: String? = .none
-    /// Optional `uri`-formatted value serialized in the `blog` wire field.
     /// - Example: "https://github.com/blog"
     public var blog: String? = .none
-    /// Optional `string` value serialized in the `location` wire field.
     /// - Example: "San Francisco"
     public var location: String? = .none
-    /// Optional `email`-formatted value serialized in the `email` wire field.
     /// - Example: "octocat@github.com"
     public var email: String? = .none
-    /// Optional `string` value serialized in the `twitter_username` wire field.
     /// - Example: "github"
     public var twitterUsername: String? = .none
-    /// Optional `boolean` value serialized in the `is_verified` wire field.
     /// - Example: true
     public var isVerified: Bool? = .none
-    /// Optional `integer` value serialized in the `total_private_repos` wire field.
     /// - Example: 100
     public var totalPrivateRepos: Int? = .none
-    /// Optional `integer` value serialized in the `owned_private_repos` wire field.
     /// - Example: 100
     public var ownedPrivateRepos: Int? = .none
-    /// Optional `integer` value serialized in the `private_gists` wire field.
     /// - Example: 81
     public var privateGists: Int? = .none
-    /// Optional `integer` value serialized in the `disk_usage` wire field.
     /// - Example: 10000
     public var diskUsage: Int? = .none
-    /// Optional `integer` value serialized in the `collaborators` wire field.
     /// - Example: 8
     public var collaborators: Int? = .none
-    /// Optional `email`-formatted value serialized in the `billing_email` wire field.
     /// - Example: "org@example.com"
     public var billingEmail: String? = .none
-    /// Optional object value serialized in the `plan` wire field.
     public var plan: TeamOrganizationPlan? = .none
-    /// Optional `string` value serialized in the `default_repository_permission` wire field.
     public var defaultRepositoryPermission: String? = .none
-    /// Optional `boolean` value serialized in the `members_can_create_repositories` wire field.
     /// - Example: true
     public var membersCanCreateRepositories: Bool? = .none
-    /// Optional `boolean` value serialized in the `two_factor_requirement_enabled` wire field.
     /// - Example: true
     public var twoFactorRequirementEnabled: Bool? = .none
-    /// Optional `string` value serialized in the `members_allowed_repository_creation_type` wire field.
     /// - Example: "all"
     public var membersAllowedRepositoryCreationType: String? = .none
-    /// Optional `boolean` value serialized in the `members_can_create_public_repositories` wire field.
     /// - Example: true
     public var membersCanCreatePublicRepositories: Bool? = .none
-    /// Optional `boolean` value serialized in the `members_can_create_private_repositories` wire field.
     /// - Example: true
     public var membersCanCreatePrivateRepositories: Bool? = .none
-    /// Optional `boolean` value serialized in the `members_can_create_internal_repositories` wire field.
     /// - Example: true
     public var membersCanCreateInternalRepositories: Bool? = .none
-    /// Optional `boolean` value serialized in the `members_can_create_pages` wire field.
     /// - Example: true
     public var membersCanCreatePages: Bool? = .none
-    /// Optional `boolean` value serialized in the `members_can_create_public_pages` wire field.
     /// - Example: true
     public var membersCanCreatePublicPages: Bool? = .none
-    /// Optional `boolean` value serialized in the `members_can_create_private_pages` wire field.
     /// - Example: true
     public var membersCanCreatePrivatePages: Bool? = .none
-    /// Optional `boolean` value serialized in the `members_can_fork_private_repositories` wire field.
     public var membersCanForkPrivateRepositories: Bool? = .none
-    /// Optional `boolean` value serialized in the `web_commit_signoff_required` wire field.
     public var webCommitSignoffRequired: Bool? = .none
 
     init(

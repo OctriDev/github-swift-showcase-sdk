@@ -52,6 +52,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testDependencyGraphExportSbom() async throws {
         let client = try mockClient()
         let example = try MethodExample("dependencyGraphExportSbom")
@@ -62,6 +63,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testDependencyGraphExportSbom403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("dependencyGraphExportSbom", "403")

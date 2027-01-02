@@ -33,7 +33,7 @@ public func sdkRequest<T: Decodable, B: Encodable>(
     operationId: String = "",
     extraHeaders: [String: String] = [:],
     options: RequestOptions? = nil,
-    errors: [String: any Decodable.Type] = [:]
+    errors: [String: any (Decodable & Sendable).Type] = [:]
 ) async throws -> SdkResponse<T> {
     let cfg = config ?? getClientConfig()
     let retry = options?.retry ?? cfg.retry ?? RetryConfig()
@@ -45,7 +45,7 @@ public func sdkRequest<T: Decodable, B: Encodable>(
 
     // Pre-resolve auth (OAuth2 fetch happens here, once per request).
     let foreign = sdkLeavesOrigin(cfg, operationId: operationId, path: path)
-    let authResolved = foreign ? AuthResolved() : try await resolveAuth(cfg)
+    let authResolved = foreign ? AuthResolved() : try await resolveAuth(cfg, callHeaders: callHeaders.map(\.key))
 
     var mergedQuery = query
     if !authResolved.query.isEmpty {
@@ -99,26 +99,7 @@ public func sdkRequest<T: Decodable, B: Encodable>(
 
             if (200 ... 299).contains(raw.statusCode) {
                 SdkResponseRecorder.current?.record(raw)
-                let decoded: T
-                switch decoder {
-                case .json:
-                    decoded = try sdkDecodeResponse(T.self, raw, operationId: operationId)
-                case .text:
-                    guard let text = String(data: raw.body, encoding: .utf8), let value = text as? T else {
-                        throw SdkNetworkError(cause: URLError(.cannotDecodeContentData))
-                    }
-                    decoded = value
-                case .bytes:
-                    guard let value = raw.body as? T else {
-                        throw SdkNetworkError(cause: URLError(.cannotDecodeContentData))
-                    }
-                    decoded = value
-                case .empty:
-                    guard let value = SdkEmptyResponse() as? T else {
-                        throw SdkNetworkError(cause: URLError(.cannotDecodeContentData))
-                    }
-                    decoded = value
-                }
+                let decoded: T = try sdkDecodeReply(raw, as: decoder, operationId: operationId)
                 let resp = SdkResponse(
                     data: decoded,
                     statusCode: raw.statusCode,
@@ -133,22 +114,23 @@ public func sdkRequest<T: Decodable, B: Encodable>(
                 return resp
             }
 
-            if attempt < retry.maxAttempts
-                && shouldRetry(method: method, statusCode: raw.statusCode, retryOn: retry.retryOn)
-            {
-                try await sleepBackoff(
-                    retry: retry, attempt: attempt,
-                    retryAfter: raw.headers["retry-after"])
-                continue
-            }
-
-            throw SdkHttpError(
+            var failure = SdkHttpError(
                 statusCode: raw.statusCode,
                 body: raw.body,
                 headers: raw.headers,
                 requestId: raw.requestId ?? "",
                 data: SdkHttpError.decodeData(statusCode: raw.statusCode, body: raw.body, errors: errors)
             )
+            failure.advice = sdkAdvice(raw.statusCode, headers: headers.keys, url: sdkReq.url, foreign: foreign)
+            guard attempt < retry.maxAttempts,
+                  retry.retryOn.contains(raw.statusCode),
+                  alwaysRetryableStatuses.contains(raw.statusCode)
+                  || mayRepeatRequest(upperMethod, operationId, idempotencyKey),
+                  let wait = retryDelay(retry, attempt: attempt, asked: failure.retryAfter)
+            else {
+                throw failure
+            }
+            try await pause(wait)
         } catch let error as SdkHttpError {
             throw logError(cfg, method: upperMethod, path: path, operationId: operationId, error)
         } catch where error is SdkValidationError || error is SdkApiError || error is SdkResponseDecodeError {
@@ -159,7 +141,7 @@ public func sdkRequest<T: Decodable, B: Encodable>(
         } catch {
             lastError = error
             if attempt < retry.maxAttempts && mayRepeatRequest(upperMethod, operationId, idempotencyKey) {
-                try await sleepBackoff(retry: retry, attempt: attempt, retryAfter: nil)
+                try await pause(backoff(retry, attempt: attempt))
                 continue
             }
             break
@@ -272,7 +254,7 @@ func logError<E: Swift.Error>(
 /// stack is the outermost; returns `terminal` directly when stack is empty.
 internal func composeMiddleware(
     stack: [Middleware],
-    terminal: @escaping (SdkRequest) async throws -> SdkRawResponse
+    terminal: @escaping @Sendable (SdkRequest) async throws -> SdkRawResponse
 ) -> (SdkRequest) async throws -> SdkRawResponse {
     if stack.isEmpty { return terminal }
     var next = terminal
@@ -322,6 +304,9 @@ internal func buildRequest(
     guard let url = URL(string: urlString) else { throw URLError(.badURL) }
     var request = URLRequest(url: url)
     request.httpMethod = method
+    // The headers a caller can replace. URLRequest matches header names without regard
+    // to case, so the auth, operation and option headers set below replace them.
+    request.setValue("OctriDevGitHub/1.1.4", forHTTPHeaderField: "User-Agent")
     if let auth = config.auth, let headers = auth.headers {
         for (key, value) in headers {
             request.setValue(nil, forHTTPHeaderField: key)

@@ -8,12 +8,12 @@ import Foundation
 #endif
 
 extension IssuesNamespace {
-/// Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
-/// assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
-/// returned. Use `state=all` to return suggestions in every state, or `state=<state>` to filter to a single state. Use
-/// `action=<action>` to return only suggestions for a specific change. This endpoint is only available while the issue
-/// suggestions feature is enabled for the repository, and only supports issues, not pull requests. Requires triage
-/// access to the repository.
+    /// Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
+    /// assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
+    /// returned. Use `state=all` to return suggestions in every state, or `state=<state>` to filter to a single state.
+    /// Use `action=<action>` to return only suggestions for a specific change. This endpoint is only available while
+    /// the issue suggestions feature is enabled for the repository, and only supports issues, not pull requests.
+    /// Requires triage access to the repository.
     public func listSuggestions(
         owner: String,
         repo: String,
@@ -37,12 +37,41 @@ extension IssuesNamespace {
         )
     }
 
-/// Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline event),
-/// transitions the suggestion to `approved`, and dismisses any competing pending suggestions for the same change.
-/// Requires triage access to the repository. Approving a suggestion also requires permission to perform the change it
-/// applies (for example, setting the issue type, adding a label or assignee, or closing the issue); this only affects
-/// fine-grained access tokens and GitHub Apps whose permissions are narrower than the triage role. This endpoint only
-/// supports issues, not pull requests.
+    /// Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
+    /// assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
+    /// returned. Use `state=all` to return suggestions in every state, or `state=<state>` to filter to a single state.
+    /// Use `action=<action>` to return only suggestions for a specific change. This endpoint is only available while
+    /// the issue suggestions feature is enabled for the repository, and only supports issues, not pull requests.
+    /// Requires triage access to the repository.
+    public func listSuggestionsPaginated(
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        state: IssuesListSuggestionsState? = nil,
+        action: IssuesListSuggestionsAction? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssueSuggestion, Swift.Error> {
+        return IssuesMethods.issuesListSuggestionsPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            issueNumber: issueNumber,
+            state: state,
+            action: action,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Approves a pending suggestion on an issue. Applies the proposed change (creating the corresponding timeline
+    /// event), transitions the suggestion to `approved`, and dismisses any competing pending suggestions for the same
+    /// change. Requires triage access to the repository. Approving a suggestion also requires permission to perform the
+    /// change it applies (for example, setting the issue type, adding a label or assignee, or closing the issue); this
+    /// only affects fine-grained access tokens and GitHub Apps whose permissions are narrower than the triage role.
+    /// This endpoint only supports issues, not pull requests.
     public func approveSuggestion(
         owner: String,
         repo: String,
@@ -60,9 +89,9 @@ extension IssuesNamespace {
         )
     }
 
-/// Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without applying any change or
-/// creating a timeline event. Requires triage access to the repository. This endpoint only supports issues, not pull
-/// requests.
+    /// Dismisses a pending suggestion on an issue. Transitions the suggestion to `dismissed` without applying any
+    /// change or creating a timeline event. Requires triage access to the repository. This endpoint only supports
+    /// issues, not pull requests.
     public func dismissSuggestion(
         owner: String,
         repo: String,

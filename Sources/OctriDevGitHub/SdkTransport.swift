@@ -21,7 +21,6 @@ let sdkUrlSession = URLSession(configuration: .default)
 /// FoundationNetworking ignores a delegate given to a single task.
 internal let sdkApiSession = URLSession(configuration: .default, delegate: SdkRedirects(), delegateQueue: nil)
 
-
 internal final class SdkRedirects: NSObject, URLSessionTaskDelegate, Sendable {
 
     func urlSession(
@@ -66,6 +65,19 @@ internal func sdkOrigin(_ url: URL) -> String {
 
 internal func sdkDropCredentialHeaders(_ request: inout URLRequest) {
     for name in sdkCredentialHeaders { request.setValue(nil, forHTTPHeaderField: name) }
+}
+
+/// What an error adds when the API refuses a request that carried no credential.
+/// Nil when it had one, or went to another host.
+func sdkAdvice(_ statusCode: Int, headers: some Swift.Sequence<String>, url: String, foreign: Bool) -> String? {
+    let credentials = Set(sdkCredentialHeaders.map { $0.lowercased() })
+    guard !foreign, statusCode == 401 || statusCode == 403,
+          !headers.contains(where: { credentials.contains($0.lowercased()) }),
+          url == sdkWithoutCredentialQuery(url)
+    else {
+        return nil
+    }
+    return "The request carried no credential. Set auth.bearerAuth, or GITHUB_TOKEN in the environment."
 }
 
 /// Sets the headers of one call. A `foreign` origin gets none that carries a credential.

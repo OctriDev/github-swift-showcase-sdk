@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookMilestoneEdited domain models
-
 /// The changes to the milestone if the action was `edited`.
-public struct WebhookMilestoneEditedChanges: Codable {
-    /// Optional object value serialized in the `description` wire field.
+public struct WebhookMilestoneEditedChanges: Codable, Sendable {
     public var description: WebhookMilestoneEditedChangesDescription?
-    /// Optional object value serialized in the `due_on` wire field.
     public var dueOn: WebhookMilestoneEditedChangesDueOn?
-    /// Optional object value serialized in the `title` wire field.
     public var title: WebhookMilestoneEditedChangesTitle?
 
     enum CodingKeys: String, CodingKey {
@@ -40,8 +35,7 @@ extension WebhookMilestoneEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `description` wire field.
-public struct WebhookMilestoneEditedChangesDescription: Codable {
+public struct WebhookMilestoneEditedChangesDescription: Codable, Sendable {
     /// The previous version of the description if the action was `edited`.
     public var from: String
 
@@ -61,9 +55,7 @@ extension WebhookMilestoneEditedChangesDescription {
     }
 }
 
-/// Typed representation of the `WebhookMilestoneEdited` API schema.
-public struct WebhookMilestoneEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMilestoneEdited: Codable, Sendable {
     public var action: WebhookMilestoneEditedAction
     /// The changes to the milestone if the action was `edited`.
     public var changes: WebhookMilestoneEditedChanges
@@ -131,8 +123,7 @@ extension WebhookMilestoneEdited {
     }
 }
 
-/// Optional object value serialized in the `title` wire field.
-public struct WebhookMilestoneEditedChangesTitle: Codable {
+public struct WebhookMilestoneEditedChangesTitle: Codable, Sendable {
     /// The previous version of the title if the action was `edited`.
     public var from: String
 
@@ -152,8 +143,7 @@ extension WebhookMilestoneEditedChangesTitle {
     }
 }
 
-/// Optional object value serialized in the `due_on` wire field.
-public struct WebhookMilestoneEditedChangesDueOn: Codable {
+public struct WebhookMilestoneEditedChangesDueOn: Codable, Sendable {
     /// The previous version of the due date if the action was `edited`.
     public var from: String
 
@@ -173,7 +163,6 @@ extension WebhookMilestoneEditedChangesDueOn {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMilestoneEditedAction: SdkOpenEnum {
     public let rawValue: String
 

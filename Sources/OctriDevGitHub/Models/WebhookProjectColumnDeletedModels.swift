@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookProjectColumnDeleted domain models
-
-/// Typed representation of the `WebhookProjectColumnDeleted` API schema.
-public struct WebhookProjectColumnDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectColumnDeleted: Codable, Sendable {
     public var action: WebhookProjectColumnDeletedAction
-    /// Required object value serialized in the `project_column` wire field.
+    /// Project Column
     public var projectColumn: WebhooksProjectColumn
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -69,7 +65,6 @@ extension WebhookProjectColumnDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectColumnDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

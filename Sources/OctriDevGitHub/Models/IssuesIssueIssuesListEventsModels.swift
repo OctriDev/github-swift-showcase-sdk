@@ -3,9 +3,7 @@
 
 import Foundation
 
-// IssuesIssue domain models
-
-public indirect enum IssueEventForIssue {
+public indirect enum IssueEventForIssue: Sendable {
     case labeledIssueEvent(LabeledIssueEvent)
     case unlabeledIssueEvent(UnlabeledIssueEvent)
     case assignedIssueEvent(AssignedIssueEvent)
@@ -38,21 +36,13 @@ extension IssueEventForIssue: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLosslessFromLabeledIssueEvent(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromReviewRequestRemovedIssueEvent(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromIssueTypeRemovedIssueEvent(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromBlockingAddedIssueEvent(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembersFromLabeledIssueEvent(to: &closest)
+            Self.offerMembersFromReviewRequestRemovedIssueEvent(to: &closest)
+            Self.offerMembersFromIssueTypeRemovedIssueEvent(to: &closest)
+            Self.offerMembersFromBlockingAddedIssueEvent(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -79,116 +69,48 @@ extension IssueEventForIssue: Codable {
 }
 
 extension IssueEventForIssue {
-    static func decodeLosslessFromLabeledIssueEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(LabeledIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .labeledIssueEvent(value)
-        }
-        if let value = try? container.decode(UnlabeledIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .unlabeledIssueEvent(value)
-        }
-        if let value = try? container.decode(AssignedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .assignedIssueEvent(value)
-        }
-        if let value = try? container.decode(UnassignedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .unassignedIssueEvent(value)
-        }
-        if let value = try? container.decode(MilestonedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .milestonedIssueEvent(value)
-        }
-        if let value = try? container.decode(DemilestonedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .demilestonedIssueEvent(value)
-        }
-        if let value = try? container.decode(RenamedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .renamedIssueEvent(value)
-        }
-        if let value = try? container.decode(ReviewRequestedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reviewRequestedIssueEvent(value)
-        }
-        return nil
+    static func offerMembersFromLabeledIssueEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(LabeledIssueEvent.self, as: Self.labeledIssueEvent)
+        closest.offer(UnlabeledIssueEvent.self, as: Self.unlabeledIssueEvent)
+        closest.offer(AssignedIssueEvent.self, as: Self.assignedIssueEvent)
+        closest.offer(UnassignedIssueEvent.self, as: Self.unassignedIssueEvent)
+        closest.offer(MilestonedIssueEvent.self, as: Self.milestonedIssueEvent)
+        closest.offer(DemilestonedIssueEvent.self, as: Self.demilestonedIssueEvent)
+        closest.offer(RenamedIssueEvent.self, as: Self.renamedIssueEvent)
+        closest.offer(ReviewRequestedIssueEvent.self, as: Self.reviewRequestedIssueEvent)
     }
 }
 
 extension IssueEventForIssue {
-    static func decodeLosslessFromReviewRequestRemovedIssueEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(ReviewRequestRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reviewRequestRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(ReviewDismissedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reviewDismissedIssueEvent(value)
-        }
-        if let value = try? container.decode(LockedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .lockedIssueEvent(value)
-        }
-        if let value = try? container.decode(AddedToProjectIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .addedToProjectIssueEvent(value)
-        }
-        if let value = try? container.decode(MovedColumnInProjectIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .movedColumnInProjectIssueEvent(value)
-        }
-        if let value = try? container.decode(RemovedFromProjectIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .removedFromProjectIssueEvent(value)
-        }
-        if let value = try? container.decode(ConvertedNoteToIssueIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .convertedNoteToIssueIssueEvent(value)
-        }
-        if let value = try? container.decode(IssueTypeAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issueTypeAddedIssueEvent(value)
-        }
-        return nil
+    static func offerMembersFromReviewRequestRemovedIssueEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ReviewRequestRemovedIssueEvent.self, as: Self.reviewRequestRemovedIssueEvent)
+        closest.offer(ReviewDismissedIssueEvent.self, as: Self.reviewDismissedIssueEvent)
+        closest.offer(LockedIssueEvent.self, as: Self.lockedIssueEvent)
+        closest.offer(AddedToProjectIssueEvent.self, as: Self.addedToProjectIssueEvent)
+        closest.offer(MovedColumnInProjectIssueEvent.self, as: Self.movedColumnInProjectIssueEvent)
+        closest.offer(RemovedFromProjectIssueEvent.self, as: Self.removedFromProjectIssueEvent)
+        closest.offer(ConvertedNoteToIssueIssueEvent.self, as: Self.convertedNoteToIssueIssueEvent)
+        closest.offer(IssueTypeAddedIssueEvent.self, as: Self.issueTypeAddedIssueEvent)
     }
 }
 
 extension IssueEventForIssue {
-    static func decodeLosslessFromIssueTypeRemovedIssueEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(IssueTypeRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issueTypeRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(IssueTypeChangedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issueTypeChangedIssueEvent(value)
-        }
-        if let value = try? container.decode(SubIssueAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .subIssueAddedIssueEvent(value)
-        }
-        if let value = try? container.decode(SubIssueRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .subIssueRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(ParentIssueAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .parentIssueAddedIssueEvent(value)
-        }
-        if let value = try? container.decode(ParentIssueRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .parentIssueRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(BlockedByAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .blockedByAddedIssueEvent(value)
-        }
-        if let value = try? container.decode(BlockedByRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .blockedByRemovedIssueEvent(value)
-        }
-        return nil
+    static func offerMembersFromIssueTypeRemovedIssueEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(IssueTypeRemovedIssueEvent.self, as: Self.issueTypeRemovedIssueEvent)
+        closest.offer(IssueTypeChangedIssueEvent.self, as: Self.issueTypeChangedIssueEvent)
+        closest.offer(SubIssueAddedIssueEvent.self, as: Self.subIssueAddedIssueEvent)
+        closest.offer(SubIssueRemovedIssueEvent.self, as: Self.subIssueRemovedIssueEvent)
+        closest.offer(ParentIssueAddedIssueEvent.self, as: Self.parentIssueAddedIssueEvent)
+        closest.offer(ParentIssueRemovedIssueEvent.self, as: Self.parentIssueRemovedIssueEvent)
+        closest.offer(BlockedByAddedIssueEvent.self, as: Self.blockedByAddedIssueEvent)
+        closest.offer(BlockedByRemovedIssueEvent.self, as: Self.blockedByRemovedIssueEvent)
     }
 }
 
 extension IssueEventForIssue {
-    static func decodeLosslessFromBlockingAddedIssueEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(BlockingAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .blockingAddedIssueEvent(value)
-        }
-        if let value = try? container.decode(BlockingRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .blockingRemovedIssueEvent(value)
-        }
-        return nil
+    static func offerMembersFromBlockingAddedIssueEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(BlockingAddedIssueEvent.self, as: Self.blockingAddedIssueEvent)
+        closest.offer(BlockingRemovedIssueEvent.self, as: Self.blockingRemovedIssueEvent)
     }
 }
 

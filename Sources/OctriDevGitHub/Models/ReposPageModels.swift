@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ReposPage domain models
-
 /// The GitHub Pages deployment status.
-public struct PageDeployment: Codable, SdkResource {
+public struct PageDeployment: Codable, Sendable, SdkResource {
     /// The ID of the GitHub Pages deployment. This is the Git SHA of the deployed commit.
     public var id: PageDeploymentId
     /// The URI to monitor GitHub Pages deployment status.
@@ -56,7 +54,7 @@ extension PageDeployment {
     }
 }
 
-public indirect enum PageDeploymentId {
+public indirect enum PageDeploymentId: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -103,7 +101,7 @@ extension PageDeploymentId: ExpressibleByStringLiteral {
 }
 
 /// The configuration for GitHub Pages for a repository.
-public struct Page: Codable, SdkResource {
+public struct Page: Codable, Sendable, SdkResource {
     /// The API address for accessing this Page resource.
     /// - Example: "https://api.github.com/repos/github/hello-world/pages"
     public var url: String
@@ -131,9 +129,9 @@ public struct Page: Codable, SdkResource {
     /// The process in which the Page will be built.
     /// - Example: "legacy"
     public var buildType: PageBuildType?
-    /// Optional object value serialized in the `source` wire field.
+    /// Pages Source Hash
     public var source: PagesSourceHash?
-    /// Optional object value serialized in the `https_certificate` wire field.
+    /// Pages Https Certificate
     public var httpsCertificate: PagesHttpsCertificate?
     /// Whether https is enabled on the domain
     /// - Example: true
@@ -217,11 +215,9 @@ extension Page {
 }
 
 /// Page Build Status
-public struct PageBuildStatus: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct PageBuildStatus: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/repos/github/hello-world/pages/builds/latest"
     public var url: String
-    /// Required `string` value serialized in the `status` wire field.
     /// - Example: "queued"
     public var status: String
     public var sdkResource = SdkResourceContext()
@@ -247,9 +243,7 @@ extension PageBuildStatus {
     }
 }
 
-/// Required object value serialized in the `error` wire field.
-public struct PageBuildError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct PageBuildError: Codable, Sendable {
     public var message: String?
 
     enum CodingKeys: String, CodingKey {
@@ -269,22 +263,15 @@ extension PageBuildError {
 }
 
 /// Page Build
-public struct PageBuild: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct PageBuild: Codable, Sendable, SdkResource {
     public var url: String
-    /// Required `string` value serialized in the `status` wire field.
     public var status: String
-    /// Required object value serialized in the `error` wire field.
     public var error: PageBuildError
     /// A GitHub user.
     public var pusher: NullableSimpleUser?
-    /// Required `string` value serialized in the `commit` wire field.
     public var commit: String
-    /// Required `integer` value serialized in the `duration` wire field.
     public var duration: Int
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     public var sdkResource = SdkResourceContext()
 

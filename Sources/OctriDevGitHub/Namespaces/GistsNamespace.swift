@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class GistsNamespace {
+public final class GistsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
+    /// Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
     public func list(
         since: Date? = nil,
         perPage: Int? = nil,
@@ -29,8 +29,24 @@ public class GistsNamespace {
         )
     }
 
-/// Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public` defaults
-/// to false when omitted. Avoid names that match Gist’s automatic `gistfile` numbering pattern.
+    /// Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
+    public func listPaginated(
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<BaseGist, Swift.Error> {
+        return GistsMethods.gistsListPaginated(
+            config: config,
+            since: since,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public`
+    /// defaults to false when omitted. Avoid names that match Gist’s automatic `gistfile` numbering pattern.
     ///
     /// Allows you to add a new gist with one or more files. > [!NOTE] > Don't name your files "gistfile" with a
     /// numerical suffix. This is the format of the automatic naming scheme that Gist uses internally.
@@ -49,9 +65,9 @@ public class GistsNamespace {
         )
     }
 
-/// List public gists sorted by most recently updated to least recently updated. Note: With
-/// [pagination](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api), you can fetch up to 3000 gists.
-/// For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per page.
+    /// List public gists sorted by most recently updated to least recently updated. Note: With
+    /// [pagination](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api), you can fetch up to 3000
+    /// gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per page.
     public func listPublic(
         since: Date? = nil,
         perPage: Int? = nil,
@@ -67,8 +83,26 @@ public class GistsNamespace {
         )
     }
 
-/// Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page` with
-/// `per_page` to paginate the results.
+    /// List public gists sorted by most recently updated to least recently updated. Note: With
+    /// [pagination](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api), you can fetch up to 3000
+    /// gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per page.
+    public func listPublicPaginated(
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<BaseGist, Swift.Error> {
+        return GistsMethods.gistsListPublicPaginated(
+            config: config,
+            since: since,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
+    /// with `per_page` to paginate the results.
     ///
     /// List the authenticated user's starred gists:
     public func listStarred(
@@ -86,18 +120,39 @@ public class GistsNamespace {
         )
     }
 
-/// Gets a specified gist. This endpoint supports the following custom media types. For more information, see "Media
-/// types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass
-/// any specific media type.
+    /// Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
+    /// with `per_page` to paginate the results.
+    ///
+    /// List the authenticated user's starred gists:
+    public func listStarredPaginated(
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<BaseGist, Swift.Error> {
+        return GistsMethods.gistsListStarredPaginated(
+            config: config,
+            since: since,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets a specified gist. This endpoint supports the following custom media types. For more information, see "Media
+    /// types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not
+    /// pass any specific media type.
     public func get(gistId: String, requestOptions: RequestOptions? = nil) async throws -> GistSimple {
         return try await GistsMethods.gistsGet(config: config, gistId: gistId, requestOptions: requestOptions)
     }
+}
 
-/// Allows you to update a gist's description and to update, delete, or rename gist files. Files from the previous
-/// version of the gist that aren't explicitly changed during an edit are unchanged. At least one of `description` or
-/// `files` is required. This endpoint supports the following custom media types. For more information, see "Media
-/// types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass
-/// any specific media type.
+extension GistsNamespace {
+    /// Allows you to update a gist's description and to update, delete, or rename gist files. Files from the previous
+    /// version of the gist that aren't explicitly changed during an edit are unchanged. At least one of `description`
+    /// or `files` is required. This endpoint supports the following custom media types. For more information, see
+    /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
+    /// not pass any specific media type.
     public func update(
         gistId: String,
         description: String? = nil,
@@ -113,16 +168,16 @@ public class GistsNamespace {
         )
     }
 
-/// Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the operation returns no response
-/// body when deletion completes.
+    /// Deletes a specific gist. Use `gist_id` to identify the gist you want to remove; the operation returns no
+    /// response body when deletion completes.
     @discardableResult
     public func delete(gistId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await GistsMethods.gistsDelete(config: config, gistId: gistId, requestOptions: requestOptions)
     }
 
-/// Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
-/// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not
-/// pass any specific media type.
+    /// Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
+    /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
+    /// not pass any specific media type.
     public func listComments(
         gistId: String,
         perPage: Int? = nil,
@@ -137,12 +192,28 @@ public class GistsNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension GistsNamespace {
-/// Creates a comment on a gist. This endpoint supports the following custom media types. For more information, see
-/// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not
-/// pass any specific media type.
+    /// Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
+    /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
+    /// not pass any specific media type.
+    public func listCommentsPaginated(
+        gistId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistComment, Swift.Error> {
+        return GistsMethods.gistsListCommentsPaginated(
+            config: config,
+            gistId: gistId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a comment on a gist. This endpoint supports the following custom media types. For more information, see
+    /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
+    /// not pass any specific media type.
     public func createComment(
         gistId: String,
         body: String,
@@ -156,9 +227,9 @@ extension GistsNamespace {
         )
     }
 
-/// Gets a comment on a gist. This endpoint supports the following custom media types. For more information, see "Media
-/// types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass
-/// any specific media type.
+    /// Gets a comment on a gist. This endpoint supports the following custom media types. For more information, see
+    /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
+    /// not pass any specific media type.
     public func getComment(
         gistId: String,
         commentId: Int,
@@ -172,9 +243,9 @@ extension GistsNamespace {
         )
     }
 
-/// Updates a comment on a gist. This endpoint supports the following custom media types. For more information, see
-/// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not
-/// pass any specific media type.
+    /// Updates a comment on a gist. This endpoint supports the following custom media types. For more information, see
+    /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
+    /// not pass any specific media type.
     public func updateComment(
         gistId: String,
         commentId: Int,
@@ -190,8 +261,8 @@ extension GistsNamespace {
         )
     }
 
-/// Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the gist-comment pair; the
-/// operation returns no content when the comment is deleted.
+    /// Removes a specific comment from a gist. Use `gist_id` and `comment_id` to identify the gist-comment pair; the
+    /// operation returns no content when the comment is deleted.
     @discardableResult
     public func deleteComment(
         gistId: String,
@@ -205,9 +276,11 @@ extension GistsNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
-/// `per_page` to paginate the results.
+extension GistsNamespace {
+    /// Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
+    /// `per_page` to paginate the results.
     public func listCommits(
         gistId: String,
         perPage: Int? = nil,
@@ -223,7 +296,24 @@ extension GistsNamespace {
         )
     }
 
-/// Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
+    /// Lists commits in a gist, including each commit's version, author, timestamp, and change counts. Use `page` and
+    /// `per_page` to paginate the results.
+    public func listCommitsPaginated(
+        gistId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistCommit, Swift.Error> {
+        return GistsMethods.gistsListCommitsPaginated(
+            config: config,
+            gistId: gistId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
     public func listForks(
         gistId: String,
         perPage: Int? = nil,
@@ -239,14 +329,30 @@ extension GistsNamespace {
         )
     }
 
-/// Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the gist to fork; the
-/// response contains the created fork.
+    /// Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
+    public func listForksPaginated(
+        gistId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistSimple, Swift.Error> {
+        return GistsMethods.gistsListForksPaginated(
+            config: config,
+            gistId: gistId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the gist to fork; the
+    /// response contains the created fork.
     public func fork(gistId: String, requestOptions: RequestOptions? = nil) async throws -> BaseGist {
         return try await GistsMethods.gistsFork(config: config, gistId: gistId, requestOptions: requestOptions)
     }
 
-/// Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist; a 204 response
-/// indicates that it is starred.
+    /// Checks whether the authenticated user has starred a gist. Use `gist_id` to identify the gist; a 204 response
+    /// indicates that it is starred.
     @discardableResult
     public func checkIsStarred(gistId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await GistsMethods.gistsCheckIsStarred(
@@ -255,26 +361,26 @@ extension GistsNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension GistsNamespace {
-/// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
-/// "HTTP method."
+    /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
+    /// see "HTTP method."
     @discardableResult
     public func star(gistId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await GistsMethods.gistsStar(config: config, gistId: gistId, requestOptions: requestOptions)
     }
 
-/// Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist whose star you want to
-/// remove; the operation returns no content.
+    /// Removes the authenticated user's star from a gist. Supply `gist_id` to identify the gist whose star you want to
+    /// remove; the operation returns no content.
     @discardableResult
     public func unstar(gistId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await GistsMethods.gistsUnstar(config: config, gistId: gistId, requestOptions: requestOptions)
     }
+}
 
-/// Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and revision; the
-/// `application/vnd.github.raw+json` media type returns the raw Markdown and is the default when you do not specify a
-/// media type.
+extension GistsNamespace {
+    /// Retrieves a specified revision of a gist. Supply `gist_id` and `sha` to identify the gist and revision; the
+    /// `application/vnd.github.raw+json` media type returns the raw Markdown and is the default when you do not specify
+    /// a media type.
     ///
     /// Gets a specified gist revision. This endpoint supports the following custom media types. For more information,
     /// see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you
@@ -292,8 +398,8 @@ extension GistsNamespace {
         )
     }
 
-/// Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and `per_page`
-/// to paginate the results. `per_page` accepts up to 100 results per page.
+    /// Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
+    /// `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
     ///
     /// Lists public gists for the specified user:
     public func listForUser(
@@ -304,6 +410,27 @@ extension GistsNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [BaseGist] {
         return try await GistsMethods.gistsListForUser(
+            config: config,
+            username: username,
+            since: since,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists public gists for the specified user. Use `since` to filter by last-updated time, and use `page` and
+    /// `per_page` to paginate the results. `per_page` accepts up to 100 results per page.
+    ///
+    /// Lists public gists for the specified user:
+    public func listForUserPaginated(
+        username: String,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<BaseGist, Swift.Error> {
+        return GistsMethods.gistsListForUserPaginated(
             config: config,
             username: username,
             since: since,

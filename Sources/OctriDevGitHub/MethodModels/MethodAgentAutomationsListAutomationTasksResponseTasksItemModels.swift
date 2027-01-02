@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentAutomationsListAutomationTasksResponseTasksItem: Codable {
+public struct AgentAutomationsListAutomationTasksResponseTasksItem: Codable, Sendable {
     /// Unique task identifier
     public var id: String
     /// Current state of the task, derived from its most recent session
@@ -159,7 +159,7 @@ public struct AgentAutomationsListAutomationTasksResponseTasksItemCreatorType: S
     public static let organization: Self = "organization"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersIssueAssigned: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersIssueAssigned: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Affected assignee logins matched case-insensitively.
@@ -218,7 +218,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersIssueAssignedWr
 }
 
 /// A page of tasks created by an automation.
-public struct AgentAutomationsListAutomationTasksResponse: Codable {
+public struct AgentAutomationsListAutomationTasksResponse: Codable, Sendable {
     /// Tasks created by the automation.
     public var tasks: [AgentAutomationsListAutomationTasksResponseTasksItem]
 
@@ -239,7 +239,7 @@ extension AgentAutomationsListAutomationTasksResponse {
 }
 
 /// Repository identity for an automation in cross-repository list responses.
-public struct AgentAutomationsListAutomationsResponseItemRepository: Codable {
+public struct AgentAutomationsListAutomationsResponseItemRepository: Codable, Sendable {
     /// The unique identifier of the repository.
     public var id: Int
     /// The repository owner login.
@@ -270,7 +270,7 @@ extension AgentAutomationsListAutomationsResponseItemRepository {
 }
 
 /// Custom agent metadata associated with this task
-public struct AgentAutomationsListAutomationTasksResponseTasksItemCustomAgent: Codable {
+public struct AgentAutomationsListAutomationTasksResponseTasksItemCustomAgent: Codable, Sendable {
     /// The custom agent's filename without the extension - for example, `performance-optimizer` for a
     /// `.github/agents/performance-optimizer.agent.md` custom agent.
     public var id: String?
@@ -292,7 +292,7 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemCustomAgent {
 }
 
 /// A full representation of an automation including all configuration fields.
-public struct AgentAutomationsCreateRepoAutomationResponse: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponse: Codable, Sendable {
     /// The unique identifier of the automation.
     public var id: String
     /// The name of the automation.
@@ -434,7 +434,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseWriteScope: SdkOpenEnu
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged: Codable {
+public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMerged: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -492,7 +492,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestMe
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestAssigned: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestAssigned: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -564,7 +564,7 @@ public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersSubIssueAdded: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersSubIssueAdded: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's

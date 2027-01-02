@@ -42,4 +42,67 @@ extension ReposMethods {
             errors: ["404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Get all the repository rulesets for an organization.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - targets: A comma-separated list of rule targets to filter by. If provided,
+    ///     only rulesets that apply to the specified targets will be returned. For
+    ///     example, `branch,tag,push`.
+    public static func reposGetOrgRulesetsPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        targets: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RepositoryRuleset, Swift.Error> {
+        sdkItems(
+            reposGetOrgRulesetsPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                targets: targets,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposGetOrgRulesetsPage: Sendable {
+        public let data: [RepositoryRuleset]
+        public let items: [RepositoryRuleset]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetOrgRulesetsPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        targets: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetOrgRulesetsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposGetOrgRulesets(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    targets: targets,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposGetOrgRulesetsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

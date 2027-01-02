@@ -3,73 +3,48 @@
 
 import Foundation
 
-// ReposNullable domain models
-
 /// Collaborator
-public struct NullableCollaborator: Codable {
-    /// Required `string` value serialized in the `login` wire field.
+public struct NullableCollaborator: Codable, Sendable {
     /// - Example: "octocat"
     public var login: String
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDQ6VXNlcjE="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
     /// - Example: "https://github.com/images/error/octocat_happy.gif"
     public var avatarUrl: String
-    /// Required `string` value serialized in the `gravatar_id` wire field.
     /// - Example: "41d064eb2195891e12d0413f63227ea7"
     public var gravatarId: String?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/users/octocat"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `followers_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/followers"
     public var followersUrl: String
-    /// Required `string` value serialized in the `following_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/following{/other_user}"
     public var followingUrl: String
-    /// Required `string` value serialized in the `gists_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/gists{/gist_id}"
     public var gistsUrl: String
-    /// Required `string` value serialized in the `starred_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/starred{/owner}{/repo}"
     public var starredUrl: String
-    /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/subscriptions"
     public var subscriptionsUrl: String
-    /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/orgs"
     public var organizationsUrl: String
-    /// Required `uri`-formatted value serialized in the `repos_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/repos"
     public var reposUrl: String
-    /// Required `string` value serialized in the `events_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/events{/privacy}"
     public var eventsUrl: String
-    /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/received_events"
     public var receivedEventsUrl: String
-    /// Required `string` value serialized in the `type` wire field.
     /// - Example: "User"
     public var type: String
-    /// Required `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool
-    /// Required `string` value serialized in the `role_name` wire field.
     /// - Example: "admin"
     public var roleName: String
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: NullableCollaboratorPermissions?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     /// - Example: "public"
     public var userViewType: String?
 
@@ -195,17 +170,13 @@ extension NullableCollaborator {
 }
 
 /// Code of Conduct Simple
-public struct NullableCodeOfConductSimple: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct NullableCodeOfConductSimple: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/github/docs/community/code_of_conduct"
     public var url: String
-    /// Required `string` value serialized in the `key` wire field.
     /// - Example: "citizen_code_of_conduct"
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "Citizen Code of Conduct"
     public var name: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/docs/blob/main/CODE_OF_CONDUCT.md"
     public var htmlUrl: String?
 
@@ -242,17 +213,11 @@ extension NullableCodeOfConductSimple {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct NullableCollaboratorPermissions: Codable {
-    /// Required `boolean` value serialized in the `pull` wire field.
+public struct NullableCollaboratorPermissions: Codable, Sendable {
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Required `boolean` value serialized in the `admin` wire field.
     public var admin: Bool
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -283,11 +248,8 @@ extension NullableCollaboratorPermissions {
     }
 }
 
-/// Typed representation of the `NullableCommunityHealthFile` API schema.
-public struct NullableCommunityHealthFile: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct NullableCommunityHealthFile: Codable, Sendable {
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
 
     enum CodingKeys: String, CodingKey {

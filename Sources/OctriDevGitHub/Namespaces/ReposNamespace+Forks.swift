@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page` and
-/// `per_page` to paginate the results.
+    /// Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page`
+    /// and `per_page` to paginate the results.
     public func listForks(
         owner: String,
         repo: String,
@@ -29,11 +29,32 @@ extension ReposNamespace {
         )
     }
 
-/// Create a fork for the authenticated user. > [!NOTE] > Forking a Repository happens asynchronously. You may have to
-/// wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to
-/// contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api). > [!NOTE] > Although this
-/// endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all
-/// repositories and on the source account with access to the source repository.
+    /// Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page`
+    /// and `per_page` to paginate the results.
+    public func listForksPaginated(
+        owner: String,
+        repo: String,
+        sort: ReposListForksSort? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        return ReposMethods.reposListForksPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            sort: sort,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Create a fork for the authenticated user. > [!NOTE] > Forking a Repository happens asynchronously. You may have
+    /// to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be
+    /// sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api). > [!NOTE] > Although
+    /// this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to
+    /// all repositories and on the source account with access to the source repository.
     public func createFork(
         owner: String,
         repo: String,

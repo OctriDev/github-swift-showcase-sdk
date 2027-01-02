@@ -3,15 +3,9 @@
 
 import Foundation
 
-// Gists domain models
-
-/// Optional object value serialized in the `change_status` wire field.
-public struct GistHistoryChangeStatus: Codable {
-    /// Optional `integer` value serialized in the `total` wire field.
+public struct GistHistoryChangeStatus: Codable, Sendable {
     public var total: Int?
-    /// Optional `integer` value serialized in the `additions` wire field.
     public var additions: Int?
-    /// Optional `integer` value serialized in the `deletions` wire field.
     public var deletions: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -36,7 +30,7 @@ extension GistHistoryChangeStatus {
     }
 }
 
-public struct GistSimpleFilesValue: Codable {
+public struct GistSimpleFilesValue: Codable, Sendable {
     public var filename: String?
     public var type: String?
     public var language: String?
@@ -93,13 +87,9 @@ extension GistSimpleFilesValue {
     }
 }
 
-/// Optional object value serialized in the `block` wire field.
-public struct ForbiddenGistBlock: Codable {
-    /// Optional `string` value serialized in the `reason` wire field.
+public struct ForbiddenGistBlock: Codable, Sendable {
     public var reason: String?
-    /// Optional `string` value serialized in the `created_at` wire field.
     public var createdAt: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -125,50 +115,30 @@ extension ForbiddenGistBlock {
 }
 
 /// Gist Simple
-public struct GistSimple: Codable, SdkResource {
-    /// Optional array value serialized in the `forks` wire field.
+public struct GistSimple: Codable, Sendable, SdkResource {
     public var forks: [GistSimpleForksItem]?
-    /// Optional array value serialized in the `history` wire field.
     public var history: [GistHistory]?
     /// Gist
     public var forkOf: GistSimpleForkOf?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `forks_url` wire field.
     public var forksUrl: String?
-    /// Optional `string` value serialized in the `commits_url` wire field.
     public var commitsUrl: String?
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `git_pull_url` wire field.
     public var gitPullUrl: String?
-    /// Optional `string` value serialized in the `git_push_url` wire field.
     public var gitPushUrl: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional object value serialized in the `files` wire field.
     public var files: [String: GistSimpleFilesValue?]?
-    /// Optional `boolean` value serialized in the `public` wire field.
     public var `public`: Bool?
-    /// Optional `string` value serialized in the `created_at` wire field.
     public var createdAt: String?
-    /// Optional `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Optional `integer` value serialized in the `comments` wire field.
     public var comments: Int?
-    /// Optional `boolean` value serialized in the `comments_enabled` wire field.
     public var commentsEnabled: Bool?
-    /// Optional `string` value serialized in the `user` wire field.
     public var user: String?
-    /// Optional `string` value serialized in the `comments_url` wire field.
     public var commentsUrl: String?
     /// A GitHub user.
     public var owner: SimpleUser?
-    /// Optional `boolean` value serialized in the `truncated` wire field.
     public var truncated: Bool?
     public var sdkResource = SdkResourceContext()
 
@@ -274,17 +244,12 @@ extension GistSimple {
     }
 }
 
-/// Required object value serialized in the `forks[]` wire field.
-public struct GistSimpleForksItem: Codable {
-    /// Optional `string` value serialized in the `id` wire field.
+public struct GistSimpleForksItem: Codable, Sendable {
     public var id: String?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
     /// Public User
     public var user: PublicUser?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
 
     enum CodingKeys: String, CodingKey {
@@ -340,48 +305,29 @@ extension GistSimpleForksItem {
 }
 
 /// Base Gist
-public struct BaseGist: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct BaseGist: Codable, Sendable, SdkResource {
     public var url: String
-    /// Required `uri`-formatted value serialized in the `forks_url` wire field.
     public var forksUrl: String
-    /// Required `uri`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `git_pull_url` wire field.
     public var gitPullUrl: String
-    /// Required `uri`-formatted value serialized in the `git_push_url` wire field.
     public var gitPushUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required object value serialized in the `files` wire field.
     public var files: [String: BaseGistFilesValue]
-    /// Required `boolean` value serialized in the `public` wire field.
     public var `public`: Bool
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
     /// A GitHub user.
     public var user: NullableSimpleUser?
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Optional `boolean` value serialized in the `comments_enabled` wire field.
     public var commentsEnabled: Bool?
     /// A GitHub user.
     public var owner: SimpleUser?
-    /// Optional `boolean` value serialized in the `truncated` wire field.
     public var truncated: Bool?
-    /// Optional array value serialized in the `forks` wire field.
     public var forks: [JSONValue]?
-    /// Optional array value serialized in the `history` wire field.
     public var history: [JSONValue]?
     public var sdkResource = SdkResourceContext()
 
@@ -500,14 +446,11 @@ extension BaseGist {
 }
 
 /// A comment made to a gist.
-public struct GistComment: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct GistComment: Codable, Sendable, SdkResource {
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDExOkdpc3RDb21tZW50MQ=="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/gists/a6db0bec360bb87e9418/comments/1"
     public var url: String
     /// The comment text.
@@ -515,10 +458,8 @@ public struct GistComment: Codable, SdkResource {
     public var body: String
     /// A GitHub user.
     public var user: NullableSimpleUser?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-04-18T23:23:56Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-04-18T23:23:56Z"
     public var updatedAt: Date
     /// How the author is associated with the repository.
@@ -577,5 +518,60 @@ extension GistComment {
             try validateLength("body", self.body, min: nil, max: 65535)
             try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
             try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+    }
+}
+
+/// Gist History
+public struct GistHistory: Codable, Sendable {
+    /// A GitHub user.
+    public var user: NullableSimpleUser?
+    public var version: String?
+    public var committedAt: Date?
+    public var changeStatus: GistHistoryChangeStatus?
+    public var url: String?
+
+    enum CodingKeys: String, CodingKey {
+        case user
+        case version
+        case committedAt = "committed_at"
+        case changeStatus = "change_status"
+        case url
+    }
+
+    public init(
+        user: NullableSimpleUser? = nil,
+        version: String? = nil,
+        committedAt: Date? = nil,
+        changeStatus: GistHistoryChangeStatus? = nil,
+        url: String? = nil
+    ) throws {
+        self.user = user
+        self.version = version
+        self.committedAt = committedAt
+        self.changeStatus = changeStatus
+        self.url = url
+        if let value = self.committedAt {
+            try sdkValidateDateTime("committed_at", sdkWireString(value))
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
+    }
+}
+
+extension GistHistory {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.user = try container.sdkDecodeIfPresent(.user)
+        self.version = try container.sdkDecodeIfPresent(.version)
+        self.committedAt = try container.sdkDecodeIfPresent(.committedAt)
+        self.changeStatus = try container.sdkDecodeIfPresent(.changeStatus)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        if let value = self.committedAt {
+            try sdkValidateDateTime("committed_at", sdkWireString(value))
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
     }
 }

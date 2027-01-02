@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewSubmitted domain models
-
 extension WebhookPullRequestReviewSubmittedPullRequestBaseRepo {
     // swiftlint:disable:next function_body_length
     public init(
@@ -244,9 +242,7 @@ extension WebhookPullRequestReviewSubmittedPullRequestBaseRepo {
     }
 }
 
-/// Required object value serialized in the `statuses` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestLinksStatuses: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestLinksStatuses: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -265,9 +261,7 @@ extension WebhookPullRequestReviewSubmittedPullRequestLinksStatuses {
     }
 }
 
-/// Required object value serialized in the `review_comment` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestLinksReviewComment: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestLinksReviewComment: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -287,38 +281,26 @@ extension WebhookPullRequestReviewSubmittedPullRequestLinksReviewComment {
 }
 
 /// A collection of related issues and pull requests.
-public struct WebhookPullRequestReviewSubmittedPullRequestMilestone: Codable {
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestMilestone: Codable, Sendable {
     public var closedAt: Date?
-    /// Required `integer` value serialized in the `closed_issues` wire field.
     public var closedIssues: Int
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required object value serialized in the `creator` wire field.
+    /// User
     public var creator: WebhookPullRequestReviewSubmittedPullRequestMilestoneCreator?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `date-time`-formatted value serialized in the `due_on` wire field.
     public var dueOn: Date?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// The number of the milestone.
     public var number: Int
-    /// Required `integer` value serialized in the `open_issues` wire field.
     public var openIssues: Int
     /// The state of the milestone.
     public var state: WebhookPullRequestReviewSubmittedPullRequestMilestoneState
     /// The title of the milestone.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -417,19 +399,14 @@ extension WebhookPullRequestReviewSubmittedPullRequestMilestone {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestLabelsItem: Codable {
+public struct WebhookPullRequestReviewSubmittedPullRequestLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -478,23 +455,22 @@ extension WebhookPullRequestReviewSubmittedPullRequestLabelsItem {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestLinks: Codable {
-    /// Required object value serialized in the `comments` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestLinks: Codable, Sendable {
+    /// Link
     public var comments: WebhookPullRequestReviewSubmittedPullRequestLinksComments
-    /// Required object value serialized in the `commits` wire field.
+    /// Link
     public var commits: WebhookPullRequestReviewSubmittedPullRequestLinksCommits
-    /// Required object value serialized in the `html` wire field.
+    /// Link
     public var html: WebhookPullRequestReviewSubmittedPullRequestLinksHtml
-    /// Required object value serialized in the `issue` wire field.
+    /// Link
     public var issue: WebhookPullRequestReviewSubmittedPullRequestLinksIssue
-    /// Required object value serialized in the `review_comment` wire field.
+    /// Link
     public var reviewComment: WebhookPullRequestReviewSubmittedPullRequestLinksReviewComment
-    /// Required object value serialized in the `review_comments` wire field.
+    /// Link
     public var reviewComments: WebhookPullRequestReviewSubmittedPullRequestLinksReviewComments
-    /// Required object value serialized in the `self` wire field.
+    /// Link
     public var `self`: WebhookPullRequestReviewSubmittedPullRequestLinksSelf
-    /// Required object value serialized in the `statuses` wire field.
+    /// Link
     public var statuses: WebhookPullRequestReviewSubmittedPullRequestLinksStatuses
 
     enum CodingKeys: String, CodingKey {
@@ -543,17 +519,13 @@ extension WebhookPullRequestReviewSubmittedPullRequestLinks {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestBase: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestBase: Codable, Sendable {
     public var label: String
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A git repository
     public var repo: WebhookPullRequestReviewSubmittedPullRequestBaseRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestReviewSubmittedPullRequestBaseUser?
 
     enum CodingKeys: String, CodingKey {
@@ -602,7 +574,6 @@ public struct WebhookPullRequestReviewSubmittedPullRequestBaseRepoMergeCommitMes
     public static let blank: Self = "BLANK"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewSubmittedPullRequestAssigneesItemType: SdkOpenEnum {
     public let rawValue: String
 
@@ -612,4 +583,25 @@ public struct WebhookPullRequestReviewSubmittedPullRequestAssigneesItemType: Sdk
     public static let user: Self = "User"
     public static let organization: Self = "Organization"
     public static let mannequin: Self = "Mannequin"
+}
+
+public struct WebhookPullRequestReviewSubmittedPullRequestUserType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
+    public static let mannequin: Self = "Mannequin"
+}
+
+public struct WebhookPullRequestReviewSubmittedPullRequestHeadUserType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
 }

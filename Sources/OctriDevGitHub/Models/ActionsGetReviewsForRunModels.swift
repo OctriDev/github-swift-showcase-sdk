@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Actions domain models
-
 /// An entry in the reviews log for environment deployments
-public struct EnvironmentApprovals: Codable, SdkResource {
+public struct EnvironmentApprovals: Codable, Sendable, SdkResource {
     /// The list of environments that were approved or rejected
     public var environments: [EnvironmentApprovalsEnvironmentsItem]
     /// Whether deployment to the environment(s) was approved or rejected or pending (with comments)
@@ -49,21 +47,17 @@ extension EnvironmentApprovals {
     }
 }
 
-/// Required object value serialized in the `environments[]` wire field.
-public struct EnvironmentApprovalsEnvironmentsItem: Codable {
+public struct EnvironmentApprovalsEnvironmentsItem: Codable, Sendable {
     /// The id of the environment.
     /// - Example: 56780428
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     /// - Example: "MDExOkVudmlyb25tZW50NTY3ODA0Mjg="
     public var nodeId: String?
     /// The name of the environment.
     /// - Example: "staging"
     public var name: String?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/environments/staging"
     public var url: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/hello-world/deployments/activity_log?environments_filter=staging"
     public var htmlUrl: String?
     /// The time that the environment was created, in ISO 8601 format.

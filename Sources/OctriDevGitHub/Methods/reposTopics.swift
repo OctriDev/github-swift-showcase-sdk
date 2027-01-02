@@ -41,4 +41,70 @@ extension ReposMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResource()
     }
+
+    /// Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func reposGetAllTopicsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<String, Swift.Error> {
+        sdkItems(
+            reposGetAllTopicsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposGetAllTopicsPage: Sendable {
+        public let data: Topic
+        public let items: [String]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetAllTopicsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetAllTopicsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await reposGetAllTopics(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.names
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(ReposGetAllTopicsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

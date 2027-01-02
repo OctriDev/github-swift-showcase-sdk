@@ -26,6 +26,13 @@ extension Date: SdkWireConvertible {
     }
 }
 
+/// A whole number has no fraction: an API that reads an integer refuses `10.0`.
+extension Double: SdkWireConvertible {
+    public var sdkWireValue: String {
+        Int64(exactly: self).map { String($0) } ?? String(self)
+    }
+}
+
 /// OpenAPI `format: byte` values are base64 strings on the wire while the
 /// public SDK surface exposes Foundation `Data`.
 extension Data: SdkWireConvertible {
@@ -44,7 +51,7 @@ extension JSONValue: SdkWireConvertible {
         case let .int(value):
             return String(value)
         case let .double(value):
-            return String(value)
+            return value.sdkWireValue
         case let .bool(value):
             return value ? "true" : "false"
         case .null:

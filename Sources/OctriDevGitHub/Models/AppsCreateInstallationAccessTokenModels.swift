@@ -3,28 +3,19 @@
 
 import Foundation
 
-// Apps domain models
-
 /// Authentication token for a GitHub App installed on a user or org.
-public struct InstallationToken: Codable, SdkResource {
-    /// Required `string` value serialized in the `token` wire field.
+public struct InstallationToken: Codable, Sendable, SdkResource {
     public var token: String
-    /// Required `string` value serialized in the `expires_at` wire field.
     public var expiresAt: String
     /// The permissions granted to the fine-grained access token.
     /// - Example: {"contents":"read","issues":"read","deployments":"write","single_file":"read"}
     public var permissions: AppPermissions?
-    /// Optional enumerated value serialized in the `repository_selection` wire field.
     public var repositorySelection: InstallationTokenRepositorySelection?
-    /// Optional array value serialized in the `repositories` wire field.
     public var repositories: [Repository]?
-    /// Optional `string` value serialized in the `single_file` wire field.
     /// - Example: "README.md"
     public var singleFile: String?
-    /// Optional `boolean` value serialized in the `has_multiple_single_files` wire field.
     /// - Example: true
     public var hasMultipleSingleFiles: Bool?
-    /// Optional array value serialized in the `single_file_paths` wire field.
     /// - Example: ["config.yml",".github/issue_TEMPLATE.md"]
     public var singleFilePaths: [String]?
     public var sdkResource = SdkResourceContext()
@@ -75,7 +66,6 @@ extension InstallationToken {
     }
 }
 
-/// Optional enumerated value serialized in the `repository_selection` wire field.
 public struct InstallationTokenRepositorySelection: SdkOpenEnum {
     public let rawValue: String
 

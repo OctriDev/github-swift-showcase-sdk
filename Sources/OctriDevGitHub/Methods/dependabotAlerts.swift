@@ -10,7 +10,7 @@ import Foundation
 public enum DependabotMethods {}
 
 extension DependabotMethods {
-    public struct DependabotListAlertsForEnterpriseOptions: Codable {
+    public struct DependabotListAlertsForEnterpriseOptions: Codable, Sendable {
         public var enterprise: String
         public var classification: String?
         public var state: String?
@@ -136,7 +136,7 @@ extension DependabotMethods {
                 SdkQueryParameter("ecosystem", value: options.ecosystem),
                 SdkQueryParameter("package", value: options.package),
                 SdkQueryParameter("epss_percentage", value: options.epssPercentage),
-                SdkQueryParameter("has", value: options.has),
+                SdkQueryParameter("has", object: options.has, style: "form", explode: true),
                 SdkQueryParameter("assignee", value: options.assignee),
                 SdkQueryParameter("scope", value: options.scope),
                 SdkQueryParameter("relationship", value: options.relationship),

@@ -3,17 +3,10 @@
 
 import Foundation
 
-// WebhookRepositoryRulesetEdited domain models
-
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges: Codable {
-    /// Optional object value serialized in the `condition_type` wire field.
+public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges: Codable, Sendable {
     public var conditionType: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType?
-    /// Optional object value serialized in the `target` wire field.
     public var target: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget?
-    /// Optional object value serialized in the `include` wire field.
     public var include: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude?
-    /// Optional object value serialized in the `exclude` wire field.
     public var exclude: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude?
 
     enum CodingKeys: String, CodingKey {
@@ -46,13 +39,9 @@ extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges {
     }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges: Codable {
-    /// Optional object value serialized in the `configuration` wire field.
+public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges: Codable, Sendable {
     public var configuration: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration?
-    /// Optional object value serialized in the `rule_type` wire field.
     public var ruleType: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType?
-    /// Optional object value serialized in the `pattern` wire field.
     public var pattern: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern?
 
     enum CodingKeys: String, CodingKey {
@@ -81,9 +70,7 @@ extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges {
     }
 }
 
-/// Optional object value serialized in the `configuration` wire field.
-public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfiguration: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -102,9 +89,7 @@ extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesConfigurat
     }
 }
 
-/// Optional object value serialized in the `pattern` wire field.
-public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -123,9 +108,7 @@ extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesPattern {
     }
 }
 
-/// Optional object value serialized in the `target` wire field.
-public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarget: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -144,15 +127,10 @@ extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesTarge
     }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookRepositoryRulesetEditedChanges: Codable {
-    /// Optional object value serialized in the `name` wire field.
+public struct WebhookRepositoryRulesetEditedChanges: Codable, Sendable {
     public var name: WebhookRepositoryRulesetEditedChangesName?
-    /// Optional object value serialized in the `enforcement` wire field.
     public var enforcement: WebhookRepositoryRulesetEditedChangesEnforcement?
-    /// Optional object value serialized in the `conditions` wire field.
     public var conditions: WebhookRepositoryRulesetEditedChangesConditions?
-    /// Optional object value serialized in the `rules` wire field.
     public var rules: WebhookRepositoryRulesetEditedChangesRules?
 
     enum CodingKeys: String, CodingKey {
@@ -185,9 +163,7 @@ extension WebhookRepositoryRulesetEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `enforcement` wire field.
-public struct WebhookRepositoryRulesetEditedChangesEnforcement: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesEnforcement: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -206,13 +182,9 @@ extension WebhookRepositoryRulesetEditedChangesEnforcement {
     }
 }
 
-/// Optional object value serialized in the `rules` wire field.
-public struct WebhookRepositoryRulesetEditedChangesRules: Codable {
-    /// Optional array value serialized in the `added` wire field.
+public struct WebhookRepositoryRulesetEditedChangesRules: Codable, Sendable {
     public var added: [RepositoryRule]?
-    /// Optional array value serialized in the `deleted` wire field.
     public var deleted: [RepositoryRule]?
-    /// Optional array value serialized in the `updated` wire field.
     public var updated: [WebhookRepositoryRulesetEditedChangesRulesUpdatedItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -241,9 +213,7 @@ extension WebhookRepositoryRulesetEditedChangesRules {
     }
 }
 
-/// Optional object value serialized in the `rule_type` wire field.
-public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -262,9 +232,7 @@ extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChangesRuleType {
     }
 }
 
-/// Optional object value serialized in the `condition_type` wire field.
-public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesConditionType: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -283,13 +251,9 @@ extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesCondi
     }
 }
 
-/// Optional object value serialized in the `conditions` wire field.
-public struct WebhookRepositoryRulesetEditedChangesConditions: Codable {
-    /// Optional array value serialized in the `added` wire field.
+public struct WebhookRepositoryRulesetEditedChangesConditions: Codable, Sendable {
     public var added: [RepositoryRulesetConditions]?
-    /// Optional array value serialized in the `deleted` wire field.
     public var deleted: [RepositoryRulesetConditions]?
-    /// Optional array value serialized in the `updated` wire field.
     public var updated: [WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -318,9 +282,7 @@ extension WebhookRepositoryRulesetEditedChangesConditions {
     }
 }
 
-/// Optional object value serialized in the `include` wire field.
-public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude: Codable {
-    /// Optional array value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclude: Codable, Sendable {
     public var from: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -339,9 +301,7 @@ extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesInclu
     }
 }
 
-/// Optional object value serialized in the `exclude` wire field.
-public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude: Codable {
-    /// Optional array value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclude: Codable, Sendable {
     public var from: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -360,9 +320,7 @@ extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChangesExclu
     }
 }
 
-/// Optional object value serialized in the `name` wire field.
-public struct WebhookRepositoryRulesetEditedChangesName: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryRulesetEditedChangesName: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -381,11 +339,9 @@ extension WebhookRepositoryRulesetEditedChangesName {
     }
 }
 
-/// Required object value serialized in the `updated[]` wire field.
-public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItem: Codable {
+public struct WebhookRepositoryRulesetEditedChangesRulesUpdatedItem: Codable, Sendable {
     /// A repository rule.
     public var rule: RepositoryRule?
-    /// Optional object value serialized in the `changes` wire field.
     public var changes: WebhookRepositoryRulesetEditedChangesRulesUpdatedItemChanges?
 
     enum CodingKeys: String, CodingKey {
@@ -410,9 +366,7 @@ extension WebhookRepositoryRulesetEditedChangesRulesUpdatedItem {
     }
 }
 
-/// Typed representation of the `WebhookRepositoryRulesetEdited` API schema.
-public struct WebhookRepositoryRulesetEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookRepositoryRulesetEdited: Codable, Sendable {
     public var action: WebhookRepositoryRulesetEditedAction
     /// A set of rules to apply when specified conditions are met.
     public var repositoryRuleset: RepositoryRuleset
@@ -431,7 +385,6 @@ public struct WebhookRepositoryRulesetEdited: Codable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks?
-    /// Optional object value serialized in the `changes` wire field.
     public var changes: WebhookRepositoryRulesetEditedChanges?
 
     enum CodingKeys: String, CodingKey {
@@ -480,11 +433,9 @@ extension WebhookRepositoryRulesetEdited {
     }
 }
 
-/// Required object value serialized in the `updated[]` wire field.
-public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem: Codable {
+public struct WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem: Codable, Sendable {
     /// Parameters for a repository ruleset ref name condition
     public var condition: RepositoryRulesetConditions?
-    /// Optional object value serialized in the `changes` wire field.
     public var changes: WebhookRepositoryRulesetEditedChangesConditionsUpdatedItemChanges?
 
     enum CodingKeys: String, CodingKey {
@@ -509,7 +460,6 @@ extension WebhookRepositoryRulesetEditedChangesConditionsUpdatedItem {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookRepositoryRulesetEditedAction: SdkOpenEnum {
     public let rawValue: String
 

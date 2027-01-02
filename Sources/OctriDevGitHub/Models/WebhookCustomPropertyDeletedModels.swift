@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookCustomPropertyDeleted domain models
-
-/// Required object value serialized in the `definition` wire field.
-public struct WebhookCustomPropertyDeletedDefinition: Codable {
+public struct WebhookCustomPropertyDeletedDefinition: Codable, Sendable {
     /// The name of the property that was deleted.
     public var propertyName: String
 
@@ -26,11 +23,8 @@ extension WebhookCustomPropertyDeletedDefinition {
     }
 }
 
-/// Typed representation of the `WebhookCustomPropertyDeleted` API schema.
-public struct WebhookCustomPropertyDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookCustomPropertyDeleted: Codable, Sendable {
     public var action: WebhookCustomPropertyDeletedAction
-    /// Required object value serialized in the `definition` wire field.
     public var definition: WebhookCustomPropertyDeletedDefinition
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -83,7 +77,6 @@ extension WebhookCustomPropertyDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookCustomPropertyDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

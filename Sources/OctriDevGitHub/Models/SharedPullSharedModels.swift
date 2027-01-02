@@ -3,15 +3,9 @@
 
 import Foundation
 
-// SharedPull domain models
-
-/// Required object value serialized in the `repo` wire field.
-public struct PullRequestMinimalBaseRepo: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct PullRequestMinimalBaseRepo: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
 
     enum CodingKeys: String, CodingKey {
@@ -36,15 +30,11 @@ extension PullRequestMinimalBaseRepo {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct PullRequestSimpleBase: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct PullRequestSimpleBase: Codable, Sendable {
     public var label: String
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A repository on GitHub.
     public var repo: Repository
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
     /// A GitHub user.
     public var user: NullableSimpleUser?
@@ -78,7 +68,7 @@ extension PullRequestSimpleBase {
 }
 
 /// Pull Request Review Comments are comments on a portion of the Pull Request's diff.
-public struct PullRequestReviewComment: Codable, SdkResource {
+public struct PullRequestReviewComment: Codable, Sendable, SdkResource {
     /// URL for the pull request review comment
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/comments/1"
     public var url: String
@@ -108,10 +98,8 @@ public struct PullRequestReviewComment: Codable, SdkResource {
     /// The text of the comment.
     /// - Example: "We should probably include a check for null values here."
     public var body: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-04-14T16:00:49Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-04-14T16:00:49Z"
     public var updatedAt: Date
     /// HTML URL for the pull request review comment.
@@ -123,7 +111,6 @@ public struct PullRequestReviewComment: Codable, SdkResource {
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation
-    /// Required object value serialized in the `_links` wire field.
     public var links: PullRequestReviewCommentLinks
     /// The line index in the diff to which the comment applies. This field is closing down; use `line` instead.
     /// - Example: 1
@@ -154,12 +141,10 @@ public struct PullRequestReviewComment: Codable, SdkResource {
     public var side: PullRequestReviewCommentSide?
     /// The level at which the comment is targeted, can be a diff line or a file.
     public var subjectType: PullRequestReviewCommentSubjectType?
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reaction Rollup
     public var reactions: ReactionRollup?
-    /// Optional `string` value serialized in the `body_html` wire field.
     /// - Example: "\"<p>comment body</p>\""
     public var bodyHtml: String?
-    /// Optional `string` value serialized in the `body_text` wire field.
     /// - Example: "\"comment body\""
     public var bodyText: String?
     public var sdkResource = SdkResourceContext()
@@ -302,8 +287,7 @@ extension PullRequestReviewComment {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct PullRequestStackBase: Codable {
+public struct PullRequestStackBase: Codable, Sendable {
     /// The base ref of the stack this pull request belongs to.
     public var ref: String
     /// The base SHA of the stack this pull request belongs to.
@@ -328,8 +312,7 @@ extension PullRequestStackBase {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct PullRequestSimpleLinks: Codable {
+public struct PullRequestSimpleLinks: Codable, Sendable {
     /// Hypermedia Link
     public var comments: Link
     /// Hypermedia Link
@@ -393,9 +376,7 @@ extension PullRequestSimpleLinks {
     }
 }
 
-/// Required object value serialized in the `html` wire field.
-public struct PullRequestReviewCommentLinksHtml: Codable {
-    /// Required `uri`-formatted value serialized in the `href` wire field.
+public struct PullRequestReviewCommentLinksHtml: Codable, Sendable {
     /// - Example: "https://github.com/octocat/Hello-World/pull/1#discussion-diff-1"
     public var href: String
 
@@ -417,9 +398,7 @@ extension PullRequestReviewCommentLinksHtml {
     }
 }
 
-/// Required object value serialized in the `pull_request` wire field.
-public struct PullRequestReviewCommentLinksPullRequest: Codable {
-    /// Required `uri`-formatted value serialized in the `href` wire field.
+public struct PullRequestReviewCommentLinksPullRequest: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/1"
     public var href: String
 
@@ -441,13 +420,9 @@ extension PullRequestReviewCommentLinksPullRequest {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct PullRequestMinimalBase: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct PullRequestMinimalBase: Codable, Sendable {
     public var ref: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required object value serialized in the `repo` wire field.
     public var repo: PullRequestMinimalBaseRepo
 
     enum CodingKeys: String, CodingKey {
@@ -472,15 +447,11 @@ extension PullRequestMinimalBase {
     }
 }
 
-/// Required object value serialized in the `head` wire field.
-public struct PullRequestSimpleHead: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct PullRequestSimpleHead: Codable, Sendable {
     public var label: String
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A repository on GitHub.
     public var repo: Repository
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
     /// A GitHub user.
     public var user: NullableSimpleUser?
@@ -513,13 +484,9 @@ extension PullRequestSimpleHead {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct PullRequestReviewCommentLinks: Codable {
-    /// Required object value serialized in the `self` wire field.
+public struct PullRequestReviewCommentLinks: Codable, Sendable {
     public var `self`: PullRequestReviewCommentLinksSelf
-    /// Required object value serialized in the `html` wire field.
     public var html: PullRequestReviewCommentLinksHtml
-    /// Required object value serialized in the `pull_request` wire field.
     public var pullRequest: PullRequestReviewCommentLinksPullRequest
 
     enum CodingKeys: String, CodingKey {
@@ -548,13 +515,9 @@ extension PullRequestReviewCommentLinks {
     }
 }
 
-/// Required object value serialized in the `head` wire field.
-public struct PullRequestMinimalHead: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct PullRequestMinimalHead: Codable, Sendable {
     public var ref: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required object value serialized in the `repo` wire field.
     public var repo: PullRequestMinimalHeadRepo
 
     enum CodingKeys: String, CodingKey {
@@ -579,9 +542,7 @@ extension PullRequestMinimalHead {
     }
 }
 
-/// Required object value serialized in the `self` wire field.
-public struct PullRequestReviewCommentLinksSelf: Codable {
-    /// Required `uri`-formatted value serialized in the `href` wire field.
+public struct PullRequestReviewCommentLinksSelf: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/comments/1"
     public var href: String
 
@@ -600,5 +561,51 @@ extension PullRequestReviewCommentLinksSelf {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.href = try container.sdkDecodeRequired(.href)
             try sdkValidateUri("href", self.href)
+    }
+}
+
+/// The stack information associated with a pull request.
+public struct PullRequestStack: Codable, Sendable {
+    public var base: PullRequestStackBase
+    /// The total number of pull requests in the stack.
+    public var size: Int?
+    /// The one-based position of this pull request within the stack, where 1 is the bottom of the stack.
+    public var position: Int?
+    /// The ID of the stack that this pull request belongs to.
+    public var id: Int?
+    /// The number of the stack that this pull request belongs to.
+    public var number: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case base
+        case size
+        case position
+        case id
+        case number
+    }
+
+    public init(
+        base: PullRequestStackBase,
+        size: Int? = nil,
+        position: Int? = nil,
+        id: Int? = nil,
+        number: Int? = nil
+    ) {
+        self.base = base
+        self.size = size
+        self.position = position
+        self.id = id
+        self.number = number
+    }
+}
+
+extension PullRequestStack {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.base = try container.sdkDecodeRequired(.base)
+        self.size = try container.sdkDecodeIfPresent(.size)
+        self.position = try container.sdkDecodeIfPresent(.position)
+        self.id = try container.sdkDecodeIfPresent(.id)
+        self.number = try container.sdkDecodeIfPresent(.number)
     }
 }

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionsActionsRunner domain models
-
-/// Typed representation of the `ActionsRunnerJitconfig` API schema.
-public struct ActionsRunnerJitconfig: Codable, SdkResource {
+public struct ActionsRunnerJitconfig: Codable, Sendable, SdkResource {
     /// A self hosted runner
     public var runner: Runner
     /// The base64 encoded runner configuration.
@@ -32,11 +29,8 @@ extension ActionsRunnerJitconfig {
     }
 }
 
-/// Typed representation of the `ActionsRunnerLabels` API schema.
-public struct ActionsRunnerLabels: Codable, SdkResource {
-    /// Required `integer` value serialized in the `total_count` wire field.
+public struct ActionsRunnerLabels: Codable, Sendable, SdkResource {
     public var totalCount: Int
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [RunnerLabel]
     public var sdkResource = SdkResourceContext()
 
@@ -59,11 +53,8 @@ extension ActionsRunnerLabels {
     }
 }
 
-/// Typed representation of the `ActionsRunnerLabelsReadonly` API schema.
-public struct ActionsRunnerLabelsReadonly: Codable, SdkResource {
-    /// Required `integer` value serialized in the `total_count` wire field.
+public struct ActionsRunnerLabelsReadonly: Codable, Sendable, SdkResource {
     public var totalCount: Int
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [RunnerLabel]
     public var sdkResource = SdkResourceContext()
 

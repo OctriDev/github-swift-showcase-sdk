@@ -47,49 +47,65 @@ extension DependabotMethods {
         return responseEnvelope.sdkResource()
     }
 
-    /// Updates repositories according to the list of repositories that enterprise admins have given Dependabot access
-    /// to when they've updated dependencies across organizations in the enterprise. The authenticated user must be an
-    /// enterprise owner to use this endpoint. **Example request body:** ```json { "repository_ids_to_add": [123, 456],
-    /// "repository_ids_to_remove": [789] } ``` > [!NOTE] > The "Enterprise administration" fine-grained permission is
-    /// not available to callers. To use this API, you must use an OAuth app token or a personal access token (classic).
+    /// Lists repositories that enterprise admins have allowed Dependabot to access when updating dependencies across
+    /// organizations in the enterprise. The authenticated user must be an enterprise owner to use this endpoint. >
+    /// [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
+    /// you must use an OAuth app token or a personal access token (classic).
     ///
     /// - Parameters:
     ///   - enterprise: The slug version of the enterprise name.
-    ///   - repositoryIdsToAdd: List of repository IDs to add.
-    ///   - repositoryIdsToRemove: List of repository IDs to remove.
-    public static func dependabotUpdateRepositoryAccessForEnterprise(
+    ///   - page: The page number of results to fetch.
+    ///   - perPage: Number of results per page.
+    public static func dependabotRepositoryAccessForEnterprisePaginated(
         config: ClientConfig,
         enterprise: String,
-        repositoryIdsToAdd: [Int]? = nil,
-        repositoryIdsToRemove: [Int]? = nil,
+        page: Int? = nil,
+        perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let requestBody = DependabotUpdateRepositoryAccessForEnterpriseRequestBody(
-            repositoryIdsToAdd: repositoryIdsToAdd,
-            repositoryIdsToRemove: repositoryIdsToRemove
-        )
-
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PATCH",
-            ["/enterprises/", sdkPathParameter("enterprise", enterprise), "/dependabot/repository-access"].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .empty,
-            operationId: "dependabotUpdateRepositoryAccessForEnterprise",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<NullableSimpleRepository?, Swift.Error> {
+        sdkItems(
+            dependabotRepositoryAccessForEnterprisePages(
+                config: config,
+                enterprise: enterprise,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct DependabotUpdateRepositoryAccessForEnterpriseRequestBody: Encodable {
-    var repositoryIdsToAdd: [Int]?
-    var repositoryIdsToRemove: [Int]?
+    public struct DependabotRepositoryAccessForEnterprisePage: Sendable {
+        public let data: DependabotRepositoryAccessDetails
+        public let items: [NullableSimpleRepository?]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.repositoryIdsToAdd, forKey: SdkCodingKey("repository_ids_to_add"))
-        try keyedContainer.encodeIfPresent(self.repositoryIdsToRemove, forKey: SdkCodingKey("repository_ids_to_remove"))
+    public static func dependabotRepositoryAccessForEnterprisePages(
+        config: ClientConfig,
+        enterprise: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<DependabotRepositoryAccessForEnterprisePage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await dependabotRepositoryAccessForEnterprise(
+                    config: config,
+                    enterprise: enterprise,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                let pageItems = (pageResponse.accessibleRepositories ?? [])
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    DependabotRepositoryAccessForEnterprisePage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

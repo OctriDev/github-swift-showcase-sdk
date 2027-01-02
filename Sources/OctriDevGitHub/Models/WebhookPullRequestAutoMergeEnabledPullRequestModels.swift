@@ -3,105 +3,65 @@
 
 import Foundation
 
-// WebhookPullRequestAutoMergeEnabled domain models
-
-/// Required object value serialized in the `pull_request` wire field.
-public struct WebhookPullRequestAutoMergeEnabledPullRequest: Codable {
-    /// Required object value serialized in the `_links` wire field.
+public struct WebhookPullRequestAutoMergeEnabledPullRequest: Codable, Sendable {
     public var links: WebhookPullRequestAutoMergeEnabledPullRequestLinks
-    /// Required enumerated value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason?
-    /// Required object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookPullRequestAutoMergeEnabledPullRequestAssignee?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItem?]
     /// How the author is associated with the repository.
     public var authorAssociation: WebhookPullRequestAutoMergeEnabledPullRequestAuthorAssociation
     /// The status of auto merging a pull request.
     public var autoMerge: WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge?
-    /// Required object value serialized in the `base` wire field.
     public var base: WebhookPullRequestAutoMergeEnabledPullRequestBase
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     public var closedAt: Date?
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
     public var diffUrl: String
     /// Indicates whether or not the pull request is a draft.
     public var draft: Bool
-    /// Required object value serialized in the `head` wire field.
     public var head: WebhookPullRequestAutoMergeEnabledPullRequestHead
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `issue_url` wire field.
     public var issueUrl: String
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [WebhookPullRequestAutoMergeEnabledPullRequestLabelsItem]
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required `string` value serialized in the `merge_commit_sha` wire field.
     public var mergeCommitSha: String?
-    /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
     /// A collection of related issues and pull requests.
     public var milestone: WebhookPullRequestAutoMergeEnabledPullRequestMilestone?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Number uniquely identifying the pull request within its repository.
     public var number: Int
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String
-    /// Required array value serialized in the `requested_reviewers` wire field.
     public var requestedReviewers: WebhookPullRequestAutoMergeEnabledPullRequestRequestedReviewersList
-    /// Required array value serialized in the `requested_teams` wire field.
     public var requestedTeams: WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsList
-    /// Required `uri-template`-formatted value serialized in the `review_comment_url` wire field.
     public var reviewCommentUrl: String
-    /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
     public var reviewCommentsUrl: String
     /// State of this Pull Request. Either `open` or `closed`.
     public var state: WebhookPullRequestAutoMergeEnabledPullRequestState
-    /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
     /// The title of the pull request.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestAutoMergeEnabledPullRequestUser?
-    /// Optional `integer` value serialized in the `additions` wire field.
     public var additions: Int? = .none
-    /// Optional `integer` value serialized in the `changed_files` wire field.
     public var changedFiles: Int? = .none
-    /// Optional `integer` value serialized in the `comments` wire field.
     public var comments: Int? = .none
-    /// Optional `integer` value serialized in the `commits` wire field.
     public var commits: Int? = .none
-    /// Optional `integer` value serialized in the `deletions` wire field.
     public var deletions: Int? = .none
     /// Indicates whether maintainers can modify the pull request.
     public var maintainerCanModify: Bool? = .none
-    /// Optional `boolean` value serialized in the `mergeable` wire field.
     public var mergeable: Bool? = .none
-    /// Optional `string` value serialized in the `mergeable_state` wire field.
     public var mergeableState: String? = .none
-    /// Optional `boolean` value serialized in the `merged` wire field.
     public var merged: Bool? = .none
-    /// Optional object value serialized in the `merged_by` wire field.
+    /// User
     public var mergedBy: WebhookPullRequestAutoMergeEnabledPullRequestMergedBy? = .none
-    /// Optional `boolean` value serialized in the `rebaseable` wire field.
     public var rebaseable: Bool? = .none
-    /// Optional `integer` value serialized in the `review_comments` wire field.
     public var reviewComments: Int? = .none
     /// The stack information associated with a pull request.
     public var stack: PullRequestStack? = .none
@@ -433,9 +393,7 @@ extension WebhookPullRequestAutoMergeEnabledPullRequest {
     }
 }
 
-/// Required object value serialized in the `commits` wire field.
-public struct WebhookPullRequestAutoMergeEnabledPullRequestLinksCommits: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestAutoMergeEnabledPullRequestLinksCommits: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -455,12 +413,12 @@ extension WebhookPullRequestAutoMergeEnabledPullRequestLinksCommits {
 }
 
 /// The status of auto merging a pull request.
-public struct WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge: Codable {
+public struct WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge: Codable, Sendable {
     /// Commit message for the merge commit.
     public var commitMessage: String?
     /// Title for the merge commit message.
     public var commitTitle: String?
-    /// Required object value serialized in the `enabled_by` wire field.
+    /// User
     public var enabledBy: WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeEnabledBy?
     /// The merge method to use.
     public var mergeMethod: WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeMergeMethod
@@ -495,7 +453,6 @@ extension WebhookPullRequestAutoMergeEnabledPullRequestAutoMerge {
     }
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 public struct WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility: SdkOpenEnum {
     public let rawValue: String
 
@@ -506,7 +463,6 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoVisibility: S
     public static let `internal`: Self = "internal"
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemParentPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -517,7 +473,6 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPar
     public static let secret: Self = "secret"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeEnabledByType: SdkOpenEnum {
     public let rawValue: String
 
@@ -528,7 +483,6 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeEnabledByTyp
     public static let organization: Self = "Organization"
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 public struct WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason: SdkOpenEnum {
     public let rawValue: String
 
@@ -540,7 +494,6 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestActiveLockReason: Sdk
     public static let spam: Self = "spam"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestAutoMergeEnabledPullRequestUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -562,7 +515,6 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestState: SdkOpenEnum {
     public static let closed: Self = "closed"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestAutoMergeEnabledPullRequestAssigneesItemType: SdkOpenEnum {
     public let rawValue: String
 
@@ -595,7 +547,6 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestMilestoneState: SdkOp
     public static let closed: Self = "closed"
 }
 
-/// Optional enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -604,4 +555,43 @@ public struct WebhookPullRequestAutoMergeEnabledPullRequestRequestedTeamsItemPri
     public static let open: Self = "open"
     public static let closed: Self = "closed"
     public static let secret: Self = "secret"
+}
+
+/// The merge method to use.
+public struct WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeMergeMethod: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let merge: Self = "merge"
+    public static let squash: Self = "squash"
+    public static let rebase: Self = "rebase"
+}
+
+public struct WebhookPullRequestAutoMergeEnabledAction: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let autoMergeEnabled: Self = "auto_merge_enabled"
+}
+
+public struct WebhookPullRequestAutoMergeEnabledPullRequestBaseRepoOwnerType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
+}
+
+public struct WebhookPullRequestAutoMergeEnabledPullRequestMergedByType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
 }

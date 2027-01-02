@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct DependencyGraphCreateRepositorySnapshotResponse: Codable {
+public struct DependencyGraphCreateRepositorySnapshotResponse: Codable, Sendable {
     /// ID of the created snapshot.
     public var id: Int
     /// The time at which the snapshot was created.
@@ -45,7 +45,7 @@ extension DependencyGraphCreateRepositorySnapshotResponse {
     }
 }
 
-public struct DependencyGraphGenerateSbomReportResponse: Codable {
+public struct DependencyGraphGenerateSbomReportResponse: Codable, Sendable {
     /// URL to poll for the SBOM export result.
     public var sbomUrl: String?
 

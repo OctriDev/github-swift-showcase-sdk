@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookReleaseEdited domain models
-
-/// Optional object value serialized in the `make_latest` wire field.
-public struct WebhookReleaseEditedChangesMakeLatest: Codable {
+public struct WebhookReleaseEditedChangesMakeLatest: Codable, Sendable {
     /// Whether this release was explicitly `edited` to be the latest.
     public var to: Bool
 
@@ -26,11 +23,8 @@ extension WebhookReleaseEditedChangesMakeLatest {
     }
 }
 
-/// Typed representation of the `WebhookReleaseEdited` API schema.
-public struct WebhookReleaseEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookReleaseEdited: Codable, Sendable {
     public var action: WebhookReleaseEditedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookReleaseEditedChanges
     /// The release object.
     public var release: WebhooksRelease
@@ -96,15 +90,10 @@ extension WebhookReleaseEdited {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookReleaseEditedChanges: Codable {
-    /// Optional object value serialized in the `body` wire field.
+public struct WebhookReleaseEditedChanges: Codable, Sendable {
     public var body: WebhookReleaseEditedChangesBody?
-    /// Optional object value serialized in the `name` wire field.
     public var name: WebhookReleaseEditedChangesName?
-    /// Optional object value serialized in the `tag_name` wire field.
     public var tagName: WebhookReleaseEditedChangesTagName?
-    /// Optional object value serialized in the `make_latest` wire field.
     public var makeLatest: WebhookReleaseEditedChangesMakeLatest?
 
     enum CodingKeys: String, CodingKey {
@@ -137,8 +126,7 @@ extension WebhookReleaseEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `name` wire field.
-public struct WebhookReleaseEditedChangesName: Codable {
+public struct WebhookReleaseEditedChangesName: Codable, Sendable {
     /// The previous version of the name if the action was `edited`.
     public var from: String
 
@@ -158,8 +146,7 @@ extension WebhookReleaseEditedChangesName {
     }
 }
 
-/// Optional object value serialized in the `body` wire field.
-public struct WebhookReleaseEditedChangesBody: Codable {
+public struct WebhookReleaseEditedChangesBody: Codable, Sendable {
     /// The previous version of the body if the action was `edited`.
     public var from: String
 
@@ -179,8 +166,7 @@ extension WebhookReleaseEditedChangesBody {
     }
 }
 
-/// Optional object value serialized in the `tag_name` wire field.
-public struct WebhookReleaseEditedChangesTagName: Codable {
+public struct WebhookReleaseEditedChangesTagName: Codable, Sendable {
     /// The previous version of the tag_name if the action was `edited`.
     public var from: String
 
@@ -200,7 +186,6 @@ extension WebhookReleaseEditedChangesTagName {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookReleaseEditedAction: SdkOpenEnum {
     public let rawValue: String
 

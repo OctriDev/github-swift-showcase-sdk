@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookProjectsV2StatusUpdateEdited domain models
-
-/// Typed representation of the `WebhookProjectsV2StatusUpdateEdited` API schema.
-public struct WebhookProjectsV2StatusUpdateEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectsV2StatusUpdateEdited: Codable, Sendable {
     public var action: WebhookProjectsV2StatusUpdateEditedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -16,7 +12,6 @@ public struct WebhookProjectsV2StatusUpdateEdited: Codable {
     public var projectsV2StatusUpdate: ProjectsV2StatusUpdate
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Optional object value serialized in the `changes` wire field.
     public var changes: WebhookProjectsV2StatusUpdateEditedChanges?
     /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
     /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
@@ -60,15 +55,10 @@ extension WebhookProjectsV2StatusUpdateEdited {
     }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookProjectsV2StatusUpdateEditedChanges: Codable {
-    /// Optional object value serialized in the `body` wire field.
+public struct WebhookProjectsV2StatusUpdateEditedChanges: Codable, Sendable {
     public var body: WebhookProjectsV2StatusUpdateEditedChangesBody?
-    /// Optional object value serialized in the `status` wire field.
     public var status: WebhookProjectsV2StatusUpdateEditedChangesStatus?
-    /// Optional object value serialized in the `start_date` wire field.
     public var startDate: WebhookProjectsV2StatusUpdateEditedChangesStartDate?
-    /// Optional object value serialized in the `target_date` wire field.
     public var targetDate: WebhookProjectsV2StatusUpdateEditedChangesTargetDate?
 
     enum CodingKeys: String, CodingKey {
@@ -101,11 +91,8 @@ extension WebhookProjectsV2StatusUpdateEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `status` wire field.
-public struct WebhookProjectsV2StatusUpdateEditedChangesStatus: Codable {
-    /// Optional enumerated value serialized in the `from` wire field.
+public struct WebhookProjectsV2StatusUpdateEditedChangesStatus: Codable, Sendable {
     public var from: WebhookProjectsV2StatusUpdateEditedChangesStatusFrom?
-    /// Optional enumerated value serialized in the `to` wire field.
     public var to: WebhookProjectsV2StatusUpdateEditedChangesStatusTo?
 
     enum CodingKeys: String, CodingKey {
@@ -130,11 +117,8 @@ extension WebhookProjectsV2StatusUpdateEditedChangesStatus {
     }
 }
 
-/// Optional object value serialized in the `body` wire field.
-public struct WebhookProjectsV2StatusUpdateEditedChangesBody: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookProjectsV2StatusUpdateEditedChangesBody: Codable, Sendable {
     public var from: String?
-    /// Optional `string` value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -156,11 +140,8 @@ extension WebhookProjectsV2StatusUpdateEditedChangesBody {
     }
 }
 
-/// Optional object value serialized in the `start_date` wire field.
-public struct WebhookProjectsV2StatusUpdateEditedChangesStartDate: Codable {
-    /// Optional `date`-formatted value serialized in the `from` wire field.
+public struct WebhookProjectsV2StatusUpdateEditedChangesStartDate: Codable, Sendable {
     public var from: String?
-    /// Optional `date`-formatted value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -194,11 +175,8 @@ extension WebhookProjectsV2StatusUpdateEditedChangesStartDate {
     }
 }
 
-/// Optional object value serialized in the `target_date` wire field.
-public struct WebhookProjectsV2StatusUpdateEditedChangesTargetDate: Codable {
-    /// Optional `date`-formatted value serialized in the `from` wire field.
+public struct WebhookProjectsV2StatusUpdateEditedChangesTargetDate: Codable, Sendable {
     public var from: String?
-    /// Optional `date`-formatted value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -232,7 +210,6 @@ extension WebhookProjectsV2StatusUpdateEditedChangesTargetDate {
     }
 }
 
-/// Optional enumerated value serialized in the `from` wire field.
 public struct WebhookProjectsV2StatusUpdateEditedChangesStatusFrom: SdkOpenEnum {
     public let rawValue: String
 
@@ -245,7 +222,6 @@ public struct WebhookProjectsV2StatusUpdateEditedChangesStatusFrom: SdkOpenEnum 
     public static let complete: Self = "COMPLETE"
 }
 
-/// Optional enumerated value serialized in the `to` wire field.
 public struct WebhookProjectsV2StatusUpdateEditedChangesStatusTo: SdkOpenEnum {
     public let rawValue: String
 
@@ -258,7 +234,6 @@ public struct WebhookProjectsV2StatusUpdateEditedChangesStatusTo: SdkOpenEnum {
     public static let complete: Self = "COMPLETE"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectsV2StatusUpdateEditedAction: SdkOpenEnum {
     public let rawValue: String
 

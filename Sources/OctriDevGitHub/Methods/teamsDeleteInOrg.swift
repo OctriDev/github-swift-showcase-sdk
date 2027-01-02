@@ -31,39 +31,4 @@ extension TeamsMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists the child teams of the team specified by `{team_slug}`. > [!NOTE] > You can also specify a team by
-    /// `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/teams`.
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - teamSlug: The slug of the team name.
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func teamsListChildInOrg(
-        config: ClientConfig,
-        org: String,
-        teamSlug: String,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [Team] {
-        let responseEnvelope: SdkResponse<[Team]> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/teams/",
-                sdkPathParameter("team_slug", teamSlug),
-                "/teams"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListChildInOrg", options: requestOptions)
-        return responseEnvelope.sdkResources()
-    }
 }

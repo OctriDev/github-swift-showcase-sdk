@@ -41,35 +41,4 @@ extension MigrationsMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResource()
     }
-
-    /// Lists migrations started by the authenticated user, including their state and repository details when available.
-    /// Use `page` and `per_page` to paginate the results; `per_page` defaults to 30 and is capped at 100.
-    ///
-    /// Lists all migrations a user has started.
-    ///
-    /// - Parameters:
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func migrationsListForAuthenticatedUser(
-        config: ClientConfig,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [Migration] {
-        let responseEnvelope: SdkResponse<[Migration]> = try await sdkRequest(
-            "GET",
-            "/user/migrations",
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "migrationsListForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
-        return responseEnvelope.sdkResources()
-    }
 }

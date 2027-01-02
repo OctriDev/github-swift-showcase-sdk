@@ -34,4 +34,51 @@ extension ActivityMethods {
         errors: ["403": BasicError.self, "503": ServiceUnavailable.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
+    /// be anywhere from 30s to 6h.
+    ///
+    /// - Parameters:
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func activityListPublicEventsPaginated(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Event, Swift.Error> {
+        sdkItems(
+            activityListPublicEventsPages(config: config, perPage: perPage, page: page, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ActivityListPublicEventsPage: Sendable {
+        public let data: [Event]
+        public let items: [Event]
+        public let hasMore: Bool
+    }
+
+    public static func activityListPublicEventsPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListPublicEventsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityListPublicEvents(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ActivityListPublicEventsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

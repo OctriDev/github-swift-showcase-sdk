@@ -60,4 +60,91 @@ extension SearchMethods {
             errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self])
         return responseEnvelope.data
     }
+
+    /// Find labels in a repository with names or descriptions that match search keywords. Returns up to 100 results
+    /// [per page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). When searching for labels, you
+    /// can get text match metadata for the label **name** and **description** fields when you pass the `text-match`
+    /// media type. For more details about how to receive highlighted search results, see [Text match
+    /// metadata](https://docs.github.com/rest/search/search#text-match-metadata). For example, if you want to find
+    /// labels in the `linguist` repository that match `bug`, `defect`, or `enhancement`. Your query might look like
+    /// this: `q=bug+defect+enhancement&repository_id=64778136` The labels that best match the query appear first in the
+    /// search results.
+    ///
+    /// - Parameters:
+    ///   - repositoryId: The id of the repository.
+    ///   - q: The search keywords. This endpoint does not accept qualifiers in the
+    ///     query. To learn more about the format of the query, see Constructing a
+    ///     search query.
+    ///   - sort: Sorts the results of your query by when the label was `created` or
+    ///     `updated`. Default: [best
+    ///     match](https://docs.github.com/rest/search/search#ranking-search-results)
+    ///   - order: Determines whether the first search result returned is the highest
+    ///     number of matches (`desc`) or lowest number of matches (`asc`). This
+    ///     parameter is ignored unless you provide `sort`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func searchLabelsPaginated(
+        config: ClientConfig,
+        repositoryId: Int,
+        q: String,
+        sort: SearchLabelsSort? = nil,
+        order: SearchCommitsOrder? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<LabelSearchResultItem, Swift.Error> {
+        sdkItems(
+            searchLabelsPages(
+                config: config,
+                repositoryId: repositoryId,
+                q: q,
+                sort: sort,
+                order: order,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct SearchLabelsPage: Sendable {
+        public let data: SearchLabelsResponse
+        public let items: [LabelSearchResultItem]
+        public let hasMore: Bool
+    }
+
+    public static func searchLabelsPages(
+        config: ClientConfig,
+        repositoryId: Int,
+        q: String,
+        sort: SearchLabelsSort? = nil,
+        order: SearchCommitsOrder? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SearchLabelsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await searchLabels(
+                    config: config,
+                    repositoryId: repositoryId,
+                    q: q,
+                    sort: sort,
+                    order: order,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.items
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(SearchLabelsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

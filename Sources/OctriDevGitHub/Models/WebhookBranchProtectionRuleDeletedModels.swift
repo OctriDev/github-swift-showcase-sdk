@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookBranchProtectionRuleDeleted domain models
-
-/// Typed representation of the `WebhookBranchProtectionRuleDeleted` API schema.
-public struct WebhookBranchProtectionRuleDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookBranchProtectionRuleDeleted: Codable, Sendable {
     public var action: WebhookBranchProtectionRuleDeletedAction
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -71,7 +67,6 @@ extension WebhookBranchProtectionRuleDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookBranchProtectionRuleDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,161 +3,84 @@
 
 import Foundation
 
-// WebhookFork domain models
-
 /// The created `repository` resource.
-public struct WebhookForkForkee: Codable {
-    /// Required `string` value serialized in the `archive_url` wire field.
+public struct WebhookForkForkee: Codable, Sendable {
     public var archiveUrl: String
-    /// Required `boolean` value serialized in the `archived` wire field.
     public var archived: Bool
-    /// Required `string` value serialized in the `assignees_url` wire field.
     public var assigneesUrl: String
-    /// Required `string` value serialized in the `blobs_url` wire field.
     public var blobsUrl: String
-    /// Required `string` value serialized in the `branches_url` wire field.
     public var branchesUrl: String
-    /// Required `string` value serialized in the `clone_url` wire field.
     public var cloneUrl: String
-    /// Required `string` value serialized in the `collaborators_url` wire field.
     public var collaboratorsUrl: String
-    /// Required `string` value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `string` value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `string` value serialized in the `compare_url` wire field.
     public var compareUrl: String
-    /// Required `string` value serialized in the `contents_url` wire field.
     public var contentsUrl: String
-    /// Required `string` value serialized in the `contributors_url` wire field.
     public var contributorsUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `default_branch` wire field.
     public var defaultBranch: String
-    /// Required `string` value serialized in the `deployments_url` wire field.
     public var deploymentsUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `string` value serialized in the `downloads_url` wire field.
     public var downloadsUrl: String
-    /// Required `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required enumerated value serialized in the `fork` wire field.
     public var fork: Bool
-    /// Required `integer` value serialized in the `forks` wire field.
     public var forks: Int
-    /// Required `integer` value serialized in the `forks_count` wire field.
     public var forksCount: Int
-    /// Required `string` value serialized in the `forks_url` wire field.
     public var forksUrl: String
-    /// Required `string` value serialized in the `full_name` wire field.
     public var fullName: String
-    /// Required `string` value serialized in the `git_commits_url` wire field.
     public var gitCommitsUrl: String
-    /// Required `string` value serialized in the `git_refs_url` wire field.
     public var gitRefsUrl: String
-    /// Required `string` value serialized in the `git_tags_url` wire field.
     public var gitTagsUrl: String
-    /// Required `string` value serialized in the `git_url` wire field.
     public var gitUrl: String
-    /// Required `boolean` value serialized in the `has_downloads` wire field.
     public var hasDownloads: Bool
-    /// Required `boolean` value serialized in the `has_issues` wire field.
     public var hasIssues: Bool
-    /// Required `boolean` value serialized in the `has_pages` wire field.
     public var hasPages: Bool
-    /// Required `boolean` value serialized in the `has_projects` wire field.
     public var hasProjects: Bool
-    /// Required `boolean` value serialized in the `has_wiki` wire field.
     public var hasWiki: Bool
-    /// Required `string` value serialized in the `homepage` wire field.
     public var homepage: String?
-    /// Required `string` value serialized in the `hooks_url` wire field.
     public var hooksUrl: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `issue_comment_url` wire field.
     public var issueCommentUrl: String
-    /// Required `string` value serialized in the `issue_events_url` wire field.
     public var issueEventsUrl: String
-    /// Required `string` value serialized in the `issues_url` wire field.
     public var issuesUrl: String
-    /// Required `string` value serialized in the `keys_url` wire field.
     public var keysUrl: String
-    /// Required `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required API value serialized in the `language` wire field.
     public var language: JSONValue?
-    /// Required `string` value serialized in the `languages_url` wire field.
     public var languagesUrl: String
-    /// Required object value serialized in the `license` wire field.
     public var license: [String: JSONValue]?
-    /// Required `string` value serialized in the `merges_url` wire field.
     public var mergesUrl: String
-    /// Required `string` value serialized in the `milestones_url` wire field.
     public var milestonesUrl: String
-    /// Required API value serialized in the `mirror_url` wire field.
     public var mirrorUrl: JSONValue?
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `notifications_url` wire field.
     public var notificationsUrl: String
-    /// Required `integer` value serialized in the `open_issues` wire field.
     public var openIssues: Int
-    /// Required `integer` value serialized in the `open_issues_count` wire field.
     public var openIssuesCount: Int
-    /// Required object value serialized in the `owner` wire field.
     public var owner: WebhookForkForkeeOwner
-    /// Required `boolean` value serialized in the `private` wire field.
     public var `private`: Bool
-    /// Required `string` value serialized in the `pulls_url` wire field.
     public var pullsUrl: String
-    /// Required `string` value serialized in the `pushed_at` wire field.
     public var pushedAt: String
-    /// Required `string` value serialized in the `releases_url` wire field.
     public var releasesUrl: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `ssh_url` wire field.
     public var sshUrl: String
-    /// Required `integer` value serialized in the `stargazers_count` wire field.
     public var stargazersCount: Int
-    /// Required `string` value serialized in the `stargazers_url` wire field.
     public var stargazersUrl: String
-    /// Required `string` value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
-    /// Required `string` value serialized in the `subscribers_url` wire field.
     public var subscribersUrl: String
-    /// Required `string` value serialized in the `subscription_url` wire field.
     public var subscriptionUrl: String
-    /// Required `string` value serialized in the `svn_url` wire field.
     public var svnUrl: String
-    /// Required `string` value serialized in the `tags_url` wire field.
     public var tagsUrl: String
-    /// Required `string` value serialized in the `teams_url` wire field.
     public var teamsUrl: String
-    /// Required array value serialized in the `topics` wire field.
     public var topics: [JSONValue?]
-    /// Required `string` value serialized in the `trees_url` wire field.
     public var treesUrl: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `visibility` wire field.
     public var visibility: String
-    /// Required `integer` value serialized in the `watchers` wire field.
     public var watchers: Int
-    /// Required `integer` value serialized in the `watchers_count` wire field.
     public var watchersCount: Int
     /// Whether to allow auto-merge for pull requests.
     public var allowAutoMerge: Bool? = .none
-    /// Optional `boolean` value serialized in the `allow_forking` wire field.
     public var allowForking: Bool? = .none
     /// Whether to allow merge commits for pull requests.
     public var allowMergeCommit: Bool? = .none
@@ -165,25 +88,16 @@ public struct WebhookForkForkee: Codable {
     public var allowRebaseMerge: Bool? = .none
     /// Whether to allow squash merges for pull requests.
     public var allowSquashMerge: Bool? = .none
-    /// Optional `boolean` value serialized in the `allow_update_branch` wire field.
     public var allowUpdateBranch: Bool? = .none
     /// Whether to delete head branches when pull requests are merged
     public var deleteBranchOnMerge: Bool? = .none
-    /// Optional `boolean` value serialized in the `disabled` wire field.
     public var disabled: Bool? = .none
-    /// Optional `boolean` value serialized in the `is_template` wire field.
     public var isTemplate: Bool? = .none
-    /// Optional `string` value serialized in the `master_branch` wire field.
     public var primaryBranch: String? = .none
-    /// Optional `string` value serialized in the `organization` wire field.
     public var organization: String? = .none
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: WebhookForkForkeePermissions? = .none
-    /// Optional `boolean` value serialized in the `public` wire field.
     public var `public`: Bool? = .none
-    /// Optional `string` value serialized in the `role_name` wire field.
     public var roleName: String? = .none
-    /// Optional `integer` value serialized in the `stargazers` wire field.
     public var stargazers: Int? = .none
     /// Whether to require contributors to sign off on web-based commits
     public var webCommitSignoffRequired: Bool? = .none

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension CodeSecurityMethods {
-    public struct CodeSecurityCreateConfigurationOptions: Codable {
+    public struct CodeSecurityCreateConfigurationOptions: Codable, Sendable {
         public var org: String
         public var name: String
         public var description: String?

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// CodeSecurity domain models
-
 public struct CodeSecurityGetConfigurationsForOrgTargetType: SdkOpenEnum {
     public let rawValue: String
 

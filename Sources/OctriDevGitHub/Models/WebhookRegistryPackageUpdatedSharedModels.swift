@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookRegistryPackageUpdated domain models
-
-/// Typed representation of the `WebhookRegistryPackageUpdated` API schema.
-public struct WebhookRegistryPackageUpdated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookRegistryPackageUpdated: Codable, Sendable {
     public var action: WebhookRegistryPackageUpdatedAction
-    /// Required object value serialized in the `registry_package` wire field.
     public var registryPackage: WebhookRegistryPackageUpdatedRegistryPackage
     /// A GitHub user.
     public var sender: SimpleUser
@@ -77,55 +72,30 @@ public typealias WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDocke
     WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem?
 ]
 
-/// Required object value serialized in the `package_version` wire field.
-public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersion: Codable {
-    /// Required object value serialized in the `author` wire field.
+public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersion: Codable, Sendable {
     public var author: WebhookRegistryPackageUpdatedRegistryPackagePackageVersionAuthor
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String
-    /// Required `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `installation_command` wire field.
     public var installationCommand: String
-    /// Required array value serialized in the `metadata` wire field.
     public var metadata: [[String: JSONValue]]
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required array value serialized in the `package_files` wire field.
     public var packageFiles: WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesList
-    /// Required `string` value serialized in the `package_url` wire field.
     public var packageUrl: String
-    /// Required `string` value serialized in the `summary` wire field.
     public var summary: String
-    /// Required `string` value serialized in the `target_commitish` wire field.
     public var targetCommitish: String
-    /// Required `string` value serialized in the `target_oid` wire field.
     public var targetOid: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `string` value serialized in the `version` wire field.
     public var version: String
-    /// Optional array value serialized in the `docker_metadata` wire field.
     public var dockerMetadata: WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataList?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional `string` value serialized in the `manifest` wire field.
     public var manifest: String?
-    /// Optional `boolean` value serialized in the `prerelease` wire field.
     public var prerelease: Bool?
-    /// Optional object value serialized in the `release` wire field.
     public var release: WebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease?
-    /// Optional array value serialized in the `rubygems_metadata` wire field.
     public var rubygemsMetadata: [WebhookRubygemsMetadata]?
-    /// Optional `string` value serialized in the `tag_name` wire field.
     public var tagName: String?
 
     enum CodingKeys: String, CodingKey {
@@ -238,29 +208,17 @@ extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersion {
     }
 }
 
-/// Required object value serialized in the `package_files[]` wire field.
-public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem: Codable {
-    /// Optional `string` value serialized in the `content_type` wire field.
+public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFilesItem: Codable, Sendable {
     public var contentType: String?
-    /// Optional `string` value serialized in the `created_at` wire field.
     public var createdAt: String?
-    /// Optional `string` value serialized in the `download_url` wire field.
     public var downloadUrl: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `md5` wire field.
     public var md5: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `sha1` wire field.
     public var sha1: String?
-    /// Optional `string` value serialized in the `sha256` wire field.
     public var sha256: String?
-    /// Optional `integer` value serialized in the `size` wire field.
     public var size: Int?
-    /// Optional `string` value serialized in the `state` wire field.
     public var state: String?
-    /// Optional `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String?
 
     enum CodingKeys: String, CodingKey {
@@ -321,45 +279,25 @@ extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFiles
     }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookRegistryPackageUpdatedRegistryPackageOwner: Codable {
-    /// Required `string` value serialized in the `avatar_url` wire field.
+public struct WebhookRegistryPackageUpdatedRegistryPackageOwner: Codable, Sendable {
     public var avatarUrl: String
-    /// Required `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String
-    /// Required `string` value serialized in the `following_url` wire field.
     public var followingUrl: String
-    /// Required `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String
-    /// Required `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String
-    /// Required `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String
-    /// Required `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String
-    /// Required `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool
-    /// Required `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String
-    /// Required `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -452,9 +390,7 @@ extension WebhookRegistryPackageUpdatedRegistryPackageOwner {
     }
 }
 
-/// Required object value serialized in the `docker_metadata[]` wire field.
-public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem: Codable {
-    /// Optional array value serialized in the `tags` wire field.
+public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetadataItem: Codable, Sendable {
     public var tags: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -473,31 +409,18 @@ extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersionDockerMetada
     }
 }
 
-/// Required object value serialized in the `registry_package` wire field.
-public struct WebhookRegistryPackageUpdatedRegistryPackage: Codable {
-    /// Required `string` value serialized in the `created_at` wire field.
+public struct WebhookRegistryPackageUpdatedRegistryPackage: Codable, Sendable {
     public var createdAt: String
-    /// Required API value serialized in the `description` wire field.
     public var description: JSONValue?
-    /// Required `string` value serialized in the `ecosystem` wire field.
     public var ecosystem: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `namespace` wire field.
     public var namespace: String
-    /// Required object value serialized in the `owner` wire field.
     public var owner: WebhookRegistryPackageUpdatedRegistryPackageOwner
-    /// Required `string` value serialized in the `package_type` wire field.
     public var packageType: String
-    /// Required object value serialized in the `package_version` wire field.
     public var packageVersion: WebhookRegistryPackageUpdatedRegistryPackagePackageVersion
-    /// Required object value serialized in the `registry` wire field.
     public var registry: [String: JSONValue]?
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
 
     enum CodingKeys: String, CodingKey {
@@ -559,5 +482,116 @@ extension WebhookRegistryPackageUpdatedRegistryPackage {
         self.packageVersion = try container.sdkDecodeRequired(.packageVersion)
         self.registry = try container.sdkDecodeIfPresent(.registry)
         self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+    }
+}
+
+public struct WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor: Codable, Sendable {
+    public var avatarUrl: String
+    public var eventsUrl: String
+    public var followersUrl: String
+    public var followingUrl: String
+    public var gistsUrl: String
+    public var gravatarId: String
+    public var htmlUrl: String
+    public var id: Int
+    public var login: String
+    public var nodeId: String
+    public var organizationsUrl: String
+    public var receivedEventsUrl: String
+    public var reposUrl: String
+    public var siteAdmin: Bool
+    public var starredUrl: String
+    public var subscriptionsUrl: String
+    public var type: String
+    public var url: String
+    public var userViewType: String?
+
+    enum CodingKeys: String, CodingKey {
+        case avatarUrl = "avatar_url"
+        case eventsUrl = "events_url"
+        case followersUrl = "followers_url"
+        case followingUrl = "following_url"
+        case gistsUrl = "gists_url"
+        case gravatarId = "gravatar_id"
+        case htmlUrl = "html_url"
+        case id
+        case login
+        case nodeId = "node_id"
+        case organizationsUrl = "organizations_url"
+        case receivedEventsUrl = "received_events_url"
+        case reposUrl = "repos_url"
+        case siteAdmin = "site_admin"
+        case starredUrl = "starred_url"
+        case subscriptionsUrl = "subscriptions_url"
+        case type
+        case url
+        case userViewType = "user_view_type"
+    }
+
+    public init(
+        avatarUrl: String,
+        eventsUrl: String,
+        followersUrl: String,
+        followingUrl: String,
+        gistsUrl: String,
+        gravatarId: String,
+        htmlUrl: String,
+        id: Int,
+        login: String,
+        nodeId: String,
+        organizationsUrl: String,
+        receivedEventsUrl: String,
+        reposUrl: String,
+        siteAdmin: Bool,
+        starredUrl: String,
+        subscriptionsUrl: String,
+        type: String,
+        url: String,
+        userViewType: String? = nil
+    ) {
+        self.avatarUrl = avatarUrl
+        self.eventsUrl = eventsUrl
+        self.followersUrl = followersUrl
+        self.followingUrl = followingUrl
+        self.gistsUrl = gistsUrl
+        self.gravatarId = gravatarId
+        self.htmlUrl = htmlUrl
+        self.id = id
+        self.login = login
+        self.nodeId = nodeId
+        self.organizationsUrl = organizationsUrl
+        self.receivedEventsUrl = receivedEventsUrl
+        self.reposUrl = reposUrl
+        self.siteAdmin = siteAdmin
+        self.starredUrl = starredUrl
+        self.subscriptionsUrl = subscriptionsUrl
+        self.type = type
+        self.url = url
+        self.userViewType = userViewType
+    }
+}
+
+extension WebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseAuthor {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        self.eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
+        self.followersUrl = try container.sdkDecodeRequired(.followersUrl)
+        self.followingUrl = try container.sdkDecodeRequired(.followingUrl)
+        self.gistsUrl = try container.sdkDecodeRequired(.gistsUrl)
+        self.gravatarId = try container.sdkDecodeRequired(.gravatarId)
+        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.login = try container.sdkDecodeRequired(.login)
+        self.nodeId = try container.sdkDecodeRequired(.nodeId)
+        self.organizationsUrl = try container.sdkDecodeRequired(.organizationsUrl)
+        self.receivedEventsUrl = try container.sdkDecodeRequired(.receivedEventsUrl)
+        self.reposUrl = try container.sdkDecodeRequired(.reposUrl)
+        self.siteAdmin = try container.sdkDecodeRequired(.siteAdmin)
+        self.starredUrl = try container.sdkDecodeRequired(.starredUrl)
+        self.subscriptionsUrl = try container.sdkDecodeRequired(.subscriptionsUrl)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.url = try container.sdkDecodeRequired(.url)
+        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
     }
 }

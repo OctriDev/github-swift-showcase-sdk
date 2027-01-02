@@ -32,4 +32,51 @@ extension OrgsMethods {
             ], decoder: .json, operationId: "orgsList", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists all organizations, in the order that they were created. > [!NOTE] > Pagination is powered exclusively by
+    /// the `since` parameter. Use the Link header to get the URL for the next page of organizations.
+    ///
+    /// - Parameters:
+    ///   - since: An organization ID. Only return organizations with an ID greater
+    ///     than this ID.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func orgsListPaginated(
+        config: ClientConfig,
+        since: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationSimple, Swift.Error> {
+        sdkItems(
+            orgsListPages(config: config, since: since, perPage: perPage, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct OrgsListPage: Sendable {
+        public let data: [OrganizationSimple]
+        public let items: [OrganizationSimple]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListPages(
+        config: ClientConfig,
+        since: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageCursor = since
+            while true {
+                let pageItems = try await orgsList(
+                    config: config,
+                    since: pageCursor,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsListPage(data: pageItems, items: pageItems, hasMore: true))
+                pageCursor = pageItems[pageItems.count - 1].id
+            }
+        }
+    }
 }

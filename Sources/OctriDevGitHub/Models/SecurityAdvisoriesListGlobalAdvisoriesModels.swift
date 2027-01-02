@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SecurityAdvisories domain models
-
-public indirect enum SecurityAdvisoriesListGlobalAdvisoriesAffects {
+public indirect enum SecurityAdvisoriesListGlobalAdvisoriesAffects: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -42,7 +40,7 @@ extension SecurityAdvisoriesListGlobalAdvisoriesAffects: ExpressibleByArrayLiter
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum SecurityAdvisoriesListGlobalAdvisoriesCwes {
+public indirect enum SecurityAdvisoriesListGlobalAdvisoriesCwes: Sendable {
     case stringValue(String)
     case stringList([String])
 }

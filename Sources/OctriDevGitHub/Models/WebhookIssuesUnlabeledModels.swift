@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookIssuesUnlabeled domain models
-
-/// Typed representation of the `WebhookIssuesUnlabeled` API schema.
-public struct WebhookIssuesUnlabeled: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssuesUnlabeled: Codable, Sendable {
     public var action: WebhookIssuesUnlabeledAction
     /// The issue itself.
     public var issue: WebhooksIssue
@@ -23,7 +19,7 @@ public struct WebhookIssuesUnlabeled: Codable {
     /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
     /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
     public var installation: SimpleInstallation?
-    /// Optional object value serialized in the `label` wire field.
+    /// Label
     public var label: WebhooksLabel?
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -75,7 +71,6 @@ extension WebhookIssuesUnlabeled {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookIssuesUnlabeledAction: SdkOpenEnum {
     public let rawValue: String
 

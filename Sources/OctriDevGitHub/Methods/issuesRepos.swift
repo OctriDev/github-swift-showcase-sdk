@@ -42,41 +42,66 @@ extension IssuesMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Checks whether a user can be assigned to issues in a repository. Use `owner` and `repo` to identify the
-    /// repository and `assignee` to identify the user; a 204 response has no body when assignment is allowed.
-    ///
-    /// Checks if a user has permission to be assigned to an issue in this repository. If the `assignee` can be assigned
-    /// to issues in the repository, a `204` header with no content is returned. Otherwise a `404` status code is
-    /// returned.
+    /// Lists the available assignees for issues in a repository.
     ///
     /// - Parameters:
     ///   - owner: The account owner of the repository. The name is not case
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    public static func issuesCheckUserCanBeAssigned(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListAssigneesPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
-        assignee: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/assignees/",
-                sdkPathParameter("assignee", assignee)
-            ].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "issuesCheckUserCanBeAssigned",
-            options: requestOptions,
-            errors: ["404": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            issuesListAssigneesPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct IssuesListAssigneesPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListAssigneesPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListAssigneesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await issuesListAssignees(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListAssigneesPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

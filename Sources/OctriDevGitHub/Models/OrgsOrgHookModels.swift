@@ -3,39 +3,26 @@
 
 import Foundation
 
-// Orgs domain models
-
 /// Org Hook
-public struct OrgHook: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct OrgHook: Codable, Sendable, SdkResource {
     /// - Example: 1
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/orgs/octocat/hooks/1"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `ping_url` wire field.
     /// - Example: "https://api.github.com/orgs/octocat/hooks/1/pings"
     public var pingUrl: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "web"
     public var name: String
-    /// Required array value serialized in the `events` wire field.
     /// - Example: ["push","pull_request"]
     public var events: [String]
-    /// Required `boolean` value serialized in the `active` wire field.
     /// - Example: true
     public var active: Bool
-    /// Required object value serialized in the `config` wire field.
     public var config: OrgHookConfig
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-09-06T20:39:23Z"
     public var updatedAt: Date
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-09-06T17:26:27Z"
     public var createdAt: Date
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
     /// - Example: "https://api.github.com/orgs/octocat/hooks/1/deliveries"
     public var deliveriesUrl: String?
     public var sdkResource = SdkResourceContext()
@@ -112,9 +99,7 @@ extension OrgHook {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct OrgMembershipPermissions: Codable {
-    /// Required `boolean` value serialized in the `can_create_repository` wire field.
+public struct OrgMembershipPermissions: Codable, Sendable {
     public var canCreateRepository: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -134,7 +119,7 @@ extension OrgMembershipPermissions {
 }
 
 /// Custom property defined on an organization
-public struct CustomProperty: Codable, SdkResource {
+public struct CustomProperty: Codable, Sendable, SdkResource {
     /// The name of the property
     public var propertyName: String
     /// The type of the value for the property
@@ -176,7 +161,7 @@ public struct CustomProperty: Codable, SdkResource {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case defaultValue = "default_value"
         case description
         case allowedValues = "allowed_values"
@@ -250,26 +235,17 @@ extension CustomProperty {
 }
 
 /// Artifact Metadata Deployment Record
-public struct ArtifactDeploymentRecord: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct ArtifactDeploymentRecord: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `digest` wire field.
     public var digest: String?
-    /// Optional `string` value serialized in the `logical_environment` wire field.
     public var logicalEnvironment: String?
-    /// Optional `string` value serialized in the `physical_environment` wire field.
     public var physicalEnvironment: String?
-    /// Optional `string` value serialized in the `cluster` wire field.
     public var cluster: String?
-    /// Optional `string` value serialized in the `deployment_name` wire field.
     public var deploymentName: String?
-    /// Optional object value serialized in the `tags` wire field.
     public var tags: [String: String]?
     /// A list of runtime risks associated with the deployment.
     public var runtimeRisks: [ArtifactDeploymentRecordRuntimeRisksItem]?
-    /// Optional `string` value serialized in the `created_at` wire field.
     public var createdAt: String?
-    /// Optional `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String?
     /// The ID of the provenance attestation associated with the deployment record.
     public var attestationId: Int?
@@ -339,8 +315,7 @@ extension ArtifactDeploymentRecord {
 }
 
 /// Org Membership
-public struct OrgMembership: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct OrgMembership: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/orgs/octocat/memberships/defunkt"
     public var url: String
     /// The state of the member in the organization. The `pending` state indicates the user has not yet accepted an
@@ -350,7 +325,6 @@ public struct OrgMembership: Codable, SdkResource {
     /// The user's membership type in the organization.
     /// - Example: "admin"
     public var role: OrgMembershipRole
-    /// Required `uri`-formatted value serialized in the `organization_url` wire field.
     /// - Example: "https://api.github.com/orgs/octocat"
     public var organizationUrl: String
     /// A GitHub organization.
@@ -364,7 +338,6 @@ public struct OrgMembership: Codable, SdkResource {
     /// of 100 enterprise team slugs is returned.
     /// - Example: ["ent:team-one","ent:team-two"]
     public var enterpriseTeamsProvidingIndirectMembership: [String]?
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: OrgMembershipPermissions?
     public var sdkResource = SdkResourceContext()
 
@@ -430,18 +403,13 @@ extension OrgMembership {
     }
 }
 
-/// Required object value serialized in the `config` wire field.
-public struct OrgHookConfig: Codable {
-    /// Optional `string` value serialized in the `url` wire field.
+public struct OrgHookConfig: Codable, Sendable {
     /// - Example: "\"http://example.com/2\""
     public var url: String?
-    /// Optional `string` value serialized in the `insecure_ssl` wire field.
     /// - Example: "\"0\""
     public var insecureSsl: String?
-    /// Optional `string` value serialized in the `content_type` wire field.
     /// - Example: "\"form\""
     public var contentType: String?
-    /// Optional `string` value serialized in the `secret` wire field.
     /// - Example: "\"********\""
     public var secret: String?
 
@@ -471,7 +439,7 @@ extension OrgHookConfig {
 }
 
 /// A custom attribute defined at the organization level for attaching structured data to issues.
-public struct IssueField: Codable {
+public struct IssueField: Codable, Sendable {
     /// The unique identifier of the issue field.
     public var id: Int
     /// The node identifier of the issue field.
@@ -602,4 +570,37 @@ public struct CustomPropertyValuesEditableBy: SdkOpenEnum {
 
     public static let orgActors: Self = "org_actors"
     public static let orgAndRepoActors: Self = "org_and_repo_actors"
+}
+
+public struct ApiInsightsGetSubjectStatsSort: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let lastRateLimitedTimestamp: Self = "last_rate_limited_timestamp"
+    public static let lastRequestTimestamp: Self = "last_request_timestamp"
+    public static let rateLimitedRequestCount: Self = "rate_limited_request_count"
+    public static let subjectName: Self = "subject_name"
+    public static let totalRequestCount: Self = "total_request_count"
+}
+
+public struct OrgsListPatGrantRequestsSort: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let createdAt: Self = "created_at"
+}
+
+/// The type of the value for the property
+public struct CustomPropertyValueType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let string: Self = "string"
+    public static let singleSelect: Self = "single_select"
+    public static let multiSelect: Self = "multi_select"
+    public static let trueFalse: Self = "true_false"
+    public static let url: Self = "url"
 }

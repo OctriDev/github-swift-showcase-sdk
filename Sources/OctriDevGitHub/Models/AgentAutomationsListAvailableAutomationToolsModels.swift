@@ -3,15 +3,13 @@
 
 import Foundation
 
-// AgentAutomations domain models
-
 public typealias AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsList = [
     AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem
 ]
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListAvailableAutomationToolsUnauthorizedError: Codable {
+public struct AgentAutomationsListAvailableAutomationToolsUnauthorizedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -46,7 +44,7 @@ extension AgentAutomationsListAvailableAutomationToolsUnauthorizedError {
 }
 
 /// A single validation error
-public struct AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem: Codable {
+public struct AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListAvailableAutomationToolsUnauthorizedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")

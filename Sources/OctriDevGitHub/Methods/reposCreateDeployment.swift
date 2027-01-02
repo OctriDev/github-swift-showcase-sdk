@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposCreateDeploymentOptions: Codable {
+    public struct ReposCreateDeploymentOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var ref: String
@@ -87,8 +87,6 @@ extension ReposMethods {
     ///     against commit status checks. If you omit this parameter, GitHub verifies
     ///     all unique contexts before creating a deployment. To bypass checking
     ///     entirely, pass an empty array. Defaults to all unique contexts.
-    ///   - payload: Typed representation of the `ReposCreateDeploymentRequestPayload`
-    ///     API schema.
     ///   - environment: Name for the target deployment environment (e.g.,
     ///     `production`, `staging`, `qa`).
     ///   - description: Short description of the deployment.

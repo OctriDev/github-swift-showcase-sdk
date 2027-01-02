@@ -8,14 +8,29 @@ import Foundation
 #endif
 
 extension ActivityNamespace {
-/// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can be
-/// anywhere from 30s to 6h.
+    /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
+    /// be anywhere from 30s to 6h.
     public func listPublicEvents(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Event] {
         return try await ActivityMethods.activityListPublicEvents(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
+    /// be anywhere from 30s to 6h.
+    public func listPublicEventsPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Event, Swift.Error> {
+        return ActivityMethods.activityListPublicEventsPaginated(
             config: config,
             perPage: perPage,
             page: page,

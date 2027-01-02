@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookIssueCommentUnpinned domain models
-
-/// Required object value serialized in the `assignee` wire field.
-public struct WebhookIssueCommentUnpinnedIssueAssignee: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookIssueCommentUnpinnedIssueAssignee: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookIssueCommentUnpinnedIssueAssigneeType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,9 +160,7 @@ extension WebhookIssueCommentUnpinnedIssueAssignee {
     }
 }
 
-/// Typed representation of the `WebhookIssueCommentUnpinned` API schema.
-public struct WebhookIssueCommentUnpinned: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssueCommentUnpinned: Codable, Sendable {
     public var action: WebhookIssueCommentUnpinnedAction
     /// The comment itself.
     public var comment: WebhooksIssueComment
@@ -255,45 +228,25 @@ extension WebhookIssueCommentUnpinned {
     }
 }
 
-/// Required object value serialized in the `user` wire field.
-public struct WebhookIssueCommentUnpinnedIssueUser: Codable {
-    /// Optional `string` value serialized in the `avatar_url` wire field.
+public struct WebhookIssueCommentUnpinnedIssueUser: Codable, Sendable {
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `int64`-formatted value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -386,27 +339,16 @@ extension WebhookIssueCommentUnpinnedIssueUser {
     }
 }
 
-/// Required object value serialized in the `reactions` wire field.
-public struct WebhookIssueCommentUnpinnedIssueReactions: Codable {
-    /// Optional `integer` value serialized in the `+1` wire field.
+public struct WebhookIssueCommentUnpinnedIssueReactions: Codable, Sendable {
     public var plus1: Int?
-    /// Optional `integer` value serialized in the `-1` wire field.
     public var minus1: Int?
-    /// Optional `integer` value serialized in the `confused` wire field.
     public var confused: Int?
-    /// Optional `integer` value serialized in the `eyes` wire field.
     public var eyes: Int?
-    /// Optional `integer` value serialized in the `heart` wire field.
     public var heart: Int?
-    /// Optional `integer` value serialized in the `hooray` wire field.
     public var hooray: Int?
-    /// Optional `integer` value serialized in the `laugh` wire field.
     public var laugh: Int?
-    /// Optional `integer` value serialized in the `rocket` wire field.
     public var rocket: Int?
-    /// Optional `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -463,19 +405,14 @@ extension WebhookIssueCommentUnpinnedIssueReactions {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookIssueCommentUnpinnedIssueLabelsItem: Codable {
+public struct WebhookIssueCommentUnpinnedIssueLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -524,17 +461,11 @@ extension WebhookIssueCommentUnpinnedIssueLabelsItem {
     }
 }
 
-/// Optional object value serialized in the `pull_request` wire field.
-public struct WebhookIssueCommentUnpinnedIssuePullRequest: Codable {
-    /// Optional `uri`-formatted value serialized in the `diff_url` wire field.
+public struct WebhookIssueCommentUnpinnedIssuePullRequest: Codable, Sendable {
     public var diffUrl: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
-    /// Optional `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {

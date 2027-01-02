@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testTeamsAddMemberLegacy() async throws {
         let client = try mockClient()
         _ = try await client.teams.addMemberLegacy(
@@ -14,6 +15,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testTeamsAddMemberLegacy403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("teamsAddMemberLegacy", "403")
@@ -37,6 +39,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsAddOrUpdateMembershipForUserLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsAddOrUpdateMembershipForUserLegacy")
@@ -48,6 +51,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsAddOrUpdateMembershipForUserLegacy404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("teamsAddOrUpdateMembershipForUserLegacy", "404")
@@ -71,6 +75,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testTeamsAddOrUpdateRepoPermissionsLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsAddOrUpdateRepoPermissionsLegacy")
@@ -82,6 +87,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testTeamsAddOrUpdateRepoPermissionsLegacy403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("teamsAddOrUpdateRepoPermissionsLegacy", "403")
@@ -107,6 +113,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsCheckPermissionsForRepoLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsCheckPermissionsForRepoLegacy")
@@ -168,6 +175,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testTeamsDeleteLegacy() async throws {
         let client = try mockClient()
         _ = try await client.teams.deleteLegacy(
@@ -175,6 +183,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testTeamsDeleteLegacy404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("teamsDeleteLegacy", "404")
@@ -207,6 +216,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTeamsGetLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsGetLegacy")
@@ -217,6 +227,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTeamsGetLegacy404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("teamsGetLegacy", "404")
@@ -227,6 +238,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTeamsGetMemberLegacy() async throws {
         let client = try mockClient()
         _ = try await client.teams.getMemberLegacy(
@@ -246,6 +258,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsGetMembershipForUserLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsGetMembershipForUserLegacy")
@@ -256,6 +269,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsGetMembershipForUserLegacy404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("teamsGetMembershipForUserLegacy", "404")
@@ -306,6 +320,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTeamsListChildLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsListChildLegacy")
@@ -318,6 +333,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTeamsListChildLegacy403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("teamsListChildLegacy", "403")
@@ -365,6 +381,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsListMembersLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsListMembersLegacy")
@@ -377,6 +394,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsListMembersLegacy404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("teamsListMembersLegacy", "404")
@@ -402,6 +420,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsListPendingInvitationsLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsListPendingInvitationsLegacy")
@@ -425,6 +444,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsListReposLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsListReposLegacy")
@@ -436,6 +456,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTeamsListReposLegacy404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("teamsListReposLegacy", "404")
@@ -448,6 +469,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTeamsRemoveMemberLegacy() async throws {
         let client = try mockClient()
         _ = try await client.teams.removeMemberLegacy(
@@ -465,6 +487,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testTeamsRemoveMembershipForUserLegacy() async throws {
         let client = try mockClient()
         _ = try await client.teams.removeMembershipForUserLegacy(
@@ -483,6 +506,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testTeamsRemoveRepoLegacy() async throws {
         let client = try mockClient()
         _ = try await client.teams.removeRepoLegacy(
@@ -532,6 +556,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTeamsUpdateLegacy() async throws {
         let client = try mockClient()
         let example = try MethodExample("teamsUpdateLegacy")
@@ -551,6 +576,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTeamsUpdateLegacy403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("teamsUpdateLegacy", "403")

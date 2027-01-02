@@ -3,79 +3,43 @@
 
 import Foundation
 
-// Search domain models
-
 /// User Search Result Item
-public struct UserSearchResultItem: Codable {
-    /// Required `string` value serialized in the `login` wire field.
+public struct UserSearchResultItem: Codable, Sendable {
     public var login: String
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String
-    /// Required `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String
-    /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String
-    /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String
-    /// Required `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String
-    /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Required `number` value serialized in the `score` wire field.
     public var score: Double
-    /// Required `string` value serialized in the `following_url` wire field.
     public var followingUrl: String
-    /// Required `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String
-    /// Required `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String
-    /// Required `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool
-    /// Optional `integer` value serialized in the `public_repos` wire field.
     public var publicRepos: Int?
-    /// Optional `integer` value serialized in the `public_gists` wire field.
     public var publicGists: Int?
-    /// Optional `integer` value serialized in the `followers` wire field.
     public var followers: Int?
-    /// Optional `integer` value serialized in the `following` wire field.
     public var following: Int?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `bio` wire field.
     public var bio: String?
-    /// Optional `email`-formatted value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `string` value serialized in the `location` wire field.
     public var location: String?
-    /// Optional `boolean` value serialized in the `hireable` wire field.
     public var hireable: Bool?
-    /// Optional array value serialized in the `text_matches` wire field.
+    /// Search Result Text Matches
     public var textMatches: SearchResultTextMatches?
-    /// Optional `string` value serialized in the `blog` wire field.
     public var blog: String?
-    /// Optional `string` value serialized in the `company` wire field.
     public var company: String?
-    /// Optional `date-time`-formatted value serialized in the `suspended_at` wire field.
     public var suspendedAt: Date?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {

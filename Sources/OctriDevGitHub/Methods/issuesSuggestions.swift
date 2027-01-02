@@ -62,4 +62,87 @@ extension IssuesMethods {
             errors: ["404": BasicError.self, "422": ValidationError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the suggestions on an issue. A suggestion is an agent-proposed change to an issue's type, labels, fields,
+    /// assignees, or closed state that a maintainer can approve or dismiss. By default only pending suggestions are
+    /// returned. Use `state=all` to return suggestions in every state, or `state=<state>` to filter to a single state.
+    /// Use `action=<action>` to return only suggestions for a specific change. This endpoint is only available while
+    /// the issue suggestions feature is enabled for the repository, and only supports issues, not pull requests.
+    /// Requires triage access to the repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - issueNumber: The number that identifies the issue.
+    ///   - state: Filter suggestions by their state.
+    ///   - action: Filter suggestions by the change they propose.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListSuggestionsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        state: IssuesListSuggestionsState? = nil,
+        action: IssuesListSuggestionsAction? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssueSuggestion, Swift.Error> {
+        sdkItems(
+            issuesListSuggestionsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                issueNumber: issueNumber,
+                state: state,
+                action: action,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct IssuesListSuggestionsPage: Sendable {
+        public let data: [IssueSuggestion]
+        public let items: [IssueSuggestion]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListSuggestionsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        state: IssuesListSuggestionsState? = nil,
+        action: IssuesListSuggestionsAction? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListSuggestionsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await issuesListSuggestions(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    issueNumber: issueNumber,
+                    state: state,
+                    action: action,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListSuggestionsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

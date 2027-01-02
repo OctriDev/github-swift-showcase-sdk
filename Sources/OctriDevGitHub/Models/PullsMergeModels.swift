@@ -3,15 +3,10 @@
 
 import Foundation
 
-// Pulls domain models
-
 /// Pull Request Merge Result
-public struct PullRequestMergeResult: Codable, SdkResource {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct PullRequestMergeResult: Codable, Sendable, SdkResource {
     public var sha: String
-    /// Required `boolean` value serialized in the `merged` wire field.
     public var merged: Bool
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
     public var sdkResource = SdkResourceContext()
 
@@ -37,11 +32,8 @@ extension PullRequestMergeResult {
     }
 }
 
-/// Typed representation of the `PullsMergeConflictError` API schema.
-public struct PullsMergeConflictError: Codable {
-    /// Optional `string` value serialized in the `message` wire field.
+public struct PullsMergeConflictError: Codable, Sendable {
     public var message: String?
-    /// Optional `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -63,11 +55,8 @@ extension PullsMergeConflictError {
     }
 }
 
-/// Typed representation of the `PullsMergeStatus405Error` API schema.
-public struct PullsMergeStatus405Error: Codable {
-    /// Optional `string` value serialized in the `message` wire field.
+public struct PullsMergeStatus405Error: Codable, Sendable {
     public var message: String?
-    /// Optional `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String?
 
     enum CodingKeys: String, CodingKey {

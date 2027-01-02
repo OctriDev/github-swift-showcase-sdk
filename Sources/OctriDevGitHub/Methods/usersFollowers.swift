@@ -35,4 +35,62 @@ extension UsersMethods {
             ], decoder: .json, operationId: "usersListFollowersForUser", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the people following the specified user. If the specified user has a private profile, this endpoint
+    /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
+    /// user returns the list even if the token has no OAuth scopes.
+    ///
+    /// - Parameters:
+    ///   - username: The handle for the GitHub user account.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func usersListFollowersForUserPaginated(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            usersListFollowersForUserPages(
+                config: config,
+                username: username,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct UsersListFollowersForUserPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
+
+    public static func usersListFollowersForUserPages(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<UsersListFollowersForUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await usersListFollowersForUser(
+                    config: config,
+                    username: username,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(UsersListFollowersForUserPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

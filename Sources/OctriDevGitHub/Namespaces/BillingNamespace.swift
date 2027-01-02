@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BillingNamespace {
+public final class BillingNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Gets a report of AI credit usage for an organization. To use this endpoint, you must be an administrator of an
-/// organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
-/// accessible via this endpoint.
+    /// Gets a report of AI credit usage for an organization. To use this endpoint, you must be an administrator of an
+    /// organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
+    /// accessible via this endpoint.
     public func getGithubBillingAiCreditUsageReportOrg(
         org: String,
         year: Int? = nil,
@@ -39,8 +39,8 @@ public class BillingNamespace {
         )
     }
 
-/// Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager. Each
-/// page returns up to 100 budgets.
+    /// Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
+    /// Each page returns up to 100 budgets.
     public func getAllBudgetsOrg(
         org: String,
         page: Int? = nil,
@@ -60,9 +60,30 @@ public class BillingNamespace {
         )
     }
 
-/// Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and `budget_product_sku` to define what
-/// the budget covers; `user` is required when the scope is `user`, and `expires_at` is supported only for user-scoped
-/// budgets. The authenticated user must be an organization admin or billing manager.
+    /// Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
+    /// Each page returns up to 100 budgets.
+    public func getAllBudgetsOrgPaginated(
+        org: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        scope: BillingGetAllBudgetsOrgScope? = nil,
+        user: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Budget, Swift.Error> {
+        return BillingMethods.billingGetAllBudgetsOrgPaginated(
+            config: config,
+            org: org,
+            page: page,
+            perPage: perPage,
+            scope: scope,
+            user: user,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a budget for an organization. Use `budget_scope`, `budget_amount`, and `budget_product_sku` to define
+    /// what the budget covers; `user` is required when the scope is `user`, and `expires_at` is supported only for
+    /// user-scoped budgets. The authenticated user must be an organization admin or billing manager.
     ///
     /// Creates a new budget for an organization. The authenticated user must be an organization admin or billing
     /// manager.
@@ -77,7 +98,7 @@ public class BillingNamespace {
         )
     }
 
-/// Gets a budget by ID. The authenticated user must be an organization admin or billing manager.
+    /// Gets a budget by ID. The authenticated user must be an organization admin or billing manager.
     public func getBudgetOrg(
         org: String,
         budgetId: String,
@@ -91,9 +112,9 @@ public class BillingNamespace {
         )
     }
 
-/// Updates an existing budget for an organization. Supply the budget fields you want to change; expiration updates are
-/// supported only for existing user-scoped budgets, and setting `expires_at` to `0` removes the expiration date. The
-/// authenticated user must be an organization admin or billing manager.
+    /// Updates an existing budget for an organization. Supply the budget fields you want to change; expiration updates
+    /// are supported only for existing user-scoped budgets, and setting `expires_at` to `0` removes the expiration
+    /// date. The authenticated user must be an organization admin or billing manager.
     ///
     /// Updates an existing budget for an organization. The authenticated user must be an organization admin or billing
     /// manager.
@@ -118,7 +139,8 @@ public class BillingNamespace {
         )
     }
 
-/// Deletes a budget by ID for an organization. The authenticated user must be an organization admin or billing manager.
+    /// Deletes a budget by ID for an organization. The authenticated user must be an organization admin or billing
+    /// manager.
     public func deleteBudgetOrg(
         org: String,
         budgetId: String,
@@ -132,9 +154,9 @@ public class BillingNamespace {
         )
     }
 
-/// Gets a report of premium request usage for an organization. To use this endpoint, you must be an administrator of an
-/// organization within an enterprise or an organization account. **Note:** Only data from the past 24 months is
-/// accessible via this endpoint.
+    /// Gets a report of premium request usage for an organization. To use this endpoint, you must be an administrator
+    /// of an organization within an enterprise or an organization account. **Note:** Only data from the past 24 months
+    /// is accessible via this endpoint.
     public func getGithubBillingPremiumRequestUsageReportOrg(
         org: String,
         year: Int? = nil,
@@ -157,11 +179,13 @@ public class BillingNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Gets a report of the total usage for an organization. To use this endpoint, you must be an administrator of an
-/// organization within an enterprise or an organization account. **Note:** This endpoint is only available to
-/// organizations with access to the enhanced billing platform. For more information, see "[About the enhanced billing
-/// platform](https://docs.github.com/billing/using-the-new-billing-platform)."
+extension BillingNamespace {
+    /// Gets a report of the total usage for an organization. To use this endpoint, you must be an administrator of an
+    /// organization within an enterprise or an organization account. **Note:** This endpoint is only available to
+    /// organizations with access to the enhanced billing platform. For more information, see "[About the enhanced
+    /// billing platform](https://docs.github.com/billing/using-the-new-billing-platform)."
     public func getGithubBillingUsageReportOrg(
         org: String,
         year: Int? = nil,
@@ -178,12 +202,10 @@ public class BillingNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension BillingNamespace {
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for an
-/// organization. To use this endpoint, you must be an administrator of an organization within an enterprise or an
-/// organization account. **Note:** Only data from the past 24 months is accessible via this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for an
+    /// organization. To use this endpoint, you must be an administrator of an organization within an enterprise or an
+    /// organization account. **Note:** Only data from the past 24 months is accessible via this endpoint.
     public func getGithubBillingUsageSummaryReportOrg(
         org: String,
         year: Int? = nil,
@@ -207,8 +229,8 @@ extension BillingNamespace {
         )
     }
 
-/// Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is accessible via this
-/// endpoint.
+    /// Gets a report of AI credit usage for a user. **Note:** Only data from the past 24 months is accessible via this
+    /// endpoint.
     public func getGithubBillingAiCreditUsageReportUser(
         username: String,
         year: Int? = nil,
@@ -230,8 +252,8 @@ extension BillingNamespace {
         )
     }
 
-/// Gets a report of premium request usage for a user. **Note:** Only data from the past 24 months is accessible via
-/// this endpoint.
+    /// Gets a report of premium request usage for a user. **Note:** Only data from the past 24 months is accessible via
+    /// this endpoint.
     public func getGithubBillingPremiumRequestUsageReportUser(
         username: String,
         year: Int? = nil,
@@ -253,8 +275,8 @@ extension BillingNamespace {
         )
     }
 
-/// Gets a report of the total usage for a user. **Note:** This endpoint is only available to users with access to the
-/// enhanced billing platform.
+    /// Gets a report of the total usage for a user. **Note:** This endpoint is only available to users with access to
+    /// the enhanced billing platform.
     public func getGithubBillingUsageReportUser(
         username: String,
         year: Int? = nil,
@@ -272,8 +294,8 @@ extension BillingNamespace {
         )
     }
 
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for a user.
-/// **Note:** Only data from the past 24 months is accessible via this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets a summary report of usage for a
+    /// user. **Note:** Only data from the past 24 months is accessible via this endpoint.
     public func getGithubBillingUsageSummaryReportUser(
         username: String,
         year: Int? = nil,

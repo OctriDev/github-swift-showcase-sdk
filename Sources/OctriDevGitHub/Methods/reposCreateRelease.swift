@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposCreateReleaseOptions: Codable {
+    public struct ReposCreateReleaseOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var tagName: String

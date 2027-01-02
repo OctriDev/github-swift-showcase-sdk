@@ -54,4 +54,75 @@ extension IssuesMethods {
             errors: ["410": BasicError.self])
         return responseEnvelope.data
     }
+
+    /// Lists events recorded for an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
+    /// issue, and paginate the results with `page` and `per_page`.
+    ///
+    /// Lists all events for an issue.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - issueNumber: The number that identifies the issue.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListEventsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssueEventForIssue, Swift.Error> {
+        sdkItems(
+            issuesListEventsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                issueNumber: issueNumber,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct IssuesListEventsPage: Sendable {
+        public let data: [IssueEventForIssue]
+        public let items: [IssueEventForIssue]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListEventsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListEventsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await issuesListEvents(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    issueNumber: issueNumber,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListEventsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

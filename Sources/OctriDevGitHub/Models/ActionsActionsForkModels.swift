@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionsActionsFork domain models
-
-/// Typed representation of the `ActionsForkPrWorkflowsPrivateRepos` API schema.
-public struct ActionsForkPrWorkflowsPrivateRepos: Codable, SdkResource {
+public struct ActionsForkPrWorkflowsPrivateRepos: Codable, Sendable, SdkResource {
     /// Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
     public var runWorkflowsFromForkPullRequests: Bool
     /// Whether GitHub Actions can create pull requests or submit approving pull request reviews from a workflow
@@ -49,8 +46,7 @@ extension ActionsForkPrWorkflowsPrivateRepos {
     }
 }
 
-/// Typed representation of the `ActionsForkPrContributorApproval` API schema.
-public struct ActionsForkPrContributorApproval: Codable, SdkResource {
+public struct ActionsForkPrContributorApproval: Codable, Sendable, SdkResource {
     /// The policy that controls when fork PR workflows require approval from a maintainer.
     public var approvalPolicy: ActionsForkPrContributorApprovalApprovalPolicy
     public var sdkResource = SdkResourceContext()
@@ -71,8 +67,7 @@ extension ActionsForkPrContributorApproval {
     }
 }
 
-/// Typed representation of the `ActionsForkPrWorkflowsPrivateReposRequest` API schema.
-public struct ActionsForkPrWorkflowsPrivateReposRequest: Codable {
+public struct ActionsForkPrWorkflowsPrivateReposRequest: Codable, Sendable {
     /// Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
     public var runWorkflowsFromForkPullRequests: Bool
     /// Whether GitHub Actions can create pull requests or submit approving pull request reviews from a workflow

@@ -8,8 +8,9 @@ import Foundation
 #endif
 
 extension ActionsNamespace {
-/// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
-/// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+    /// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
     public func listArtifactsForRepo(
         owner: String,
         repo: String,
@@ -29,8 +30,31 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets a specific artifact for a workflow run. Anyone with read access to the repository can use this endpoint. If the
-/// repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
+    public func listArtifactsForRepoPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        name: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Artifact, Swift.Error> {
+        return ActionsMethods.actionsListArtifactsForRepoPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            name: name,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets a specific artifact for a workflow run. Anyone with read access to the repository can use this endpoint. If
+    /// the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+    /// endpoint.
     public func getArtifact(
         owner: String,
         repo: String,
@@ -46,8 +70,8 @@ extension ActionsNamespace {
         )
     }
 
-/// Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope to
-/// use this endpoint.
+    /// Deletes an artifact for a workflow run. OAuth tokens and personal access tokens (classic) need the `repo` scope
+    /// to use this endpoint.
     @discardableResult
     public func deleteArtifact(
         owner: String,
@@ -64,9 +88,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Retrieves a short-lived redirect URL for downloading an artifact archive from a repository. Use `owner`, `repo`, and
-/// `artifact_id` to identify the repository and artifact; the download URL expires after one minute. Send
-/// `archive_format` as `zip`, and use an OAuth token or personal access token (classic) with the `repo` scope.
+    /// Retrieves a short-lived redirect URL for downloading an artifact archive from a repository. Use `owner`, `repo`,
+    /// and `artifact_id` to identify the repository and artifact; the download URL expires after one minute. Send
+    /// `archive_format` as `zip`, and use an OAuth token or personal access token (classic) with the `repo` scope.
     ///
     /// Gets a redirect URL to download an archive for a repository. This URL expires after 1 minute. Look for
     /// `Location:` in the response header to find the URL for the download. The `:archive_format` must be `zip`. OAuth

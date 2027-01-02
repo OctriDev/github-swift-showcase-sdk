@@ -3,10 +3,8 @@
 
 import Foundation
 
-// CodeScanningCodeScanningAi domain models
-
 /// The AI Scan organization setting to apply
-public struct CodeScanningAiScanOrgEnablementUpdate: Codable {
+public struct CodeScanningAiScanOrgEnablementUpdate: Codable, Sendable {
     /// Whether AI Scan is enabled for the organization. Organization respects enterprise policy. Disabled
     /// organizations prevent repositories from enabling AI Scan. Enabled organizations enable AI Scan for their
     /// repositories, but individual repositories can opt out.
@@ -30,7 +28,7 @@ extension CodeScanningAiScanOrgEnablementUpdate {
 }
 
 /// AI Scan enablement for a repository.
-public struct CodeScanningAiScanEnablement: Codable, SdkResource {
+public struct CodeScanningAiScanEnablement: Codable, Sendable, SdkResource {
     /// Whether AI Scan is enabled for the repository.
     public var prScan: CodeScanningAiScanEnablementPrScan
     public var sdkResource = SdkResourceContext()
@@ -52,7 +50,7 @@ extension CodeScanningAiScanEnablement {
 }
 
 /// The AI Scan organization setting
-public struct CodeScanningAiScanOrgSettings: Codable, SdkResource {
+public struct CodeScanningAiScanOrgSettings: Codable, Sendable, SdkResource {
     /// Whether AI Scan on pull requests is enabled for the organization. The organization setting respects
     /// enterprise policy, and repositories inherit it: when disabled, repositories cannot enable AI Scan; when
     /// enabled, repositories can still opt out.
@@ -77,7 +75,7 @@ extension CodeScanningAiScanOrgSettings {
 }
 
 /// AI Scan enablement update for a repository.
-public struct CodeScanningAiScanEnablementUpdate: Codable {
+public struct CodeScanningAiScanEnablementUpdate: Codable, Sendable {
     /// Whether to enable or disable AI Scan for the repository.
     public var prScan: CodeScanningAiScanEnablementUpdatePrScan?
 

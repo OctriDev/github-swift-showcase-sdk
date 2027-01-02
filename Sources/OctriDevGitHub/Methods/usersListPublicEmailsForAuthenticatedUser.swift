@@ -38,33 +38,58 @@ extension UsersMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
-    ///
-    /// Lists all of your social accounts.
+    /// Lists your publicly visible email address, which you can set with the Set primary email visibility for the
+    /// authenticated user endpoint. OAuth app tokens and personal access tokens (classic) need the `user:email` scope
+    /// to use this endpoint.
     ///
     /// - Parameters:
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func usersListSocialAccountsForAuthenticatedUser(
+    public static func usersListPublicEmailsForAuthenticatedUserPaginated(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> [SocialAccount] {
-        let responseEnvelope: SdkResponse<[SocialAccount]> = try await sdkRequest(
-            "GET",
-            "/user/social_accounts",
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "usersListSocialAccountsForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
-        return responseEnvelope.sdkResources()
+    ) -> AsyncThrowingStream<Email, Swift.Error> {
+        sdkItems(
+            usersListPublicEmailsForAuthenticatedUserPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct UsersListPublicEmailsForAuthenticatedUserPage: Sendable {
+        public let data: [Email]
+        public let items: [Email]
+        public let hasMore: Bool
+    }
+
+    public static func usersListPublicEmailsForAuthenticatedUserPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<UsersListPublicEmailsForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await usersListPublicEmailsForAuthenticatedUser(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    UsersListPublicEmailsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

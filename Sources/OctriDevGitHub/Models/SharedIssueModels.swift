@@ -3,26 +3,17 @@
 
 import Foundation
 
-// SharedIssue domain models
-
 /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
-public struct Issue: Codable, SdkResource {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct Issue: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the issue
     /// - Example: "https://api.github.com/repositories/42/issues/1"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
-    /// Required `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Number uniquely identifying the issue within its repository
     /// - Example: 42
@@ -44,15 +35,10 @@ public struct Issue: Codable, SdkResource {
     public var assignee: NullableSimpleUser?
     /// A collection of related issues and pull requests.
     public var milestone: NullableMilestone?
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     public var closedAt: Date?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// The reason for the current state
     /// - Example: "not_planned"
@@ -61,21 +47,14 @@ public struct Issue: Codable, SdkResource {
     /// - Example: "It looks like the new widget form is broken on Safari. When I try and create the widget, Safari
     /// crashes. This is reproducible on 10.8, but not 10.9. Maybe a browser bug?"
     public var body: String?
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]?
-    /// Optional `string` value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: String?
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: IssuePullRequest?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
     /// A GitHub user.
     public var closedBy: NullableSimpleUser?
-    /// Optional `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String?
-    /// Optional `string` value serialized in the `body_text` wire field.
     public var bodyText: String?
-    /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
     public var timelineUrl: String?
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -89,17 +68,16 @@ public struct Issue: Codable, SdkResource {
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation?
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reaction Rollup
     public var reactions: ReactionRollup?
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary?
     /// URL to get the parent issue of this issue, if it is a sub-issue
     public var parentIssueUrl: String?
     /// Comments provide a way for people to collaborate on an issue.
     public var pinnedComment: NullableIssueComment?
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary?
-    /// Optional array value serialized in the `issue_field_values` wire field.
     public var issueFieldValues: [IssueFieldValue]?
     public var sdkResource = SdkResourceContext()
 

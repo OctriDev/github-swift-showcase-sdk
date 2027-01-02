@@ -46,33 +46,64 @@ extension MigrationsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Lists all the repositories for this user migration.
+    /// List all the repositories for this organization migration.
     ///
     /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
     ///   - migrationId: The unique identifier of the migration.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func migrationsListReposForAuthenticatedUser(
+    public static func migrationsListReposForOrgPaginated(
         config: ClientConfig,
+        org: String,
         migrationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> [MinimalRepository] {
-        let responseEnvelope: SdkResponse<[MinimalRepository]> = try await sdkRequest(
-            "GET",
-            ["/user/migrations/", sdkPathParameter("migration_id", migrationId), "/repositories"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "migrationsListReposForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["404": BasicError.self])
-        return responseEnvelope.sdkResources()
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            migrationsListReposForOrgPages(
+                config: config,
+                org: org,
+                migrationId: migrationId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct MigrationsListReposForOrgPage: Sendable {
+        public let data: [MinimalRepository]
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
+
+    public static func migrationsListReposForOrgPages(
+        config: ClientConfig,
+        org: String,
+        migrationId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MigrationsListReposForOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await migrationsListReposForOrg(
+                    config: config,
+                    org: org,
+                    migrationId: migrationId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(MigrationsListReposForOrgPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

@@ -59,4 +59,82 @@ extension ReactionsMethods {
             errors: ["404": BasicError.self, "410": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists reactions to an issue in a repository. Use `content` to filter the results to one reaction type, or omit
+    /// it to list all reactions; use `page` and `per_page` to paginate the results.
+    ///
+    /// List the reactions to an [issue](https://docs.github.com/rest/issues/issues#get-an-issue).
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - issueNumber: The number that identifies the issue.
+    ///   - content: Returns a single [reaction
+    ///     type](https://docs.github.com/rest/reactions/reactions#about-reactions).
+    ///     Omit this parameter to list all reactions to an issue.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reactionsListForIssuePaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        content: ReactionsListForIssueContent? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Reaction, Swift.Error> {
+        sdkItems(
+            reactionsListForIssuePages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                issueNumber: issueNumber,
+                content: content,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReactionsListForIssuePage: Sendable {
+        public let data: [Reaction]
+        public let items: [Reaction]
+        public let hasMore: Bool
+    }
+
+    public static func reactionsListForIssuePages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        content: ReactionsListForIssueContent? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReactionsListForIssuePage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reactionsListForIssue(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    issueNumber: issueNumber,
+                    content: content,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReactionsListForIssuePage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReposRepositoryRule domain models
-
-public indirect enum RepositoryRuleDetailed {
+public indirect enum RepositoryRuleDetailed: Sendable {
     case repositoryRuleDetailedCreation(RepositoryRuleDetailedCreation)
     case repositoryRuleDetailedUpdate(RepositoryRuleDetailedUpdate)
     case repositoryRuleDetailedDeletion(RepositoryRuleDetailedDeletion)
@@ -37,21 +35,13 @@ extension RepositoryRuleDetailed: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLosslessFromRepositoryRuleDetailedCreation(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromRepositoryRuleDetailedRequiredStatusChecks(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromRepositoryRuleDetailedCodeScanning(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromRepositoryRuleDetailedMaxFileSize(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembersFromRepositoryRuleDetailedCreation(to: &closest)
+            Self.offerMembersFromRepositoryRuleDetailedRequiredStatusChecks(to: &closest)
+            Self.offerMembersFromRepositoryRuleDetailedCodeScanning(to: &closest)
+            Self.offerMembersFromRepositoryRuleDetailedMaxFileSize(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -78,130 +68,74 @@ extension RepositoryRuleDetailed: Codable {
 }
 
 extension RepositoryRuleDetailed {
-    static func decodeLosslessFromRepositoryRuleDetailedCreation(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(RepositoryRuleDetailedCreation.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedCreation(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedUpdate.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedUpdate(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedDeletion.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedDeletion(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedRequiredLinearHistory.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedRequiredLinearHistory(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedMergeQueue.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedMergeQueue(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedRequiredDeployments.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedRequiredDeployments(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedRequiredSignatures.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedRequiredSignatures(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedPullRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedPullRequest(value)
-        }
-        return nil
+    static func offerMembersFromRepositoryRuleDetailedCreation(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(RepositoryRuleDetailedCreation.self, as: Self.repositoryRuleDetailedCreation)
+        closest.offer(RepositoryRuleDetailedUpdate.self, as: Self.repositoryRuleDetailedUpdate)
+        closest.offer(RepositoryRuleDetailedDeletion.self, as: Self.repositoryRuleDetailedDeletion)
+        closest.offer(
+            RepositoryRuleDetailedRequiredLinearHistory.self,
+            as: Self.repositoryRuleDetailedRequiredLinearHistory
+        )
+        closest.offer(RepositoryRuleDetailedMergeQueue.self, as: Self.repositoryRuleDetailedMergeQueue)
+        closest.offer(
+            RepositoryRuleDetailedRequiredDeployments.self,
+            as: Self.repositoryRuleDetailedRequiredDeployments
+        )
+        closest.offer(RepositoryRuleDetailedRequiredSignatures.self, as: Self.repositoryRuleDetailedRequiredSignatures)
+        closest.offer(RepositoryRuleDetailedPullRequest.self, as: Self.repositoryRuleDetailedPullRequest)
     }
 }
 
 extension RepositoryRuleDetailed {
-    static func decodeLosslessFromRepositoryRuleDetailedRequiredStatusChecks(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(RepositoryRuleDetailedRequiredStatusChecks.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedRequiredStatusChecks(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedNonFastForward.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedNonFastForward(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedCommitMessagePattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedCommitMessagePattern(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedCommitAuthorEmailPattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedCommitAuthorEmailPattern(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedCommitterEmailPattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedCommitterEmailPattern(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedBranchNamePattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedBranchNamePattern(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedTagNamePattern.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedTagNamePattern(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedWorkflows.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedWorkflows(value)
-        }
-        return nil
+    static func offerMembersFromRepositoryRuleDetailedRequiredStatusChecks(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            RepositoryRuleDetailedRequiredStatusChecks.self,
+            as: Self.repositoryRuleDetailedRequiredStatusChecks
+        )
+        closest.offer(RepositoryRuleDetailedNonFastForward.self, as: Self.repositoryRuleDetailedNonFastForward)
+        closest.offer(
+            RepositoryRuleDetailedCommitMessagePattern.self,
+            as: Self.repositoryRuleDetailedCommitMessagePattern
+        )
+        closest.offer(
+            RepositoryRuleDetailedCommitAuthorEmailPattern.self,
+            as: Self.repositoryRuleDetailedCommitAuthorEmailPattern
+        )
+        closest.offer(
+            RepositoryRuleDetailedCommitterEmailPattern.self,
+            as: Self.repositoryRuleDetailedCommitterEmailPattern
+        )
+        closest.offer(RepositoryRuleDetailedBranchNamePattern.self, as: Self.repositoryRuleDetailedBranchNamePattern)
+        closest.offer(RepositoryRuleDetailedTagNamePattern.self, as: Self.repositoryRuleDetailedTagNamePattern)
+        closest.offer(RepositoryRuleDetailedWorkflows.self, as: Self.repositoryRuleDetailedWorkflows)
     }
 }
 
 extension RepositoryRuleDetailed {
-    static func decodeLosslessFromRepositoryRuleDetailedCodeScanning(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(RepositoryRuleDetailedCodeScanning.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedCodeScanning(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedCodeQuality.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedCodeQuality(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedCodeCoverage.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedCodeCoverage(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedCopilotCodeReview.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedCopilotCodeReview(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedLicenseComplianceScanning.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedLicenseComplianceScanning(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedFilePathRestriction.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedFilePathRestriction(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedMaxFilePathLength.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedMaxFilePathLength(value)
-        }
-        if let value = try? container.decode(RepositoryRuleDetailedFileExtensionRestriction.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedFileExtensionRestriction(value)
-        }
-        return nil
+    static func offerMembersFromRepositoryRuleDetailedCodeScanning(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(RepositoryRuleDetailedCodeScanning.self, as: Self.repositoryRuleDetailedCodeScanning)
+        closest.offer(RepositoryRuleDetailedCodeQuality.self, as: Self.repositoryRuleDetailedCodeQuality)
+        closest.offer(RepositoryRuleDetailedCodeCoverage.self, as: Self.repositoryRuleDetailedCodeCoverage)
+        closest.offer(RepositoryRuleDetailedCopilotCodeReview.self, as: Self.repositoryRuleDetailedCopilotCodeReview)
+        closest.offer(
+            RepositoryRuleDetailedLicenseComplianceScanning.self,
+            as: Self.repositoryRuleDetailedLicenseComplianceScanning
+        )
+        closest.offer(
+            RepositoryRuleDetailedFilePathRestriction.self,
+            as: Self.repositoryRuleDetailedFilePathRestriction
+        )
+        closest.offer(RepositoryRuleDetailedMaxFilePathLength.self, as: Self.repositoryRuleDetailedMaxFilePathLength)
+        closest.offer(
+            RepositoryRuleDetailedFileExtensionRestriction.self,
+            as: Self.repositoryRuleDetailedFileExtensionRestriction
+        )
     }
 }
 
 extension RepositoryRuleDetailed {
-    static func decodeLosslessFromRepositoryRuleDetailedMaxFileSize(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(RepositoryRuleDetailedMaxFileSize.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleDetailedMaxFileSize(value)
-        }
-        return nil
+    static func offerMembersFromRepositoryRuleDetailedMaxFileSize(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(RepositoryRuleDetailedMaxFileSize.self, as: Self.repositoryRuleDetailedMaxFileSize)
     }
 }
 
@@ -386,10 +320,8 @@ extension RepositoryRuleDetailed {
     }
 }
 
-public struct RepositoryRuleDetailedRequiredStatusChecks: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleDetailedRequiredStatusChecks: Codable, Sendable {
     public var type: RepositoryRuleRequiredStatusChecksType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleRequiredStatusChecksParameters?
     /// The type of source for the ruleset that includes this rule.
     public var rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceType?
@@ -434,10 +366,8 @@ extension RepositoryRuleDetailedRequiredStatusChecks {
     }
 }
 
-public struct RepositoryRuleDetailedFileExtensionRestriction: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleDetailedFileExtensionRestriction: Codable, Sendable {
     public var type: RepositoryRuleFileExtensionRestrictionType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleFileExtensionRestrictionParameters?
     /// The type of source for the ruleset that includes this rule.
     public var rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceType?
@@ -487,5 +417,143 @@ extension RepositoryRuleDetailedFileExtensionRestriction {
                 self.type,
                 RepositoryRuleFileExtensionRestrictionType.allCases.map(\.rawValue)
             )
+    }
+}
+
+public struct RepositoryRuleDetailedCodeQuality: Codable, Sendable {
+    public var type: RepositoryRuleCodeQualityType
+    public var parameters: RepositoryRuleCodeQualityParameters?
+    /// The type of source for the ruleset that includes this rule.
+    public var rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceType?
+    /// The name of the source of the ruleset that includes this rule.
+    public var rulesetSource: String?
+    /// The ID of the ruleset that includes this rule.
+    public var rulesetId: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case parameters
+        case rulesetSourceType = "ruleset_source_type"
+        case rulesetSource = "ruleset_source"
+        case rulesetId = "ruleset_id"
+    }
+
+    public init(
+        type: RepositoryRuleCodeQualityType,
+        parameters: RepositoryRuleCodeQualityParameters? = nil,
+        rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceType? = nil,
+        rulesetSource: String? = nil,
+        rulesetId: Int? = nil
+    ) throws {
+        self.type = type
+        self.parameters = parameters
+        self.rulesetSourceType = rulesetSourceType
+        self.rulesetSource = rulesetSource
+        self.rulesetId = rulesetId
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeQualityType.allCases.map(\.rawValue))
+    }
+}
+
+extension RepositoryRuleDetailedCodeQuality {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+        self.rulesetSourceType = try container.sdkDecodeIfPresent(.rulesetSourceType)
+        self.rulesetSource = try container.sdkDecodeIfPresent(.rulesetSource)
+        self.rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeQualityType.allCases.map(\.rawValue))
+    }
+}
+
+public struct RepositoryRuleDetailedMaxFileSize: Codable, Sendable {
+    public var type: RepositoryRuleMaxFileSizeType
+    public var parameters: RepositoryRuleMaxFileSizeParameters?
+    /// The type of source for the ruleset that includes this rule.
+    public var rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceType?
+    /// The name of the source of the ruleset that includes this rule.
+    public var rulesetSource: String?
+    /// The ID of the ruleset that includes this rule.
+    public var rulesetId: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case parameters
+        case rulesetSourceType = "ruleset_source_type"
+        case rulesetSource = "ruleset_source"
+        case rulesetId = "ruleset_id"
+    }
+
+    public init(
+        type: RepositoryRuleMaxFileSizeType,
+        parameters: RepositoryRuleMaxFileSizeParameters? = nil,
+        rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceType? = nil,
+        rulesetSource: String? = nil,
+        rulesetId: Int? = nil
+    ) throws {
+        self.type = type
+        self.parameters = parameters
+        self.rulesetSourceType = rulesetSourceType
+        self.rulesetSource = rulesetSource
+        self.rulesetId = rulesetId
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleMaxFileSizeType.allCases.map(\.rawValue))
+    }
+}
+
+extension RepositoryRuleDetailedMaxFileSize {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+        self.rulesetSourceType = try container.sdkDecodeIfPresent(.rulesetSourceType)
+        self.rulesetSource = try container.sdkDecodeIfPresent(.rulesetSource)
+        self.rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleMaxFileSizeType.allCases.map(\.rawValue))
+    }
+}
+
+public struct RepositoryRuleDetailedMergeQueue: Codable, Sendable {
+    public var type: RepositoryRuleMergeQueueType
+    public var parameters: RepositoryRuleMergeQueueParameters?
+    /// The type of source for the ruleset that includes this rule.
+    public var rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceType?
+    /// The name of the source of the ruleset that includes this rule.
+    public var rulesetSource: String?
+    /// The ID of the ruleset that includes this rule.
+    public var rulesetId: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case parameters
+        case rulesetSourceType = "ruleset_source_type"
+        case rulesetSource = "ruleset_source"
+        case rulesetId = "ruleset_id"
+    }
+
+    public init(
+        type: RepositoryRuleMergeQueueType,
+        parameters: RepositoryRuleMergeQueueParameters? = nil,
+        rulesetSourceType: RepositoryRuleRulesetInfoRulesetSourceType? = nil,
+        rulesetSource: String? = nil,
+        rulesetId: Int? = nil
+    ) throws {
+        self.type = type
+        self.parameters = parameters
+        self.rulesetSourceType = rulesetSourceType
+        self.rulesetSource = rulesetSource
+        self.rulesetId = rulesetId
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleMergeQueueType.allCases.map(\.rawValue))
+    }
+}
+
+extension RepositoryRuleDetailedMergeQueue {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+        self.rulesetSourceType = try container.sdkDecodeIfPresent(.rulesetSourceType)
+        self.rulesetSource = try container.sdkDecodeIfPresent(.rulesetSource)
+        self.rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleMergeQueueType.allCases.map(\.rawValue))
     }
 }

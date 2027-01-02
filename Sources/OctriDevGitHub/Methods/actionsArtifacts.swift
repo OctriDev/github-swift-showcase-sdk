@@ -49,4 +49,80 @@ extension ActionsMethods {
             ], decoder: .json, operationId: "actionsListArtifactsForRepo", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Lists all artifacts for a repository. Anyone with read access to the repository can use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - name: The name field of an artifact. When specified, only artifacts with
+    ///     this name will be returned.
+    public static func actionsListArtifactsForRepoPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        name: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Artifact, Swift.Error> {
+        sdkItems(
+            actionsListArtifactsForRepoPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                name: name,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsListArtifactsForRepoPage: Sendable {
+        public let data: ActionsListArtifactsForRepoResponse
+        public let items: [Artifact]
+        public let hasMore: Bool
+    }
+
+    public static func actionsListArtifactsForRepoPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        name: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListArtifactsForRepoPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListArtifactsForRepo(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    name: name,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.artifacts
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListArtifactsForRepoPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

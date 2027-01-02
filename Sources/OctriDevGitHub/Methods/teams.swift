@@ -39,4 +39,66 @@ extension TeamsMethods {
             ], decoder: .json, operationId: "teamsList", options: requestOptions, errors: ["403": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists all teams in an organization that are visible to the authenticated user.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - teamType: Filter team results by their type. For more information, see
+    ///     "What kind of team should I use?"
+    public static func teamsListPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        teamType: TeamsListTeamType? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Team, Swift.Error> {
+        sdkItems(
+            teamsListPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                teamType: teamType,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct TeamsListPage: Sendable {
+        public let data: [Team]
+        public let items: [Team]
+        public let hasMore: Bool
+    }
+
+    public static func teamsListPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        teamType: TeamsListTeamType? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamsListPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await teamsList(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    teamType: teamType,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(TeamsListPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

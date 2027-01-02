@@ -10,7 +10,7 @@ import Foundation
 public enum ChecksMethods {}
 
 extension ChecksMethods {
-    public struct ChecksCreateOptions: Codable {
+    public struct ChecksCreateOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var name: String

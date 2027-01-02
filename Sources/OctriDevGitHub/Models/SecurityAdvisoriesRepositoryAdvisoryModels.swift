@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SecurityAdvisories domain models
-
 /// A repository security advisory.
-public struct RepositoryAdvisory: Codable, SdkResource {
+public struct RepositoryAdvisory: Codable, Sendable, SdkResource {
     /// The GitHub Security Advisory ID.
     public var ghsaId: String
     /// The Common Vulnerabilities and Exposures (CVE) ID.
@@ -25,7 +23,6 @@ public struct RepositoryAdvisory: Codable, SdkResource {
     public var author: SimpleUser?
     /// The publisher of the advisory.
     public var publisher: SimpleUser?
-    /// Required array value serialized in the `identifiers` wire field.
     public var identifiers: [RepositoryAdvisoryIdentifiersItem]
     /// The state of the advisory.
     public var state: RepositoryAdvisoryState
@@ -39,19 +36,13 @@ public struct RepositoryAdvisory: Codable, SdkResource {
     public var closedAt: Date?
     /// The date and time of when the advisory was withdrawn, in ISO 8601 format.
     public var withdrawnAt: Date?
-    /// Required object value serialized in the `submission` wire field.
     public var submission: RepositoryAdvisorySubmission?
-    /// Required array value serialized in the `vulnerabilities` wire field.
     public var vulnerabilities: [RepositoryAdvisoryVulnerability]?
-    /// Required object value serialized in the `cvss` wire field.
     public var cvss: RepositoryAdvisoryCvss?
-    /// Required array value serialized in the `cwes` wire field.
     public var cwes: [RepositoryAdvisoryCwesItem]?
     /// A list of only the CWE IDs.
     public var cweIds: [String]?
-    /// Required array value serialized in the `credits` wire field.
     public var credits: [RepositoryAdvisoryCreditsItem]?
-    /// Required array value serialized in the `credits_detailed` wire field.
     public var creditsDetailed: [RepositoryAdvisoryCredit]?
     /// A list of users that collaborate on the advisory.
     public var collaboratingUsers: [SimpleUser]?
@@ -59,7 +50,6 @@ public struct RepositoryAdvisory: Codable, SdkResource {
     public var collaboratingTeams: [Team]?
     /// A temporary private fork of the advisory's repository for collaborating on a fix.
     public var privateFork: SimpleRepository?
-    /// Optional object value serialized in the `cvss_severities` wire field.
     public var cvssSeverities: CvssSeverities?
     public var sdkResource = SdkResourceContext()
 
@@ -213,8 +203,7 @@ extension RepositoryAdvisory {
     }
 }
 
-/// Required object value serialized in the `submission` wire field.
-public struct RepositoryAdvisorySubmission: Codable {
+public struct RepositoryAdvisorySubmission: Codable, Sendable {
     /// Whether a private vulnerability report was accepted by the repository's administrators.
     public var accepted: Bool
 
@@ -234,8 +223,7 @@ extension RepositoryAdvisorySubmission {
     }
 }
 
-/// Required object value serialized in the `credits[]` wire field.
-public struct GlobalAdvisoryCreditsItem: Codable {
+public struct GlobalAdvisoryCreditsItem: Codable, Sendable {
     /// A GitHub user.
     public var user: SimpleUser
     /// The type of credit the user is receiving.
@@ -261,12 +249,9 @@ extension GlobalAdvisoryCreditsItem {
 }
 
 /// The description does not answer the repository's report template.
-public struct RepositoryAdvisoryDescriptionValidationError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RepositoryAdvisoryDescriptionValidationError: Codable, Sendable {
     public var message: String
-    /// Required `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String
-    /// Optional array value serialized in the `errors` wire field.
     public var errors: [RepositoryAdvisoryDescriptionValidationErrorErrorsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -296,7 +281,7 @@ extension RepositoryAdvisoryDescriptionValidationError {
 }
 
 /// A vulnerability describing the product and its affected versions within a GitHub Security Advisory.
-public struct Vulnerability: Codable {
+public struct Vulnerability: Codable, Sendable {
     /// The name of the package affected by the vulnerability.
     public var package: VulnerabilityPackage?
     /// The range of the package versions affected by the vulnerability.
@@ -336,7 +321,7 @@ extension Vulnerability {
     }
 }
 
-public indirect enum RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue {
+public indirect enum RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue: Sendable {
     case stringValue(String)
     case intValue(Int)
     case stringList([String])
@@ -392,8 +377,7 @@ extension RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue: Expressib
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Required object value serialized in the `cwes[]` wire field.
-public struct GlobalAdvisoryCwesItem: Codable {
+public struct GlobalAdvisoryCwesItem: Codable, Sendable {
     /// The Common Weakness Enumeration (CWE) identifier.
     public var cweId: String
     /// The name of the CWE.
@@ -418,8 +402,7 @@ extension GlobalAdvisoryCwesItem {
     }
 }
 
-/// Required object value serialized in the `cwes[]` wire field.
-public struct RepositoryAdvisoryCwesItem: Codable {
+public struct RepositoryAdvisoryCwesItem: Codable, Sendable {
     /// The Common Weakness Enumeration (CWE) identifier.
     public var cweId: String
     /// The name of the CWE.

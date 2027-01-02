@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookSponsorshipCancelled domain models
-
-/// Typed representation of the `WebhookSponsorshipCancelled` API schema.
-public struct WebhookSponsorshipCancelled: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSponsorshipCancelled: Codable, Sendable {
     public var action: WebhookSponsorshipCancelledAction
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required object value serialized in the `sponsorship` wire field.
     public var sponsorship: WebhooksSponsorship
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -69,7 +64,6 @@ extension WebhookSponsorshipCancelled {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSponsorshipCancelledAction: SdkOpenEnum {
     public let rawValue: String
 

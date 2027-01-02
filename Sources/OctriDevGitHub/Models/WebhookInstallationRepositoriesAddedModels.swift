@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookInstallationRepositoriesAdded domain models
-
-/// Typed representation of the `WebhookInstallationRepositoriesAdded` API schema.
-public struct WebhookInstallationRepositoriesAdded: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookInstallationRepositoriesAdded: Codable, Sendable {
     public var action: WebhookInstallationRepositoriesAddedAction
     /// Installation
     public var installation: Installation
@@ -18,7 +14,7 @@ public struct WebhookInstallationRepositoriesAdded: Codable {
     public var repositoriesRemoved: [WebhookInstallationRepositoriesAddedRepositoriesRemovedItem]
     /// Describe whether all repositories have been selected or there's a selection involved
     public var repositorySelection: WebhooksRepositorySelection
-    /// Required object value serialized in the `requester` wire field.
+    /// User
     public var requester: WebhooksUser?
     /// A GitHub user.
     public var sender: SimpleUser
@@ -87,15 +83,12 @@ extension WebhookInstallationRepositoriesAdded {
     }
 }
 
-/// Required object value serialized in the `repositories_removed[]` wire field.
-public struct WebhookInstallationRepositoriesAddedRepositoriesRemovedItem: Codable {
-    /// Optional `string` value serialized in the `full_name` wire field.
+public struct WebhookInstallationRepositoriesAddedRepositoriesRemovedItem: Codable, Sendable {
     public var fullName: String?
     /// Unique identifier of the repository
     public var id: Int?
     /// The name of the repository.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
     /// Whether the repository is private or public.
     public var `private`: Bool?
@@ -134,7 +127,6 @@ extension WebhookInstallationRepositoriesAddedRepositoriesRemovedItem {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookInstallationRepositoriesAddedAction: SdkOpenEnum {
     public let rawValue: String
 

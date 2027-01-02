@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension PullsNamespace {
-/// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
-/// request, and use `page` and `per_page` to paginate the results.
+    /// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
+    /// request, and use `page` and `per_page` to paginate the results.
     ///
     /// Lists pull request stacks in a repository.
     public func requestStacksList(
@@ -31,8 +31,31 @@ extension PullsNamespace {
         )
     }
 
-/// Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom of
-/// the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
+    /// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
+    /// request, and use `page` and `per_page` to paginate the results.
+    ///
+    /// Lists pull request stacks in a repository.
+    public func requestStacksListPaginated(
+        owner: String,
+        repo: String,
+        pullRequest: Int? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullRequestStackMinimal, Swift.Error> {
+        return PullsMethods.pullRequestStacksListPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            pullRequest: pullRequest,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a stack from an ordered list of pull request numbers. Provide the pull request numbers from the bottom
+    /// of the stack to the top. Each pull request's base ref must match the previous pull request's head ref.
     public func requestStacksCreate(
         owner: String,
         repo: String,
@@ -48,7 +71,7 @@ extension PullsNamespace {
         )
     }
 
-/// Gets a pull request stack by providing its stack number.
+    /// Gets a pull request stack by providing its stack number.
     public func requestStacksGet(
         owner: String,
         repo: String,
@@ -64,9 +87,9 @@ extension PullsNamespace {
         )
     }
 
-/// Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull requests
-/// you want to add, from the current top of the stack upward. The first new pull request's base ref must match the
-/// current top pull request's head ref.
+    /// Appends an ordered list of pull request numbers onto the top of an existing stack. Provide only the pull
+    /// requests you want to add, from the current top of the stack upward. The first new pull request's base ref must
+    /// match the current top pull request's head ref.
     public func requestStacksAdd(
         owner: String,
         repo: String,
@@ -84,9 +107,9 @@ extension PullsNamespace {
         )
     }
 
-/// Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those that are
-/// queued for merge) are left in place. When pull requests remain in the stack, the updated stack is returned with a
-/// `200`. When no pull requests remain, the stack is dissolved and a `204` is returned.
+    /// Removes the unmerged pull requests from a stack. Pull requests that cannot be unstacked (for example, those that
+    /// are queued for merge) are left in place. When pull requests remain in the stack, the updated stack is returned
+    /// with a `200`. When no pull requests remain, the stack is dissolved and a `204` is returned.
     public func requestStacksUnstack(
         owner: String,
         repo: String,

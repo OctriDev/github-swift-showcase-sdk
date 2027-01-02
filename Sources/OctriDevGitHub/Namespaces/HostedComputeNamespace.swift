@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class HostedComputeNamespace {
+public final class HostedComputeNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists all hosted compute network configurations configured in an organization. OAuth app tokens and personal access
-/// tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+    /// Lists all hosted compute network configurations configured in an organization. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
     public func listNetworkConfigurationsForOrg(
         org: String,
         perPage: Int? = nil,
@@ -30,8 +30,25 @@ public class HostedComputeNamespace {
         )
     }
 
-/// Creates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
-/// (classic) need the `write:network_configurations` scope to use this endpoint.
+    /// Lists all hosted compute network configurations configured in an organization. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+    public func listNetworkConfigurationsForOrgPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<NetworkConfiguration, Swift.Error> {
+        return HostedComputeMethods.hostedComputeListNetworkConfigurationsForOrgPaginated(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
+    /// (classic) need the `write:network_configurations` scope to use this endpoint.
     public func createNetworkConfigurationForOrg(
         org: String,
         name: String,
@@ -53,8 +70,8 @@ public class HostedComputeNamespace {
         )
     }
 
-/// Gets a hosted compute network configuration configured in an organization. OAuth app tokens and personal access
-/// tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+    /// Gets a hosted compute network configuration configured in an organization. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:network_configurations` scope to use this endpoint.
     public func getNetworkConfigurationForOrg(
         org: String,
         networkConfigurationId: String,
@@ -68,8 +85,8 @@ public class HostedComputeNamespace {
         )
     }
 
-/// Updates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
-/// (classic) need the `write:network_configurations` scope to use this endpoint.
+    /// Updates a hosted compute network configuration for an organization. OAuth app tokens and personal access tokens
+    /// (classic) need the `write:network_configurations` scope to use this endpoint.
     public func updateNetworkConfigurationForOrg(
         org: String,
         networkConfigurationId: String,
@@ -93,8 +110,8 @@ public class HostedComputeNamespace {
         )
     }
 
-/// Deletes a hosted compute network configuration from an organization. OAuth app tokens and personal access tokens
-/// (classic) need the `write:network_configurations` scope to use this endpoint.
+    /// Deletes a hosted compute network configuration from an organization. OAuth app tokens and personal access tokens
+    /// (classic) need the `write:network_configurations` scope to use this endpoint.
     @discardableResult
     public func deleteNetworkConfigurationFromOrg(
         org: String,
@@ -109,8 +126,8 @@ public class HostedComputeNamespace {
         )
     }
 
-/// Gets a hosted compute network settings resource configured for an organization. OAuth app tokens and personal access
-/// tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+    /// Gets a hosted compute network settings resource configured for an organization. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
     public func getNetworkSettingsForOrg(
         org: String,
         networkSettingsId: String,

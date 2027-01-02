@@ -45,35 +45,69 @@ extension TeamsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
-    /// the Teams API. We recommend migrating your existing code to use the new `List pending team invitations`
-    /// endpoint. The return hash contains a `role` field which refers to the Organization Invitation role and will be
-    /// one of the following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If
-    /// the invitee is not a GitHub member, the `login` field in the return hash will be `null`.
+    /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
+    /// following values: `direct_member`, `admin`, `billing_manager`, `hiring_manager`, or `reinstate`. If the invitee
+    /// is not a GitHub member, the `login` field in the return hash will be `null`. > [!NOTE] > You can also specify a
+    /// team by `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/invitations`.
     ///
     /// - Parameters:
-    ///   - teamId: The unique identifier of the team.
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - teamSlug: The slug of the team name.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    ///
-    /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsListPendingInvitationsLegacy(
+    public static func teamsListPendingInvitationsInOrgPaginated(
         config: ClientConfig,
-        teamId: Int,
+        org: String,
+        teamSlug: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> [OrganizationInvitation] {
-        let responseEnvelope: SdkResponse<[OrganizationInvitation]> = try await sdkRequest(
-            "GET",
-            ["/teams/", sdkPathParameter("team_id", teamId), "/invitations"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "teamsListPendingInvitationsLegacy", options: requestOptions)
-        return responseEnvelope.sdkResources()
+    ) -> AsyncThrowingStream<OrganizationInvitation, Swift.Error> {
+        sdkItems(
+            teamsListPendingInvitationsInOrgPages(
+                config: config,
+                org: org,
+                teamSlug: teamSlug,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct TeamsListPendingInvitationsInOrgPage: Sendable {
+        public let data: [OrganizationInvitation]
+        public let items: [OrganizationInvitation]
+        public let hasMore: Bool
+    }
+
+    public static func teamsListPendingInvitationsInOrgPages(
+        config: ClientConfig,
+        org: String,
+        teamSlug: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamsListPendingInvitationsInOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await teamsListPendingInvitationsInOrg(
+                    config: config,
+                    org: org,
+                    teamSlug: teamSlug,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    TeamsListPendingInvitationsInOrgPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// WebhookPingFormEncoded domain models
-
 /// The webhooks ping payload encoded with URL encoding.
-public struct WebhookPingFormEncoded: Codable {
+public struct WebhookPingFormEncoded: Codable, Sendable {
     /// A URL-encoded string of the ping JSON payload. The decoded payload is a JSON object.
     public var payload: String
 

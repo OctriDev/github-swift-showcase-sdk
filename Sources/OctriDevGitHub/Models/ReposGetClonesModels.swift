@@ -3,17 +3,12 @@
 
 import Foundation
 
-// Repos domain models
-
 /// Clone Traffic
-public struct CloneTraffic: Codable, SdkResource {
-    /// Required `integer` value serialized in the `count` wire field.
+public struct CloneTraffic: Codable, Sendable, SdkResource {
     /// - Example: 173
     public var count: Int
-    /// Required `integer` value serialized in the `uniques` wire field.
     /// - Example: 128
     public var uniques: Int
-    /// Required array value serialized in the `clones` wire field.
     public var clones: [Traffic]
     public var sdkResource = SdkResourceContext()
 

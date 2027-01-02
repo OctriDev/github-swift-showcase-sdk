@@ -3,6 +3,4 @@
 
 import Foundation
 
-// CodeScanning domain models
-
 public typealias AlertInstancesUrl = String

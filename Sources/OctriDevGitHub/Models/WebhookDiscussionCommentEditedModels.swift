@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookDiscussionCommentEdited domain models
-
-/// Required object value serialized in the `body` wire field.
-public struct WebhookDiscussionCommentEditedChangesBody: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookDiscussionCommentEditedChangesBody: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -26,13 +22,9 @@ extension WebhookDiscussionCommentEditedChangesBody {
     }
 }
 
-/// Typed representation of the `WebhookDiscussionCommentEdited` API schema.
-public struct WebhookDiscussionCommentEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDiscussionCommentEdited: Codable, Sendable {
     public var action: WebhookDiscussionCommentEditedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookDiscussionCommentEditedChanges
-    /// Required object value serialized in the `comment` wire field.
     public var comment: WebhooksComment
     /// A Discussion in a repository.
     public var discussion: Discussion
@@ -102,9 +94,7 @@ extension WebhookDiscussionCommentEdited {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookDiscussionCommentEditedChanges: Codable {
-    /// Required object value serialized in the `body` wire field.
+public struct WebhookDiscussionCommentEditedChanges: Codable, Sendable {
     public var body: WebhookDiscussionCommentEditedChangesBody
 
     enum CodingKeys: String, CodingKey {
@@ -123,7 +113,6 @@ extension WebhookDiscussionCommentEditedChanges {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDiscussionCommentEditedAction: SdkOpenEnum {
     public let rawValue: String
 

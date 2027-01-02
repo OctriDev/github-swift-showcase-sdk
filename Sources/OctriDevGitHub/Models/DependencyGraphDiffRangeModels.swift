@@ -3,11 +3,9 @@
 
 import Foundation
 
-// DependencyGraph domain models
-
 public typealias DependencyGraphDiff = [DependencyGraphDiffItem]
 
-public struct DependencyGraphDiffItem: Codable {
+public struct DependencyGraphDiffItem: Codable, Sendable {
     public var changeType: DependencyGraphDiffItemChangeType
     /// - Example: "path/to/package-lock.json"
     public var manifest: String
@@ -83,7 +81,7 @@ extension DependencyGraphDiffItem {
     }
 }
 
-public struct DependencyGraphDiffItemVulnerabilitiesItem: Codable {
+public struct DependencyGraphDiffItemVulnerabilitiesItem: Codable, Sendable {
     /// - Example: "critical"
     public var severity: String
     /// - Example: "GHSA-rf4j-j272-fj86"

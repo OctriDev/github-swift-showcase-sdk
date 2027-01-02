@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SecretScanningSecretScanningPush domain models
-
-/// Typed representation of the `SecretScanningPushProtectionBypass` API schema.
-public struct SecretScanningPushProtectionBypass: Codable, SdkResource {
+public struct SecretScanningPushProtectionBypass: Codable, Sendable, SdkResource {
     /// The reason for bypassing push protection.
     public var reason: SecretScanningPushProtectionBypassReason?
     /// The time that the bypass will expire in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.

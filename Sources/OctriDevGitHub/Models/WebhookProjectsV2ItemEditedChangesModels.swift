@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookProjectsV2ItemEditedChanges domain models
-
-public indirect enum WebhookProjectsV2ItemEditedChanges {
+public indirect enum WebhookProjectsV2ItemEditedChanges: Sendable {
     case webhookProjectsV2ItemEditedChangesWithFieldValue(WebhookProjectsV2ItemEditedChangesWithFieldValue)
     case webhookProjectsV2ItemEditedChangesWithBody(WebhookProjectsV2ItemEditedChangesWithBody)
 }
@@ -14,9 +12,10 @@ extension WebhookProjectsV2ItemEditedChanges: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,16 +36,15 @@ extension WebhookProjectsV2ItemEditedChanges: Codable {
 }
 
 extension WebhookProjectsV2ItemEditedChanges {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(WebhookProjectsV2ItemEditedChangesWithFieldValue.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .webhookProjectsV2ItemEditedChangesWithFieldValue(value)
-        }
-        if let value = try? container.decode(WebhookProjectsV2ItemEditedChangesWithBody.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .webhookProjectsV2ItemEditedChangesWithBody(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            WebhookProjectsV2ItemEditedChangesWithFieldValue.self,
+            as: Self.webhookProjectsV2ItemEditedChangesWithFieldValue
+        )
+        closest.offer(
+            WebhookProjectsV2ItemEditedChangesWithBody.self,
+            as: Self.webhookProjectsV2ItemEditedChangesWithBody
+        )
     }
 }
 
@@ -66,9 +64,7 @@ extension WebhookProjectsV2ItemEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookProjectsV2ItemEditedChangesWithBody: Codable {
-    /// Required object value serialized in the `body` wire field.
+public struct WebhookProjectsV2ItemEditedChangesWithBody: Codable, Sendable {
     public var body: WebhookProjectsV2ItemEditedChangesWithBodyBody
 
     enum CodingKeys: String, CodingKey {
@@ -87,7 +83,7 @@ extension WebhookProjectsV2ItemEditedChangesWithBody {
     }
 }
 
-public indirect enum WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
+public indirect enum WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo: Sendable {
     case stringValue(String)
     case intValue(Int)
     case projectsV2SingleSelectOption(ProjectsV2SingleSelectOption)
@@ -98,9 +94,10 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo: Codable 
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -123,14 +120,9 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo: Codable 
 }
 
 extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ProjectsV2SingleSelectOption.self), sdkKeepsEveryKey(value, of: raw) {
-            return .projectsV2SingleSelectOption(value)
-        }
-        if let value = try? container.decode(ProjectsV2IterationSetting.self), sdkKeepsEveryKey(value, of: raw) {
-            return .projectsV2IterationSetting(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ProjectsV2SingleSelectOption.self, as: Self.projectsV2SingleSelectOption)
+        closest.offer(ProjectsV2IterationSetting.self, as: Self.projectsV2IterationSetting)
     }
 }
 
@@ -165,9 +157,7 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo: Expressi
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookProjectsV2ItemEditedChangesWithFieldValue: Codable {
-    /// Required object value serialized in the `field_value` wire field.
+public struct WebhookProjectsV2ItemEditedChangesWithFieldValue: Codable, Sendable {
     public var fieldValue: WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue
 
     enum CodingKeys: String, CodingKey {
@@ -186,11 +176,8 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValue {
     }
 }
 
-/// Required object value serialized in the `body` wire field.
-public struct WebhookProjectsV2ItemEditedChangesWithBodyBody: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookProjectsV2ItemEditedChangesWithBodyBody: Codable, Sendable {
     public var from: String?
-    /// Optional `string` value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -212,19 +199,12 @@ extension WebhookProjectsV2ItemEditedChangesWithBodyBody {
     }
 }
 
-/// Required object value serialized in the `field_value` wire field.
-public struct WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue: Codable {
-    /// Optional `string` value serialized in the `field_node_id` wire field.
+public struct WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue: Codable, Sendable {
     public var fieldNodeId: String?
-    /// Optional `string` value serialized in the `field_type` wire field.
     public var fieldType: String?
-    /// Optional `string` value serialized in the `field_name` wire field.
     public var fieldName: String?
-    /// Optional `integer` value serialized in the `project_number` wire field.
     public var projectNumber: Int?
-    /// Optional API value serialized in the `from` wire field.
     public var from: WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom?
-    /// Optional API value serialized in the `to` wire field.
     public var to: WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueTo?
 
     enum CodingKeys: String, CodingKey {
@@ -265,7 +245,7 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValue {
     }
 }
 
-public indirect enum WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom {
+public indirect enum WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom: Sendable {
     case stringValue(String)
     case intValue(Int)
     case projectsV2SingleSelectOption(ProjectsV2SingleSelectOption)
@@ -276,9 +256,10 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom: Codabl
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -301,14 +282,9 @@ extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom: Codabl
 }
 
 extension WebhookProjectsV2ItemEditedChangesWithFieldValueFieldValueFrom {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ProjectsV2SingleSelectOption.self), sdkKeepsEveryKey(value, of: raw) {
-            return .projectsV2SingleSelectOption(value)
-        }
-        if let value = try? container.decode(ProjectsV2IterationSetting.self), sdkKeepsEveryKey(value, of: raw) {
-            return .projectsV2IterationSetting(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ProjectsV2SingleSelectOption.self, as: Self.projectsV2SingleSelectOption)
+        closest.offer(ProjectsV2IterationSetting.self, as: Self.projectsV2IterationSetting)
     }
 }
 

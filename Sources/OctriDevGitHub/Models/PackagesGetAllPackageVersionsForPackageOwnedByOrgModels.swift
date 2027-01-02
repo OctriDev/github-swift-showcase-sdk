@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Packages domain models
-
 public struct PackagesGetAllPackageVersionsForPackageOwnedByOrgState: SdkOpenEnum {
     public let rawValue: String
 

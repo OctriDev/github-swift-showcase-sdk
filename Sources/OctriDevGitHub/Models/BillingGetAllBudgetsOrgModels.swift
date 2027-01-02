@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `GetAllBudgets` API schema.
-public struct GetAllBudgets: Codable, SdkResource {
+public struct GetAllBudgets: Codable, Sendable, SdkResource {
     /// Array of budget objects for the enterprise
     public var budgets: [Budget]
     /// User login included when the response is scoped with the `user` query parameter.
@@ -53,8 +50,7 @@ extension GetAllBudgets {
     }
 }
 
-/// Required object value serialized in the `budget_alerting` wire field.
-public struct BudgetBudgetAlerting: Codable {
+public struct BudgetBudgetAlerting: Codable, Sendable {
     /// Whether alerts are enabled for this budget. Ignored for user-scope as alerting is disabled for them.
     /// - Example: true
     public var willAlert: Bool
@@ -82,7 +78,7 @@ extension BudgetBudgetAlerting {
 }
 
 /// Effective user-level budget details returned when the response is scoped with the `user` query parameter.
-public struct GetAllBudgetsEffectiveBudget: Codable {
+public struct GetAllBudgetsEffectiveBudget: Codable, Sendable {
     /// The unique identifier of the effective budget.
     public var id: String
     /// The budget amount for the effective budget.
@@ -112,8 +108,7 @@ extension GetAllBudgetsEffectiveBudget {
     }
 }
 
-/// Typed representation of the `Budget` API schema.
-public struct Budget: Codable {
+public struct Budget: Codable, Sendable {
     /// The unique identifier for the budget
     /// - Example: "2066deda-923f-43f9-88d2-62395a28c0cdd"
     public var id: String
@@ -131,7 +126,6 @@ public struct Budget: Codable {
     public var budgetScope: BudgetBudgetScope
     /// A single product or sku to apply the budget to.
     public var budgetProductSku: String
-    /// Required object value serialized in the `budget_alerting` wire field.
     public var budgetAlerting: BudgetBudgetAlerting
     /// The name of the entity for the budget (enterprise does not require a name).
     /// - Example: "octocat/hello-world"

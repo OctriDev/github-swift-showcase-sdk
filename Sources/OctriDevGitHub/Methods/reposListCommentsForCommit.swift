@@ -54,4 +54,79 @@ extension ReposMethods {
             ], decoder: .json, operationId: "reposListCommentsForCommit", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the comments for a specified commit. This endpoint supports the following custom media types. For more
+    /// information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown
+    /// body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
+    /// include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - commitSha: The SHA of the commit.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListCommentsForCommitPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        commitSha: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CommitComment, Swift.Error> {
+        sdkItems(
+            reposListCommentsForCommitPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                commitSha: commitSha,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposListCommentsForCommitPage: Sendable {
+        public let data: [CommitComment]
+        public let items: [CommitComment]
+        public let hasMore: Bool
+    }
+
+    public static func reposListCommentsForCommitPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        commitSha: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListCommentsForCommitPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListCommentsForCommit(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    commitSha: commitSha,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposListCommentsForCommitPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

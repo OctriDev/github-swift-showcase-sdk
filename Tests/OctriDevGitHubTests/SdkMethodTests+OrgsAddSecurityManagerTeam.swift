@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testOrgsAddSecurityManagerTeam() async throws {
         let client = try mockClient()
         _ = try await client.orgs.addSecurityManagerTeam(

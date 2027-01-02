@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public indirect enum WebhookPullRequestReviewRequestRemoved {
+public indirect enum WebhookPullRequestReviewRequestRemoved: Sendable {
     case webhookPullRequestReviewRequestRemovedWithRequestedReviewer(
         WebhookPullRequestReviewRequestRemovedWithRequestedReviewer
     )
@@ -18,9 +16,10 @@ extension WebhookPullRequestReviewRequestRemoved: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -41,16 +40,15 @@ extension WebhookPullRequestReviewRequestRemoved: Codable {
 }
 
 extension WebhookPullRequestReviewRequestRemoved {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(WebhookPullRequestReviewRequestRemovedWithRequestedReviewer.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestRemovedWithRequestedReviewer(value)
-        }
-        if let value = try? container.decode(WebhookPullRequestReviewRequestRemovedWithRequestedTeam.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestRemovedWithRequestedTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            WebhookPullRequestReviewRequestRemovedWithRequestedReviewer.self,
+            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedReviewer
+        )
+        closest.offer(
+            WebhookPullRequestReviewRequestRemovedWithRequestedTeam.self,
+            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedTeam
+        )
     }
 }
 
@@ -70,7 +68,7 @@ extension WebhookPullRequestReviewRequestRemoved {
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -89,7 +87,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItem {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItem: Sendable {
     case webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser(
         WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser
     )
@@ -102,9 +100,10 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequ
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -127,20 +126,15 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequ
 }
 
 extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(
-            WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser(value)
-        }
-        if let value = try? container.decode(
-            WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser.self,
+            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemUser
+        )
+        closest.offer(
+            WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam.self,
+            as: Self.webhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam
+        )
     }
 }
 
@@ -176,7 +170,7 @@ public typealias WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPull
     WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem
 ]
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest: Codable, Sendable {
     public var links: WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks
     public var activeLockReason: WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestActiveLockReason?
     /// User
@@ -568,7 +562,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoLicense: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
     public var name: String
     public var nodeId: String

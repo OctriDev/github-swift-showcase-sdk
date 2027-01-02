@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookPullRequestReadyForReview domain models
-
-/// Typed representation of the `WebhookPullRequestReadyForReview` API schema.
-public struct WebhookPullRequestReadyForReview: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPullRequestReadyForReview: Codable, Sendable {
     public var action: WebhookPullRequestReadyForReviewAction
     /// The pull request number.
     public var number: WebhooksNumber
-    /// Required API value serialized in the `pull_request` wire field.
     public var pullRequest: PullRequestWebhook
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -75,7 +70,6 @@ extension WebhookPullRequestReadyForReview {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPullRequestReadyForReviewAction: SdkOpenEnum {
     public let rawValue: String
 

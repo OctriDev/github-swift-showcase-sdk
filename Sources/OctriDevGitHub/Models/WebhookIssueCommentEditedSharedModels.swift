@@ -3,45 +3,24 @@
 
 import Foundation
 
-// WebhookIssueCommentEdited domain models
-
-/// Required object value serialized in the `user` wire field.
-public struct WebhookIssueCommentEditedIssueUser: Codable {
-    /// Optional `string` value serialized in the `avatar_url` wire field.
+public struct WebhookIssueCommentEditedIssueUser: Codable, Sendable {
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `int64`-formatted value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -130,17 +109,11 @@ extension WebhookIssueCommentEditedIssueUser {
     }
 }
 
-/// Optional object value serialized in the `pull_request` wire field.
-public struct WebhookIssueCommentEditedIssuePullRequest: Codable {
-    /// Optional `uri`-formatted value serialized in the `diff_url` wire field.
+public struct WebhookIssueCommentEditedIssuePullRequest: Codable, Sendable {
     public var diffUrl: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
-    /// Optional `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -207,27 +180,16 @@ extension WebhookIssueCommentEditedIssuePullRequest {
     }
 }
 
-/// Required object value serialized in the `reactions` wire field.
-public struct WebhookIssueCommentEditedIssueReactions: Codable {
-    /// Optional `integer` value serialized in the `+1` wire field.
+public struct WebhookIssueCommentEditedIssueReactions: Codable, Sendable {
     public var plus1: Int?
-    /// Optional `integer` value serialized in the `-1` wire field.
     public var minus1: Int?
-    /// Optional `integer` value serialized in the `confused` wire field.
     public var confused: Int?
-    /// Optional `integer` value serialized in the `eyes` wire field.
     public var eyes: Int?
-    /// Optional `integer` value serialized in the `heart` wire field.
     public var heart: Int?
-    /// Optional `integer` value serialized in the `hooray` wire field.
     public var hooray: Int?
-    /// Optional `integer` value serialized in the `laugh` wire field.
     public var laugh: Int?
-    /// Optional `integer` value serialized in the `rocket` wire field.
     public var rocket: Int?
-    /// Optional `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -285,70 +247,42 @@ extension WebhookIssueCommentEditedIssueReactions {
 }
 
 /// The issue the comment belongs to.
-public struct WebhookIssueCommentEditedIssue: Codable {
-    /// Required `string` value serialized in the `active_lock_reason` wire field.
+public struct WebhookIssueCommentEditedIssue: Codable, Sendable {
     public var activeLockReason: String?
-    /// Required object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookIssueCommentEditedIssueAssignee?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [[String: JSONValue]?]
-    /// Required `string` value serialized in the `author_association` wire field.
     public var authorAssociation: String
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `string` value serialized in the `closed_at` wire field.
     public var closedAt: String?
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
-    /// Required `string` value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [WebhookIssueCommentEditedIssueLabelsItem]
-    /// Required `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required object value serialized in the `milestone` wire field.
     public var milestone: [String: JSONValue]?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required object value serialized in the `reactions` wire field.
     public var reactions: WebhookIssueCommentEditedIssueReactions
-    /// Required `string` value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
     /// State of the issue; either 'open' or 'closed'
     public var state: WebhookIssueCommentEditedIssueState
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
     public var user: WebhookIssueCommentEditedIssueUser
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional object value serialized in the `performed_via_github_app` wire field.
     public var performedViaGithubApp: [String: JSONValue]?
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: WebhookIssueCommentEditedIssuePullRequest?
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary?
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary?
-    /// Optional `string` value serialized in the `state_reason` wire field.
     public var stateReason: String?
-    /// Optional `string` value serialized in the `timeline_url` wire field.
     public var timelineUrl: String?
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -500,19 +434,14 @@ extension WebhookIssueCommentEditedIssue {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookIssueCommentEditedIssueLabelsItem: Codable {
+public struct WebhookIssueCommentEditedIssueLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -558,5 +487,79 @@ extension WebhookIssueCommentEditedIssueLabelsItem {
         self.nodeId = try container.sdkDecodeRequired(.nodeId)
         self.url = try container.sdkDecodeRequired(.url)
             try sdkValidateUri("url", self.url)
+    }
+}
+
+public struct WebhookIssueCommentEdited: Codable, Sendable {
+    public var action: WebhookIssueCommentEditedAction
+    /// The changes to the comment.
+    public var changes: WebhooksChanges
+    /// The comment itself.
+    public var comment: WebhooksIssueComment
+    /// The issue the comment belongs to.
+    public var issue: WebhookIssueCommentEditedIssue
+    /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
+    /// the event occurs from activity in a repository.
+    public var repository: RepositoryWebhooks
+    /// A GitHub user.
+    public var sender: SimpleUser
+    /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
+    /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
+    /// "About enterprise accounts."
+    public var enterprise: EnterpriseWebhooks?
+    /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
+    /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+    public var installation: SimpleInstallation?
+    /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
+    /// for an organization, or when the event occurs from activity in a repository owned by an organization.
+    public var organization: OrganizationSimpleWebhooks?
+
+    enum CodingKeys: String, CodingKey {
+        case action
+        case changes
+        case comment
+        case issue
+        case repository
+        case sender
+        case enterprise
+        case installation
+        case organization
+    }
+
+    public init(
+        action: WebhookIssueCommentEditedAction,
+        changes: WebhooksChanges,
+        comment: WebhooksIssueComment,
+        issue: WebhookIssueCommentEditedIssue,
+        repository: RepositoryWebhooks,
+        sender: SimpleUser,
+        enterprise: EnterpriseWebhooks? = nil,
+        installation: SimpleInstallation? = nil,
+        organization: OrganizationSimpleWebhooks? = nil
+    ) {
+        self.action = action
+        self.changes = changes
+        self.comment = comment
+        self.issue = issue
+        self.repository = repository
+        self.sender = sender
+        self.enterprise = enterprise
+        self.installation = installation
+        self.organization = organization
+    }
+}
+
+extension WebhookIssueCommentEdited {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.action = try container.sdkDecodeRequired(.action)
+        self.changes = try container.sdkDecodeRequired(.changes)
+        self.comment = try container.sdkDecodeRequired(.comment)
+        self.issue = try container.sdkDecodeRequired(.issue)
+        self.repository = try container.sdkDecodeRequired(.repository)
+        self.sender = try container.sdkDecodeRequired(.sender)
+        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        self.installation = try container.sdkDecodeIfPresent(.installation)
+        self.organization = try container.sdkDecodeIfPresent(.organization)
     }
 }

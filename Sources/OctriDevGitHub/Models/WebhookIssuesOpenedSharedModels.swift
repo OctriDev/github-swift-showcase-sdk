@@ -3,19 +3,11 @@
 
 import Foundation
 
-// WebhookIssuesOpened domain models
-
-/// Optional object value serialized in the `permissions` wire field.
-public struct WebhookIssuesOpenedChangesOldRepositoryPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct WebhookIssuesOpenedChangesOldRepositoryPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -46,19 +38,14 @@ extension WebhookIssuesOpenedChangesOldRepositoryPermissions {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookIssuesOpenedChangesOldIssueLabelsItem: Codable {
+public struct WebhookIssuesOpenedChangesOldIssueLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -108,76 +95,55 @@ extension WebhookIssuesOpenedChangesOldIssueLabelsItem {
 }
 
 /// The issue itself.
-public struct WebhookIssuesOpenedChangesOldIssue: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhookIssuesOpenedChangesOldIssue: Codable, Sendable {
     public var id: Int
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Optional enumerated value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: WebhookIssuesOpenedChangesOldIssueActiveLockReason?
-    /// Optional object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookIssuesOpenedChangesOldIssueAssignee?
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [WebhookIssuesOpenedChangesOldIssueAssigneesItem?]?
     /// How the author is associated with the repository.
     public var authorAssociation: WebhookIssuesOpenedChangesOldIssueAuthorAssociation?
     /// Contents of the issue
     public var body: String?
-    /// Optional `date-time`-formatted value serialized in the `closed_at` wire field.
     public var closedAt: Date?
-    /// Optional `integer` value serialized in the `comments` wire field.
     public var comments: Int?
-    /// Optional `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional array value serialized in the `labels` wire field.
     public var labels: [WebhookIssuesOpenedChangesOldIssueLabelsItem]?
-    /// Optional `uri-template`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String?
-    /// Optional `boolean` value serialized in the `locked` wire field.
     public var locked: Bool?
     /// A collection of related issues and pull requests.
     public var milestone: WebhookIssuesOpenedChangesOldIssueMilestone?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: WebhookIssuesOpenedChangesOldIssuePerformedViaGithubApp?
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: WebhookIssuesOpenedChangesOldIssuePullRequest?
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reactions
     public var reactions: WebhookIssuesOpenedChangesOldIssueReactions?
-    /// Optional `uri`-formatted value serialized in the `repository_url` wire field.
     public var repositoryUrl: String?
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary?
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary?
-    /// Optional array value serialized in the `issue_field_values` wire field.
     public var issueFieldValues: [IssueFieldValue]?
     /// State of the issue; either 'open' or 'closed'
     public var state: WebhookIssuesOpenedChangesOldIssueState?
-    /// Optional `string` value serialized in the `state_reason` wire field.
     public var stateReason: String?
-    /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
     public var timelineUrl: String?
     /// Title of the issue
     public var title: String?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     /// URL for the issue
     public var url: String?
     /// Comments provide a way for people to collaborate on an issue.
     public var pinnedComment: NullableIssueComment?
-    /// Optional object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookIssuesOpenedChangesOldIssueUser?
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -374,24 +340,18 @@ extension WebhookIssuesOpenedChangesOldIssue {
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts
 /// and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub
 /// apps are first class actors within GitHub.
-public struct WebhookIssuesOpenedIssuePerformedViaGithubApp: Codable {
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
+public struct WebhookIssuesOpenedIssuePerformedViaGithubApp: Codable, Sendable {
     public var createdAt: Date?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `external_url` wire field.
     public var externalUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the GitHub app
     public var id: Int?
     /// The name of the GitHub app
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookIssuesOpenedIssuePerformedViaGithubAppOwner?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     /// The list of events for the GitHub app
     public var events: [WebhookIssuesOpenedIssuePerformedViaGithubAppEventsItem]?

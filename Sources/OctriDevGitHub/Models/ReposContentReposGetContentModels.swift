@@ -3,17 +3,11 @@
 
 import Foundation
 
-// ReposContent domain models
-
 public typealias ContentDirectory = [ContentDirectoryItem]
 
-/// Required object value serialized in the `_links` wire field.
-public struct ContentSymlinkLinks: Codable {
-    /// Required `uri`-formatted value serialized in the `git` wire field.
+public struct ContentSymlinkLinks: Codable, Sendable {
     public var git: String?
-    /// Required `uri`-formatted value serialized in the `html` wire field.
     public var html: String?
-    /// Required `uri`-formatted value serialized in the `self` wire field.
     public var `self`: String
 
     enum CodingKeys: String, CodingKey {
@@ -52,7 +46,7 @@ extension ContentSymlinkLinks {
     }
 }
 
-public struct ContentDirectoryItem: Codable {
+public struct ContentDirectoryItem: Codable, Sendable {
     public var type: ContentDirectoryItemType
     public var size: Int
     public var name: String
@@ -144,28 +138,17 @@ extension ContentDirectoryItem {
 }
 
 /// An object describing a submodule
-public struct ContentSubmodule: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct ContentSubmodule: Codable, Sendable {
     public var type: ContentSubmoduleType
-    /// Required `uri`-formatted value serialized in the `submodule_git_url` wire field.
     public var submoduleGitUrl: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `git_url` wire field.
     public var gitUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Required `uri`-formatted value serialized in the `download_url` wire field.
     public var downloadUrl: String?
-    /// Required object value serialized in the `_links` wire field.
     public var links: ContentSubmoduleLinks
 
     enum CodingKeys: String, CodingKey {
@@ -250,7 +233,7 @@ extension ContentSubmodule {
     }
 }
 
-public struct ContentDirectoryItemLinks: Codable {
+public struct ContentDirectoryItemLinks: Codable, Sendable {
     public var git: String?
     public var html: String?
     public var `self`: String
@@ -292,28 +275,17 @@ extension ContentDirectoryItemLinks {
 }
 
 /// An object describing a symlink
-public struct ContentSymlink: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct ContentSymlink: Codable, Sendable {
     public var type: ContentSymlinkType
-    /// Required `string` value serialized in the `target` wire field.
     public var target: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `git_url` wire field.
     public var gitUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Required `uri`-formatted value serialized in the `download_url` wire field.
     public var downloadUrl: String?
-    /// Required object value serialized in the `_links` wire field.
     public var links: ContentSymlinkLinks
 
     enum CodingKeys: String, CodingKey {
@@ -396,13 +368,9 @@ extension ContentSymlink {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct ContentTreeLinks: Codable {
-    /// Required `uri`-formatted value serialized in the `git` wire field.
+public struct ContentTreeLinks: Codable, Sendable {
     public var git: String?
-    /// Required `uri`-formatted value serialized in the `html` wire field.
     public var html: String?
-    /// Required `uri`-formatted value serialized in the `self` wire field.
     public var `self`: String
 
     enum CodingKeys: String, CodingKey {
@@ -441,27 +409,16 @@ extension ContentTreeLinks {
     }
 }
 
-/// Required object value serialized in the `entries[]` wire field.
-public struct ContentTreeEntriesItem: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct ContentTreeEntriesItem: Codable, Sendable {
     public var type: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `git_url` wire field.
     public var gitUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Required `uri`-formatted value serialized in the `download_url` wire field.
     public var downloadUrl: String?
-    /// Required object value serialized in the `_links` wire field.
     public var links: ContentTreeEntriesItemLinks
 
     enum CodingKeys: String, CodingKey {
@@ -525,6 +482,109 @@ extension ContentTreeEntriesItem {
         self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
         self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
         self.links = try container.sdkDecodeRequired(.links)
+            try sdkValidateUri("url", self.url)
+        if let value = self.gitUrl {
+            try sdkValidateUri("git_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.downloadUrl {
+            try sdkValidateUri("download_url", value)
+        }
+    }
+}
+
+/// Content Tree
+public struct ContentTree: Codable, Sendable, SdkResource {
+    public var type: String
+    public var size: Int
+    public var name: String
+    public var path: String
+    public var sha: String
+    public var url: String
+    public var gitUrl: String?
+    public var htmlUrl: String?
+    public var downloadUrl: String?
+    public var links: ContentTreeLinks
+    public var content: String?
+    public var entries: [ContentTreeEntriesItem]?
+    public var encoding: String?
+    public var sdkResource = SdkResourceContext()
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case size
+        case name
+        case path
+        case sha
+        case url
+        case gitUrl = "git_url"
+        case htmlUrl = "html_url"
+        case downloadUrl = "download_url"
+        case links = "_links"
+        case content
+        case entries
+        case encoding
+    }
+
+    public init(
+        type: String,
+        size: Int,
+        name: String,
+        path: String,
+        sha: String,
+        url: String,
+        gitUrl: String?,
+        htmlUrl: String?,
+        downloadUrl: String?,
+        links: ContentTreeLinks,
+        content: String? = nil,
+        entries: [ContentTreeEntriesItem]? = nil,
+        encoding: String? = nil
+    ) throws {
+        self.type = type
+        self.size = size
+        self.name = name
+        self.path = path
+        self.sha = sha
+        self.url = url
+        self.gitUrl = gitUrl
+        self.htmlUrl = htmlUrl
+        self.downloadUrl = downloadUrl
+        self.links = links
+        self.content = content
+        self.entries = entries
+        self.encoding = encoding
+            try sdkValidateUri("url", self.url)
+        if let value = self.gitUrl {
+            try sdkValidateUri("git_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.downloadUrl {
+            try sdkValidateUri("download_url", value)
+        }
+    }
+}
+
+extension ContentTree {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.size = try container.sdkDecodeRequired(.size)
+        self.name = try container.sdkDecodeRequired(.name)
+        self.path = try container.sdkDecodeRequired(.path)
+        self.sha = try container.sdkDecodeRequired(.sha)
+        self.url = try container.sdkDecodeRequired(.url)
+        self.gitUrl = try container.sdkDecodeIfPresent(.gitUrl)
+        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        self.links = try container.sdkDecodeRequired(.links)
+        self.content = try container.sdkDecodeIfPresent(.content)
+        self.entries = try container.sdkDecodeIfPresent(.entries)
+        self.encoding = try container.sdkDecodeIfPresent(.encoding)
             try sdkValidateUri("url", self.url)
         if let value = self.gitUrl {
             try sdkValidateUri("git_url", value)

@@ -58,4 +58,79 @@ extension PullsMethods {
             errors: ["422": ValidationError.self, "500": BasicError.self, "503": ServiceUnavailable.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the files in a specified pull request. > [!NOTE] > Responses include a maximum of 3000 files. The
+    /// paginated response returns 30 files per page by default. This endpoint supports the following custom media
+    /// types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw
+    /// markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will
+    /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+    /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
+    /// representations. Response will include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - pullNumber: The number that identifies the pull request.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func pullsListFilesPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        pullNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<DiffEntry, Swift.Error> {
+        sdkItems(
+            pullsListFilesPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                pullNumber: pullNumber,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct PullsListFilesPage: Sendable {
+        public let data: [DiffEntry]
+        public let items: [DiffEntry]
+        public let hasMore: Bool
+    }
+
+    public static func pullsListFilesPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        pullNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullsListFilesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await pullsListFiles(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    pullNumber: pullNumber,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(PullsListFilesPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

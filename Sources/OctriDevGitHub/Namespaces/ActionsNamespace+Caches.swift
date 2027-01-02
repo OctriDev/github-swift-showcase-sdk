@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ActionsNamespace {
-/// Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the `repo`
-/// scope to use this endpoint.
+    /// Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint.
     public func getActionsCacheList(
         options: ActionsMethods.ActionsGetActionsCacheListOptions,
         requestOptions: RequestOptions? = nil
@@ -21,10 +21,23 @@ extension ActionsNamespace {
         )
     }
 
-/// Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By default, all caches that
-/// match the provided key are deleted, but you can optionally provide a Git ref to restrict deletions to caches that
-/// match both the provided key and the Git ref. OAuth tokens and personal access tokens (classic) need the `repo` scope
-/// to use this endpoint.
+    /// Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint.
+    public func getActionsCacheListPaginated(
+        options: ActionsMethods.ActionsGetActionsCacheListOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsCacheListActionsCachesItem, Swift.Error> {
+        return ActionsMethods.actionsGetActionsCacheListPaginated(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Deletes one or more GitHub Actions caches for a repository, using a complete cache key. By default, all caches
+    /// that match the provided key are deleted, but you can optionally provide a Git ref to restrict deletions to
+    /// caches that match both the provided key and the Git ref. OAuth tokens and personal access tokens (classic) need
+    /// the `repo` scope to use this endpoint.
     public func deleteActionsCacheByKey(
         owner: String,
         repo: String,
@@ -42,8 +55,8 @@ extension ActionsNamespace {
         )
     }
 
-/// Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint.
+    /// Deletes a GitHub Actions cache for a repository, using a cache ID. OAuth tokens and personal access tokens
+    /// (classic) need the `repo` scope to use this endpoint.
     @discardableResult
     public func deleteActionsCacheById(
         owner: String,

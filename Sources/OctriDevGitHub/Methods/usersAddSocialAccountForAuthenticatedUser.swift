@@ -67,35 +67,6 @@ extension UsersMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access
-    /// tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func usersListSshSigningKeysForAuthenticatedUser(
-        config: ClientConfig,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [SshSigningKey] {
-        let responseEnvelope: SdkResponse<[SshSigningKey]> = try await sdkRequest(
-            "GET",
-            "/user/ssh_signing_keys",
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "usersListSshSigningKeysForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
-        return responseEnvelope.sdkResources()
-    }
 }
 
 struct UsersAddSocialAccountForAuthenticatedUserRequestBody: Encodable {

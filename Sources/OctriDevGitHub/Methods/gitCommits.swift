@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension GitMethods {
-    public struct GitCreateCommitOptions: Codable {
+    public struct GitCreateCommitOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var message: String

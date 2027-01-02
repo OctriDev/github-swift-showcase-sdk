@@ -3,29 +3,16 @@
 
 import Foundation
 
-// WebhookReleasePrereleased domain models
-
-/// Optional object value serialized in the `reactions` wire field.
-public struct WebhookReleasePrereleasedReleaseReactions: Codable {
-    /// Required `integer` value serialized in the `+1` wire field.
+public struct WebhookReleasePrereleasedReleaseReactions: Codable, Sendable {
     public var plus1: Int
-    /// Required `integer` value serialized in the `-1` wire field.
     public var minus1: Int
-    /// Required `integer` value serialized in the `confused` wire field.
     public var confused: Int
-    /// Required `integer` value serialized in the `eyes` wire field.
     public var eyes: Int
-    /// Required `integer` value serialized in the `heart` wire field.
     public var heart: Int
-    /// Required `integer` value serialized in the `hooray` wire field.
     public var hooray: Int
-    /// Required `integer` value serialized in the `laugh` wire field.
     public var laugh: Int
-    /// Required `integer` value serialized in the `rocket` wire field.
     public var rocket: Int
-    /// Required `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -84,51 +71,28 @@ extension WebhookReleasePrereleasedReleaseReactions {
     }
 }
 
-/// Required object value serialized in the `author` wire field.
-public struct WebhookReleasePrereleasedReleaseAuthor: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookReleasePrereleasedReleaseAuthor: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookReleasePrereleasedReleaseAuthorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -264,9 +228,7 @@ extension WebhookReleasePrereleasedReleaseAuthor {
     }
 }
 
-/// Typed representation of the `WebhookReleasePrereleased` API schema.
-public struct WebhookReleasePrereleased: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookReleasePrereleased: Codable, Sendable {
     public var action: WebhookReleasePrereleasedAction
     /// The release object.
     public var release: WebhookReleasePrereleasedRelease
@@ -329,34 +291,23 @@ extension WebhookReleasePrereleased {
 }
 
 /// Data related to a release.
-public struct WebhookReleasePrereleasedReleaseAssetsItem: Codable {
-    /// Required `uri`-formatted value serialized in the `browser_download_url` wire field.
+public struct WebhookReleasePrereleasedReleaseAssetsItem: Codable, Sendable {
     public var browserDownloadUrl: String
-    /// Required `string` value serialized in the `content_type` wire field.
     public var contentType: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `integer` value serialized in the `download_count` wire field.
     public var downloadCount: Int
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `label` wire field.
     public var label: String?
     /// The file name of the asset.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `digest` wire field.
     public var digest: String?
     /// State of the release asset.
     public var state: WebhookReleasePrereleasedReleaseAssetsItemState
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Optional object value serialized in the `uploader` wire field.
+    /// User
     public var uploader: WebhookReleasePrereleasedReleaseAssetsItemUploader?
 
     enum CodingKeys: String, CodingKey {
@@ -438,50 +389,35 @@ extension WebhookReleasePrereleasedReleaseAssetsItem {
 }
 
 /// The release object.
-public struct WebhookReleasePrereleasedRelease: Codable {
-    /// Required array value serialized in the `assets` wire field.
+public struct WebhookReleasePrereleasedRelease: Codable, Sendable {
     public var assets: [WebhookReleasePrereleasedReleaseAssetsItem?]
-    /// Required `uri`-formatted value serialized in the `assets_url` wire field.
     public var assetsUrl: String
-    /// Required object value serialized in the `author` wire field.
+    /// User
     public var author: WebhookReleasePrereleasedReleaseAuthor?
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
     /// Whether the release is a draft or published
     public var draft: Bool
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// Whether or not the release is immutable.
     public var immutable: Bool
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Whether the release is identified as a prerelease or a full release.
     public var prerelease: Bool
-    /// Required `date-time`-formatted value serialized in the `published_at` wire field.
     public var publishedAt: Date?
     /// The name of the tag.
     public var tagName: String
-    /// Required `uri`-formatted value serialized in the `tarball_url` wire field.
     public var tarballUrl: String?
     /// Specifies the commitish value that determines where the Git tag is created from.
     public var targetCommitish: String
-    /// Required `uri-template`-formatted value serialized in the `upload_url` wire field.
     public var uploadUrl: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `zipball_url` wire field.
     public var zipballUrl: String?
-    /// Optional `uri`-formatted value serialized in the `discussion_url` wire field.
     public var discussionUrl: String?
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reactions
     public var reactions: WebhookReleasePrereleasedReleaseReactions?
 
     enum CodingKeys: String, CodingKey {

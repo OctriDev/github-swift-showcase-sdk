@@ -48,4 +48,79 @@ extension ReposMethods {
             ], decoder: .json, operationId: "reposListForOrg", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists repositories for the specified organization. > [!NOTE] > In order to see the `security_and_analysis` block
+    /// for a repository you must have admin permissions for the repository or be an owner or security manager for the
+    /// organization that owns the repository. For more information, see "Managing security managers in your
+    /// organization."
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - type: Specifies the types of repositories you want returned.
+    ///   - sort: The property to sort the results by.
+    ///   - direction: The order to sort by. Default: `asc` when using `full_name`,
+    ///     otherwise `desc`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListForOrgPaginated(
+        config: ClientConfig,
+        org: String,
+        type: ReposListForOrgType? = nil,
+        sort: ReposListForOrgSort? = nil,
+        direction: ReposListForOrgDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            reposListForOrgPages(
+                config: config,
+                org: org,
+                type: type,
+                sort: sort,
+                direction: direction,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposListForOrgPage: Sendable {
+        public let data: [MinimalRepository]
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
+
+    public static func reposListForOrgPages(
+        config: ClientConfig,
+        org: String,
+        type: ReposListForOrgType? = nil,
+        sort: ReposListForOrgSort? = nil,
+        direction: ReposListForOrgDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListForOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListForOrg(
+                    config: config,
+                    org: org,
+                    type: type,
+                    sort: sort,
+                    direction: direction,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposListForOrgPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

@@ -48,38 +48,4 @@ extension TeamsMethods {
         )
         return responseEnvelope.data
     }
-
-    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
-    /// the Teams API. We recommend migrating your existing code to use the new [List team
-    /// repositories](https://docs.github.com/rest/teams/teams#list-team-repositories) endpoint.
-    ///
-    /// - Parameters:
-    ///   - teamId: The unique identifier of the team.
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    ///
-    /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func teamsListReposLegacy(
-        config: ClientConfig,
-        teamId: Int,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [MinimalRepository] {
-        let responseEnvelope: SdkResponse<[MinimalRepository]> = try await sdkRequest(
-            "GET",
-            ["/teams/", sdkPathParameter("team_id", teamId), "/repos"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "teamsListReposLegacy",
-            options: requestOptions,
-            errors: ["404": BasicError.self])
-        return responseEnvelope.sdkResources()
-    }
 }

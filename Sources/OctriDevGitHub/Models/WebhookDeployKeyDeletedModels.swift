@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookDeployKeyDeleted domain models
-
-/// Typed representation of the `WebhookDeployKeyDeleted` API schema.
-public struct WebhookDeployKeyDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDeployKeyDeleted: Codable, Sendable {
     public var action: WebhookDeployKeyDeletedAction
     /// The `deploy key` resource.
     public var key: WebhooksDeployKey
@@ -69,7 +65,6 @@ extension WebhookDeployKeyDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDeployKeyDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

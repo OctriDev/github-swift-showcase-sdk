@@ -39,36 +39,66 @@ extension AppsMethods {
         return responseEnvelope.data
     }
 
-    /// List repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access
-    /// for an installation. The authenticated user has explicit permission to access repositories they own,
+    /// Lists installations of your GitHub App that the authenticated user has explicit permission (`:read`, `:write`,
+    /// or `:admin`) to access. The authenticated user has explicit permission to access repositories they own,
     /// repositories where they are a collaborator, and repositories that they can access through an organization
-    /// membership. The access the user has to each repository is included in the hash under the `permissions` key.
+    /// membership. You can find the permissions for the installation under the `permissions` key.
     ///
     /// - Parameters:
-    ///   - installationId: The unique identifier of the installation.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListInstallationReposForAuthenticatedUser(
+    public static func appsListInstallationsForAuthenticatedUserPaginated(
         config: ClientConfig,
-        installationId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> AppsListInstallationReposForAuthenticatedUserResponse {
-        let responseEnvelope: SdkResponse<AppsListInstallationReposForAuthenticatedUserResponse> = try await sdkRequest(
-            "GET",
-            ["/user/installations/", sdkPathParameter("installation_id", installationId), "/repositories"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "appsListInstallationReposForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self])
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<Installation, Swift.Error> {
+        sdkItems(
+            appsListInstallationsForAuthenticatedUserPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct AppsListInstallationsForAuthenticatedUserPage: Sendable {
+        public let data: AppsListInstallationsForAuthenticatedUserResponse
+        public let items: [Installation]
+        public let hasMore: Bool
+    }
+
+    public static func appsListInstallationsForAuthenticatedUserPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AppsListInstallationsForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await appsListInstallationsForAuthenticatedUser(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.installations
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    AppsListInstallationsForAuthenticatedUserPage(
+                        data: pageResponse,
+                        items: pageItems,
+                        hasMore: hasMore
+                    )
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

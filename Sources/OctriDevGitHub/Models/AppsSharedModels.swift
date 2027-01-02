@@ -3,23 +3,13 @@
 
 import Foundation
 
-// Apps domain models
-
-/// Required object value serialized in the `marketplace_purchase` wire field.
-public struct MarketplacePurchaseMarketplacePurchase: Codable {
-    /// Optional `string` value serialized in the `billing_cycle` wire field.
+public struct MarketplacePurchaseMarketplacePurchase: Codable, Sendable {
     public var billingCycle: String?
-    /// Optional `string` value serialized in the `next_billing_date` wire field.
     public var nextBillingDate: String?
-    /// Optional `boolean` value serialized in the `is_installed` wire field.
     public var isInstalled: Bool?
-    /// Optional `integer` value serialized in the `unit_count` wire field.
     public var unitCount: Int?
-    /// Optional `boolean` value serialized in the `on_free_trial` wire field.
     public var onFreeTrial: Bool?
-    /// Optional `string` value serialized in the `free_trial_ends_on` wire field.
     public var freeTrialEndsOn: String?
-    /// Optional `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String?
     /// Marketplace Listing Plan
     public var plan: MarketplaceListingPlan?
@@ -70,13 +60,9 @@ extension MarketplacePurchaseMarketplacePurchase {
     }
 }
 
-/// Required object value serialized in the `app` wire field.
-public struct AuthorizationApp: Codable {
-    /// Required `string` value serialized in the `client_id` wire field.
+public struct AuthorizationApp: Codable, Sendable {
     public var clientId: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -104,22 +90,14 @@ extension AuthorizationApp {
 }
 
 /// Marketplace Purchase
-public struct MarketplacePurchase: Codable, SdkResource {
-    /// Required `string` value serialized in the `url` wire field.
+public struct MarketplacePurchase: Codable, Sendable, SdkResource {
     public var url: String
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Required object value serialized in the `marketplace_purchase` wire field.
     public var marketplacePurchase: MarketplacePurchaseMarketplacePurchase
-    /// Optional `string` value serialized in the `organization_billing_email` wire field.
     public var organizationBillingEmail: String?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional object value serialized in the `marketplace_pending_change` wire field.
     public var marketplacePendingChange: MarketplacePurchaseMarketplacePendingChange?
     public var sdkResource = SdkResourceContext()
 
@@ -170,36 +148,24 @@ extension MarketplacePurchase {
 }
 
 /// The authorization for an OAuth app, GitHub App, or a Personal Access Token.
-public struct Authorization: Codable, SdkResource {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct Authorization: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
     /// A list of scopes that this authorization is in.
     public var scopes: [String]?
-    /// Required `string` value serialized in the `token` wire field.
     public var token: String
-    /// Required `string` value serialized in the `token_last_eight` wire field.
     public var tokenLastEight: String?
-    /// Required `string` value serialized in the `hashed_token` wire field.
     public var hashedToken: String?
-    /// Required object value serialized in the `app` wire field.
     public var app: AuthorizationApp
-    /// Required `string` value serialized in the `note` wire field.
     public var note: String?
-    /// Required `uri`-formatted value serialized in the `note_url` wire field.
     public var noteUrl: String?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `string` value serialized in the `fingerprint` wire field.
     public var fingerprint: String?
-    /// Required `date-time`-formatted value serialized in the `expires_at` wire field.
     public var expiresAt: Date?
     /// A GitHub user.
     public var user: NullableSimpleUser?
-    /// Optional object value serialized in the `installation` wire field.
+    /// Scoped Installation
     public var installation: NullableScopedInstallation?
     public var sdkResource = SdkResourceContext()
 
@@ -295,15 +261,10 @@ extension Authorization {
     }
 }
 
-/// Optional object value serialized in the `marketplace_pending_change` wire field.
-public struct MarketplacePurchaseMarketplacePendingChange: Codable {
-    /// Optional `boolean` value serialized in the `is_installed` wire field.
+public struct MarketplacePurchaseMarketplacePendingChange: Codable, Sendable {
     public var isInstalled: Bool?
-    /// Optional `string` value serialized in the `effective_date` wire field.
     public var effectiveDate: String?
-    /// Optional `integer` value serialized in the `unit_count` wire field.
     public var unitCount: Int?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
     /// Marketplace Listing Plan
     public var plan: MarketplaceListingPlan?
@@ -343,43 +304,30 @@ extension MarketplacePurchaseMarketplacePendingChange {
 }
 
 /// Marketplace Listing Plan
-public struct MarketplaceListingPlan: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct MarketplaceListingPlan: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/marketplace_listing/plans/1313"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `accounts_url` wire field.
     /// - Example: "https://api.github.com/marketplace_listing/plans/1313/accounts"
     public var accountsUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     /// - Example: 1313
     public var id: Int
-    /// Required `integer` value serialized in the `number` wire field.
     /// - Example: 3
     public var number: Int
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "Pro"
     public var name: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "A professional-grade CI solution"
     public var description: String
-    /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
     /// - Example: 1099
     public var monthlyPriceInCents: Int
-    /// Required `integer` value serialized in the `yearly_price_in_cents` wire field.
     /// - Example: 11870
     public var yearlyPriceInCents: Int
-    /// Required enumerated value serialized in the `price_model` wire field.
     /// - Example: "FLAT_RATE"
     public var priceModel: MarketplaceListingPlanPriceModel
-    /// Required `boolean` value serialized in the `has_free_trial` wire field.
     /// - Example: true
     public var hasFreeTrial: Bool
-    /// Required `string` value serialized in the `unit_name` wire field.
     public var unitName: String?
-    /// Required `string` value serialized in the `state` wire field.
     /// - Example: "published"
     public var state: String
-    /// Required array value serialized in the `bullets` wire field.
     /// - Example: ["Up to 25 private repositories","11 concurrent builds"]
     public var bullets: [String]
     public var sdkResource = SdkResourceContext()
@@ -454,25 +402,20 @@ extension MarketplaceListingPlan {
     }
 }
 
-/// Typed representation of the `NullableScopedInstallation` API schema.
-public struct NullableScopedInstallation: Codable {
+public struct NullableScopedInstallation: Codable, Sendable {
     /// The permissions granted to the fine-grained access token.
     /// - Example: {"contents":"read","issues":"read","deployments":"write","single_file":"read"}
     public var permissions: AppPermissions
     /// Describe whether all repositories have been selected or there's a selection involved
     public var repositorySelection: NullableScopedInstallationRepositorySelection
-    /// Required `string` value serialized in the `single_file_name` wire field.
     /// - Example: "config.yaml"
     public var singleFileName: String?
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/repos"
     public var repositoriesUrl: String
     /// A GitHub user.
     public var account: SimpleUser
-    /// Optional `boolean` value serialized in the `has_multiple_single_files` wire field.
     /// - Example: true
     public var hasMultipleSingleFiles: Bool?
-    /// Optional array value serialized in the `single_file_paths` wire field.
     /// - Example: ["config.yml",".github/issue_TEMPLATE.md"]
     public var singleFilePaths: [String]?
 
@@ -520,21 +463,13 @@ extension NullableScopedInstallation {
     }
 }
 
-/// Typed representation of the `MarketplaceAccount` API schema.
-public struct MarketplaceAccount: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct MarketplaceAccount: Codable, Sendable {
     public var url: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `email`-formatted value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `email`-formatted value serialized in the `organization_billing_email` wire field.
     public var organizationBillingEmail: String?
 
     enum CodingKeys: String, CodingKey {
@@ -591,4 +526,97 @@ extension MarketplaceAccount {
             try sdkValidateEmail("organization_billing_email", value)
         }
     }
+}
+
+/// User Marketplace Purchase
+public struct UserMarketplacePurchase: Codable, Sendable, SdkResource {
+    /// - Example: "monthly"
+    public var billingCycle: String
+    /// - Example: "2017-11-11T00:00:00Z"
+    public var nextBillingDate: Date?
+    public var unitCount: Int?
+    /// - Example: true
+    public var onFreeTrial: Bool
+    /// - Example: "2017-11-11T00:00:00Z"
+    public var freeTrialEndsOn: Date?
+    /// - Example: "2017-11-02T01:12:12Z"
+    public var updatedAt: Date?
+    /// Marketplace Account
+    public var account: MarketplaceAccount
+    /// Marketplace Listing Plan
+    public var plan: MarketplaceListingPlan
+    public var sdkResource = SdkResourceContext()
+
+    enum CodingKeys: String, CodingKey {
+        case billingCycle = "billing_cycle"
+        case nextBillingDate = "next_billing_date"
+        case unitCount = "unit_count"
+        case onFreeTrial = "on_free_trial"
+        case freeTrialEndsOn = "free_trial_ends_on"
+        case updatedAt = "updated_at"
+        case account
+        case plan
+    }
+
+    public init(
+        billingCycle: String,
+        nextBillingDate: Date?,
+        unitCount: Int?,
+        onFreeTrial: Bool,
+        freeTrialEndsOn: Date?,
+        updatedAt: Date?,
+        account: MarketplaceAccount,
+        plan: MarketplaceListingPlan
+    ) throws {
+        self.billingCycle = billingCycle
+        self.nextBillingDate = nextBillingDate
+        self.unitCount = unitCount
+        self.onFreeTrial = onFreeTrial
+        self.freeTrialEndsOn = freeTrialEndsOn
+        self.updatedAt = updatedAt
+        self.account = account
+        self.plan = plan
+        if let value = self.nextBillingDate {
+            try sdkValidateDateTime("next_billing_date", sdkWireString(value))
+        }
+        if let value = self.freeTrialEndsOn {
+            try sdkValidateDateTime("free_trial_ends_on", sdkWireString(value))
+        }
+        if let value = self.updatedAt {
+            try sdkValidateDateTime("updated_at", sdkWireString(value))
+        }
+    }
+}
+
+extension UserMarketplacePurchase {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.billingCycle = try container.sdkDecodeRequired(.billingCycle)
+        self.nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
+        self.unitCount = try container.sdkDecodeIfPresent(.unitCount)
+        self.onFreeTrial = try container.sdkDecodeRequired(.onFreeTrial)
+        self.freeTrialEndsOn = try container.sdkDecodeIfPresent(.freeTrialEndsOn)
+        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        self.account = try container.sdkDecodeRequired(.account)
+        self.plan = try container.sdkDecodeRequired(.plan)
+        if let value = self.nextBillingDate {
+            try sdkValidateDateTime("next_billing_date", sdkWireString(value))
+        }
+        if let value = self.freeTrialEndsOn {
+            try sdkValidateDateTime("free_trial_ends_on", sdkWireString(value))
+        }
+        if let value = self.updatedAt {
+            try sdkValidateDateTime("updated_at", sdkWireString(value))
+        }
+    }
+}
+
+public struct MarketplaceListingPlanPriceModel: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let free: Self = "FREE"
+    public static let flatRate: Self = "FLAT_RATE"
+    public static let perUnit: Self = "PER_UNIT"
 }

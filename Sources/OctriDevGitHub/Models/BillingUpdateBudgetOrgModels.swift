@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Optional object value serialized in the `budget_alerting` wire field.
-public struct UpdateBudgetBudgetBudgetAlerting: Codable {
+public struct UpdateBudgetBudgetBudgetAlerting: Codable, Sendable {
     /// Whether alerts are enabled for this budget. Ignored for user-scope as alerting is always disabled for them.
     /// - Example: true
     public var willAlert: Bool?
@@ -34,8 +31,7 @@ extension UpdateBudgetBudgetBudgetAlerting {
     }
 }
 
-/// Required object value serialized in the `budget` wire field.
-public struct UpdateBudgetBudget: Codable {
+public struct UpdateBudgetBudget: Codable, Sendable {
     /// ID of the budget.
     public var id: String?
     /// The type of scope for the budget
@@ -62,7 +58,6 @@ public struct UpdateBudgetBudget: Codable {
     /// The type of pricing for the budget
     /// - Example: "ProductPricing"
     public var budgetType: UpdateBudgetBudgetBudgetType?
-    /// Optional object value serialized in the `budget_alerting` wire field.
     public var budgetAlerting: UpdateBudgetBudgetBudgetAlerting?
     /// The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted. If not
     /// provided, the budget will not expire. Only supported for budgets with `budget_scope` of `user`
@@ -155,11 +150,9 @@ extension UpdateBudgetBudget {
     }
 }
 
-/// Typed representation of the `UpdateBudget` API schema.
-public struct UpdateBudget: Codable, SdkResource {
+public struct UpdateBudget: Codable, Sendable, SdkResource {
     /// A message indicating the result of the update operation
     public var message: String
-    /// Required object value serialized in the `budget` wire field.
     public var budget: UpdateBudgetBudget
     public var sdkResource = SdkResourceContext()
 

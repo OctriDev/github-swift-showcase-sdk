@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Dependabot domain models
-
 /// Details for the vulnerable dependency.
-public struct DependabotAlertWithdrawnWebhookDependency: Codable {
+public struct DependabotAlertWithdrawnWebhookDependency: Codable, Sendable {
     /// Details for the vulnerable package.
     public var package: DependabotAlertPackage
     /// The full path to the dependency manifest file, relative to the root of the repository.
@@ -49,7 +47,7 @@ extension DependabotAlertWithdrawnWebhookDependency {
 }
 
 /// Details for the vulnerable dependency.
-public struct DependabotAlertWithRepositoryDependency: Codable {
+public struct DependabotAlertWithRepositoryDependency: Codable, Sendable {
     /// Details for the vulnerable package.
     public var package: DependabotAlertPackage?
     /// The full path to the dependency manifest file, relative to the root of the repository.
@@ -92,7 +90,7 @@ extension DependabotAlertWithRepositoryDependency {
 }
 
 /// Information about an active dismissal request for this Dependabot alert.
-public struct DependabotAlertDismissalRequestSimple: Codable {
+public struct DependabotAlertDismissalRequestSimple: Codable, Sendable {
     /// The unique identifier of the dismissal request.
     public var id: Int?
     /// The current status of the dismissal request.
@@ -151,7 +149,7 @@ extension DependabotAlertDismissalRequestSimple {
 }
 
 /// A Dependabot alert.
-public struct DependabotAlertWithRepository: Codable, SdkResource {
+public struct DependabotAlertWithRepository: Codable, Sendable, SdkResource {
     /// The security alert number.
     public var number: AlertNumber
     /// The state of the Dependabot alert.
@@ -301,13 +299,11 @@ extension DependabotAlertWithRepository {
 }
 
 /// Set secrets for Dependabot.
-public struct DependabotSecret: Codable, SdkResource {
+public struct DependabotSecret: Codable, Sendable, SdkResource {
     /// The name of the secret.
     /// - Example: "MY_ARTIFACTORY_PASSWORD"
     public var name: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     public var sdkResource = SdkResourceContext()
 

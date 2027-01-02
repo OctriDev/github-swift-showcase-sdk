@@ -3,23 +3,15 @@
 
 import Foundation
 
-// SecurityAdvisories domain models
-
-/// Required object value serialized in the `errors[]` wire field.
-public struct RepositoryAdvisoryDescriptionValidationErrorErrorsItem: Codable {
+public struct RepositoryAdvisoryDescriptionValidationErrorErrorsItem: Codable, Sendable {
     /// A machine-readable identifier for the problem. `missing_section`, `empty_section`,
     /// `unchecked_required_option`, and `sections_out_of_order` come from validating the description against the
     /// repository's report template; other codes are shared with other validation failures on this endpoint.
     public var code: String
-    /// Optional `string` value serialized in the `resource` wire field.
     public var resource: String?
-    /// Optional `string` value serialized in the `field` wire field.
     public var field: String?
-    /// Optional `string` value serialized in the `message` wire field.
     public var message: String?
-    /// Optional `integer` value serialized in the `index` wire field.
     public var index: Int?
-    /// Optional API value serialized in the `value` wire field.
     public var value: RepositoryAdvisoryDescriptionValidationErrorErrorsItemValue?
     /// The report template section the violation concerns.
     public var section: String?
@@ -72,8 +64,7 @@ extension RepositoryAdvisoryDescriptionValidationErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `credits[]` wire field.
-public struct RepositoryAdvisoryCreditsItem: Codable {
+public struct RepositoryAdvisoryCreditsItem: Codable, Sendable {
     /// The username of the user credited.
     public var login: String?
     /// The type of credit the user is receiving.
@@ -98,8 +89,7 @@ extension RepositoryAdvisoryCreditsItem {
     }
 }
 
-/// Required object value serialized in the `identifiers[]` wire field.
-public struct RepositoryAdvisoryIdentifiersItem: Codable {
+public struct RepositoryAdvisoryIdentifiersItem: Codable, Sendable {
     /// The type of identifier.
     public var type: RepositoryAdvisoryIdentifiersItemType
     /// The identifier value.
@@ -125,7 +115,7 @@ extension RepositoryAdvisoryIdentifiersItem {
 }
 
 /// The name of the package affected by the vulnerability.
-public struct RepositoryAdvisoryVulnerabilityPackage: Codable {
+public struct RepositoryAdvisoryVulnerabilityPackage: Codable, Sendable {
     /// The package's language or package management ecosystem.
     public var ecosystem: SecurityAdvisoryEcosystems
     /// The unique package name within its ecosystem.
@@ -151,7 +141,7 @@ extension RepositoryAdvisoryVulnerabilityPackage {
 }
 
 /// A credit given to a user for a repository security advisory.
-public struct RepositoryAdvisoryCredit: Codable {
+public struct RepositoryAdvisoryCredit: Codable, Sendable {
     /// A GitHub user.
     public var user: SimpleUser
     /// The type of credit the user is receiving.
@@ -182,7 +172,7 @@ extension RepositoryAdvisoryCredit {
 }
 
 /// A product affected by the vulnerability detailed in a repository security advisory.
-public struct RepositoryAdvisoryVulnerability: Codable {
+public struct RepositoryAdvisoryVulnerability: Codable, Sendable {
     /// The name of the package affected by the vulnerability.
     public var package: RepositoryAdvisoryVulnerabilityPackage?
     /// The range of the package versions affected by the vulnerability.
@@ -222,8 +212,7 @@ extension RepositoryAdvisoryVulnerability {
     }
 }
 
-/// Required object value serialized in the `cvss` wire field.
-public struct GlobalAdvisoryCvss: Codable {
+public struct GlobalAdvisoryCvss: Codable, Sendable {
     /// The CVSS vector.
     public var vectorString: String?
     /// The CVSS score.
@@ -270,8 +259,7 @@ extension GlobalAdvisoryCvss {
     }
 }
 
-/// Required object value serialized in the `cvss` wire field.
-public struct RepositoryAdvisoryCvss: Codable {
+public struct RepositoryAdvisoryCvss: Codable, Sendable {
     /// The CVSS vector.
     public var vectorString: String?
     /// The CVSS score.
@@ -319,7 +307,7 @@ extension RepositoryAdvisoryCvss {
 }
 
 /// A GitHub Security Advisory.
-public struct GlobalAdvisory: Codable, SdkResource {
+public struct GlobalAdvisory: Codable, Sendable, SdkResource {
     /// The GitHub Security Advisory ID.
     public var ghsaId: String
     /// The Common Vulnerabilities and Exposures (CVE) ID.
@@ -340,9 +328,7 @@ public struct GlobalAdvisory: Codable, SdkResource {
     public var severity: GlobalAdvisorySeverity
     /// The URL of the advisory's source code.
     public var sourceCodeLocation: String?
-    /// Required array value serialized in the `identifiers` wire field.
     public var identifiers: [GlobalAdvisoryIdentifiersItem]?
-    /// Required array value serialized in the `references` wire field.
     public var references: [String]?
     /// The date and time of when the advisory was published, in ISO 8601 format.
     public var publishedAt: Date
@@ -357,13 +343,10 @@ public struct GlobalAdvisory: Codable, SdkResource {
     public var withdrawnAt: Date?
     /// The products and respective version ranges affected by the advisory.
     public var vulnerabilities: [Vulnerability]?
-    /// Required object value serialized in the `cvss` wire field.
     public var cvss: GlobalAdvisoryCvss?
-    /// Required array value serialized in the `cwes` wire field.
     public var cwes: [GlobalAdvisoryCwesItem]?
     /// The users who contributed to the advisory.
     public var credits: [GlobalAdvisoryCreditsItem]?
-    /// Optional object value serialized in the `cvss_severities` wire field.
     public var cvssSeverities: CvssSeverities?
     /// The EPSS scores as calculated by the Exploit Prediction Scoring System.
     public var epss: SecurityAdvisoryEpss?
@@ -505,7 +488,7 @@ extension GlobalAdvisory {
 }
 
 /// The name of the package affected by the vulnerability.
-public struct VulnerabilityPackage: Codable {
+public struct VulnerabilityPackage: Codable, Sendable {
     /// The package's language or package management ecosystem.
     public var ecosystem: SecurityAdvisoryEcosystems
     /// The unique package name within its ecosystem.
@@ -530,8 +513,7 @@ extension VulnerabilityPackage {
     }
 }
 
-/// Required object value serialized in the `identifiers[]` wire field.
-public struct GlobalAdvisoryIdentifiersItem: Codable {
+public struct GlobalAdvisoryIdentifiersItem: Codable, Sendable {
     /// The type of identifier.
     public var type: GlobalAdvisoryIdentifiersItemType
     /// The identifier value.

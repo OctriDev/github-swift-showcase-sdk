@@ -45,50 +45,72 @@ extension AgentsMethods {
         return responseEnvelope.data
     }
 
-    /// Replaces all repositories for an organization agent variable that is available to selected repositories.
-    /// Organization variables that are available to selected repositories have their `visibility` field set to
-    /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
+    /// Lists all repositories that can access an organization agent variable that is available to selected
+    /// repositories. Authenticated users must have collaborator access to a repository to create, update, or read
     /// variables. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
     /// endpoint. If the repository is private, the `repo` scope is also required.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - name: The name of the variable.
-    ///   - selectedRepositoryIds: The IDs of the repositories that can access the
-    ///     organization variable.
-    public static func agentsSetSelectedReposForOrgVariable(
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func agentsListSelectedReposForOrgVariablePaginated(
         config: ClientConfig,
         org: String,
         name: String,
-        selectedRepositoryIds: [Int],
+        page: Int? = nil,
+        perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let requestBody = AgentsSetSelectedReposForOrgVariableRequestBody(selectedRepositoryIds: selectedRepositoryIds)
-
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/agents/variables/",
-                sdkPathParameter("name", name),
-                "/repositories"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .empty,
-            operationId: "agentsSetSelectedReposForOrgVariable",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            agentsListSelectedReposForOrgVariablePages(
+                config: config,
+                org: org,
+                name: name,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct AgentsSetSelectedReposForOrgVariableRequestBody: Encodable {
-    let selectedRepositoryIds: [Int]
+    public struct AgentsListSelectedReposForOrgVariablePage: Sendable {
+        public let data: AgentsListSelectedReposForOrgVariableResponse
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+    public static func agentsListSelectedReposForOrgVariablePages(
+        config: ClientConfig,
+        org: String,
+        name: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentsListSelectedReposForOrgVariablePage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await agentsListSelectedReposForOrgVariable(
+                    config: config,
+                    org: org,
+                    name: name,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.repositories
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    AgentsListSelectedReposForOrgVariablePage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

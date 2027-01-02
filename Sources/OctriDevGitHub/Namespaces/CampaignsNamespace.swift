@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class CampaignsNamespace {
+public final class CampaignsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists campaigns in an organization. The authenticated user must be an owner or security manager for the organization
-/// to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
-/// this endpoint.
+    /// Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events` scope to use this endpoint.
     public func listOrgCampaigns(
         org: String,
         page: Int? = nil,
@@ -37,10 +37,34 @@ public class CampaignsNamespace {
         )
     }
 
-/// Create a campaign for an organization. The authenticated user must be an owner or security manager for the
-/// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
-/// scope to use this endpoint. Fine-grained tokens must have the "Code scanning alerts" repository permissions (read)
-/// on all repositories included in the campaign.
+    /// Lists campaigns in an organization. The authenticated user must be an owner or security manager for the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events` scope to use this endpoint.
+    public func listOrgCampaignsPaginated(
+        org: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
+        state: CampaignState? = nil,
+        sort: CampaignsListOrgCampaignsSort? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CampaignSummary, Swift.Error> {
+        return CampaignsMethods.campaignsListOrgCampaignsPaginated(
+            config: config,
+            org: org,
+            page: page,
+            perPage: perPage,
+            direction: direction,
+            state: state,
+            sort: sort,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Create a campaign for an organization. The authenticated user must be an owner or security manager for the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events` scope to use this endpoint. Fine-grained tokens must have the "Code scanning alerts"
+    /// repository permissions (read) on all repositories included in the campaign.
     public func createCampaign(
         options: CampaignsMethods.CampaignsCreateCampaignOptions,
         requestOptions: RequestOptions? = nil
@@ -52,9 +76,9 @@ public class CampaignsNamespace {
         )
     }
 
-/// Gets a campaign for an organization. The authenticated user must be an owner or security manager for the
-/// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
-/// scope to use this endpoint.
+    /// Gets a campaign for an organization. The authenticated user must be an owner or security manager for the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events` scope to use this endpoint.
     public func getCampaignSummary(
         org: String,
         campaignNumber: Int,
@@ -68,9 +92,9 @@ public class CampaignsNamespace {
         )
     }
 
-/// Updates a campaign in an organization. The authenticated user must be an owner or security manager for the
-/// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
-/// scope to use this endpoint.
+    /// Updates a campaign in an organization. The authenticated user must be an owner or security manager for the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events` scope to use this endpoint.
     public func updateCampaign(
         options: CampaignsMethods.CampaignsUpdateCampaignOptions,
         requestOptions: RequestOptions? = nil
@@ -82,9 +106,9 @@ public class CampaignsNamespace {
         )
     }
 
-/// Deletes a campaign in an organization. The authenticated user must be an owner or security manager for the
-/// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `security_events`
-/// scope to use this endpoint.
+    /// Deletes a campaign in an organization. The authenticated user must be an owner or security manager for the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `security_events` scope to use this endpoint.
     @discardableResult
     public func deleteCampaign(
         org: String,

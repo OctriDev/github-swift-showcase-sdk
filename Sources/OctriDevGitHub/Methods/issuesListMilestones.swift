@@ -53,4 +53,85 @@ extension IssuesMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists milestones for a repository. Filter by `state` and control ordering with `sort` and `direction`; use
+    /// `page` and `per_page` to paginate the results.
+    ///
+    /// Lists milestones for a repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - state: The state of the milestone. Either `open`, `closed`, or `all`.
+    ///   - sort: What to sort results by. Either `due_on` or `completeness`.
+    ///   - direction: The direction of the sort. Either `asc` or `desc`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListMilestonesPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        state: IssuesListMilestonesState? = nil,
+        sort: IssuesListMilestonesSort? = nil,
+        direction: IssuesListMilestonesDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Milestone, Swift.Error> {
+        sdkItems(
+            issuesListMilestonesPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                state: state,
+                sort: sort,
+                direction: direction,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct IssuesListMilestonesPage: Sendable {
+        public let data: [Milestone]
+        public let items: [Milestone]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListMilestonesPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        state: IssuesListMilestonesState? = nil,
+        sort: IssuesListMilestonesSort? = nil,
+        direction: IssuesListMilestonesDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListMilestonesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await issuesListMilestones(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    state: state,
+                    sort: sort,
+                    direction: direction,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListMilestonesPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

@@ -3,13 +3,9 @@
 
 import Foundation
 
-// Activity domain models
-
 /// Hypermedia Link with Type
-public struct LinkWithType: Codable {
-    /// Required `string` value serialized in the `href` wire field.
+public struct LinkWithType: Codable, Sendable {
     public var href: String
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
 
     enum CodingKeys: String, CodingKey {
@@ -32,31 +28,22 @@ extension LinkWithType {
 }
 
 /// Feed
-public struct Feed: Codable, SdkResource {
-    /// Required `string` value serialized in the `timeline_url` wire field.
+public struct Feed: Codable, Sendable, SdkResource {
     /// - Example: "https://github.com/timeline"
     public var timelineUrl: String
-    /// Required `string` value serialized in the `user_url` wire field.
     /// - Example: "https://github.com/{user}"
     public var userUrl: String
-    /// Required object value serialized in the `_links` wire field.
     public var links: FeedLinks
-    /// Optional `string` value serialized in the `current_user_public_url` wire field.
     /// - Example: "https://github.com/octocat"
     public var currentUserPublicUrl: String?
-    /// Optional `string` value serialized in the `current_user_url` wire field.
     /// - Example: "https://github.com/octocat.private?token=abc123"
     public var currentUserUrl: String?
-    /// Optional `string` value serialized in the `current_user_actor_url` wire field.
     /// - Example: "https://github.com/octocat.private.actor?token=abc123"
     public var currentUserActorUrl: String?
-    /// Optional `string` value serialized in the `current_user_organization_url` wire field.
     /// - Example: "https://github.com/octocat-org"
     public var currentUserOrganizationUrl: String?
-    /// Optional array value serialized in the `current_user_organization_urls` wire field.
     /// - Example: ["https://github.com/organizations/github/octocat.private.atom?token=abc123"]
     public var currentUserOrganizationUrls: [String]?
-    /// Optional `string` value serialized in the `security_advisories_url` wire field.
     /// - Example: "https://github.com/security-advisories"
     public var securityAdvisoriesUrl: String?
     /// A feed of discussions for a given repository.
@@ -125,8 +112,7 @@ extension Feed {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct FeedLinks: Codable {
+public struct FeedLinks: Codable, Sendable {
     /// Hypermedia Link with Type
     public var timeline: LinkWithType
     /// Hypermedia Link with Type
@@ -141,7 +127,6 @@ public struct FeedLinks: Codable {
     public var currentUserActor: LinkWithType?
     /// Hypermedia Link with Type
     public var currentUserOrganization: LinkWithType?
-    /// Optional array value serialized in the `current_user_organizations` wire field.
     public var currentUserOrganizations: [LinkWithType]?
     /// Hypermedia Link with Type
     public var repositoryDiscussions: LinkWithType?

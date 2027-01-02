@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Actions domain models
-
-/// Typed representation of the `SelfHostedRunnersSettings` API schema.
-public struct SelfHostedRunnersSettings: Codable, SdkResource {
+public struct SelfHostedRunnersSettings: Codable, Sendable, SdkResource {
     /// The policy that controls whether self-hosted runners can be used by repositories in the organization
     public var enabledRepositories: SelfHostedRunnersSettingsEnabledRepositories
     /// The URL to the endpoint for managing selected repositories for self-hosted runners in the organization

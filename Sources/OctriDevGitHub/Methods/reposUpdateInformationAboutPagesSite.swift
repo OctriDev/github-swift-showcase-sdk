@@ -31,8 +31,6 @@ extension ReposMethods {
     ///     `workflow` means that the site is built by a custom GitHub Actions workflow.
     ///     `legacy` means that the site is built by GitHub when changes are pushed to a
     ///     specific branch.
-    ///   - source: Typed representation of the
-    ///     `ReposUpdateInformationAboutPagesSiteRequestSource` API schema.
     public static func reposUpdateInformationAboutPagesSite(
         config: ClientConfig,
         owner: String,

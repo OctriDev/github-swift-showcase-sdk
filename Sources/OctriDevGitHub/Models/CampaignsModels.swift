@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Campaigns domain models
-
 /// The campaign metadata and alert stats.
-public struct CampaignSummary: Codable, SdkResource {
+public struct CampaignSummary: Codable, Sendable, SdkResource {
     /// The number of the newly created campaign
     public var number: Int
     /// The date and time the campaign was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
@@ -32,7 +30,6 @@ public struct CampaignSummary: Codable, SdkResource {
     /// The date and time the campaign was closed, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ. Will be null if the
     /// campaign is still open.
     public var closedAt: Date?
-    /// Optional object value serialized in the `alert_stats` wire field.
     public var alertStats: CampaignSummaryAlertStats?
     public var sdkResource = SdkResourceContext()
 
@@ -126,8 +123,7 @@ extension CampaignSummary {
     }
 }
 
-/// Optional object value serialized in the `alert_stats` wire field.
-public struct CampaignSummaryAlertStats: Codable {
+public struct CampaignSummaryAlertStats: Codable, Sendable {
     /// The number of open alerts
     public var openCount: Int
     /// The number of closed alerts

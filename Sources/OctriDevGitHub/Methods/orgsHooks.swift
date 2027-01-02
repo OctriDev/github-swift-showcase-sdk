@@ -41,56 +41,62 @@ extension OrgsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Create a hook that posts payloads in JSON format. You must be an organization owner to use this endpoint. OAuth
-    /// app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or
-    /// edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth
-    /// apps.
+    /// List webhooks for an organization. The authenticated user must be an organization owner to use this endpoint.
+    /// OAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view,
+    /// or edit webhooks that they did not create and users cannot list, view, or edit webhooks that were created by
+    /// OAuth apps.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - name: Must be passed as "web".
-    ///   - config2: Key/value pairs to provide settings for this webhook.
-    ///   - events: Determines what
-    ///     [events](https://docs.github.com/webhooks/event-payloads) the hook is
-    ///     triggered for. Set to `["*"]` to receive all possible events.
-    ///   - active: Determines if notifications are sent when the webhook is
-    ///     triggered. Set to `true` to send notifications.
-    public static func orgsCreateWebhook(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListWebhooksPaginated(
         config: ClientConfig,
         org: String,
-        name: String,
-        config2: OrgsCreateWebhookRequestBodyConfig,
-        events: [String]? = nil,
-        active: Bool? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> OrgHook {
-        let requestBody = OrgsCreateWebhookRequestBody(name: name, config2: config2, events: events, active: active)
-
-        let responseEnvelope: SdkResponse<OrgHook> = try await sdkRequest(
-            "POST",
-            ["/orgs/", sdkPathParameter("org", org), "/hooks"].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: "orgsCreateWebhook",
-            options: requestOptions,
-            errors: ["404": BasicError.self, "422": ValidationError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<OrgHook, Swift.Error> {
+        sdkItems(
+            orgsListWebhooksPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct OrgsCreateWebhookRequestBody: Encodable {
-    let name: String
-    let config2: OrgsCreateWebhookRequestBodyConfig
-    var events: [String]?
-    var active: Bool?
+    public struct OrgsListWebhooksPage: Sendable {
+        public let data: [OrgHook]
+        public let items: [OrgHook]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.events, forKey: SdkCodingKey("events"))
-        try keyedContainer.encodeIfPresent(self.active, forKey: SdkCodingKey("active"))
+    public static func orgsListWebhooksPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListWebhooksPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListWebhooks(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsListWebhooksPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

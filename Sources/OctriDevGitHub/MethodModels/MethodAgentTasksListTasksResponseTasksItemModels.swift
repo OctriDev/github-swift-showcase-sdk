@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentTasksListTasksResponseTasksItem: Codable {
+public struct AgentTasksListTasksResponseTasksItem: Codable, Sendable {
     /// Unique task identifier
     public var id: String
     /// Current state of the task, derived from its most recent session
@@ -160,7 +160,7 @@ public struct AgentTasksListTasksResponseTasksItemCreatorType: SdkOpenEnum {
 }
 
 /// The repository this task belongs to
-public struct AgentTasksListTasksResponseTasksItemRepository: Codable {
+public struct AgentTasksListTasksResponseTasksItemRepository: Codable, Sendable {
     /// The unique identifier of the repository
     public var id: Int?
 
@@ -181,7 +181,7 @@ extension AgentTasksListTasksResponseTasksItemRepository {
 }
 
 /// A GitHub resource (pull request, issue, etc.)
-public struct AgentTasksGetTaskByIdResponseArtifactsItemDataWithId: Codable {
+public struct AgentTasksGetTaskByIdResponseArtifactsItemDataWithId: Codable, Sendable {
     /// GitHub resource ID
     public var id: Int
     /// GraphQL global ID

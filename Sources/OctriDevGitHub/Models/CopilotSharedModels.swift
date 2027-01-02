@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Copilot domain models
-
-public indirect enum CopilotSeatDetailsAssigningTeam {
+public indirect enum CopilotSeatDetailsAssigningTeam: Sendable {
     case team(Team)
     case enterpriseTeam(EnterpriseTeam)
 }
@@ -14,9 +12,10 @@ extension CopilotSeatDetailsAssigningTeam: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension CopilotSeatDetailsAssigningTeam: Codable {
 }
 
 extension CopilotSeatDetailsAssigningTeam {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(Team.self), sdkKeepsEveryKey(value, of: raw) {
-            return .team(value)
-        }
-        if let value = try? container.decode(EnterpriseTeam.self), sdkKeepsEveryKey(value, of: raw) {
-            return .enterpriseTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(Team.self, as: Self.team)
+        closest.offer(EnterpriseTeam.self, as: Self.enterpriseTeam)
     }
 }
 
@@ -57,7 +51,7 @@ extension CopilotSeatDetailsAssigningTeam {
 }
 
 /// Links to download the latest Copilot usage metrics report for an enterprise/organization.
-public struct CopilotUsageMetrics28DayReport: Codable, SdkResource {
+public struct CopilotUsageMetrics28DayReport: Codable, Sendable, SdkResource {
     /// The URLs to download the latest Copilot usage metrics report for the enterprise/organization.
     public var downloadLinks: [String]
     /// The start date of the report period in `YYYY-MM-DD` format.
@@ -93,33 +87,22 @@ extension CopilotUsageMetrics28DayReport {
 }
 
 /// Group of enterprise owners and/or members
-public struct EnterpriseTeam: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct EnterpriseTeam: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `group_id` wire field.
     /// - Example: "62ab9291-fae2-468e-974b-7e45096d5021"
     public var groupId: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/enterprises/dc/teams/justice-league"
     public var htmlUrl: String
-    /// Required `string` value serialized in the `members_url` wire field.
     public var membersUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
     /// Retired: this field will not be returned with GHEC enterprise teams.
     /// - Example: "disabled | all"
     public var syncToOrganizations: String?
-    /// Optional `string` value serialized in the `organization_selection_type` wire field.
     /// - Example: "disabled | selected | all"
     public var organizationSelectionType: String?
     /// Retired: this field will not be returned with GHEC enterprise teams.
@@ -208,7 +191,7 @@ extension EnterpriseTeam {
 }
 
 /// Links to download the Copilot usage metrics report for an enterprise/organization for a specific day.
-public struct CopilotUsageMetrics1DayReport: Codable, SdkResource {
+public struct CopilotUsageMetrics1DayReport: Codable, Sendable, SdkResource {
     /// The URLs to download the Copilot usage metrics report for the enterprise/organization for the specified day.
     public var downloadLinks: [String]
     /// The day of the report in `YYYY-MM-DD` format.
@@ -237,41 +220,29 @@ extension CopilotUsageMetrics1DayReport {
 }
 
 /// A GitHub organization.
-public struct NullableOrganizationSimple: Codable {
-    /// Required `string` value serialized in the `login` wire field.
+public struct NullableOrganizationSimple: Codable, Sendable {
     /// - Example: "github"
     public var login: String
-    /// Required `integer` value serialized in the `id` wire field.
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEyOk9yZ2FuaXphdGlvbjE="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/orgs/github"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `repos_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/repos"
     public var reposUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/events"
     public var eventsUrl: String
-    /// Required `string` value serialized in the `hooks_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/hooks"
     public var hooksUrl: String
-    /// Required `string` value serialized in the `issues_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/issues"
     public var issuesUrl: String
-    /// Required `string` value serialized in the `members_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/members{/member}"
     public var membersUrl: String
-    /// Required `string` value serialized in the `public_members_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/public_members{/member}"
     public var publicMembersUrl: String
-    /// Required `string` value serialized in the `avatar_url` wire field.
     /// - Example: "https://github.com/images/error/octocat_happy.gif"
     public var avatarUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "A great organization"
     public var description: String?
 
@@ -344,7 +315,7 @@ extension NullableOrganizationSimple {
 }
 
 /// Information about a Copilot Business seat assignment for a user, team, or organization.
-public struct CopilotSeatDetails: Codable, SdkResource {
+public struct CopilotSeatDetails: Codable, Sendable, SdkResource {
     /// Timestamp of when the assignee was last granted access to GitHub Copilot, in ISO 8601 format.
     public var createdAt: Date
     /// A GitHub user.

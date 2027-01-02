@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposListActivitiesOptions: Codable {
+    public struct ReposListActivitiesOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var direction: SecurityAdvisoriesListGlobalAdvisoriesDirection?

@@ -40,26 +40,62 @@ extension OrgsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// If the authenticated user is an active or pending member of the organization, this endpoint will return the
-    /// user's membership. If the authenticated user is not affiliated with the organization, a `404` is returned. This
-    /// endpoint will return a `403` if the request is made by a GitHub App that is blocked by the organization.
+    /// Lists all of the authenticated user's organization memberships.
     ///
     /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    public static func orgsGetMembershipForAuthenticatedUser(
+    ///   - state: Indicates the state of the memberships to return. If not specified,
+    ///     the API returns both active and pending memberships.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListMembershipsForAuthenticatedUserPaginated(
         config: ClientConfig,
-        org: String,
+        state: OrgsListMembershipsForAuthenticatedUserState? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> OrgMembership {
-        let responseEnvelope: SdkResponse<OrgMembership> = try await sdkRequest(
-            "GET",
-            ["/user/memberships/orgs/", sdkPathParameter("org", org)].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "orgsGetMembershipForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<OrgMembership, Swift.Error> {
+        sdkItems(
+            orgsListMembershipsForAuthenticatedUserPages(
+                config: config,
+                state: state,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsListMembershipsForAuthenticatedUserPage: Sendable {
+        public let data: [OrgMembership]
+        public let items: [OrgMembership]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListMembershipsForAuthenticatedUserPages(
+        config: ClientConfig,
+        state: OrgsListMembershipsForAuthenticatedUserState? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListMembershipsForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListMembershipsForAuthenticatedUser(
+                    config: config,
+                    state: state,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    OrgsListMembershipsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

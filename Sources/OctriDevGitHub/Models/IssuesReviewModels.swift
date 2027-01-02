@@ -3,31 +3,21 @@
 
 import Foundation
 
-// IssuesReview domain models
-
 /// Review Dismissed Issue Event
-public struct ReviewDismissedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct ReviewDismissedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Required object value serialized in the `dismissed_review` wire field.
     public var dismissedReview: ReviewDismissedIssueEventDismissedReview
 
     enum CodingKeys: String, CodingKey {
@@ -85,22 +75,15 @@ extension ReviewDismissedIssueEvent {
 }
 
 /// Review Request Removed Issue Event
-public struct ReviewRequestRemovedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct ReviewRequestRemovedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
@@ -175,15 +158,10 @@ extension ReviewRequestRemovedIssueEvent {
     }
 }
 
-/// Required object value serialized in the `dismissed_review` wire field.
-public struct ReviewDismissedIssueEventDismissedReview: Codable {
-    /// Required `string` value serialized in the `state` wire field.
+public struct ReviewDismissedIssueEventDismissedReview: Codable, Sendable {
     public var state: String
-    /// Required `integer` value serialized in the `review_id` wire field.
     public var reviewId: Int
-    /// Required `string` value serialized in the `dismissal_message` wire field.
     public var dismissalMessage: String?
-    /// Optional `string` value serialized in the `dismissal_commit_id` wire field.
     public var dismissalCommitId: String?
 
     enum CodingKeys: String, CodingKey {
@@ -212,22 +190,15 @@ extension ReviewDismissedIssueEventDismissedReview {
 }
 
 /// Review Requested Issue Event
-public struct ReviewRequestedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct ReviewRequestedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in

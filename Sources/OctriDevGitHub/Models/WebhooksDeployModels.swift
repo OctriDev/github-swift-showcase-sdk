@@ -3,31 +3,19 @@
 
 import Foundation
 
-// WebhooksDeploy domain models
-
 public typealias WebhooksDeployPusherType = String
 
 /// The `deploy key` resource.
-public struct WebhooksDeployKey: Codable {
-    /// Required `string` value serialized in the `created_at` wire field.
+public struct WebhooksDeployKey: Codable, Sendable {
     public var createdAt: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `key` wire field.
     public var key: String
-    /// Required `boolean` value serialized in the `read_only` wire field.
     public var readOnly: Bool
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `boolean` value serialized in the `verified` wire field.
     public var verified: Bool
-    /// Optional `string` value serialized in the `added_by` wire field.
     public var addedBy: String?
-    /// Optional `string` value serialized in the `last_used` wire field.
     public var lastUsed: String?
-    /// Optional `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {

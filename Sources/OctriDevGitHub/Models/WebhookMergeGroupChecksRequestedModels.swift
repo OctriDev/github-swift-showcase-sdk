@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookMergeGroupChecksRequested domain models
-
-/// Typed representation of the `WebhookMergeGroupChecksRequested` API schema.
-public struct WebhookMergeGroupChecksRequested: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMergeGroupChecksRequested: Codable, Sendable {
     public var action: WebhookMergeGroupChecksRequestedAction
     /// A group of pull requests that the merge queue has grouped together to be merged.
     public var mergeGroup: MergeGroup
@@ -61,7 +57,6 @@ extension WebhookMergeGroupChecksRequested {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMergeGroupChecksRequestedAction: SdkOpenEnum {
     public let rawValue: String
 

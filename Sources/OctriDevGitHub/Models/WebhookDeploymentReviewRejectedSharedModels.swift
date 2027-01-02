@@ -3,47 +3,25 @@
 
 import Foundation
 
-// WebhookDeploymentReviewRejected domain models
-
-/// Optional object value serialized in the `owner` wire field.
-public struct WebhookDeploymentReviewRejectedWorkflowRunHeadRepositoryOwner: Codable {
-    /// Optional `string` value serialized in the `avatar_url` wire field.
+public struct WebhookDeploymentReviewRejectedWorkflowRunHeadRepositoryOwner: Codable, Sendable {
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -136,51 +114,28 @@ extension WebhookDeploymentReviewRejectedWorkflowRunHeadRepositoryOwner {
     }
 }
 
-/// Required object value serialized in the `actor` wire field.
-public struct WebhookDeploymentReviewRejectedWorkflowRunActor: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookDeploymentReviewRejectedWorkflowRunActor: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookDeploymentReviewRejectedWorkflowRunActorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -316,13 +271,9 @@ extension WebhookDeploymentReviewRejectedWorkflowRunActor {
     }
 }
 
-/// Required object value serialized in the `repo` wire field.
-public struct WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -349,13 +300,9 @@ extension WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo {
     }
 }
 
-/// Required object value serialized in the `repo` wire field.
-public struct WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBaseRepo: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBaseRepo: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -382,9 +329,7 @@ extension WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemBaseRepo {
     }
 }
 
-/// Typed representation of the `WebhookDeploymentReviewRejected` API schema.
-public struct WebhookDeploymentReviewRejected: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDeploymentReviewRejected: Codable, Sendable {
     public var action: WebhookDeploymentReviewRejectedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -394,13 +339,10 @@ public struct WebhookDeploymentReviewRejected: Codable {
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required `string` value serialized in the `since` wire field.
     public var since: String
-    /// Required object value serialized in the `workflow_run` wire field.
+    /// Deployment Workflow Run
     public var workflowRun: WebhookDeploymentReviewRejectedWorkflowRun?
-    /// Optional object value serialized in the `approver` wire field.
     public var approver: WebhooksApprover?
-    /// Optional `string` value serialized in the `comment` wire field.
     public var comment: String?
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -409,11 +351,8 @@ public struct WebhookDeploymentReviewRejected: Codable {
     /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
     /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
     public var installation: SimpleInstallation?
-    /// Optional array value serialized in the `reviewers` wire field.
     public var reviewers: WebhooksReviewers?
-    /// Optional object value serialized in the `workflow_job_run` wire field.
     public var workflowJobRun: WebhooksWorkflowJobRun?
-    /// Optional array value serialized in the `workflow_job_runs` wire field.
     public var workflowJobRuns: [WebhookDeploymentReviewRejectedWorkflowJobRunsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -479,5 +418,190 @@ extension WebhookDeploymentReviewRejected {
         self.reviewers = try container.sdkDecodeIfPresent(.reviewers)
         self.workflowJobRun = try container.sdkDecodeIfPresent(.workflowJobRun)
         self.workflowJobRuns = try container.sdkDecodeIfPresent(.workflowJobRuns)
+    }
+}
+
+public struct WebhookDeploymentReviewRejectedWorkflowRunTriggeringActor: Codable, Sendable {
+    public var id: Int
+    public var login: String
+    public var avatarUrl: String?
+    public var deleted: Bool?
+    public var email: String?
+    public var eventsUrl: String?
+    public var followersUrl: String?
+    public var followingUrl: String?
+    public var gistsUrl: String?
+    public var gravatarId: String?
+    public var htmlUrl: String?
+    public var name: String?
+    public var nodeId: String?
+    public var organizationsUrl: String?
+    public var receivedEventsUrl: String?
+    public var reposUrl: String?
+    public var siteAdmin: Bool?
+    public var starredUrl: String?
+    public var subscriptionsUrl: String?
+    public var type: WebhookDeploymentReviewRejectedWorkflowRunTriggeringActorType?
+    public var url: String?
+    public var userViewType: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case login
+        case avatarUrl = "avatar_url"
+        case deleted
+        case email
+        case eventsUrl = "events_url"
+        case followersUrl = "followers_url"
+        case followingUrl = "following_url"
+        case gistsUrl = "gists_url"
+        case gravatarId = "gravatar_id"
+        case htmlUrl = "html_url"
+        case name
+        case nodeId = "node_id"
+        case organizationsUrl = "organizations_url"
+        case receivedEventsUrl = "received_events_url"
+        case reposUrl = "repos_url"
+        case siteAdmin = "site_admin"
+        case starredUrl = "starred_url"
+        case subscriptionsUrl = "subscriptions_url"
+        case type
+        case url
+        case userViewType = "user_view_type"
+    }
+
+    public init(
+        id: Int,
+        login: String,
+        avatarUrl: String? = nil,
+        deleted: Bool? = nil,
+        email: String? = nil,
+        eventsUrl: String? = nil,
+        followersUrl: String? = nil,
+        followingUrl: String? = nil,
+        gistsUrl: String? = nil,
+        gravatarId: String? = nil,
+        htmlUrl: String? = nil,
+        name: String? = nil,
+        nodeId: String? = nil,
+        organizationsUrl: String? = nil,
+        receivedEventsUrl: String? = nil,
+        reposUrl: String? = nil,
+        siteAdmin: Bool? = nil,
+        starredUrl: String? = nil,
+        subscriptionsUrl: String? = nil,
+        type: WebhookDeploymentReviewRejectedWorkflowRunTriggeringActorType? = nil,
+        url: String? = nil,
+        userViewType: String? = nil
+    ) throws {
+        self.id = id
+        self.login = login
+        self.avatarUrl = avatarUrl
+        self.deleted = deleted
+        self.email = email
+        self.eventsUrl = eventsUrl
+        self.followersUrl = followersUrl
+        self.followingUrl = followingUrl
+        self.gistsUrl = gistsUrl
+        self.gravatarId = gravatarId
+        self.htmlUrl = htmlUrl
+        self.name = name
+        self.nodeId = nodeId
+        self.organizationsUrl = organizationsUrl
+        self.receivedEventsUrl = receivedEventsUrl
+        self.reposUrl = reposUrl
+        self.siteAdmin = siteAdmin
+        self.starredUrl = starredUrl
+        self.subscriptionsUrl = subscriptionsUrl
+        self.type = type
+        self.url = url
+        self.userViewType = userViewType
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookDeploymentReviewRejectedWorkflowRunTriggeringActor {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.login = try container.sdkDecodeRequired(.login)
+        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        self.email = try container.sdkDecodeIfPresent(.email)
+        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookDeploymentReviewRejectedWorkflowRunTriggeringActor {
+    func sdkValidateConstraints() throws {
+        if let value = self.avatarUrl {
+            try sdkValidateUri("avatar_url", value)
+        }
+        if let value = self.followersUrl {
+            try sdkValidateUri("followers_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.organizationsUrl {
+            try sdkValidateUri("organizations_url", value)
+        }
+        if let value = self.receivedEventsUrl {
+            try sdkValidateUri("received_events_url", value)
+        }
+        if let value = self.reposUrl {
+            try sdkValidateUri("repos_url", value)
+        }
+        if let value = self.subscriptionsUrl {
+            try sdkValidateUri("subscriptions_url", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
+    }
+}
+
+public struct WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead: Codable, Sendable {
+    public var ref: String
+    /// Repo Ref
+    public var repo: WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo
+    public var sha: String
+
+    enum CodingKeys: String, CodingKey {
+        case ref
+        case repo
+        case sha
+    }
+
+    public init(ref: String, repo: WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHeadRepo, sha: String) {
+        self.ref = ref
+        self.repo = repo
+        self.sha = sha
+    }
+}
+
+extension WebhookDeploymentReviewRejectedWorkflowRunPullRequestsItemHead {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.ref = try container.sdkDecodeRequired(.ref)
+        self.repo = try container.sdkDecodeRequired(.repo)
+        self.sha = try container.sdkDecodeRequired(.sha)
     }
 }

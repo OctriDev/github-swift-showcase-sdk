@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionsRunner domain models
-
 /// A label for a self hosted runner
-public struct RunnerLabel: Codable {
+public struct RunnerLabel: Codable, Sendable {
     /// Name of the label.
     public var name: String
     /// Unique identifier of the label.
@@ -37,18 +35,13 @@ extension RunnerLabel {
 }
 
 /// Runner Application
-public struct RunnerApplication: Codable, SdkResource {
-    /// Required `string` value serialized in the `os` wire field.
+public struct RunnerApplication: Codable, Sendable, SdkResource {
     public var os: String
-    /// Required `string` value serialized in the `architecture` wire field.
     public var architecture: String
-    /// Required `string` value serialized in the `download_url` wire field.
     public var downloadUrl: String
-    /// Required `string` value serialized in the `filename` wire field.
     public var filename: String
     /// A short lived bearer token used to download the runner, if needed.
     public var tempDownloadToken: String?
-    /// Optional `string` value serialized in the `sha256_checksum` wire field.
     public var sha256Checksum: String?
     public var sdkResource = SdkResourceContext()
 
@@ -90,30 +83,20 @@ extension RunnerApplication {
     }
 }
 
-/// Typed representation of the `RunnerGroupsOrg` API schema.
-public struct RunnerGroupsOrg: Codable, SdkResource {
-    /// Required `number` value serialized in the `id` wire field.
+public struct RunnerGroupsOrg: Codable, Sendable, SdkResource {
     public var id: Double
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `visibility` wire field.
     public var visibility: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `runners_url` wire field.
     public var runnersUrl: String
-    /// Required `boolean` value serialized in the `inherited` wire field.
     public var inherited: Bool
-    /// Required `boolean` value serialized in the `allows_public_repositories` wire field.
     public var allowsPublicRepositories: Bool
     /// Link to the selected repositories resource for this runner group. Not present unless visibility was set to
     /// `selected`
     public var selectedRepositoriesUrl: String?
-    /// Optional `string` value serialized in the `hosted_runners_url` wire field.
     public var hostedRunnersUrl: String?
     /// The identifier of a hosted compute network configuration.
     public var networkConfigurationId: String?
-    /// Optional `boolean` value serialized in the `inherited_allows_public_repositories` wire field.
     public var inheritedAllowsPublicRepositories: Bool?
     /// If `true`, the `restricted_to_workflows` and `selected_workflows` fields cannot be modified.
     public var workflowRestrictionsReadOnly: Bool?
@@ -196,7 +179,7 @@ extension RunnerGroupsOrg {
 }
 
 /// A self hosted runner
-public struct Runner: Codable, SdkResource {
+public struct Runner: Codable, Sendable, SdkResource {
     /// The ID of the runner.
     /// - Example: 5
     public var id: Int
@@ -209,14 +192,11 @@ public struct Runner: Codable, SdkResource {
     /// The status of the runner.
     /// - Example: "online"
     public var status: String
-    /// Required `boolean` value serialized in the `busy` wire field.
     public var busy: Bool
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [RunnerLabel]
     /// The ID of the runner group.
     /// - Example: 1
     public var runnerGroupId: Int?
-    /// Optional `boolean` value serialized in the `ephemeral` wire field.
     public var ephemeral: Bool?
     /// The version of the GitHub Actions Runner software. This is only set if the runner has connected to the
     /// service at least once.

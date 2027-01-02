@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension CodespacesNamespace {
-/// Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
-/// this endpoint.
+    /// Starts a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
+    /// use this endpoint.
     public func startForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil

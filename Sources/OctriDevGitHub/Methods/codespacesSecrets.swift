@@ -36,53 +36,66 @@ extension CodespacesMethods {
         return responseEnvelope.data
     }
 
-    /// Gets a public key for an organization, which is required in order to encrypt secrets. You need to encrypt the
-    /// value of a secret before you can create or update secrets. OAuth app tokens and personal access tokens (classic)
-    /// need the `admin:org` scope to use this endpoint.
+    /// Lists all Codespaces development environment secrets available at the organization-level without revealing their
+    /// encrypted values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+    /// endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func codespacesGetOrgPublicKey(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func codespacesListOrgSecretsPaginated(
         config: ClientConfig,
         org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> CodespacesPublicKey {
-        let responseEnvelope: SdkResponse<CodespacesPublicKey> = try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/codespaces/secrets/public-key"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "codespacesGetOrgPublicKey",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<CodespacesOrgSecret, Swift.Error> {
+        sdkItems(
+            codespacesListOrgSecretsPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
 
-    /// Gets an organization development environment secret without revealing its encrypted value. OAuth app tokens and
-    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - secretName: The name of the secret.
-    public static func codespacesGetOrgSecret(
+    public struct CodespacesListOrgSecretsPage: Sendable {
+        public let data: CodespacesListOrgSecretsResponse
+        public let items: [CodespacesOrgSecret]
+        public let hasMore: Bool
+    }
+
+    public static func codespacesListOrgSecretsPages(
         config: ClientConfig,
         org: String,
-        secretName: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> CodespacesOrgSecret {
-        let responseEnvelope: SdkResponse<CodespacesOrgSecret> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/codespaces/secrets/",
-                sdkPathParameter("secret_name", secretName)
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "codespacesGetOrgSecret",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<CodespacesListOrgSecretsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await codespacesListOrgSecrets(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.secrets
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    CodespacesListOrgSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

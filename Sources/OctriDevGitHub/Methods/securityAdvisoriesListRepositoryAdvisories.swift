@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension SecurityAdvisoriesMethods {
-    public struct SecurityAdvisoriesListRepositoryAdvisoriesOptions: Codable {
+    public struct SecurityAdvisoriesListRepositoryAdvisoriesOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var direction: SecurityAdvisoriesListGlobalAdvisoriesDirection?

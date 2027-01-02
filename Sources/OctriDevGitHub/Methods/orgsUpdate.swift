@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsMethods {
-    public struct OrgsUpdateOptions: Codable {
+    public struct OrgsUpdateOptions: Codable, Sendable {
         public var org: String
         public var billingEmail: String?
         public var company: String?

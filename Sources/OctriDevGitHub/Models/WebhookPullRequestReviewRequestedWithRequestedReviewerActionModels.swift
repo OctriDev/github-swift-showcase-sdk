@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
 public struct WebhookPullRequestReviewRequestedWithRequestedReviewerAction: SdkOpenEnum {
     public let rawValue: String
 

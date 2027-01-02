@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataAuthor domain models
-
-public indirect enum WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataAuthor {
+public indirect enum WebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataAuthor: Sendable {
     case stringValue(String)
     case jsonValue([String: JSONValue])
 }

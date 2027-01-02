@@ -3,13 +3,8 @@
 
 import Foundation
 
-// Repos domain models
-
-/// Required object value serialized in the `commit` wire field.
-public struct ShortBranchCommit: Codable {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct ShortBranchCommit: Codable, Sendable {
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -34,16 +29,12 @@ extension ShortBranchCommit {
 }
 
 /// Short Branch
-public struct ShortBranch: Codable, SdkResource {
-    /// Required `string` value serialized in the `name` wire field.
+public struct ShortBranch: Codable, Sendable, SdkResource {
     public var name: String
-    /// Required object value serialized in the `commit` wire field.
     public var commit: ShortBranchCommit
-    /// Required `boolean` value serialized in the `protected` wire field.
     public var protected: Bool
     /// Branch Protection
     public var protection: BranchProtection?
-    /// Optional `uri`-formatted value serialized in the `protection_url` wire field.
     public var protectionUrl: String?
     public var sdkResource = SdkResourceContext()
 

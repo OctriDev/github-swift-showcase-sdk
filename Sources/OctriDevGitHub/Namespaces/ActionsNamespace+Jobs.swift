@@ -8,8 +8,9 @@ import Foundation
 #endif
 
 extension ActionsNamespace {
-/// Gets a specific job in a workflow run. Anyone with read access to the repository can use this endpoint. If the
-/// repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Gets a specific job in a workflow run. Anyone with read access to the repository can use this endpoint. If the
+    /// repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+    /// endpoint.
     public func getJobForWorkflowRun(
         owner: String,
         repo: String,
@@ -25,10 +26,10 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets a redirect URL to download a plain text file of logs for a workflow job. This link expires after 1 minute. Look
-/// for `Location:` in the response header to find the URL for the download. Anyone with read access to the repository
-/// can use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the
-/// `repo` scope to use this endpoint.
+    /// Gets a redirect URL to download a plain text file of logs for a workflow job. This link expires after 1 minute.
+    /// Look for `Location:` in the response header to find the URL for the download. Anyone with read access to the
+    /// repository can use this endpoint. If the repository is private, OAuth tokens and personal access tokens
+    /// (classic) need the `repo` scope to use this endpoint.
     @discardableResult
     public func downloadJobLogsForWorkflowRun(
         owner: String,
@@ -45,8 +46,8 @@ extension ActionsNamespace {
         )
     }
 
-/// Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access tokens (classic) need
-/// the `repo` scope to use this endpoint.
+    /// Re-run a job and its dependent jobs in a workflow run. OAuth app tokens and personal access tokens (classic)
+    /// need the `repo` scope to use this endpoint.
     public func reRunJobForWorkflowRun(
         owner: String,
         repo: String,
@@ -66,11 +67,11 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets a redirect URL to download a plain text file of logs for a specific step of a workflow job. This link expires
-/// after 1 minute. Look for `Location:` in the response header to find the URL for the download. This endpoint is
-/// intended for selective retrieval of one step. To download complete job logs, use the job logs endpoint. Anyone with
-/// read access to the repository can use this endpoint. If the repository is private, OAuth tokens and personal access
-/// tokens (classic) need the `repo` scope to use this endpoint.
+    /// Gets a redirect URL to download a plain text file of logs for a specific step of a workflow job. This link
+    /// expires after 1 minute. Look for `Location:` in the response header to find the URL for the download. This
+    /// endpoint is intended for selective retrieval of one step. To download complete job logs, use the job logs
+    /// endpoint. Anyone with read access to the repository can use this endpoint. If the repository is private, OAuth
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     @discardableResult
     public func downloadStepLogsForWorkflowRunJob(
         owner: String,

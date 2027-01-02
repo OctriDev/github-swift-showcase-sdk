@@ -49,7 +49,7 @@ extension ProjectsMethods {
             config: config,
             query: [
                 SdkQueryParameter("q", value: q),
-                SdkQueryParameter("fields", value: fields),
+                SdkQueryParameter("fields", object: fields, style: "form", explode: true),
                 SdkQueryParameter("before", value: before),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("per_page", value: perPage),

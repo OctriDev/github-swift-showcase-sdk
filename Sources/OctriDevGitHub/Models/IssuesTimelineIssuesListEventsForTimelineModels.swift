@@ -3,9 +3,7 @@
 
 import Foundation
 
-// IssuesTimeline domain models
-
-public indirect enum TimelineIssueEvents {
+public indirect enum TimelineIssueEvents: Sendable {
     case labeledIssueEvent(LabeledIssueEvent)
     case unlabeledIssueEvent(UnlabeledIssueEvent)
     case milestonedIssueEvent(MilestonedIssueEvent)
@@ -47,25 +45,14 @@ extension TimelineIssueEvents: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLosslessFromLabeledIssueEvent(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromLockedIssueEvent(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromTimelineReviewedEvent(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromIssueTypeChangedIssueEvent(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromBlockingRemovedIssueEvent(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembersFromLabeledIssueEvent(to: &closest)
+            Self.offerMembersFromLockedIssueEvent(to: &closest)
+            Self.offerMembersFromTimelineReviewedEvent(to: &closest)
+            Self.offerMembersFromIssueTypeChangedIssueEvent(to: &closest)
+            Self.offerMembersFromBlockingRemovedIssueEvent(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -92,152 +79,62 @@ extension TimelineIssueEvents: Codable {
 }
 
 extension TimelineIssueEvents {
-    static func decodeLosslessFromLabeledIssueEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(LabeledIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .labeledIssueEvent(value)
-        }
-        if let value = try? container.decode(UnlabeledIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .unlabeledIssueEvent(value)
-        }
-        if let value = try? container.decode(MilestonedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .milestonedIssueEvent(value)
-        }
-        if let value = try? container.decode(DemilestonedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .demilestonedIssueEvent(value)
-        }
-        if let value = try? container.decode(RenamedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .renamedIssueEvent(value)
-        }
-        if let value = try? container.decode(ReviewRequestedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reviewRequestedIssueEvent(value)
-        }
-        if let value = try? container.decode(ReviewRequestRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reviewRequestRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(ReviewDismissedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reviewDismissedIssueEvent(value)
-        }
-        return nil
+    static func offerMembersFromLabeledIssueEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(LabeledIssueEvent.self, as: Self.labeledIssueEvent)
+        closest.offer(UnlabeledIssueEvent.self, as: Self.unlabeledIssueEvent)
+        closest.offer(MilestonedIssueEvent.self, as: Self.milestonedIssueEvent)
+        closest.offer(DemilestonedIssueEvent.self, as: Self.demilestonedIssueEvent)
+        closest.offer(RenamedIssueEvent.self, as: Self.renamedIssueEvent)
+        closest.offer(ReviewRequestedIssueEvent.self, as: Self.reviewRequestedIssueEvent)
+        closest.offer(ReviewRequestRemovedIssueEvent.self, as: Self.reviewRequestRemovedIssueEvent)
+        closest.offer(ReviewDismissedIssueEvent.self, as: Self.reviewDismissedIssueEvent)
     }
 }
 
 extension TimelineIssueEvents {
-    static func decodeLosslessFromLockedIssueEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(LockedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .lockedIssueEvent(value)
-        }
-        if let value = try? container.decode(AddedToProjectIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .addedToProjectIssueEvent(value)
-        }
-        if let value = try? container.decode(MovedColumnInProjectIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .movedColumnInProjectIssueEvent(value)
-        }
-        if let value = try? container.decode(RemovedFromProjectIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .removedFromProjectIssueEvent(value)
-        }
-        if let value = try? container.decode(ConvertedNoteToIssueIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .convertedNoteToIssueIssueEvent(value)
-        }
-        if let value = try? container.decode(TimelineCommentEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineCommentEvent(value)
-        }
-        if let value = try? container.decode(TimelineCrossReferencedEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineCrossReferencedEvent(value)
-        }
-        if let value = try? container.decode(TimelineCommittedEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineCommittedEvent(value)
-        }
-        return nil
+    static func offerMembersFromLockedIssueEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(LockedIssueEvent.self, as: Self.lockedIssueEvent)
+        closest.offer(AddedToProjectIssueEvent.self, as: Self.addedToProjectIssueEvent)
+        closest.offer(MovedColumnInProjectIssueEvent.self, as: Self.movedColumnInProjectIssueEvent)
+        closest.offer(RemovedFromProjectIssueEvent.self, as: Self.removedFromProjectIssueEvent)
+        closest.offer(ConvertedNoteToIssueIssueEvent.self, as: Self.convertedNoteToIssueIssueEvent)
+        closest.offer(TimelineCommentEvent.self, as: Self.timelineCommentEvent)
+        closest.offer(TimelineCrossReferencedEvent.self, as: Self.timelineCrossReferencedEvent)
+        closest.offer(TimelineCommittedEvent.self, as: Self.timelineCommittedEvent)
     }
 }
 
 extension TimelineIssueEvents {
-    static func decodeLosslessFromTimelineReviewedEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(TimelineReviewedEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineReviewedEvent(value)
-        }
-        if let value = try? container.decode(TimelineLineCommentedEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineLineCommentedEvent(value)
-        }
-        if let value = try? container.decode(TimelineCommitCommentedEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineCommitCommentedEvent(value)
-        }
-        if let value = try? container.decode(TimelineAssignedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineAssignedIssueEvent(value)
-        }
-        if let value = try? container.decode(TimelineUnassignedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineUnassignedIssueEvent(value)
-        }
-        if let value = try? container.decode(StateChangeIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .stateChangeIssueEvent(value)
-        }
-        if let value = try? container.decode(IssueTypeAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issueTypeAddedIssueEvent(value)
-        }
-        if let value = try? container.decode(IssueTypeRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issueTypeRemovedIssueEvent(value)
-        }
-        return nil
+    static func offerMembersFromTimelineReviewedEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(TimelineReviewedEvent.self, as: Self.timelineReviewedEvent)
+        closest.offer(TimelineLineCommentedEvent.self, as: Self.timelineLineCommentedEvent)
+        closest.offer(TimelineCommitCommentedEvent.self, as: Self.timelineCommitCommentedEvent)
+        closest.offer(TimelineAssignedIssueEvent.self, as: Self.timelineAssignedIssueEvent)
+        closest.offer(TimelineUnassignedIssueEvent.self, as: Self.timelineUnassignedIssueEvent)
+        closest.offer(StateChangeIssueEvent.self, as: Self.stateChangeIssueEvent)
+        closest.offer(IssueTypeAddedIssueEvent.self, as: Self.issueTypeAddedIssueEvent)
+        closest.offer(IssueTypeRemovedIssueEvent.self, as: Self.issueTypeRemovedIssueEvent)
     }
 }
 
 extension TimelineIssueEvents {
-    static func decodeLosslessFromIssueTypeChangedIssueEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(IssueTypeChangedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issueTypeChangedIssueEvent(value)
-        }
-        if let value = try? container.decode(SubIssueAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .subIssueAddedIssueEvent(value)
-        }
-        if let value = try? container.decode(SubIssueRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .subIssueRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(ParentIssueAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .parentIssueAddedIssueEvent(value)
-        }
-        if let value = try? container.decode(ParentIssueRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .parentIssueRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(BlockedByAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .blockedByAddedIssueEvent(value)
-        }
-        if let value = try? container.decode(BlockedByRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .blockedByRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(BlockingAddedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .blockingAddedIssueEvent(value)
-        }
-        return nil
+    static func offerMembersFromIssueTypeChangedIssueEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(IssueTypeChangedIssueEvent.self, as: Self.issueTypeChangedIssueEvent)
+        closest.offer(SubIssueAddedIssueEvent.self, as: Self.subIssueAddedIssueEvent)
+        closest.offer(SubIssueRemovedIssueEvent.self, as: Self.subIssueRemovedIssueEvent)
+        closest.offer(ParentIssueAddedIssueEvent.self, as: Self.parentIssueAddedIssueEvent)
+        closest.offer(ParentIssueRemovedIssueEvent.self, as: Self.parentIssueRemovedIssueEvent)
+        closest.offer(BlockedByAddedIssueEvent.self, as: Self.blockedByAddedIssueEvent)
+        closest.offer(BlockedByRemovedIssueEvent.self, as: Self.blockedByRemovedIssueEvent)
+        closest.offer(BlockingAddedIssueEvent.self, as: Self.blockingAddedIssueEvent)
     }
 }
 
 extension TimelineIssueEvents {
-    static func decodeLosslessFromBlockingRemovedIssueEvent(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(BlockingRemovedIssueEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .blockingRemovedIssueEvent(value)
-        }
-        if let value = try? container.decode(TimelineConnectedEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineConnectedEvent(value)
-        }
-        if let value = try? container.decode(TimelineDisconnectedEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .timelineDisconnectedEvent(value)
-        }
-        return nil
+    static func offerMembersFromBlockingRemovedIssueEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(BlockingRemovedIssueEvent.self, as: Self.blockingRemovedIssueEvent)
+        closest.offer(TimelineConnectedEvent.self, as: Self.timelineConnectedEvent)
+        closest.offer(TimelineDisconnectedEvent.self, as: Self.timelineDisconnectedEvent)
     }
 }
 
@@ -397,22 +294,15 @@ extension TimelineIssueEvents {
 }
 
 /// Timeline Disconnected Event
-public struct TimelineDisconnectedEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct TimelineDisconnectedEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
@@ -469,9 +359,7 @@ extension TimelineDisconnectedEvent {
     }
 }
 
-/// Required object value serialized in the `pull_request` wire field.
-public struct TimelineReviewedEventLinksPullRequest: Codable {
-    /// Required `string` value serialized in the `href` wire field.
+public struct TimelineReviewedEventLinksPullRequest: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -487,5 +375,115 @@ extension TimelineReviewedEventLinksPullRequest {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.href = try container.sdkDecodeRequired(.href)
+    }
+}
+
+public struct TimelineCommittedEventVerification: Codable, Sendable {
+    public var verified: Bool
+    public var reason: String
+    public var signature: String?
+    public var payload: String?
+    public var verifiedAt: String?
+
+    enum CodingKeys: String, CodingKey {
+        case verified
+        case reason
+        case signature
+        case payload
+        case verifiedAt = "verified_at"
+    }
+
+    public init(verified: Bool, reason: String, signature: String?, payload: String?, verifiedAt: String?) {
+        self.verified = verified
+        self.reason = reason
+        self.signature = signature
+        self.payload = payload
+        self.verifiedAt = verifiedAt
+    }
+}
+
+extension TimelineCommittedEventVerification {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.verified = try container.sdkDecodeRequired(.verified)
+        self.reason = try container.sdkDecodeRequired(.reason)
+        self.signature = try container.sdkDecodeIfPresent(.signature)
+        self.payload = try container.sdkDecodeIfPresent(.payload)
+        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+    }
+}
+
+/// Timeline Cross Referenced Event
+public struct TimelineCrossReferencedEvent: Codable, Sendable {
+    public var event: String
+    public var createdAt: Date
+    public var updatedAt: Date
+    public var source: TimelineCrossReferencedEventSource
+    /// A GitHub user.
+    public var actor: SimpleUser?
+
+    enum CodingKeys: String, CodingKey {
+        case event
+        case createdAt = "created_at"
+        case updatedAt = "updated_at"
+        case source
+        case actor
+    }
+
+    public init(
+        event: String,
+        createdAt: Date,
+        updatedAt: Date,
+        source: TimelineCrossReferencedEventSource,
+        actor: SimpleUser? = nil
+    ) throws {
+        self.event = event
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+        self.source = source
+        self.actor = actor
+            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+    }
+}
+
+extension TimelineCrossReferencedEvent {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.event = try container.sdkDecodeRequired(.event)
+        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        self.source = try container.sdkDecodeRequired(.source)
+        self.actor = try container.sdkDecodeIfPresent(.actor)
+            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+    }
+}
+
+/// Timeline Line Commented Event
+public struct TimelineLineCommentedEvent: Codable, Sendable {
+    public var event: String?
+    public var nodeId: String?
+    public var comments: [PullRequestReviewComment]?
+
+    enum CodingKeys: String, CodingKey {
+        case event
+        case nodeId = "node_id"
+        case comments
+    }
+
+    public init(event: String? = nil, nodeId: String? = nil, comments: [PullRequestReviewComment]? = nil) {
+        self.event = event
+        self.nodeId = nodeId
+        self.comments = comments
+    }
+}
+
+extension TimelineLineCommentedEvent {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.event = try container.sdkDecodeIfPresent(.event)
+        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        self.comments = try container.sdkDecodeIfPresent(.comments)
     }
 }

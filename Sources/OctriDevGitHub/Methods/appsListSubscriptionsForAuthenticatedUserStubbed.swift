@@ -35,4 +35,61 @@ extension AppsMethods {
             errors: ["401": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the active subscriptions for the authenticated user.
+    ///
+    /// - Parameters:
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func appsListSubscriptionsForAuthenticatedUserStubbedPaginated(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<UserMarketplacePurchase, Swift.Error> {
+        sdkItems(
+            appsListSubscriptionsForAuthenticatedUserStubbedPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct AppsListSubscriptionsForAuthenticatedUserStubbedPage: Sendable {
+        public let data: [UserMarketplacePurchase]
+        public let items: [UserMarketplacePurchase]
+        public let hasMore: Bool
+    }
+
+    public static func appsListSubscriptionsForAuthenticatedUserStubbedPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AppsListSubscriptionsForAuthenticatedUserStubbedPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await appsListSubscriptionsForAuthenticatedUserStubbed(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    AppsListSubscriptionsForAuthenticatedUserStubbedPage(
+                        data: pageItems,
+                        items: pageItems,
+                        hasMore: true
+                    )
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

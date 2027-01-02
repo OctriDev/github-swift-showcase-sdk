@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class IssuesNamespace {
+public final class IssuesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists issues assigned to the authenticated user across repositories the user can access, including owned, member,
-/// and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page` and
-/// `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request` key,
-/// and use the pull requests endpoint to retrieve a pull request ID.
+    /// Lists issues assigned to the authenticated user across repositories the user can access, including owned,
+    /// member, and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page`
+    /// and `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request`
+    /// key, and use the pull requests endpoint to retrieve a pull request ID.
     ///
     /// List issues assigned to the authenticated user across all visible repositories including owned repositories,
     /// member repositories, and organization repositories. You can use the `filter` query parameter to fetch issues
@@ -39,18 +39,44 @@ public class IssuesNamespace {
         return try await IssuesMethods.issuesList(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// List issues in an organization assigned to the authenticated user. > [!NOTE] > GitHub's REST API considers every
-/// pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
-/// issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware that
-/// the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request id,
-/// use the "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This endpoint
-/// supports the following custom media types. For more information, see "Media types." -
-/// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
-/// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text only
-/// representation of the markdown body. Response will include `body_text`. - **`application/vnd.github.html+json`**:
-/// Returns HTML rendered from the body's markdown. Response will include `body_html`. -
-/// **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`,
-/// `body_text`, and `body_html`.
+    /// Lists issues assigned to the authenticated user across repositories the user can access, including owned,
+    /// member, and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page`
+    /// and `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request`
+    /// key, and use the pull requests endpoint to retrieve a pull request ID.
+    ///
+    /// List issues assigned to the authenticated user across all visible repositories including owned repositories,
+    /// member repositories, and organization repositories. You can use the `filter` query parameter to fetch issues
+    /// that are not necessarily assigned to you. > [!NOTE] > GitHub's REST API considers every pull request an issue,
+    /// but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull
+    /// requests in the response. You can identify pull requests by the `pull_request` key. Be aware that the `id` of a
+    /// pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request id, use the
+    /// "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This endpoint
+    /// supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
+    public func listPaginated(
+        options: IssuesMethods.IssuesListOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Issue, Swift.Error> {
+        return IssuesMethods.issuesListPaginated(config: config, options: options, requestOptions: requestOptions)
+    }
+
+    /// List issues in an organization assigned to the authenticated user. > [!NOTE] > GitHub's REST API considers every
+    /// pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return
+    /// both issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be
+    /// aware that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the
+    /// pull request id, use the "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)"
+    /// endpoint. This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
     public func listForOrg(
         options: IssuesMethods.IssuesListForOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -62,17 +88,37 @@ public class IssuesNamespace {
         )
     }
 
-/// List issues in a repository. Only open issues will be listed. > [!NOTE] > GitHub's REST API considers every pull
-/// request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues
-/// and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware that the `id`
-/// of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request id, use the
-/// "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This endpoint supports
-/// the following custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
-/// Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific
-/// media type. - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body.
-/// Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's
-/// markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
-/// representations. Response will include `body`, `body_text`, and `body_html`.
+    /// List issues in an organization assigned to the authenticated user. > [!NOTE] > GitHub's REST API considers every
+    /// pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return
+    /// both issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be
+    /// aware that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the
+    /// pull request id, use the "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)"
+    /// endpoint. This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
+    public func listForOrgPaginated(
+        options: IssuesMethods.IssuesListForOrgOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Issue, Swift.Error> {
+        return IssuesMethods.issuesListForOrgPaginated(config: config, options: options, requestOptions: requestOptions)
+    }
+
+    /// List issues in a repository. Only open issues will be listed. > [!NOTE] > GitHub's REST API considers every pull
+    /// request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
+    /// issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware
+    /// that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull
+    /// request id, use the "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)"
+    /// endpoint. This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
     public func listForRepo(
         options: IssuesMethods.IssuesListForRepoOptions,
         requestOptions: RequestOptions? = nil
@@ -84,9 +130,32 @@ public class IssuesNamespace {
         )
     }
 
-/// Creates an issue in a repository. Provide a `title`; you can also include a body, labels, assignees, milestone,
-/// issue type, parent issue, or issue field values. Creating an issue triggers notifications, and creating content too
-/// quickly may result in secondary rate limiting.
+    /// List issues in a repository. Only open issues will be listed. > [!NOTE] > GitHub's REST API considers every pull
+    /// request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
+    /// issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware
+    /// that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull
+    /// request id, use the "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)"
+    /// endpoint. This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
+    public func listForRepoPaginated(
+        options: IssuesMethods.IssuesListForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Issue, Swift.Error> {
+        return IssuesMethods.issuesListForRepoPaginated(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates an issue in a repository. Provide a `title`; you can also include a body, labels, assignees, milestone,
+    /// issue type, parent issue, or issue field values. Creating an issue triggers notifications, and creating content
+    /// too quickly may result in secondary rate limiting.
     ///
     /// Any user with pull access to a repository can create an issue. If [issues are disabled in the
     /// repository](https://docs.github.com/articles/disabling-issues/), the API returns a `410 Gone` status. This
@@ -106,9 +175,9 @@ public class IssuesNamespace {
         return try await IssuesMethods.issuesCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and `issue_number` to identify the
-/// repository and issue; the response may also represent a pull request. Transferred issues return a 301 redirect,
-/// while deleted issues return 404 or 410 depending on the authenticated user's read access.
+    /// Retrieves an issue from a repository by its issue number. Use `owner`, `repo`, and `issue_number` to identify
+    /// the repository and issue; the response may also represent a pull request. Transferred issues return a 301
+    /// redirect, while deleted issues return 404 or 410 depending on the authenticated user's read access.
     ///
     /// The API returns a `301 Moved Permanently` status if the issue was transferred to another repository. If the
     /// issue was transferred to or deleted from a repository where the authenticated user lacks read access, the API
@@ -140,11 +209,13 @@ public class IssuesNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Updates the title, body, state, assignees, labels, milestone, type, or field values of an issue. Supply only the
-/// properties you want to change; `state_reason` applies only when you change `state`, and `duplicate_issue_id` applies
-/// only when `state_reason` is `duplicate`. Users with push access or the Triage role can edit issues, but milestone,
-/// label, type, and field-value changes require push access.
+extension IssuesNamespace {
+    /// Updates the title, body, state, assignees, labels, milestone, type, or field values of an issue. Supply only the
+    /// properties you want to change; `state_reason` applies only when you change `state`, and `duplicate_issue_id`
+    /// applies only when `state_reason` is `duplicate`. Users with push access or the Triage role can edit issues, but
+    /// milestone, label, type, and field-value changes require push access.
     ///
     /// Issue owners and users with push access or Triage role can edit an issue. This endpoint supports the following
     /// custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns
@@ -160,23 +231,46 @@ public class IssuesNamespace {
         return try await IssuesMethods.issuesUpdate(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// List issues across owned and member repositories assigned to the authenticated user. > [!NOTE] > GitHub's REST API
-/// considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints
-/// may return both issues and pull requests in the response. You can identify pull requests by the `pull_request` key.
-/// Be aware that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the
-/// pull request id, use the "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)"
-/// endpoint. This endpoint supports the following custom media types. For more information, see "Media types." -
-/// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
-/// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text only
-/// representation of the markdown body. Response will include `body_text`. - **`application/vnd.github.html+json`**:
-/// Returns HTML rendered from the body's markdown. Response will include `body_html`. -
-/// **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`,
-/// `body_text`, and `body_html`.
+    /// List issues across owned and member repositories assigned to the authenticated user. > [!NOTE] > GitHub's REST
+    /// API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues"
+    /// endpoints may return both issues and pull requests in the response. You can identify pull requests by the
+    /// `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints will be an _issue
+    /// id_. To find out the pull request id, use the "[List pull
+    /// requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This endpoint supports the
+    /// following custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
+    /// Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific
+    /// media type. - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the
+    /// body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text,
+    /// and HTML representations. Response will include `body`, `body_text`, and `body_html`.
     public func listForAuthenticatedUser(
         options: IssuesMethods.IssuesListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Issue] {
         return try await IssuesMethods.issuesListForAuthenticatedUser(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// List issues across owned and member repositories assigned to the authenticated user. > [!NOTE] > GitHub's REST
+    /// API considers every pull request an issue, but not every issue is a pull request. For this reason, "Issues"
+    /// endpoints may return both issues and pull requests in the response. You can identify pull requests by the
+    /// `pull_request` key. Be aware that the `id` of a pull request returned from "Issues" endpoints will be an _issue
+    /// id_. To find out the pull request id, use the "[List pull
+    /// requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This endpoint supports the
+    /// following custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**:
+    /// Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific
+    /// media type. - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the
+    /// body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text,
+    /// and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    public func listForAuthenticatedUserPaginated(
+        options: IssuesMethods.IssuesListForAuthenticatedUserOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Issue, Swift.Error> {
+        return IssuesMethods.issuesListForAuthenticatedUserPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ActivityNamespace {
-/// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types. For
-/// more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when the star
-/// was created.
+    /// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types.
+    /// For more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when
+    /// the star was created.
     public func listReposStarredByAuthenticatedUser(
         sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
         direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
@@ -28,7 +28,27 @@ extension ActivityNamespace {
         )
     }
 
-/// Whether the authenticated user has starred the repository.
+    /// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types.
+    /// For more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when
+    /// the star was created.
+    public func listReposStarredByAuthenticatedUserPaginated(
+        sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
+        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Repository, Swift.Error> {
+        return ActivityMethods.activityListReposStarredByAuthenticatedUserPaginated(
+            config: config,
+            sort: sort,
+            direction: direction,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Whether the authenticated user has starred the repository.
     @discardableResult
     public func checkRepoIsStarredByAuthenticatedUser(
         owner: String,
@@ -43,8 +63,8 @@ extension ActivityNamespace {
         )
     }
 
-/// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
-/// "HTTP method."
+    /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
+    /// see "HTTP method."
     @discardableResult
     public func starRepoForAuthenticatedUser(
         owner: String,
@@ -59,7 +79,7 @@ extension ActivityNamespace {
         )
     }
 
-/// Unstar a repository that the authenticated user has previously starred.
+    /// Unstar a repository that the authenticated user has previously starred.
     @discardableResult
     public func unstarRepoForAuthenticatedUser(
         owner: String,
@@ -74,13 +94,27 @@ extension ActivityNamespace {
         )
     }
 
-/// Lists repositories the authenticated user is watching.
+    /// Lists repositories the authenticated user is watching.
     public func listWatchedReposForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
         return try await ActivityMethods.activityListWatchedReposForAuthenticatedUser(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists repositories the authenticated user is watching.
+    public func listWatchedReposForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        return ActivityMethods.activityListWatchedReposForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,

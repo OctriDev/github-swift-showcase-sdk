@@ -8,12 +8,12 @@ import Foundation
 #endif
 
 extension TeamsNamespace {
-/// Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
-/// `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`) or
-/// is a direct membership (`false`). These fields let you read a member's role and direct/inherited status without
-/// additional requests. To list members in a team, the team must be visible to the authenticated user. > [!NOTE] > You
-/// can also specify a team by `org_id` and `team_id` using the route `GET
-/// /organizations/{org_id}/team/{team_id}/members`.
+    /// Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
+    /// `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`)
+    /// or is a direct membership (`false`). These fields let you read a member's role and direct/inherited status
+    /// without additional requests. To list members in a team, the team must be visible to the authenticated user. >
+    /// [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `GET
+    /// /organizations/{org_id}/team/{team_id}/members`.
     public func listMembersInOrg(
         org: String,
         teamSlug: String,
@@ -33,13 +33,40 @@ extension TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new [`List team
-/// members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint. Team members will include the
-/// members of child teams. Each member includes their `role` on the team (`member` or `maintainer`) and an `inherited`
-/// flag indicating whether the membership is inherited from a child team (`true`) or is a direct membership (`false`).
+    /// Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
+    /// `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`)
+    /// or is a direct membership (`false`). These fields let you read a member's role and direct/inherited status
+    /// without additional requests. To list members in a team, the team must be visible to the authenticated user. >
+    /// [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `GET
+    /// /organizations/{org_id}/team/{team_id}/members`.
+    public func listMembersInOrgPaginated(
+        org: String,
+        teamSlug: String,
+        role: TeamsListMembersInOrgRole? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamMember, Swift.Error> {
+        return TeamsMethods.teamsListMembersInOrgPaginated(
+            config: config,
+            org: org,
+            teamSlug: teamSlug,
+            role: role,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the Teams API. We recommend migrating your existing code to use the new [`List team
+    /// members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint. Team members will include the
+    /// members of child teams. Each member includes their `role` on the team (`member` or `maintainer`) and an
+    /// `inherited` flag indicating whether the membership is inherited from a child team (`true`) or is a direct
+    /// membership (`false`).
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func listMembersLegacy(
         teamId: Int,
         role: TeamsListMembersLegacyRole? = nil,
@@ -57,11 +84,38 @@ extension TeamsNamespace {
         )
     }
 
-/// The "Get team member" endpoint (described below) is closing down. We recommend using the Get team membership for a
-/// user endpoint instead. It allows you to get both active and pending memberships. To list members in a team, the team
-/// must be visible to the authenticated user.
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the Teams API. We recommend migrating your existing code to use the new [`List team
+    /// members`](https://docs.github.com/rest/teams/members#list-team-members) endpoint. Team members will include the
+    /// members of child teams. Each member includes their `role` on the team (`member` or `maintainer`) and an
+    /// `inherited` flag indicating whether the membership is inherited from a child team (`true`) or is a direct
+    /// membership (`false`).
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+    public func listMembersLegacyPaginated(
+        teamId: Int,
+        role: TeamsListMembersLegacyRole? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamMember, Swift.Error> {
+        return TeamsMethods.teamsListMembersLegacyPaginated(
+            config: config,
+            teamId: teamId,
+            role: role,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// The "Get team member" endpoint (described below) is closing down. We recommend using the Get team membership for
+    /// a user endpoint instead. It allows you to get both active and pending memberships. To list members in a team,
+    /// the team must be visible to the authenticated user.
+    ///
+    /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func getMemberLegacy(
         teamId: Int,
@@ -76,19 +130,20 @@ extension TeamsNamespace {
         )
     }
 
-/// The "Add team member" endpoint (described below) is closing down. We recommend using the Add or update team
-/// membership for a user endpoint instead. It allows you to invite new organization members to your teams. Team
-/// synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
-/// products in the GitHub Help documentation. To add someone to a team, the authenticated user must be an organization
-/// owner or a team maintainer in the team they're changing. The person being added to the team must be a member of the
-/// team's organization. > [!NOTE] > When you have team synchronization set up for a team with your organization's
-/// identity provider (IdP), you will see an error if you attempt to use the API for making changes to the team's
-/// membership. If you have access to manage group membership in your IdP, you can manage GitHub team membership through
-/// your identity provider, which automatically adds and removes team members in an organization. For more information,
-/// see "Synchronizing teams between your identity provider and GitHub." Note that you'll need to set `Content-Length`
-/// to zero when calling out to this endpoint. For more information, see "HTTP method."
+    /// The "Add team member" endpoint (described below) is closing down. We recommend using the Add or update team
+    /// membership for a user endpoint instead. It allows you to invite new organization members to your teams. Team
+    /// synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
+    /// products in the GitHub Help documentation. To add someone to a team, the authenticated user must be an
+    /// organization owner or a team maintainer in the team they're changing. The person being added to the team must be
+    /// a member of the team's organization. > [!NOTE] > When you have team synchronization set up for a team with your
+    /// organization's identity provider (IdP), you will see an error if you attempt to use the API for making changes
+    /// to the team's membership. If you have access to manage group membership in your IdP, you can manage GitHub team
+    /// membership through your identity provider, which automatically adds and removes team members in an organization.
+    /// For more information, see "Synchronizing teams between your identity provider and GitHub." Note that you'll need
+    /// to set `Content-Length` to zero when calling out to this endpoint. For more information, see "HTTP method."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func addMemberLegacy(
         teamId: Int,
@@ -103,18 +158,19 @@ extension TeamsNamespace {
         )
     }
 
-/// The "Remove team member" endpoint (described below) is closing down. We recommend using the Remove team membership
-/// for a user endpoint instead. It allows you to remove both active and pending memberships. Team synchronization is
-/// available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's products in the GitHub
-/// Help documentation. To remove a team member, the authenticated user must have 'admin' permissions to the team or be
-/// an owner of the org that the team is associated with. Removing a team member does not delete the user, it just
-/// removes them from the team. > [!NOTE] > When you have team synchronization set up for a team with your
-/// organization's identity provider (IdP), you will see an error if you attempt to use the API for making changes to
-/// the team's membership. If you have access to manage group membership in your IdP, you can manage GitHub team
-/// membership through your identity provider, which automatically adds and removes team members in an organization. For
-/// more information, see "Synchronizing teams between your identity provider and GitHub."
+    /// The "Remove team member" endpoint (described below) is closing down. We recommend using the Remove team
+    /// membership for a user endpoint instead. It allows you to remove both active and pending memberships. Team
+    /// synchronization is available for organizations using GitHub Enterprise Cloud. For more information, see GitHub's
+    /// products in the GitHub Help documentation. To remove a team member, the authenticated user must have 'admin'
+    /// permissions to the team or be an owner of the org that the team is associated with. Removing a team member does
+    /// not delete the user, it just removes them from the team. > [!NOTE] > When you have team synchronization set up
+    /// for a team with your organization's identity provider (IdP), you will see an error if you attempt to use the API
+    /// for making changes to the team's membership. If you have access to manage group membership in your IdP, you can
+    /// manage GitHub team membership through your identity provider, which automatically adds and removes team members
+    /// in an organization. For more information, see "Synchronizing teams between your identity provider and GitHub."
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func removeMemberLegacy(
         teamId: Int,

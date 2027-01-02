@@ -47,4 +47,69 @@ extension OrgsMethods {
             errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the repositories a fine-grained personal access token request is requesting access to. Only GitHub Apps
+    /// can use this endpoint.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - patRequestId: Unique identifier of the request for access via fine-grained
+    ///     personal access token.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListPatGrantRequestRepositoriesPaginated(
+        config: ClientConfig,
+        org: String,
+        patRequestId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            orgsListPatGrantRequestRepositoriesPages(
+                config: config,
+                org: org,
+                patRequestId: patRequestId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsListPatGrantRequestRepositoriesPage: Sendable {
+        public let data: [MinimalRepository]
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListPatGrantRequestRepositoriesPages(
+        config: ClientConfig,
+        org: String,
+        patRequestId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListPatGrantRequestRepositoriesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListPatGrantRequestRepositories(
+                    config: config,
+                    org: org,
+                    patRequestId: patRequestId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    OrgsListPatGrantRequestRepositoriesPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

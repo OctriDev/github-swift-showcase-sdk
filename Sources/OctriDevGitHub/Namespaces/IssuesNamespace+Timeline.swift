@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension IssuesNamespace {
-/// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page` and
-/// `per_page` to paginate the results.
+    /// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page`
+    /// and `per_page` to paginate the results.
     ///
     /// List all timeline events for an issue.
     public func listEventsForTimeline(
@@ -22,6 +22,31 @@ extension IssuesNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [TimelineIssueEvents] {
         return try await IssuesMethods.issuesListEventsForTimeline(
+            config: config,
+            owner: owner,
+            repo: repo,
+            issueNumber: issueNumber,
+            perPage: perPage,
+            page: page,
+            exclude: exclude,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists timeline events recorded for a repository issue. Use `exclude` to omit selected event types, and `page`
+    /// and `per_page` to paginate the results.
+    ///
+    /// List all timeline events for an issue.
+    public func listEventsForTimelinePaginated(
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        exclude: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TimelineIssueEvents, Swift.Error> {
+        return IssuesMethods.issuesListEventsForTimelinePaginated(
             config: config,
             owner: owner,
             repo: repo,

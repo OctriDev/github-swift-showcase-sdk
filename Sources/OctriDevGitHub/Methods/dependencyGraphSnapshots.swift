@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DependencyGraphMethods {
-    public struct DependencyGraphCreateRepositorySnapshotOptions: Codable {
+    public struct DependencyGraphCreateRepositorySnapshotOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var version: Int
@@ -59,7 +59,6 @@ extension DependencyGraphMethods {
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
     ///   - version: The version of the repository snapshot submission.
-    ///   - job: Required object value serialized in the `job` wire field.
     ///   - sha: The commit SHA associated with this dependency snapshot. Maximum
     ///     length: 64 characters.
     ///   - ref: The repository branch that triggered this snapshot.

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct GistsCreateRequestBodyFilesValue: Codable {
+public struct GistsCreateRequestBodyFilesValue: Codable, Sendable {
     /// Content of the file
     public var content: String
 
@@ -27,13 +27,13 @@ extension GistsCreateRequestBodyFilesValue {
     }
 }
 
-public struct GistsCheckIsStarredResponse: Codable {
+public struct GistsCheckIsStarredResponse: Codable, Sendable {
 
     public init() {
     }
 }
 
-public indirect enum GistsCreateRequestBodyPublic {
+public indirect enum GistsCreateRequestBodyPublic: Sendable {
     case boolValue(Bool)
     case stringValue(String)
 }
@@ -66,7 +66,7 @@ extension GistsCreateRequestBodyPublic: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct GistsUpdateRequestBodyFilesValue: Codable {
+public struct GistsUpdateRequestBodyFilesValue: Codable, Sendable {
     /// The new content of the file.
     public var content: String?
     /// The new filename for the file.
@@ -80,7 +80,7 @@ public struct GistsUpdateRequestBodyFilesValue: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case filename
     }
 

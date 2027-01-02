@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Sync a branch of a forked repository to keep it up-to-date with the upstream repository.
+    /// Sync a branch of a forked repository to keep it up-to-date with the upstream repository.
     public func mergeUpstream(
         owner: String,
         repo: String,

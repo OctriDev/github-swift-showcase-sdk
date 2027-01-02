@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class TeamsNamespace {
+public final class TeamsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists all teams in an organization that are visible to the authenticated user.
+    /// Lists all teams in an organization that are visible to the authenticated user.
     public func list(
         org: String,
         perPage: Int? = nil,
@@ -31,10 +31,29 @@ public class TeamsNamespace {
         )
     }
 
-/// To create a team, the authenticated user must be a member or owner of `{org}`. By default, organization members can
-/// create teams. Organization owners can limit team creation to organization owners. For more information, see "Setting
-/// team creation permissions." When you create a new team, you automatically become a team maintainer without
-/// explicitly adding yourself to the optional array of `maintainers`. For more information, see "About teams".
+    /// Lists all teams in an organization that are visible to the authenticated user.
+    public func listPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        teamType: TeamsListTeamType? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Team, Swift.Error> {
+        return TeamsMethods.teamsListPaginated(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            teamType: teamType,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// To create a team, the authenticated user must be a member or owner of `{org}`. By default, organization members
+    /// can create teams. Organization owners can limit team creation to organization owners. For more information, see
+    /// "Setting team creation permissions." When you create a new team, you automatically become a team maintainer
+    /// without explicitly adding yourself to the optional array of `maintainers`. For more information, see "About
+    /// teams".
     public func create(
         options: TeamsMethods.TeamsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -42,10 +61,10 @@ public class TeamsNamespace {
         return try await TeamsMethods.teamsCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters in the `name` string,
-/// changes all words to lowercase, and replaces spaces with a `-` separator. For example, `"My TEam Näme"` would become
-/// `my-team-name`. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `GET
-/// /organizations/{org_id}/team/{team_id}`.
+    /// Gets a team using the team's `slug`. To create the `slug`, GitHub replaces special characters in the `name`
+    /// string, changes all words to lowercase, and replaces spaces with a `-` separator. For example, `"My TEam Näme"`
+    /// would become `my-team-name`. > [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route
+    /// `GET /organizations/{org_id}/team/{team_id}`.
     public func getByName(
         org: String,
         teamSlug: String,
@@ -59,8 +78,9 @@ public class TeamsNamespace {
         )
     }
 
-/// To edit a team, the authenticated user must either be an organization owner or a team maintainer. > [!NOTE] > You
-/// can also specify a team by `org_id` and `team_id` using the route `PATCH /organizations/{org_id}/team/{team_id}`.
+    /// To edit a team, the authenticated user must either be an organization owner or a team maintainer. > [!NOTE] >
+    /// You can also specify a team by `org_id` and `team_id` using the route `PATCH
+    /// /organizations/{org_id}/team/{team_id}`.
     public func updateInOrg(
         options: TeamsMethods.TeamsUpdateInOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -68,9 +88,9 @@ public class TeamsNamespace {
         return try await TeamsMethods.teamsUpdateInOrg(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// To delete a team, the authenticated user must be an organization owner or team maintainer. If you are an
-/// organization owner, deleting a parent team will delete all of its child teams as well. > [!NOTE] > You can also
-/// specify a team by `org_id` and `team_id` using the route `DELETE /organizations/{org_id}/team/{team_id}`.
+    /// To delete a team, the authenticated user must be an organization owner or team maintainer. If you are an
+    /// organization owner, deleting a parent team will delete all of its child teams as well. > [!NOTE] > You can also
+    /// specify a team by `org_id` and `team_id` using the route `DELETE /organizations/{org_id}/team/{team_id}`.
     @discardableResult
     public func deleteInOrg(
         org: String,
@@ -85,8 +105,8 @@ public class TeamsNamespace {
         )
     }
 
-/// Lists the child teams of the team specified by `{team_slug}`. > [!NOTE] > You can also specify a team by `org_id`
-/// and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/teams`.
+    /// Lists the child teams of the team specified by `{team_slug}`. > [!NOTE] > You can also specify a team by
+    /// `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/teams`.
     public func listChildInOrg(
         org: String,
         teamSlug: String,
@@ -104,22 +124,45 @@ public class TeamsNamespace {
         )
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the [Get a team by
-/// name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
+    /// Lists the child teams of the team specified by `{team_slug}`. > [!NOTE] > You can also specify a team by
+    /// `org_id` and `team_id` using the route `GET /organizations/{org_id}/team/{team_id}/teams`.
+    public func listChildInOrgPaginated(
+        org: String,
+        teamSlug: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Team, Swift.Error> {
+        return TeamsMethods.teamsListChildInOrgPaginated(
+            config: config,
+            org: org,
+            teamSlug: teamSlug,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+}
+
+extension TeamsNamespace {
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the Teams API. We recommend migrating your existing code to use the [Get a team by
+    /// name](https://docs.github.com/rest/teams/teams#get-a-team-by-name) endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func getLegacy(teamId: Int, requestOptions: RequestOptions? = nil) async throws -> TeamFull {
         return try await TeamsMethods.teamsGetLegacy(config: config, teamId: teamId, requestOptions: requestOptions)
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new [Update a
-/// team](https://docs.github.com/rest/teams/teams#update-a-team) endpoint. To edit a team, the authenticated user must
-/// either be an organization owner or a team maintainer. > [!NOTE] > With nested teams, the `privacy` for parent teams
-/// cannot be `secret`.
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the Teams API. We recommend migrating your existing code to use the new [Update a
+    /// team](https://docs.github.com/rest/teams/teams#update-a-team) endpoint. To edit a team, the authenticated user
+    /// must either be an organization owner or a team maintainer. > [!NOTE] > With nested teams, the `privacy` for
+    /// parent teams cannot be `secret`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func updateLegacy(
         options: TeamsMethods.TeamsUpdateLegacyOptions,
         requestOptions: RequestOptions? = nil
@@ -130,26 +173,26 @@ public class TeamsNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension TeamsNamespace {
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new [Delete a
-/// team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint. To delete a team, the authenticated user
-/// must be an organization owner or team maintainer. If you are an organization owner, deleting a parent team will
-/// delete all of its child teams as well.
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the Teams API. We recommend migrating your existing code to use the new [Delete a
+    /// team](https://docs.github.com/rest/teams/teams#delete-a-team) endpoint. To delete a team, the authenticated user
+    /// must be an organization owner or team maintainer. If you are an organization owner, deleting a parent team will
+    /// delete all of its child teams as well.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func deleteLegacy(teamId: Int, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await TeamsMethods.teamsDeleteLegacy(config: config, teamId: teamId, requestOptions: requestOptions)
     }
 
-/// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from the
-/// Teams API. We recommend migrating your existing code to use the new [`List child
-/// teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the Teams API. We recommend migrating your existing code to use the new [`List child
+    /// teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func listChildLegacy(
         teamId: Int,
         perPage: Int? = nil,
@@ -165,16 +208,54 @@ extension TeamsNamespace {
         )
     }
 
-/// List all of the teams across all of the organizations to which the authenticated user belongs. OAuth app tokens and
-/// personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When using a
-/// fine-grained personal access token, the resource owner of the token must be a single organization, and the response
-/// will only include the teams from that organization.
+    /// > [!WARNING] > **Endpoint closing down notice:** This endpoint route is closing down and will be removed from
+    /// the Teams API. We recommend migrating your existing code to use the new [`List child
+    /// teams`](https://docs.github.com/rest/teams/teams#list-child-teams) endpoint.
+    ///
+    /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+    public func listChildLegacyPaginated(
+        teamId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Team, Swift.Error> {
+        return TeamsMethods.teamsListChildLegacyPaginated(
+            config: config,
+            teamId: teamId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// List all of the teams across all of the organizations to which the authenticated user belongs. OAuth app tokens
+    /// and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When
+    /// using a fine-grained personal access token, the resource owner of the token must be a single organization, and
+    /// the response will only include the teams from that organization.
     public func listForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [TeamFull] {
         return try await TeamsMethods.teamsListForAuthenticatedUser(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// List all of the teams across all of the organizations to which the authenticated user belongs. OAuth app tokens
+    /// and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When
+    /// using a fine-grained personal access token, the resource owner of the token must be a single organization, and
+    /// the response will only include the teams from that organization.
+    public func listForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamFull, Swift.Error> {
+        return TeamsMethods.teamsListForAuthenticatedUserPaginated(
             config: config,
             perPage: perPage,
             page: page,

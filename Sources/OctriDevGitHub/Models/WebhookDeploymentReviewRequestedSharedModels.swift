@@ -3,83 +3,47 @@
 
 import Foundation
 
-// WebhookDeploymentReviewRequested domain models
-
 public typealias WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsList = [
     WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsItem
 ]
 
-/// Required object value serialized in the `workflow_run` wire field.
-public struct WebhookDeploymentReviewRequestedWorkflowRun: Codable {
-    /// Required object value serialized in the `actor` wire field.
+public struct WebhookDeploymentReviewRequestedWorkflowRun: Codable, Sendable {
+    /// User
     public var actor: WebhookDeploymentReviewRequestedWorkflowRunActor?
-    /// Required `integer` value serialized in the `check_suite_id` wire field.
     public var checkSuiteId: Int
-    /// Required `string` value serialized in the `check_suite_node_id` wire field.
     public var checkSuiteNodeId: String
-    /// Required enumerated value serialized in the `conclusion` wire field.
     public var conclusion: WebhookDeploymentReviewRequestedWorkflowRunConclusion?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `head_branch` wire field.
     public var headBranch: String
-    /// Required `string` value serialized in the `head_sha` wire field.
     public var headSha: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required array value serialized in the `pull_requests` wire field.
     public var pullRequests: [WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem]
-    /// Required `integer` value serialized in the `run_attempt` wire field.
     public var runAttempt: Int
-    /// Required `integer` value serialized in the `run_number` wire field.
     public var runNumber: Int
-    /// Required `date-time`-formatted value serialized in the `run_started_at` wire field.
     public var runStartedAt: Date
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: WebhookDeploymentReviewRequestedWorkflowRunStatus
-    /// Required object value serialized in the `triggering_actor` wire field.
+    /// User
     public var triggeringActor: WebhookDeploymentReviewRequestedWorkflowRunTriggeringActor?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `integer` value serialized in the `workflow_id` wire field.
     public var workflowId: Int
-    /// Required `string` value serialized in the `display_title` wire field.
     public var displayTitle: String
-    /// Optional `string` value serialized in the `artifacts_url` wire field.
     public var artifactsUrl: String?
-    /// Optional `string` value serialized in the `cancel_url` wire field.
     public var cancelUrl: String?
-    /// Optional `string` value serialized in the `check_suite_url` wire field.
     public var checkSuiteUrl: String?
-    /// Optional object value serialized in the `head_commit` wire field.
     public var headCommit: [String: JSONValue]?
-    /// Optional object value serialized in the `head_repository` wire field.
     public var headRepository: WebhookDeploymentReviewRequestedWorkflowRunHeadRepository?
-    /// Optional `string` value serialized in the `jobs_url` wire field.
     public var jobsUrl: String?
-    /// Optional `string` value serialized in the `logs_url` wire field.
     public var logsUrl: String?
-    /// Optional `string` value serialized in the `previous_attempt_url` wire field.
     public var previousAttemptUrl: String?
-    /// Optional array value serialized in the `referenced_workflows` wire field.
     public var referencedWorkflows: WebhookDeploymentReviewRequestedWorkflowRunReferencedWorkflowsList?
-    /// Optional object value serialized in the `repository` wire field.
     public var repository: WebhookDeploymentReviewRequestedWorkflowRunRepository?
-    /// Optional `string` value serialized in the `rerun_url` wire field.
     public var rerunUrl: String?
-    /// Optional `string` value serialized in the `workflow_url` wire field.
     public var workflowUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -246,45 +210,25 @@ extension WebhookDeploymentReviewRequestedWorkflowRun {
     }
 }
 
-/// Optional object value serialized in the `owner` wire field.
-public struct WebhookDeploymentReviewRequestedWorkflowRunHeadRepositoryOwner: Codable {
-    /// Optional `string` value serialized in the `avatar_url` wire field.
+public struct WebhookDeploymentReviewRequestedWorkflowRunHeadRepositoryOwner: Codable, Sendable {
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -377,13 +321,9 @@ extension WebhookDeploymentReviewRequestedWorkflowRunHeadRepositoryOwner {
     }
 }
 
-/// Required object value serialized in the `repo` wire field.
-public struct WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHeadRepo: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHeadRepo: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -410,23 +350,14 @@ extension WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHeadRepo {
     }
 }
 
-/// Required object value serialized in the `workflow_job_run` wire field.
-public struct WebhookDeploymentReviewRequestedWorkflowJobRun: Codable {
-    /// Required API value serialized in the `conclusion` wire field.
+public struct WebhookDeploymentReviewRequestedWorkflowJobRun: Codable, Sendable {
     public var conclusion: JSONValue?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `environment` wire field.
     public var environment: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Required `string` value serialized in the `status` wire field.
     public var status: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
 
     enum CodingKeys: String, CodingKey {
@@ -475,17 +406,11 @@ extension WebhookDeploymentReviewRequestedWorkflowJobRun {
     }
 }
 
-/// Required object value serialized in the `pull_requests[]` wire field.
-public struct WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem: Codable {
-    /// Required object value serialized in the `base` wire field.
+public struct WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem: Codable, Sendable {
     public var base: WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemBase
-    /// Required object value serialized in the `head` wire field.
     public var head: WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHead
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -524,11 +449,8 @@ extension WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItem {
     }
 }
 
-/// Typed representation of the `WebhookDeploymentReviewRequested` API schema.
-public struct WebhookDeploymentReviewRequested: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDeploymentReviewRequested: Codable, Sendable {
     public var action: WebhookDeploymentReviewRequestedAction
-    /// Required `string` value serialized in the `environment` wire field.
     public var environment: String
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -536,17 +458,14 @@ public struct WebhookDeploymentReviewRequested: Codable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks
-    /// Required object value serialized in the `requestor` wire field.
+    /// User
     public var requestor: WebhooksUser?
-    /// Required array value serialized in the `reviewers` wire field.
     public var reviewers: [WebhookDeploymentReviewRequestedReviewersItem]
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required `string` value serialized in the `since` wire field.
     public var since: String
-    /// Required object value serialized in the `workflow_job_run` wire field.
     public var workflowJobRun: WebhookDeploymentReviewRequestedWorkflowJobRun
-    /// Required object value serialized in the `workflow_run` wire field.
+    /// Deployment Workflow Run
     public var workflowRun: WebhookDeploymentReviewRequestedWorkflowRun?
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -615,5 +534,33 @@ extension WebhookDeploymentReviewRequested {
         self.workflowRun = try container.sdkDecodeIfPresent(.workflowRun)
         self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
         self.installation = try container.sdkDecodeIfPresent(.installation)
+    }
+}
+
+public struct WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHead: Codable, Sendable {
+    public var ref: String
+    /// Repo Ref
+    public var repo: WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHeadRepo
+    public var sha: String
+
+    enum CodingKeys: String, CodingKey {
+        case ref
+        case repo
+        case sha
+    }
+
+    public init(ref: String, repo: WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHeadRepo, sha: String) {
+        self.ref = ref
+        self.repo = repo
+        self.sha = sha
+    }
+}
+
+extension WebhookDeploymentReviewRequestedWorkflowRunPullRequestsItemHead {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.ref = try container.sdkDecodeRequired(.ref)
+        self.repo = try container.sdkDecodeRequired(.repo)
+        self.sha = try container.sdkDecodeRequired(.sha)
     }
 }

@@ -38,4 +38,60 @@ extension TeamsMethods {
             errors: ["403": BasicError.self, "404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// List all of the teams across all of the organizations to which the authenticated user belongs. OAuth app tokens
+    /// and personal access tokens (classic) need the `user`, `repo`, or `read:org` scope to use this endpoint. When
+    /// using a fine-grained personal access token, the resource owner of the token must be a single organization, and
+    /// the response will only include the teams from that organization.
+    ///
+    /// - Parameters:
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func teamsListForAuthenticatedUserPaginated(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamFull, Swift.Error> {
+        sdkItems(
+            teamsListForAuthenticatedUserPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct TeamsListForAuthenticatedUserPage: Sendable {
+        public let data: [TeamFull]
+        public let items: [TeamFull]
+        public let hasMore: Bool
+    }
+
+    public static func teamsListForAuthenticatedUserPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamsListForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await teamsListForAuthenticatedUser(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    TeamsListForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

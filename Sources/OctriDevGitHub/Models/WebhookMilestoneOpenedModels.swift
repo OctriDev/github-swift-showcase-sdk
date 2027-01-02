@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookMilestoneOpened domain models
-
-/// Typed representation of the `WebhookMilestoneOpened` API schema.
-public struct WebhookMilestoneOpened: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMilestoneOpened: Codable, Sendable {
     public var action: WebhookMilestoneOpenedAction
     /// A collection of related issues and pull requests.
     public var milestone: WebhooksMilestone3
@@ -69,7 +65,6 @@ extension WebhookMilestoneOpened {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMilestoneOpenedAction: SdkOpenEnum {
     public let rawValue: String
 

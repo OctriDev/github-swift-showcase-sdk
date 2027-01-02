@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Orgs domain models
-
-public indirect enum OrgsUpdateUnprocessableEntityError {
+public indirect enum OrgsUpdateUnprocessableEntityError: Sendable {
     case validationError(ValidationError)
     case validationErrorSimple(ValidationErrorSimple)
 }
@@ -14,9 +12,10 @@ extension OrgsUpdateUnprocessableEntityError: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension OrgsUpdateUnprocessableEntityError: Codable {
 }
 
 extension OrgsUpdateUnprocessableEntityError {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ValidationError.self), sdkKeepsEveryKey(value, of: raw) {
-            return .validationError(value)
-        }
-        if let value = try? container.decode(ValidationErrorSimple.self), sdkKeepsEveryKey(value, of: raw) {
-            return .validationErrorSimple(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ValidationError.self, as: Self.validationError)
+        closest.offer(ValidationErrorSimple.self, as: Self.validationErrorSimple)
     }
 }
 

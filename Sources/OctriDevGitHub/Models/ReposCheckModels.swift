@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ReposCheck domain models
-
 /// Check immutable releases
-public struct CheckImmutableReleases: Codable, SdkResource {
+public struct CheckImmutableReleases: Codable, Sendable, SdkResource {
     /// Whether immutable releases are enabled for the repository.
     /// - Example: true
     public var enabled: Bool
@@ -34,7 +32,7 @@ extension CheckImmutableReleases {
 }
 
 /// Check Dependabot security updates
-public struct CheckAutomatedSecurityFixes: Codable, SdkResource {
+public struct CheckAutomatedSecurityFixes: Codable, Sendable, SdkResource {
     /// Whether Dependabot security updates are enabled for the repository.
     /// - Example: true
     public var enabled: Bool

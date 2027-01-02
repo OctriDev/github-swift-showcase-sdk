@@ -3,19 +3,11 @@
 
 import Foundation
 
-// Orgs domain models
-
-/// Optional object value serialized in the `permissions` wire field.
-public struct TeamRoleAssignmentPermissions: Codable {
-    /// Required `boolean` value serialized in the `pull` wire field.
+public struct TeamRoleAssignmentPermissions: Codable, Sendable {
     public var pull: Bool
-    /// Required `boolean` value serialized in the `triage` wire field.
     public var triage: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Required `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool
-    /// Required `boolean` value serialized in the `admin` wire field.
     public var admin: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -47,27 +39,17 @@ extension TeamRoleAssignmentPermissions {
 }
 
 /// The Relationship a Team has with a role.
-public struct TeamRoleAssignment: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct TeamRoleAssignment: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `string` value serialized in the `permission` wire field.
     public var permission: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/orgs/rails/teams/core"
     public var htmlUrl: String
-    /// Required `string` value serialized in the `members_url` wire field.
     public var membersUrl: String
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String
     /// Groups of organization members that gives permissions on specified repositories.
     public var parent: NullableTeamSimple?
@@ -76,11 +58,8 @@ public struct TeamRoleAssignment: Codable, SdkResource {
     /// Determines if the team has a direct, indirect, or mixed relationship to a role
     /// - Example: "direct"
     public var assignment: TeamRoleAssignmentAssignment?
-    /// Optional `string` value serialized in the `privacy` wire field.
     public var privacy: String?
-    /// Optional `string` value serialized in the `notification_setting` wire field.
     public var notificationSetting: String?
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: TeamRoleAssignmentPermissions?
     /// Unique identifier of the organization to which this team belongs
     /// - Example: 37

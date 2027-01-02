@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ActivityNamespace {
+public final class ActivityNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config

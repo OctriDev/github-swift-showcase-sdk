@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum CodespacesCreateForAuthenticatedUserRequestBody {
+public indirect enum CodespacesCreateForAuthenticatedUserRequestBody: Sendable {
     case codespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId(
         CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId
     )
@@ -20,9 +20,10 @@ extension CodespacesCreateForAuthenticatedUserRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -43,16 +44,15 @@ extension CodespacesCreateForAuthenticatedUserRequestBody: Codable {
 }
 
 extension CodespacesCreateForAuthenticatedUserRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .codespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId(value)
-        }
-        if let value = try? container.decode(CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequest.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .codespacesCreateForAuthenticatedUserRequestBodyWithPullRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId.self,
+            as: Self.codespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId
+        )
+        closest.offer(
+            CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequest.self,
+            as: Self.codespacesCreateForAuthenticatedUserRequestBodyWithPullRequest
+        )
     }
 }
 
@@ -73,7 +73,7 @@ extension CodespacesCreateForAuthenticatedUserRequestBody {
 }
 
 /// Pull request number for this codespace
-public struct CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequestPullRequest: Codable {
+public struct CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequestPullRequest: Codable, Sendable {
     /// Pull request number
     public var pullRequestNumber: Int
     /// Repository id for this codespace
@@ -98,7 +98,7 @@ extension CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequestPullRequ
     }
 }
 
-public struct CodespacesListOrgSecretsResponse: Codable {
+public struct CodespacesListOrgSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [CodespacesOrgSecret]
 
@@ -121,7 +121,7 @@ extension CodespacesListOrgSecretsResponse {
     }
 }
 
-public struct CodespacesListRepoSecretsResponse: Codable {
+public struct CodespacesListRepoSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [RepoCodespacesSecret]
 
@@ -144,7 +144,7 @@ extension CodespacesListRepoSecretsResponse {
     }
 }
 
-public struct CodespacesGetCodespacesForUserInOrgResponse: Codable {
+public struct CodespacesGetCodespacesForUserInOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var codespaces: [Codespace]
 
@@ -167,7 +167,7 @@ extension CodespacesGetCodespacesForUserInOrgResponse {
     }
 }
 
-public struct CodespacesPreFlightWithRepoForAuthenticatedUserResponse: Codable {
+public struct CodespacesPreFlightWithRepoForAuthenticatedUserResponse: Codable, Sendable {
     /// A GitHub user.
     public var billableOwner: SimpleUser?
     public var defaults: CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults?
@@ -194,7 +194,7 @@ extension CodespacesPreFlightWithRepoForAuthenticatedUserResponse {
     }
 }
 
-public struct CodespacesListRepositoriesForSecretForAuthenticatedUserResponse: Codable {
+public struct CodespacesListRepositoriesForSecretForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 
@@ -217,7 +217,7 @@ extension CodespacesListRepositoriesForSecretForAuthenticatedUserResponse {
     }
 }
 
-public struct CodespacesListSelectedReposForOrgSecretResponse: Codable {
+public struct CodespacesListSelectedReposForOrgSecretResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 
@@ -240,7 +240,7 @@ extension CodespacesListSelectedReposForOrgSecretResponse {
     }
 }
 
-public struct CodespacesListInOrganizationResponse: Codable {
+public struct CodespacesListInOrganizationResponse: Codable, Sendable {
     public var totalCount: Int
     public var codespaces: [Codespace]
 
@@ -263,7 +263,7 @@ extension CodespacesListInOrganizationResponse {
     }
 }
 
-public struct CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId: Codable {
+public struct CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryId: Codable, Sendable {
     /// Repository id for this codespace
     public var repositoryId: Int
     /// Git ref (typically a branch name) for this codespace
@@ -367,7 +367,7 @@ public struct CodespacesCreateForAuthenticatedUserRequestBodyWithRepositoryIdGeo
     public static let usWest: Self = "UsWest"
 }
 
-public struct CodespacesListSecretsForAuthenticatedUserResponse: Codable {
+public struct CodespacesListSecretsForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [CodespacesSecret]
 
@@ -390,7 +390,7 @@ extension CodespacesListSecretsForAuthenticatedUserResponse {
     }
 }
 
-public struct CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequest: Codable {
+public struct CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequest: Codable, Sendable {
     /// Pull request number for this codespace
     public var pullRequest: CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequestPullRequest
     /// The requested location for a new codespace. Best efforts are made to respect this upon creation. Assigned by
@@ -463,7 +463,7 @@ public struct CodespacesCreateForAuthenticatedUserRequestBodyWithPullRequestGeo:
     public static let usWest: Self = "UsWest"
 }
 
-public struct CodespacesRepoMachinesForAuthenticatedUserResponse: Codable {
+public struct CodespacesRepoMachinesForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var machines: [CodespaceMachine]
 
@@ -486,7 +486,7 @@ extension CodespacesRepoMachinesForAuthenticatedUserResponse {
     }
 }
 
-public struct CodespacesCodespaceMachinesForAuthenticatedUserResponse: Codable {
+public struct CodespacesCodespaceMachinesForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var machines: [CodespaceMachine]
 
@@ -509,7 +509,7 @@ extension CodespacesCodespaceMachinesForAuthenticatedUserResponse {
     }
 }
 
-public struct CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults: Codable {
+public struct CodespacesPreFlightWithRepoForAuthenticatedUserResponseDefaults: Codable, Sendable {
     public var location: String
     public var devcontainerPath: String?
 
@@ -536,7 +536,7 @@ public typealias CodespacesListDevcontainersInRepositoryForAuthenticatedUserResp
     CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem
 ]
 
-public struct CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse: Codable {
+public struct CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var devcontainers: CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersList
 
@@ -562,7 +562,7 @@ extension CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse {
     }
 }
 
-public struct CodespacesListForAuthenticatedUserResponse: Codable {
+public struct CodespacesListForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var codespaces: [Codespace]
 
@@ -585,7 +585,7 @@ extension CodespacesListForAuthenticatedUserResponse {
     }
 }
 
-public struct CodespacesListInRepositoryForAuthenticatedUserResponse: Codable {
+public struct CodespacesListInRepositoryForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var codespaces: [Codespace]
 

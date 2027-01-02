@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookCheckRunRerequested domain models
-
-/// Typed representation of the `WebhookCheckRunRerequested` API schema.
-public struct WebhookCheckRunRerequested: Codable {
+public struct WebhookCheckRunRerequested: Codable, Sendable {
     /// A check performed on the code of a given code change
     public var checkRun: CheckRunWithSimpleCheckSuite
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
@@ -14,7 +11,6 @@ public struct WebhookCheckRunRerequested: Codable {
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Optional enumerated value serialized in the `action` wire field.
     public var action: WebhookCheckRunRerequestedAction?
     /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
     /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
@@ -69,7 +65,6 @@ extension WebhookCheckRunRerequested {
     }
 }
 
-/// Optional enumerated value serialized in the `action` wire field.
 public struct WebhookCheckRunRerequestedAction: SdkOpenEnum {
     public let rawValue: String
 

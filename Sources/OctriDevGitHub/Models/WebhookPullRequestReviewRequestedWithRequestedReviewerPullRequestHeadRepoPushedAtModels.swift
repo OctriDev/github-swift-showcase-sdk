@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public indirect enum WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPushedAt {
+public indirect enum WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -47,7 +45,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadR
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoPermissions: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoPermissions: Codable, Sendable {
     public var admin: Bool
     public var pull: Bool
     public var push: Bool
@@ -82,7 +80,8 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoP
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequestedReviewersItemUser: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequestedReviewersItemUser: Codable,
+    Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -239,7 +238,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequested
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksComments: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -258,7 +257,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksComm
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksSelf: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksSelf: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -277,7 +276,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksSelf
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksSelf: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksSelf: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -296,7 +295,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinks
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeam: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeam: Codable, Sendable {
     public var action: WebhookPullRequestReviewRequestedWithRequestedTeamAction
     /// The pull request number.
     public var number: Int
@@ -370,7 +369,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeam {
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMergedBy: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMergedBy: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -527,7 +526,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMergedBy 
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLabelsItem: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
     public var `default`: Bool

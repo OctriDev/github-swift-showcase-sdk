@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionsConcurrency domain models
-
-/// Required object value serialized in the `group_members[]` wire field.
-public struct ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItem: Codable {
+public struct ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItem: Codable, Sendable {
     /// The ID of the workflow run.
     public var runId: Int
     /// The name of the workflow run.
@@ -20,7 +17,6 @@ public struct ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItem: Coda
     public var position: Int
     /// API URL to get items ahead of this item in the concurrency group.
     public var positionUrl: String
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItemStatus
     /// The ID of the job, when the item represents a job-level or reusable-workflow-level lease.
     public var jobId: Int?
@@ -116,13 +112,12 @@ extension ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItem {
 }
 
 /// A list of concurrency groups associated with a workflow run.
-public struct ConcurrencyGroupRunList: Codable, SdkResource {
+public struct ConcurrencyGroupRunList: Codable, Sendable, SdkResource {
     /// The total number of concurrency groups this workflow run participates in, derived from the run's
     /// configuration. This count is not filtered by whether the run currently holds or is waiting in each group, so
     /// it can include groups whose `group_members` array is empty (for example, when the run has already released
     /// its lease in that group).
     public var totalCount: Int
-    /// Required array value serialized in the `concurrency_groups` wire field.
     public var concurrencyGroups: [ConcurrencyGroupRunListConcurrencyGroupsItem]
     public var sdkResource = SdkResourceContext()
 
@@ -145,8 +140,7 @@ extension ConcurrencyGroupRunList {
     }
 }
 
-/// Required object value serialized in the `concurrency_groups[]` wire field.
-public struct ConcurrencyGroupRunListConcurrencyGroupsItem: Codable {
+public struct ConcurrencyGroupRunListConcurrencyGroupsItem: Codable, Sendable {
     /// The name of the concurrency group.
     public var groupName: String
     /// API URL for this concurrency group. May return 404 if the group has no active items at the time it is
@@ -186,10 +180,8 @@ extension ConcurrencyGroupRunListConcurrencyGroupsItem {
 }
 
 /// A list of active concurrency groups for a repository.
-public struct ConcurrencyGroupList: Codable, SdkResource {
-    /// Required `integer` value serialized in the `total_count` wire field.
+public struct ConcurrencyGroupList: Codable, Sendable, SdkResource {
     public var totalCount: Int
-    /// Required array value serialized in the `concurrency_groups` wire field.
     public var concurrencyGroups: [ConcurrencyGroupListConcurrencyGroupsItem]
     public var sdkResource = SdkResourceContext()
 
@@ -214,14 +206,12 @@ extension ConcurrencyGroupList {
 
 /// A concurrency group with the workflow runs and jobs that are either currently holding or waiting for the
 /// concurrency group lease.
-public struct ConcurrencyGroup: Codable, SdkResource {
+public struct ConcurrencyGroup: Codable, Sendable, SdkResource {
     /// The name of the concurrency group.
     public var groupName: String
     /// API URL for this concurrency group.
     public var groupUrl: String
-    /// Required `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int
-    /// Required array value serialized in the `group_members` wire field.
     public var groupMembers: [ConcurrencyGroupGroupMembersItem]
     public var sdkResource = SdkResourceContext()
 
@@ -257,13 +247,11 @@ extension ConcurrencyGroup {
     }
 }
 
-/// Required object value serialized in the `concurrency_groups[]` wire field.
-public struct ConcurrencyGroupListConcurrencyGroupsItem: Codable {
+public struct ConcurrencyGroupListConcurrencyGroupsItem: Codable, Sendable {
     /// The name of the concurrency group.
     public var groupName: String
     /// API URL for this concurrency group.
     public var groupUrl: String
-    /// Required `date-time`-formatted value serialized in the `last_acquired_at` wire field.
     public var lastAcquiredAt: Date?
 
     enum CodingKeys: String, CodingKey {
@@ -296,8 +284,7 @@ extension ConcurrencyGroupListConcurrencyGroupsItem {
     }
 }
 
-/// Required object value serialized in the `group_members[]` wire field.
-public struct ConcurrencyGroupGroupMembersItem: Codable {
+public struct ConcurrencyGroupGroupMembersItem: Codable, Sendable {
     /// The ID of the workflow run.
     public var runId: Int
     /// The name of the workflow run.
@@ -306,7 +293,6 @@ public struct ConcurrencyGroupGroupMembersItem: Codable {
     public var runUrl: String?
     /// Web URL for the workflow run.
     public var runHtmlUrl: String?
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: ConcurrencyGroupGroupMembersItemStatus
     /// The ID of the job, when the item represents a job-level or reusable-workflow-level lease.
     public var jobId: Int?
@@ -391,7 +377,6 @@ extension ConcurrencyGroupGroupMembersItem {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItemStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -401,7 +386,6 @@ public struct ConcurrencyGroupRunListConcurrencyGroupsItemGroupMembersItemStatus
     public static let pending: Self = "pending"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct ConcurrencyGroupGroupMembersItemStatus: SdkOpenEnum {
     public let rawValue: String
 

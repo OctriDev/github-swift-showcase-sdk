@@ -45,4 +45,72 @@ extension OrgsMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// The return hash contains a `role` field which refers to the Organization Invitation role and will be one of the
+    /// following values: `direct_member`, `admin`, `billing_manager`, or `hiring_manager`. If the invitee is not a
+    /// GitHub member, the `login` field in the return hash will be `null`.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - role: Filter invitations by their member role.
+    ///   - invitationSource: Filter invitations by their invitation source.
+    public static func orgsListPendingInvitationsPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        role: OrgsListPendingInvitationsRole? = nil,
+        invitationSource: OrgsListPendingInvitationsInvitationSource? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationInvitation, Swift.Error> {
+        sdkItems(
+            orgsListPendingInvitationsPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                role: role,
+                invitationSource: invitationSource,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsListPendingInvitationsPage: Sendable {
+        public let data: [OrganizationInvitation]
+        public let items: [OrganizationInvitation]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListPendingInvitationsPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        role: OrgsListPendingInvitationsRole? = nil,
+        invitationSource: OrgsListPendingInvitationsInvitationSource? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListPendingInvitationsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListPendingInvitations(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    role: role,
+                    invitationSource: invitationSource,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsListPendingInvitationsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

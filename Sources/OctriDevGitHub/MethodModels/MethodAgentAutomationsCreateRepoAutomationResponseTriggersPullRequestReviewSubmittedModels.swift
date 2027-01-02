@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmitted: Codable, Sendable {
     /// Submitted review states to match.
     public var states: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewSubmittedStatesList
     /// A GitHub issue or pull request search query.
@@ -73,7 +73,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestRev
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabeled: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
@@ -126,7 +126,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueLabele
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersDiscussionUpdated: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersDiscussionUpdated: Codable, Sendable {
     /// Discussion category names matched case-insensitively.
     public var categories: [String]?
     /// A case-insensitive substring matched against the event body.
@@ -192,7 +192,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersIntervalCaden
     public static let weekly: Self = "weekly"
 }
 
-public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersInterval: Codable {
+public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersInterval: Codable, Sendable {
     /// One or more schedules on which the Automation runs.
     public var cadence: AgentAutomationsEditRepoAutomationRequestBodyTriggersIntervalCadenceList
     /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to
@@ -312,7 +312,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestComm
     public static let reviewComment: Self = "review_comment"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestComment: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestComment: Codable, Sendable {
     /// Pull request conversation and inline review comment types to match.
     public var commentTypes: AgentAutomationsListAutomationsResponseItemTriggersPullRequestCommentCommentTypesList
     /// A case-insensitive substring matched against the event body.
@@ -360,7 +360,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestComm
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMerged: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMerged: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -419,7 +419,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestMerge
 }
 
 /// A configurable field in a public Automation trigger definition.
-public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem: Codable {
+public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem: Codable, Sendable {
     /// The stable field identifier used in configured triggers.
     public var id: String
     /// The human-readable field label.
@@ -466,7 +466,7 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItem 
     }
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForReview: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -524,7 +524,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersPullRequestReadyForRe
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersPullRequestReviewRequested: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.

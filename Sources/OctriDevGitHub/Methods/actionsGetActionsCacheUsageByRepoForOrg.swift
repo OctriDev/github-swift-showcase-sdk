@@ -36,36 +36,66 @@ extension ActionsMethods {
         return responseEnvelope.data
     }
 
-    /// Gets GitHub Actions cache retention limit for a repository. This determines how long caches will be retained
-    /// for, if not manually removed or evicted due to size constraints. OAuth tokens and personal access tokens
-    /// (classic) need the `admin:repository` scope to use this endpoint.
+    /// Lists repositories and their GitHub Actions cache usage for an organization. The data fetched using this API is
+    /// refreshed approximately every 5 minutes, so values returned from this endpoint may take at least 5 minutes to
+    /// get updated. OAuth tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
     ///
     /// - Parameters:
-    ///   - owner: The account owner of the repository. The name is not case
-    ///     sensitive.
-    ///   - repo: The name of the repository without the `.git` extension. The name is
-    ///     not case sensitive.
-    public static func actionsGetActionsCacheRetentionLimitForRepository(
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func actionsGetActionsCacheUsageByRepoForOrgPaginated(
         config: ClientConfig,
-        owner: String,
-        repo: String,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> ActionsCacheRetentionLimitForRepository {
-        let responseEnvelope: SdkResponse<ActionsCacheRetentionLimitForRepository> = try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/actions/cache/retention-limit"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "actionsGetActionsCacheRetentionLimitForRepository",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<ActionsCacheUsageByRepository, Swift.Error> {
+        sdkItems(
+            actionsGetActionsCacheUsageByRepoForOrgPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsGetActionsCacheUsageByRepoForOrgPage: Sendable {
+        public let data: ActionsGetActionsCacheUsageByRepoForOrgResponse
+        public let items: [ActionsCacheUsageByRepository]
+        public let hasMore: Bool
+    }
+
+    public static func actionsGetActionsCacheUsageByRepoForOrgPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsGetActionsCacheUsageByRepoForOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsGetActionsCacheUsageByRepoForOrg(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.repositoryCacheUsages
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsGetActionsCacheUsageByRepoForOrgPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

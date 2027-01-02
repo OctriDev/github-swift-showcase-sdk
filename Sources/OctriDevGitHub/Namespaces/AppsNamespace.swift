@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AppsNamespace {
+public final class AppsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in the app's settings URL
-/// to identify the app.
+    /// Retrieves a GitHub App by its URL-friendly slug. Use the `app_slug` path parameter shown in the app's settings
+    /// URL to identify the app.
     ///
     /// > [!NOTE] > The `:app_slug` is just the URL-friendly name of your GitHub App. You can find this on the settings
     /// page for your GitHub App (e.g., `https://github.com/settings/apps/:app_slug`).

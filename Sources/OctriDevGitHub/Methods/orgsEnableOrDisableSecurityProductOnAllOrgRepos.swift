@@ -32,6 +32,7 @@ extension OrgsMethods {
     ///     your request, the preferred query suite of the organization will be applied.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func orgsEnableOrDisableSecurityProductOnAllOrgRepos(
         config: ClientConfig,
         org: String,

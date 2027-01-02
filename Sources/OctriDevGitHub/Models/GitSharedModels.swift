@@ -3,16 +3,11 @@
 
 import Foundation
 
-// Git domain models
-
-/// Required object value serialized in the `object` wire field.
-public struct GitRefObject: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct GitRefObject: Codable, Sendable {
     public var type: String
     /// SHA for the reference
     /// - Example: "7638417db6d59f3c431d3e1f261cc637155684cd"
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -41,17 +36,11 @@ extension GitRefObject {
     }
 }
 
-/// Required object value serialized in the `verification` wire field.
-public struct GitCommitVerification: Codable {
-    /// Required `boolean` value serialized in the `verified` wire field.
+public struct GitCommitVerification: Codable, Sendable {
     public var verified: Bool
-    /// Required `string` value serialized in the `reason` wire field.
     public var reason: String
-    /// Required `string` value serialized in the `signature` wire field.
     public var signature: String?
-    /// Required `string` value serialized in the `payload` wire field.
     public var payload: String?
-    /// Required `string` value serialized in the `verified_at` wire field.
     public var verifiedAt: String?
 
     enum CodingKeys: String, CodingKey {
@@ -82,13 +71,9 @@ extension GitCommitVerification {
     }
 }
 
-/// Required object value serialized in the `object` wire field.
-public struct GitTagObject: Codable {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct GitTagObject: Codable, Sendable {
     public var sha: String
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -116,13 +101,11 @@ extension GitTagObject {
 }
 
 /// Low-level Git commit operations within a repository
-public struct GitCommit: Codable, SdkResource {
+public struct GitCommit: Codable, Sendable, SdkResource {
     /// SHA for the commit
     /// - Example: "7638417db6d59f3c431d3e1f261cc637155684cd"
     public var sha: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
     /// Identifying information for the git-user
     public var author: GitCommitAuthor
@@ -131,13 +114,9 @@ public struct GitCommit: Codable, SdkResource {
     /// Message describing the purpose of the commit
     /// - Example: "Fix #42"
     public var message: String
-    /// Required object value serialized in the `tree` wire field.
     public var tree: GitCommitTree
-    /// Required array value serialized in the `parents` wire field.
     public var parents: [GitCommitParentsItem]
-    /// Required object value serialized in the `verification` wire field.
     public var verification: GitCommitVerification
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     public var sdkResource = SdkResourceContext()
 
@@ -199,27 +178,19 @@ extension GitCommit {
     }
 }
 
-/// Required object value serialized in the `tree[]` wire field.
-public struct GitTreeTreeItem: Codable {
-    /// Required `string` value serialized in the `path` wire field.
+public struct GitTreeTreeItem: Codable, Sendable {
     /// - Example: "test/file.rb"
     public var path: String
-    /// Required `string` value serialized in the `mode` wire field.
     /// - Example: "040000"
     public var mode: String
-    /// Required `string` value serialized in the `type` wire field.
     /// - Example: "tree"
     public var type: String
-    /// Required `string` value serialized in the `sha` wire field.
     /// - Example: "23f6827669e43831def8a7ad935069c8bd418261"
     public var sha: String
-    /// Optional `integer` value serialized in the `size` wire field.
     /// - Example: 12
     public var size: Int?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example:
-    /// "https://api.github.com/repos/owner-482f3203ecf01f67e9deb18e/BBB_Private_Repo/git/blobs/23f6827669e43831def8
-    /// a7ad935069c8bd418261"
+    /// "https://api.github.com/repos/owner-482f3203ecf01f67e9deb18e/BBB_Private_Repo/git/blobs/23f6827669e43831def8a7ad935069c8bd418261"
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -253,13 +224,9 @@ extension GitTreeTreeItem {
     }
 }
 
-/// Required object value serialized in the `tagger` wire field.
-public struct GitTagTagger: Codable {
-    /// Required `string` value serialized in the `date` wire field.
+public struct GitTagTagger: Codable, Sendable {
     public var date: String
-    /// Required `string` value serialized in the `email` wire field.
     public var email: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
 
     enum CodingKeys: String, CodingKey {
@@ -284,12 +251,10 @@ extension GitTagTagger {
     }
 }
 
-/// Required object value serialized in the `tree` wire field.
-public struct GitCommitTree: Codable {
+public struct GitCommitTree: Codable, Sendable {
     /// SHA for the commit
     /// - Example: "7638417db6d59f3c431d3e1f261cc637155684cd"
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -314,7 +279,7 @@ extension GitCommitTree {
 }
 
 /// Identifying information for the git-user
-public struct GitCommitCommitter: Codable {
+public struct GitCommitCommitter: Codable, Sendable {
     /// Timestamp of the commit
     /// - Example: "2014-08-09T08:02:04+12:00"
     public var date: Date
@@ -350,14 +315,11 @@ extension GitCommitCommitter {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct GitUser: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct GitUser: Codable, Sendable {
     /// - Example: "\"Chris Wanstrath\""
     public var name: String?
-    /// Optional `string` value serialized in the `email` wire field.
     /// - Example: "\"chris@ozmm.org\""
     public var email: String?
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     /// - Example: "\"2007-10-29T02:42:39.000-07:00\""
     public var date: Date?
 
@@ -389,14 +351,11 @@ extension GitUser {
     }
 }
 
-/// Required object value serialized in the `parents[]` wire field.
-public struct GitCommitParentsItem: Codable {
+public struct GitCommitParentsItem: Codable, Sendable {
     /// SHA for the commit
     /// - Example: "7638417db6d59f3c431d3e1f261cc637155684cd"
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
 
     enum CodingKeys: String, CodingKey {
@@ -426,14 +385,12 @@ extension GitCommitParentsItem {
 }
 
 /// Metadata for a Git tag
-public struct GitTag: Codable, SdkResource {
-    /// Required `string` value serialized in the `node_id` wire field.
+public struct GitTag: Codable, Sendable, SdkResource {
     /// - Example: "MDM6VGFnOTQwYmQzMzYyNDhlZmFlMGY5ZWU1YmM3YjJkNWM5ODU4ODdiMTZhYw=="
     public var nodeId: String
     /// Name of the tag
     /// - Example: "v0.0.1"
     public var tag: String
-    /// Required `string` value serialized in the `sha` wire field.
     /// - Example: "940bd336248efae0f9ee5bc7b2d5c985887b16ac"
     public var sha: String
     /// URL for the tag
@@ -442,11 +399,9 @@ public struct GitTag: Codable, SdkResource {
     /// Message describing the purpose of the tag
     /// - Example: "Initial public release"
     public var message: String
-    /// Required object value serialized in the `tagger` wire field.
     public var tagger: GitTagTagger
-    /// Required object value serialized in the `object` wire field.
     public var object: GitTagObject
-    /// Optional object value serialized in the `verification` wire field.
+    /// Verification
     public var verification: Verification?
     public var sdkResource = SdkResourceContext()
 
@@ -499,18 +454,13 @@ extension GitTag {
 }
 
 /// The hierarchy between files in a Git repository.
-public struct GitTree: Codable, SdkResource {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct GitTree: Codable, Sendable, SdkResource {
     public var sha: String
-    /// Required `boolean` value serialized in the `truncated` wire field.
     public var truncated: Bool
     /// Objects specifying a tree structure
     /// - Example:
-    /// [{"path":"file.rb","mode":"100644","type":"blob","size":30,"sha":"44b4fc6d56897b048c772eb4087f854f46256132",
-    /// "url":"https://api.github.com/repos/octocat/Hello-World/git/blobs/44b4fc6d56897b048c772eb4087f854f46256132"}
-    /// ]
+    /// [{"path":"file.rb","mode":"100644","type":"blob","size":30,"sha":"44b4fc6d56897b048c772eb4087f854f46256132","url":"https://api.github.com/repos/octocat/Hello-World/git/blobs/44b4fc6d56897b048c772eb4087f854f46256132"}]
     public var tree: [GitTreeTreeItem]
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
     public var sdkResource = SdkResourceContext()
 
@@ -546,7 +496,7 @@ extension GitTree {
 }
 
 /// Identifying information for the git-user
-public struct GitCommitAuthor: Codable {
+public struct GitCommitAuthor: Codable, Sendable {
     /// Timestamp of the commit
     /// - Example: "2014-08-09T08:02:04+12:00"
     public var date: Date
@@ -582,14 +532,10 @@ extension GitCommitAuthor {
 }
 
 /// Git references within a repository
-public struct GitRef: Codable, SdkResource {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct GitRef: Codable, Sendable, SdkResource {
     public var ref: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `object` wire field.
     public var object: GitRefObject
     public var sdkResource = SdkResourceContext()
 

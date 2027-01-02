@@ -3,15 +3,11 @@
 
 import Foundation
 
-// WebhookCodeScanningAlertClosedByUser domain models
-
-/// Required object value serialized in the `tool` wire field.
-public struct WebhookCodeScanningAlertClosedByUserAlertTool: Codable {
+public struct WebhookCodeScanningAlertClosedByUserAlertTool: Codable, Sendable {
     /// The name of the tool used to generate the code scanning analysis alert.
     public var name: String
     /// The version of the tool used to detect the alert.
     public var version: String?
-    /// Optional `string` value serialized in the `guid` wire field.
     public var guid: String?
 
     enum CodingKeys: String, CodingKey {
@@ -37,12 +33,12 @@ extension WebhookCodeScanningAlertClosedByUserAlertTool {
 }
 
 /// The code scanning alert involved in the event.
-public struct WebhookCodeScanningAlertClosedByUserAlert: Codable {
+public struct WebhookCodeScanningAlertClosedByUserAlert: Codable, Sendable {
     /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.`
     public var createdAt: Date
     /// The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
     public var dismissedAt: Date
-    /// Required object value serialized in the `dismissed_by` wire field.
+    /// User
     public var dismissedBy: WebhookCodeScanningAlertClosedByUserAlertDismissedBy?
     /// The reason for dismissing or closing the alert.
     public var dismissedReason: WebhookCodeScanningAlertClosedByUserAlertDismissedReason?
@@ -50,23 +46,19 @@ public struct WebhookCodeScanningAlertClosedByUserAlert: Codable {
     public var htmlUrl: String
     /// The code scanning alert number.
     public var number: Int
-    /// Required object value serialized in the `rule` wire field.
     public var rule: WebhookCodeScanningAlertClosedByUserAlertRule
     /// State of a code scanning alert.
     public var state: WebhookCodeScanningAlertClosedByUserAlertState
-    /// Required object value serialized in the `tool` wire field.
     public var tool: WebhookCodeScanningAlertClosedByUserAlertTool
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]?
     /// The dismissal comment associated with the dismissal of the alert.
     public var dismissedComment: CodeScanningAlertDismissedComment?
     /// The time that the alert was fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
     public var fixedAt: JSONValue?
-    /// Optional object value serialized in the `most_recent_instance` wire field.
+    /// Alert Instance
     public var mostRecentInstance: WebhookCodeScanningAlertClosedByUserAlertMostRecentInstance?
-    /// Optional object value serialized in the `dismissal_approved_by` wire field.
+    /// User
     public var dismissalApprovedBy: WebhookCodeScanningAlertClosedByUserAlertDismissalApprovedBy?
 
     enum CodingKeys: String, CodingKey {
@@ -157,9 +149,7 @@ extension WebhookCodeScanningAlertClosedByUserAlert {
     }
 }
 
-/// Optional object value serialized in the `message` wire field.
-public struct WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage: Codable {
-    /// Optional `string` value serialized in the `text` wire field.
+public struct WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage: Codable, Sendable {
     public var text: String?
 
     enum CodingKeys: String, CodingKey {
@@ -178,51 +168,28 @@ extension WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage {
     }
 }
 
-/// Required object value serialized in the `dismissed_by` wire field.
-public struct WebhookCodeScanningAlertClosedByUserAlertDismissedBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookCodeScanningAlertClosedByUserAlertDismissedBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookCodeScanningAlertClosedByUserAlertDismissedByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -358,51 +325,28 @@ extension WebhookCodeScanningAlertClosedByUserAlertDismissedBy {
     }
 }
 
-/// Optional object value serialized in the `dismissal_approved_by` wire field.
-public struct WebhookCodeScanningAlertClosedByUserAlertDismissalApprovedBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookCodeScanningAlertClosedByUserAlertDismissalApprovedBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookCodeScanningAlertClosedByUserAlertDismissalApprovedByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -538,17 +482,11 @@ extension WebhookCodeScanningAlertClosedByUserAlertDismissalApprovedBy {
     }
 }
 
-/// Optional object value serialized in the `location` wire field.
-public struct WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation: Codable {
-    /// Optional `integer` value serialized in the `end_column` wire field.
+public struct WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation: Codable, Sendable {
     public var endColumn: Int?
-    /// Optional `integer` value serialized in the `end_line` wire field.
     public var endLine: Int?
-    /// Optional `string` value serialized in the `path` wire field.
     public var path: String?
-    /// Optional `integer` value serialized in the `start_column` wire field.
     public var startColumn: Int?
-    /// Optional `integer` value serialized in the `start_line` wire field.
     public var startLine: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -582,5 +520,73 @@ extension WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation {
         self.path = try container.sdkDecodeIfPresent(.path)
         self.startColumn = try container.sdkDecodeIfPresent(.startColumn)
         self.startLine = try container.sdkDecodeIfPresent(.startLine)
+    }
+}
+
+public struct WebhookCodeScanningAlertClosedByUserAlertMostRecentInstance: Codable, Sendable {
+    /// Identifies the configuration under which the analysis was executed. For example, in GitHub Actions this
+    /// includes the workflow filename and job name.
+    public var analysisKey: String
+    /// Identifies the variable values associated with the environment in which the analysis that generated this
+    /// alert instance was performed, such as the language that was analyzed.
+    public var environment: String
+    /// The full Git reference, formatted as `refs/heads/<branch name>`.
+    public var ref: String
+    /// State of a code scanning alert.
+    public var state: WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceState
+    /// Identifies the configuration under which the analysis was executed.
+    public var category: String?
+    public var classifications: [String]?
+    public var commitSha: String?
+    public var location: WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation?
+    public var message: WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage?
+
+    enum CodingKeys: String, CodingKey {
+        case analysisKey = "analysis_key"
+        case environment
+        case ref
+        case state
+        case category
+        case classifications
+        case commitSha = "commit_sha"
+        case location
+        case message
+    }
+
+    public init(
+        analysisKey: String,
+        environment: String,
+        ref: String,
+        state: WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceState,
+        category: String? = nil,
+        classifications: [String]? = nil,
+        commitSha: String? = nil,
+        location: WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceLocation? = nil,
+        message: WebhookCodeScanningAlertClosedByUserAlertMostRecentInstanceMessage? = nil
+    ) {
+        self.analysisKey = analysisKey
+        self.environment = environment
+        self.ref = ref
+        self.state = state
+        self.category = category
+        self.classifications = classifications
+        self.commitSha = commitSha
+        self.location = location
+        self.message = message
+    }
+}
+
+extension WebhookCodeScanningAlertClosedByUserAlertMostRecentInstance {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.analysisKey = try container.sdkDecodeRequired(.analysisKey)
+        self.environment = try container.sdkDecodeRequired(.environment)
+        self.ref = try container.sdkDecodeRequired(.ref)
+        self.state = try container.sdkDecodeRequired(.state)
+        self.category = try container.sdkDecodeIfPresent(.category)
+        self.classifications = try container.sdkDecodeIfPresent(.classifications)
+        self.commitSha = try container.sdkDecodeIfPresent(.commitSha)
+        self.location = try container.sdkDecodeIfPresent(.location)
+        self.message = try container.sdkDecodeIfPresent(.message)
     }
 }

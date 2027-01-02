@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionsActionsArtifact domain models
-
-/// Typed representation of the `ActionsArtifactAndLogRetentionResponse` API schema.
-public struct ActionsArtifactAndLogRetentionResponse: Codable, SdkResource {
+public struct ActionsArtifactAndLogRetentionResponse: Codable, Sendable, SdkResource {
     /// The number of days checks, workflow runs, commit statuses, artifacts, and logs are retained
     public var days: Int
     /// The maximum number of days that can be configured
@@ -32,8 +29,7 @@ extension ActionsArtifactAndLogRetentionResponse {
     }
 }
 
-/// Typed representation of the `ActionsArtifactAndLogRetention` API schema.
-public struct ActionsArtifactAndLogRetention: Codable {
+public struct ActionsArtifactAndLogRetention: Codable, Sendable {
     /// The number of days to retain checks, workflow runs, commit statuses, artifacts, and logs
     public var days: Int
 

@@ -26,7 +26,7 @@ struct Example {
         let config = ClientConfig(
             // Optional: replaces the default server and any server an operation declares.
             baseUrl: "https://api.github.com",
-            auth: ClientAuthConfig(bearer: ProcessInfo.processInfo.environment["GITHUB_TOKEN"]!)
+            auth: ClientAuthConfig(bearerAuth: ProcessInfo.processInfo.environment["GITHUB_TOKEN"]!)
         )
         let client = GitHub(config: config)
         let result = try await client.repos.get(owner: "octocat", repo: "Hello-World")
@@ -39,16 +39,18 @@ struct Example {
 
 Keep credentials outside source control. The quickstart reads them from the environment and the client applies them to every request.
 
+When you pass no credential at all, the client reads `GITHUB_TOKEN` from the environment.
+
 | Scheme | ClientAuthConfig field | Sent as |
 | --- | --- | --- |
-| SDK Studio bearer token | `bearer` | `Authorization: Bearer <token>` |
+| bearerAuth | `bearerAuth` | `Authorization: Bearer …` |
 
 ## Client behavior
 
 - Base URL: `https://api.github.com`.
 - Transport: URLSession.
 - Timeout: 30,000 ms per attempt.
-- Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–8,000 ms backoff. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
+- Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–60,000 ms backoff. A `Retry-After` header is waited for up to 60 seconds; when the API asks for more, the error comes at once. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
 - Idempotency: enabled for `POST`, `PATCH` using `Idempotency-Key`.
 - Error telemetry: off. This build has no reporting endpoint and sends no error reports.
 
@@ -56,7 +58,17 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
+
+### Read a list
+
+A `Paginated` method asks for the next page when it needs one. Leaving the loop stops it.
+
+```swift
+for try await item in client.agentAutomations.listAutomationsPaginated() {
+    print(item)
+}
+```
 
 ### Handle an error
 
@@ -86,7 +98,7 @@ _ = try await client.securityAdvisories.getGlobalAdvisory(ghsaId: "ghsa-1", requ
 An argument you leave out is not sent, so the API keeps what it has. `nullFields` names the fields to clear, as the API calls them.
 
 ```swift
-_ = try await client.codeSecurity.updateEnterpriseConfiguration(options: .init(enterprise: "enterprise", configurationId: 1), requestOptions: RequestOptions(nullFields: ["code_scanning_default_setup_options"]))
+_ = try await client.actions.updateSelfHostedRunnerGroupForOrg(options: .init(org: "org", runnerGroupId: 1, name: "Example Name"), requestOptions: RequestOptions(nullFields: ["network_configuration_id"]))
 ```
 
 ## Errors and response metadata
@@ -108,12 +120,18 @@ Branch on common statuses with `kind`, which returns an `SdkHttpErrorKind`: `.ba
 
 When the API declares a model for an error response, the SDK decodes the body into it as `error.data`, an `any Decodable` to narrow with `as?`. It is empty when the status declares no model or the body does not fit one. The raw body stays on the error either way, and `try error.decodeBody(as: ErrorModel.self)` decodes it into any `ErrorModel` by hand.
 
+## Pagination
+
+246 operations expose generated pagination helpers. Each operation has a `Paginated` companion that returns an `AsyncThrowingStream`.
+
+Pagination follows the cursor, offset, page-number, or next-URL contract declared by the OpenAPI operation. It stops when the API signals completion and does not prefetch the entire collection.
+
 ## Raw responses and resources
 
 Wrap any call in `withRawResponse` to read the HTTP response it came back in. `data` is the decoded result; `statusCode`, `headers`, `requestId`, `latency`, `attempt`, and `body` (the bytes as the server sent them) describe the response. It works the same for every client style and argument style:
 
 ```swift
-let response = try await withRawResponse { try await <call> }
+let response = try await withRawResponse { try await client.securityAdvisories.getGlobalAdvisory(ghsaId: "ghsa-1") }
 print(response.statusCode, response.requestId)
 ```
 
@@ -137,6 +155,27 @@ Every model an operation returns conforms to `SdkResource`. `toObject()` returns
 - [Support](https://support.github.com/contact?tags=dotcom-rest-api)
 - [Terms of service](https://docs.github.com/articles/github-terms-of-service)
 - [MIT](https://spdx.org/licenses/MIT)
+
+## Command-line client
+
+The package has a command for each operation of the API:
+
+```sh
+swift run octri-dev-git-hub-cli --help
+```
+
+A command prints the answer as JSON, each event of a stream on a line of its own,
+and a file as it is, or saves it with `--output-file`. A list prints one page; its
+flags lead to the next. An error is printed to stderr and ends the program with 1,
+a wrong flag with 2.
+
+The settings come from the environment:
+
+| Variable | Meaning |
+| --- | --- |
+| `OCTRI_DEV_GIT_HUB_BASE_URL` | The address of the API, when it is not the usual one. |
+| `OCTRI_DEV_GIT_HUB_AUTH` | The credentials as JSON, such as `{"bearerAuth":"..."}`. |
+| `GITHUB_TOKEN` | The credential on its own. |
 
 <!-- sdk-studio-mock-tests -->
 ## Local mock-server tests

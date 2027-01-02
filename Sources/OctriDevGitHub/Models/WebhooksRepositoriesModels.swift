@@ -3,21 +3,16 @@
 
 import Foundation
 
-// WebhooksRepositories domain models
-
 public typealias WebhooksRepositories = [WebhooksRepositoriesItem]
 
 public typealias WebhooksRepositoriesAdded = [WebhooksRepositoriesAddedItem]
 
-/// Required object value serialized in the `repositories[]` wire field.
-public struct WebhooksRepositoriesItem: Codable {
-    /// Required `string` value serialized in the `full_name` wire field.
+public struct WebhooksRepositoriesItem: Codable, Sendable {
     public var fullName: String
     /// Unique identifier of the repository
     public var id: Int
     /// The name of the repository.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Whether the repository is private or public.
     public var `private`: Bool
@@ -50,15 +45,12 @@ extension WebhooksRepositoriesItem {
     }
 }
 
-/// Required object value serialized in the `repositories_added[]` wire field.
-public struct WebhooksRepositoriesAddedItem: Codable {
-    /// Required `string` value serialized in the `full_name` wire field.
+public struct WebhooksRepositoriesAddedItem: Codable, Sendable {
     public var fullName: String
     /// Unique identifier of the repository
     public var id: Int
     /// The name of the repository.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Whether the repository is private or public.
     public var `private`: Bool

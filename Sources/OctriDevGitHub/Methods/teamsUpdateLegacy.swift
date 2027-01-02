@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension TeamsMethods {
-    public struct TeamsUpdateLegacyOptions: Codable {
+    public struct TeamsUpdateLegacyOptions: Codable, Sendable {
         public var teamId: Int
         public var name: String
         public var description: String?
@@ -67,6 +67,7 @@ extension TeamsMethods {
     ///     `parent_team_id` is also provided.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func teamsUpdateLegacy(
         config: ClientConfig,
         options: TeamsUpdateLegacyOptions,

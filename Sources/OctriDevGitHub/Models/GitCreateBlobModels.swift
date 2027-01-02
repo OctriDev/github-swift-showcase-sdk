@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Git domain models
-
-public indirect enum GitCreateBlobUnprocessableEntityError {
+public indirect enum GitCreateBlobUnprocessableEntityError: Sendable {
     case validationError(ValidationError)
     case repositoryRuleViolationError(RepositoryRuleViolationError)
 }
@@ -14,9 +12,10 @@ extension GitCreateBlobUnprocessableEntityError: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension GitCreateBlobUnprocessableEntityError: Codable {
 }
 
 extension GitCreateBlobUnprocessableEntityError {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ValidationError.self), sdkKeepsEveryKey(value, of: raw) {
-            return .validationError(value)
-        }
-        if let value = try? container.decode(RepositoryRuleViolationError.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleViolationError(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ValidationError.self, as: Self.validationError)
+        closest.offer(RepositoryRuleViolationError.self, as: Self.repositoryRuleViolationError)
     }
 }
 
@@ -59,10 +53,8 @@ extension GitCreateBlobUnprocessableEntityError {
 }
 
 /// Short Blob
-public struct ShortBlob: Codable, SdkResource {
-    /// Required `string` value serialized in the `url` wire field.
+public struct ShortBlob: Codable, Sendable, SdkResource {
     public var url: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
     public var sdkResource = SdkResourceContext()
 

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DependabotMethods {
-    public struct DependabotListAlertsForOrgOptions: Codable {
+    public struct DependabotListAlertsForOrgOptions: Codable, Sendable {
         public var org: String
         public var classification: String?
         public var state: String?
@@ -154,7 +154,7 @@ extension DependabotMethods {
                 SdkQueryParameter("epss_percentage", value: options.epssPercentage),
                 SdkQueryParameter("artifact_registry_url", value: options.artifactRegistryUrl),
                 SdkQueryParameter("artifact_registry", value: options.artifactRegistry),
-                SdkQueryParameter("has", value: options.has),
+                SdkQueryParameter("has", object: options.has, style: "form", explode: true),
                 SdkQueryParameter("assignee", value: options.assignee),
                 SdkQueryParameter("runtime_risk", value: options.runtimeRisk),
                 SdkQueryParameter("scope", value: options.scope),

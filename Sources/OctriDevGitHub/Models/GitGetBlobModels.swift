@@ -3,23 +3,14 @@
 
 import Foundation
 
-// Git domain models
-
 /// Blob
-public struct Blob: Codable, SdkResource {
-    /// Required `string` value serialized in the `content` wire field.
+public struct Blob: Codable, Sendable, SdkResource {
     public var content: String
-    /// Required `string` value serialized in the `encoding` wire field.
     public var encoding: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Optional `string` value serialized in the `highlighted_content` wire field.
     public var highlightedContent: String?
     public var sdkResource = SdkResourceContext()
 

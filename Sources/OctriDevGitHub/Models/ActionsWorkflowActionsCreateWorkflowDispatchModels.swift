@@ -3,17 +3,14 @@
 
 import Foundation
 
-// ActionsWorkflow domain models
-
 public typealias WorkflowRunId = Int
 
 /// Response containing the workflow run ID and URLs.
-public struct WorkflowDispatchResponse: Codable, SdkResource {
+public struct WorkflowDispatchResponse: Codable, Sendable, SdkResource {
     /// The ID of the workflow run.
     public var workflowRunId: WorkflowRunId
     /// The URL to the workflow run.
     public var runUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     public var sdkResource = SdkResourceContext()
 

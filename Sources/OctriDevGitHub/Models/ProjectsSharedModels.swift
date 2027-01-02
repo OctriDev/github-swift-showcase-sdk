@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Projects domain models
-
-public indirect enum ProjectsV2ItemSimpleContent {
+public indirect enum ProjectsV2ItemSimpleContent: Sendable {
     case issue(Issue)
     case pullRequestSimple(PullRequestSimple)
     case projectsV2DraftIssue(ProjectsV2DraftIssue)
@@ -15,9 +13,10 @@ extension ProjectsV2ItemSimpleContent: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,17 +38,10 @@ extension ProjectsV2ItemSimpleContent: Codable {
 }
 
 extension ProjectsV2ItemSimpleContent {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(Issue.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issue(value)
-        }
-        if let value = try? container.decode(PullRequestSimple.self), sdkKeepsEveryKey(value, of: raw) {
-            return .pullRequestSimple(value)
-        }
-        if let value = try? container.decode(ProjectsV2DraftIssue.self), sdkKeepsEveryKey(value, of: raw) {
-            return .projectsV2DraftIssue(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(Issue.self, as: Self.issue)
+        closest.offer(PullRequestSimple.self, as: Self.pullRequestSimple)
+        closest.offer(ProjectsV2DraftIssue.self, as: Self.projectsV2DraftIssue)
     }
 }
 
@@ -63,10 +55,8 @@ extension ProjectsV2ItemSimpleContent {
 }
 
 /// The display name of the option, in raw text and HTML formats.
-public struct ProjectsV2SingleSelectOptionsName: Codable {
-    /// Required `string` value serialized in the `raw` wire field.
+public struct ProjectsV2SingleSelectOptionsName: Codable, Sendable {
     public var raw: String
-    /// Required `string` value serialized in the `html` wire field.
     public var html: String
 
     enum CodingKeys: String, CodingKey {
@@ -89,7 +79,7 @@ extension ProjectsV2SingleSelectOptionsName {
 }
 
 /// The configuration for iteration fields.
-public struct ProjectsV2FieldIterationConfiguration: Codable {
+public struct ProjectsV2FieldIterationConfiguration: Codable, Sendable {
     /// The start date of the first iteration.
     public var startDate: String
     /// The default duration for iterations in days. Individual iterations can override this value.
@@ -126,7 +116,7 @@ extension ProjectsV2FieldIterationConfiguration {
 }
 
 /// An status update belonging to a project
-public struct ProjectsV2StatusUpdate: Codable {
+public struct ProjectsV2StatusUpdate: Codable, Sendable {
     /// The unique identifier of the status update.
     public var id: Double
     /// The node ID of the status update.
@@ -223,8 +213,7 @@ extension ProjectsV2StatusUpdate {
     }
 }
 
-/// Typed representation of the `ProjectsV2FieldSingleSelectOption` API schema.
-public struct ProjectsV2FieldSingleSelectOption: Codable {
+public struct ProjectsV2FieldSingleSelectOption: Codable, Sendable {
     /// The display name of the option.
     public var name: String?
     /// The color associated with the option.
@@ -254,7 +243,7 @@ extension ProjectsV2FieldSingleSelectOption {
     }
 }
 
-public indirect enum ProjectsV2ViewSortByItemItem {
+public indirect enum ProjectsV2ViewSortByItemItem: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -301,7 +290,7 @@ extension ProjectsV2ViewSortByItemItem: ExpressibleByStringLiteral {
 }
 
 /// An option for a single select field
-public struct ProjectsV2SingleSelectOption: Codable {
+public struct ProjectsV2SingleSelectOption: Codable, Sendable {
     /// The unique identifier of the option.
     public var id: String
     /// The display name of the option.
@@ -337,10 +326,8 @@ extension ProjectsV2SingleSelectOption {
 }
 
 /// The description of the option, in raw text and HTML formats.
-public struct ProjectsV2SingleSelectOptionsDescription: Codable {
-    /// Required `string` value serialized in the `raw` wire field.
+public struct ProjectsV2SingleSelectOptionsDescription: Codable, Sendable {
     public var raw: String
-    /// Required `string` value serialized in the `html` wire field.
     public var html: String
 
     enum CodingKeys: String, CodingKey {
@@ -363,7 +350,7 @@ extension ProjectsV2SingleSelectOptionsDescription {
 }
 
 /// An item belonging to a project
-public struct ProjectsV2ItemSimple: Codable, SdkResource {
+public struct ProjectsV2ItemSimple: Codable, Sendable, SdkResource {
     /// The unique identifier of the project item.
     public var id: Double
     /// The type of content tracked in a project item
@@ -466,7 +453,7 @@ extension ProjectsV2ItemSimple {
 }
 
 /// A projects v2 project
-public struct ProjectsV2: Codable, SdkResource {
+public struct ProjectsV2: Codable, Sendable, SdkResource {
     /// The unique identifier of the project.
     public var id: Double
     /// The node ID of the project.

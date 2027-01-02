@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class CodeQualityNamespace {
+public final class CodeQualityNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists code quality findings for a repository. OAuth app tokens and personal access tokens (classic) need the `repo`
-/// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
-/// only public repositories.
+    /// Lists code quality findings for a repository. OAuth app tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
+    /// endpoint with only public repositories.
     public func listFindingsForRepo(
         owner: String,
         repo: String,
@@ -39,9 +39,9 @@ public class CodeQualityNamespace {
         )
     }
 
-/// Gets a single code quality finding. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-/// use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
-/// public repositories.
+    /// Gets a single code quality finding. OAuth app tokens and personal access tokens (classic) need the `repo` scope
+    /// to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
+    /// only public repositories.
     public func getFinding(
         owner: String,
         repo: String,
@@ -57,9 +57,9 @@ public class CodeQualityNamespace {
         )
     }
 
-/// Gets a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-/// to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
-/// public repositories.
+    /// Gets a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
+    /// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint
+    /// with only public repositories.
     public func getSetup(
         owner: String,
         repo: String,
@@ -73,9 +73,9 @@ public class CodeQualityNamespace {
         )
     }
 
-/// Updates a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the `repo`
-/// scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
-/// only public repositories.
+    /// Updates a code quality setup configuration. OAuth app tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this
+    /// endpoint with only public repositories.
     public func updateSetup(
         owner: String,
         repo: String,

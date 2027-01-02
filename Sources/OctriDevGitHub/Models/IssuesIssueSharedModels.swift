@@ -3,21 +3,13 @@
 
 import Foundation
 
-// IssuesIssue domain models
-
 /// Issue Event Project Card
-public struct IssueEventProjectCard: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct IssueEventProjectCard: Codable, Sendable {
     public var url: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `project_url` wire field.
     public var projectUrl: String
-    /// Required `integer` value serialized in the `project_id` wire field.
     public var projectId: Int
-    /// Required `string` value serialized in the `column_name` wire field.
     public var columnName: String
-    /// Optional `string` value serialized in the `previous_column_name` wire field.
     public var previousColumnName: String?
 
     enum CodingKeys: String, CodingKey {
@@ -63,10 +55,8 @@ extension IssueEventProjectCard {
 }
 
 /// Issue Event Rename
-public struct IssueEventRename: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct IssueEventRename: Codable, Sendable {
     public var from: String
-    /// Required `string` value serialized in the `to` wire field.
     public var to: String
 
     enum CodingKeys: String, CodingKey {
@@ -89,7 +79,7 @@ extension IssueEventRename {
 }
 
 /// An agent-proposed change to an issue that a maintainer can approve or dismiss.
-public struct IssueSuggestion: Codable, SdkResource {
+public struct IssueSuggestion: Codable, Sendable, SdkResource {
     /// The unique identifier of the suggestion.
     public var id: Int
     /// The unique identifier of the issue the suggestion applies to.
@@ -190,10 +180,8 @@ extension IssueSuggestion {
 }
 
 /// Issue Event Label
-public struct IssueEventLabel: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct IssueEventLabel: Codable, Sendable {
     public var name: String?
-    /// Required `string` value serialized in the `color` wire field.
     public var color: String?
 
     enum CodingKeys: String, CodingKey {
@@ -215,15 +203,10 @@ extension IssueEventLabel {
     }
 }
 
-/// Typed representation of the `IssueEventDismissedReview` API schema.
-public struct IssueEventDismissedReview: Codable {
-    /// Required `string` value serialized in the `state` wire field.
+public struct IssueEventDismissedReview: Codable, Sendable {
     public var state: String
-    /// Required `integer` value serialized in the `review_id` wire field.
     public var reviewId: Int
-    /// Required `string` value serialized in the `dismissal_message` wire field.
     public var dismissalMessage: String?
-    /// Optional `string` value serialized in the `dismissal_commit_id` wire field.
     public var dismissalCommitId: String?
 
     enum CodingKeys: String, CodingKey {
@@ -252,22 +235,15 @@ extension IssueEventDismissedReview {
 }
 
 /// Issue Type Added Issue Event
-public struct IssueTypeAddedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct IssueTypeAddedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
@@ -339,7 +315,7 @@ extension IssueTypeAddedIssueEvent {
     }
 }
 
-public indirect enum IssueSuggestionTargetValue {
+public indirect enum IssueSuggestionTargetValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -398,8 +374,7 @@ extension IssueSuggestionTargetValue: ExpressibleByArrayLiteral {
 }
 
 /// Issue Event Milestone
-public struct IssueEventMilestone: Codable {
-    /// Required `string` value serialized in the `title` wire field.
+public struct IssueEventMilestone: Codable, Sendable {
     public var title: String
 
     enum CodingKeys: String, CodingKey {
@@ -419,22 +394,15 @@ extension IssueEventMilestone {
 }
 
 /// Issue Type Removed Issue Event
-public struct IssueTypeRemovedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct IssueTypeRemovedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
@@ -507,22 +475,15 @@ extension IssueTypeRemovedIssueEvent {
 }
 
 /// Issue Type Changed Issue Event
-public struct IssueTypeChangedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct IssueTypeChangedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in

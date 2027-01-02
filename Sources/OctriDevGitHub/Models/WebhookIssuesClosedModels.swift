@@ -3,77 +3,44 @@
 
 import Foundation
 
-// WebhookIssuesClosed domain models
-
 /// The issue itself.
-public struct WebhookIssuesClosedIssue: Codable {
-    /// Required `string` value serialized in the `active_lock_reason` wire field.
+public struct WebhookIssuesClosedIssue: Codable, Sendable {
     public var activeLockReason: String?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [[String: JSONValue]?]
-    /// Required `string` value serialized in the `author_association` wire field.
     public var authorAssociation: String
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `string` value serialized in the `closed_at` wire field.
     public var closedAt: String?
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
-    /// Required `string` value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required object value serialized in the `milestone` wire field.
     public var milestone: [String: JSONValue]?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required object value serialized in the `reactions` wire field.
     public var reactions: WebhookIssuesClosedIssueReactions
-    /// Required `string` value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
-    /// Required enumerated value serialized in the `state` wire field.
     public var state: WebhookIssuesClosedIssueState
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
     public var user: WebhookIssuesClosedIssueUser
-    /// Optional object value serialized in the `assignee` wire field.
     public var assignee: [String: JSONValue]?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional array value serialized in the `labels` wire field.
     public var labels: [[String: JSONValue]?]?
-    /// Optional `boolean` value serialized in the `locked` wire field.
     public var locked: Bool?
-    /// Optional object value serialized in the `performed_via_github_app` wire field.
     public var performedViaGithubApp: [String: JSONValue]?
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: WebhookIssuesClosedIssuePullRequest?
     /// Comments provide a way for people to collaborate on an issue.
     public var pinnedComment: NullableIssueComment?
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary?
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary?
-    /// Optional array value serialized in the `issue_field_values` wire field.
     public var issueFieldValues: [IssueFieldValue]?
-    /// Optional `string` value serialized in the `state_reason` wire field.
     public var stateReason: String?
-    /// Optional `string` value serialized in the `timeline_url` wire field.
     public var timelineUrl: String?
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -233,45 +200,25 @@ extension WebhookIssuesClosedIssue {
     }
 }
 
-/// Required object value serialized in the `user` wire field.
-public struct WebhookIssuesClosedIssueUser: Codable {
-    /// Optional `string` value serialized in the `avatar_url` wire field.
+public struct WebhookIssuesClosedIssueUser: Codable, Sendable {
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `int64`-formatted value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -364,8 +311,7 @@ extension WebhookIssuesClosedIssueUser {
     }
 }
 
-/// Typed representation of the `WebhookIssuesClosed` API schema.
-public struct WebhookIssuesClosed: Codable {
+public struct WebhookIssuesClosed: Codable, Sendable {
     /// The action that was performed.
     public var action: WebhookIssuesClosedAction
     /// The issue itself.
@@ -428,17 +374,11 @@ extension WebhookIssuesClosed {
     }
 }
 
-/// Optional object value serialized in the `pull_request` wire field.
-public struct WebhookIssuesClosedIssuePullRequest: Codable {
-    /// Optional `uri`-formatted value serialized in the `diff_url` wire field.
+public struct WebhookIssuesClosedIssuePullRequest: Codable, Sendable {
     public var diffUrl: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
-    /// Optional `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -505,27 +445,16 @@ extension WebhookIssuesClosedIssuePullRequest {
     }
 }
 
-/// Required object value serialized in the `reactions` wire field.
-public struct WebhookIssuesClosedIssueReactions: Codable {
-    /// Optional `integer` value serialized in the `+1` wire field.
+public struct WebhookIssuesClosedIssueReactions: Codable, Sendable {
     public var plus1: Int?
-    /// Optional `integer` value serialized in the `-1` wire field.
     public var minus1: Int?
-    /// Optional `integer` value serialized in the `confused` wire field.
     public var confused: Int?
-    /// Optional `integer` value serialized in the `eyes` wire field.
     public var eyes: Int?
-    /// Optional `integer` value serialized in the `heart` wire field.
     public var heart: Int?
-    /// Optional `integer` value serialized in the `hooray` wire field.
     public var hooray: Int?
-    /// Optional `integer` value serialized in the `laugh` wire field.
     public var laugh: Int?
-    /// Optional `integer` value serialized in the `rocket` wire field.
     public var rocket: Int?
-    /// Optional `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -582,7 +511,6 @@ extension WebhookIssuesClosedIssueReactions {
     }
 }
 
-/// Required enumerated value serialized in the `state` wire field.
 public struct WebhookIssuesClosedIssueState: SdkOpenEnum {
     public let rawValue: String
 

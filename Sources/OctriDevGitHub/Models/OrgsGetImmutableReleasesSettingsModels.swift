@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Orgs domain models
-
 /// Check immutable releases settings for an organization.
-public struct ImmutableReleasesOrganizationSettings: Codable, SdkResource {
+public struct ImmutableReleasesOrganizationSettings: Codable, Sendable, SdkResource {
     /// The policy that controls how immutable releases are enforced in the organization.
     /// - Example: "all"
     public var enforcedRepositories: ImmutableReleasesOrganizationSettingsEnforcedRepositories

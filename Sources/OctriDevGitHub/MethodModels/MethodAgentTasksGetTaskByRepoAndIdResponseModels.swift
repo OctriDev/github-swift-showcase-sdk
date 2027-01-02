@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentTasksGetTaskByRepoAndIdResponse: Codable {
+public struct AgentTasksGetTaskByRepoAndIdResponse: Codable, Sendable {
     /// Unique task identifier
     public var id: String
     /// Current state of the task, derived from its most recent session
@@ -166,7 +166,7 @@ public struct AgentTasksGetTaskByRepoAndIdResponseCreatorType: SdkOpenEnum {
 }
 
 /// Error details for a failed session
-public struct AgentTasksGetTaskByIdResponseSessionsItemError: Codable {
+public struct AgentTasksGetTaskByIdResponseSessionsItemError: Codable, Sendable {
     /// Error message
     public var message: String?
 
@@ -187,7 +187,7 @@ extension AgentTasksGetTaskByIdResponseSessionsItemError {
 }
 
 /// The entity who created this task
-public struct AgentTasksGetTaskByRepoAndIdResponseCreator: Codable {
+public struct AgentTasksGetTaskByRepoAndIdResponseCreator: Codable, Sendable {
     /// The unique identifier of the user
     public var id: Int?
 
@@ -208,7 +208,7 @@ extension AgentTasksGetTaskByRepoAndIdResponseCreator {
 }
 
 /// The entity who created this task
-public struct AgentTasksCreateTaskInRepoResponseCreator: Codable {
+public struct AgentTasksCreateTaskInRepoResponseCreator: Codable, Sendable {
     /// The unique identifier of the user
     public var id: Int?
 
@@ -232,7 +232,7 @@ public typealias AgentTasksListTasksForRepoResponseTasksItemUserCollaboratorsLis
     AgentTasksListTasksForRepoResponseTasksItemUserCollaboratorsItem
 ]
 
-public struct AgentTasksListTasksForRepoResponseTasksItem: Codable {
+public struct AgentTasksListTasksForRepoResponseTasksItem: Codable, Sendable {
     /// Unique task identifier
     public var id: String
     /// Current state of the task, derived from its most recent session
@@ -385,7 +385,7 @@ public struct AgentTasksListTasksForRepoResponseTasksItemCreatorType: SdkOpenEnu
 }
 
 /// Custom agent metadata associated with this task
-public struct AgentTasksListTasksResponseTasksItemCustomAgent: Codable {
+public struct AgentTasksListTasksResponseTasksItemCustomAgent: Codable, Sendable {
     /// The custom agent's filename without the extension - for example, `performance-optimizer` for a
     /// `.github/agents/performance-optimizer.agent.md` custom agent.
     public var id: String?
@@ -406,7 +406,7 @@ extension AgentTasksListTasksResponseTasksItemCustomAgent {
     }
 }
 
-public indirect enum AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData {
+public indirect enum AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData: Sendable {
     case agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId(
         AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId
     )
@@ -419,9 +419,10 @@ extension AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -442,16 +443,15 @@ extension AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData: Codable {
 }
 
 extension AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId(value)
-        }
-        if let value = try? container.decode(AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId.self,
+            as: Self.agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithId
+        )
+        closest.offer(
+            AgentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef.self,
+            as: Self.agentTasksGetTaskByRepoAndIdResponseArtifactsItemDataWithHeadRef
+        )
     }
 }
 
@@ -471,7 +471,7 @@ extension AgentTasksGetTaskByRepoAndIdResponseArtifactsItemData {
     }
 }
 
-public indirect enum AgentTasksGetTaskByIdResponseArtifactsItemData {
+public indirect enum AgentTasksGetTaskByIdResponseArtifactsItemData: Sendable {
     case agentTasksGetTaskByIdResponseArtifactsItemDataWithId(AgentTasksGetTaskByIdResponseArtifactsItemDataWithId)
     case agentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef(
         AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef
@@ -482,9 +482,10 @@ extension AgentTasksGetTaskByIdResponseArtifactsItemData: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -505,16 +506,15 @@ extension AgentTasksGetTaskByIdResponseArtifactsItemData: Codable {
 }
 
 extension AgentTasksGetTaskByIdResponseArtifactsItemData {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(AgentTasksGetTaskByIdResponseArtifactsItemDataWithId.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .agentTasksGetTaskByIdResponseArtifactsItemDataWithId(value)
-        }
-        if let value = try? container.decode(AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            AgentTasksGetTaskByIdResponseArtifactsItemDataWithId.self,
+            as: Self.agentTasksGetTaskByIdResponseArtifactsItemDataWithId
+        )
+        closest.offer(
+            AgentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef.self,
+            as: Self.agentTasksGetTaskByIdResponseArtifactsItemDataWithHeadRef
+        )
     }
 }
 
@@ -535,7 +535,7 @@ extension AgentTasksGetTaskByIdResponseArtifactsItemData {
 }
 
 /// The owner of the repository
-public struct AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner: Codable {
+public struct AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner: Codable, Sendable {
     /// The unique identifier of the user
     public var id: Int?
 
@@ -556,7 +556,7 @@ extension AgentTasksGetTaskByRepoAndIdResponseSessionsItemOwner {
 }
 
 /// A GitHub user
-public struct AgentTasksGetTaskByRepoAndIdResponseUserCollaboratorsItem: Codable {
+public struct AgentTasksGetTaskByRepoAndIdResponseUserCollaboratorsItem: Codable, Sendable {
     /// The unique identifier of the user
     public var id: Int?
 
@@ -577,7 +577,7 @@ extension AgentTasksGetTaskByRepoAndIdResponseUserCollaboratorsItem {
 }
 
 /// A GitHub user
-public struct AgentTasksGetTaskByIdResponseUserCollaboratorsItem: Codable {
+public struct AgentTasksGetTaskByIdResponseUserCollaboratorsItem: Codable, Sendable {
     /// The unique identifier of the user
     public var id: Int?
 

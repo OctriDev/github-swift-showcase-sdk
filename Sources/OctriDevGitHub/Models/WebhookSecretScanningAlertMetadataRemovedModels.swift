@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookSecretScanningAlertMetadataRemoved domain models
-
-/// Typed representation of the `WebhookSecretScanningAlertMetadataRemoved` API schema.
-public struct WebhookSecretScanningAlertMetadataRemoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSecretScanningAlertMetadataRemoved: Codable, Sendable {
     public var action: WebhookSecretScanningAlertMetadataRemovedAction
-    /// Required object value serialized in the `alert` wire field.
     public var alert: SecretScanningAlertWebhook
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -69,7 +64,6 @@ extension WebhookSecretScanningAlertMetadataRemoved {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSecretScanningAlertMetadataRemovedAction: SdkOpenEnum {
     public let rawValue: String
 

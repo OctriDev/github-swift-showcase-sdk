@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposDeleteFileOptions: Codable {
+    public struct ReposDeleteFileOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var path: String

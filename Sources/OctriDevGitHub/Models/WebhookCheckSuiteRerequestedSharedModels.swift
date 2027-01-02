@@ -3,29 +3,21 @@
 
 import Foundation
 
-// WebhookCheckSuiteRerequested domain models
-
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts
 /// and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub
 /// apps are first class actors within GitHub.
-public struct WebhookCheckSuiteRerequestedCheckSuiteApp: Codable {
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuiteApp: Codable, Sendable {
     public var createdAt: Date?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `external_url` wire field.
     public var externalUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the GitHub app
     public var id: Int?
     /// The name of the GitHub app
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookCheckSuiteRerequestedCheckSuiteAppOwner?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     /// The list of events for the GitHub app
     public var events: [WebhookCheckSuiteRerequestedCheckSuiteAppEventsItem]?
@@ -122,17 +114,11 @@ extension WebhookCheckSuiteRerequestedCheckSuiteApp {
     }
 }
 
-/// Required object value serialized in the `pull_requests[]` wire field.
-public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItem: Codable {
-    /// Required object value serialized in the `base` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItem: Codable, Sendable {
     public var base: WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBase
-    /// Required object value serialized in the `head` wire field.
     public var head: WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHead
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -171,51 +157,28 @@ extension WebhookCheckSuiteRerequestedCheckSuitePullRequestsItem {
     }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookCheckSuiteRerequestedCheckSuiteAppOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuiteAppOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookCheckSuiteRerequestedCheckSuiteAppOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -352,14 +315,11 @@ extension WebhookCheckSuiteRerequestedCheckSuiteAppOwner {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -399,13 +359,9 @@ extension WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor {
     }
 }
 
-/// Required object value serialized in the `repo` wire field.
-public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -433,14 +389,11 @@ extension WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -480,13 +433,10 @@ extension WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBase: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBase: Codable, Sendable {
     public var ref: String
-    /// Required object value serialized in the `repo` wire field.
+    /// Repo Ref
     public var repo: WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
 
     enum CodingKeys: String, CodingKey {
@@ -511,13 +461,9 @@ extension WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBase {
     }
 }
 
-/// Required object value serialized in the `repo` wire field.
-public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -544,13 +490,10 @@ extension WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemBaseRepo {
     }
 }
 
-/// Required object value serialized in the `head` wire field.
-public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHead: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHead: Codable, Sendable {
     public var ref: String
-    /// Required object value serialized in the `repo` wire field.
+    /// Repo Ref
     public var repo: WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHeadRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
 
     enum CodingKeys: String, CodingKey {
@@ -572,5 +515,53 @@ extension WebhookCheckSuiteRerequestedCheckSuitePullRequestsItemHead {
         self.ref = try container.sdkDecodeRequired(.ref)
         self.repo = try container.sdkDecodeRequired(.repo)
         self.sha = try container.sdkDecodeRequired(.sha)
+    }
+}
+
+public struct WebhookCheckSuiteRerequestedCheckSuiteHeadCommit: Codable, Sendable {
+    /// Metaproperties for Git author/committer information.
+    public var author: WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor
+    /// Metaproperties for Git author/committer information.
+    public var committer: WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter
+    public var id: String
+    public var message: String
+    public var timestamp: String
+    public var treeId: String
+
+    enum CodingKeys: String, CodingKey {
+        case author
+        case committer
+        case id
+        case message
+        case timestamp
+        case treeId = "tree_id"
+    }
+
+    public init(
+        author: WebhookCheckSuiteRerequestedCheckSuiteHeadCommitAuthor,
+        committer: WebhookCheckSuiteRerequestedCheckSuiteHeadCommitCommitter,
+        id: String,
+        message: String,
+        timestamp: String,
+        treeId: String
+    ) {
+        self.author = author
+        self.committer = committer
+        self.id = id
+        self.message = message
+        self.timestamp = timestamp
+        self.treeId = treeId
+    }
+}
+
+extension WebhookCheckSuiteRerequestedCheckSuiteHeadCommit {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.author = try container.sdkDecodeRequired(.author)
+        self.committer = try container.sdkDecodeRequired(.committer)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.message = try container.sdkDecodeRequired(.message)
+        self.timestamp = try container.sdkDecodeRequired(.timestamp)
+        self.treeId = try container.sdkDecodeRequired(.treeId)
     }
 }

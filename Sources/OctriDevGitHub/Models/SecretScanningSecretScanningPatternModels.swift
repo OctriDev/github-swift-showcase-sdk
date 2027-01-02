@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SecretScanningSecretScanningPattern domain models
-
 /// A collection of secret scanning patterns and their settings related to push protection.
-public struct SecretScanningPatternConfiguration: Codable, SdkResource {
+public struct SecretScanningPatternConfiguration: Codable, Sendable, SdkResource {
     /// The version of the entity. This is used to confirm you're updating the current version of the entity and
     /// mitigate unintentionally overriding someone else's update.
     public var patternConfigVersion: SecretScanningRowVersion?
@@ -42,8 +40,7 @@ extension SecretScanningPatternConfiguration {
     }
 }
 
-/// Typed representation of the `SecretScanningPatternOverride` API schema.
-public struct SecretScanningPatternOverride: Codable {
+public struct SecretScanningPatternOverride: Codable, Sendable {
     /// The ID of the pattern.
     public var tokenType: String?
     /// The version of this pattern if it's a custom pattern.

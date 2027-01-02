@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
 extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepo {
     // swiftlint:disable:next function_body_length
     public init(from decoder: Decoder) throws {
@@ -357,7 +355,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepo 
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerRequestedReviewer: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerRequestedReviewer: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -514,7 +512,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerRequestedReviewe
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLabelsItem: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
     public var `default`: Bool

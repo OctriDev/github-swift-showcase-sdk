@@ -3,8 +3,6 @@
 
 import Foundation
 
-// ActionsActionsList domain models
-
 public struct ActionsListJobsForWorkflowRunFilter: SdkOpenEnum {
     public let rawValue: String
 

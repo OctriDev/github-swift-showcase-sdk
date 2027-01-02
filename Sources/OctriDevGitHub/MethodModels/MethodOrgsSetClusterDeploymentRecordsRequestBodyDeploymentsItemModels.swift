@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem: Codable {
+public struct OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItem: Codable, Sendable {
     /// The name of the artifact.
     public var name: String
     /// The hex encoded digest of the artifact.
@@ -117,7 +117,7 @@ public struct OrgsSetClusterDeploymentRecordsRequestBodyDeploymentsItemStatus: S
     public static let decommissioned: Self = "decommissioned"
 }
 
-public struct OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests: Codable {
+public struct OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests: Codable, Sendable {
     /// List of subject digests associated with the artifact attestations to delete.
     public var subjectDigests: [String]
 
@@ -139,7 +139,7 @@ extension OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests {
     }
 }
 
-public struct OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem: Codable {
+public struct OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem: Codable, Sendable {
     /// The bundle of the attestation.
     public var bundle: OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle?
     public var repositoryId: Int?
@@ -172,7 +172,7 @@ extension OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem {
 }
 
 /// Information about the current page.
-public struct OrgsListAttestationsBulkResponsePageInfo: Codable {
+public struct OrgsListAttestationsBulkResponsePageInfo: Codable, Sendable {
     /// Indicates whether there is a next page.
     public var hasNext: Bool?
     /// Indicates whether there is a previous page.
@@ -208,7 +208,7 @@ extension OrgsListAttestationsBulkResponsePageInfo {
 }
 
 /// The deployment payload that could not be processed.
-public struct OrgsSetClusterDeploymentRecordsResponseErrorsItemDeployment: Codable {
+public struct OrgsSetClusterDeploymentRecordsResponseErrorsItemDeployment: Codable, Sendable {
     /// The name of the artifact.
     public var name: String?
     /// The digest of the artifact.
@@ -272,7 +272,7 @@ extension OrgsSetClusterDeploymentRecordsResponseErrorsItemDeployment {
     }
 }
 
-public struct OrgsSetClusterDeploymentRecordsResponseErrorsItem: Codable {
+public struct OrgsSetClusterDeploymentRecordsResponseErrorsItem: Codable, Sendable {
     /// The reason the deployment failed processing.
     public var cause: OrgsSetClusterDeploymentRecordsResponseErrorsItemCause?
     /// The deployment payload that could not be processed.
@@ -310,7 +310,7 @@ public struct OrgsSetClusterDeploymentRecordsResponseErrorsItemCause: SdkOpenEnu
     public static let notFound: Self = "not_found"
 }
 
-public struct OrgsCreateArtifactStorageRecordResponseStorageRecordsItem: Codable {
+public struct OrgsCreateArtifactStorageRecordResponseStorageRecordsItem: Codable, Sendable {
     public var id: Int?
     public var name: String?
     public var digest: String?
@@ -371,7 +371,7 @@ extension OrgsCreateArtifactStorageRecordResponseStorageRecordsItem {
     }
 }
 
-public struct OrgsListArtifactStorageRecordsResponse: Codable {
+public struct OrgsListArtifactStorageRecordsResponse: Codable, Sendable {
     /// The number of storage records for this digest and organization
     /// - Example: 3
     public var totalCount: Int?
@@ -399,7 +399,7 @@ extension OrgsListArtifactStorageRecordsResponse {
     }
 }
 
-public struct OrgsListOrgRolesResponse: Codable {
+public struct OrgsListOrgRolesResponse: Codable, Sendable {
     /// The total number of organization roles available to the organization.
     public var totalCount: Int?
     /// The list of organization roles available to the organization.
@@ -424,13 +424,13 @@ extension OrgsListOrgRolesResponse {
     }
 }
 
-public struct OrgsConvertMemberToOutsideCollaboratorResponse: Codable {
+public struct OrgsConvertMemberToOutsideCollaboratorResponse: Codable, Sendable {
 
     public init() {
     }
 }
 
-public struct OrgsListArtifactStorageRecordsResponseStorageRecordsItem: Codable {
+public struct OrgsListArtifactStorageRecordsResponseStorageRecordsItem: Codable, Sendable {
     public var id: Int?
     public var name: String?
     public var digest: String?
@@ -492,7 +492,7 @@ extension OrgsListArtifactStorageRecordsResponseStorageRecordsItem {
 }
 
 /// Key/value pairs to provide settings for this webhook.
-public struct OrgsCreateWebhookRequestBodyConfig: Codable {
+public struct OrgsCreateWebhookRequestBodyConfig: Codable, Sendable {
     /// The URL to which the payloads will be delivered.
     /// - Example: "https://example.com/webhook"
     public var url: WebhookConfigUrl
@@ -551,7 +551,7 @@ extension OrgsCreateWebhookRequestBodyConfig {
 }
 
 /// The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
-public struct OrgsListAttestationsResponseAttestationsItemBundle: Codable {
+public struct OrgsListAttestationsResponseAttestationsItemBundle: Codable, Sendable {
     public var mediaType: String?
     public var verificationMaterial: [String: JSONValue]?
     public var dsseEnvelope: [String: JSONValue]?
@@ -582,7 +582,7 @@ extension OrgsListAttestationsResponseAttestationsItemBundle {
     }
 }
 
-public struct OrgsCreateClusterDeploymentRecordsJobResponse: Codable {
+public struct OrgsCreateClusterDeploymentRecordsJobResponse: Codable, Sendable {
     /// The ID of the created job.
     public var jobId: Int
     /// Deployments that were rejected during authorization.

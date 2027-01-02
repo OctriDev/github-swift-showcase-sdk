@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookSecretScanningAlertLocationCreatedFormEncoded domain models
-
-/// Typed representation of the `WebhookSecretScanningAlertLocationCreatedFormEncoded` API schema.
-public struct WebhookSecretScanningAlertLocationCreatedFormEncoded: Codable {
+public struct WebhookSecretScanningAlertLocationCreatedFormEncoded: Codable, Sendable {
     /// A URL-encoded string of the secret_scanning_alert_location.created JSON payload. The decoded payload is a
     /// JSON object.
     public var payload: String

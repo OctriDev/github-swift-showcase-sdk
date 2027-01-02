@@ -3,11 +3,9 @@
 
 import Foundation
 
-// CodeScanningCodeScanningDefault domain models
-
 /// You can use `run_url` to track the status of the run. This includes a property status and conclusion. You should
 /// not rely on this always being an actions workflow run object.
-public struct CodeScanningDefaultSetupUpdateResponse: Codable {
+public struct CodeScanningDefaultSetupUpdateResponse: Codable, Sendable {
     /// ID of the corresponding run.
     public var runId: Int?
     /// URL of the corresponding run.
@@ -33,7 +31,7 @@ extension CodeScanningDefaultSetupUpdateResponse {
 }
 
 /// Configuration for code scanning default setup.
-public struct CodeScanningDefaultSetupUpdate: Codable {
+public struct CodeScanningDefaultSetupUpdate: Codable, Sendable {
     /// The desired state of code scanning default setup.
     public var state: CodeScanningDefaultSetupUpdateState?
     /// Runner type to be used.
@@ -62,7 +60,7 @@ public struct CodeScanningDefaultSetupUpdate: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case runnerLabel = "runner_label"
     }
 
@@ -111,7 +109,7 @@ extension CodeScanningDefaultSetupUpdate {
 }
 
 /// Configuration for code scanning default setup.
-public struct CodeScanningDefaultSetup: Codable, SdkResource {
+public struct CodeScanningDefaultSetup: Codable, Sendable, SdkResource {
     /// Code scanning default setup has been configured or not.
     public var state: CodeScanningDefaultSetupState?
     /// Languages to be analyzed.
@@ -249,7 +247,6 @@ public struct CodeScanningDefaultSetupSchedule: SdkOpenEnum {
     public static let weekly: Self = "weekly"
 }
 
-/// Required enumerated value serialized in the `languages[]` wire field.
 public struct CodeScanningDefaultSetupUpdateLanguagesItem: SdkOpenEnum {
     public let rawValue: String
 
@@ -296,7 +293,6 @@ public struct CodeScanningDefaultSetupUpdateRunnerType: SdkOpenEnum {
     public static let labeled: Self = "labeled"
 }
 
-/// Required enumerated value serialized in the `languages[]` wire field.
 public struct CodeScanningDefaultSetupLanguagesItem: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookOrganizationDeleted domain models
-
-/// Typed representation of the `WebhookOrganizationDeleted` API schema.
-public struct WebhookOrganizationDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookOrganizationDeleted: Codable, Sendable {
     public var action: WebhookOrganizationDeletedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -69,7 +65,6 @@ extension WebhookOrganizationDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookOrganizationDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

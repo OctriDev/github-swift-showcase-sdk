@@ -61,37 +61,72 @@ extension AgentAutomationsMethods {
         return responseEnvelope.data
     }
 
-    /// Returns an automation by ID without requiring repository context when its `created_by` user is the authenticated
-    /// caller and the caller can read its repository. This includes both user-owned and repository-owned automations
-    /// created by the caller but excludes repository-owned automations created by someone else even if the caller has
-    /// write access to the repository. Use the repository-scoped get operation for those automations. The response
-    /// includes repository identity so clients can link back to the repository. **Fine-grained access tokens for "Get
-    /// an automation by ID"** This endpoint works with the following fine-grained token types: * GitHub App user access
-    /// tokens * Fine-grained personal access tokens The fine-grained token must have one of the following permission
-    /// sets for each repository accessed by this request: * "Agent tasks" repository permissions (read) * "Contents"
-    /// repository permissions (read) The required permission set depends on each repository's Automation permission
-    /// configuration. GitHub App installation access tokens are not supported for this endpoint.
+    /// Returns automations whose `created_by` user is the authenticated caller, across repositories the caller can
+    /// read. This includes both user-owned and repository-owned automations created by the caller but excludes
+    /// repository-owned automations created by someone else even if the caller has write access to the repository. Use
+    /// the repository-scoped list operation for those automations. The `owner_type` filter only narrows this
+    /// creator-scoped collection. **Fine-grained access tokens for "List automations for user"** This endpoint works
+    /// with the following fine-grained token types: * GitHub App user access tokens * Fine-grained personal access
+    /// tokens The fine-grained token must have one of the following permission sets for each repository accessed by
+    /// this request: * "Agent tasks" repository permissions (read) * "Contents" repository permissions (read) The
+    /// required permission set depends on each repository's Automation permission configuration. GitHub App
+    /// installation access tokens are not supported for this endpoint.
     ///
     /// - Parameters:
-    ///   - automationId: The unique identifier of the automation.
-    public static func agentAutomationsGetAutomation(
+    ///   - page: The page number of the results to fetch.
+    ///   - perPage: The number of results per page (max 100).
+    ///   - ownerType: Filter automations by owner type. `user` returns automations
+    ///     owned by their creator, `repository` returns automations owned by the
+    ///     repository. Omit to return both.
+    public static func agentAutomationsListAutomationsPaginated(
         config: ClientConfig,
-        automationId: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        ownerType: AgentAutomationsListAutomationsOwnerType? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> AgentAutomationsGetAutomationResponse {
-        let responseEnvelope: SdkResponse<AgentAutomationsGetAutomationResponse> = try await sdkRequest(
-            "GET",
-            ["/agents/automations/", sdkPathParameter("automation_id", automationId)].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "agentAutomationsGetAutomation",
-            options: requestOptions,
-            errors: [
-                "400": AgentAutomationsGetAutomationBadRequestError.self,
-                "401": AgentAutomationsGetAutomationUnauthorizedError.self,
-                "404": AgentAutomationsGetAutomationNotFoundError.self
-            ]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<AgentAutomationsListAutomationsResponseItem, Swift.Error> {
+        sdkItems(
+            agentAutomationsListAutomationsPages(
+                config: config,
+                page: page,
+                perPage: perPage,
+                ownerType: ownerType,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct AgentAutomationsListAutomationsPage: Sendable {
+        public let data: [AgentAutomationsListAutomationsResponseItem]
+        public let items: [AgentAutomationsListAutomationsResponseItem]
+        public let hasMore: Bool
+    }
+
+    public static func agentAutomationsListAutomationsPages(
+        config: ClientConfig,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        ownerType: AgentAutomationsListAutomationsOwnerType? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentAutomationsListAutomationsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await agentAutomationsListAutomations(
+                    config: config,
+                    page: pageNumber,
+                    perPage: perPage,
+                    ownerType: ownerType,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                let hasMore = perPage.map { $0 > 100 || pageItems.count >= $0 } ?? true
+                pageContinuation.yield(
+                    AgentAutomationsListAutomationsPage(data: pageItems, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

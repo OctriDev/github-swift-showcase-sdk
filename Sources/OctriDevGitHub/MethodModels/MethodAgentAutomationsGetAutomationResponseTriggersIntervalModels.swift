@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentAutomationsGetAutomationResponseTriggersInterval: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersInterval: Codable, Sendable {
     /// One or more schedules on which the Automation runs.
     public var cadence: AgentAutomationsGetAutomationResponseTriggersIntervalCadenceList
     /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to
@@ -114,7 +114,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersIntervalWriteScope: S
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -160,7 +160,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersIssueOpened
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReview: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReadyForReview: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -218,7 +218,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReady
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize: Codable {
+public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestSynchronize: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -288,7 +288,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersWorkflowRunConclusion
     public static let failure: Self = "failure"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersWorkflowRun: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersWorkflowRun: Codable, Sendable {
     /// Workflow names matched against the name in each workflow YAML file.
     public var workflows: [String]
     /// Workflow conclusions to match. The current trigger supports failure.
@@ -350,7 +350,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersWorkflowRunWriteScope
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMerged: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersPullRequestMerged: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -409,7 +409,7 @@ public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpened: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -467,7 +467,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestOpe
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReviewRequested: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -525,7 +525,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestRev
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompleted: Codable {
+public struct AgentAutomationsGetRepoAutomationResponseTriggersAutomationCompleted: Codable, Sendable {
     /// Upstream Automation IDs in the same repository.
     public var automationIds: [String]
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -567,7 +567,7 @@ public struct AgentAutomationsGetRepoAutomationResponseTriggersAutomationComplet
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersAutomationCompleted: Codable, Sendable {
     /// Upstream Automation IDs in the same repository.
     public var automationIds: [String]
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's

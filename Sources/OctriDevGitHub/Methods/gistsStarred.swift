@@ -47,4 +47,65 @@ extension GistsMethods {
             errors: ["401": BasicError.self, "403": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists gists starred by the authenticated user. Use `since` to filter by the last-updated timestamp and `page`
+    /// with `per_page` to paginate the results.
+    ///
+    /// List the authenticated user's starred gists:
+    ///
+    /// - Parameters:
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func gistsListStarredPaginated(
+        config: ClientConfig,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<BaseGist, Swift.Error> {
+        sdkItems(
+            gistsListStarredPages(
+                config: config,
+                since: since,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct GistsListStarredPage: Sendable {
+        public let data: [BaseGist]
+        public let items: [BaseGist]
+        public let hasMore: Bool
+    }
+
+    public static func gistsListStarredPages(
+        config: ClientConfig,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistsListStarredPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await gistsListStarred(
+                    config: config,
+                    since: since,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(GistsListStarredPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

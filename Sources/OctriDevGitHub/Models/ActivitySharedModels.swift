@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Activity domain models
-
-public indirect enum EventPayload {
+public indirect enum EventPayload: Sendable {
     case createEvent(CreateEvent)
     case deleteEvent(DeleteEvent)
     case discussionEvent(DiscussionEvent)
@@ -28,13 +26,11 @@ extension EventPayload: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLosslessFromCreateEvent(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromPublicEvent(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembersFromCreateEvent(to: &closest)
+            Self.offerMembersFromPublicEvent(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -56,62 +52,28 @@ extension EventPayload: Codable {
 }
 
 extension EventPayload {
-    static func decodeLosslessFromCreateEvent(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(CreateEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .createEvent(value)
-        }
-        if let value = try? container.decode(DeleteEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .deleteEvent(value)
-        }
-        if let value = try? container.decode(DiscussionEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .discussionEvent(value)
-        }
-        if let value = try? container.decode(IssuesEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issuesEvent(value)
-        }
-        if let value = try? container.decode(IssueCommentEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .issueCommentEvent(value)
-        }
-        if let value = try? container.decode(ForkEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .forkEvent(value)
-        }
-        if let value = try? container.decode(GollumEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .gollumEvent(value)
-        }
-        if let value = try? container.decode(MemberEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .memberEvent(value)
-        }
-        return nil
+    static func offerMembersFromCreateEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(CreateEvent.self, as: Self.createEvent)
+        closest.offer(DeleteEvent.self, as: Self.deleteEvent)
+        closest.offer(DiscussionEvent.self, as: Self.discussionEvent)
+        closest.offer(IssuesEvent.self, as: Self.issuesEvent)
+        closest.offer(IssueCommentEvent.self, as: Self.issueCommentEvent)
+        closest.offer(ForkEvent.self, as: Self.forkEvent)
+        closest.offer(GollumEvent.self, as: Self.gollumEvent)
+        closest.offer(MemberEvent.self, as: Self.memberEvent)
     }
 }
 
 extension EventPayload {
-    static func decodeLosslessFromPublicEvent(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(PublicEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .publicEvent(value)
-        }
-        if let value = try? container.decode(PushEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .pushEvent(value)
-        }
-        if let value = try? container.decode(PullRequestEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .pullRequestEvent(value)
-        }
-        if let value = try? container.decode(PullRequestReviewCommentEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .pullRequestReviewCommentEvent(value)
-        }
-        if let value = try? container.decode(PullRequestReviewEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .pullRequestReviewEvent(value)
-        }
-        if let value = try? container.decode(CommitCommentEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .commitCommentEvent(value)
-        }
-        if let value = try? container.decode(ReleaseEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .releaseEvent(value)
-        }
-        if let value = try? container.decode(WatchEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .watchEvent(value)
-        }
-        return nil
+    static func offerMembersFromPublicEvent(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(PublicEvent.self, as: Self.publicEvent)
+        closest.offer(PushEvent.self, as: Self.pushEvent)
+        closest.offer(PullRequestEvent.self, as: Self.pullRequestEvent)
+        closest.offer(PullRequestReviewCommentEvent.self, as: Self.pullRequestReviewCommentEvent)
+        closest.offer(PullRequestReviewEvent.self, as: Self.pullRequestReviewEvent)
+        closest.offer(CommitCommentEvent.self, as: Self.commitCommentEvent)
+        closest.offer(ReleaseEvent.self, as: Self.releaseEvent)
+        closest.offer(WatchEvent.self, as: Self.watchEvent)
     }
 }
 
@@ -181,11 +143,8 @@ extension EventPayload {
 
 public typealias PublicEvent = [String: JSONValue]
 
-/// Typed representation of the `CommitCommentEvent` API schema.
-public struct CommitCommentEvent: Codable {
-    /// Required `string` value serialized in the `action` wire field.
+public struct CommitCommentEvent: Codable, Sendable {
     public var action: String
-    /// Required object value serialized in the `comment` wire field.
     public var comment: CommitCommentEventComment
 
     enum CodingKeys: String, CodingKey {
@@ -207,13 +166,10 @@ extension CommitCommentEvent {
     }
 }
 
-/// Typed representation of the `PullRequestReviewCommentEvent` API schema.
-public struct PullRequestReviewCommentEvent: Codable {
-    /// Required `string` value serialized in the `action` wire field.
+public struct PullRequestReviewCommentEvent: Codable, Sendable {
     public var action: String
-    /// Required object value serialized in the `pull_request` wire field.
+    /// Pull Request Minimal
     public var pullRequest: PullRequestMinimal
-    /// Required object value serialized in the `comment` wire field.
     public var comment: PullRequestReviewCommentEventComment
 
     enum CodingKeys: String, CodingKey {
@@ -238,17 +194,11 @@ extension PullRequestReviewCommentEvent {
     }
 }
 
-/// Typed representation of the `PushEvent` API schema.
-public struct PushEvent: Codable {
-    /// Required `integer` value serialized in the `repository_id` wire field.
+public struct PushEvent: Codable, Sendable {
     public var repositoryId: Int
-    /// Required `integer` value serialized in the `push_id` wire field.
     public var pushId: Int
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
-    /// Required `string` value serialized in the `head` wire field.
     public var head: String
-    /// Required `string` value serialized in the `before` wire field.
     public var before: String
 
     enum CodingKeys: String, CodingKey {
@@ -279,21 +229,16 @@ extension PushEvent {
     }
 }
 
-/// Typed representation of the `PullRequestEvent` API schema.
-public struct PullRequestEvent: Codable {
-    /// Required `string` value serialized in the `action` wire field.
+public struct PullRequestEvent: Codable, Sendable {
     public var action: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required object value serialized in the `pull_request` wire field.
+    /// Pull Request Minimal
     public var pullRequest: PullRequestMinimal
     /// A GitHub user.
     public var assignee: SimpleUser?
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]?
     /// Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
     public var label: Label?
-    /// Optional array value serialized in the `labels` wire field.
     public var labels: [Label]?
 
     enum CodingKeys: String, CodingKey {
@@ -338,19 +283,15 @@ extension PullRequestEvent {
     }
 }
 
-/// Typed representation of the `IssuesEvent` API schema.
-public struct IssuesEvent: Codable {
-    /// Required `string` value serialized in the `action` wire field.
+public struct IssuesEvent: Codable, Sendable {
     public var action: String
     /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
     public var issue: Issue
     /// A GitHub user.
     public var assignee: SimpleUser?
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]?
     /// Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
     public var label: Label?
-    /// Optional array value serialized in the `labels` wire field.
     public var labels: [Label]?
 
     enum CodingKeys: String, CodingKey {
@@ -391,51 +332,28 @@ extension IssuesEvent {
     }
 }
 
-/// Required object value serialized in the `user` wire field.
-public struct DiscussionUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct DiscussionUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: DiscussionUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -568,5 +486,43 @@ extension DiscussionUser {
         if let value = self.url {
             try sdkValidateUri("url", value)
         }
+    }
+}
+
+public struct PullRequestReviewCommentEventCommentLinksSelf: Codable, Sendable {
+    public var href: String
+
+    enum CodingKeys: String, CodingKey {
+        case href
+    }
+
+    public init(href: String) {
+        self.href = href
+    }
+}
+
+extension PullRequestReviewCommentEventCommentLinksSelf {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.href = try container.sdkDecodeRequired(.href)
+    }
+}
+
+public struct PullRequestReviewCommentEventCommentLinksPullRequest: Codable, Sendable {
+    public var href: String
+
+    enum CodingKeys: String, CodingKey {
+        case href
+    }
+
+    public init(href: String) {
+        self.href = href
+    }
+}
+
+extension PullRequestReviewCommentEventCommentLinksPullRequest {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.href = try container.sdkDecodeRequired(.href)
     }
 }

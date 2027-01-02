@@ -36,27 +36,61 @@ extension OrgsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
-    /// blocking the user, or if the user account has been identified as spam by GitHub.
+    /// Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
+    ///
+    /// List the users blocked by an organization.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckBlockedUser(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListBlockedUsersPaginated(
         config: ClientConfig,
         org: String,
-        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/blocks/", sdkPathParameter("username", username)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "orgsCheckBlockedUser",
-            options: requestOptions,
-            errors: ["404": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            orgsListBlockedUsersPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsListBlockedUsersPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListBlockedUsersPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListBlockedUsersPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListBlockedUsers(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsListBlockedUsersPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension IssuesNamespace {
-/// Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the
-/// sub-issue; the selected media type controls which representation of the parent's Markdown body is included.
+    /// Retrieves the parent issue of a sub-issue in a repository. Use `owner`, `repo`, and `issue_number` to identify
+    /// the sub-issue; the selected media type controls which representation of the parent's Markdown body is included.
     ///
     /// You can use the REST API to get the parent issue of a sub-issue. This endpoint supports the following custom
     /// media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the raw

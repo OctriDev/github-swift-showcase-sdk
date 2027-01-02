@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookInstallationNewPermissionsAccepted domain models
-
-/// Typed representation of the `WebhookInstallationNewPermissionsAccepted` API schema.
-public struct WebhookInstallationNewPermissionsAccepted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookInstallationNewPermissionsAccepted: Codable, Sendable {
     public var action: WebhookInstallationNewPermissionsAcceptedAction
     /// Installation
     public var installation: Installation
@@ -25,7 +21,6 @@ public struct WebhookInstallationNewPermissionsAccepted: Codable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks?
-    /// Optional API value serialized in the `requester` wire field.
     public var requester: JSONValue?
 
     enum CodingKeys: String, CodingKey {
@@ -74,7 +69,6 @@ extension WebhookInstallationNewPermissionsAccepted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookInstallationNewPermissionsAcceptedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Pulls domain models
-
-public indirect enum PullRequestMergeAsyncResultDetails {
+public indirect enum PullRequestMergeAsyncResultDetails: Sendable {
     case pullRequestMergeAsyncResultDetailsWithUuid(PullRequestMergeAsyncResultDetailsWithUuid)
     case pullRequestMergeAsyncResultDetailsWithOnlyMessage(PullRequestMergeAsyncResultDetailsWithOnlyMessage)
     case pullRequestMergeAsyncResultDetailsWithSha(PullRequestMergeAsyncResultDetailsWithSha)
@@ -15,9 +13,10 @@ extension PullRequestMergeAsyncResultDetails: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,20 +38,19 @@ extension PullRequestMergeAsyncResultDetails: Codable {
 }
 
 extension PullRequestMergeAsyncResultDetails {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(PullRequestMergeAsyncResultDetailsWithUuid.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .pullRequestMergeAsyncResultDetailsWithUuid(value)
-        }
-        if let value = try? container.decode(PullRequestMergeAsyncResultDetailsWithOnlyMessage.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .pullRequestMergeAsyncResultDetailsWithOnlyMessage(value)
-        }
-        if let value = try? container.decode(PullRequestMergeAsyncResultDetailsWithSha.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .pullRequestMergeAsyncResultDetailsWithSha(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            PullRequestMergeAsyncResultDetailsWithUuid.self,
+            as: Self.pullRequestMergeAsyncResultDetailsWithUuid
+        )
+        closest.offer(
+            PullRequestMergeAsyncResultDetailsWithOnlyMessage.self,
+            as: Self.pullRequestMergeAsyncResultDetailsWithOnlyMessage
+        )
+        closest.offer(
+            PullRequestMergeAsyncResultDetailsWithSha.self,
+            as: Self.pullRequestMergeAsyncResultDetailsWithSha
+        )
     }
 }
 
@@ -77,8 +75,7 @@ extension PullRequestMergeAsyncResultDetails {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct PullRequestLinks: Codable {
+public struct PullRequestLinks: Codable, Sendable {
     /// Hypermedia Link
     public var comments: Link
     /// Hypermedia Link
@@ -142,21 +139,13 @@ extension PullRequestLinks {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct PullRequestLabelsItem: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct PullRequestLabelsItem: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `string` value serialized in the `color` wire field.
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
     /// The user who archived the label, or `null` if it has not been archived.
     public var archivedBy: SimpleUser?
@@ -208,14 +197,10 @@ extension PullRequestLabelsItem {
 }
 
 /// When the asynchronous merge request is pending
-public struct PullRequestMergeAsyncResultDetailsWithUuid: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct PullRequestMergeAsyncResultDetailsWithUuid: Codable, Sendable {
     public var message: String
-    /// Required `string` value serialized in the `uuid` wire field.
     public var uuid: String
-    /// Required enumerated value serialized in the `merge_method` wire field.
     public var mergeMethod: PullRequestMergeAsyncResultDetailsWithUuidMergeMethod
-    /// Required enumerated value serialized in the `merge_action` wire field.
     public var mergeAction: PullRequestMergeAsyncResultDetailsWithUuidMergeAction
     /// SHA that the pull request head must match for the enqueued merge to proceed.
     public var expectedHeadSha: String
@@ -261,15 +246,11 @@ extension PullRequestMergeAsyncResultDetailsWithUuid {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct PullRequestBase: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct PullRequestBase: Codable, Sendable {
     public var label: String
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A repository on GitHub.
     public var repo: Repository
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
     /// A GitHub user.
     public var user: SimpleUser

@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookPackagePublished domain models
-
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookPackagePublishedPackageOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPackagePublishedPackageOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPackagePublishedPackageOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,29 +160,17 @@ extension WebhookPackagePublishedPackageOwner {
     }
 }
 
-/// Required object value serialized in the `package_files[]` wire field.
-public struct WebhookPackagePublishedPackagePackageVersionPackageFilesItem: Codable {
-    /// Required `string` value serialized in the `content_type` wire field.
+public struct WebhookPackagePublishedPackagePackageVersionPackageFilesItem: Codable, Sendable {
     public var contentType: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `uri`-formatted value serialized in the `download_url` wire field.
     public var downloadUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `md5` wire field.
     public var md5: String?
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `sha1` wire field.
     public var sha1: String?
-    /// Required `string` value serialized in the `sha256` wire field.
     public var sha256: String?
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `state` wire field.
     public var state: String?
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
 
     enum CodingKeys: String, CodingKey {
@@ -271,30 +234,19 @@ extension WebhookPackagePublishedPackagePackageVersionPackageFilesItem {
 }
 
 /// Information about the package.
-public struct WebhookPackagePublishedPackage: Codable {
-    /// Required `string` value serialized in the `created_at` wire field.
+public struct WebhookPackagePublishedPackage: Codable, Sendable {
     public var createdAt: String?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `string` value serialized in the `ecosystem` wire field.
     public var ecosystem: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `namespace` wire field.
     public var namespace: String
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookPackagePublishedPackageOwner?
-    /// Required `string` value serialized in the `package_type` wire field.
     public var packageType: String
-    /// Required object value serialized in the `package_version` wire field.
     public var packageVersion: WebhookPackagePublishedPackagePackageVersion?
-    /// Required object value serialized in the `registry` wire field.
     public var registry: WebhookPackagePublishedPackageRegistry?
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String?
 
     enum CodingKeys: String, CodingKey {
@@ -361,29 +313,18 @@ extension WebhookPackagePublishedPackage {
     }
 }
 
-/// Optional object value serialized in the `release` wire field.
-public struct WebhookPackagePublishedPackagePackageVersionRelease: Codable {
-    /// Required object value serialized in the `author` wire field.
+public struct WebhookPackagePublishedPackagePackageVersionRelease: Codable, Sendable {
+    /// User
     public var author: WebhookPackagePublishedPackagePackageVersionReleaseAuthor?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `boolean` value serialized in the `draft` wire field.
     public var draft: Bool
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Required `boolean` value serialized in the `prerelease` wire field.
     public var prerelease: Bool
-    /// Required `string` value serialized in the `published_at` wire field.
     public var publishedAt: String
-    /// Required `string` value serialized in the `tag_name` wire field.
     public var tagName: String
-    /// Required `string` value serialized in the `target_commitish` wire field.
     public var targetCommitish: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -445,5 +386,206 @@ extension WebhookPackagePublishedPackagePackageVersionRelease {
         self.url = try container.sdkDecodeRequired(.url)
             try sdkValidateUri("html_url", self.htmlUrl)
             try sdkValidateUri("url", self.url)
+    }
+}
+
+public struct WebhookPackagePublishedPackagePackageVersionNpmMetadata: Codable, Sendable {
+    public var name: String?
+    public var version: String?
+    public var npmUser: String?
+    public var author: [String: JSONValue]?
+    public var bugs: [String: JSONValue]?
+    public var dependencies: [String: JSONValue]?
+    public var devDependencies: [String: JSONValue]?
+    public var peerDependencies: [String: JSONValue]?
+    public var optionalDependencies: [String: JSONValue]?
+    public var description: String?
+    public var dist: [String: JSONValue]?
+    public var gitHead: String?
+    public var homepage: String?
+    public var license: String?
+    public var main: String?
+    public var repository: [String: JSONValue]?
+    public var scripts: [String: JSONValue]?
+    public var id: String?
+    public var nodeVersion: String?
+    public var npmVersion: String?
+    public var hasShrinkwrap: Bool?
+    public var maintainers: [[String: JSONValue]]?
+    public var contributors: [[String: JSONValue]]?
+    public var engines: [String: JSONValue]?
+    public var keywords: [String]?
+    public var files: [String]?
+    public var bin: [String: JSONValue]?
+    public var man: [String: JSONValue]?
+    public var directories: [String: JSONValue]?
+    public var os: [String]?
+    public var cpu: [String]?
+    public var readme: String?
+    public var installationCommand: String?
+    public var releaseId: Int?
+    public var commitOid: String?
+    public var publishedViaActions: Bool?
+    public var deletedById: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case name
+        case version
+        case npmUser = "npm_user"
+        case author
+        case bugs
+        case dependencies
+        case devDependencies = "dev_dependencies"
+        case peerDependencies = "peer_dependencies"
+        case optionalDependencies = "optional_dependencies"
+        case description
+        case dist
+        case gitHead = "git_head"
+        case homepage
+        case license
+        case main
+        case repository
+        case scripts
+        case id
+        case nodeVersion = "node_version"
+        case npmVersion = "npm_version"
+        case hasShrinkwrap = "has_shrinkwrap"
+        case maintainers
+        case contributors
+        case engines
+        case keywords
+        case files
+        case bin
+        case man
+        case directories
+        case os
+        case cpu
+        case readme
+        case installationCommand = "installation_command"
+        case releaseId = "release_id"
+        case commitOid = "commit_oid"
+        case publishedViaActions = "published_via_actions"
+        case deletedById = "deleted_by_id"
+    }
+
+    public init(
+        name: String? = nil,
+        version: String? = nil,
+        npmUser: String? = nil,
+        author: [String: JSONValue]? = nil,
+        bugs: [String: JSONValue]? = nil,
+        dependencies: [String: JSONValue]? = nil,
+        devDependencies: [String: JSONValue]? = nil,
+        peerDependencies: [String: JSONValue]? = nil,
+        optionalDependencies: [String: JSONValue]? = nil,
+        description: String? = nil,
+        dist: [String: JSONValue]? = nil,
+        gitHead: String? = nil,
+        homepage: String? = nil,
+        license: String? = nil,
+        main: String? = nil,
+        repository: [String: JSONValue]? = nil,
+        scripts: [String: JSONValue]? = nil,
+        id: String? = nil,
+        nodeVersion: String? = nil,
+        npmVersion: String? = nil,
+        hasShrinkwrap: Bool? = nil,
+        maintainers: [[String: JSONValue]]? = nil,
+        contributors: [[String: JSONValue]]? = nil,
+        engines: [String: JSONValue]? = nil,
+        keywords: [String]? = nil,
+        files: [String]? = nil,
+        bin: [String: JSONValue]? = nil,
+        man: [String: JSONValue]? = nil,
+        directories: [String: JSONValue]? = nil,
+        os: [String]? = nil,
+        cpu: [String]? = nil,
+        readme: String? = nil,
+        installationCommand: String? = nil,
+        releaseId: Int? = nil,
+        commitOid: String? = nil,
+        publishedViaActions: Bool? = nil,
+        deletedById: Int? = nil
+    ) {
+        self.name = name
+        self.version = version
+        self.npmUser = npmUser
+        self.author = author
+        self.bugs = bugs
+        self.dependencies = dependencies
+        self.devDependencies = devDependencies
+        self.peerDependencies = peerDependencies
+        self.optionalDependencies = optionalDependencies
+        self.description = description
+        self.dist = dist
+        self.gitHead = gitHead
+        self.homepage = homepage
+        self.license = license
+        self.main = main
+        self.repository = repository
+        self.scripts = scripts
+        self.id = id
+        self.nodeVersion = nodeVersion
+        self.npmVersion = npmVersion
+        self.hasShrinkwrap = hasShrinkwrap
+        self.maintainers = maintainers
+        self.contributors = contributors
+        self.engines = engines
+        self.keywords = keywords
+        self.files = files
+        self.bin = bin
+        self.man = man
+        self.directories = directories
+        self.os = os
+        self.cpu = cpu
+        self.readme = readme
+        self.installationCommand = installationCommand
+        self.releaseId = releaseId
+        self.commitOid = commitOid
+        self.publishedViaActions = publishedViaActions
+        self.deletedById = deletedById
+    }
+}
+
+extension WebhookPackagePublishedPackagePackageVersionNpmMetadata {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.version = try container.sdkDecodeIfPresent(.version)
+        self.npmUser = try container.sdkDecodeIfPresent(.npmUser)
+        self.author = try container.sdkDecodeIfPresent(.author)
+        self.bugs = try container.sdkDecodeIfPresent(.bugs)
+        self.dependencies = try container.sdkDecodeIfPresent(.dependencies)
+        self.devDependencies = try container.sdkDecodeIfPresent(.devDependencies)
+        self.peerDependencies = try container.sdkDecodeIfPresent(.peerDependencies)
+        self.optionalDependencies = try container.sdkDecodeIfPresent(.optionalDependencies)
+        self.description = try container.sdkDecodeIfPresent(.description)
+        self.dist = try container.sdkDecodeIfPresent(.dist)
+        self.gitHead = try container.sdkDecodeIfPresent(.gitHead)
+        self.homepage = try container.sdkDecodeIfPresent(.homepage)
+        self.license = try container.sdkDecodeIfPresent(.license)
+        self.main = try container.sdkDecodeIfPresent(.main)
+        self.repository = try container.sdkDecodeIfPresent(.repository)
+        self.scripts = try container.sdkDecodeIfPresent(.scripts)
+        self.id = try container.sdkDecodeIfPresent(.id)
+        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        self.npmVersion = try container.sdkDecodeIfPresent(.npmVersion)
+        self.hasShrinkwrap = try container.sdkDecodeIfPresent(.hasShrinkwrap)
+        self.maintainers = try container.sdkDecodeIfPresent(.maintainers)
+        self.contributors = try container.sdkDecodeIfPresent(.contributors)
+        self.engines = try container.sdkDecodeIfPresent(.engines)
+        self.keywords = try container.sdkDecodeIfPresent(.keywords)
+        self.files = try container.sdkDecodeIfPresent(.files)
+        self.bin = try container.sdkDecodeIfPresent(.bin)
+        self.man = try container.sdkDecodeIfPresent(.man)
+        self.directories = try container.sdkDecodeIfPresent(.directories)
+        self.os = try container.sdkDecodeIfPresent(.os)
+        self.cpu = try container.sdkDecodeIfPresent(.cpu)
+        self.readme = try container.sdkDecodeIfPresent(.readme)
+        self.installationCommand = try container.sdkDecodeIfPresent(.installationCommand)
+        self.releaseId = try container.sdkDecodeIfPresent(.releaseId)
+        self.commitOid = try container.sdkDecodeIfPresent(.commitOid)
+        self.publishedViaActions = try container.sdkDecodeIfPresent(.publishedViaActions)
+        self.deletedById = try container.sdkDecodeIfPresent(.deletedById)
     }
 }

@@ -8,7 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per page.
+    /// Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per
+    /// page.
     public func listTags(
         owner: String,
         repo: String,
@@ -17,6 +18,25 @@ extension ReposNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [Tag] {
         return try await ReposMethods.reposListTags(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the tags for a repository. Use `page` and `per_page` to paginate the results, with up to 100 tags per
+    /// page.
+    public func listTagsPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Tag, Swift.Error> {
+        return ReposMethods.reposListTagsPaginated(
             config: config,
             owner: owner,
             repo: repo,

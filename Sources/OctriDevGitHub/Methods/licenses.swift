@@ -39,24 +39,61 @@ extension LicensesMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Retrieves information about a specific license. Use `license` to identify the license whose details you need,
-    /// including its permissions, conditions, limitations, and license text.
+    /// Lists commonly used licenses available on GitHub. Use `featured` to filter the results to featured licenses, and
+    /// use `page` and `per_page` to paginate the results.
     ///
-    /// Gets information about a specific license. For more information, see "Licensing a repository ."
-    public static func licensesGet(
+    /// Lists the most commonly used licenses on GitHub. For more information, see "Licensing a repository ."
+    ///
+    /// - Parameters:
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func licensesGetAllCommonlyUsedPaginated(
         config: ClientConfig,
-        license: String,
+        featured: Bool? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> License {
-        let responseEnvelope: SdkResponse<License> = try await sdkRequest(
-            "GET",
-            ["/licenses/", sdkPathParameter("license", license)].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "licensesGet",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<LicenseSimple, Swift.Error> {
+        sdkItems(
+            licensesGetAllCommonlyUsedPages(
+                config: config,
+                featured: featured,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct LicensesGetAllCommonlyUsedPage: Sendable {
+        public let data: [LicenseSimple]
+        public let items: [LicenseSimple]
+        public let hasMore: Bool
+    }
+
+    public static func licensesGetAllCommonlyUsedPages(
+        config: ClientConfig,
+        featured: Bool? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<LicensesGetAllCommonlyUsedPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await licensesGetAllCommonlyUsed(
+                    config: config,
+                    featured: featured,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(LicensesGetAllCommonlyUsedPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

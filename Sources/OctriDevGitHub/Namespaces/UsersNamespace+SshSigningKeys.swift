@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension UsersNamespace {
-/// Lists the SSH signing keys for a user. This operation is accessible by anyone.
+    /// Lists the SSH signing keys for a user. This operation is accessible by anyone.
     public func listSshSigningKeysForUser(
         username: String,
         perPage: Int? = nil,
@@ -16,6 +16,22 @@ extension UsersNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [SshSigningKey] {
         return try await UsersMethods.usersListSshSigningKeysForUser(
+            config: config,
+            username: username,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the SSH signing keys for a user. This operation is accessible by anyone.
+    public func listSshSigningKeysForUserPaginated(
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SshSigningKey, Swift.Error> {
+        return UsersMethods.usersListSshSigningKeysForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,

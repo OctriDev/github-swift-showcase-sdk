@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// List any syntax errors that are detected in the CODEOWNERS file. For more information about the correct CODEOWNERS
-/// syntax, see "About code owners."
+    /// List any syntax errors that are detected in the CODEOWNERS file. For more information about the correct
+    /// CODEOWNERS syntax, see "About code owners."
     public func codeownersErrors(
         owner: String,
         repo: String,

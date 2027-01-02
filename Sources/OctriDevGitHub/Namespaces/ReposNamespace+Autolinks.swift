@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Gets all autolinks that are configured for a repository. Information about autolinks are only available to
-/// repository administrators.
+    /// Gets all autolinks that are configured for a repository. Information about autolinks are only available to
+    /// repository administrators.
     public func listAutolinks(
         owner: String,
         repo: String,
@@ -23,7 +23,7 @@ extension ReposNamespace {
         )
     }
 
-/// Users with admin access to the repository can create an autolink.
+    /// Users with admin access to the repository can create an autolink.
     public func createAutolink(
         owner: String,
         repo: String,
@@ -43,8 +43,8 @@ extension ReposNamespace {
         )
     }
 
-/// This returns a single autolink reference by ID that was configured for the given repository. Information about
-/// autolinks are only available to repository administrators.
+    /// This returns a single autolink reference by ID that was configured for the given repository. Information about
+    /// autolinks are only available to repository administrators.
     public func getAutolink(
         owner: String,
         repo: String,
@@ -60,8 +60,8 @@ extension ReposNamespace {
         )
     }
 
-/// This deletes a single autolink reference by ID that was configured for the given repository. Information about
-/// autolinks are only available to repository administrators.
+    /// This deletes a single autolink reference by ID that was configured for the given repository. Information about
+    /// autolinks are only available to repository administrators.
     @discardableResult
     public func deleteAutolink(
         owner: String,

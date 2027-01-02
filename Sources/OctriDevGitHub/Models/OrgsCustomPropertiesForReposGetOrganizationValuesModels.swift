@@ -3,17 +3,12 @@
 
 import Foundation
 
-// Orgs domain models
-
 /// List of custom property values for a repository
-public struct OrgRepoCustomPropertyValues: Codable, SdkResource {
-    /// Required `integer` value serialized in the `repository_id` wire field.
+public struct OrgRepoCustomPropertyValues: Codable, Sendable, SdkResource {
     /// - Example: 1296269
     public var repositoryId: Int
-    /// Required `string` value serialized in the `repository_name` wire field.
     /// - Example: "Hello-World"
     public var repositoryName: String
-    /// Required `string` value serialized in the `repository_full_name` wire field.
     /// - Example: "octocat/Hello-World"
     public var repositoryFullName: String
     /// List of custom property names and associated values

@@ -25,6 +25,7 @@ extension MigrationsMethods {
     ///     be removed during the import.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func migrationsSetLfsPreference(
         config: ClientConfig,
         owner: String,

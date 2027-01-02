@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookProjectReopened domain models
-
-/// Typed representation of the `WebhookProjectReopened` API schema.
-public struct WebhookProjectReopened: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectReopened: Codable, Sendable {
     public var action: WebhookProjectReopenedAction
-    /// Required object value serialized in the `project` wire field.
+    /// Project
     public var project: WebhooksProject
     /// A GitHub user.
     public var sender: SimpleUser
@@ -69,7 +65,6 @@ extension WebhookProjectReopened {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectReopenedAction: SdkOpenEnum {
     public let rawValue: String
 

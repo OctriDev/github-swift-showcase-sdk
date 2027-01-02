@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension PullsMethods {
-    public struct PullsListReviewCommentsOptions: Codable {
+    public struct PullsListReviewCommentsOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var pullNumber: Int
@@ -94,5 +94,70 @@ extension PullsMethods {
                 SdkQueryParameter("page", value: options.page),
             ], decoder: .json, operationId: "pullsListReviewComments", options: requestOptions)
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists all review comments for a specified pull request. By default, review comments are in ascending order by
+    /// ID. This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
+    /// `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
+    /// include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - pullNumber: The number that identifies the pull request.
+    ///   - sort: The property to sort the results by.
+    ///   - direction: The direction to sort results. Ignored without `sort`
+    ///     parameter.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func pullsListReviewCommentsPaginated(
+        config: ClientConfig,
+        options: PullsListReviewCommentsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullRequestReviewComment, Swift.Error> {
+        sdkItems(
+            pullsListReviewCommentsPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct PullsListReviewCommentsPage: Sendable {
+        public let data: [PullRequestReviewComment]
+        public let items: [PullRequestReviewComment]
+        public let hasMore: Bool
+    }
+
+    public static func pullsListReviewCommentsPages(
+        config: ClientConfig,
+        options: PullsListReviewCommentsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullsListReviewCommentsPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await pullsListReviewComments(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(PullsListReviewCommentsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

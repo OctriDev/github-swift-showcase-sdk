@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookProjectDeleted domain models
-
-/// Typed representation of the `WebhookProjectDeleted` API schema.
-public struct WebhookProjectDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectDeleted: Codable, Sendable {
     public var action: WebhookProjectDeletedAction
-    /// Required object value serialized in the `project` wire field.
+    /// Project
     public var project: WebhooksProject
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -69,7 +65,6 @@ extension WebhookProjectDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

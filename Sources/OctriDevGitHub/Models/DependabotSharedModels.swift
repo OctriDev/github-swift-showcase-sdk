@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Dependabot domain models
-
 public typealias AlertAutoDismissedAt = Date
 
-public indirect enum DependabotListAlertsForEnterpriseHas {
+public indirect enum DependabotListAlertsForEnterpriseHas: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -45,7 +43,7 @@ extension DependabotListAlertsForEnterpriseHas: ExpressibleByArrayLiteral {
 }
 
 /// A link to additional advisory information.
-public struct DependabotAlertSecurityAdvisoryReferencesItem: Codable {
+public struct DependabotAlertSecurityAdvisoryReferencesItem: Codable, Sendable {
     /// The URL of the reference.
     public var url: String
 
@@ -68,7 +66,7 @@ extension DependabotAlertSecurityAdvisoryReferencesItem {
 }
 
 /// Details pertaining to the package version that patches this vulnerability.
-public struct DependabotAlertSecurityVulnerabilityFirstPatchedVersion: Codable {
+public struct DependabotAlertSecurityVulnerabilityFirstPatchedVersion: Codable, Sendable {
     /// The package version that patches this vulnerability.
     public var identifier: String
 
@@ -89,7 +87,7 @@ extension DependabotAlertSecurityVulnerabilityFirstPatchedVersion {
 }
 
 /// Details pertaining to one vulnerable version range for the advisory.
-public struct DependabotAlertSecurityVulnerability: Codable {
+public struct DependabotAlertSecurityVulnerability: Codable, Sendable {
     /// Details for the vulnerable package.
     public var package: DependabotAlertPackage
     /// The severity of the vulnerability.
@@ -130,7 +128,7 @@ extension DependabotAlertSecurityVulnerability {
 }
 
 /// The user who requested the dismissal.
-public struct DependabotAlertDismissalRequestSimpleRequester: Codable {
+public struct DependabotAlertDismissalRequestSimpleRequester: Codable, Sendable {
     /// The unique identifier of the user.
     public var id: Int?
     /// The login name of the user.
@@ -156,11 +154,10 @@ extension DependabotAlertDismissalRequestSimpleRequester {
 }
 
 /// Information about repositories that Dependabot is able to access in an organization
-public struct DependabotRepositoryAccessDetails: Codable, SdkResource {
+public struct DependabotRepositoryAccessDetails: Codable, Sendable, SdkResource {
     /// The default repository access level for Dependabot updates.
     /// - Example: "internal"
     public var defaultLevel: DependabotRepositoryAccessDetailsDefaultLevel?
-    /// Optional array value serialized in the `accessible_repositories` wire field.
     public var accessibleRepositories: [NullableSimpleRepository?]?
     public var sdkResource = SdkResourceContext()
 

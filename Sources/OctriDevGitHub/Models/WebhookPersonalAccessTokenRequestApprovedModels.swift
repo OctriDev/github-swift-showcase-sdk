@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookPersonalAccessTokenRequestApproved domain models
-
-/// Typed representation of the `WebhookPersonalAccessTokenRequestApproved` API schema.
-public struct WebhookPersonalAccessTokenRequestApproved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPersonalAccessTokenRequestApproved: Codable, Sendable {
     public var action: WebhookPersonalAccessTokenRequestApprovedAction
     /// Details of a Personal Access Token Request.
     public var personalAccessTokenRequest: PersonalAccessTokenRequest
@@ -62,7 +58,6 @@ extension WebhookPersonalAccessTokenRequestApproved {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPersonalAccessTokenRequestApprovedAction: SdkOpenEnum {
     public let rawValue: String
 

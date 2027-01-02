@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookRepositoryRulesetCreated domain models
-
-/// Typed representation of the `WebhookRepositoryRulesetCreated` API schema.
-public struct WebhookRepositoryRulesetCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookRepositoryRulesetCreated: Codable, Sendable {
     public var action: WebhookRepositoryRulesetCreatedAction
     /// A set of rules to apply when specified conditions are met.
     public var repositoryRuleset: RepositoryRuleset
@@ -69,7 +65,6 @@ extension WebhookRepositoryRulesetCreated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookRepositoryRulesetCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

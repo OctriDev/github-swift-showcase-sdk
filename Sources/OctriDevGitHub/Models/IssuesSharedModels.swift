@@ -3,31 +3,21 @@
 
 import Foundation
 
-// Issues domain models
-
 /// Added to Project Issue Event
-public struct AddedToProjectIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct AddedToProjectIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Optional object value serialized in the `project_card` wire field.
     public var projectCard: AddedToProjectIssueEventProjectCard?
 
     enum CodingKeys: String, CodingKey {
@@ -85,28 +75,20 @@ extension AddedToProjectIssueEvent {
 }
 
 /// Milestoned Issue Event
-public struct MilestonedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct MilestonedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Required object value serialized in the `milestone` wire field.
     public var milestone: MilestonedIssueEventMilestone
 
     enum CodingKeys: String, CodingKey {
@@ -163,11 +145,8 @@ extension MilestonedIssueEvent {
     }
 }
 
-/// Required object value serialized in the `label` wire field.
-public struct LabeledIssueEventLabel: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct LabeledIssueEventLabel: Codable, Sendable {
     public var name: String
-    /// Required `string` value serialized in the `color` wire field.
     public var color: String
 
     enum CodingKeys: String, CodingKey {
@@ -190,28 +169,20 @@ extension LabeledIssueEventLabel {
 }
 
 /// Locked Issue Event
-public struct LockedIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct LockedIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Required `string` value serialized in the `lock_reason` wire field.
     /// - Example: "\"off-topic\""
     public var lockReason: String?
 
@@ -269,9 +240,7 @@ extension LockedIssueEvent {
     }
 }
 
-/// Required object value serialized in the `milestone` wire field.
-public struct DemilestonedIssueEventMilestone: Codable {
-    /// Required `string` value serialized in the `title` wire field.
+public struct DemilestonedIssueEventMilestone: Codable, Sendable {
     public var title: String
 
     enum CodingKeys: String, CodingKey {
@@ -290,11 +259,8 @@ extension DemilestonedIssueEventMilestone {
     }
 }
 
-/// Required object value serialized in the `rename` wire field.
-public struct RenamedIssueEventRename: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct RenamedIssueEventRename: Codable, Sendable {
     public var from: String
-    /// Required `string` value serialized in the `to` wire field.
     public var to: String
 
     enum CodingKeys: String, CodingKey {
@@ -317,28 +283,20 @@ extension RenamedIssueEventRename {
 }
 
 /// Removed from Project Issue Event
-public struct RemovedFromProjectIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct RemovedFromProjectIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Optional object value serialized in the `project_card` wire field.
     public var projectCard: RemovedFromProjectIssueEventProjectCard?
 
     enum CodingKeys: String, CodingKey {
@@ -396,28 +354,20 @@ extension RemovedFromProjectIssueEvent {
 }
 
 /// Unlabeled Issue Event
-public struct UnlabeledIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct UnlabeledIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Required object value serialized in the `label` wire field.
     public var label: UnlabeledIssueEventLabel
     /// The intent behind an agent's action on an issue, including the rationale and confidence. Present (and `null`
     /// when the event carried no agent intent) on supported event types while the issue suggestions feature is
@@ -484,28 +434,20 @@ extension UnlabeledIssueEvent {
 }
 
 /// Moved Column in Project Issue Event
-public struct MovedColumnInProjectIssueEvent: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct MovedColumnInProjectIssueEvent: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// A GitHub user.
     public var actor: SimpleUser
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     public var commitUrl: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Optional object value serialized in the `project_card` wire field.
     public var projectCard: MovedColumnInProjectIssueEventProjectCard?
 
     enum CodingKeys: String, CodingKey {
@@ -562,19 +504,12 @@ extension MovedColumnInProjectIssueEvent {
     }
 }
 
-/// Optional object value serialized in the `project_card` wire field.
-public struct ConvertedNoteToIssueIssueEventProjectCard: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct ConvertedNoteToIssueIssueEventProjectCard: Codable, Sendable {
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `integer` value serialized in the `project_id` wire field.
     public var projectId: Int
-    /// Required `uri`-formatted value serialized in the `project_url` wire field.
     public var projectUrl: String
-    /// Required `string` value serialized in the `column_name` wire field.
     public var columnName: String
-    /// Optional `string` value serialized in the `previous_column_name` wire field.
     public var previousColumnName: String?
 
     enum CodingKeys: String, CodingKey {

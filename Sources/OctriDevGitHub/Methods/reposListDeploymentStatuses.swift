@@ -51,4 +51,74 @@ extension ReposMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Users with pull access can view deployment statuses for a deployment:
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - deploymentId: deployment_id parameter
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListDeploymentStatusesPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        deploymentId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<DeploymentStatus, Swift.Error> {
+        sdkItems(
+            reposListDeploymentStatusesPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                deploymentId: deploymentId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposListDeploymentStatusesPage: Sendable {
+        public let data: [DeploymentStatus]
+        public let items: [DeploymentStatus]
+        public let hasMore: Bool
+    }
+
+    public static func reposListDeploymentStatusesPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        deploymentId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListDeploymentStatusesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListDeploymentStatuses(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    deploymentId: deploymentId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ReposListDeploymentStatusesPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

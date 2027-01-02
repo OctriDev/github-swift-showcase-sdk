@@ -8,8 +8,9 @@ import Foundation
 #endif
 
 extension CodespacesNamespace {
-/// Checks whether the permissions defined by a given devcontainer configuration have been accepted by the authenticated
-/// user. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this endpoint.
+    /// Checks whether the permissions defined by a given devcontainer configuration have been accepted by the
+    /// authenticated user. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this
+    /// endpoint.
     public func checkPermissionsForDevcontainer(
         owner: String,
         repo: String,

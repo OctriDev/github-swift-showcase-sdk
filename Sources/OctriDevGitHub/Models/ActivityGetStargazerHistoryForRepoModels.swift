@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Activity domain models
-
 /// Stargazer History
-public struct StargazerHistory: Codable, SdkResource {
+public struct StargazerHistory: Codable, Sendable, SdkResource {
     /// The number of stars created on each day of the week, starting on Sunday.
     /// - Example: [0,12,7,0,0,0,0]
     public var days: [Int]

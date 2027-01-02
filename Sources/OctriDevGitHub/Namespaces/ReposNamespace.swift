@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ReposNamespace {
+public final class ReposNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists repositories for the specified organization. > [!NOTE] > In order to see the `security_and_analysis` block for
-/// a repository you must have admin permissions for the repository or be an owner or security manager for the
-/// organization that owns the repository. For more information, see "Managing security managers in your organization."
+    /// Lists repositories for the specified organization. > [!NOTE] > In order to see the `security_and_analysis` block
+    /// for a repository you must have admin permissions for the repository or be an owner or security manager for the
+    /// organization that owns the repository. For more information, see "Managing security managers in your
+    /// organization."
     public func listForOrg(
         org: String,
         type: ReposListForOrgType? = nil,
@@ -37,9 +38,34 @@ public class ReposNamespace {
         )
     }
 
-/// Creates a new repository in the specified organization. The authenticated user must be a member of the organization.
-/// OAuth app tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to create a public
-/// repository, and `repo` scope to create a private repository.
+    /// Lists repositories for the specified organization. > [!NOTE] > In order to see the `security_and_analysis` block
+    /// for a repository you must have admin permissions for the repository or be an owner or security manager for the
+    /// organization that owns the repository. For more information, see "Managing security managers in your
+    /// organization."
+    public func listForOrgPaginated(
+        org: String,
+        type: ReposListForOrgType? = nil,
+        sort: ReposListForOrgSort? = nil,
+        direction: ReposListForOrgDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        return ReposMethods.reposListForOrgPaginated(
+            config: config,
+            org: org,
+            type: type,
+            sort: sort,
+            direction: direction,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a new repository in the specified organization. The authenticated user must be a member of the
+    /// organization. OAuth app tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to
+    /// create a public repository, and `repo` scope to create a private repository.
     public func createInOrg(
         options: ReposMethods.ReposCreateInOrgOptions,
         requestOptions: RequestOptions? = nil
@@ -47,17 +73,17 @@ public class ReposNamespace {
         return try await ReposMethods.reposCreateInOrg(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this
-/// repository was forked from, `source` is the ultimate source for the network. > [!NOTE] > - In order to see the
-/// `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or
-/// security manager for the organization that owns the repository. For more information, see "Managing security
-/// managers in your organization." > - To view merge-related settings, you must have the `contents:read` and
-/// `contents:write` permissions.
+    /// The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this
+    /// repository was forked from, `source` is the ultimate source for the network. > [!NOTE] > - In order to see the
+    /// `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner
+    /// or security manager for the organization that owns the repository. For more information, see "Managing security
+    /// managers in your organization." > - To view merge-related settings, you must have the `contents:read` and
+    /// `contents:write` permissions.
     public func get(owner: String, repo: String, requestOptions: RequestOptions? = nil) async throws -> FullRepository {
         return try await ReposMethods.reposGet(config: config, owner: owner, repo: repo, requestOptions: requestOptions)
     }
 
-/// **Note**: To edit a repository's topics, use the Replace all repository topics endpoint.
+    /// **Note**: To edit a repository's topics, use the Replace all repository topics endpoint.
     public func update(
         options: ReposMethods.ReposUpdateOptions,
         requestOptions: RequestOptions? = nil
@@ -65,9 +91,9 @@ public class ReposNamespace {
         return try await ReposMethods.reposUpdate(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Deleting a repository requires admin access. If an organization owner has configured the organization to prevent
-/// members from deleting organization-owned repositories, you will get a `403 Forbidden` response. OAuth app tokens and
-/// personal access tokens (classic) need the `delete_repo` scope to use this endpoint.
+    /// Deleting a repository requires admin access. If an organization owner has configured the organization to prevent
+    /// members from deleting organization-owned repositories, you will get a `403 Forbidden` response. OAuth app tokens
+    /// and personal access tokens (classic) need the `delete_repo` scope to use this endpoint.
     @discardableResult
     public func delete(
         owner: String,
@@ -82,9 +108,9 @@ public class ReposNamespace {
         )
     }
 
-/// Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to access.
-/// The authenticated user has explicit permission to access repositories they own, repositories where they are a
-/// collaborator, and repositories that they can access through an organization membership.
+    /// Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to
+    /// access. The authenticated user has explicit permission to access repositories they own, repositories where they
+    /// are a collaborator, and repositories that they can access through an organization membership.
     public func listForAuthenticatedUser(
         options: ReposMethods.ReposListForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -96,8 +122,25 @@ public class ReposNamespace {
         )
     }
 
-/// Creates a new repository for the authenticated user. OAuth app tokens and personal access tokens (classic) need the
-/// `public_repo` or `repo` scope to create a public repository, and `repo` scope to create a private repository.
+    /// Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to
+    /// access. The authenticated user has explicit permission to access repositories they own, repositories where they
+    /// are a collaborator, and repositories that they can access through an organization membership.
+    public func listForAuthenticatedUserPaginated(
+        options: ReposMethods.ReposListForAuthenticatedUserOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Repository, Swift.Error> {
+        return ReposMethods.reposListForAuthenticatedUserPaginated(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+}
+
+extension ReposNamespace {
+    /// Creates a new repository for the authenticated user. OAuth app tokens and personal access tokens (classic) need
+    /// the `public_repo` or `repo` scope to create a public repository, and `repo` scope to create a private
+    /// repository.
     public func createForAuthenticatedUser(
         options: ReposMethods.ReposCreateForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -109,8 +152,8 @@ public class ReposNamespace {
         )
     }
 
-/// Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
-/// `direction`; use `page` and `per_page` to paginate the results.
+    /// Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
+    /// `direction`; use `page` and `per_page` to paginate the results.
     ///
     /// Lists public repositories for the specified user.
     public func listForUser(
@@ -123,6 +166,31 @@ public class ReposNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
         return try await ReposMethods.reposListForUser(
+            config: config,
+            username: username,
+            type: type,
+            sort: sort,
+            direction: direction,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists public repositories for the specified GitHub user. Filter by repository `type` and sort by `sort` and
+    /// `direction`; use `page` and `per_page` to paginate the results.
+    ///
+    /// Lists public repositories for the specified user.
+    public func listForUserPaginated(
+        username: String,
+        type: ReposListForUserType? = nil,
+        sort: ReposListForUserSort? = nil,
+        direction: ReposListForUserDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        return ReposMethods.reposListForUserPaginated(
             config: config,
             username: username,
             type: type,

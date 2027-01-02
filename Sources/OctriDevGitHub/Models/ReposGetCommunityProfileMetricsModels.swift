@@ -3,23 +3,20 @@
 
 import Foundation
 
-// Repos domain models
-
-/// Required object value serialized in the `files` wire field.
-public struct CommunityProfileFiles: Codable {
+public struct CommunityProfileFiles: Codable, Sendable {
     /// Code of Conduct Simple
     public var codeOfConduct: NullableCodeOfConductSimple?
-    /// Required object value serialized in the `code_of_conduct_file` wire field.
+    /// Community Health File
     public var codeOfConductFile: NullableCommunityHealthFile?
     /// License Simple
     public var license: NullableLicenseSimple?
-    /// Required object value serialized in the `contributing` wire field.
+    /// Community Health File
     public var contributing: NullableCommunityHealthFile?
-    /// Required object value serialized in the `readme` wire field.
+    /// Community Health File
     public var readme: NullableCommunityHealthFile?
-    /// Required object value serialized in the `issue_template` wire field.
+    /// Community Health File
     public var issueTemplate: NullableCommunityHealthFile?
-    /// Required object value serialized in the `pull_request_template` wire field.
+    /// Community Health File
     public var pullRequestTemplate: NullableCommunityHealthFile?
 
     enum CodingKeys: String, CodingKey {
@@ -65,22 +62,16 @@ extension CommunityProfileFiles {
 }
 
 /// Community Profile
-public struct CommunityProfile: Codable, SdkResource {
-    /// Required `integer` value serialized in the `health_percentage` wire field.
+public struct CommunityProfile: Codable, Sendable, SdkResource {
     /// - Example: 100
     public var healthPercentage: Int
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "My first repository on GitHub!"
     public var description: String?
-    /// Required `string` value serialized in the `documentation` wire field.
     /// - Example: "example.com"
     public var documentation: String?
-    /// Required object value serialized in the `files` wire field.
     public var files: CommunityProfileFiles
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2017-02-28T19:09:29Z"
     public var updatedAt: Date?
-    /// Optional `boolean` value serialized in the `content_reports_enabled` wire field.
     /// - Example: true
     public var contentReportsEnabled: Bool?
     public var sdkResource = SdkResourceContext()

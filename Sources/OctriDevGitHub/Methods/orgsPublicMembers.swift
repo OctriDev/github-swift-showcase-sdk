@@ -34,60 +34,59 @@ extension OrgsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Check if the provided user is a public member of the organization.
+    /// Members of an organization can choose to have their membership publicized or not.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckPublicMembershipForUser(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListPublicMembersPaginated(
         config: ClientConfig,
         org: String,
-        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/public_members/",
-                sdkPathParameter("username", username)
-            ].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "orgsCheckPublicMembershipForUser",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            orgsListPublicMembersPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
 
-    /// The user can publicize their own membership. (A user cannot publicize the membership for another user.) Note
-    /// that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
-    /// "HTTP method."
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - username: The handle for the GitHub user account.
-    public static func orgsSetPublicMembershipForAuthenticatedUser(
+    public struct OrgsListPublicMembersPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListPublicMembersPages(
         config: ClientConfig,
         org: String,
-        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/public_members/",
-                sdkPathParameter("username", username)
-            ].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "orgsSetPublicMembershipForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["403": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<OrgsListPublicMembersPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListPublicMembers(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsListPublicMembersPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

@@ -71,4 +71,99 @@ extension PullsMethods {
             ], decoder: .json, operationId: "pullsListReviewCommentsForRepo", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists review comments across all pull requests in a repository, ordered by ID in ascending order by default. Use
+    /// `sort`, `direction`, and `since` to control the results, and select a custom media type to receive the comment
+    /// body as raw Markdown, plain text, rendered HTML, or all three. Use `page` and `per_page` to paginate the
+    /// results.
+    ///
+    /// Lists review comments for all pull requests in a repository. By default, review comments are in ascending order
+    /// by ID. This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include
+    /// `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
+    /// include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - direction: The direction to sort results. Ignored without `sort`
+    ///     parameter.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func pullsListReviewCommentsForRepoPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        sort: PullsListReviewCommentsForRepoSort? = nil,
+        direction: PullsListReviewCommentsForRepoDirection? = nil,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullRequestReviewComment, Swift.Error> {
+        sdkItems(
+            pullsListReviewCommentsForRepoPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                sort: sort,
+                direction: direction,
+                since: since,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct PullsListReviewCommentsForRepoPage: Sendable {
+        public let data: [PullRequestReviewComment]
+        public let items: [PullRequestReviewComment]
+        public let hasMore: Bool
+    }
+
+    public static func pullsListReviewCommentsForRepoPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        sort: PullsListReviewCommentsForRepoSort? = nil,
+        direction: PullsListReviewCommentsForRepoDirection? = nil,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullsListReviewCommentsForRepoPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await pullsListReviewCommentsForRepo(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    sort: sort,
+                    direction: direction,
+                    since: since,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    PullsListReviewCommentsForRepoPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+    /// Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
     public func getAllTopics(
         owner: String,
         repo: String,
@@ -26,8 +26,26 @@ extension ReposNamespace {
         )
     }
 
-/// Replaces all topics associated with a repository. Supply `names` with the complete topic list; send an empty array
-/// to clear all topics, and note that topic names are saved as lowercase.
+    /// Retrieves the topic names associated with a repository. Use `page` and `per_page` to paginate the results.
+    public func getAllTopicsPaginated(
+        owner: String,
+        repo: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<String, Swift.Error> {
+        return ReposMethods.reposGetAllTopicsPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            page: page,
+            perPage: perPage,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Replaces all topics associated with a repository. Supply `names` with the complete topic list; send an empty
+    /// array to clear all topics, and note that topic names are saved as lowercase.
     public func replaceAllTopics(
         owner: String,
         repo: String,

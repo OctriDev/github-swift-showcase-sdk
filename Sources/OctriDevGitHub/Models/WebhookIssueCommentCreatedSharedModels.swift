@@ -3,29 +3,16 @@
 
 import Foundation
 
-// WebhookIssueCommentCreated domain models
-
-/// Required object value serialized in the `reactions` wire field.
-public struct WebhookIssueCommentCreatedIssueReactions: Codable {
-    /// Optional `integer` value serialized in the `+1` wire field.
+public struct WebhookIssueCommentCreatedIssueReactions: Codable, Sendable {
     public var plus1: Int?
-    /// Optional `integer` value serialized in the `-1` wire field.
     public var minus1: Int?
-    /// Optional `integer` value serialized in the `confused` wire field.
     public var confused: Int?
-    /// Optional `integer` value serialized in the `eyes` wire field.
     public var eyes: Int?
-    /// Optional `integer` value serialized in the `heart` wire field.
     public var heart: Int?
-    /// Optional `integer` value serialized in the `hooray` wire field.
     public var hooray: Int?
-    /// Optional `integer` value serialized in the `laugh` wire field.
     public var laugh: Int?
-    /// Optional `integer` value serialized in the `rocket` wire field.
     public var rocket: Int?
-    /// Optional `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -82,27 +69,16 @@ extension WebhookIssueCommentCreatedIssueReactions {
     }
 }
 
-/// Required object value serialized in the `reactions` wire field.
-public struct WebhookIssueCommentCreatedCommentReactions: Codable {
-    /// Required `integer` value serialized in the `+1` wire field.
+public struct WebhookIssueCommentCreatedCommentReactions: Codable, Sendable {
     public var plus1: Int
-    /// Required `integer` value serialized in the `-1` wire field.
     public var minus1: Int
-    /// Required `integer` value serialized in the `confused` wire field.
     public var confused: Int
-    /// Required `integer` value serialized in the `eyes` wire field.
     public var eyes: Int
-    /// Required `integer` value serialized in the `heart` wire field.
     public var heart: Int
-    /// Required `integer` value serialized in the `hooray` wire field.
     public var hooray: Int
-    /// Required `integer` value serialized in the `laugh` wire field.
     public var laugh: Int
-    /// Required `integer` value serialized in the `rocket` wire field.
     public var rocket: Int
-    /// Required `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -161,19 +137,14 @@ extension WebhookIssueCommentCreatedCommentReactions {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookIssueCommentCreatedIssueLabelsItem: Codable {
+public struct WebhookIssueCommentCreatedIssueLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -222,9 +193,7 @@ extension WebhookIssueCommentCreatedIssueLabelsItem {
     }
 }
 
-/// Typed representation of the `WebhookIssueCommentCreated` API schema.
-public struct WebhookIssueCommentCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssueCommentCreated: Codable, Sendable {
     public var action: WebhookIssueCommentCreatedAction
     /// The comment itself.
     public var comment: WebhookIssueCommentCreatedComment
@@ -293,70 +262,42 @@ extension WebhookIssueCommentCreated {
 }
 
 /// The issue the comment belongs to.
-public struct WebhookIssueCommentCreatedIssue: Codable {
-    /// Required `string` value serialized in the `active_lock_reason` wire field.
+public struct WebhookIssueCommentCreatedIssue: Codable, Sendable {
     public var activeLockReason: String?
-    /// Required object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookIssueCommentCreatedIssueAssignee?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [[String: JSONValue]?]
-    /// Required `string` value serialized in the `author_association` wire field.
     public var authorAssociation: String
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `string` value serialized in the `closed_at` wire field.
     public var closedAt: String?
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
-    /// Required `string` value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [WebhookIssueCommentCreatedIssueLabelsItem]
-    /// Required `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required object value serialized in the `milestone` wire field.
     public var milestone: [String: JSONValue]?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required object value serialized in the `reactions` wire field.
     public var reactions: WebhookIssueCommentCreatedIssueReactions
-    /// Required `string` value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
     /// State of the issue; either 'open' or 'closed'
     public var state: WebhookIssueCommentCreatedIssueState
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
     public var user: WebhookIssueCommentCreatedIssueUser
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional object value serialized in the `performed_via_github_app` wire field.
     public var performedViaGithubApp: [String: JSONValue]?
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: WebhookIssueCommentCreatedIssuePullRequest?
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary?
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary?
-    /// Optional `string` value serialized in the `state_reason` wire field.
     public var stateReason: String?
-    /// Optional `string` value serialized in the `timeline_url` wire field.
     public var timelineUrl: String?
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -505,5 +446,162 @@ extension WebhookIssueCommentCreatedIssue {
         self.stateReason = try container.sdkDecodeIfPresent(.stateReason)
         self.timelineUrl = try container.sdkDecodeIfPresent(.timelineUrl)
         self.type = try container.sdkDecodeIfPresent(.type)
+    }
+}
+
+public struct WebhookIssueCommentCreatedIssueAssignee: Codable, Sendable {
+    public var id: Int
+    public var login: String
+    public var avatarUrl: String?
+    public var deleted: Bool?
+    public var email: String?
+    public var eventsUrl: String?
+    public var followersUrl: String?
+    public var followingUrl: String?
+    public var gistsUrl: String?
+    public var gravatarId: String?
+    public var htmlUrl: String?
+    public var name: String?
+    public var nodeId: String?
+    public var organizationsUrl: String?
+    public var receivedEventsUrl: String?
+    public var reposUrl: String?
+    public var siteAdmin: Bool?
+    public var starredUrl: String?
+    public var subscriptionsUrl: String?
+    public var type: WebhookIssueCommentCreatedIssueAssigneeType?
+    public var url: String?
+    public var userViewType: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case login
+        case avatarUrl = "avatar_url"
+        case deleted
+        case email
+        case eventsUrl = "events_url"
+        case followersUrl = "followers_url"
+        case followingUrl = "following_url"
+        case gistsUrl = "gists_url"
+        case gravatarId = "gravatar_id"
+        case htmlUrl = "html_url"
+        case name
+        case nodeId = "node_id"
+        case organizationsUrl = "organizations_url"
+        case receivedEventsUrl = "received_events_url"
+        case reposUrl = "repos_url"
+        case siteAdmin = "site_admin"
+        case starredUrl = "starred_url"
+        case subscriptionsUrl = "subscriptions_url"
+        case type
+        case url
+        case userViewType = "user_view_type"
+    }
+
+    public init(
+        id: Int,
+        login: String,
+        avatarUrl: String? = nil,
+        deleted: Bool? = nil,
+        email: String? = nil,
+        eventsUrl: String? = nil,
+        followersUrl: String? = nil,
+        followingUrl: String? = nil,
+        gistsUrl: String? = nil,
+        gravatarId: String? = nil,
+        htmlUrl: String? = nil,
+        name: String? = nil,
+        nodeId: String? = nil,
+        organizationsUrl: String? = nil,
+        receivedEventsUrl: String? = nil,
+        reposUrl: String? = nil,
+        siteAdmin: Bool? = nil,
+        starredUrl: String? = nil,
+        subscriptionsUrl: String? = nil,
+        type: WebhookIssueCommentCreatedIssueAssigneeType? = nil,
+        url: String? = nil,
+        userViewType: String? = nil
+    ) throws {
+        self.id = id
+        self.login = login
+        self.avatarUrl = avatarUrl
+        self.deleted = deleted
+        self.email = email
+        self.eventsUrl = eventsUrl
+        self.followersUrl = followersUrl
+        self.followingUrl = followingUrl
+        self.gistsUrl = gistsUrl
+        self.gravatarId = gravatarId
+        self.htmlUrl = htmlUrl
+        self.name = name
+        self.nodeId = nodeId
+        self.organizationsUrl = organizationsUrl
+        self.receivedEventsUrl = receivedEventsUrl
+        self.reposUrl = reposUrl
+        self.siteAdmin = siteAdmin
+        self.starredUrl = starredUrl
+        self.subscriptionsUrl = subscriptionsUrl
+        self.type = type
+        self.url = url
+        self.userViewType = userViewType
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookIssueCommentCreatedIssueAssignee {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.login = try container.sdkDecodeRequired(.login)
+        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        self.email = try container.sdkDecodeIfPresent(.email)
+        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookIssueCommentCreatedIssueAssignee {
+    func sdkValidateConstraints() throws {
+        if let value = self.avatarUrl {
+            try sdkValidateUri("avatar_url", value)
+        }
+        if let value = self.followersUrl {
+            try sdkValidateUri("followers_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.organizationsUrl {
+            try sdkValidateUri("organizations_url", value)
+        }
+        if let value = self.receivedEventsUrl {
+            try sdkValidateUri("received_events_url", value)
+        }
+        if let value = self.reposUrl {
+            try sdkValidateUri("repos_url", value)
+        }
+        if let value = self.subscriptionsUrl {
+            try sdkValidateUri("subscriptions_url", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
     }
 }

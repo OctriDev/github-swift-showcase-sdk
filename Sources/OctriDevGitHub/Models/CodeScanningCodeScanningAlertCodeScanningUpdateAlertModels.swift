@@ -3,8 +3,6 @@
 
 import Foundation
 
-// CodeScanningCodeScanningAlert domain models
-
 public typealias CodeScanningAlertAssignees = [String]
 
 public typealias CodeScanningAlertCreateRequest = Bool

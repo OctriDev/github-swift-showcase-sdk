@@ -49,4 +49,75 @@ extension TeamsMethods {
             ], decoder: .json, operationId: "teamsListMembersInOrg", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// Team members will include the members of child teams. Each member includes their `role` on the team (`member` or
+    /// `maintainer`) and an `inherited` flag indicating whether the membership is inherited from a child team (`true`)
+    /// or is a direct membership (`false`). These fields let you read a member's role and direct/inherited status
+    /// without additional requests. To list members in a team, the team must be visible to the authenticated user. >
+    /// [!NOTE] > You can also specify a team by `org_id` and `team_id` using the route `GET
+    /// /organizations/{org_id}/team/{team_id}/members`.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - teamSlug: The slug of the team name.
+    ///   - role: Filters members returned by their role in the team.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func teamsListMembersInOrgPaginated(
+        config: ClientConfig,
+        org: String,
+        teamSlug: String,
+        role: TeamsListMembersInOrgRole? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamMember, Swift.Error> {
+        sdkItems(
+            teamsListMembersInOrgPages(
+                config: config,
+                org: org,
+                teamSlug: teamSlug,
+                role: role,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct TeamsListMembersInOrgPage: Sendable {
+        public let data: [TeamMember]
+        public let items: [TeamMember]
+        public let hasMore: Bool
+    }
+
+    public static func teamsListMembersInOrgPages(
+        config: ClientConfig,
+        org: String,
+        teamSlug: String,
+        role: TeamsListMembersInOrgRole? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TeamsListMembersInOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await teamsListMembersInOrg(
+                    config: config,
+                    org: org,
+                    teamSlug: teamSlug,
+                    role: role,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(TeamsListMembersInOrgPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

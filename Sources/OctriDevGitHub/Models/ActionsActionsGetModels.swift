@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ActionsActionsGet domain models
-
-public indirect enum ActionsGetWorkflowWorkflowId {
+public indirect enum ActionsGetWorkflowWorkflowId: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -51,8 +49,7 @@ extension ActionsGetWorkflowWorkflowId: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `ActionsGetDefaultWorkflowPermissions` API schema.
-public struct ActionsGetDefaultWorkflowPermissions: Codable, SdkResource {
+public struct ActionsGetDefaultWorkflowPermissions: Codable, Sendable, SdkResource {
     /// The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
     public var defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions
     /// Whether GitHub Actions can approve pull requests. Enabling this can be a security risk.

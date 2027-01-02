@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookMilestoneDeleted domain models
-
-/// Typed representation of the `WebhookMilestoneDeleted` API schema.
-public struct WebhookMilestoneDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMilestoneDeleted: Codable, Sendable {
     public var action: WebhookMilestoneDeletedAction
     /// A collection of related issues and pull requests.
     public var milestone: WebhooksMilestone
@@ -69,7 +65,6 @@ extension WebhookMilestoneDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMilestoneDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// CodeSecurity domain models
-
 /// The enablement status of secret scanning push protection
 public struct CodeSecurityConfigurationSecretScanningPushProtection: SdkOpenEnum {
     public let rawValue: String

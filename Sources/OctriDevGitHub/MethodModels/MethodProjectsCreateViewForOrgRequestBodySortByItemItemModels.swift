@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum ProjectsCreateViewForOrgRequestBodySortByItemItem {
+public indirect enum ProjectsCreateViewForOrgRequestBodySortByItemItem: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -53,7 +53,7 @@ extension ProjectsCreateViewForOrgRequestBodySortByItemItem: ExpressibleByString
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum ProjectsAddFieldForUserRequestBody {
+public indirect enum ProjectsAddFieldForUserRequestBody: Sendable {
     case projectsAddFieldForUserRequestBodyWithDataTypeText(ProjectsAddFieldForUserRequestBodyWithDataTypeText)
     case projectsAddFieldForUserRequestBodySingleSelect(ProjectsAddFieldForUserRequestBodySingleSelect)
     case projectsAddFieldForUserRequestBodyIteration(ProjectsAddFieldForUserRequestBodyIteration)
@@ -63,9 +63,10 @@ extension ProjectsAddFieldForUserRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -87,20 +88,19 @@ extension ProjectsAddFieldForUserRequestBody: Codable {
 }
 
 extension ProjectsAddFieldForUserRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ProjectsAddFieldForUserRequestBodyWithDataTypeText.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .projectsAddFieldForUserRequestBodyWithDataTypeText(value)
-        }
-        if let value = try? container.decode(ProjectsAddFieldForUserRequestBodySingleSelect.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .projectsAddFieldForUserRequestBodySingleSelect(value)
-        }
-        if let value = try? container.decode(ProjectsAddFieldForUserRequestBodyIteration.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .projectsAddFieldForUserRequestBodyIteration(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            ProjectsAddFieldForUserRequestBodyWithDataTypeText.self,
+            as: Self.projectsAddFieldForUserRequestBodyWithDataTypeText
+        )
+        closest.offer(
+            ProjectsAddFieldForUserRequestBodySingleSelect.self,
+            as: Self.projectsAddFieldForUserRequestBodySingleSelect
+        )
+        closest.offer(
+            ProjectsAddFieldForUserRequestBodyIteration.self,
+            as: Self.projectsAddFieldForUserRequestBodyIteration
+        )
     }
 }
 
@@ -125,7 +125,7 @@ extension ProjectsAddFieldForUserRequestBody {
     }
 }
 
-public struct ProjectsAddFieldForUserRequestBodyWithDataTypeText: Codable {
+public struct ProjectsAddFieldForUserRequestBodyWithDataTypeText: Codable, Sendable {
     /// The name of the field.
     public var name: String
     /// The field's data type.
@@ -161,7 +161,7 @@ public struct ProjectsAddFieldForUserRequestBodyWithDataTypeTextDataType: SdkOpe
     public static let date: Self = "date"
 }
 
-public struct ProjectsUpdateItemForUserRequestBodyFieldsItem: Codable {
+public struct ProjectsUpdateItemForUserRequestBodyFieldsItem: Codable, Sendable {
     /// The ID of the project field to update.
     public var id: Int
     /// The new value for the field: - For text, number, and date fields, provide the new value directly. - For
@@ -196,7 +196,7 @@ extension ProjectsUpdateItemForUserRequestBodyFieldsItem {
     }
 }
 
-public indirect enum ProjectsUpdateItemForOrgRequestBodyFieldsItemValue {
+public indirect enum ProjectsUpdateItemForOrgRequestBodyFieldsItemValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -238,7 +238,7 @@ extension ProjectsUpdateItemForOrgRequestBodyFieldsItemValue: ExpressibleByStrin
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum ProjectsAddFieldForOrgRequestBody {
+public indirect enum ProjectsAddFieldForOrgRequestBody: Sendable {
     case projectsAddFieldForOrgRequestBodyWithIssueFieldId(ProjectsAddFieldForOrgRequestBodyWithIssueFieldId)
     case projectsAddFieldForOrgRequestBodyWithDataTypeText(ProjectsAddFieldForOrgRequestBodyWithDataTypeText)
     case projectsAddFieldForOrgRequestBodySingleSelect(ProjectsAddFieldForOrgRequestBodySingleSelect)
@@ -249,9 +249,10 @@ extension ProjectsAddFieldForOrgRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -274,24 +275,23 @@ extension ProjectsAddFieldForOrgRequestBody: Codable {
 }
 
 extension ProjectsAddFieldForOrgRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ProjectsAddFieldForOrgRequestBodyWithIssueFieldId.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .projectsAddFieldForOrgRequestBodyWithIssueFieldId(value)
-        }
-        if let value = try? container.decode(ProjectsAddFieldForOrgRequestBodyWithDataTypeText.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .projectsAddFieldForOrgRequestBodyWithDataTypeText(value)
-        }
-        if let value = try? container.decode(ProjectsAddFieldForOrgRequestBodySingleSelect.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .projectsAddFieldForOrgRequestBodySingleSelect(value)
-        }
-        if let value = try? container.decode(ProjectsAddFieldForOrgRequestBodyIteration.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .projectsAddFieldForOrgRequestBodyIteration(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            ProjectsAddFieldForOrgRequestBodyWithIssueFieldId.self,
+            as: Self.projectsAddFieldForOrgRequestBodyWithIssueFieldId
+        )
+        closest.offer(
+            ProjectsAddFieldForOrgRequestBodyWithDataTypeText.self,
+            as: Self.projectsAddFieldForOrgRequestBodyWithDataTypeText
+        )
+        closest.offer(
+            ProjectsAddFieldForOrgRequestBodySingleSelect.self,
+            as: Self.projectsAddFieldForOrgRequestBodySingleSelect
+        )
+        closest.offer(
+            ProjectsAddFieldForOrgRequestBodyIteration.self,
+            as: Self.projectsAddFieldForOrgRequestBodyIteration
+        )
     }
 }
 
@@ -321,7 +321,7 @@ extension ProjectsAddFieldForOrgRequestBody {
     }
 }
 
-public struct ProjectsAddFieldForUserRequestBodySingleSelect: Codable {
+public struct ProjectsAddFieldForUserRequestBodySingleSelect: Codable, Sendable {
     /// The name of the field.
     public var name: String
     /// The field's data type.
@@ -365,7 +365,7 @@ public struct ProjectsAddFieldForUserRequestBodySingleSelectDataType: SdkOpenEnu
     public static let singleSelect: Self = "single_select"
 }
 
-public indirect enum ProjectsCreateViewForUserRequestBodySortByItemItem {
+public indirect enum ProjectsCreateViewForUserRequestBodySortByItemItem: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -411,7 +411,7 @@ extension ProjectsCreateViewForUserRequestBodySortByItemItem: ExpressibleByStrin
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct ProjectsAddFieldForUserRequestBodyIteration: Codable {
+public struct ProjectsAddFieldForUserRequestBodyIteration: Codable, Sendable {
     /// The name of the field.
     public var name: String
     /// The field's data type.
@@ -454,7 +454,7 @@ public struct ProjectsAddFieldForUserRequestBodyIterationDataType: SdkOpenEnum {
     public static let iteration: Self = "iteration"
 }
 
-public struct ProjectsAddFieldForOrgRequestBodyWithDataTypeText: Codable {
+public struct ProjectsAddFieldForOrgRequestBodyWithDataTypeText: Codable, Sendable {
     /// The name of the field.
     public var name: String
     /// The field's data type.
@@ -490,7 +490,7 @@ public struct ProjectsAddFieldForOrgRequestBodyWithDataTypeTextDataType: SdkOpen
     public static let date: Self = "date"
 }
 
-public struct ProjectsAddFieldForOrgRequestBodySingleSelect: Codable {
+public struct ProjectsAddFieldForOrgRequestBodySingleSelect: Codable, Sendable {
     /// The name of the field.
     public var name: String
     /// The field's data type.
@@ -534,7 +534,7 @@ public struct ProjectsAddFieldForOrgRequestBodySingleSelectDataType: SdkOpenEnum
     public static let singleSelect: Self = "single_select"
 }
 
-public indirect enum ProjectsUpdateItemForUserRequestBodyFieldsItemValue {
+public indirect enum ProjectsUpdateItemForUserRequestBodyFieldsItemValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -574,4 +574,24 @@ extension ProjectsUpdateItemForUserRequestBodyFieldsItemValue: SdkNumericValueCo
 
 extension ProjectsUpdateItemForUserRequestBodyFieldsItemValue: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
+}
+
+public struct ProjectsAddFieldForOrgRequestBodyWithIssueFieldId: Codable, Sendable {
+    /// The ID of the IssueField to create the field for.
+    public var issueFieldId: Int
+
+    enum CodingKeys: String, CodingKey {
+        case issueFieldId = "issue_field_id"
+    }
+
+    public init(issueFieldId: Int) {
+        self.issueFieldId = issueFieldId
+    }
+}
+
+extension ProjectsAddFieldForOrgRequestBodyWithIssueFieldId {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.issueFieldId = try container.sdkDecodeRequired(.issueFieldId)
+    }
 }

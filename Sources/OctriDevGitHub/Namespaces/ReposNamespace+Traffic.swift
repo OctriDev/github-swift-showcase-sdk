@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
-/// midnight of the beginning of the day or week. Week begins on Monday.
+    /// Get the total number of clones and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
+    /// midnight of the beginning of the day or week. Week begins on Monday.
     public func getClones(
         owner: String,
         repo: String,
@@ -25,7 +25,7 @@ extension ReposNamespace {
         )
     }
 
-/// Get the top 10 popular contents over the last 14 days.
+    /// Get the top 10 popular contents over the last 14 days.
     public func getTopPaths(
         owner: String,
         repo: String,
@@ -39,8 +39,8 @@ extension ReposNamespace {
         )
     }
 
-/// Retrieves the top 10 referral sources for a repository over the last 14 days. Use this endpoint to review which
-/// sources drive visits to the repository.
+    /// Retrieves the top 10 referral sources for a repository over the last 14 days. Use this endpoint to review which
+    /// sources drive visits to the repository.
     ///
     /// Get the top 10 referrers over the last 14 days.
     public func getTopReferrers(
@@ -56,8 +56,8 @@ extension ReposNamespace {
         )
     }
 
-/// Get the total number of views and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
-/// midnight of the beginning of the day or week. Week begins on Monday.
+    /// Get the total number of views and breakdown per day or week for the last 14 days. Timestamps are aligned to UTC
+    /// midnight of the beginning of the day or week. Week begins on Monday.
     public func getViews(
         owner: String,
         repo: String,

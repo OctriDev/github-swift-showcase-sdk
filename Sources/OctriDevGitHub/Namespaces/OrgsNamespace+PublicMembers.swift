@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// Members of an organization can choose to have their membership publicized or not.
+    /// Members of an organization can choose to have their membership publicized or not.
     public func listPublicMembers(
         org: String,
         perPage: Int? = nil,
@@ -24,7 +24,23 @@ extension OrgsNamespace {
         )
     }
 
-/// Check if the provided user is a public member of the organization.
+    /// Members of an organization can choose to have their membership publicized or not.
+    public func listPublicMembersPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return OrgsMethods.orgsListPublicMembersPaginated(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Check if the provided user is a public member of the organization.
     @discardableResult
     public func checkPublicMembershipForUser(
         org: String,
@@ -39,9 +55,9 @@ extension OrgsNamespace {
         )
     }
 
-/// The user can publicize their own membership. (A user cannot publicize the membership for another user.) Note that
-/// you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see "HTTP
-/// method."
+    /// The user can publicize their own membership. (A user cannot publicize the membership for another user.) Note
+    /// that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
+    /// "HTTP method."
     @discardableResult
     public func setPublicMembershipForAuthenticatedUser(
         org: String,
@@ -56,8 +72,8 @@ extension OrgsNamespace {
         )
     }
 
-/// Removes the public membership for the authenticated user from the specified organization, unless public visibility
-/// is enforced by default.
+    /// Removes the public membership for the authenticated user from the specified organization, unless public
+    /// visibility is enforced by default.
     @discardableResult
     public func removePublicMembershipForAuthenticatedUser(
         org: String,

@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookLabelUnarchived domain models
-
-/// Typed representation of the `WebhookLabelUnarchived` API schema.
-public struct WebhookLabelUnarchived: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookLabelUnarchived: Codable, Sendable {
     public var action: WebhookLabelUnarchivedAction
-    /// Required API value serialized in the `label` wire field.
+    /// Unarchived label
     public var label: WebhooksLabelUnarchived
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -69,7 +65,6 @@ extension WebhookLabelUnarchived {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookLabelUnarchivedAction: SdkOpenEnum {
     public let rawValue: String
 

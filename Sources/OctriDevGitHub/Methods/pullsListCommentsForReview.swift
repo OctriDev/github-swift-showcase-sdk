@@ -62,4 +62,84 @@ extension PullsMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists comments for a specific pull request review. This endpoint supports the following custom media types. For
+    /// more information, see "Media types." - **`application/vnd.github-commitcomment.raw+json`**: Returns the raw
+    /// markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered
+    /// from the body's markdown. Response will include `body_html`. -
+    /// **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will
+    /// include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - pullNumber: The number that identifies the pull request.
+    ///   - reviewId: The unique identifier of the review.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func pullsListCommentsForReviewPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        pullNumber: Int,
+        reviewId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReviewComment, Swift.Error> {
+        sdkItems(
+            pullsListCommentsForReviewPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                pullNumber: pullNumber,
+                reviewId: reviewId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct PullsListCommentsForReviewPage: Sendable {
+        public let data: [ReviewComment]
+        public let items: [ReviewComment]
+        public let hasMore: Bool
+    }
+
+    public static func pullsListCommentsForReviewPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        pullNumber: Int,
+        reviewId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullsListCommentsForReviewPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await pullsListCommentsForReview(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    pullNumber: pullNumber,
+                    reviewId: reviewId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(PullsListCommentsForReviewPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

@@ -3,25 +3,15 @@
 
 import Foundation
 
-// ReposRelease domain models
-
 /// A release.
-public struct Release: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct Release: Codable, Sendable, SdkResource {
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `assets_url` wire field.
     public var assetsUrl: String
-    /// Required `string` value serialized in the `upload_url` wire field.
     public var uploadUrl: String
-    /// Required `uri`-formatted value serialized in the `tarball_url` wire field.
     public var tarballUrl: String?
-    /// Required `uri`-formatted value serialized in the `zipball_url` wire field.
     public var zipballUrl: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// The name of the tag.
     /// - Example: "v1.0.0"
@@ -29,35 +19,26 @@ public struct Release: Codable, SdkResource {
     /// Specifies the commitish value that determines where the Git tag is created from.
     /// - Example: "master"
     public var targetCommitish: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String?
     /// true to create a draft (unpublished) release, false to create a published one.
     public var draft: Bool
     /// Whether to identify the release as a prerelease or a full release.
     public var prerelease: Bool
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `published_at` wire field.
     public var publishedAt: Date?
     /// A GitHub user.
     public var author: SimpleUser
-    /// Required array value serialized in the `assets` wire field.
     public var assets: [ReleaseAsset]
-    /// Optional `string` value serialized in the `body` wire field.
     public var body: String?
     /// Whether or not the release is immutable.
     public var immutable: Bool?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
-    /// Optional `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String?
-    /// Optional `string` value serialized in the `body_text` wire field.
     public var bodyText: String?
-    /// Optional `integer` value serialized in the `mentions_count` wire field.
     public var mentionsCount: Int?
     /// The URL of the release discussion.
     public var discussionUrl: String?
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reaction Rollup
     public var reactions: ReactionRollup?
     public var sdkResource = SdkResourceContext()
 
@@ -202,7 +183,7 @@ extension Release {
 }
 
 /// Generated name and body describing a release
-public struct ReleaseNotesContent: Codable, SdkResource {
+public struct ReleaseNotesContent: Codable, Sendable, SdkResource {
     /// The generated name of the release
     /// - Example: "Release v1.0.0 is now available!"
     public var name: String

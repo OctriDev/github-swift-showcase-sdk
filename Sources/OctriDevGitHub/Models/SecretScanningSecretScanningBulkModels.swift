@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SecretScanningSecretScanningBulk domain models
-
-/// Typed representation of the `SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError` API schema.
-public struct SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError: Codable {
+public struct SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError: Codable, Sendable {
     /// A summary message describing the error.
     public var message: String?
     /// A map of validation errors keyed by the zero-based index of the pattern that failed.
@@ -36,7 +33,8 @@ extension SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError {
     }
 }
 
-public struct SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue: Codable {
+public struct SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValidationErrorsValue: Codable,
+    Sendable {
     /// List of validation errors for this pattern.
     public var errors: [SecretScanningCustomPatternValidationError]?
 
@@ -56,8 +54,7 @@ extension SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityErrorValid
     }
 }
 
-/// Typed representation of the `SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError` API schema.
-public struct SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError: Codable {
+public struct SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError: Codable, Sendable {
     /// A summary message describing the error.
     public var message: String?
     /// A map of validation errors keyed by the zero-based index of the pattern that failed.
@@ -87,7 +84,8 @@ extension SecretScanningBulkCreateOrgCustomPatternsUnprocessableEntityError {
     }
 }
 
-public struct SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue: Codable {
+public struct SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityErrorValidationErrorsValue: Codable,
+    Sendable {
     /// List of validation errors for this pattern.
     public var errors: [SecretScanningCustomPatternValidationError]?
 

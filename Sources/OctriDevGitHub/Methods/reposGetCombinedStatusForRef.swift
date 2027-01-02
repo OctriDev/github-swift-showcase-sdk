@@ -58,4 +58,84 @@ extension ReposMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResource()
     }
+
+    /// Users with pull access in a repository can access a combined view of commit statuses for a given ref. The ref
+    /// can be a SHA, a branch name, or a tag name. Additionally, a combined `state` is returned. The `state` is one of: *
+    /// **failure** if any of the contexts report as `error` or `failure` * **pending** if there are no statuses or a
+    /// context is `pending` * **success** if the latest status for all contexts is `success`
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - ref: The commit reference. Can be a commit SHA, branch name
+    ///     (`heads/BRANCH_NAME`), or tag name (`tags/TAG_NAME`). For more information,
+    ///     see "[Git
+    ///     References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
+    ///     the Git documentation.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposGetCombinedStatusForRefPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        ref: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleCommitStatus, Swift.Error> {
+        sdkItems(
+            reposGetCombinedStatusForRefPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                ref: ref,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposGetCombinedStatusForRefPage: Sendable {
+        public let data: CombinedCommitStatus
+        public let items: [SimpleCommitStatus]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetCombinedStatusForRefPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        ref: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetCombinedStatusForRefPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await reposGetCombinedStatusForRef(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    ref: ref,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.statuses
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ReposGetCombinedStatusForRefPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

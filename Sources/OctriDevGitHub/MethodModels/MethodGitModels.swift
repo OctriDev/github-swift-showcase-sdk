@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 /// An object with information about the individual creating the tag.
-public struct GitCreateTagRequestBodyTagger: Codable {
+public struct GitCreateTagRequestBodyTagger: Codable, Sendable {
     /// The name of the author of the tag
     public var name: String
     /// The email of the author of the tag
@@ -46,7 +46,7 @@ extension GitCreateTagRequestBodyTagger {
 
 /// Information about the person who is making the commit. By default, `committer` will use the information set in
 /// `author`. See the `author` and `committer` object below for details.
-public struct GitCreateCommitRequestBodyCommitter: Codable {
+public struct GitCreateCommitRequestBodyCommitter: Codable, Sendable {
     /// The name of the author (or committer) of the commit
     public var name: String?
     /// The email of the author (or committer) of the commit
@@ -83,7 +83,7 @@ extension GitCreateCommitRequestBodyCommitter {
     }
 }
 
-public struct GitCreateTreeRequestBodyTreeItem: Codable {
+public struct GitCreateTreeRequestBodyTreeItem: Codable, Sendable {
     /// The file referenced in the tree.
     public var path: String?
     /// The file mode; one of `100644` for file (blob), `100755` for executable (blob), `040000` for subdirectory
@@ -111,7 +111,7 @@ public struct GitCreateTreeRequestBodyTreeItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case sha
     }
 
@@ -182,7 +182,7 @@ public struct GitCreateTreeRequestBodyTreeItemType: SdkOpenEnum {
 
 /// Information about the author of the commit. By default, the `author` will be the authenticated user and the
 /// current date. See the `author` and `committer` object below for details.
-public struct GitCreateCommitRequestBodyAuthor: Codable {
+public struct GitCreateCommitRequestBodyAuthor: Codable, Sendable {
     /// The name of the author (or committer) of the commit
     public var name: String
     /// The email of the author (or committer) of the commit

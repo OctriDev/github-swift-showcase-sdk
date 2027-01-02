@@ -3,32 +3,23 @@
 
 import Foundation
 
-// IssuesIssue domain models
-
 /// Issue Event
-public struct IssueEvent: Codable, SdkResource {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct IssueEvent: Codable, Sendable, SdkResource {
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOklzc3VlRXZlbnQx"
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/issues/events/1"
     public var url: String
     /// A GitHub user.
     public var actor: NullableSimpleUser?
-    /// Required `string` value serialized in the `event` wire field.
     /// - Example: "closed"
     public var event: String
-    /// Required `string` value serialized in the `commit_id` wire field.
     /// - Example: "6dcb09b5b57875f334f61aebed695e2e4193db5e"
     public var commitId: String?
-    /// Required `string` value serialized in the `commit_url` wire field.
     /// - Example:
     /// "https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e"
     public var commitUrl: String?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-04-14T16:00:49Z"
     public var createdAt: Date
     /// Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
@@ -45,7 +36,7 @@ public struct IssueEvent: Codable, SdkResource {
     public var requestedReviewer: NullableSimpleUser?
     /// Groups of organization members that gives permissions on specified repositories.
     public var requestedTeam: Team?
-    /// Optional object value serialized in the `dismissed_review` wire field.
+    /// Issue Event Dismissed Review
     public var dismissedReview: IssueEventDismissedReview?
     /// Issue Event Milestone
     public var milestone: IssueEventMilestone?
@@ -77,7 +68,6 @@ public struct IssueEvent: Codable, SdkResource {
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation?
-    /// Optional `string` value serialized in the `lock_reason` wire field.
     public var lockReason: String?
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
@@ -220,7 +210,7 @@ extension IssueEvent {
 }
 
 /// The type of issue.
-public struct IssueTypeWebhook: Codable {
+public struct IssueTypeWebhook: Codable, Sendable {
     /// The unique identifier of the issue type.
     public var id: Int
     /// The name of the issue type.

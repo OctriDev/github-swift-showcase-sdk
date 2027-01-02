@@ -3,16 +3,12 @@
 
 import Foundation
 
-// DependencyGraph domain models
-
 public typealias Metadata = [String: MetadataValue?]
 
-/// Typed representation of the `Manifest` API schema.
-public struct Manifest: Codable {
+public struct Manifest: Codable, Sendable {
     /// The name of the manifest.
     /// - Example: "package-lock.json"
     public var name: String
-    /// Optional object value serialized in the `file` wire field.
     public var file: ManifestFile?
     /// User-defined metadata to store domain-specific information limited to 8 keys with scalar values.
     public var metadata: Metadata?
@@ -50,7 +46,7 @@ extension Manifest {
 }
 
 /// A description of the detector used.
-public struct SnapshotDetector: Codable {
+public struct SnapshotDetector: Codable, Sendable {
     /// The name of the detector used.
     /// - Example: "docker buildtime detector"
     public var name: String
@@ -83,8 +79,7 @@ extension SnapshotDetector {
     }
 }
 
-/// Optional object value serialized in the `file` wire field.
-public struct ManifestFile: Codable {
+public struct ManifestFile: Codable, Sendable {
     /// The path of the manifest file relative to the root of the Git repository.
     /// - Example: "/src/build/package-lock.json"
     public var sourceLocation: String?
@@ -105,8 +100,7 @@ extension ManifestFile {
     }
 }
 
-/// Typed representation of the `Dependency` API schema.
-public struct Dependency: Codable {
+public struct Dependency: Codable, Sendable {
     /// Package-url (PURL) of dependency. See github.com for more details.
     /// - Example: "pkg:/npm/%40actions/http-client@1.0.11"
     public var packageUrl: String?
@@ -164,7 +158,7 @@ extension Dependency {
     }
 }
 
-public indirect enum MetadataValue {
+public indirect enum MetadataValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -213,10 +207,9 @@ extension MetadataValue: ExpressibleByStringLiteral {
 }
 
 /// Create a new snapshot of a repository's dependencies.
-public struct Snapshot: Codable {
+public struct Snapshot: Codable, Sendable {
     /// The version of the repository snapshot submission.
     public var version: Int
-    /// Required object value serialized in the `job` wire field.
     public var job: SnapshotJob
     /// The commit SHA associated with this dependency snapshot. Maximum length: 64 characters.
     /// - Example: "ddc951f4b1293222421f2c8df679786153acf689"
@@ -287,8 +280,7 @@ extension Snapshot {
     }
 }
 
-/// Required object value serialized in the `job` wire field.
-public struct SnapshotJob: Codable {
+public struct SnapshotJob: Codable, Sendable {
     /// The external ID of the job.
     /// - Example: "5622a2b0-63f6-4732-8c34-a1ab27e102a11"
     public var id: String

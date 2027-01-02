@@ -3,11 +3,8 @@
 
 import Foundation
 
-// ActionsWorkflow domain models
-
 /// Workflow Usage
-public struct WorkflowUsage: Codable, SdkResource {
-    /// Required object value serialized in the `billable` wire field.
+public struct WorkflowUsage: Codable, Sendable, SdkResource {
     public var billable: WorkflowUsageBillable
     public var sdkResource = SdkResourceContext()
 
@@ -27,9 +24,7 @@ extension WorkflowUsage {
     }
 }
 
-/// Optional object value serialized in the `MACOS` wire field.
-public struct WorkflowUsageBillableMACOS: Codable {
-    /// Optional `integer` value serialized in the `total_ms` wire field.
+public struct WorkflowUsageBillableMACOS: Codable, Sendable {
     public var totalMs: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -48,9 +43,7 @@ extension WorkflowUsageBillableMACOS {
     }
 }
 
-/// Optional object value serialized in the `UBUNTU` wire field.
-public struct WorkflowUsageBillableUBUNTU: Codable {
-    /// Optional `integer` value serialized in the `total_ms` wire field.
+public struct WorkflowUsageBillableUBUNTU: Codable, Sendable {
     public var totalMs: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -69,9 +62,7 @@ extension WorkflowUsageBillableUBUNTU {
     }
 }
 
-/// Optional object value serialized in the `WINDOWS` wire field.
-public struct WorkflowUsageBillableWINDOWS: Codable {
-    /// Optional `integer` value serialized in the `total_ms` wire field.
+public struct WorkflowUsageBillableWINDOWS: Codable, Sendable {
     public var totalMs: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -90,13 +81,9 @@ extension WorkflowUsageBillableWINDOWS {
     }
 }
 
-/// Required object value serialized in the `billable` wire field.
-public struct WorkflowUsageBillable: Codable {
-    /// Optional object value serialized in the `UBUNTU` wire field.
+public struct WorkflowUsageBillable: Codable, Sendable {
     public var ubuntu: WorkflowUsageBillableUBUNTU?
-    /// Optional object value serialized in the `MACOS` wire field.
     public var macos: WorkflowUsageBillableMACOS?
-    /// Optional object value serialized in the `WINDOWS` wire field.
     public var windows: WorkflowUsageBillableWINDOWS?
 
     enum CodingKeys: String, CodingKey {

@@ -43,6 +43,27 @@ internal func sdkDecodeResponse<T: Decodable>(_: T.Type, _ raw: SdkRawResponse, 
     }
 }
 
+/// A 2xx body in the form the operation answers with.
+internal func sdkDecodeReply<T: Decodable>(
+    _ raw: SdkRawResponse, as decoder: SdkResponseDecoder, operationId: String
+) throws -> T {
+    let reply: Any?
+    switch decoder {
+    case .json:
+        return try sdkDecodeResponse(T.self, raw, operationId: operationId)
+    case .text:
+        reply = String(data: raw.body, encoding: .utf8)
+    case .bytes:
+        reply = raw.body
+    case .empty:
+        reply = SdkEmptyResponse()
+    }
+    guard let value = reply as? T else {
+        throw SdkNetworkError(cause: URLError(.cannotDecodeContentData))
+    }
+    return value
+}
+
 /// Fails a 2xx response whose error envelope reports a failed call.
 internal func sdkRaiseErrorEnvelope(_ raw: SdkRawResponse, operationId: String) throws {
     guard let envelope = sdkErrorEnvelopes[operationId],

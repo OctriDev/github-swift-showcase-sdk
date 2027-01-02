@@ -45,8 +45,7 @@ extension ActionsMethods {
         return responseEnvelope.data
     }
 
-    /// Replaces all repositories for an organization variable that is available to selected repositories. Organization
-    /// variables that are available to selected repositories have their `visibility` field set to `selected`.
+    /// Lists all repositories that can access an organization variable that is available to selected repositories.
     /// Authenticated users must have collaborator access to a repository to create, update, or read variables. OAuth
     /// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the
     /// repository is private, the `repo` scope is also required.
@@ -54,41 +53,64 @@ extension ActionsMethods {
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - name: The name of the variable.
-    ///   - selectedRepositoryIds: The IDs of the repositories that can access the
-    ///     organization variable.
-    public static func actionsSetSelectedReposForOrgVariable(
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func actionsListSelectedReposForOrgVariablePaginated(
         config: ClientConfig,
         org: String,
         name: String,
-        selectedRepositoryIds: [Int],
+        page: Int? = nil,
+        perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let requestBody = ActionsSetSelectedReposForOrgVariableRequestBody(selectedRepositoryIds: selectedRepositoryIds)
-
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/actions/variables/",
-                sdkPathParameter("name", name),
-                "/repositories"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .empty,
-            operationId: "actionsSetSelectedReposForOrgVariable",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            actionsListSelectedReposForOrgVariablePages(
+                config: config,
+                org: org,
+                name: name,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct ActionsSetSelectedReposForOrgVariableRequestBody: Encodable {
-    let selectedRepositoryIds: [Int]
+    public struct ActionsListSelectedReposForOrgVariablePage: Sendable {
+        public let data: ActionsListSelectedReposForOrgVariableResponse
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+    public static func actionsListSelectedReposForOrgVariablePages(
+        config: ClientConfig,
+        org: String,
+        name: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListSelectedReposForOrgVariablePage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListSelectedReposForOrgVariable(
+                    config: config,
+                    org: org,
+                    name: name,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.repositories
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListSelectedReposForOrgVariablePage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

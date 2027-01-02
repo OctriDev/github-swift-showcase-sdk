@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookOrganizationMemberRemoved domain models
-
-/// Typed representation of the `WebhookOrganizationMemberRemoved` API schema.
-public struct WebhookOrganizationMemberRemoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookOrganizationMemberRemoved: Codable, Sendable {
     public var action: WebhookOrganizationMemberRemovedAction
     /// The membership between the user and the organization. Not present when the action is `member_invited`.
     public var membership: WebhooksMembership
@@ -69,7 +65,6 @@ extension WebhookOrganizationMemberRemoved {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookOrganizationMemberRemovedAction: SdkOpenEnum {
     public let rawValue: String
 

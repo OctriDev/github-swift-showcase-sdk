@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedIssue domain models
-
-public indirect enum IssueLabelsItem {
+public indirect enum IssueLabelsItem: Sendable {
     case stringValue(String)
     case issueLabelsItemObject(IssueLabelsItemObject)
 }
@@ -39,7 +37,7 @@ extension IssueLabelsItem: ExpressibleByStringLiteral {
 }
 
 /// Details about the selected option (only present for single_select fields)
-public struct IssueFieldValueSingleSelectOption: Codable {
+public struct IssueFieldValueSingleSelectOption: Codable, Sendable {
     /// Unique identifier for the option.
     /// - Example: 1
     public var id: Int
@@ -72,21 +70,13 @@ extension IssueFieldValueSingleSelectOption {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct IssueLabelsItemObject: Codable {
-    /// Optional `int64`-formatted value serialized in the `id` wire field.
+public struct IssueLabelsItemObject: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Optional `string` value serialized in the `color` wire field.
     public var color: String?
-    /// Optional `boolean` value serialized in the `default` wire field.
     public var `default`: Bool?
     /// The user who archived the label, or `null` if it has not been archived.
     public var archivedBy: SimpleUser?
@@ -143,8 +133,7 @@ extension IssueLabelsItemObject {
     }
 }
 
-/// Required object value serialized in the `multi_select_options[]` wire field.
-public struct IssueFieldValueMultiSelectOptionsItem: Codable {
+public struct IssueFieldValueMultiSelectOptionsItem: Codable, Sendable {
     /// Unique identifier for the option.
     /// - Example: 1
     public var id: Int
@@ -178,7 +167,7 @@ extension IssueFieldValueMultiSelectOptionsItem {
 }
 
 /// The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
-public struct IssueType: Codable {
+public struct IssueType: Codable, Sendable {
     /// The unique identifier of the issue type.
     public var id: Int
     /// The node identifier of the issue type.
@@ -254,17 +243,11 @@ extension IssueType {
     }
 }
 
-/// Optional object value serialized in the `pull_request` wire field.
-public struct IssuePullRequest: Codable {
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
+public struct IssuePullRequest: Codable, Sendable {
     public var diffUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
 
     enum CodingKeys: String, CodingKey {
@@ -326,11 +309,10 @@ extension IssuePullRequest {
 }
 
 /// A value assigned to an issue field
-public struct IssueFieldValue: Codable, SdkResource {
+public struct IssueFieldValue: Codable, Sendable, SdkResource {
     /// Unique identifier for the issue field.
     /// - Example: 1
     public var issueFieldId: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "IFT_GDKND"
     public var nodeId: String
     /// The data type of the issue field
@@ -389,15 +371,10 @@ extension IssueFieldValue {
     }
 }
 
-/// Typed representation of the `IssueDependenciesSummary` API schema.
-public struct IssueDependenciesSummary: Codable {
-    /// Required `integer` value serialized in the `blocked_by` wire field.
+public struct IssueDependenciesSummary: Codable, Sendable {
     public var blockedBy: Int
-    /// Required `integer` value serialized in the `blocking` wire field.
     public var blocking: Int
-    /// Required `integer` value serialized in the `total_blocked_by` wire field.
     public var totalBlockedBy: Int
-    /// Required `integer` value serialized in the `total_blocking` wire field.
     public var totalBlocking: Int
 
     enum CodingKeys: String, CodingKey {
@@ -425,7 +402,7 @@ extension IssueDependenciesSummary {
     }
 }
 
-public indirect enum IssueFieldValueValue {
+public indirect enum IssueFieldValueValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case intValue(Int)
@@ -479,33 +456,26 @@ extension IssueFieldValueValue: ExpressibleByStringLiteral {
 }
 
 /// Comments provide a way for people to collaborate on an issue.
-public struct IssueComment: Codable, SdkResource {
+public struct IssueComment: Codable, Sendable, SdkResource {
     /// Unique identifier of the issue comment
     /// - Example: 42
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the issue comment
     /// - Example: "https://api.github.com/repositories/42/issues/comments/1"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// A GitHub user.
     public var user: NullableSimpleUser?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-04-14T16:00:49Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-04-14T16:00:49Z"
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `issue_url` wire field.
     public var issueUrl: String
     /// Contents of the issue comment
     /// - Example: "What version of Safari were you using when you observed this bug?"
     public var body: String?
-    /// Optional `string` value serialized in the `body_text` wire field.
     public var bodyText: String?
-    /// Optional `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String?
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
@@ -514,7 +484,7 @@ public struct IssueComment: Codable, SdkResource {
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: NullableIntegration?
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reaction Rollup
     public var reactions: ReactionRollup?
     /// Context around who pinned an issue comment and when it was pinned.
     public var pin: NullablePinnedIssueComment?

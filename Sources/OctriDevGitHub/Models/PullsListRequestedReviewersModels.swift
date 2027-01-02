@@ -3,13 +3,9 @@
 
 import Foundation
 
-// Pulls domain models
-
 /// Pull Request Review Request
-public struct PullRequestReviewRequest: Codable, SdkResource {
-    /// Required array value serialized in the `users` wire field.
+public struct PullRequestReviewRequest: Codable, Sendable, SdkResource {
     public var users: [SimpleUser]
-    /// Required array value serialized in the `teams` wire field.
     public var teams: [Team]
     public var sdkResource = SdkResourceContext()
 

@@ -48,4 +48,76 @@ extension PullsMethods {
             errors: ["404": BasicError.self, "422": ValidationError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists pull request stacks in a repository. Use `pull_request` to filter for the stack containing a specific pull
+    /// request, and use `page` and `per_page` to paginate the results.
+    ///
+    /// Lists pull request stacks in a repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - pullRequest: Filter to the stack containing this repository pull request
+    ///     number.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func pullRequestStacksListPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        pullRequest: Int? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullRequestStackMinimal, Swift.Error> {
+        sdkItems(
+            pullRequestStacksListPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                pullRequest: pullRequest,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct PullRequestStacksListPage: Sendable {
+        public let data: [PullRequestStackMinimal]
+        public let items: [PullRequestStackMinimal]
+        public let hasMore: Bool
+    }
+
+    public static func pullRequestStacksListPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        pullRequest: Int? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullRequestStacksListPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await pullRequestStacksList(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    pullRequest: pullRequest,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(PullRequestStacksListPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookPageBuild domain models
-
-/// Typed representation of the `WebhookPageBuild` API schema.
-public struct WebhookPageBuild: Codable {
+public struct WebhookPageBuild: Codable, Sendable {
     /// The List GitHub Pages builds itself.
     public var build: WebhookPageBuildBuild
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -69,9 +65,7 @@ extension WebhookPageBuild {
     }
 }
 
-/// Required object value serialized in the `error` wire field.
-public struct WebhookPageBuildBuildError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct WebhookPageBuildBuildError: Codable, Sendable {
     public var message: String?
 
     enum CodingKeys: String, CodingKey {
@@ -90,51 +84,28 @@ extension WebhookPageBuildBuildError {
     }
 }
 
-/// Required object value serialized in the `pusher` wire field.
-public struct WebhookPageBuildBuildPusher: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPageBuildBuildPusher: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPageBuildBuildPusherType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -271,22 +242,15 @@ extension WebhookPageBuildBuildPusher {
 }
 
 /// The List GitHub Pages builds itself.
-public struct WebhookPageBuildBuild: Codable {
-    /// Required `string` value serialized in the `commit` wire field.
+public struct WebhookPageBuildBuild: Codable, Sendable {
     public var commit: String?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `integer` value serialized in the `duration` wire field.
     public var duration: Int
-    /// Required object value serialized in the `error` wire field.
     public var error: WebhookPageBuildBuildError
-    /// Required object value serialized in the `pusher` wire field.
+    /// User
     public var pusher: WebhookPageBuildBuildPusher?
-    /// Required `string` value serialized in the `status` wire field.
     public var status: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -337,7 +301,6 @@ extension WebhookPageBuildBuild {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPageBuildBuildPusherType: SdkOpenEnum {
     public let rawValue: String
 

@@ -38,4 +38,72 @@ extension ActionsMethods {
             ], decoder: .json, operationId: "actionsListSelfHostedRunnerGroupsForOrg", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Lists all self-hosted runner groups configured in an organization and inherited from an enterprise. OAuth app
+    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - visibleToRepository: Only return runner groups that are allowed to be used
+    ///     by this repository.
+    public static func actionsListSelfHostedRunnerGroupsForOrgPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        visibleToRepository: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RunnerGroupsOrg, Swift.Error> {
+        sdkItems(
+            actionsListSelfHostedRunnerGroupsForOrgPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                visibleToRepository: visibleToRepository,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsListSelfHostedRunnerGroupsForOrgPage: Sendable {
+        public let data: ActionsListSelfHostedRunnerGroupsForOrgResponse
+        public let items: [RunnerGroupsOrg]
+        public let hasMore: Bool
+    }
+
+    public static func actionsListSelfHostedRunnerGroupsForOrgPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        visibleToRepository: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListSelfHostedRunnerGroupsForOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListSelfHostedRunnerGroupsForOrg(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    visibleToRepository: visibleToRepository,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.runnerGroups
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListSelfHostedRunnerGroupsForOrgPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

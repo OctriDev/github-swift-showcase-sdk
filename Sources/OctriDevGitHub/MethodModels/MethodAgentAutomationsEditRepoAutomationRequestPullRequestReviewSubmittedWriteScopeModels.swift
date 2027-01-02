@@ -18,7 +18,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestRe
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestReadyForReview: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestReadyForReview: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -76,7 +76,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequest
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMerged: Codable {
+public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMerged: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -135,7 +135,7 @@ public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestMerged
 }
 
 /// A summary representation of an automation (used in list responses).
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItem: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItem: Codable, Sendable {
     /// The unique identifier of the automation.
     public var id: String
     /// The name of the automation.
@@ -273,7 +273,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersIntervalCadence
     public static let weekly: Self = "weekly"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersInterval: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersInterval: Codable, Sendable {
     /// One or more schedules on which the Automation runs.
     public var cadence: AgentAutomationsListAutomationsResponseItemTriggersIntervalCadenceList
     /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to
@@ -380,7 +380,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersIntervalWriteSc
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersIssueLabeled: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersIssueLabeled: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
@@ -447,7 +447,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceI
     public static let weekly: Self = "weekly"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersInterval: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersInterval: Codable, Sendable {
     /// One or more schedules on which the Automation runs.
     public var cadence: AgentAutomationsEditRepoAutomationResponseTriggersIntervalCadenceList
     /// UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to

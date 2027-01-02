@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct InteractionsGetRestrictionsForRepoResponseValue: Codable {
+public struct InteractionsGetRestrictionsForRepoResponseValue: Codable, Sendable {
 
     public init() {
     }
 }
 
-public indirect enum InteractionsGetRestrictionsForAuthenticatedUserResponse {
+public indirect enum InteractionsGetRestrictionsForAuthenticatedUserResponse: Sendable {
     case interactionLimitResponse(InteractionLimitResponse)
     case jsonValue([String: JSONValue])
 }
@@ -42,7 +42,7 @@ extension InteractionsGetRestrictionsForAuthenticatedUserResponse: Codable {
     }
 }
 
-public indirect enum InteractionsGetRestrictionsForRepoResponse {
+public indirect enum InteractionsGetRestrictionsForRepoResponse: Sendable {
     case interactionLimitResponse(InteractionLimitResponse)
     case jsonValue([String: JSONValue])
 }
@@ -71,7 +71,7 @@ extension InteractionsGetRestrictionsForRepoResponse: Codable {
     }
 }
 
-public struct InteractionsGetPullRequestCreationCapForRepoResponse: Codable {
+public struct InteractionsGetPullRequestCreationCapForRepoResponse: Codable, Sendable {
     /// Whether the pull request creation cap is enabled
     public var enabled: Bool
     /// The maximum number of open pull requests a user can have at one time
@@ -119,7 +119,7 @@ extension InteractionsGetPullRequestCreationCapForRepoResponse {
     }
 }
 
-public indirect enum InteractionsGetRestrictionsForOrgResponse {
+public indirect enum InteractionsGetRestrictionsForOrgResponse: Sendable {
     case interactionLimitResponse(InteractionLimitResponse)
     case jsonValue([String: JSONValue])
 }
@@ -148,13 +148,13 @@ extension InteractionsGetRestrictionsForOrgResponse: Codable {
     }
 }
 
-public struct InteractionsGetRestrictionsForOrgResponseValue: Codable {
+public struct InteractionsGetRestrictionsForOrgResponseValue: Codable, Sendable {
 
     public init() {
     }
 }
 
-public struct InteractionsUpdatePullRequestCreationCapForOrgResponse: Codable {
+public struct InteractionsUpdatePullRequestCreationCapForOrgResponse: Codable, Sendable {
     /// Whether the pull request creation cap is enabled
     public var enabled: Bool
     /// The maximum number of open pull requests a user can have at one time
@@ -202,7 +202,7 @@ extension InteractionsUpdatePullRequestCreationCapForOrgResponse {
     }
 }
 
-public struct InteractionsUpdatePullRequestCreationCapForRepoResponse: Codable {
+public struct InteractionsUpdatePullRequestCreationCapForRepoResponse: Codable, Sendable {
     /// Whether the pull request creation cap is enabled
     public var enabled: Bool
     /// The maximum number of open pull requests a user can have at one time
@@ -250,13 +250,13 @@ extension InteractionsUpdatePullRequestCreationCapForRepoResponse {
     }
 }
 
-public struct InteractionsGetRestrictionsForAuthenticatedUserResponseValue: Codable {
+public struct InteractionsGetRestrictionsForAuthenticatedUserResponseValue: Codable, Sendable {
 
     public init() {
     }
 }
 
-public struct InteractionsGetPullRequestCreationCapForOrgResponse: Codable {
+public struct InteractionsGetPullRequestCreationCapForOrgResponse: Codable, Sendable {
     /// Whether the pull request creation cap is enabled
     public var enabled: Bool
     /// The maximum number of open pull requests a user can have at one time

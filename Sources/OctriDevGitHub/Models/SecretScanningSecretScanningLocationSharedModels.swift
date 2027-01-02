@@ -3,11 +3,9 @@
 
 import Foundation
 
-// SecretScanningSecretScanningLocation domain models
-
 /// Represents a 'pull_request_body' secret scanning location type. This location type shows that a secret was
 /// detected in the body of a pull request.
-public struct SecretScanningLocationPullRequestBody: Codable {
+public struct SecretScanningLocationPullRequestBody: Codable, Sendable {
     /// The API URL to get the pull request where the secret was detected.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/2846"
     public var pullRequestBodyUrl: String
@@ -44,7 +42,7 @@ extension SecretScanningLocationPullRequestBody {
 
 /// Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was
 /// detected in a comment on a discussion.
-public struct SecretScanningLocationDiscussionComment: Codable {
+public struct SecretScanningLocationDiscussionComment: Codable, Sendable {
     /// The API URL to get the discussion comment where the secret was detected.
     /// - Example: "https://github.com/community/community/discussions/39082#discussioncomment-4158232"
     public var discussionCommentUrl: String
@@ -69,7 +67,7 @@ extension SecretScanningLocationDiscussionComment {
 
 /// Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was
 /// detected in the title of a pull request.
-public struct SecretScanningLocationPullRequestTitle: Codable {
+public struct SecretScanningLocationPullRequestTitle: Codable, Sendable {
     /// The API URL to get the pull request where the secret was detected.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/2846"
     public var pullRequestTitleUrl: String
@@ -106,7 +104,7 @@ extension SecretScanningLocationPullRequestTitle {
 
 /// Represents a 'commit' secret scanning location type. This location type shows that a secret was detected inside
 /// a commit to a repository.
-public struct SecretScanningLocationCommit: Codable {
+public struct SecretScanningLocationCommit: Codable, Sendable {
     /// The file path in the repository
     /// - Example: "/example/secrets.txt"
     public var path: String
@@ -194,7 +192,7 @@ extension SecretScanningLocationCommit {
 
 /// Represents a 'discussion_body' secret scanning location type. This location type shows that a secret was
 /// detected in the body of a discussion.
-public struct SecretScanningLocationDiscussionBody: Codable {
+public struct SecretScanningLocationDiscussionBody: Codable, Sendable {
     /// The URL to the discussion where the secret was detected.
     /// - Example: "https://github.com/community/community/discussions/39082#discussion-4566270"
     public var discussionBodyUrl: String
@@ -219,7 +217,7 @@ extension SecretScanningLocationDiscussionBody {
 
 /// Represents a 'pull_request_review' secret scanning location type. This location type shows that a secret was
 /// detected in a review on a pull request.
-public struct SecretScanningLocationPullRequestReview: Codable {
+public struct SecretScanningLocationPullRequestReview: Codable, Sendable {
     /// The API URL to get the pull request review where the secret was detected.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/2846/reviews/80"
     public var pullRequestReviewUrl: String
@@ -256,7 +254,7 @@ extension SecretScanningLocationPullRequestReview {
 
 /// Represents a 'pull_request_review_comment' secret scanning location type. This location type shows that a secret
 /// was detected in a review comment on a pull request.
-public struct SecretScanningLocationPullRequestReviewComment: Codable {
+public struct SecretScanningLocationPullRequestReviewComment: Codable, Sendable {
     /// The API URL to get the pull request review comment where the secret was detected.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/comments/12"
     public var pullRequestReviewCommentUrl: String
@@ -293,7 +291,7 @@ extension SecretScanningLocationPullRequestReviewComment {
 
 /// Represents a 'discussion_title' secret scanning location type. This location type shows that a secret was
 /// detected in the title of a discussion.
-public struct SecretScanningLocationDiscussionTitle: Codable {
+public struct SecretScanningLocationDiscussionTitle: Codable, Sendable {
     /// The URL to the discussion where the secret was detected.
     /// - Example: "https://github.com/community/community/discussions/39082"
     public var discussionTitleUrl: String
@@ -318,7 +316,7 @@ extension SecretScanningLocationDiscussionTitle {
 
 /// Represents an 'issue_title' secret scanning location type. This location type shows that a secret was detected
 /// in the title of an issue.
-public struct SecretScanningLocationIssueTitle: Codable {
+public struct SecretScanningLocationIssueTitle: Codable, Sendable {
     /// The API URL to get the issue where the secret was detected.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/issues/1347"
     public var issueTitleUrl: String
@@ -355,7 +353,7 @@ extension SecretScanningLocationIssueTitle {
 
 /// Represents a 'wiki_commit' secret scanning location type. This location type shows that a secret was detected
 /// inside a commit to a repository wiki.
-public struct SecretScanningLocationWikiCommit: Codable {
+public struct SecretScanningLocationWikiCommit: Codable, Sendable {
     /// The file path of the wiki page
     /// - Example: "/example/Home.md"
     public var path: String
@@ -432,7 +430,7 @@ extension SecretScanningLocationWikiCommit {
 
 /// Represents an 'issue_comment' secret scanning location type. This location type shows that a secret was detected
 /// in a comment on an issue.
-public struct SecretScanningLocationIssueComment: Codable {
+public struct SecretScanningLocationIssueComment: Codable, Sendable {
     /// The API URL to get the issue comment where the secret was detected.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451"
     public var issueCommentUrl: String
@@ -469,7 +467,7 @@ extension SecretScanningLocationIssueComment {
 
 /// Represents an 'issue_body' secret scanning location type. This location type shows that a secret was detected in
 /// the body of an issue.
-public struct SecretScanningLocationIssueBody: Codable {
+public struct SecretScanningLocationIssueBody: Codable, Sendable {
     /// The API URL to get the issue where the secret was detected.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/issues/1347"
     public var issueBodyUrl: String
@@ -506,7 +504,7 @@ extension SecretScanningLocationIssueBody {
 
 /// Represents a 'pull_request_comment' secret scanning location type. This location type shows that a secret was
 /// detected in a comment on a pull request.
-public struct SecretScanningLocationPullRequestComment: Codable {
+public struct SecretScanningLocationPullRequestComment: Codable, Sendable {
     /// The API URL to get the pull request comment where the secret was detected.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451"
     public var pullRequestCommentUrl: String

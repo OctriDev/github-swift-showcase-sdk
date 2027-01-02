@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsMethods {
-    public struct ApiInsightsGetUserStatsOptions: Codable {
+    public struct ApiInsightsGetUserStatsOptions: Codable, Sendable {
         public var org: String
         public var userId: String
         public var minTimestamp: String
@@ -88,5 +88,66 @@ extension OrgsMethods {
                 SdkQueryParameter("actor_name_substring", value: options.actorNameSubstring),
             ], decoder: .json, operationId: "apiInsightsGetUserStats", options: requestOptions)
         return responseEnvelope.data
+    }
+
+    /// Get API usage statistics within an organization for a user broken down by the type of access. Under normal
+    /// conditions, you can expect API data to appear within 4–6 hours after making a request. During incidents or
+    /// periods of unusually high volume, it may take longer to show up.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - userId: The ID of the user to query for stats
+    ///   - minTimestamp: The minimum timestamp to query for stats. This is a
+    ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - maxTimestamp: The maximum timestamp to query for stats. Defaults to the
+    ///     time 30 days ago. This is a timestamp in [ISO
+    ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - direction: The direction to sort the results by.
+    ///   - sort: The property to sort the results by.
+    ///   - actorNameSubstring: Providing a substring will filter results where the
+    ///     actor name contains the substring. This is a case-insensitive search.
+    public static func apiInsightsGetUserStatsPaginated(
+        config: ClientConfig,
+        options: ApiInsightsGetUserStatsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ApiInsightsUserStatsItem, Swift.Error> {
+        sdkItems(
+            apiInsightsGetUserStatsPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ApiInsightsGetUserStatsPage: Sendable {
+        public let data: ApiInsightsUserStats
+        public let items: [ApiInsightsUserStatsItem]
+        public let hasMore: Bool
+    }
+
+    public static func apiInsightsGetUserStatsPages(
+        config: ClientConfig,
+        options: ApiInsightsGetUserStatsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ApiInsightsGetUserStatsPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await apiInsightsGetUserStats(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ApiInsightsGetUserStatsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

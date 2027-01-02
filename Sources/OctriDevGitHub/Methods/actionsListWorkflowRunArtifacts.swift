@@ -56,4 +56,90 @@ extension ActionsMethods {
             ], decoder: .json, operationId: "actionsListWorkflowRunArtifacts", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Lists artifacts for a workflow run. Anyone with read access to the repository can use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - runId: The unique identifier of the workflow run.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - name: The name field of an artifact. When specified, only artifacts with
+    ///     this name will be returned.
+    ///   - direction: The direction to sort the results by.
+    public static func actionsListWorkflowRunArtifactsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        runId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        name: String? = nil,
+        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Artifact, Swift.Error> {
+        sdkItems(
+            actionsListWorkflowRunArtifactsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                runId: runId,
+                perPage: perPage,
+                page: page,
+                name: name,
+                direction: direction,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsListWorkflowRunArtifactsPage: Sendable {
+        public let data: ActionsListWorkflowRunArtifactsResponse
+        public let items: [Artifact]
+        public let hasMore: Bool
+    }
+
+    public static func actionsListWorkflowRunArtifactsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        runId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        name: String? = nil,
+        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListWorkflowRunArtifactsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListWorkflowRunArtifacts(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    runId: runId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    name: name,
+                    direction: direction,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.artifacts
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListWorkflowRunArtifactsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

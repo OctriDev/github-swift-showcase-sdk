@@ -41,7 +41,7 @@ extension ProjectsMethods {
             ].joined(),
             config: config,
             query: [
-                SdkQueryParameter("fields", value: fields),
+                SdkQueryParameter("fields", object: fields, style: "form", explode: true),
             ],
             decoder: .json,
             operationId: "projectsGetUserItem",

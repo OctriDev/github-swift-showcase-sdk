@@ -41,43 +41,71 @@ extension ActionsMethods {
         return responseEnvelope.data
     }
 
-    /// Replaces the list of selected repositories that are enabled for GitHub Actions in an organization. To use this
-    /// endpoint, the organization permission policy for `enabled_repositories` must be configured to `selected`. For
-    /// more information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
+    /// Lists the selected repositories that are enabled for GitHub Actions in an organization. To use this endpoint,
+    /// the organization permission policy for `enabled_repositories` must be configured to `selected`. For more
+    /// information, see "Set GitHub Actions permissions for an organization." OAuth app tokens and personal access
     /// tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - selectedRepositoryIds: List of repository IDs to enable for GitHub
-    ///     Actions.
-    public static func actionsSetSelectedRepositoriesEnabledGithubActionsOrganization(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPaginated(
         config: ClientConfig,
         org: String,
-        selectedRepositoryIds: [Int],
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let requestBody = ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody(
-            selectedRepositoryIds: selectedRepositoryIds
-        )
-
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            ["/orgs/", sdkPathParameter("org", org), "/actions/permissions/repositories"].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .empty,
-            operationId: "actionsSetSelectedRepositoriesEnabledGithubActionsOrganization",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<Repository, Swift.Error> {
+        sdkItems(
+            actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequestBody: Encodable {
-    let selectedRepositoryIds: [Int]
+    public struct ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationPage: Sendable {
+        public let data: ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationResponse
+        public let items: [Repository]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+    public static func actionsListSelectedRepositoriesEnabledGithubActionsOrganizationPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.repositories
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListSelectedRepositoriesEnabledGithubActionsOrganizationPage(
+                        data: pageResponse,
+                        items: pageItems,
+                        hasMore: hasMore
+                    )
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

@@ -8,23 +8,23 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Returns the GitHub App associated with the authentication credentials used. To see how many app installations are
-/// associated with this GitHub App, see the `installations_count` in the response. For more details about your app's
-/// installations, see the "List installations for the authenticated app" endpoint. You must use a JWT to access this
-/// endpoint.
+    /// Returns the GitHub App associated with the authentication credentials used. To see how many app installations
+    /// are associated with this GitHub App, see the `installations_count` in the response. For more details about your
+    /// app's installations, see the "List installations for the authenticated app" endpoint. You must use a JWT to
+    /// access this endpoint.
     public func getAuthenticated(requestOptions: RequestOptions? = nil) async throws -> Integration {
         return try await AppsMethods.appsGetAuthenticated(config: config, requestOptions: requestOptions)
     }
 
-/// Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your app,
-/// see "Creating a GitHub App." You must use a JWT to access this endpoint.
+    /// Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your
+    /// app, see "Creating a GitHub App." You must use a JWT to access this endpoint.
     public func getWebhookConfigForApp(requestOptions: RequestOptions? = nil) async throws -> WebhookConfig {
         return try await AppsMethods.appsGetWebhookConfigForApp(config: config, requestOptions: requestOptions)
     }
 
-/// Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply `url` as
-/// a URI; `content_type` defaults to `form`, and `insecure_ssl` defaults to `0`. Authenticate with a GitHub App JWT to
-/// access this endpoint.
+    /// Updates the webhook configuration for a GitHub App, including its payload URL and delivery settings. Supply
+    /// `url` as a URI; `content_type` defaults to `form`, and `insecure_ssl` defaults to `0`. Authenticate with a
+    /// GitHub App JWT to access this endpoint.
     ///
     /// Updates the webhook configuration for a GitHub App. For more information about configuring a webhook for your
     /// app, see "Creating a GitHub App." You must use a JWT to access this endpoint.
@@ -45,8 +45,8 @@ extension AppsNamespace {
         )
     }
 
-/// Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must use a JWT to access this
-/// endpoint.
+    /// Returns a list of webhook deliveries for the webhook configured for a GitHub App. You must use a JWT to access
+    /// this endpoint.
     public func listWebhookDeliveries(
         perPage: Int? = nil,
         cursor: String? = nil,
@@ -62,9 +62,9 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify the delivery whose
-/// request, response, and delivery status you need to inspect. Authenticate with a GitHub App JWT to access this
-/// endpoint.
+    /// Retrieves a delivery for a webhook configured for a GitHub App. Use `delivery_id` to identify the delivery whose
+    /// request, response, and delivery status you need to inspect. Authenticate with a GitHub App JWT to access this
+    /// endpoint.
     ///
     /// Returns a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
     public func getWebhookDelivery(
@@ -78,8 +78,8 @@ extension AppsNamespace {
         )
     }
 
-/// Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id` to
-/// identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
+    /// Triggers a redelivery attempt for a delivery made by a webhook configured for a GitHub App. Supply `delivery_id`
+    /// to identify the delivery to attempt again. Authenticate with a GitHub App JWT to access this endpoint.
     ///
     /// Redeliver a delivery for the webhook configured for a GitHub App. You must use a JWT to access this endpoint.
     public func redeliverWebhookDelivery(
@@ -93,7 +93,7 @@ extension AppsNamespace {
         )
     }
 
-/// Lists all the pending installation requests for the authenticated GitHub App.
+    /// Lists all the pending installation requests for the authenticated GitHub App.
     public func listInstallationRequestsForAuthenticatedApp(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -107,9 +107,25 @@ extension AppsNamespace {
         )
     }
 
-/// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
-/// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
-/// permissions; authenticate with a GitHub App JWT to access this endpoint.
+    /// Lists all the pending installation requests for the authenticated GitHub App.
+    public func listInstallationRequestsForAuthenticatedAppPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IntegrationInstallationRequest, Swift.Error> {
+        return AppsMethods.appsListInstallationRequestsForAuthenticatedAppPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+}
+
+extension AppsNamespace {
+    /// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
+    /// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
+    /// permissions; authenticate with a GitHub App JWT to access this endpoint.
     ///
     /// The permissions the installation has are included under the `permissions` key. You must use a JWT to access this
     /// endpoint.
@@ -129,11 +145,32 @@ extension AppsNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension AppsNamespace {
-/// Enables an authenticated GitHub App to find an installation's information using the installation id. You must use a
-/// JWT to access this endpoint.
+    /// Lists installations for the authenticated GitHub App. Use `since` to filter for installations updated after a
+    /// timestamp, and use `page` and `per_page` to paginate the results. Each installation includes its granted
+    /// permissions; authenticate with a GitHub App JWT to access this endpoint.
+    ///
+    /// The permissions the installation has are included under the `permissions` key. You must use a JWT to access this
+    /// endpoint.
+    public func listInstallationsPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        since: Date? = nil,
+        outdated: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Installation, Swift.Error> {
+        return AppsMethods.appsListInstallationsPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            since: since,
+            outdated: outdated,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Enables an authenticated GitHub App to find an installation's information using the installation id. You must
+    /// use a JWT to access this endpoint.
     public func getInstallation(
         installationId: Int,
         requestOptions: RequestOptions? = nil
@@ -145,10 +182,10 @@ extension AppsNamespace {
         )
     }
 
-/// Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
-/// app's access to your account's resources, then we recommend the "[Suspend an app
-/// installation](https://docs.github.com/rest/apps/apps#suspend-an-app-installation)" endpoint. You must use a JWT to
-/// access this endpoint.
+    /// Uninstalls a GitHub App on a user, organization, or enterprise account. If you prefer to temporarily suspend an
+    /// app's access to your account's resources, then we recommend the "[Suspend an app
+    /// installation](https://docs.github.com/rest/apps/apps#suspend-an-app-installation)" endpoint. You must use a JWT
+    /// to access this endpoint.
     @discardableResult
     public func deleteInstallation(
         installationId: Int,
@@ -161,23 +198,24 @@ extension AppsNamespace {
         )
     }
 
-/// Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
-/// installation on an organization or individual account. Installation tokens expire one hour from the time you create
-/// them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new
-/// installation token. By default the installation token has access to all repositories that the installation can
-/// access. > [!NOTE] > Starting April 27, 2026, GitHub began a staged rollout of a stateless format (`ghs_APPID_JWT`)
-/// to all newly minted GitHub App installation tokens, making them more performant and improving the reliability of our
-/// API surface. If your application expects or relies on installation tokens being exactly 40 characters long, it may
-/// not handle this new token format correctly. You can now validate your apps and workflows using a temporary request
-/// header that lets you enable the token format on demand. For more information about the temporary header, see the
-/// GitHub blog. Optionally, you can use the `repositories` or `repository_ids` body parameters to specify individual
-/// repositories that the installation access token can access. If you don't use `repositories` or `repository_ids` to
-/// grant access to specific repositories, the installation access token will have access to all repositories that the
-/// installation was granted access to. The installation access token cannot be granted access to repositories that the
-/// installation was not granted access to. Up to 500 repositories can be listed in this manner. Optionally, use the
-/// `permissions` body parameter to specify the permissions that the installation access token should have. If
-/// `permissions` is not specified, the installation access token will have all of the permissions that were granted to
-/// the app. The installation access token cannot be granted permissions that the app…
+    /// Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's
+    /// installation on an organization or individual account. Installation tokens expire one hour from the time you
+    /// create them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new
+    /// installation token. By default the installation token has access to all repositories that the installation can
+    /// access. > [!NOTE] > Starting April 27, 2026, GitHub began a staged rollout of a stateless format
+    /// (`ghs_APPID_JWT`) to all newly minted GitHub App installation tokens, making them more performant and improving
+    /// the reliability of our API surface. If your application expects or relies on installation tokens being exactly
+    /// 40 characters long, it may not handle this new token format correctly. You can now validate your apps and
+    /// workflows using a temporary request header that lets you enable the token format on demand. For more information
+    /// about the temporary header, see the GitHub blog. Optionally, you can use the `repositories` or `repository_ids`
+    /// body parameters to specify individual repositories that the installation access token can access. If you don't
+    /// use `repositories` or `repository_ids` to grant access to specific repositories, the installation access token
+    /// will have access to all repositories that the installation was granted access to. The installation access token
+    /// cannot be granted access to repositories that the installation was not granted access to. Up to 500 repositories
+    /// can be listed in this manner. Optionally, use the `permissions` body parameter to specify the permissions that
+    /// the installation access token should have. If `permissions` is not specified, the installation access token will
+    /// have all of the permissions that were granted to the app. The installation access token cannot be granted
+    /// permissions that the app…
     public func createInstallationAccessToken(
         installationId: Int,
         repositories: [String]? = nil,
@@ -195,9 +233,9 @@ extension AppsNamespace {
         )
     }
 
-/// Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the
-/// account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is blocked
-/// for that account. You must use a JWT to access this endpoint.
+    /// Suspends a GitHub App on a user, organization, or enterprise account, which blocks the app from accessing the
+    /// account's resources. When a GitHub App is suspended, the app's access to the GitHub API or webhook events is
+    /// blocked for that account. You must use a JWT to access this endpoint.
     @discardableResult
     public func suspendInstallation(
         installationId: Int,
@@ -210,7 +248,7 @@ extension AppsNamespace {
         )
     }
 
-/// Removes a GitHub App installation suspension. You must use a JWT to access this endpoint.
+    /// Removes a GitHub App installation suspension. You must use a JWT to access this endpoint.
     @discardableResult
     public func unsuspendInstallation(
         installationId: Int,

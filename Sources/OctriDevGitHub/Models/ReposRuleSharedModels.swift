@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReposRule domain models
-
-public indirect enum RuleSuiteRuleEvaluationsItemMetadata {
+public indirect enum RuleSuiteRuleEvaluationsItemMetadata: Sendable {
     case ruleSuitePullRequest(RuleSuitePullRequest)
     case ruleSuiteRequiredStatusChecks(RuleSuiteRequiredStatusChecks)
     /// A member whose `rule_type` names no branch this SDK knows, kept as received.
@@ -73,7 +71,7 @@ extension RuleSuiteRuleEvaluationsItemMetadata {
 
 public typealias RuleSuites = [RuleSuitesItem]
 
-public struct RuleSuitesItem: Codable {
+public struct RuleSuitesItem: Codable, Sendable {
     /// The unique identifier of the rule insight.
     public var id: Int?
     /// The number that identifies the user.
@@ -162,9 +160,7 @@ extension RuleSuitesItem {
     }
 }
 
-/// Required object value serialized in the `rule_evaluations[]` wire field.
-public struct RuleSuiteRuleEvaluationsItem: Codable {
-    /// Optional object value serialized in the `rule_source` wire field.
+public struct RuleSuiteRuleEvaluationsItem: Codable, Sendable {
     public var ruleSource: RuleSuiteRuleEvaluationsItemRuleSource?
     /// The enforcement level of this rule source.
     public var enforcement: RuleSuiteRuleEvaluationsItemEnforcement?
@@ -216,10 +212,9 @@ extension RuleSuiteRuleEvaluationsItem {
 }
 
 /// Metadata for a pull request rule evaluation result.
-public struct RuleSuitePullRequest: Codable {
+public struct RuleSuitePullRequest: Codable, Sendable {
     /// The pull request associated with the rule evaluation.
     public var pullRequest: RuleSuitePullRequestPullRequest?
-    /// Optional enumerated value serialized in the `rule_type` wire field.
     public var ruleType: RuleSuitePullRequestRuleType?
 
     enum CodingKeys: String, CodingKey {
@@ -251,7 +246,7 @@ extension RuleSuitePullRequest {
 }
 
 /// The user who submitted the review.
-public struct RuleSuitePullRequestPullRequestReviewsItemUser: Codable {
+public struct RuleSuitePullRequestPullRequestReviewsItemUser: Codable, Sendable {
     /// The unique identifier of the user.
     public var id: Int?
     /// The handle for the GitHub user account.
@@ -281,8 +276,7 @@ extension RuleSuitePullRequestPullRequestReviewsItemUser {
     }
 }
 
-/// Required object value serialized in the `checks[]` wire field.
-public struct RuleSuiteRequiredStatusChecksChecksItem: Codable {
+public struct RuleSuiteRequiredStatusChecksChecksItem: Codable, Sendable {
     /// The unique identifier of the status check.
     public var id: Int?
     /// The context name of the status check.
@@ -329,7 +323,7 @@ extension RuleSuiteRequiredStatusChecksChecksItem {
 }
 
 /// The GitHub App associated with the status check.
-public struct RuleSuiteRequiredStatusChecksChecksItemApp: Codable {
+public struct RuleSuiteRequiredStatusChecksChecksItemApp: Codable, Sendable {
     /// The unique identifier of the GitHub App.
     public var id: Int?
     /// The slug of the GitHub App.
@@ -360,7 +354,7 @@ extension RuleSuiteRequiredStatusChecksChecksItemApp {
 }
 
 /// Response
-public struct RuleSuite: Codable, SdkResource {
+public struct RuleSuite: Codable, Sendable, SdkResource {
     /// The unique identifier of the rule insight.
     public var id: Int?
     /// The number that identifies the user.
@@ -377,7 +371,6 @@ public struct RuleSuite: Codable, SdkResource {
     public var repositoryId: Int?
     /// The name of the repository without the `.git` extension.
     public var repositoryName: String?
-    /// Optional `date-time`-formatted value serialized in the `pushed_at` wire field.
     /// - Example: "2011-01-26T19:06:43Z"
     public var pushedAt: Date?
     /// The result of the rule evaluations for rules with the `active` enforcement status.
@@ -459,10 +452,9 @@ extension RuleSuite {
 }
 
 /// Metadata for a required status checks rule evaluation result.
-public struct RuleSuiteRequiredStatusChecks: Codable {
+public struct RuleSuiteRequiredStatusChecks: Codable, Sendable {
     /// The status checks associated with the rule evaluation.
     public var checks: [RuleSuiteRequiredStatusChecksChecksItem]?
-    /// Optional enumerated value serialized in the `rule_type` wire field.
     public var ruleType: RuleSuiteRequiredStatusChecksRuleType?
 
     enum CodingKeys: String, CodingKey {
@@ -494,7 +486,7 @@ extension RuleSuiteRequiredStatusChecks {
 }
 
 /// The user who provided proof of presence. Null if no proof of presence was recorded.
-public struct RuleSuitePullRequestPullRequestProofOfPresenceVerifier: Codable {
+public struct RuleSuitePullRequestPullRequestProofOfPresenceVerifier: Codable, Sendable {
     /// The unique identifier of the user.
     public var id: Int?
     /// The handle for the GitHub user account.
@@ -524,8 +516,7 @@ extension RuleSuitePullRequestPullRequestProofOfPresenceVerifier {
     }
 }
 
-/// Required object value serialized in the `reviews[]` wire field.
-public struct RuleSuitePullRequestPullRequestReviewsItem: Codable {
+public struct RuleSuitePullRequestPullRequestReviewsItem: Codable, Sendable {
     /// The unique identifier of the review.
     public var id: Int?
     /// The user who submitted the review.
@@ -555,8 +546,7 @@ extension RuleSuitePullRequestPullRequestReviewsItem {
     }
 }
 
-/// Optional object value serialized in the `rule_source` wire field.
-public struct RuleSuiteRuleEvaluationsItemRuleSource: Codable {
+public struct RuleSuiteRuleEvaluationsItemRuleSource: Codable, Sendable {
     /// The type of rule source.
     public var type: String?
     /// The ID of the rule source.

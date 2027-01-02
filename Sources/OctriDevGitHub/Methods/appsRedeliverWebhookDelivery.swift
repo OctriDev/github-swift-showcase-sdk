@@ -28,32 +28,4 @@ extension AppsMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists all the pending installation requests for the authenticated GitHub App.
-    ///
-    /// - Parameters:
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func appsListInstallationRequestsForAuthenticatedApp(
-        config: ClientConfig,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [IntegrationInstallationRequest] {
-        let responseEnvelope: SdkResponse<[IntegrationInstallationRequest]> = try await sdkRequest(
-            "GET",
-            "/app/installation-requests",
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "appsListInstallationRequestsForAuthenticatedApp",
-            options: requestOptions,
-            errors: ["401": BasicError.self])
-        return responseEnvelope.sdkResources()
-    }
 }

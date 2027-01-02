@@ -3,36 +3,23 @@
 
 import Foundation
 
-// Search domain models
-
 /// Code Search Result Item
-public struct CodeSearchResultItem: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct CodeSearchResultItem: Codable, Sendable {
     public var name: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `git_url` wire field.
     public var gitUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Minimal Repository
     public var repository: MinimalRepository
-    /// Required `number` value serialized in the `score` wire field.
     public var score: Double
-    /// Optional `integer` value serialized in the `file_size` wire field.
     public var fileSize: Int?
-    /// Optional `string` value serialized in the `language` wire field.
     public var language: String?
-    /// Optional `date-time`-formatted value serialized in the `last_modified_at` wire field.
     public var lastModifiedAt: Date?
-    /// Optional array value serialized in the `line_numbers` wire field.
     /// - Example: ["73..77","77..78"]
     public var lineNumbers: [String]?
-    /// Optional array value serialized in the `text_matches` wire field.
+    /// Search Result Text Matches
     public var textMatches: SearchResultTextMatches?
 
     enum CodingKeys: String, CodingKey {

@@ -7,23 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct IssuesUpdateResponse: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct IssuesUpdateResponse: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the issue
     /// - Example: "https://api.github.com/repositories/42/issues/1"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
-    /// Required `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Number uniquely identifying the issue within its repository
     /// - Example: 42
@@ -45,15 +38,10 @@ public struct IssuesUpdateResponse: Codable {
     public var assignee: NullableSimpleUser?
     /// A collection of related issues and pull requests.
     public var milestone: NullableMilestone?
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     public var closedAt: Date?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// The reason for the current state
     /// - Example: "not_planned"
@@ -62,21 +50,14 @@ public struct IssuesUpdateResponse: Codable {
     /// - Example: "It looks like the new widget form is broken on Safari. When I try and create the widget, Safari
     /// crashes. This is reproducible on 10.8, but not 10.9. Maybe a browser bug?"
     public var body: String? = .none
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]? = .none
-    /// Optional `string` value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: String? = .none
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: IssuePullRequest? = .none
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool? = .none
     /// A GitHub user.
     public var closedBy: NullableSimpleUser? = .none
-    /// Optional `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String? = .none
-    /// Optional `string` value serialized in the `body_text` wire field.
     public var bodyText: String? = .none
-    /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
     public var timelineUrl: String? = .none
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -90,17 +71,16 @@ public struct IssuesUpdateResponse: Codable {
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation? = .none
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reaction Rollup
     public var reactions: ReactionRollup? = .none
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary? = .none
     /// URL to get the parent issue of this issue, if it is a sub-issue
     public var parentIssueUrl: String? = .none
     /// Comments provide a way for people to collaborate on an issue.
     public var pinnedComment: NullableIssueComment? = .none
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary? = .none
-    /// Optional array value serialized in the `issue_field_values` wire field.
     public var issueFieldValues: [IssueFieldValue]? = .none
     /// Pending suggestions for each suggestible field (`type`, `issue_field_values`, `labels`, `assignees`,
     /// `state`) the request touched. Omitted for fields not in the request or with no pending or ignored
@@ -363,7 +343,7 @@ extension IssuesUpdateResponse {
     }
 }
 
-public indirect enum IssuesCreateRequestBodyTitle {
+public indirect enum IssuesCreateRequestBodyTitle: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -409,7 +389,7 @@ extension IssuesCreateRequestBodyTitle: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct IssuesSetLabelsRequestBodyWithObjectListLabelsLabelsItem: Codable {
+public struct IssuesSetLabelsRequestBodyWithObjectListLabelsLabelsItem: Codable, Sendable {
     public var name: String
 
     enum CodingKeys: String, CodingKey {
@@ -428,7 +408,7 @@ extension IssuesSetLabelsRequestBodyWithObjectListLabelsLabelsItem {
     }
 }
 
-public struct IssuesUpdateRequestBodyIssueFieldValuesItem: Codable {
+public struct IssuesUpdateRequestBodyIssueFieldValuesItem: Codable, Sendable {
     /// The ID of the issue field to set
     public var fieldId: Int
     /// The value to set for the field. For multi-select fields, provide an array of option names.
@@ -485,7 +465,7 @@ public struct IssuesUpdateRequestBodyIssueFieldValuesItemConfidence: SdkOpenEnum
     public static let high: Self = "high"
 }
 
-public struct IssuesSetLabelsRequestBodyObjectListItem: Codable {
+public struct IssuesSetLabelsRequestBodyObjectListItem: Codable, Sendable {
     public var name: String
 
     enum CodingKeys: String, CodingKey {
@@ -504,7 +484,7 @@ extension IssuesSetLabelsRequestBodyObjectListItem {
     }
 }
 
-public indirect enum IssuesUpdateRequestBodyMilestone {
+public indirect enum IssuesUpdateRequestBodyMilestone: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -550,7 +530,7 @@ extension IssuesUpdateRequestBodyMilestone: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct IssuesUpdateResponseSuggestionsTypeItem: Codable {
+public struct IssuesUpdateResponseSuggestionsTypeItem: Codable, Sendable {
     public var value: String?
     public var rationale: String?
     public var suggest: Bool?
@@ -604,4 +584,13 @@ public struct IssuesUpdateResponseSuggestionsTypeItemConfidence: SdkOpenEnum {
     public static let low: Self = "low"
     public static let medium: Self = "medium"
     public static let high: Self = "high"
+}
+
+public struct IssuesUpdateResponseSuggestionsTypeItemIgnoredReason: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let alreadyApplied: Self = "already_applied"
+    public static let issueAlreadyClosed: Self = "issue_already_closed"
 }

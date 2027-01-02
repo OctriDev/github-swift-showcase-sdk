@@ -3,10 +3,8 @@
 
 import Foundation
 
-// CodeQuality domain models
-
 /// Configuration for code quality setup.
-public struct CodeQualitySetup: Codable, SdkResource {
+public struct CodeQualitySetup: Codable, Sendable, SdkResource {
     /// Code quality setup has been configured or not.
     public var state: CodeQualitySetupState?
     /// Languages to be analyzed.
@@ -75,7 +73,7 @@ extension CodeQualitySetup {
 
 /// You can use `run_url` to track the status of the run. This includes a property status and conclusion. You should
 /// not rely on this always being an actions workflow run object.
-public struct CodeQualitySetupUpdateResponse: Codable {
+public struct CodeQualitySetupUpdateResponse: Codable, Sendable {
     /// ID of the corresponding run.
     public var runId: Int?
     /// URL of the corresponding run.
@@ -101,7 +99,7 @@ extension CodeQualitySetupUpdateResponse {
 }
 
 /// Configuration for code quality setup.
-public struct CodeQualitySetupUpdate: Codable {
+public struct CodeQualitySetupUpdate: Codable, Sendable {
     /// The desired state of code quality setup.
     public var state: CodeQualitySetupUpdateState?
     /// Runner type to be used.
@@ -125,7 +123,7 @@ public struct CodeQualitySetupUpdate: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case runnerLabel = "runner_label"
     }
 
@@ -170,7 +168,7 @@ extension CodeQualitySetupUpdate {
 }
 
 /// Code quality finding
-public struct CodeQualityFinding: Codable, SdkResource {
+public struct CodeQualityFinding: Codable, Sendable, SdkResource {
     /// The finding number.
     public var number: Int
     /// State of the code quality finding.
@@ -238,7 +236,7 @@ extension CodeQualityFinding {
 }
 
 /// Code quality file location
-public struct CodeQualityFindingLocation: Codable {
+public struct CodeQualityFindingLocation: Codable, Sendable {
     /// The file path where the finding was detected.
     public var path: String
     /// The line number where the finding starts.
@@ -285,7 +283,7 @@ extension CodeQualityFindingLocation {
 }
 
 /// Code quality rule
-public struct CodeQualityFindingRule: Codable {
+public struct CodeQualityFindingRule: Codable, Sendable {
     /// A unique identifier for the rule used to detect the finding.
     public var id: String
     /// The name of the rule used to detect the finding.
@@ -338,7 +336,7 @@ extension CodeQualityFindingRule {
 }
 
 /// Code quality finding message
-public struct CodeQualityFindingMessage: Codable {
+public struct CodeQualityFindingMessage: Codable, Sendable {
     /// The message text of the code quality finding.
     public var text: String
     /// The message text of the code quality finding in markdown format.
@@ -404,7 +402,6 @@ public struct CodeQualitySetupUpdateAiFindingsOption: SdkOpenEnum {
     public static let onPush: Self = "on_push"
 }
 
-/// Required enumerated value serialized in the `languages[]` wire field.
 public struct CodeQualitySetupLanguagesItem: SdkOpenEnum {
     public let rawValue: String
 
@@ -480,7 +477,6 @@ public struct CodeQualityFindingRuleCategory: SdkOpenEnum {
     public static let reliability: Self = "reliability"
 }
 
-/// Required enumerated value serialized in the `languages[]` wire field.
 public struct CodeQualitySetupUpdateLanguagesItem: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,29 +3,16 @@
 
 import Foundation
 
-// WebhookIssuesDemilestoned domain models
-
-/// Required object value serialized in the `reactions` wire field.
-public struct WebhookIssuesDemilestonedIssueReactions: Codable {
-    /// Required `integer` value serialized in the `+1` wire field.
+public struct WebhookIssuesDemilestonedIssueReactions: Codable, Sendable {
     public var plus1: Int
-    /// Required `integer` value serialized in the `-1` wire field.
     public var minus1: Int
-    /// Required `integer` value serialized in the `confused` wire field.
     public var confused: Int
-    /// Required `integer` value serialized in the `eyes` wire field.
     public var eyes: Int
-    /// Required `integer` value serialized in the `heart` wire field.
     public var heart: Int
-    /// Required `integer` value serialized in the `hooray` wire field.
     public var hooray: Int
-    /// Required `integer` value serialized in the `laugh` wire field.
     public var laugh: Int
-    /// Required `integer` value serialized in the `rocket` wire field.
     public var rocket: Int
-    /// Required `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -84,9 +71,7 @@ extension WebhookIssuesDemilestonedIssueReactions {
     }
 }
 
-/// Typed representation of the `WebhookIssuesDemilestoned` API schema.
-public struct WebhookIssuesDemilestoned: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssuesDemilestoned: Codable, Sendable {
     public var action: WebhookIssuesDemilestonedAction
     /// The issue itself.
     public var issue: WebhookIssuesDemilestonedIssue
@@ -154,19 +139,14 @@ extension WebhookIssuesDemilestoned {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookIssuesDemilestonedIssueLabelsItem: Codable {
+public struct WebhookIssuesDemilestonedIssueLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -216,78 +196,44 @@ extension WebhookIssuesDemilestonedIssueLabelsItem {
 }
 
 /// The set of permissions for the GitHub app
-public struct WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissions: Codable {
-    /// Optional enumerated value serialized in the `actions` wire field.
+public struct WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissions: Codable, Sendable {
     public var actions: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsActions?
-    /// Optional enumerated value serialized in the `administration` wire field.
     public var administration: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsAdministration?
-    /// Optional enumerated value serialized in the `checks` wire field.
     public var checks: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsChecks?
-    /// Optional enumerated value serialized in the `content_references` wire field.
     public var contentReferences: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsContentReferences?
-    /// Optional enumerated value serialized in the `contents` wire field.
     public var contents: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsContents?
-    /// Optional enumerated value serialized in the `deployments` wire field.
     public var deployments: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsDeployments?
-    /// Optional enumerated value serialized in the `discussions` wire field.
     public var discussions: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsDiscussions?
-    /// Optional enumerated value serialized in the `emails` wire field.
     public var emails: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsEmails?
-    /// Optional enumerated value serialized in the `environments` wire field.
     public var environments: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsEnvironments?
-    /// Optional enumerated value serialized in the `issues` wire field.
     public var issues: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsIssues?
-    /// Optional enumerated value serialized in the `keys` wire field.
     public var keys: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsKeys?
-    /// Optional enumerated value serialized in the `members` wire field.
     public var members: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsMembers?
-    /// Optional enumerated value serialized in the `metadata` wire field.
     public var metadata: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsMetadata?
-    /// Optional enumerated value serialized in the `organization_administration` wire field.
     public var organizationAdministration:
         WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationAdministration?
-    /// Optional enumerated value serialized in the `organization_hooks` wire field.
     public var organizationHooks: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationHooks?
-    /// Optional enumerated value serialized in the `organization_packages` wire field.
     public var organizationPackages: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPackages?
-    /// Optional enumerated value serialized in the `organization_plan` wire field.
     public var organizationPlan: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationPlan?
-    /// Optional enumerated value serialized in the `organization_projects` wire field.
     public var organizationProjects: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationProjects?
-    /// Optional enumerated value serialized in the `organization_secrets` wire field.
     public var organizationSecrets: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSecrets?
-    /// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
     public var organizationSelfHostedRunners:
         WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners?
-    /// Optional enumerated value serialized in the `organization_user_blocking` wire field.
     public var organizationUserBlocking:
         WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking?
-    /// Optional enumerated value serialized in the `packages` wire field.
     public var packages: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPackages?
-    /// Optional enumerated value serialized in the `pages` wire field.
     public var pages: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPages?
-    /// Optional enumerated value serialized in the `pull_requests` wire field.
     public var pullRequests: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsPullRequests?
-    /// Optional enumerated value serialized in the `repository_hooks` wire field.
     public var repositoryHooks: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryHooks?
-    /// Optional enumerated value serialized in the `repository_projects` wire field.
     public var repositoryProjects: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsRepositoryProjects?
-    /// Optional enumerated value serialized in the `secret_scanning_alerts` wire field.
     public var secretScanningAlerts: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecretScanningAlerts?
-    /// Optional enumerated value serialized in the `secrets` wire field.
     public var secrets: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecrets?
-    /// Optional enumerated value serialized in the `security_events` wire field.
     public var securityEvents: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityEvents?
-    /// Optional enumerated value serialized in the `security_scanning_alert` wire field.
     public var securityScanningAlert:
         WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSecurityScanningAlert?
-    /// Optional enumerated value serialized in the `single_file` wire field.
     public var singleFile: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsSingleFile?
-    /// Optional enumerated value serialized in the `statuses` wire field.
     public var statuses: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsStatuses?
-    /// Optional enumerated value serialized in the `vulnerability_alerts` wire field.
     public var vulnerabilityAlerts: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts?
-    /// Optional enumerated value serialized in the `workflows` wire field.
     public var workflows: WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissionsWorkflows?
 
     enum CodingKeys: String, CodingKey {
@@ -443,5 +389,234 @@ extension WebhookIssuesDemilestonedIssuePerformedViaGithubAppPermissions {
         self.statuses = try container.sdkDecodeIfPresent(.statuses)
         self.vulnerabilityAlerts = try container.sdkDecodeIfPresent(.vulnerabilityAlerts)
         self.workflows = try container.sdkDecodeIfPresent(.workflows)
+    }
+}
+
+/// The issue itself.
+public struct WebhookIssuesDemilestonedIssue: Codable, Sendable {
+    public var activeLockReason: WebhookIssuesDemilestonedIssueActiveLockReason?
+    public var assignees: [WebhookIssuesDemilestonedIssueAssigneesItem?]
+    /// How the author is associated with the repository.
+    public var authorAssociation: WebhookIssuesDemilestonedIssueAuthorAssociation
+    /// Contents of the issue
+    public var body: String?
+    public var closedAt: Date?
+    public var comments: Int
+    public var commentsUrl: String
+    public var createdAt: Date
+    public var eventsUrl: String
+    public var htmlUrl: String
+    public var id: Int
+    public var labelsUrl: String
+    /// A collection of related issues and pull requests.
+    public var milestone: WebhookIssuesDemilestonedIssueMilestone?
+    public var nodeId: String
+    public var number: Int
+    /// Reactions
+    public var reactions: WebhookIssuesDemilestonedIssueReactions
+    public var repositoryUrl: String
+    /// Title of the issue
+    public var title: String
+    public var updatedAt: Date
+    /// URL for the issue
+    public var url: String
+    /// User
+    public var user: WebhookIssuesDemilestonedIssueUser?
+    /// User
+    public var assignee: WebhookIssuesDemilestonedIssueAssignee?
+    public var draft: Bool?
+    public var labels: [WebhookIssuesDemilestonedIssueLabelsItem?]?
+    public var locked: Bool?
+    /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
+    /// accounts and granted access to specific repositories. They come with granular permissions and built-in
+    /// webhooks. GitHub apps are first class actors within GitHub.
+    public var performedViaGithubApp: WebhookIssuesDemilestonedIssuePerformedViaGithubApp?
+    public var pullRequest: WebhookIssuesDemilestonedIssuePullRequest?
+    /// Comments provide a way for people to collaborate on an issue.
+    public var pinnedComment: NullableIssueComment?
+    /// Sub-issues Summary
+    public var subIssuesSummary: SubIssuesSummary?
+    /// Issue Dependencies Summary
+    public var issueDependenciesSummary: IssueDependenciesSummary?
+    public var issueFieldValues: [IssueFieldValue]?
+    /// State of the issue; either 'open' or 'closed'
+    public var state: WebhookIssuesDemilestonedIssueState?
+    public var stateReason: String?
+    public var timelineUrl: String?
+    /// The type assigned to the issue. This is only present for issues in repositories where issue types are
+    /// supported.
+    public var type: IssueType?
+
+    enum CodingKeys: String, CodingKey {
+        case activeLockReason = "active_lock_reason"
+        case assignees
+        case authorAssociation = "author_association"
+        case body
+        case closedAt = "closed_at"
+        case comments
+        case commentsUrl = "comments_url"
+        case createdAt = "created_at"
+        case eventsUrl = "events_url"
+        case htmlUrl = "html_url"
+        case id
+        case labelsUrl = "labels_url"
+        case milestone
+        case nodeId = "node_id"
+        case number
+        case reactions
+        case repositoryUrl = "repository_url"
+        case title
+        case updatedAt = "updated_at"
+        case url
+        case user
+        case assignee
+        case draft
+        case labels
+        case locked
+        case performedViaGithubApp = "performed_via_github_app"
+        case pullRequest = "pull_request"
+        case pinnedComment = "pinned_comment"
+        case subIssuesSummary = "sub_issues_summary"
+        case issueDependenciesSummary = "issue_dependencies_summary"
+        case issueFieldValues = "issue_field_values"
+        case state
+        case stateReason = "state_reason"
+        case timelineUrl = "timeline_url"
+        case type
+    }
+
+    public init(
+        activeLockReason: WebhookIssuesDemilestonedIssueActiveLockReason?,
+        assignees: [WebhookIssuesDemilestonedIssueAssigneesItem?],
+        authorAssociation: WebhookIssuesDemilestonedIssueAuthorAssociation,
+        body: String?,
+        closedAt: Date?,
+        comments: Int,
+        commentsUrl: String,
+        createdAt: Date,
+        eventsUrl: String,
+        htmlUrl: String,
+        id: Int,
+        labelsUrl: String,
+        milestone: WebhookIssuesDemilestonedIssueMilestone?,
+        nodeId: String,
+        number: Int,
+        reactions: WebhookIssuesDemilestonedIssueReactions,
+        repositoryUrl: String,
+        title: String,
+        updatedAt: Date,
+        url: String,
+        user: WebhookIssuesDemilestonedIssueUser?,
+        assignee: WebhookIssuesDemilestonedIssueAssignee? = nil,
+        draft: Bool? = nil,
+        labels: [WebhookIssuesDemilestonedIssueLabelsItem?]? = nil,
+        locked: Bool? = nil,
+        performedViaGithubApp: WebhookIssuesDemilestonedIssuePerformedViaGithubApp? = nil,
+        pullRequest: WebhookIssuesDemilestonedIssuePullRequest? = nil,
+        pinnedComment: NullableIssueComment? = nil,
+        subIssuesSummary: SubIssuesSummary? = nil,
+        issueDependenciesSummary: IssueDependenciesSummary? = nil,
+        issueFieldValues: [IssueFieldValue]? = nil,
+        state: WebhookIssuesDemilestonedIssueState? = nil,
+        stateReason: String? = nil,
+        timelineUrl: String? = nil,
+        type: IssueType? = nil
+    ) throws {
+        self.activeLockReason = activeLockReason
+        self.assignees = assignees
+        self.authorAssociation = authorAssociation
+        self.body = body
+        self.closedAt = closedAt
+        self.comments = comments
+        self.commentsUrl = commentsUrl
+        self.createdAt = createdAt
+        self.eventsUrl = eventsUrl
+        self.htmlUrl = htmlUrl
+        self.id = id
+        self.labelsUrl = labelsUrl
+        self.milestone = milestone
+        self.nodeId = nodeId
+        self.number = number
+        self.reactions = reactions
+        self.repositoryUrl = repositoryUrl
+        self.title = title
+        self.updatedAt = updatedAt
+        self.url = url
+        self.user = user
+        self.assignee = assignee
+        self.draft = draft
+        self.labels = labels
+        self.locked = locked
+        self.performedViaGithubApp = performedViaGithubApp
+        self.pullRequest = pullRequest
+        self.pinnedComment = pinnedComment
+        self.subIssuesSummary = subIssuesSummary
+        self.issueDependenciesSummary = issueDependenciesSummary
+        self.issueFieldValues = issueFieldValues
+        self.state = state
+        self.stateReason = stateReason
+        self.timelineUrl = timelineUrl
+        self.type = type
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookIssuesDemilestonedIssue {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.activeLockReason = try container.sdkDecodeIfPresent(.activeLockReason)
+        self.assignees = try container.sdkDecodeRequired(.assignees)
+        self.authorAssociation = try container.sdkDecodeRequired(.authorAssociation)
+        self.body = try container.sdkDecodeIfPresent(.body)
+        self.closedAt = try container.sdkDecodeIfPresent(.closedAt)
+        self.comments = try container.sdkDecodeRequired(.comments)
+        self.commentsUrl = try container.sdkDecodeRequired(.commentsUrl)
+        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        self.eventsUrl = try container.sdkDecodeRequired(.eventsUrl)
+        self.htmlUrl = try container.sdkDecodeRequired(.htmlUrl)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.labelsUrl = try container.sdkDecodeRequired(.labelsUrl)
+        self.milestone = try container.sdkDecodeIfPresent(.milestone)
+        self.nodeId = try container.sdkDecodeRequired(.nodeId)
+        self.number = try container.sdkDecodeRequired(.number)
+        self.reactions = try container.sdkDecodeRequired(.reactions)
+        self.repositoryUrl = try container.sdkDecodeRequired(.repositoryUrl)
+        self.title = try container.sdkDecodeRequired(.title)
+        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        self.url = try container.sdkDecodeRequired(.url)
+        self.user = try container.sdkDecodeIfPresent(.user)
+        self.assignee = try container.sdkDecodeIfPresent(.assignee)
+        self.draft = try container.sdkDecodeIfPresent(.draft)
+        self.labels = try container.sdkDecodeIfPresent(.labels)
+        self.locked = try container.sdkDecodeIfPresent(.locked)
+        self.performedViaGithubApp = try container.sdkDecodeIfPresent(.performedViaGithubApp)
+        self.pullRequest = try container.sdkDecodeIfPresent(.pullRequest)
+        self.pinnedComment = try container.sdkDecodeIfPresent(.pinnedComment)
+        self.subIssuesSummary = try container.sdkDecodeIfPresent(.subIssuesSummary)
+        self.issueDependenciesSummary = try container.sdkDecodeIfPresent(.issueDependenciesSummary)
+        self.issueFieldValues = try container.sdkDecodeIfPresent(.issueFieldValues)
+        self.state = try container.sdkDecodeIfPresent(.state)
+        self.stateReason = try container.sdkDecodeIfPresent(.stateReason)
+        self.timelineUrl = try container.sdkDecodeIfPresent(.timelineUrl)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookIssuesDemilestonedIssue {
+    func sdkValidateConstraints() throws {
+        if let value = self.closedAt {
+            try sdkValidateDateTime("closed_at", sdkWireString(value))
+        }
+            try sdkValidateUri("comments_url", self.commentsUrl)
+            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+            try sdkValidateUri("events_url", self.eventsUrl)
+            try sdkValidateUri("html_url", self.htmlUrl)
+            try sdkValidateUri("repository_url", self.repositoryUrl)
+            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+            try sdkValidateUri("url", self.url)
+        if let value = self.timelineUrl {
+            try sdkValidateUri("timeline_url", value)
+        }
     }
 }

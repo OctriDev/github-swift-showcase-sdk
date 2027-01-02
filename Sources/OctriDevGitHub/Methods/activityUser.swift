@@ -46,28 +46,70 @@ extension ActivityMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Whether the authenticated user has starred the repository.
+    /// Lists repositories the authenticated user has starred. This endpoint supports the following custom media types.
+    /// For more information, see "Media types." - **`application/vnd.github.star+json`**: Includes a timestamp of when
+    /// the star was created.
     ///
     /// - Parameters:
-    ///   - owner: The account owner of the repository. The name is not case
-    ///     sensitive.
-    ///   - repo: The name of the repository without the `.git` extension. The name is
-    ///     not case sensitive.
-    public static func activityCheckRepoIsStarredByAuthenticatedUser(
+    ///   - sort: The property to sort the results by. `created` means when the
+    ///     repository was starred. `updated` means when the repository was last pushed
+    ///     to.
+    ///   - direction: The direction to sort the results by.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func activityListReposStarredByAuthenticatedUserPaginated(
         config: ClientConfig,
-        owner: String,
-        repo: String,
+        sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
+        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "GET",
-            ["/user/starred/", sdkPathParameter("owner", owner), "/", sdkPathParameter("repo", repo)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "activityCheckRepoIsStarredByAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<Repository, Swift.Error> {
+        sdkItems(
+            activityListReposStarredByAuthenticatedUserPages(
+                config: config,
+                sort: sort,
+                direction: direction,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityListReposStarredByAuthenticatedUserPage: Sendable {
+        public let data: [Repository]
+        public let items: [Repository]
+        public let hasMore: Bool
+    }
+
+    public static func activityListReposStarredByAuthenticatedUserPages(
+        config: ClientConfig,
+        sort: ActivityListReposStarredByAuthenticatedUserSort? = nil,
+        direction: SecurityAdvisoriesListGlobalAdvisoriesDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListReposStarredByAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityListReposStarredByAuthenticatedUser(
+                    config: config,
+                    sort: sort,
+                    direction: direction,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ActivityListReposStarredByAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

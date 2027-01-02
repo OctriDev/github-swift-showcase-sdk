@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension SecretScanningMethods {
-    public struct SecretScanningUpdateRepoCustomPatternOptions: Codable {
+    public struct SecretScanningUpdateRepoCustomPatternOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var patternId: Int

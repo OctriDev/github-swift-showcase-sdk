@@ -3,38 +3,26 @@
 
 import Foundation
 
-// Checks domain models
-
 /// Check Annotation
-public struct CheckAnnotation: Codable, SdkResource {
-    /// Required `string` value serialized in the `path` wire field.
+public struct CheckAnnotation: Codable, Sendable, SdkResource {
     /// - Example: "README.md"
     public var path: String
-    /// Required `integer` value serialized in the `start_line` wire field.
     /// - Example: 2
     public var startLine: Int
-    /// Required `integer` value serialized in the `end_line` wire field.
     /// - Example: 2
     public var endLine: Int
-    /// Required `integer` value serialized in the `start_column` wire field.
     /// - Example: 5
     public var startColumn: Int?
-    /// Required `integer` value serialized in the `end_column` wire field.
     /// - Example: 10
     public var endColumn: Int?
-    /// Required `string` value serialized in the `annotation_level` wire field.
     /// - Example: "warning"
     public var annotationLevel: String?
-    /// Required `string` value serialized in the `title` wire field.
     /// - Example: "Spell Checker"
     public var title: String?
-    /// Required `string` value serialized in the `message` wire field.
     /// - Example: "Check your spelling for 'banaas'."
     public var message: String?
-    /// Required `string` value serialized in the `raw_details` wire field.
     /// - Example: "Do you mean 'bananas' or 'banana'?"
     public var rawDetails: String?
-    /// Required `string` value serialized in the `blob_href` wire field.
     public var blobHref: String
     public var sdkResource = SdkResourceContext()
 

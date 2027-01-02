@@ -3,14 +3,10 @@
 
 import Foundation
 
-// Repos domain models
-
 /// Activity
-public struct Activity: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct Activity: Codable, Sendable, SdkResource {
     /// - Example: 1296269
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
     public var nodeId: String
     /// The SHA of the commit before the activity.

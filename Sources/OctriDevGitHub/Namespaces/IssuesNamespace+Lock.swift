@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension IssuesNamespace {
-/// Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
-/// identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock conversations;
-/// if you omit the request body, send a `Content-Length` header with a value of zero.
+    /// Locks the conversation on an issue or pull request in a repository. Use `owner`, `repo`, and `issue_number` to
+    /// identify the conversation, and set `lock_reason` to explain the lock. Users with push access can lock
+    /// conversations; if you omit the request body, send a `Content-Length` header with a value of zero.
     ///
     /// Users with push access can lock an issue or pull request's conversation. Note that, if you choose not to pass
     /// any parameters, you'll need to set `Content-Length` to zero when calling out to this endpoint. For more
@@ -33,7 +33,7 @@ extension IssuesNamespace {
         )
     }
 
-/// Users with push access can unlock an issue's conversation.
+    /// Users with push access can unlock an issue's conversation.
     @discardableResult
     public func unlock(
         owner: String,

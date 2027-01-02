@@ -55,4 +55,84 @@ extension PackagesMethods {
             errors: ["401": BasicError.self, "403": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists all packages in a user's namespace for which the requesting user has access. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:packages` scope to use this endpoint. For more information, see "About
+    /// permissions for GitHub Packages."
+    ///
+    /// - Parameters:
+    ///   - username: The handle for the GitHub user account.
+    ///   - packageType: The type of supported package. Packages in GitHub's Gradle
+    ///     registry have the type `maven`. Docker images pushed to GitHub's Container
+    ///     registry (`ghcr.io`) have the type `container`. You can use the type
+    ///     `docker` to find images that were pushed to GitHub's Docker registry
+    ///     (`docker.pkg.github.com`), even if these have now been migrated to the
+    ///     Container registry.
+    ///   - visibility: The selected visibility of the packages. This parameter is
+    ///     optional and only filters an existing result set. The `internal` visibility
+    ///     is only supported for GitHub Packages registries that allow for granular
+    ///     permissions. For other ecosystems `internal` is synonymous with `private`.
+    ///     For the list of GitHub Packages registries that support granular
+    ///     permissions, see "About permissions for GitHub Packages."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func packagesListPackagesForUserPaginated(
+        config: ClientConfig,
+        username: String,
+        packageType: PackagesListPackagesForUserPackageType,
+        visibility: PackagesListPackagesForOrganizationVisibility? = nil,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Package, Swift.Error> {
+        sdkItems(
+            packagesListPackagesForUserPages(
+                config: config,
+                username: username,
+                packageType: packageType,
+                visibility: visibility,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct PackagesListPackagesForUserPage: Sendable {
+        public let data: [Package]
+        public let items: [Package]
+        public let hasMore: Bool
+    }
+
+    public static func packagesListPackagesForUserPages(
+        config: ClientConfig,
+        username: String,
+        packageType: PackagesListPackagesForUserPackageType,
+        visibility: PackagesListPackagesForOrganizationVisibility? = nil,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PackagesListPackagesForUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await packagesListPackagesForUser(
+                    config: config,
+                    username: username,
+                    packageType: packageType,
+                    visibility: visibility,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    PackagesListPackagesForUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

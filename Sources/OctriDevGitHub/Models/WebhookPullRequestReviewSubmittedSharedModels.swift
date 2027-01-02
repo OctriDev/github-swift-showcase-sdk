@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewSubmitted domain models
-
 public typealias WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersList = [
     WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersItem?
 ]
@@ -13,79 +11,47 @@ public typealias WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsList 
     WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem
 ]
 
-/// Required object value serialized in the `pull_request` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequest: Codable {
-    /// Required object value serialized in the `_links` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequest: Codable, Sendable {
     public var links: WebhookPullRequestReviewSubmittedPullRequestLinks
-    /// Required enumerated value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: WebhookPullRequestReviewSubmittedPullRequestActiveLockReason?
-    /// Required object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookPullRequestReviewSubmittedPullRequestAssignee?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [WebhookPullRequestReviewSubmittedPullRequestAssigneesItem?]
     /// How the author is associated with the repository.
     public var authorAssociation: WebhookPullRequestReviewSubmittedPullRequestAuthorAssociation
     /// The status of auto merging a pull request.
     public var autoMerge: WebhookPullRequestReviewSubmittedPullRequestAutoMerge?
-    /// Required object value serialized in the `base` wire field.
     public var base: WebhookPullRequestReviewSubmittedPullRequestBase
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `string` value serialized in the `closed_at` wire field.
     public var closedAt: String?
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
     public var diffUrl: String
-    /// Required `boolean` value serialized in the `draft` wire field.
     public var draft: Bool
-    /// Required object value serialized in the `head` wire field.
     public var head: WebhookPullRequestReviewSubmittedPullRequestHead
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `issue_url` wire field.
     public var issueUrl: String
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [WebhookPullRequestReviewSubmittedPullRequestLabelsItem]
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required `string` value serialized in the `merge_commit_sha` wire field.
     public var mergeCommitSha: String?
-    /// Required `string` value serialized in the `merged_at` wire field.
     public var mergedAt: String?
     /// A collection of related issues and pull requests.
     public var milestone: WebhookPullRequestReviewSubmittedPullRequestMilestone?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String
-    /// Required array value serialized in the `requested_reviewers` wire field.
     public var requestedReviewers: WebhookPullRequestReviewSubmittedPullRequestRequestedReviewersList
-    /// Required array value serialized in the `requested_teams` wire field.
     public var requestedTeams: WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsList
-    /// Required `uri-template`-formatted value serialized in the `review_comment_url` wire field.
     public var reviewCommentUrl: String
-    /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
     public var reviewCommentsUrl: String
-    /// Required enumerated value serialized in the `state` wire field.
     public var state: WebhookPullRequestReviewSubmittedPullRequestState
-    /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestReviewSubmittedPullRequestUser?
     /// The stack information associated with a pull request.
     public var stack: PullRequestStack?
@@ -268,51 +234,28 @@ extension WebhookPullRequestReviewSubmittedPullRequest {
     }
 }
 
-/// Required object value serialized in the `enabled_by` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestReviewSubmittedPullRequestAutoMergeEnabledByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {

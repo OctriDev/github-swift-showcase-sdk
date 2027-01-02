@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookRepositoryEdited domain models
-
-/// Optional object value serialized in the `topics` wire field.
-public struct WebhookRepositoryEditedChangesTopics: Codable {
-    /// Optional array value serialized in the `from` wire field.
+public struct WebhookRepositoryEditedChangesTopics: Codable, Sendable {
     public var from: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -26,11 +22,8 @@ extension WebhookRepositoryEditedChangesTopics {
     }
 }
 
-/// Typed representation of the `WebhookRepositoryEdited` API schema.
-public struct WebhookRepositoryEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookRepositoryEdited: Codable, Sendable {
     public var action: WebhookRepositoryEditedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookRepositoryEditedChanges
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -90,9 +83,7 @@ extension WebhookRepositoryEdited {
     }
 }
 
-/// Optional object value serialized in the `default_branch` wire field.
-public struct WebhookRepositoryEditedChangesDefaultBranch: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryEditedChangesDefaultBranch: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -111,15 +102,10 @@ extension WebhookRepositoryEditedChangesDefaultBranch {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookRepositoryEditedChanges: Codable {
-    /// Optional object value serialized in the `default_branch` wire field.
+public struct WebhookRepositoryEditedChanges: Codable, Sendable {
     public var defaultBranch: WebhookRepositoryEditedChangesDefaultBranch?
-    /// Optional object value serialized in the `description` wire field.
     public var description: WebhookRepositoryEditedChangesDescription?
-    /// Optional object value serialized in the `homepage` wire field.
     public var homepage: WebhookRepositoryEditedChangesHomepage?
-    /// Optional object value serialized in the `topics` wire field.
     public var topics: WebhookRepositoryEditedChangesTopics?
 
     enum CodingKeys: String, CodingKey {
@@ -152,9 +138,7 @@ extension WebhookRepositoryEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `homepage` wire field.
-public struct WebhookRepositoryEditedChangesHomepage: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryEditedChangesHomepage: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -173,9 +157,7 @@ extension WebhookRepositoryEditedChangesHomepage {
     }
 }
 
-/// Optional object value serialized in the `description` wire field.
-public struct WebhookRepositoryEditedChangesDescription: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryEditedChangesDescription: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -194,7 +176,6 @@ extension WebhookRepositoryEditedChangesDescription {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookRepositoryEditedAction: SdkOpenEnum {
     public let rawValue: String
 

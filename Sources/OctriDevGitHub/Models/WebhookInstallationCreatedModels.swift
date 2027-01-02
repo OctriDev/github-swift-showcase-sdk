@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookInstallationCreated domain models
-
-/// Typed representation of the `WebhookInstallationCreated` API schema.
-public struct WebhookInstallationCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookInstallationCreated: Codable, Sendable {
     public var action: WebhookInstallationCreatedAction
     /// Installation
     public var installation: Installation
@@ -25,7 +21,7 @@ public struct WebhookInstallationCreated: Codable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks?
-    /// Optional object value serialized in the `requester` wire field.
+    /// User
     public var requester: WebhooksUser?
 
     enum CodingKeys: String, CodingKey {
@@ -74,7 +70,6 @@ extension WebhookInstallationCreated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookInstallationCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

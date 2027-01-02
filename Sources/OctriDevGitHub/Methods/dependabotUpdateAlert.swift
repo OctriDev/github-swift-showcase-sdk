@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DependabotMethods {
-    public struct DependabotUpdateAlertOptions: Codable {
+    public struct DependabotUpdateAlertOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var alertNumber: AlertNumber

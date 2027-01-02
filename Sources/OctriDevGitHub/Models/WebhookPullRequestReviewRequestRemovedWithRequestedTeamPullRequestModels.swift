@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequest: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequest: Codable, Sendable {
     public var links: WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks
     public var activeLockReason: WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestActiveLockReason?
     /// User
@@ -396,7 +394,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequest {
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeam: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeam: Codable, Sendable {
     public var action: WebhookPullRequestReviewRequestRemovedWithRequestedTeamAction
     /// The pull request number.
     public var number: Int

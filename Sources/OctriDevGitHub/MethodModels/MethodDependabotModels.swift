@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct DependabotListSelectedReposForOrgSecretResponse: Codable {
+public struct DependabotListSelectedReposForOrgSecretResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 
@@ -30,7 +30,7 @@ extension DependabotListSelectedReposForOrgSecretResponse {
     }
 }
 
-public struct DependabotListOrgSecretsResponse: Codable {
+public struct DependabotListOrgSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [OrganizationDependabotSecret]
 
@@ -53,7 +53,7 @@ extension DependabotListOrgSecretsResponse {
     }
 }
 
-public indirect enum DependabotCreateOrUpdateOrgSecretRequestBodySelectedRepositoryIdsItem {
+public indirect enum DependabotCreateOrUpdateOrgSecretRequestBodySelectedRepositoryIdsItem: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -101,7 +101,7 @@ extension DependabotCreateOrUpdateOrgSecretRequestBodySelectedRepositoryIdsItem:
 
 /// Parameters for AI agent assignment. Only used when an agent bot login is included in `assignees`. Ignored when
 /// no agent is being assigned.
-public struct DependabotUpdateAlertRequestBodyAgentAssignment: Codable {
+public struct DependabotUpdateAlertRequestBodyAgentAssignment: Codable, Sendable {
     /// Custom instructions for the agent.
     public var customInstructions: String?
     /// A custom agent identifier.
@@ -131,7 +131,7 @@ extension DependabotUpdateAlertRequestBodyAgentAssignment {
     }
 }
 
-public struct DependabotListRepoSecretsResponse: Codable {
+public struct DependabotListRepoSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [DependabotSecret]
 

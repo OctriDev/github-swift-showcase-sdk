@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookOrganizationMemberAdded domain models
-
-/// Typed representation of the `WebhookOrganizationMemberAdded` API schema.
-public struct WebhookOrganizationMemberAdded: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookOrganizationMemberAdded: Codable, Sendable {
     public var action: WebhookOrganizationMemberAddedAction
     /// The membership between the user and the organization. Not present when the action is `member_invited`.
     public var membership: WebhooksMembership
@@ -69,7 +65,6 @@ extension WebhookOrganizationMemberAdded {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookOrganizationMemberAddedAction: SdkOpenEnum {
     public let rawValue: String
 

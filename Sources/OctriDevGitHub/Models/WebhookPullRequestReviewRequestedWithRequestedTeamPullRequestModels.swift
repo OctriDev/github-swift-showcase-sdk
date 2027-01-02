@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest: Codable, Sendable {
     public var links: WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinks
     public var activeLockReason: WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestActiveLockReason?
     /// User
@@ -395,7 +393,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequest {
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent: Codable, Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -477,7 +475,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeamParent 
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksHtml: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksHtml: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -496,7 +494,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksHtml
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksCommits: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksCommits: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {

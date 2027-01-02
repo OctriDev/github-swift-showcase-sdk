@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Orgs domain models
-
-/// Typed representation of the `OrganizationCreateIssueType` API schema.
-public struct OrganizationCreateIssueType: Codable {
+public struct OrganizationCreateIssueType: Codable, Sendable {
     /// Name of the issue type.
     public var name: String
     /// Whether or not the issue type is enabled at the organization level.
@@ -26,7 +23,7 @@ public struct OrganizationCreateIssueType: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
         case color
     }

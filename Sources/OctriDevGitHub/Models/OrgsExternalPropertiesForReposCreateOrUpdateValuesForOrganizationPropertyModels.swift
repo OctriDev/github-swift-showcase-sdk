@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Orgs domain models
-
 /// Repository name and associated external custom property value
-public struct RepositoryExternalPropertyPayload: Codable {
+public struct RepositoryExternalPropertyPayload: Codable, Sendable {
     /// The name of the repository
     public var repositoryName: String
     /// The value assigned to the repository. Set to `null` to unset the value for this repository.

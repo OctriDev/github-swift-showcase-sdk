@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Orgs domain models
-
-/// Required object value serialized in the `options[]` wire field.
-public struct OrganizationUpdateIssueFieldOptionsItem: Codable {
+public struct OrganizationUpdateIssueFieldOptionsItem: Codable, Sendable {
     /// Name of the option.
     public var name: String
     /// Color for the option.
@@ -29,7 +26,7 @@ public struct OrganizationUpdateIssueFieldOptionsItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
     }
 
@@ -73,8 +70,7 @@ extension OrganizationUpdateIssueFieldOptionsItem {
     }
 }
 
-/// Typed representation of the `OrganizationUpdateIssueField` API schema.
-public struct OrganizationUpdateIssueField: Codable {
+public struct OrganizationUpdateIssueField: Codable, Sendable {
     /// Name of the issue field.
     public var name: String?
     /// Description of the issue field.
@@ -99,7 +95,7 @@ public struct OrganizationUpdateIssueField: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
     }
 

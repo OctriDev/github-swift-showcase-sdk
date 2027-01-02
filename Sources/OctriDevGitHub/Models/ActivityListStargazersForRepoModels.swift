@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Activity domain models
-
 /// Stargazer
-public struct Stargazer: Codable {
-    /// Required `date-time`-formatted value serialized in the `starred_at` wire field.
+public struct Stargazer: Codable, Sendable {
     public var starredAt: Date
     /// A GitHub user.
     public var user: NullableSimpleUser?

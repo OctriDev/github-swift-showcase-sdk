@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompleted: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersAutomationCompleted: Codable, Sendable {
     /// Upstream Automation IDs in the same repository.
     public var automationIds: [String]
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -49,7 +49,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersAutomationComple
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpened: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpened: Codable, Sendable {
     /// Discussion category names matched case-insensitively.
     public var categories: [String]?
     /// A case-insensitive substring matched against the event body.
@@ -101,7 +101,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionOpene
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestReadyForReview: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -160,7 +160,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestRea
 }
 
 /// A GitHub user
-public struct AgentAutomationsEditRepoAutomationResponseCreatedBy: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseCreatedBy: Codable, Sendable {
     /// The unique identifier of the user
     public var id: Int?
 
@@ -181,7 +181,7 @@ extension AgentAutomationsEditRepoAutomationResponseCreatedBy {
 }
 
 /// The entity who created this task
-public struct AgentAutomationsListAutomationTasksResponseTasksItemCreator: Codable {
+public struct AgentAutomationsListAutomationTasksResponseTasksItemCreator: Codable, Sendable {
     /// The unique identifier of the user
     public var id: Int?
 
@@ -201,7 +201,7 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemCreator {
     }
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergeConflict: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestMergeConflict: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -259,7 +259,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequest
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersPullRequestMerged: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersPullRequestMerged: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -317,7 +317,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersPullRequestMergedWrit
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueOpened: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueOpened: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -363,7 +363,7 @@ public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpened: Codable, Sendable {
     /// Discussion category names matched case-insensitively.
     public var categories: [String]?
     /// A case-insensitive substring matched against the event body.
@@ -417,7 +417,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersDiscussionOpen
 
 /// A full representation of an automation including all configuration fields and repository identity (used in
 /// cross-repository get responses).
-public struct AgentAutomationsGetAutomationResponse: Codable {
+public struct AgentAutomationsGetAutomationResponse: Codable, Sendable {
     /// The unique identifier of the automation.
     public var id: String
     /// Repository identity for an automation in cross-repository list responses.

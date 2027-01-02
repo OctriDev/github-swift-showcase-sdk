@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentTasks domain models
-
 /// A single validation error
-public struct AgentTasksGetTaskByIdBadRequestErrorErrorsItem: Codable {
+public struct AgentTasksGetTaskByIdBadRequestErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksGetTaskByIdBadRequestErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -32,7 +30,7 @@ extension AgentTasksGetTaskByIdBadRequestErrorErrorsItem {
 }
 
 /// A single validation error
-public struct AgentTasksGetTaskByIdUnprocessableEntityErrorErrorsItem: Codable {
+public struct AgentTasksGetTaskByIdUnprocessableEntityErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksGetTaskByIdUnprocessableEntityErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -58,7 +56,7 @@ extension AgentTasksGetTaskByIdUnprocessableEntityErrorErrorsItem {
 }
 
 /// A single validation error
-public struct AgentTasksGetTaskByIdNotFoundErrorErrorsItem: Codable {
+public struct AgentTasksGetTaskByIdNotFoundErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksGetTaskByIdNotFoundErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -85,7 +83,7 @@ extension AgentTasksGetTaskByIdNotFoundErrorErrorsItem {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksGetTaskByIdUnprocessableEntityError: Codable {
+public struct AgentTasksGetTaskByIdUnprocessableEntityError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -120,7 +118,7 @@ extension AgentTasksGetTaskByIdUnprocessableEntityError {
 }
 
 /// A single validation error
-public struct AgentTasksGetTaskByIdPermissionDeniedErrorErrorsItem: Codable {
+public struct AgentTasksGetTaskByIdPermissionDeniedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksGetTaskByIdPermissionDeniedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -147,7 +145,7 @@ extension AgentTasksGetTaskByIdPermissionDeniedErrorErrorsItem {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksGetTaskByIdUnauthorizedError: Codable {
+public struct AgentTasksGetTaskByIdUnauthorizedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -183,7 +181,7 @@ extension AgentTasksGetTaskByIdUnauthorizedError {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksGetTaskByIdBadRequestError: Codable {
+public struct AgentTasksGetTaskByIdBadRequestError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -219,7 +217,7 @@ extension AgentTasksGetTaskByIdBadRequestError {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksGetTaskByIdNotFoundError: Codable {
+public struct AgentTasksGetTaskByIdNotFoundError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -254,7 +252,7 @@ extension AgentTasksGetTaskByIdNotFoundError {
 }
 
 /// A single validation error
-public struct AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem: Codable {
+public struct AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksGetTaskByIdUnauthorizedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -281,7 +279,7 @@ extension AgentTasksGetTaskByIdUnauthorizedErrorErrorsItem {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksGetTaskByIdPermissionDeniedError: Codable {
+public struct AgentTasksGetTaskByIdPermissionDeniedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation

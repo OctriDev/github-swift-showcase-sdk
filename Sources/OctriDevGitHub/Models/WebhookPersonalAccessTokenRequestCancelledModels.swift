@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookPersonalAccessTokenRequestCancelled domain models
-
-/// Typed representation of the `WebhookPersonalAccessTokenRequestCancelled` API schema.
-public struct WebhookPersonalAccessTokenRequestCancelled: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPersonalAccessTokenRequestCancelled: Codable, Sendable {
     public var action: WebhookPersonalAccessTokenRequestCancelledAction
     /// Details of a Personal Access Token Request.
     public var personalAccessTokenRequest: PersonalAccessTokenRequest
@@ -62,7 +58,6 @@ extension WebhookPersonalAccessTokenRequestCancelled {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPersonalAccessTokenRequestCancelledAction: SdkOpenEnum {
     public let rawValue: String
 

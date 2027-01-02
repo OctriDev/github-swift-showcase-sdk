@@ -46,40 +46,73 @@ extension ReposMethods {
         return responseEnvelope.data
     }
 
-    /// > [!NOTE] > To get information about name patterns that branches must match in order to deploy to this
-    /// environment, see "Get a deployment branch policy." Anyone with read access to the repository can use this
-    /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
-    /// a private repository.
+    /// Lists the environments for a repository. Anyone with read access to the repository can use this endpoint. OAuth
+    /// app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
     ///
     /// - Parameters:
     ///   - owner: The account owner of the repository. The name is not case
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    ///   - environmentName: The name of the environment. The name must be URL
-    ///     encoded. For example, any slashes in the name must be replaced with `%2F`.
-    public static func reposGetEnvironment(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposGetAllEnvironmentsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
-        environmentName: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> Environment {
-        let responseEnvelope: SdkResponse<Environment> = try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/environments/",
-                sdkPathParameter("environment_name", environmentName)
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "reposGetEnvironment",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<Environment, Swift.Error> {
+        sdkItems(
+            reposGetAllEnvironmentsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposGetAllEnvironmentsPage: Sendable {
+        public let data: ReposGetAllEnvironmentsResponse
+        public let items: [Environment]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetAllEnvironmentsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetAllEnvironmentsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await reposGetAllEnvironments(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = (pageResponse.environments ?? [])
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ReposGetAllEnvironmentsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

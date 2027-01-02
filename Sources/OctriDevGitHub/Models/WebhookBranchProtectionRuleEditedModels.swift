@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookBranchProtectionRuleEdited domain models
-
-/// Optional object value serialized in the `required_status_checks_enforcement_level` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel: Codable {
-    /// Required enumerated value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel: Codable, Sendable {
     public var from: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcemen
     }
 }
 
-/// Optional object value serialized in the `pull_request_reviews_enforcement_level` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel: Codable {
-    /// Required enumerated value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel: Codable, Sendable {
     public var from: WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom
 
     enum CodingKeys: String, CodingKey {
@@ -47,9 +41,7 @@ extension WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementL
     }
 }
 
-/// Optional object value serialized in the `lock_allows_fork_sync` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync: Codable {
-    /// Required `boolean` value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync: Codable, Sendable {
     public var from: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -68,9 +60,7 @@ extension WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync {
     }
 }
 
-/// Optional object value serialized in the `authorized_actor_names` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames: Codable {
-    /// Required array value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames: Codable, Sendable {
     public var from: [String]
 
     enum CodingKeys: String, CodingKey {
@@ -89,9 +79,7 @@ extension WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames {
     }
 }
 
-/// Optional object value serialized in the `lock_branch_enforcement_level` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel: Codable {
-    /// Required enumerated value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel: Codable, Sendable {
     public var from: WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom
 
     enum CodingKeys: String, CodingKey {
@@ -110,9 +98,7 @@ extension WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel {
     }
 }
 
-/// Optional object value serialized in the `require_last_push_approval` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval: Codable {
-    /// Required `boolean` value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval: Codable, Sendable {
     public var from: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -131,9 +117,7 @@ extension WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval {
     }
 }
 
-/// Optional object value serialized in the `required_status_checks` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks: Codable {
-    /// Required array value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks: Codable, Sendable {
     public var from: [String]
 
     enum CodingKeys: String, CodingKey {
@@ -152,9 +136,7 @@ extension WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks {
     }
 }
 
-/// Optional object value serialized in the `authorized_dismissal_actors_only` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly: Codable {
-    /// Required `boolean` value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly: Codable, Sendable {
     public var from: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -173,9 +155,7 @@ extension WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly 
     }
 }
 
-/// Optional object value serialized in the `authorized_actors_only` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly: Codable {
-    /// Required `boolean` value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly: Codable, Sendable {
     public var from: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -194,9 +174,7 @@ extension WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly {
     }
 }
 
-/// Typed representation of the `WebhookBranchProtectionRuleEdited` API schema.
-public struct WebhookBranchProtectionRuleEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookBranchProtectionRuleEdited: Codable, Sendable {
     public var action: WebhookBranchProtectionRuleEditedAction
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -267,30 +245,19 @@ extension WebhookBranchProtectionRuleEdited {
 }
 
 /// If the action was `edited`, the changes to the rule.
-public struct WebhookBranchProtectionRuleEditedChanges: Codable {
-    /// Optional object value serialized in the `admin_enforced` wire field.
+public struct WebhookBranchProtectionRuleEditedChanges: Codable, Sendable {
     public var adminEnforced: WebhookBranchProtectionRuleEditedChangesAdminEnforced?
-    /// Optional object value serialized in the `authorized_actor_names` wire field.
     public var authorizedActorNames: WebhookBranchProtectionRuleEditedChangesAuthorizedActorNames?
-    /// Optional object value serialized in the `authorized_actors_only` wire field.
     public var authorizedActorsOnly: WebhookBranchProtectionRuleEditedChangesAuthorizedActorsOnly?
-    /// Optional object value serialized in the `authorized_dismissal_actors_only` wire field.
     public var authorizedDismissalActorsOnly: WebhookBranchProtectionRuleEditedChangesAuthorizedDismissalActorsOnly?
-    /// Optional object value serialized in the `linear_history_requirement_enforcement_level` wire field.
     public var linearHistoryRequirementEnforcementLevel:
         WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel?
-    /// Optional object value serialized in the `lock_branch_enforcement_level` wire field.
     public var lockBranchEnforcementLevel: WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel?
-    /// Optional object value serialized in the `lock_allows_fork_sync` wire field.
     public var lockAllowsForkSync: WebhookBranchProtectionRuleEditedChangesLockAllowsForkSync?
-    /// Optional object value serialized in the `pull_request_reviews_enforcement_level` wire field.
     public var pullRequestReviewsEnforcementLevel:
         WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevel?
-    /// Optional object value serialized in the `require_last_push_approval` wire field.
     public var requireLastPushApproval: WebhookBranchProtectionRuleEditedChangesRequireLastPushApproval?
-    /// Optional object value serialized in the `required_status_checks` wire field.
     public var requiredStatusChecks: WebhookBranchProtectionRuleEditedChangesRequiredStatusChecks?
-    /// Optional object value serialized in the `required_status_checks_enforcement_level` wire field.
     public var requiredStatusChecksEnforcementLevel:
         WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevel?
 
@@ -357,9 +324,7 @@ extension WebhookBranchProtectionRuleEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `linear_history_requirement_enforcement_level` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel: Codable {
-    /// Required enumerated value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevel: Codable, Sendable {
     public var from: WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom
 
     enum CodingKeys: String, CodingKey {
@@ -378,9 +343,7 @@ extension WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforc
     }
 }
 
-/// Optional object value serialized in the `admin_enforced` wire field.
-public struct WebhookBranchProtectionRuleEditedChangesAdminEnforced: Codable {
-    /// Required `boolean` value serialized in the `from` wire field.
+public struct WebhookBranchProtectionRuleEditedChangesAdminEnforced: Codable, Sendable {
     public var from: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -399,7 +362,6 @@ extension WebhookBranchProtectionRuleEditedChangesAdminEnforced {
     }
 }
 
-/// Required enumerated value serialized in the `from` wire field.
 public struct WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEnforcementLevelFrom: SdkOpenEnum {
     public let rawValue: String
 
@@ -410,7 +372,6 @@ public struct WebhookBranchProtectionRuleEditedChangesLinearHistoryRequirementEn
     public static let everyone: Self = "everyone"
 }
 
-/// Required enumerated value serialized in the `from` wire field.
 public struct WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforcementLevelFrom: SdkOpenEnum {
     public let rawValue: String
 
@@ -421,7 +382,6 @@ public struct WebhookBranchProtectionRuleEditedChangesRequiredStatusChecksEnforc
     public static let everyone: Self = "everyone"
 }
 
-/// Required enumerated value serialized in the `from` wire field.
 public struct WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevelFrom: SdkOpenEnum {
     public let rawValue: String
 
@@ -432,7 +392,6 @@ public struct WebhookBranchProtectionRuleEditedChangesLockBranchEnforcementLevel
     public static let everyone: Self = "everyone"
 }
 
-/// Required enumerated value serialized in the `from` wire field.
 public struct WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcementLevelFrom: SdkOpenEnum {
     public let rawValue: String
 
@@ -443,7 +402,6 @@ public struct WebhookBranchProtectionRuleEditedChangesPullRequestReviewsEnforcem
     public static let everyone: Self = "everyone"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookBranchProtectionRuleEditedAction: SdkOpenEnum {
     public let rawValue: String
 

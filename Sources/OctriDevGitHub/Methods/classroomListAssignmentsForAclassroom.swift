@@ -18,6 +18,7 @@ extension ClassroomMethods {
     ///   - classroomId: The unique identifier of the classroom.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func classroomListAssignmentsForAClassroom(
         config: ClientConfig,
         classroomId: Int,

@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookPullRequestAutoMergeEnabled domain models
-
-/// Required object value serialized in the `enabled_by` wire field.
-public struct WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeEnabledBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeEnabledBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeEnabledByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,51 +160,28 @@ extension WebhookPullRequestAutoMergeEnabledPullRequestAutoMergeEnabledBy {
     }
 }
 
-/// Optional object value serialized in the `merged_by` wire field.
-public struct WebhookPullRequestAutoMergeEnabledPullRequestMergedBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestAutoMergeEnabledPullRequestMergedBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestAutoMergeEnabledPullRequestMergedByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -365,9 +317,7 @@ extension WebhookPullRequestAutoMergeEnabledPullRequestMergedBy {
     }
 }
 
-/// Required object value serialized in the `self` wire field.
-public struct WebhookPullRequestAutoMergeEnabledPullRequestLinksSelf: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestAutoMergeEnabledPullRequestLinksSelf: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -386,7 +336,7 @@ extension WebhookPullRequestAutoMergeEnabledPullRequestLinksSelf {
     }
 }
 
-public indirect enum WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoCreatedAt {
+public indirect enum WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -428,51 +378,28 @@ extension WebhookPullRequestAutoMergeEnabledPullRequestHeadRepoCreatedAt: Expres
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-/// Required object value serialized in the `creator` wire field.
-public struct WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreator: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreator: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreatorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -605,5 +532,67 @@ extension WebhookPullRequestAutoMergeEnabledPullRequestMilestoneCreator {
         if let value = self.url {
             try sdkValidateUri("url", value)
         }
+    }
+}
+
+public struct WebhookPullRequestAutoMergeEnabledPullRequestLinksStatuses: Codable, Sendable {
+    public var href: String
+
+    enum CodingKeys: String, CodingKey {
+        case href
+    }
+
+    public init(href: String) {
+        self.href = href
+    }
+}
+
+extension WebhookPullRequestAutoMergeEnabledPullRequestLinksStatuses {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.href = try container.sdkDecodeRequired(.href)
+    }
+}
+
+public struct WebhookPullRequestAutoMergeEnabledPullRequestBase: Codable, Sendable {
+    public var label: String
+    public var ref: String
+    /// A git repository
+    public var repo: WebhookPullRequestAutoMergeEnabledPullRequestBaseRepo
+    public var sha: String
+    /// User
+    public var user: WebhookPullRequestAutoMergeEnabledPullRequestBaseUser?
+
+    enum CodingKeys: String, CodingKey {
+        case label
+        case ref
+        case repo
+        case sha
+        case user
+    }
+
+    public init(
+        label: String,
+        ref: String,
+        repo: WebhookPullRequestAutoMergeEnabledPullRequestBaseRepo,
+        sha: String,
+        user: WebhookPullRequestAutoMergeEnabledPullRequestBaseUser?
+    ) {
+        self.label = label
+        self.ref = ref
+        self.repo = repo
+        self.sha = sha
+        self.user = user
+    }
+}
+
+extension WebhookPullRequestAutoMergeEnabledPullRequestBase {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.label = try container.sdkDecodeRequired(.label)
+        self.ref = try container.sdkDecodeRequired(.ref)
+        self.repo = try container.sdkDecodeRequired(.repo)
+        self.sha = try container.sdkDecodeRequired(.sha)
+        self.user = try container.sdkDecodeIfPresent(.user)
     }
 }

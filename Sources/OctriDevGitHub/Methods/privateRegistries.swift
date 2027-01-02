@@ -40,4 +40,70 @@ extension PrivateRegistriesMethods {
             errors: ["400": BasicError.self, "404": BasicError.self])
         return responseEnvelope.data
     }
+
+    /// Lists all private registry configurations available at the organization-level without revealing their encrypted
+    /// values. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func privateRegistriesListOrgPrivateRegistriesPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgPrivateRegistryConfiguration, Swift.Error> {
+        sdkItems(
+            privateRegistriesListOrgPrivateRegistriesPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct PrivateRegistriesListOrgPrivateRegistriesPage: Sendable {
+        public let data: PrivateRegistriesListOrgPrivateRegistriesResponse
+        public let items: [OrgPrivateRegistryConfiguration]
+        public let hasMore: Bool
+    }
+
+    public static func privateRegistriesListOrgPrivateRegistriesPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PrivateRegistriesListOrgPrivateRegistriesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await privateRegistriesListOrgPrivateRegistries(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.configurations
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    PrivateRegistriesListOrgPrivateRegistriesPage(
+                        data: pageResponse,
+                        items: pageItems,
+                        hasMore: hasMore
+                    )
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

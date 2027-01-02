@@ -3,17 +3,10 @@
 
 import Foundation
 
-// WebhookIssuesFieldAdded domain models
-
-/// Required object value serialized in the `options[]` wire field.
-public struct WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `color` wire field.
     public var color: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
 
     enum CodingKeys: String, CodingKey {
@@ -41,9 +34,7 @@ extension WebhookIssuesFieldAddedChangesIssueFieldValueFromOptionsItem {
     }
 }
 
-/// Typed representation of the `WebhookIssuesFieldAdded` API schema.
-public struct WebhookIssuesFieldAdded: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssuesFieldAdded: Codable, Sendable {
     public var action: WebhookIssuesFieldAddedAction
     /// The issue itself.
     public var issue: WebhooksIssue
@@ -125,14 +116,10 @@ extension WebhookIssuesFieldAdded {
 }
 
 /// The selected option details. Present for single_select field types.
-public struct WebhookIssuesFieldAddedIssueFieldValueOption: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct WebhookIssuesFieldAddedIssueFieldValueOption: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `color` wire field.
     public var color: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
 
     enum CodingKeys: String, CodingKey {
@@ -161,14 +148,10 @@ extension WebhookIssuesFieldAddedIssueFieldValueOption {
 }
 
 /// The previously selected option details. Present for single_select field types.
-public struct WebhookIssuesFieldAddedChangesIssueFieldValueFromOption: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct WebhookIssuesFieldAddedChangesIssueFieldValueFromOption: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `color` wire field.
     public var color: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
 
     enum CodingKeys: String, CodingKey {
@@ -197,7 +180,7 @@ extension WebhookIssuesFieldAddedChangesIssueFieldValueFromOption {
 }
 
 /// The previous field value, present when an existing value was updated.
-public struct WebhookIssuesFieldAddedChanges: Codable {
+public struct WebhookIssuesFieldAddedChanges: Codable, Sendable {
     /// The previous issue field value data.
     public var issueFieldValue: WebhookIssuesFieldAddedChangesIssueFieldValue?
 
@@ -217,15 +200,10 @@ extension WebhookIssuesFieldAddedChanges {
     }
 }
 
-/// Required object value serialized in the `options[]` wire field.
-public struct WebhookIssuesFieldAddedIssueFieldValueOptionsItem: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct WebhookIssuesFieldAddedIssueFieldValueOptionsItem: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `color` wire field.
     public var color: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
 
     enum CodingKeys: String, CodingKey {
@@ -255,7 +233,7 @@ extension WebhookIssuesFieldAddedIssueFieldValueOptionsItem {
 
 /// The value that was set or updated for the issue field. When updating an existing value, the previous value is
 /// available in `changes`.
-public struct WebhookIssuesFieldAddedIssueFieldValue: Codable {
+public struct WebhookIssuesFieldAddedIssueFieldValue: Codable, Sendable {
     /// The unique identifier of the issue field value.
     public var id: Int
     /// The value of the field. Present for text, date, and number field types.
@@ -308,7 +286,7 @@ extension WebhookIssuesFieldAddedIssueFieldValue {
 }
 
 /// The previous issue field value data.
-public struct WebhookIssuesFieldAddedChangesIssueFieldValue: Codable {
+public struct WebhookIssuesFieldAddedChangesIssueFieldValue: Codable, Sendable {
     /// The previous value of the issue field before the update.
     public var from: WebhookIssuesFieldAddedChangesIssueFieldValueFrom
 
@@ -329,7 +307,7 @@ extension WebhookIssuesFieldAddedChangesIssueFieldValue {
 }
 
 /// The issue field whose value was set or updated on the issue.
-public struct WebhookIssuesFieldAddedIssueField: Codable {
+public struct WebhookIssuesFieldAddedIssueField: Codable, Sendable {
     /// The unique identifier of the issue field.
     public var id: Int
     /// The name of the issue field.
@@ -359,7 +337,7 @@ extension WebhookIssuesFieldAddedIssueField {
     }
 }
 
-public indirect enum WebhookIssuesFieldAddedIssueFieldValueValue {
+public indirect enum WebhookIssuesFieldAddedIssueFieldValueValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case intValue(Int)
@@ -412,7 +390,7 @@ extension WebhookIssuesFieldAddedIssueFieldValueValue: ExpressibleByStringLitera
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum WebhookIssuesFieldAddedChangesIssueFieldValueFromValue {
+public indirect enum WebhookIssuesFieldAddedChangesIssueFieldValueFromValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case intValue(Int)
@@ -466,7 +444,7 @@ extension WebhookIssuesFieldAddedChangesIssueFieldValueFromValue: ExpressibleByS
 }
 
 /// The previous value of the issue field before the update.
-public struct WebhookIssuesFieldAddedChangesIssueFieldValueFrom: Codable {
+public struct WebhookIssuesFieldAddedChangesIssueFieldValueFrom: Codable, Sendable {
     /// The unique identifier of the issue field value.
     public var id: Int
     /// The previous value. Present for text, date, and number field types.
@@ -518,7 +496,6 @@ extension WebhookIssuesFieldAddedChangesIssueFieldValueFrom {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookIssuesFieldAddedAction: SdkOpenEnum {
     public let rawValue: String
 

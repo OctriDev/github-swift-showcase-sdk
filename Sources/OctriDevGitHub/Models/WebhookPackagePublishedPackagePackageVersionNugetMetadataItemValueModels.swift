@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue domain models
-
-public indirect enum WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue {
+public indirect enum WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue: Sendable {
     case boolValue(Bool)
     case stringValue(String)
     case intValue(Int)
@@ -67,15 +65,10 @@ extension WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue: Ex
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Optional object value serialized in the `value` wire field.
-public struct WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject: Codable {
-    /// Optional `string` value serialized in the `url` wire field.
+public struct WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValueObject: Codable, Sendable {
     public var url: String?
-    /// Optional `string` value serialized in the `branch` wire field.
     public var branch: String?
-    /// Optional `string` value serialized in the `commit` wire field.
     public var commit: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
 
     enum CodingKeys: String, CodingKey {

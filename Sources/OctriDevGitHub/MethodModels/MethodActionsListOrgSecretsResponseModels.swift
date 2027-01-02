@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ActionsListOrgSecretsResponse: Codable {
+public struct ActionsListOrgSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [OrganizationActionsSecret]
 
@@ -30,7 +30,7 @@ extension ActionsListOrgSecretsResponse {
     }
 }
 
-public struct ActionsGetRunnerVersionDeprecationForOrgResponse: Codable {
+public struct ActionsGetRunnerVersionDeprecationForOrgResponse: Codable, Sendable {
     /// The runner version string.
     /// - Example: "2.300.0"
     public var runnerVersion: String
@@ -75,7 +75,7 @@ extension ActionsGetRunnerVersionDeprecationForOrgResponse {
     }
 }
 
-public struct ActionsListCustomImageVersionsForOrgResponse: Codable {
+public struct ActionsListCustomImageVersionsForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var imageVersions: [ActionsHostedRunnerCustomImageVersion]
 
@@ -98,7 +98,7 @@ extension ActionsListCustomImageVersionsForOrgResponse {
     }
 }
 
-public struct ActionsListArtifactsForRepoResponse: Codable {
+public struct ActionsListArtifactsForRepoResponse: Codable, Sendable {
     public var totalCount: Int
     public var artifacts: [Artifact]
 
@@ -121,7 +121,7 @@ extension ActionsListArtifactsForRepoResponse {
     }
 }
 
-public struct ActionsListJobsForWorkflowRunAttemptResponse: Codable {
+public struct ActionsListJobsForWorkflowRunAttemptResponse: Codable, Sendable {
     public var totalCount: Int
     public var jobs: [Job]
 
@@ -144,7 +144,7 @@ extension ActionsListJobsForWorkflowRunAttemptResponse {
     }
 }
 
-public struct ActionsListEnvironmentSecretsResponse: Codable {
+public struct ActionsListEnvironmentSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [ActionsSecret]
 
@@ -167,7 +167,7 @@ extension ActionsListEnvironmentSecretsResponse {
     }
 }
 
-public struct ActionsListEnvironmentVariablesResponse: Codable {
+public struct ActionsListEnvironmentVariablesResponse: Codable, Sendable {
     public var totalCount: Int
     public var variables: [ActionsVariable]
 
@@ -190,7 +190,7 @@ extension ActionsListEnvironmentVariablesResponse {
     }
 }
 
-public struct ActionsListSelfHostedRunnersInGroupForOrgResponse: Codable {
+public struct ActionsListSelfHostedRunnersInGroupForOrgResponse: Codable, Sendable {
     public var totalCount: Double
     public var runners: [Runner]
 
@@ -213,7 +213,7 @@ extension ActionsListSelfHostedRunnersInGroupForOrgResponse {
     }
 }
 
-public struct ActionsGetHostedRunnersPlatformsForOrgResponse: Codable {
+public struct ActionsGetHostedRunnersPlatformsForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var platforms: [String]
 
@@ -236,7 +236,7 @@ extension ActionsGetHostedRunnersPlatformsForOrgResponse {
     }
 }
 
-public struct ActionsListSelectedReposForOrgVariableResponse: Codable {
+public struct ActionsListSelectedReposForOrgVariableResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 
@@ -259,7 +259,7 @@ extension ActionsListSelectedReposForOrgVariableResponse {
     }
 }
 
-public struct ActionsGetHostedRunnersMachineSpecsForOrgResponse: Codable {
+public struct ActionsGetHostedRunnersMachineSpecsForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var machineSpecs: [ActionsHostedRunnerMachineSpec]
 
@@ -282,7 +282,7 @@ extension ActionsGetHostedRunnersMachineSpecsForOrgResponse {
     }
 }
 
-public struct ActionsListRepoSecretsResponse: Codable {
+public struct ActionsListRepoSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [ActionsSecret]
 
@@ -305,7 +305,7 @@ extension ActionsListRepoSecretsResponse {
     }
 }
 
-public struct ActionsListRepoWorkflowsResponse: Codable {
+public struct ActionsListRepoWorkflowsResponse: Codable, Sendable {
     public var totalCount: Int
     public var workflows: [Workflow]
 
@@ -328,7 +328,7 @@ extension ActionsListRepoWorkflowsResponse {
     }
 }
 
-public struct ActionsListSelectedReposForOrgSecretResponse: Codable {
+public struct ActionsListSelectedReposForOrgSecretResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 
@@ -351,7 +351,7 @@ extension ActionsListSelectedReposForOrgSecretResponse {
     }
 }
 
-public struct ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse: Codable {
+public struct ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse: Codable, Sendable {
     public var totalCount: Double
     public var repositories: [MinimalRepository]
 
@@ -374,7 +374,7 @@ extension ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse {
     }
 }
 
-public struct ActionsListOrgVariablesResponse: Codable {
+public struct ActionsListOrgVariablesResponse: Codable, Sendable {
     public var totalCount: Int
     public var variables: [OrganizationActionsVariable]
 
@@ -397,7 +397,7 @@ extension ActionsListOrgVariablesResponse {
     }
 }
 
-public struct ActionsListWorkflowRunsForRepoResponse: Codable {
+public struct ActionsListWorkflowRunsForRepoResponse: Codable, Sendable {
     public var totalCount: Int
     public var workflowRuns: [WorkflowRun]
 
@@ -420,7 +420,7 @@ extension ActionsListWorkflowRunsForRepoResponse {
     }
 }
 
-public struct ActionsGetOrgActionsPoliciesResponse: Codable {
+public struct ActionsGetOrgActionsPoliciesResponse: Codable, Sendable {
     /// The total number of Actions policies.
     public var totalCount: Int
     /// An array of Actions policies.
@@ -445,7 +445,7 @@ extension ActionsGetOrgActionsPoliciesResponse {
     }
 }
 
-public struct ActionsGetActionsCacheUsageByRepoForOrgResponse: Codable {
+public struct ActionsGetActionsCacheUsageByRepoForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositoryCacheUsages: [ActionsCacheUsageByRepository]
 
@@ -468,7 +468,7 @@ extension ActionsGetActionsCacheUsageByRepoForOrgResponse {
     }
 }
 
-public struct ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse: Codable {
+public struct ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse: Codable, Sendable {
     public var totalCount: Int?
     public var repositories: [Repository]?
 
@@ -491,7 +491,7 @@ extension ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationResponse {
     }
 }
 
-public struct ActionsListRepoOrganizationVariablesResponse: Codable {
+public struct ActionsListRepoOrganizationVariablesResponse: Codable, Sendable {
     public var totalCount: Int
     public var variables: [ActionsVariable]
 
@@ -514,7 +514,7 @@ extension ActionsListRepoOrganizationVariablesResponse {
     }
 }
 
-public struct ActionsGetHostedRunnersPartnerImagesForOrgResponse: Codable {
+public struct ActionsGetHostedRunnersPartnerImagesForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var images: [ActionsHostedRunnerCuratedImage]
 
@@ -537,7 +537,7 @@ extension ActionsGetHostedRunnersPartnerImagesForOrgResponse {
     }
 }
 
-public struct ActionsListRepoVariablesResponse: Codable {
+public struct ActionsListRepoVariablesResponse: Codable, Sendable {
     public var totalCount: Int
     public var variables: [ActionsVariable]
 
@@ -560,7 +560,7 @@ extension ActionsListRepoVariablesResponse {
     }
 }
 
-public struct ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse: Codable {
+public struct ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var images: [ActionsHostedRunnerCuratedImage]
 
@@ -583,7 +583,7 @@ extension ActionsGetHostedRunnersGithubOwnedImagesForOrgResponse {
     }
 }
 
-public struct ActionsListWorkflowRunArtifactsResponse: Codable {
+public struct ActionsListWorkflowRunArtifactsResponse: Codable, Sendable {
     public var totalCount: Int
     public var artifacts: [Artifact]
 

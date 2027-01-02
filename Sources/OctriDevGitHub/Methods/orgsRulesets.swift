@@ -48,4 +48,68 @@ extension OrgsMethods {
             errors: ["404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset,
+    /// and use `page` and `per_page` to paginate the results.
+    ///
+    /// Get the history of an organization ruleset.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - rulesetId: The ID of the ruleset.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsGetOrgRulesetHistoryPaginated(
+        config: ClientConfig,
+        org: String,
+        rulesetId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RulesetVersion, Swift.Error> {
+        sdkItems(
+            orgsGetOrgRulesetHistoryPages(
+                config: config,
+                org: org,
+                rulesetId: rulesetId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsGetOrgRulesetHistoryPage: Sendable {
+        public let data: [RulesetVersion]
+        public let items: [RulesetVersion]
+        public let hasMore: Bool
+    }
+
+    public static func orgsGetOrgRulesetHistoryPages(
+        config: ClientConfig,
+        org: String,
+        rulesetId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsGetOrgRulesetHistoryPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsGetOrgRulesetHistory(
+                    config: config,
+                    org: org,
+                    rulesetId: rulesetId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsGetOrgRulesetHistoryPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

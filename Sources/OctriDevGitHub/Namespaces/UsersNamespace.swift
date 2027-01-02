@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class UsersNamespace {
+public final class UsersNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
-/// organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the Link header to get
-/// the URL for the next page of users.
+    /// Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
+    /// organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the Link header to
+    /// get the URL for the next page of users.
     public func list(
         since: Int? = nil,
         perPage: Int? = nil,
@@ -29,21 +29,37 @@ public class UsersNamespace {
         )
     }
 
-/// Provides publicly available information about someone with a GitHub account. If the specified user has a private
-/// profile, the `followers` and `following` values are `0` unless the request is authenticated as that user. A request
-/// authenticated as the specified user returns the actual values even if the token has no OAuth scopes. The
-/// `events_url` value is a URI template. Replace `{/privacy}` with `/public` to retrieve only public events. Omit it to
-/// retrieve public events and, when authenticated as the user, private events. For more information, see "List events
-/// for the authenticated user." If you are requesting information about an Enterprise Managed User, or a GitHub App bot
-/// that is installed in an organization that uses Enterprise Managed Users, your requests must be authenticated as a
-/// user or GitHub App that has access to the organization to view that account's information. If you are not
-/// authorized, the request will return a `404 Not Found` status. The `email` key in the following response is the
-/// publicly visible email address from your GitHub [profile page](https://github.com/settings/profile). When setting up
-/// your profile, you can select a primary email address to be public which provides an email entry for this endpoint.
-/// If you do not set a public email address for `email`, then it will have a value of `null`. You only see publicly
-/// visible email addresses when authenticated with GitHub. For more information, see Authentication. The Emails API
-/// enables you to list all of your email addresses, and toggle a primary email to be visible publicly. For more
-/// information, see…
+    /// Lists all users, in the order that they signed up on GitHub. This list includes personal user accounts and
+    /// organization accounts. Note: Pagination is powered exclusively by the `since` parameter. Use the Link header to
+    /// get the URL for the next page of users.
+    public func listPaginated(
+        since: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return UsersMethods.usersListPaginated(
+            config: config,
+            since: since,
+            perPage: perPage,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Provides publicly available information about someone with a GitHub account. If the specified user has a private
+    /// profile, the `followers` and `following` values are `0` unless the request is authenticated as that user. A
+    /// request authenticated as the specified user returns the actual values even if the token has no OAuth scopes. The
+    /// `events_url` value is a URI template. Replace `{/privacy}` with `/public` to retrieve only public events. Omit
+    /// it to retrieve public events and, when authenticated as the user, private events. For more information, see
+    /// "List events for the authenticated user." If you are requesting information about an Enterprise Managed User, or
+    /// a GitHub App bot that is installed in an organization that uses Enterprise Managed Users, your requests must be
+    /// authenticated as a user or GitHub App that has access to the organization to view that account's information. If
+    /// you are not authorized, the request will return a `404 Not Found` status. The `email` key in the following
+    /// response is the publicly visible email address from your GitHub [profile
+    /// page](https://github.com/settings/profile). When setting up your profile, you can select a primary email address
+    /// to be public which provides an email entry for this endpoint. If you do not set a public email address for
+    /// `email`, then it will have a value of `null`. You only see publicly visible email addresses when authenticated
+    /// with GitHub. For more information, see Authentication. The Emails API enables you to list all of your email
+    /// addresses, and toggle a primary email to be visible publicly. For more information, see…
     public func getByUsername(
         username: String,
         requestOptions: RequestOptions? = nil

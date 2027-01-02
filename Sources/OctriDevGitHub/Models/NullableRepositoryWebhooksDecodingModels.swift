@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Nullable domain models
-
 extension NullableRepositoryWebhooks {
     // swiftlint:disable:next function_body_length
     public init(from decoder: Decoder) throws {

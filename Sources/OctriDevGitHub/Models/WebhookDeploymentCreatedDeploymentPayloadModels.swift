@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookDeploymentCreatedDeploymentPayload domain models
-
-public indirect enum WebhookDeploymentCreatedDeploymentPayload {
+public indirect enum WebhookDeploymentCreatedDeploymentPayload: Sendable {
     case jsonValue([String: JSONValue])
     case stringValue(String)
 }

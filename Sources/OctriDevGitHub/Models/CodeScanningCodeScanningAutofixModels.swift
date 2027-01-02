@@ -3,14 +3,11 @@
 
 import Foundation
 
-// CodeScanningCodeScanningAutofix domain models
-
 public typealias CodeScanningAutofixDescription = String
 
 public typealias CodeScanningAutofixStartedAt = Date
 
-/// Typed representation of the `CodeScanningAutofixCommitsResponse` API schema.
-public struct CodeScanningAutofixCommitsResponse: Codable, SdkResource {
+public struct CodeScanningAutofixCommitsResponse: Codable, Sendable, SdkResource {
     /// The Git reference of target branch for the commit. For more information, see "Git References" in the Git
     /// documentation.
     public var targetRef: String?
@@ -37,8 +34,7 @@ extension CodeScanningAutofixCommitsResponse {
     }
 }
 
-/// Typed representation of the `CodeScanningAutofix` API schema.
-public struct CodeScanningAutofix: Codable, SdkResource {
+public struct CodeScanningAutofix: Codable, Sendable, SdkResource {
     /// The status of an autofix.
     public var status: CodeScanningAutofixStatus
     /// The description of an autofix.
@@ -76,7 +72,7 @@ extension CodeScanningAutofix {
 }
 
 /// Commit an autofix for a code scanning alert
-public struct CodeScanningAutofixCommits: Codable {
+public struct CodeScanningAutofixCommits: Codable, Sendable {
     /// The Git reference of target branch for the commit. Branch needs to already exist. For more information, see
     /// "Git References" in the Git documentation.
     public var targetRef: String?

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension CodeScanningMethods {
-    public struct CodeScanningListAlertsForRepoOptions: Codable {
+    public struct CodeScanningListAlertsForRepoOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var toolName: CodeScanningAnalysisToolName?
@@ -136,5 +136,87 @@ extension CodeScanningMethods {
             options: requestOptions,
             errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self])
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists code scanning alerts. The response includes a `most_recent_instance` object. This provides details of the
+    /// most recent instance of this alert for the default branch (or for the specified Git reference if you used `ref`
+    /// in the request). OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use
+    /// this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only
+    /// public repositories.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - toolName: The name of a code scanning tool. Only results by this tool will
+    ///     be listed. You can specify the tool by using either `tool_name` or
+    ///     `tool_guid`, but not both.
+    ///   - toolGuid: The GUID of a code scanning tool. Only results by this tool will
+    ///     be listed. Note that some code scanning tools may not include a GUID in
+    ///     their analysis data. You can specify the tool by using either `tool_guid` or
+    ///     `tool_name`, but not both.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - ref: The Git reference for the results you want to list. The `ref` for a
+    ///     branch can be formatted either as `refs/heads/<branch name>` or simply
+    ///     `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
+    ///   - pr: The number of the pull request for the results you want to list.
+    ///   - direction: The direction to sort the results by.
+    ///   - before: A cursor, as given in the Link header. If specified, the query
+    ///     only searches for results before this cursor. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - after: A cursor, as given in the Link header. If specified, the query only
+    ///     searches for results after this cursor. For more information, see "Using
+    ///     pagination in the REST API."
+    ///   - sort: The property by which to sort the results.
+    ///   - state: If specified, only code scanning alerts with this state will be
+    ///     returned.
+    ///   - severity: If specified, only code scanning alerts with this severity will
+    ///     be returned.
+    ///   - assignees: Filter alerts by assignees. Provide a comma-separated list of
+    ///     user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts
+    ///     with at least one assignee or `none` to list alerts with no assignees.
+    public static func codeScanningListAlertsForRepoPaginated(
+        config: ClientConfig,
+        options: CodeScanningListAlertsForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodeScanningAlertItems, Swift.Error> {
+        sdkItems(
+            codeScanningListAlertsForRepoPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct CodeScanningListAlertsForRepoPage: Sendable {
+        public let data: [CodeScanningAlertItems]
+        public let items: [CodeScanningAlertItems]
+        public let hasMore: Bool
+    }
+
+    public static func codeScanningListAlertsForRepoPages(
+        config: ClientConfig,
+        options: CodeScanningListAlertsForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodeScanningListAlertsForRepoPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await codeScanningListAlertsForRepo(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    CodeScanningListAlertsForRepoPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

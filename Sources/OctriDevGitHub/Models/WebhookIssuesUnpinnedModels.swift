@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookIssuesUnpinned domain models
-
-/// Typed representation of the `WebhookIssuesUnpinned` API schema.
-public struct WebhookIssuesUnpinned: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssuesUnpinned: Codable, Sendable {
     public var action: WebhookIssuesUnpinnedAction
     /// The issue itself.
     public var issue: WebhooksIssue2
@@ -69,7 +65,6 @@ extension WebhookIssuesUnpinned {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookIssuesUnpinnedAction: SdkOpenEnum {
     public let rawValue: String
 

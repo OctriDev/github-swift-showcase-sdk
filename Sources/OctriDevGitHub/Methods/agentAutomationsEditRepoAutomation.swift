@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentAutomationsMethods {
-    public struct AgentAutomationsEditRepoAutomationOptions: Codable {
+    public struct AgentAutomationsEditRepoAutomationOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var automationId: String

@@ -41,4 +41,73 @@ extension ReposMethods {
             ], decoder: .json, operationId: "reposListForks", options: requestOptions, errors: ["400": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists forks of a repository. Use `sort` to order forks by newest, oldest, stargazers, or watchers. Use `page`
+    /// and `per_page` to paginate the results.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - sort: The sort order. `stargazers` will sort by star count.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListForksPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        sort: ReposListForksSort? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            reposListForksPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                sort: sort,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposListForksPage: Sendable {
+        public let data: [MinimalRepository]
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
+
+    public static func reposListForksPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        sort: ReposListForksSort? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListForksPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListForks(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    sort: sort,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposListForksPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

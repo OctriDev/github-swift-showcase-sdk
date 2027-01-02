@@ -8,15 +8,15 @@ import Foundation
 #endif
 
 extension PullsNamespace {
-/// Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
-/// than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint. This
-/// endpoint supports the following custom media types. For more information, see "Media types." -
-/// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
-/// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text only
-/// representation of the markdown body. Response will include `body_text`. - **`application/vnd.github.html+json`**:
-/// Returns HTML rendered from the body's markdown. Response will include `body_html`. -
-/// **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`,
-/// `body_text`, and `body_html`.
+    /// Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
+    /// than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint.
+    /// This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
     public func listCommits(
         owner: String,
         repo: String,
@@ -26,6 +26,34 @@ extension PullsNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [Commit] {
         return try await PullsMethods.pullsListCommits(
+            config: config,
+            owner: owner,
+            repo: repo,
+            pullNumber: pullNumber,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists a maximum of 250 commits for a pull request. To receive a complete commit list for pull requests with more
+    /// than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits) endpoint.
+    /// This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
+    public func listCommitsPaginated(
+        owner: String,
+        repo: String,
+        pullNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Commit, Swift.Error> {
+        return PullsMethods.pullsListCommitsPaginated(
             config: config,
             owner: owner,
             repo: repo,

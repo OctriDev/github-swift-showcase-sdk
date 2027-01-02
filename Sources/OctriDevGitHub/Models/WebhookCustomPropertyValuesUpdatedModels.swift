@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookCustomPropertyValuesUpdated domain models
-
-/// Typed representation of the `WebhookCustomPropertyValuesUpdated` API schema.
-public struct WebhookCustomPropertyValuesUpdated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookCustomPropertyValuesUpdated: Codable, Sendable {
     public var action: WebhookCustomPropertyValuesUpdatedAction
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -75,7 +71,6 @@ extension WebhookCustomPropertyValuesUpdated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookCustomPropertyValuesUpdatedAction: SdkOpenEnum {
     public let rawValue: String
 

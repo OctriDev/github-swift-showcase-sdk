@@ -3,41 +3,27 @@
 
 import Foundation
 
-// WebhookIssuesReopened domain models
-
 /// A collection of related issues and pull requests.
-public struct WebhookIssuesReopenedIssueMilestone: Codable {
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
+public struct WebhookIssuesReopenedIssueMilestone: Codable, Sendable {
     public var closedAt: Date?
-    /// Required `integer` value serialized in the `closed_issues` wire field.
     public var closedIssues: Int
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required object value serialized in the `creator` wire field.
+    /// User
     public var creator: WebhookIssuesReopenedIssueMilestoneCreator?
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `date-time`-formatted value serialized in the `due_on` wire field.
     public var dueOn: Date?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// The number of the milestone.
     public var number: Int
-    /// Required `integer` value serialized in the `open_issues` wire field.
     public var openIssues: Int
     /// The state of the milestone.
     public var state: WebhookIssuesReopenedIssueMilestoneState
     /// The title of the milestone.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -137,77 +123,43 @@ extension WebhookIssuesReopenedIssueMilestone {
 }
 
 /// The set of permissions for the GitHub app
-public struct WebhookIssuesReopenedIssuePerformedViaGithubAppPermissions: Codable {
-    /// Optional enumerated value serialized in the `actions` wire field.
+public struct WebhookIssuesReopenedIssuePerformedViaGithubAppPermissions: Codable, Sendable {
     public var actions: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsActions?
-    /// Optional enumerated value serialized in the `administration` wire field.
     public var administration: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsAdministration?
-    /// Optional enumerated value serialized in the `checks` wire field.
     public var checks: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsChecks?
-    /// Optional enumerated value serialized in the `content_references` wire field.
     public var contentReferences: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsContentReferences?
-    /// Optional enumerated value serialized in the `contents` wire field.
     public var contents: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsContents?
-    /// Optional enumerated value serialized in the `deployments` wire field.
     public var deployments: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsDeployments?
-    /// Optional enumerated value serialized in the `discussions` wire field.
     public var discussions: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsDiscussions?
-    /// Optional enumerated value serialized in the `emails` wire field.
     public var emails: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsEmails?
-    /// Optional enumerated value serialized in the `environments` wire field.
     public var environments: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsEnvironments?
-    /// Optional enumerated value serialized in the `issues` wire field.
     public var issues: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsIssues?
-    /// Optional enumerated value serialized in the `keys` wire field.
     public var keys: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsKeys?
-    /// Optional enumerated value serialized in the `members` wire field.
     public var members: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsMembers?
-    /// Optional enumerated value serialized in the `metadata` wire field.
     public var metadata: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsMetadata?
-    /// Optional enumerated value serialized in the `organization_administration` wire field.
     public var organizationAdministration:
         WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsOrganizationAdministration?
-    /// Optional enumerated value serialized in the `organization_hooks` wire field.
     public var organizationHooks: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsOrganizationHooks?
-    /// Optional enumerated value serialized in the `organization_packages` wire field.
     public var organizationPackages: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsOrganizationPackages?
-    /// Optional enumerated value serialized in the `organization_plan` wire field.
     public var organizationPlan: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsOrganizationPlan?
-    /// Optional enumerated value serialized in the `organization_projects` wire field.
     public var organizationProjects: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsOrganizationProjects?
-    /// Optional enumerated value serialized in the `organization_secrets` wire field.
     public var organizationSecrets: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsOrganizationSecrets?
-    /// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
     public var organizationSelfHostedRunners:
         WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners?
-    /// Optional enumerated value serialized in the `organization_user_blocking` wire field.
     public var organizationUserBlocking:
         WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking?
-    /// Optional enumerated value serialized in the `packages` wire field.
     public var packages: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsPackages?
-    /// Optional enumerated value serialized in the `pages` wire field.
     public var pages: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsPages?
-    /// Optional enumerated value serialized in the `pull_requests` wire field.
     public var pullRequests: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsPullRequests?
-    /// Optional enumerated value serialized in the `repository_hooks` wire field.
     public var repositoryHooks: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsRepositoryHooks?
-    /// Optional enumerated value serialized in the `repository_projects` wire field.
     public var repositoryProjects: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsRepositoryProjects?
-    /// Optional enumerated value serialized in the `secret_scanning_alerts` wire field.
     public var secretScanningAlerts: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsSecretScanningAlerts?
-    /// Optional enumerated value serialized in the `secrets` wire field.
     public var secrets: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsSecrets?
-    /// Optional enumerated value serialized in the `security_events` wire field.
     public var securityEvents: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsSecurityEvents?
-    /// Optional enumerated value serialized in the `security_scanning_alert` wire field.
     public var securityScanningAlert: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsSecurityScanningAlert?
-    /// Optional enumerated value serialized in the `single_file` wire field.
     public var singleFile: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsSingleFile?
-    /// Optional enumerated value serialized in the `statuses` wire field.
     public var statuses: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsStatuses?
-    /// Optional enumerated value serialized in the `vulnerability_alerts` wire field.
     public var vulnerabilityAlerts: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts?
-    /// Optional enumerated value serialized in the `workflows` wire field.
     public var workflows: WebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsWorkflows?
 
     enum CodingKeys: String, CodingKey {
@@ -363,17 +315,11 @@ extension WebhookIssuesReopenedIssuePerformedViaGithubAppPermissions {
     }
 }
 
-/// Optional object value serialized in the `pull_request` wire field.
-public struct WebhookIssuesReopenedIssuePullRequest: Codable {
-    /// Optional `uri`-formatted value serialized in the `diff_url` wire field.
+public struct WebhookIssuesReopenedIssuePullRequest: Codable, Sendable {
     public var diffUrl: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
-    /// Optional `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -440,19 +386,14 @@ extension WebhookIssuesReopenedIssuePullRequest {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookIssuesReopenedIssueLabelsItem: Codable {
+public struct WebhookIssuesReopenedIssueLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -498,5 +439,162 @@ extension WebhookIssuesReopenedIssueLabelsItem {
         self.nodeId = try container.sdkDecodeRequired(.nodeId)
         self.url = try container.sdkDecodeRequired(.url)
             try sdkValidateUri("url", self.url)
+    }
+}
+
+public struct WebhookIssuesReopenedIssueUser: Codable, Sendable {
+    public var id: Int
+    public var login: String
+    public var avatarUrl: String?
+    public var deleted: Bool?
+    public var email: String?
+    public var eventsUrl: String?
+    public var followersUrl: String?
+    public var followingUrl: String?
+    public var gistsUrl: String?
+    public var gravatarId: String?
+    public var htmlUrl: String?
+    public var name: String?
+    public var nodeId: String?
+    public var organizationsUrl: String?
+    public var receivedEventsUrl: String?
+    public var reposUrl: String?
+    public var siteAdmin: Bool?
+    public var starredUrl: String?
+    public var subscriptionsUrl: String?
+    public var type: WebhookIssuesReopenedIssueUserType?
+    public var url: String?
+    public var userViewType: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case login
+        case avatarUrl = "avatar_url"
+        case deleted
+        case email
+        case eventsUrl = "events_url"
+        case followersUrl = "followers_url"
+        case followingUrl = "following_url"
+        case gistsUrl = "gists_url"
+        case gravatarId = "gravatar_id"
+        case htmlUrl = "html_url"
+        case name
+        case nodeId = "node_id"
+        case organizationsUrl = "organizations_url"
+        case receivedEventsUrl = "received_events_url"
+        case reposUrl = "repos_url"
+        case siteAdmin = "site_admin"
+        case starredUrl = "starred_url"
+        case subscriptionsUrl = "subscriptions_url"
+        case type
+        case url
+        case userViewType = "user_view_type"
+    }
+
+    public init(
+        id: Int,
+        login: String,
+        avatarUrl: String? = nil,
+        deleted: Bool? = nil,
+        email: String? = nil,
+        eventsUrl: String? = nil,
+        followersUrl: String? = nil,
+        followingUrl: String? = nil,
+        gistsUrl: String? = nil,
+        gravatarId: String? = nil,
+        htmlUrl: String? = nil,
+        name: String? = nil,
+        nodeId: String? = nil,
+        organizationsUrl: String? = nil,
+        receivedEventsUrl: String? = nil,
+        reposUrl: String? = nil,
+        siteAdmin: Bool? = nil,
+        starredUrl: String? = nil,
+        subscriptionsUrl: String? = nil,
+        type: WebhookIssuesReopenedIssueUserType? = nil,
+        url: String? = nil,
+        userViewType: String? = nil
+    ) throws {
+        self.id = id
+        self.login = login
+        self.avatarUrl = avatarUrl
+        self.deleted = deleted
+        self.email = email
+        self.eventsUrl = eventsUrl
+        self.followersUrl = followersUrl
+        self.followingUrl = followingUrl
+        self.gistsUrl = gistsUrl
+        self.gravatarId = gravatarId
+        self.htmlUrl = htmlUrl
+        self.name = name
+        self.nodeId = nodeId
+        self.organizationsUrl = organizationsUrl
+        self.receivedEventsUrl = receivedEventsUrl
+        self.reposUrl = reposUrl
+        self.siteAdmin = siteAdmin
+        self.starredUrl = starredUrl
+        self.subscriptionsUrl = subscriptionsUrl
+        self.type = type
+        self.url = url
+        self.userViewType = userViewType
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookIssuesReopenedIssueUser {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.login = try container.sdkDecodeRequired(.login)
+        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        self.email = try container.sdkDecodeIfPresent(.email)
+        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookIssuesReopenedIssueUser {
+    func sdkValidateConstraints() throws {
+        if let value = self.avatarUrl {
+            try sdkValidateUri("avatar_url", value)
+        }
+        if let value = self.followersUrl {
+            try sdkValidateUri("followers_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.organizationsUrl {
+            try sdkValidateUri("organizations_url", value)
+        }
+        if let value = self.receivedEventsUrl {
+            try sdkValidateUri("received_events_url", value)
+        }
+        if let value = self.reposUrl {
+            try sdkValidateUri("repos_url", value)
+        }
+        if let value = self.subscriptionsUrl {
+            try sdkValidateUri("subscriptions_url", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
     }
 }

@@ -41,50 +41,70 @@ extension OrgsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// When an organization member is converted to an outside collaborator, they'll only have access to the
-    /// repositories that their current team membership allows. The user will no longer be a member of the organization.
-    /// For more information, see "Converting an organization member to an outside collaborator". Converting an
-    /// organization member to an outside collaborator may be restricted by enterprise administrators. For more
-    /// information, see "Enforcing repository management policies in your enterprise."
+    /// List all users who are outside collaborators of an organization.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - username: The handle for the GitHub user account.
-    ///   - async: When set to `true`, the request will be performed asynchronously.
-    ///     Returns a 202 status code when the job is successfully queued.
-    public static func orgsConvertMemberToOutsideCollaborator(
+    ///   - filter: Filter the list of outside collaborators. `2fa_disabled` means
+    ///     that only outside collaborators without [two-factor
+    ///     authentication](https://github.com/blog/1614-two-factor-authentication)
+    ///     enabled will be returned. `2fa_insecure` means that only outside
+    ///     collaborators with insecure 2FA methods will be returned.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListOutsideCollaboratorsPaginated(
         config: ClientConfig,
         org: String,
-        username: String,
-        async: Bool? = nil,
+        filter: OrgsListOutsideCollaboratorsFilter? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> [String: JSONValue] {
-        let requestBody = OrgsConvertMemberToOutsideCollaboratorRequestBody(async: async)
-
-        let responseEnvelope: SdkResponse<[String: JSONValue]> = try await sdkRequest(
-            "PUT",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/outside_collaborators/",
-                sdkPathParameter("username", username)
-            ].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: "orgsConvertMemberToOutsideCollaborator",
-            options: requestOptions,
-            errors: ["404": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            orgsListOutsideCollaboratorsPages(
+                config: config,
+                org: org,
+                filter: filter,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct OrgsConvertMemberToOutsideCollaboratorRequestBody: Encodable {
-    var async: Bool?
+    public struct OrgsListOutsideCollaboratorsPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.async, forKey: SdkCodingKey("async"))
+    public static func orgsListOutsideCollaboratorsPages(
+        config: ClientConfig,
+        org: String,
+        filter: OrgsListOutsideCollaboratorsFilter? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListOutsideCollaboratorsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListOutsideCollaborators(
+                    config: config,
+                    org: org,
+                    filter: filter,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    OrgsListOutsideCollaboratorsPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

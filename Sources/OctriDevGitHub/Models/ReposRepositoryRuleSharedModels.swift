@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReposRepositoryRule domain models
-
-public indirect enum RepositoryRule {
+public indirect enum RepositoryRule: Sendable {
     case repositoryRuleCreation(RepositoryRuleCreation)
     case repositoryRuleUpdate(RepositoryRuleUpdate)
     case repositoryRuleDeletion(RepositoryRuleDeletion)
@@ -191,8 +189,7 @@ extension RepositoryRule {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleBranchNamePatternParameters: Codable {
+public struct RepositoryRuleBranchNamePatternParameters: Codable, Sendable {
     /// The operator to use for matching.
     public var `operator`: RepositoryRuleBranchNamePatternParametersOperator
     /// The pattern to match with.
@@ -232,8 +229,7 @@ extension RepositoryRuleBranchNamePatternParameters {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleWorkflowsParameters: Codable {
+public struct RepositoryRuleWorkflowsParameters: Codable, Sendable {
     /// Workflows that must pass for this rule to pass.
     public var workflows: [RepositoryRuleParamsWorkflowFileReference]
     /// Allow repositories and branches to be created if a check would otherwise prohibit it.
@@ -258,8 +254,7 @@ extension RepositoryRuleWorkflowsParameters {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleUpdateParameters: Codable {
+public struct RepositoryRuleUpdateParameters: Codable, Sendable {
     /// Branch can pull changes from its upstream repository
     public var updateAllowsFetchAndMerge: Bool
 
@@ -280,10 +275,8 @@ extension RepositoryRuleUpdateParameters {
 }
 
 /// Parameters to be used for the commit_message_pattern rule
-public struct RepositoryRuleCommitMessagePattern: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleCommitMessagePattern: Codable, Sendable {
     public var type: RepositoryRuleCommitMessagePatternType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleCommitMessagePatternParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -311,8 +304,7 @@ extension RepositoryRuleCommitMessagePattern {
 }
 
 /// Commits pushed to matching refs must have verified signatures.
-public struct RepositoryRuleRequiredSignatures: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleRequiredSignatures: Codable, Sendable {
     public var type: RepositoryRuleRequiredSignaturesType
 
     enum CodingKeys: String, CodingKey {
@@ -336,10 +328,8 @@ extension RepositoryRuleRequiredSignatures {
 /// Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does
 /// not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated
 /// with a coverage upload a required status check.
-public struct RepositoryRuleCodeCoverage: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleCodeCoverage: Codable, Sendable {
     public var type: RepositoryRuleCodeCoverageType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleCodeCoverageParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -365,10 +355,8 @@ extension RepositoryRuleCodeCoverage {
 
 /// Prevent commits that include file paths that exceed the specified character limit from being pushed to the
 /// commit graph.
-public struct RepositoryRuleMaxFilePathLength: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleMaxFilePathLength: Codable, Sendable {
     public var type: RepositoryRuleMaxFilePathLengthType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleMaxFilePathLengthParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -395,8 +383,7 @@ extension RepositoryRuleMaxFilePathLength {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleCommitAuthorEmailPatternParameters: Codable {
+public struct RepositoryRuleCommitAuthorEmailPatternParameters: Codable, Sendable {
     /// The operator to use for matching.
     public var `operator`: RepositoryRuleCommitAuthorEmailPatternParametersOperator
     /// The pattern to match with.
@@ -437,7 +424,7 @@ extension RepositoryRuleCommitAuthorEmailPatternParameters {
 }
 
 /// A tool that must provide code scanning results for this rule to pass.
-public struct RepositoryRuleParamsCodeScanningTool: Codable {
+public struct RepositoryRuleParamsCodeScanningTool: Codable, Sendable {
     /// The severity level at which code scanning results that raise alerts block a reference update. For more
     /// information on alert severity levels, see "About code scanning alerts."
     public var alertsThreshold: RepositoryRuleParamsCodeScanningToolAlertsThreshold
@@ -473,8 +460,7 @@ extension RepositoryRuleParamsCodeScanningTool {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleFileExtensionRestrictionParameters: Codable {
+public struct RepositoryRuleFileExtensionRestrictionParameters: Codable, Sendable {
     /// The file extensions that are restricted from being pushed to the commit graph.
     public var restrictedFileExtensions: [String]
 
@@ -495,10 +481,8 @@ extension RepositoryRuleFileExtensionRestrictionParameters {
 }
 
 /// Require all commits be made to a non-target branch and submitted via a pull request before they can be merged.
-public struct RepositoryRulePullRequest: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRulePullRequest: Codable, Sendable {
     public var type: RepositoryRulePullRequestType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRulePullRequestParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -523,10 +507,8 @@ extension RepositoryRulePullRequest {
 }
 
 /// Parameters to be used for the tag_name_pattern rule
-public struct RepositoryRuleTagNamePattern: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleTagNamePattern: Codable, Sendable {
     public var type: RepositoryRuleTagNamePatternType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleTagNamePatternParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -554,7 +536,7 @@ extension RepositoryRuleTagNamePattern {
 }
 
 /// An actor allowed to dismiss pull request reviews
-public struct RepositoryRuleParamsActor: Codable {
+public struct RepositoryRuleParamsActor: Codable, Sendable {
     /// ID of the actor that can dismiss reviews.
     public var id: Int
     /// The type of the actor
@@ -576,5 +558,35 @@ extension RepositoryRuleParamsActor {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try container.sdkDecodeRequired(.id)
         self.type = try container.sdkDecodeRequired(.type)
+    }
+}
+
+/// Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph.
+/// This includes absolute paths that contain file names.
+public struct RepositoryRuleFilePathRestriction: Codable, Sendable {
+    public var type: RepositoryRuleFilePathRestrictionType
+    public var parameters: RepositoryRuleFilePathRestrictionParameters?
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case parameters
+    }
+
+    public init(
+        type: RepositoryRuleFilePathRestrictionType,
+        parameters: RepositoryRuleFilePathRestrictionParameters? = nil
+    ) throws {
+        self.type = type
+        self.parameters = parameters
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleFilePathRestrictionType.allCases.map(\.rawValue))
+    }
+}
+
+extension RepositoryRuleFilePathRestriction {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleFilePathRestrictionType.allCases.map(\.rawValue))
     }
 }

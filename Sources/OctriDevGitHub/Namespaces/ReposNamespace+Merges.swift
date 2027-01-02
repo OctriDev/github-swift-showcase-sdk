@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Merges a branch or commit into a base branch in a repository. Supply `base` and `head`; `commit_message` is optional
-/// and defaults to a generated message when omitted. If the changes are already merged, the endpoint returns 204
-/// without a merge commit body.
+    /// Merges a branch or commit into a base branch in a repository. Supply `base` and `head`; `commit_message` is
+    /// optional and defaults to a generated message when omitted. If the changes are already merged, the endpoint
+    /// returns 204 without a merge commit body.
     public func merge(
         owner: String,
         repo: String,

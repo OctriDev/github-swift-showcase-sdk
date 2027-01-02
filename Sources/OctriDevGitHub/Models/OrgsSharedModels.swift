@@ -3,21 +3,13 @@
 
 import Foundation
 
-// Orgs domain models
-
 public typealias ApiInsightsTimeStats = [ApiInsightsTimeStatsItem]
 
-/// Optional object value serialized in the `plan` wire field.
-public struct OrganizationFullPlan: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct OrganizationFullPlan: Codable, Sendable {
     public var name: String
-    /// Required `integer` value serialized in the `space` wire field.
     public var space: Int
-    /// Required `integer` value serialized in the `private_repos` wire field.
     public var privateRepos: Int
-    /// Optional `integer` value serialized in the `filled_seats` wire field.
     public var filledSeats: Int?
-    /// Optional `integer` value serialized in the `seats` wire field.
     public var seats: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -49,7 +41,7 @@ extension OrganizationFullPlan {
 }
 
 /// Organization roles
-public struct OrganizationRole: Codable, SdkResource {
+public struct OrganizationRole: Codable, Sendable, SdkResource {
     /// The unique identifier of the role.
     public var id: Int
     /// The name of the role.
@@ -124,7 +116,7 @@ extension OrganizationRole {
     }
 }
 
-public indirect enum CustomPropertyDefaultValue {
+public indirect enum CustomPropertyDefaultValue: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -163,7 +155,7 @@ extension CustomPropertyDefaultValue: ExpressibleByArrayLiteral {
 
 /// A GitHub App installation that has been registered to read and write an organization's external custom
 /// properties, together with the display name assigned to it.
-public struct OrganizationExternalPropertyInstallation: Codable, SdkResource {
+public struct OrganizationExternalPropertyInstallation: Codable, Sendable, SdkResource {
     /// The display name assigned to the app installation's external custom properties in the organization.
     public var displayName: String
     /// The GitHub App installation that was registered.
@@ -190,7 +182,7 @@ extension OrganizationExternalPropertyInstallation {
 }
 
 /// The GitHub App installation that was registered.
-public struct OrganizationExternalPropertyInstallationInstallation: Codable {
+public struct OrganizationExternalPropertyInstallationInstallation: Codable, Sendable {
     /// The unique identifier of the GitHub App installation.
     public var id: Int
 
@@ -211,7 +203,7 @@ extension OrganizationExternalPropertyInstallationInstallation {
 }
 
 /// API Insights usage summary stats for an organization
-public struct ApiInsightsSummaryStats: Codable, SdkResource {
+public struct ApiInsightsSummaryStats: Codable, Sendable, SdkResource {
     /// The total number of requests within the queried time period
     public var totalRequestCount: Int?
     /// The total number of requests that were rate limited within the queried time period
@@ -237,8 +229,7 @@ extension ApiInsightsSummaryStats {
     }
 }
 
-/// Required object value serialized in the `options[]` wire field.
-public struct IssueFieldOptionsItem: Codable {
+public struct IssueFieldOptionsItem: Codable, Sendable {
     /// The unique identifier of the option.
     public var id: Int
     /// The name of the option.
@@ -308,7 +299,7 @@ extension IssueFieldOptionsItem {
     }
 }
 
-public struct ApiInsightsTimeStatsItem: Codable {
+public struct ApiInsightsTimeStatsItem: Codable, Sendable {
     public var timestamp: String?
     public var totalRequestCount: Int?
     public var rateLimitedRequestCount: Int?

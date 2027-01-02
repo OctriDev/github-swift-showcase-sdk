@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ChecksNamespace {
+public final class ChecksNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a new check run for a specific commit in a repository. To create a check run, you must use a GitHub App.
-/// OAuth apps and authenticated users are not able to create a check suite. In a check suite, GitHub limits the number
-/// of check runs with the same name to 1000. Once these check runs exceed 1000, GitHub will start to automatically
-/// delete older check runs. > [!NOTE] > The Checks API only looks for pushes in the repository where the check suite or
-/// check run were created. Pushes to a branch in a forked repository are not detected and return an empty
-/// `pull_requests` array.
+    /// Creates a new check run for a specific commit in a repository. To create a check run, you must use a GitHub App.
+    /// OAuth apps and authenticated users are not able to create a check suite. In a check suite, GitHub limits the
+    /// number of check runs with the same name to 1000. Once these check runs exceed 1000, GitHub will start to
+    /// automatically delete older check runs. > [!NOTE] > The Checks API only looks for pushes in the repository where
+    /// the check suite or check run were created. Pushes to a branch in a forked repository are not detected and return
+    /// an empty `pull_requests` array.
     public func create(
         options: ChecksMethods.ChecksCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -26,10 +26,10 @@ public class ChecksNamespace {
         return try await ChecksMethods.checksCreate(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Gets a single check run using its `id`. > [!NOTE] > The Checks API only looks for pushes in the repository where the
-/// check suite or check run were created. Pushes to a branch in a forked repository are not detected and return an
-/// empty `pull_requests` array. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-/// endpoint on a private repository.
+    /// Gets a single check run using its `id`. > [!NOTE] > The Checks API only looks for pushes in the repository where
+    /// the check suite or check run were created. Pushes to a branch in a forked repository are not detected and return
+    /// an empty `pull_requests` array. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+    /// use this endpoint on a private repository.
     public func get(
         owner: String,
         repo: String,
@@ -45,10 +45,10 @@ public class ChecksNamespace {
         )
     }
 
-/// Updates a check run for a specific commit in a repository. > [!NOTE] > The endpoints to manage checks only look for
-/// pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked repository
-/// are not detected and return an empty `pull_requests` array. OAuth apps and personal access tokens (classic) cannot
-/// use this endpoint.
+    /// Updates a check run for a specific commit in a repository. > [!NOTE] > The endpoints to manage checks only look
+    /// for pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked
+    /// repository are not detected and return an empty `pull_requests` array. OAuth apps and personal access tokens
+    /// (classic) cannot use this endpoint.
     public func update(
         owner: String,
         repo: String,
@@ -66,8 +66,8 @@ public class ChecksNamespace {
         )
     }
 
-/// Lists annotations for a check run using the annotation `id`. OAuth app tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint on a private repository.
+    /// Lists annotations for a check run using the annotation `id`. OAuth app tokens and personal access tokens
+    /// (classic) need the `repo` scope to use this endpoint on a private repository.
     public func listAnnotations(
         owner: String,
         repo: String,
@@ -87,14 +87,35 @@ public class ChecksNamespace {
         )
     }
 
-/// Triggers GitHub to rerequest an existing check run, without pushing new code to a repository. This endpoint will
-/// trigger the [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with the action
-/// `rerequested`. When a check run is `rerequested`, the `status` of the check suite it belongs to is reset to `queued`
-/// and the `conclusion` is cleared. The check run itself is not updated. GitHub apps recieving the [`check_run`
-/// webhook](https://docs.github.com/webhooks/event-payloads/#check_run) with the `rerequested` action should then
-/// decide if the check run should be reset or updated and call the [update `check_run`
-/// endpoint](https://docs.github.com/rest/checks/runs#update-a-check-run) to update the check_run if desired. For more
-/// information about how to re-run GitHub Actions jobs, see "Re-run a job from a workflow run".
+    /// Lists annotations for a check run using the annotation `id`. OAuth app tokens and personal access tokens
+    /// (classic) need the `repo` scope to use this endpoint on a private repository.
+    public func listAnnotationsPaginated(
+        owner: String,
+        repo: String,
+        checkRunId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CheckAnnotation, Swift.Error> {
+        return ChecksMethods.checksListAnnotationsPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            checkRunId: checkRunId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Triggers GitHub to rerequest an existing check run, without pushing new code to a repository. This endpoint will
+    /// trigger the [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) event with the
+    /// action `rerequested`. When a check run is `rerequested`, the `status` of the check suite it belongs to is reset
+    /// to `queued` and the `conclusion` is cleared. The check run itself is not updated. GitHub apps recieving the
+    /// [`check_run` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) with the `rerequested` action
+    /// should then decide if the check run should be reset or updated and call the [update `check_run`
+    /// endpoint](https://docs.github.com/rest/checks/runs#update-a-check-run) to update the check_run if desired. For
+    /// more information about how to re-run GitHub Actions jobs, see "Re-run a job from a workflow run".
     public func rerequestRun(
         owner: String,
         repo: String,
@@ -110,12 +131,12 @@ public class ChecksNamespace {
         )
     }
 
-/// Creates a check suite manually. By default, check suites are automatically created when you create a [check
-/// run](https://docs.github.com/rest/checks/runs). You only need to use this endpoint for manually creating check
-/// suites when you've disabled automatic creation using "Update repository preferences for check suites". > [!NOTE] >
-/// The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes to a
-/// branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value for
-/// `head_branch`. OAuth apps and personal access tokens (classic) cannot use this endpoint.
+    /// Creates a check suite manually. By default, check suites are automatically created when you create a [check
+    /// run](https://docs.github.com/rest/checks/runs). You only need to use this endpoint for manually creating check
+    /// suites when you've disabled automatic creation using "Update repository preferences for check suites". > [!NOTE] >
+    /// The Checks API only looks for pushes in the repository where the check suite or check run were created. Pushes
+    /// to a branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value
+    /// for `head_branch`. OAuth apps and personal access tokens (classic) cannot use this endpoint.
     public func createSuite(
         owner: String,
         repo: String,
@@ -131,10 +152,10 @@ public class ChecksNamespace {
         )
     }
 
-/// Changes the default automatic flow when creating check suites. By default, a check suite is automatically created
-/// each time code is pushed to a repository. When you disable the automatic creation of check suites, you can manually
-/// [Create a check suite](https://docs.github.com/rest/checks/suites#create-a-check-suite). You must have admin
-/// permissions in the repository to set preferences for check suites.
+    /// Changes the default automatic flow when creating check suites. By default, a check suite is automatically
+    /// created each time code is pushed to a repository. When you disable the automatic creation of check suites, you
+    /// can manually [Create a check suite](https://docs.github.com/rest/checks/suites#create-a-check-suite). You must
+    /// have admin permissions in the repository to set preferences for check suites.
     public func setSuitesPreferences(
         owner: String,
         repo: String,
@@ -149,11 +170,13 @@ public class ChecksNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Gets a single check suite using its `id`. > [!NOTE] > The Checks API only looks for pushes in the repository where
-/// the check suite or check run were created. Pushes to a branch in a forked repository are not detected and return an
-/// empty `pull_requests` array and a `null` value for `head_branch`. OAuth app tokens and personal access tokens
-/// (classic) need the `repo` scope to use this endpoint on a private repository.
+extension ChecksNamespace {
+    /// Gets a single check suite using its `id`. > [!NOTE] > The Checks API only looks for pushes in the repository
+    /// where the check suite or check run were created. Pushes to a branch in a forked repository are not detected and
+    /// return an empty `pull_requests` array and a `null` value for `head_branch`. OAuth app tokens and personal access
+    /// tokens (classic) need the `repo` scope to use this endpoint on a private repository.
     public func getSuite(
         owner: String,
         repo: String,
@@ -168,13 +191,11 @@ public class ChecksNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension ChecksNamespace {
-/// Lists check runs for a check suite using its `id`. > [!NOTE] > The endpoints to manage checks only look for pushes
-/// in the repository where the check suite or check run were created. Pushes to a branch in a forked repository are not
-/// detected and return an empty `pull_requests` array. OAuth app tokens and personal access tokens (classic) need the
-/// `repo` scope to use this endpoint on a private repository.
+    /// Lists check runs for a check suite using its `id`. > [!NOTE] > The endpoints to manage checks only look for
+    /// pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked
+    /// repository are not detected and return an empty `pull_requests` array. OAuth app tokens and personal access
+    /// tokens (classic) need the `repo` scope to use this endpoint on a private repository.
     public func listForSuite(
         options: ChecksMethods.ChecksListForSuiteOptions,
         requestOptions: RequestOptions? = nil
@@ -186,10 +207,25 @@ extension ChecksNamespace {
         )
     }
 
-/// Triggers GitHub to rerequest an existing check suite, without pushing new code to a repository. This endpoint will
-/// trigger the [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event with the
-/// action `rerequested`. When a check suite is `rerequested`, its `status` is reset to `queued` and the `conclusion` is
-/// cleared.
+    /// Lists check runs for a check suite using its `id`. > [!NOTE] > The endpoints to manage checks only look for
+    /// pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked
+    /// repository are not detected and return an empty `pull_requests` array. OAuth app tokens and personal access
+    /// tokens (classic) need the `repo` scope to use this endpoint on a private repository.
+    public func listForSuitePaginated(
+        options: ChecksMethods.ChecksListForSuiteOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CheckRun, Swift.Error> {
+        return ChecksMethods.checksListForSuitePaginated(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Triggers GitHub to rerequest an existing check suite, without pushing new code to a repository. This endpoint
+    /// will trigger the [`check_suite` webhook](https://docs.github.com/webhooks/event-payloads/#check_suite) event
+    /// with the action `rerequested`. When a check suite is `rerequested`, its `status` is reset to `queued` and the
+    /// `conclusion` is cleared.
     public func rerequestSuite(
         owner: String,
         repo: String,
@@ -205,10 +241,10 @@ extension ChecksNamespace {
         )
     }
 
-/// Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name, or tag name, and use
-/// `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page` and `per_page` to paginate the
-/// results. If the reference has more than 1,000 check suites, results are limited to the 1,000 most recent suites; use
-/// the check-suite endpoints to retrieve additional runs.
+    /// Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name, or tag name, and
+    /// use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page` and `per_page` to paginate
+    /// the results. If the reference has more than 1,000 check suites, results are limited to the 1,000 most recent
+    /// suites; use the check-suite endpoints to retrieve additional runs.
     ///
     /// Lists check runs for a commit ref. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The endpoints
     /// to manage checks only look for pushes in the repository where the check suite or check run were created. Pushes
@@ -228,11 +264,30 @@ extension ChecksNamespace {
         )
     }
 
-/// Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The endpoints
-/// to manage checks only look for pushes in the repository where the check suite or check run were created. Pushes to a
-/// branch in a forked repository are not detected and return an empty `pull_requests` array and a `null` value for
-/// `head_branch`. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint on a
-/// private repository.
+    /// Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name, or tag name, and
+    /// use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page` and `per_page` to paginate
+    /// the results. If the reference has more than 1,000 check suites, results are limited to the 1,000 most recent
+    /// suites; use the check-suite endpoints to retrieve additional runs.
+    ///
+    /// Lists check runs for a commit ref. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The endpoints
+    /// to manage checks only look for pushes in the repository where the check suite or check run were created. Pushes
+    /// to a branch in a forked repository are not detected and return an empty `pull_requests` array. If there are more
+    /// than 1000 check suites on a single git reference, this endpoint will limit check runs to the 1000 most recent
+    /// check suites. To iterate over all possible check runs, use the List check suites for a Git reference endpoint
+    /// and provide the `check_suite_id` parameter to the List check runs in a check suite endpoint. OAuth app tokens
+    /// and personal access tokens (classic) need the `repo` scope to use this endpoint on a private repository.
+    public func listForRefPaginated(
+        options: ChecksMethods.ChecksListForRefOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CheckRun, Swift.Error> {
+        return ChecksMethods.checksListForRefPaginated(config: config, options: options, requestOptions: requestOptions)
+    }
+
+    /// Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The
+    /// endpoints to manage checks only look for pushes in the repository where the check suite or check run were
+    /// created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array
+    /// and a `null` value for `head_branch`. OAuth app tokens and personal access tokens (classic) need the `repo`
+    /// scope to use this endpoint on a private repository.
     public func listSuitesForRef(
         owner: String,
         repo: String,
@@ -244,6 +299,34 @@ extension ChecksNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> ChecksListSuitesForRefResponse {
         return try await ChecksMethods.checksListSuitesForRef(
+            config: config,
+            owner: owner,
+            repo: repo,
+            ref: ref,
+            appId: appId,
+            checkName: checkName,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists check suites for a commit `ref`. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The
+    /// endpoints to manage checks only look for pushes in the repository where the check suite or check run were
+    /// created. Pushes to a branch in a forked repository are not detected and return an empty `pull_requests` array
+    /// and a `null` value for `head_branch`. OAuth app tokens and personal access tokens (classic) need the `repo`
+    /// scope to use this endpoint on a private repository.
+    public func listSuitesForRefPaginated(
+        owner: String,
+        repo: String,
+        ref: String,
+        appId: Int? = nil,
+        checkName: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CheckSuite, Swift.Error> {
+        return ChecksMethods.checksListSuitesForRefPaginated(
             config: config,
             owner: owner,
             repo: repo,

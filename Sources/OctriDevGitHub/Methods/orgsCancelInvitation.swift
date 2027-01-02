@@ -36,43 +36,4 @@ extension OrgsMethods {
         )
         return responseEnvelope.data
     }
-
-    /// List all teams associated with an invitation. In order to see invitations in an organization, the authenticated
-    /// user must be an organization owner.
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - invitationId: The unique identifier of the invitation.
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func orgsListInvitationTeams(
-        config: ClientConfig,
-        org: String,
-        invitationId: Int,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [Team] {
-        let responseEnvelope: SdkResponse<[Team]> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/invitations/",
-                sdkPathParameter("invitation_id", invitationId),
-                "/teams"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "orgsListInvitationTeams",
-            options: requestOptions,
-            errors: ["404": BasicError.self])
-        return responseEnvelope.sdkResources()
-    }
 }

@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookPullRequestConvertedToDraft domain models
-
-/// Typed representation of the `WebhookPullRequestConvertedToDraft` API schema.
-public struct WebhookPullRequestConvertedToDraft: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPullRequestConvertedToDraft: Codable, Sendable {
     public var action: WebhookPullRequestConvertedToDraftAction
     /// The pull request number.
     public var number: WebhooksNumber
-    /// Required API value serialized in the `pull_request` wire field.
     public var pullRequest: PullRequestWebhook
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -75,7 +70,6 @@ extension WebhookPullRequestConvertedToDraft {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPullRequestConvertedToDraftAction: SdkOpenEnum {
     public let rawValue: String
 

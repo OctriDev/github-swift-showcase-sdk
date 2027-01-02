@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension PullsMethods {
-    public struct PullsMergeAsyncOptions: Codable {
+    public struct PullsMergeAsyncOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var pullNumber: Int

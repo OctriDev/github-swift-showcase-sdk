@@ -3,11 +3,8 @@
 
 import Foundation
 
-// ReposHook domain models
-
 /// Webhooks for repositories.
-public struct Hook: Codable, SdkResource {
-    /// Required `string` value serialized in the `type` wire field.
+public struct Hook: Codable, Sendable, SdkResource {
     public var type: String
     /// Unique identifier of the webhook.
     /// - Example: 42
@@ -23,24 +20,18 @@ public struct Hook: Codable, SdkResource {
     public var events: [String]
     /// Configuration object of the webhook
     public var config: WebhookConfig
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-09-06T20:39:23Z"
     public var updatedAt: Date
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-09-06T17:26:27Z"
     public var createdAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/hooks/1"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `test_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/hooks/1/test"
     public var testUrl: String
-    /// Required `uri`-formatted value serialized in the `ping_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/hooks/1/pings"
     public var pingUrl: String
-    /// Required object value serialized in the `last_response` wire field.
+    /// Hook Response
     public var lastResponse: HookResponse
-    /// Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/hooks/1/deliveries"
     public var deliveriesUrl: String?
     public var sdkResource = SdkResourceContext()
@@ -127,13 +118,9 @@ extension Hook {
     }
 }
 
-/// Typed representation of the `HookResponse` API schema.
-public struct HookResponse: Codable {
-    /// Required `integer` value serialized in the `code` wire field.
+public struct HookResponse: Codable, Sendable {
     public var code: Int?
-    /// Required `string` value serialized in the `status` wire field.
     public var status: String?
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String?
 
     enum CodingKeys: String, CodingKey {

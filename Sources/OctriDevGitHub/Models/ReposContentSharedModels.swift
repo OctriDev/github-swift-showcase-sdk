@@ -3,15 +3,9 @@
 
 import Foundation
 
-// ReposContent domain models
-
-/// Required object value serialized in the `_links` wire field.
-public struct ContentFileLinks: Codable {
-    /// Required `uri`-formatted value serialized in the `git` wire field.
+public struct ContentFileLinks: Codable, Sendable {
     public var git: String?
-    /// Required `uri`-formatted value serialized in the `html` wire field.
     public var html: String?
-    /// Required `uri`-formatted value serialized in the `self` wire field.
     public var `self`: String
 
     enum CodingKeys: String, CodingKey {
@@ -51,35 +45,21 @@ extension ContentFileLinks {
 }
 
 /// Content File
-public struct ContentFile: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct ContentFile: Codable, Sendable, SdkResource {
     public var type: ContentFileType
-    /// Required `string` value serialized in the `encoding` wire field.
     public var encoding: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `string` value serialized in the `content` wire field.
     public var content: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `git_url` wire field.
     public var gitUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Required `uri`-formatted value serialized in the `download_url` wire field.
     public var downloadUrl: String?
-    /// Required object value serialized in the `_links` wire field.
     public var links: ContentFileLinks
-    /// Optional `string` value serialized in the `target` wire field.
     /// - Example: "\"actual/actual.md\""
     public var target: String?
-    /// Optional `string` value serialized in the `submodule_git_url` wire field.
     /// - Example: "\"git://example.com/defunkt/dotjs.git\""
     public var submoduleGitUrl: String?
     public var sdkResource = SdkResourceContext()
@@ -176,8 +156,7 @@ extension ContentFile {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum ContentFileType: String, CaseIterable, Codable {
+public enum ContentFileType: String, CaseIterable, Codable, Sendable {
     case file
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

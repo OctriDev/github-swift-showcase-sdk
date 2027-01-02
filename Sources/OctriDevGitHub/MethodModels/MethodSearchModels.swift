@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct SearchLabelsResponse: Codable {
+public struct SearchLabelsResponse: Codable, Sendable {
     public var totalCount: Int
     public var incompleteResults: Bool
     public var items: [LabelSearchResultItem]
@@ -34,7 +34,7 @@ extension SearchLabelsResponse {
     }
 }
 
-public struct SearchTopicsResponse: Codable {
+public struct SearchTopicsResponse: Codable, Sendable {
     public var totalCount: Int
     public var incompleteResults: Bool
     public var items: [TopicSearchResultItem]
@@ -61,7 +61,7 @@ extension SearchTopicsResponse {
     }
 }
 
-public struct SearchCommitsResponse: Codable {
+public struct SearchCommitsResponse: Codable, Sendable {
     public var totalCount: Int
     public var incompleteResults: Bool
     public var items: [CommitSearchResultItem]
@@ -88,7 +88,7 @@ extension SearchCommitsResponse {
     }
 }
 
-public struct SearchIssuesAndPullRequestsResponse: Codable {
+public struct SearchIssuesAndPullRequestsResponse: Codable, Sendable {
     public var totalCount: Int
     public var incompleteResults: Bool
     public var items: [IssueSearchResultItem]
@@ -158,7 +158,7 @@ public struct SearchIssuesAndPullRequestsResponseLexicalFallbackReasonItem: SdkO
     public static let serviceUnavailable: Self = "service_unavailable"
 }
 
-public struct SearchReposResponse: Codable {
+public struct SearchReposResponse: Codable, Sendable {
     public var totalCount: Int
     public var incompleteResults: Bool
     public var items: [RepoSearchResultItem]
@@ -185,7 +185,7 @@ extension SearchReposResponse {
     }
 }
 
-public struct SearchCodeResponse: Codable {
+public struct SearchCodeResponse: Codable, Sendable {
     public var totalCount: Int
     public var incompleteResults: Bool
     public var items: [CodeSearchResultItem]
@@ -212,7 +212,7 @@ extension SearchCodeResponse {
     }
 }
 
-public struct SearchUsersResponse: Codable {
+public struct SearchUsersResponse: Codable, Sendable {
     public var totalCount: Int
     public var incompleteResults: Bool
     public var items: [UserSearchResultItem]

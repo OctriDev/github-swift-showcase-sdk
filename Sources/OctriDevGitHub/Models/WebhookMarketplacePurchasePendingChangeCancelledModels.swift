@@ -3,19 +3,11 @@
 
 import Foundation
 
-// WebhookMarketplacePurchasePendingChangeCancelled domain models
-
-/// Required object value serialized in the `account` wire field.
-public struct WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchaseAccount: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchaseAccount: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `organization_billing_email` wire field.
     public var organizationBillingEmail: String?
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
 
     enum CodingKeys: String, CodingKey {
@@ -46,25 +38,15 @@ extension WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchaseAcc
     }
 }
 
-/// Required object value serialized in the `plan` wire field.
-public struct WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlan: Codable {
-    /// Required array value serialized in the `bullets` wire field.
+public struct WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlan: Codable, Sendable {
     public var bullets: [String]
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String
-    /// Required `boolean` value serialized in the `has_free_trial` wire field.
     public var hasFreeTrial: Bool
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
     public var monthlyPriceInCents: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required enumerated value serialized in the `price_model` wire field.
     public var priceModel: WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel
-    /// Required `string` value serialized in the `unit_name` wire field.
     public var unitName: String?
-    /// Required `integer` value serialized in the `yearly_price_in_cents` wire field.
     public var yearlyPriceInCents: Int
 
     enum CodingKeys: String, CodingKey {
@@ -117,13 +99,10 @@ extension WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePla
     }
 }
 
-/// Typed representation of the `WebhookMarketplacePurchasePendingChangeCancelled` API schema.
-public struct WebhookMarketplacePurchasePendingChangeCancelled: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMarketplacePurchasePendingChangeCancelled: Codable, Sendable {
     public var action: WebhookMarketplacePurchasePendingChangeCancelledAction
-    /// Required `string` value serialized in the `effective_date` wire field.
     public var effectiveDate: String
-    /// Required object value serialized in the `marketplace_purchase` wire field.
+    /// Marketplace Purchase
     public var marketplacePurchase: WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchase
     /// A GitHub user.
     public var sender: SimpleUser
@@ -137,7 +116,7 @@ public struct WebhookMarketplacePurchasePendingChangeCancelled: Codable {
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
     public var organization: OrganizationSimpleWebhooks?
-    /// Optional object value serialized in the `previous_marketplace_purchase` wire field.
+    /// Marketplace Purchase
     public var previousMarketplacePurchase: WebhooksPreviousMarketplacePurchase?
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -193,21 +172,13 @@ extension WebhookMarketplacePurchasePendingChangeCancelled {
     }
 }
 
-/// Required object value serialized in the `marketplace_purchase` wire field.
-public struct WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchase: Codable {
-    /// Required object value serialized in the `account` wire field.
+public struct WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchase: Codable, Sendable {
     public var account: WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchaseAccount
-    /// Required `string` value serialized in the `billing_cycle` wire field.
     public var billingCycle: String
-    /// Required API value serialized in the `free_trial_ends_on` wire field.
     public var freeTrialEndsOn: JSONValue?
-    /// Required `string` value serialized in the `next_billing_date` wire field.
     public var nextBillingDate: String?
-    /// Required `boolean` value serialized in the `on_free_trial` wire field.
     public var onFreeTrial: Bool
-    /// Required object value serialized in the `plan` wire field.
     public var plan: WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlan
-    /// Required `integer` value serialized in the `unit_count` wire field.
     public var unitCount: Int
 
     enum CodingKeys: String, CodingKey {
@@ -252,7 +223,6 @@ extension WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchase {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMarketplacePurchasePendingChangeCancelledAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -261,7 +231,6 @@ public struct WebhookMarketplacePurchasePendingChangeCancelledAction: SdkOpenEnu
     public static let pendingChangeCancelled: Self = "pending_change_cancelled"
 }
 
-/// Required enumerated value serialized in the `price_model` wire field.
 public struct WebhookMarketplacePurchasePendingChangeCancelledMarketplacePurchasePlanPriceModel: SdkOpenEnum {
     public let rawValue: String
 

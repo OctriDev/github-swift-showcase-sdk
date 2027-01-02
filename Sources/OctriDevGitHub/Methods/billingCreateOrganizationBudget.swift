@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BillingMethods {
-    public struct BillingCreateOrganizationBudgetOptions: Codable {
+    public struct BillingCreateOrganizationBudgetOptions: Codable, Sendable {
         public var org: String
         public var budgetAmount: Int?
         public var preventFurtherUsage: Bool?

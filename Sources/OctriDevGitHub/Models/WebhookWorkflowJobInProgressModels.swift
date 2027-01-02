@@ -3,55 +3,32 @@
 
 import Foundation
 
-// WebhookWorkflowJobInProgress domain models
-
-/// Required object value serialized in the `workflow_job` wire field.
-public struct WebhookWorkflowJobInProgressWorkflowJob: Codable {
-    /// Required `string` value serialized in the `check_run_url` wire field.
+public struct WebhookWorkflowJobInProgressWorkflowJob: Codable, Sendable {
     public var checkRunUrl: String
-    /// Required `string` value serialized in the `completed_at` wire field.
     public var completedAt: String?
-    /// Required `string` value serialized in the `conclusion` wire field.
     public var conclusion: String?
     /// The time that the job created.
     public var createdAt: String
-    /// Required `string` value serialized in the `head_sha` wire field.
     public var headSha: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [String]
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `run_attempt` wire field.
     public var runAttempt: Int
-    /// Required `integer` value serialized in the `run_id` wire field.
     public var runId: Int
-    /// Required `string` value serialized in the `run_url` wire field.
     public var runUrl: String
-    /// Required `number` value serialized in the `runner_group_id` wire field.
     public var runnerGroupId: Double?
-    /// Required `string` value serialized in the `runner_group_name` wire field.
     public var runnerGroupName: String?
-    /// Required `number` value serialized in the `runner_id` wire field.
     public var runnerId: Double?
-    /// Required `string` value serialized in the `runner_name` wire field.
     public var runnerName: String?
-    /// Required `string` value serialized in the `started_at` wire field.
     public var startedAt: String
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: WebhookWorkflowJobInProgressWorkflowJobStatus
     /// The name of the current branch.
     public var headBranch: String?
     /// The name of the workflow.
     public var workflowName: String?
-    /// Required array value serialized in the `steps` wire field.
     public var steps: [WebhookWorkflowJobInProgressWorkflowJobStepsItem]
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -160,16 +137,13 @@ extension WebhookWorkflowJobInProgressWorkflowJob {
     }
 }
 
-/// Typed representation of the `WebhookWorkflowJobInProgress` API schema.
-public struct WebhookWorkflowJobInProgress: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookWorkflowJobInProgress: Codable, Sendable {
     public var action: WebhookWorkflowJobInProgressAction
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required object value serialized in the `workflow_job` wire field.
     public var workflowJob: WebhookWorkflowJobInProgressWorkflowJob
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -230,19 +204,12 @@ extension WebhookWorkflowJobInProgress {
     }
 }
 
-/// Required object value serialized in the `steps[]` wire field.
-public struct WebhookWorkflowJobInProgressWorkflowJobStepsItem: Codable {
-    /// Required `string` value serialized in the `completed_at` wire field.
+public struct WebhookWorkflowJobInProgressWorkflowJobStepsItem: Codable, Sendable {
     public var completedAt: String?
-    /// Required `string` value serialized in the `conclusion` wire field.
     public var conclusion: String?
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `string` value serialized in the `started_at` wire field.
     public var startedAt: String?
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: WebhookWorkflowJobInProgressWorkflowJobStepsItemStatus
 
     enum CodingKeys: String, CodingKey {
@@ -283,7 +250,6 @@ extension WebhookWorkflowJobInProgressWorkflowJobStepsItem {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct WebhookWorkflowJobInProgressWorkflowJobStepsItemStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -295,7 +261,6 @@ public struct WebhookWorkflowJobInProgressWorkflowJobStepsItemStatus: SdkOpenEnu
     public static let queued: Self = "queued"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct WebhookWorkflowJobInProgressWorkflowJobStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -306,7 +271,6 @@ public struct WebhookWorkflowJobInProgressWorkflowJobStatus: SdkOpenEnum {
     public static let queued: Self = "queued"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookWorkflowJobInProgressAction: SdkOpenEnum {
     public let rawValue: String
 

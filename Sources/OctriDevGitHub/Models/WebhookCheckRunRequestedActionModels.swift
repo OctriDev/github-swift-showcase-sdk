@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookCheckRunRequestedAction domain models
-
-/// Typed representation of the `WebhookCheckRunRequestedAction` API schema.
-public struct WebhookCheckRunRequestedAction: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookCheckRunRequestedAction: Codable, Sendable {
     public var action: WebhookCheckRunRequestedActionAction
     /// A check performed on the code of a given code change
     public var checkRun: CheckRunWithSimpleCheckSuite
@@ -76,7 +72,7 @@ extension WebhookCheckRunRequestedAction {
 }
 
 /// The action requested by the user.
-public struct WebhookCheckRunRequestedActionRequestedAction: Codable {
+public struct WebhookCheckRunRequestedActionRequestedAction: Codable, Sendable {
     /// The integrator reference of the action requested by the user.
     public var identifier: String?
 
@@ -96,7 +92,6 @@ extension WebhookCheckRunRequestedActionRequestedAction {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookCheckRunRequestedActionAction: SdkOpenEnum {
     public let rawValue: String
 

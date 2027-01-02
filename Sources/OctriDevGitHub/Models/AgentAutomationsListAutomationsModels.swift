@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentAutomations domain models
-
 /// A single validation error
-public struct AgentAutomationsListAutomationsBadRequestErrorErrorsItem: Codable {
+public struct AgentAutomationsListAutomationsBadRequestErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListAutomationsBadRequestErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -33,7 +31,7 @@ extension AgentAutomationsListAutomationsBadRequestErrorErrorsItem {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListAutomationsBadRequestError: Codable {
+public struct AgentAutomationsListAutomationsBadRequestError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -69,7 +67,7 @@ extension AgentAutomationsListAutomationsBadRequestError {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListAutomationsUnauthorizedError: Codable {
+public struct AgentAutomationsListAutomationsUnauthorizedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -104,7 +102,7 @@ extension AgentAutomationsListAutomationsUnauthorizedError {
 }
 
 /// A single validation error
-public struct AgentAutomationsListAutomationsUnauthorizedErrorErrorsItem: Codable {
+public struct AgentAutomationsListAutomationsUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListAutomationsUnauthorizedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")

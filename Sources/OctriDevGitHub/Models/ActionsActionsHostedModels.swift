@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionsActionsHosted domain models
-
 /// Provides details of a particular machine spec.
-public struct ActionsHostedRunnerMachineSpec: Codable {
+public struct ActionsHostedRunnerMachineSpec: Codable, Sendable {
     /// The ID used for the `size` parameter when creating a new runner.
     /// - Example: "8-core"
     public var id: String
@@ -46,7 +44,7 @@ extension ActionsHostedRunnerMachineSpec {
 }
 
 /// Provides details of a hosted runner image
-public struct ActionsHostedRunnerCuratedImage: Codable {
+public struct ActionsHostedRunnerCuratedImage: Codable, Sendable {
     /// The ID of the image. Use this ID for the `image` parameter when creating a new larger runner.
     /// - Example: "ubuntu-20.04"
     public var id: String
@@ -97,7 +95,7 @@ extension ActionsHostedRunnerCuratedImage {
 }
 
 /// A Github-hosted hosted runner.
-public struct ActionsHostedRunner: Codable, SdkResource {
+public struct ActionsHostedRunner: Codable, Sendable, SdkResource {
     /// The unique identifier of the hosted runner.
     /// - Example: 5
     public var id: Int
@@ -202,7 +200,7 @@ extension ActionsHostedRunner {
 }
 
 /// Provides details of a hosted runner custom image version
-public struct ActionsHostedRunnerCustomImageVersion: Codable, SdkResource {
+public struct ActionsHostedRunnerCustomImageVersion: Codable, Sendable, SdkResource {
     /// The version of image.
     /// - Example: "1.0.0"
     public var version: String
@@ -248,8 +246,7 @@ extension ActionsHostedRunnerCustomImageVersion {
     }
 }
 
-/// Typed representation of the `ActionsHostedRunnerLimits` API schema.
-public struct ActionsHostedRunnerLimits: Codable, SdkResource {
+public struct ActionsHostedRunnerLimits: Codable, Sendable, SdkResource {
     /// Provides details of static public IP limits for GitHub-hosted Hosted Runners
     public var publicIps: ActionsHostedRunnerLimitsPublicIps
     public var sdkResource = SdkResourceContext()
@@ -271,7 +268,7 @@ extension ActionsHostedRunnerLimits {
 }
 
 /// Provides details of a custom runner image
-public struct ActionsHostedRunnerCustomImage: Codable, SdkResource {
+public struct ActionsHostedRunnerCustomImage: Codable, Sendable, SdkResource {
     /// The ID of the image. Use this ID for the `image` parameter when creating a new larger runner.
     /// - Example: 1
     public var id: Int
@@ -345,7 +342,7 @@ extension ActionsHostedRunnerCustomImage {
 }
 
 /// Provides details of static public IP limits for GitHub-hosted Hosted Runners
-public struct ActionsHostedRunnerLimitsPublicIps: Codable {
+public struct ActionsHostedRunnerLimitsPublicIps: Codable, Sendable {
     /// The maximum number of static public IP addresses that can be used for Hosted Runners.
     /// - Example: 50
     public var maximum: Int

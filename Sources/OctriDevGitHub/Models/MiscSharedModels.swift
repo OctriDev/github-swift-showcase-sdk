@@ -3,32 +3,25 @@
 
 import Foundation
 
-// Misc domain models
-
 /// A check performed on the code of a given code change
-public struct CheckRunWithSimpleCheckSuite: Codable {
+public struct CheckRunWithSimpleCheckSuite: Codable, Sendable {
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var app: Integration?
     /// A suite of checks performed on the code of a given code change
     public var checkSuite: SimpleCheckSuite
-    /// Required `date-time`-formatted value serialized in the `completed_at` wire field.
     /// - Example: "2018-05-04T01:14:52Z"
     public var completedAt: Date?
-    /// Required enumerated value serialized in the `conclusion` wire field.
     /// - Example: "neutral"
     public var conclusion: CheckRunWithSimpleCheckSuiteConclusion?
-    /// Required `string` value serialized in the `details_url` wire field.
     /// - Example: "https://example.com"
     public var detailsUrl: String
-    /// Required `string` value serialized in the `external_id` wire field.
     /// - Example: "42"
     public var externalId: String
     /// The SHA of the commit that is being checked.
     /// - Example: "009b8a3a9ccbb128af87f9b1c0f4c62e8a304f6d"
     public var headSha: String
-    /// Required `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/hello-world/runs/4"
     public var htmlUrl: String
     /// The id of the check.
@@ -37,20 +30,15 @@ public struct CheckRunWithSimpleCheckSuite: Codable {
     /// The name of the check.
     /// - Example: "test-coverage"
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDg6Q2hlY2tSdW40"
     public var nodeId: String
-    /// Required object value serialized in the `output` wire field.
     public var output: CheckRunWithSimpleCheckSuiteOutput
-    /// Required array value serialized in the `pull_requests` wire field.
     public var pullRequests: [PullRequestMinimal]
-    /// Required `date-time`-formatted value serialized in the `started_at` wire field.
     /// - Example: "2018-05-04T01:14:52Z"
     public var startedAt: Date
     /// The phase of the lifecycle that the check is currently in.
     /// - Example: "queued"
     public var status: CheckRunWithSimpleCheckSuiteStatus
-    /// Required `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/check-runs/4"
     public var url: String
     /// A deployment created as the result of an Actions check run from a workflow that references an environment
@@ -146,15 +134,12 @@ extension CheckRunWithSimpleCheckSuite {
     }
 }
 
-/// Required object value serialized in the `repositories[]` wire field.
-public struct PersonalAccessTokenRequestRepositoriesItem: Codable {
-    /// Required `string` value serialized in the `full_name` wire field.
+public struct PersonalAccessTokenRequestRepositoriesItem: Codable, Sendable {
     public var fullName: String
     /// Unique identifier of the repository
     public var id: Int
     /// The name of the repository.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Whether the repository is private or public.
     public var `private`: Bool

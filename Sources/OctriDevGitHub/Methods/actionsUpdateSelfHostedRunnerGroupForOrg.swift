@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ActionsMethods {
-    public struct ActionsUpdateSelfHostedRunnerGroupForOrgOptions: Codable {
+    public struct ActionsUpdateSelfHostedRunnerGroupForOrgOptions: Codable, Sendable {
         public var org: String
         public var runnerGroupId: Int
         public var name: String

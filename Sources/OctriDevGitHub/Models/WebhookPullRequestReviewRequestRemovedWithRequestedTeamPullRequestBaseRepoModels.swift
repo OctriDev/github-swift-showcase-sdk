@@ -3,10 +3,8 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
 /// A git repository
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepo: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepo: Codable, Sendable {
     public var archiveUrl: String
     /// Whether the repository is archived.
     public var archived: Bool

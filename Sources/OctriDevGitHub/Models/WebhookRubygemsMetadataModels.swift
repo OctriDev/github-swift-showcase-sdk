@@ -3,29 +3,16 @@
 
 import Foundation
 
-// WebhookRubygemsMetadata domain models
-
-/// Typed representation of the `WebhookRubygemsMetadata` API schema.
-public struct WebhookRubygemsMetadata: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct WebhookRubygemsMetadata: Codable, Sendable {
     public var name: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Optional `string` value serialized in the `readme` wire field.
     public var readme: String?
-    /// Optional `string` value serialized in the `homepage` wire field.
     public var homepage: String?
-    /// Optional object value serialized in the `version_info` wire field.
     public var versionInfo: WebhookRubygemsMetadataVersionInfo?
-    /// Optional `string` value serialized in the `platform` wire field.
     public var platform: String?
-    /// Optional object value serialized in the `metadata` wire field.
     public var metadata: [String: String]?
-    /// Optional `string` value serialized in the `repo` wire field.
     public var repo: String?
-    /// Optional array value serialized in the `dependencies` wire field.
     public var dependencies: [[String: String]]?
-    /// Optional `string` value serialized in the `commit_oid` wire field.
     public var commitOid: String?
 
     enum CodingKeys: String, CodingKey {
@@ -82,9 +69,7 @@ extension WebhookRubygemsMetadata {
     }
 }
 
-/// Optional object value serialized in the `version_info` wire field.
-public struct WebhookRubygemsMetadataVersionInfo: Codable {
-    /// Optional `string` value serialized in the `version` wire field.
+public struct WebhookRubygemsMetadataVersionInfo: Codable, Sendable {
     public var version: String?
 
     enum CodingKeys: String, CodingKey {

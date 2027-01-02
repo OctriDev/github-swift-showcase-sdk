@@ -35,53 +35,65 @@ extension DependabotMethods {
         return responseEnvelope.data
     }
 
-    /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-    /// update secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-    /// endpoint.
+    /// Lists all secrets available in an organization without revealing their encrypted values. OAuth app tokens and
+    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func dependabotGetOrgPublicKey(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func dependabotListOrgSecretsPaginated(
         config: ClientConfig,
         org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> DependabotPublicKey {
-        let responseEnvelope: SdkResponse<DependabotPublicKey> = try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/dependabot/secrets/public-key"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "dependabotGetOrgPublicKey",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<OrganizationDependabotSecret, Swift.Error> {
+        sdkItems(
+            dependabotListOrgSecretsPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
 
-    /// Gets a single organization secret without revealing its encrypted value. OAuth app tokens and personal access
-    /// tokens (classic) need the `admin:org` scope to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - secretName: The name of the secret.
-    public static func dependabotGetOrgSecret(
+    public struct DependabotListOrgSecretsPage: Sendable {
+        public let data: DependabotListOrgSecretsResponse
+        public let items: [OrganizationDependabotSecret]
+        public let hasMore: Bool
+    }
+
+    public static func dependabotListOrgSecretsPages(
         config: ClientConfig,
         org: String,
-        secretName: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> OrganizationDependabotSecret {
-        let responseEnvelope: SdkResponse<OrganizationDependabotSecret> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/dependabot/secrets/",
-                sdkPathParameter("secret_name", secretName)
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "dependabotGetOrgSecret",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<DependabotListOrgSecretsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await dependabotListOrgSecrets(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.secrets
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    DependabotListOrgSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

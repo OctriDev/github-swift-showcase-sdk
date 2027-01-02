@@ -41,44 +41,4 @@ extension IssuesMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists labels for issues in a milestone.
-    ///
-    /// - Parameters:
-    ///   - owner: The account owner of the repository. The name is not case
-    ///     sensitive.
-    ///   - repo: The name of the repository without the `.git` extension. The name is
-    ///     not case sensitive.
-    ///   - milestoneNumber: The number that identifies the milestone.
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func issuesListLabelsForMilestone(
-        config: ClientConfig,
-        owner: String,
-        repo: String,
-        milestoneNumber: Int,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [Label] {
-        let responseEnvelope: SdkResponse<[Label]> = try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/milestones/",
-                sdkPathParameter("milestone_number", milestoneNumber),
-                "/labels"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "issuesListLabelsForMilestone", options: requestOptions)
-        return responseEnvelope.sdkResources()
-    }
 }

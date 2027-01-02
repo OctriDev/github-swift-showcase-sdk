@@ -3,17 +3,11 @@
 
 import Foundation
 
-// Users domain models
-
 /// Key Simple
-public struct KeySimple: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct KeySimple: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `string` value serialized in the `key` wire field.
     public var key: String
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `last_used` wire field.
     public var lastUsed: Date?
     public var sdkResource = SdkResourceContext()
 

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Teams domain models
-
 public struct TeamsListMembersInOrgRole: SdkOpenEnum {
     public let rawValue: String
 

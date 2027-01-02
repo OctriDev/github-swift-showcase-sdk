@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Copilot domain models
-
 /// Information about the seat breakdown and policies set for an organization with a Copilot Business or Copilot
 /// Enterprise subscription.
-public struct CopilotOrganizationDetails: Codable {
+public struct CopilotOrganizationDetails: Codable, Sendable {
     /// The breakdown of Copilot Business seats for the organization.
     public var seatBreakdown: CopilotOrganizationSeatBreakdown
     /// The organization policy for allowing or blocking suggestions matching public code (duplication detection
@@ -84,7 +82,7 @@ extension CopilotOrganizationDetails {
 }
 
 /// The breakdown of Copilot Business seats for the organization.
-public struct CopilotOrganizationSeatBreakdown: Codable {
+public struct CopilotOrganizationSeatBreakdown: Codable, Sendable {
     /// The total number of seats being billed for the organization as of the current billing cycle.
     public var total: Int?
     /// Seats added during the current billing cycle.

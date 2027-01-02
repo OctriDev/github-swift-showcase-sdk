@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookReleaseDeleted domain models
-
-/// Typed representation of the `WebhookReleaseDeleted` API schema.
-public struct WebhookReleaseDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookReleaseDeleted: Codable, Sendable {
     public var action: WebhookReleaseDeletedAction
     /// The release object.
     public var release: WebhooksRelease
@@ -69,7 +65,6 @@ extension WebhookReleaseDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookReleaseDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -7,59 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class GitHub {
-    var config: ClientConfig
-    public internal(set) lazy var meta: MetaNamespace = MetaNamespace(config: config)
-    public internal(set) lazy var securityAdvisories: SecurityAdvisoriesNamespace =
-        SecurityAdvisoriesNamespace(config: config)
-    public internal(set) lazy var agentAutomations: AgentAutomationsNamespace =
-        AgentAutomationsNamespace(config: config)
-    public internal(set) lazy var agentTasks: AgentTasksNamespace = AgentTasksNamespace(config: config)
-    public internal(set) lazy var apps: AppsNamespace = AppsNamespace(config: config)
-    public internal(set) lazy var classroom: ClassroomNamespace = ClassroomNamespace(config: config)
-    public internal(set) lazy var codesOfConduct: CodesOfConductNamespace = CodesOfConductNamespace(config: config)
-    public internal(set) lazy var credentials: CredentialsNamespace = CredentialsNamespace(config: config)
-    public internal(set) lazy var emojis: EmojisNamespace = EmojisNamespace(config: config)
-    public internal(set) lazy var actions: ActionsNamespace = ActionsNamespace(config: config)
-    public internal(set) lazy var oidc: OidcNamespace = OidcNamespace(config: config)
-    public internal(set) lazy var codeSecurity: CodeSecurityNamespace = CodeSecurityNamespace(config: config)
-    public internal(set) lazy var copilot: CopilotNamespace = CopilotNamespace(config: config)
-    public internal(set) lazy var dependabot: DependabotNamespace = DependabotNamespace(config: config)
-    public internal(set) lazy var activity: ActivityNamespace = ActivityNamespace(config: config)
-    public internal(set) lazy var gists: GistsNamespace = GistsNamespace(config: config)
-    public internal(set) lazy var gitignore: GitignoreNamespace = GitignoreNamespace(config: config)
-    public internal(set) lazy var issues: IssuesNamespace = IssuesNamespace(config: config)
-    public internal(set) lazy var licenses: LicensesNamespace = LicensesNamespace(config: config)
-    public internal(set) lazy var markdown: MarkdownNamespace = MarkdownNamespace(config: config)
-    public internal(set) lazy var orgs: OrgsNamespace = OrgsNamespace(config: config)
-    public internal(set) lazy var billing: BillingNamespace = BillingNamespace(config: config)
-    public internal(set) lazy var agents: AgentsNamespace = AgentsNamespace(config: config)
-    public internal(set) lazy var campaigns: CampaignsNamespace = CampaignsNamespace(config: config)
-    public internal(set) lazy var codeScanning: CodeScanningNamespace = CodeScanningNamespace(config: config)
-    public internal(set) lazy var codespaces: CodespacesNamespace = CodespacesNamespace(config: config)
-    public internal(set) lazy var copilotSpaces: CopilotSpacesNamespace = CopilotSpacesNamespace(config: config)
-    public internal(set) lazy var packages: PackagesNamespace = PackagesNamespace(config: config)
-    public internal(set) lazy var interactions: InteractionsNamespace = InteractionsNamespace(config: config)
-    public internal(set) lazy var migrations: MigrationsNamespace = MigrationsNamespace(config: config)
-    public internal(set) lazy var privateRegistries: PrivateRegistriesNamespace =
-        PrivateRegistriesNamespace(config: config)
-    public internal(set) lazy var projects: ProjectsNamespace = ProjectsNamespace(config: config)
-    public internal(set) lazy var repos: ReposNamespace = ReposNamespace(config: config)
-    public internal(set) lazy var secretScanning: SecretScanningNamespace = SecretScanningNamespace(config: config)
-    public internal(set) lazy var hostedCompute: HostedComputeNamespace = HostedComputeNamespace(config: config)
-    public internal(set) lazy var teams: TeamsNamespace = TeamsNamespace(config: config)
-    public internal(set) lazy var rateLimit: RateLimitNamespace = RateLimitNamespace(config: config)
-    public internal(set) lazy var checks: ChecksNamespace = ChecksNamespace(config: config)
-    public internal(set) lazy var codeQuality: CodeQualityNamespace = CodeQualityNamespace(config: config)
-    public internal(set) lazy var reactions: ReactionsNamespace = ReactionsNamespace(config: config)
-    public internal(set) lazy var dependencyGraph: DependencyGraphNamespace = DependencyGraphNamespace(config: config)
-    public internal(set) lazy var git: GitNamespace = GitNamespace(config: config)
-    public internal(set) lazy var pulls: PullsNamespace = PullsNamespace(config: config)
-    public internal(set) lazy var search: SearchNamespace = SearchNamespace(config: config)
-    public internal(set) lazy var users: UsersNamespace = UsersNamespace(config: config)
-    public init(config: ClientConfig) {
-        self.config = config
-        sdkRebuildNamespaces()
+public final class GitHub: Sendable {
+    private let sdkSettings: SdkLocked<ClientConfig>
+    var config: ClientConfig { sdkSettings.value }
+
+    public init(config: ClientConfig = ClientConfig()) {
+        sdkSettings = SdkLocked(config)
     }
 
     /// Turns SDK logging on and configures it. Logging is OFF by default — this
@@ -69,81 +22,52 @@ public class GitHub {
     /// sent. Pass `LoggingConfig(enabled: false)` to turn logging back off.
     @discardableResult
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
-        var current = config.logging ?? LoggingConfig()
-        if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
-            current.filterPii = overrides.filterPii
-        }
-        // Opting in IS the point of this call, so enabled flips to true unless the
-        // caller explicitly said false — which makes this the off switch too.
-        current.enabled = logging?.enabled ?? true
-        config.logging = current
-        sdkRebuildNamespaces()
-        return current
+        sdkSettings.update { $0.changeLogging(logging) }
     }
 
-    private func sdkRebuildNamespaces() {
-        sdkRebuildMetaToProjects()
-        sdkRebuildReposToUsers()
-    }
-}
-
-extension GitHub {
-    func sdkRebuildMetaToProjects() {
-        self.meta = MetaNamespace(config: self.config)
-        self.securityAdvisories = SecurityAdvisoriesNamespace(config: self.config)
-        self.agentAutomations = AgentAutomationsNamespace(config: self.config)
-        self.agentTasks = AgentTasksNamespace(config: self.config)
-        self.apps = AppsNamespace(config: self.config)
-        self.classroom = ClassroomNamespace(config: self.config)
-        self.codesOfConduct = CodesOfConductNamespace(config: self.config)
-        self.credentials = CredentialsNamespace(config: self.config)
-        self.emojis = EmojisNamespace(config: self.config)
-        self.actions = ActionsNamespace(config: self.config)
-        self.oidc = OidcNamespace(config: self.config)
-        self.codeSecurity = CodeSecurityNamespace(config: self.config)
-        self.copilot = CopilotNamespace(config: self.config)
-        self.dependabot = DependabotNamespace(config: self.config)
-        self.activity = ActivityNamespace(config: self.config)
-        self.gists = GistsNamespace(config: self.config)
-        self.gitignore = GitignoreNamespace(config: self.config)
-        self.issues = IssuesNamespace(config: self.config)
-        self.licenses = LicensesNamespace(config: self.config)
-        self.markdown = MarkdownNamespace(config: self.config)
-        self.orgs = OrgsNamespace(config: self.config)
-        self.billing = BillingNamespace(config: self.config)
-        self.agents = AgentsNamespace(config: self.config)
-        self.campaigns = CampaignsNamespace(config: self.config)
-        self.codeScanning = CodeScanningNamespace(config: self.config)
-        self.codespaces = CodespacesNamespace(config: self.config)
-        self.copilotSpaces = CopilotSpacesNamespace(config: self.config)
-        self.packages = PackagesNamespace(config: self.config)
-        self.interactions = InteractionsNamespace(config: self.config)
-        self.migrations = MigrationsNamespace(config: self.config)
-        self.privateRegistries = PrivateRegistriesNamespace(config: self.config)
-        self.projects = ProjectsNamespace(config: self.config)
-    }
-}
-
-extension GitHub {
-    func sdkRebuildReposToUsers() {
-        self.repos = ReposNamespace(config: self.config)
-        self.secretScanning = SecretScanningNamespace(config: self.config)
-        self.hostedCompute = HostedComputeNamespace(config: self.config)
-        self.teams = TeamsNamespace(config: self.config)
-        self.rateLimit = RateLimitNamespace(config: self.config)
-        self.checks = ChecksNamespace(config: self.config)
-        self.codeQuality = CodeQualityNamespace(config: self.config)
-        self.reactions = ReactionsNamespace(config: self.config)
-        self.dependencyGraph = DependencyGraphNamespace(config: self.config)
-        self.git = GitNamespace(config: self.config)
-        self.pulls = PullsNamespace(config: self.config)
-        self.search = SearchNamespace(config: self.config)
-        self.users = UsersNamespace(config: self.config)
-    }
+    public var meta: MetaNamespace { MetaNamespace(config: config) }
+    public var securityAdvisories: SecurityAdvisoriesNamespace { SecurityAdvisoriesNamespace(config: config) }
+    public var agentAutomations: AgentAutomationsNamespace { AgentAutomationsNamespace(config: config) }
+    public var agentTasks: AgentTasksNamespace { AgentTasksNamespace(config: config) }
+    public var apps: AppsNamespace { AppsNamespace(config: config) }
+    public var classroom: ClassroomNamespace { ClassroomNamespace(config: config) }
+    public var codesOfConduct: CodesOfConductNamespace { CodesOfConductNamespace(config: config) }
+    public var credentials: CredentialsNamespace { CredentialsNamespace(config: config) }
+    public var emojis: EmojisNamespace { EmojisNamespace(config: config) }
+    public var actions: ActionsNamespace { ActionsNamespace(config: config) }
+    public var oidc: OidcNamespace { OidcNamespace(config: config) }
+    public var codeSecurity: CodeSecurityNamespace { CodeSecurityNamespace(config: config) }
+    public var copilot: CopilotNamespace { CopilotNamespace(config: config) }
+    public var dependabot: DependabotNamespace { DependabotNamespace(config: config) }
+    public var activity: ActivityNamespace { ActivityNamespace(config: config) }
+    public var gists: GistsNamespace { GistsNamespace(config: config) }
+    public var gitignore: GitignoreNamespace { GitignoreNamespace(config: config) }
+    public var issues: IssuesNamespace { IssuesNamespace(config: config) }
+    public var licenses: LicensesNamespace { LicensesNamespace(config: config) }
+    public var markdown: MarkdownNamespace { MarkdownNamespace(config: config) }
+    public var orgs: OrgsNamespace { OrgsNamespace(config: config) }
+    public var billing: BillingNamespace { BillingNamespace(config: config) }
+    public var agents: AgentsNamespace { AgentsNamespace(config: config) }
+    public var campaigns: CampaignsNamespace { CampaignsNamespace(config: config) }
+    public var codeScanning: CodeScanningNamespace { CodeScanningNamespace(config: config) }
+    public var codespaces: CodespacesNamespace { CodespacesNamespace(config: config) }
+    public var copilotSpaces: CopilotSpacesNamespace { CopilotSpacesNamespace(config: config) }
+    public var packages: PackagesNamespace { PackagesNamespace(config: config) }
+    public var interactions: InteractionsNamespace { InteractionsNamespace(config: config) }
+    public var migrations: MigrationsNamespace { MigrationsNamespace(config: config) }
+    public var privateRegistries: PrivateRegistriesNamespace { PrivateRegistriesNamespace(config: config) }
+    public var projects: ProjectsNamespace { ProjectsNamespace(config: config) }
+    public var repos: ReposNamespace { ReposNamespace(config: config) }
+    public var secretScanning: SecretScanningNamespace { SecretScanningNamespace(config: config) }
+    public var hostedCompute: HostedComputeNamespace { HostedComputeNamespace(config: config) }
+    public var teams: TeamsNamespace { TeamsNamespace(config: config) }
+    public var rateLimit: RateLimitNamespace { RateLimitNamespace(config: config) }
+    public var checks: ChecksNamespace { ChecksNamespace(config: config) }
+    public var codeQuality: CodeQualityNamespace { CodeQualityNamespace(config: config) }
+    public var reactions: ReactionsNamespace { ReactionsNamespace(config: config) }
+    public var dependencyGraph: DependencyGraphNamespace { DependencyGraphNamespace(config: config) }
+    public var git: GitNamespace { GitNamespace(config: config) }
+    public var pulls: PullsNamespace { PullsNamespace(config: config) }
+    public var search: SearchNamespace { SearchNamespace(config: config) }
+    public var users: UsersNamespace { UsersNamespace(config: config) }
 }

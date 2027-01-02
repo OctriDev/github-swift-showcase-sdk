@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReposEnvironment domain models
-
-public indirect enum EnvironmentProtectionRulesItem {
+public indirect enum EnvironmentProtectionRulesItem: Sendable {
     case environmentProtectionRulesItemWithWaitTimer(EnvironmentProtectionRulesItemWithWaitTimer)
     case environmentProtectionRulesItemWithPreventSelfReview(EnvironmentProtectionRulesItemWithPreventSelfReview)
     case environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview(
@@ -17,9 +15,10 @@ extension EnvironmentProtectionRulesItem: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -41,22 +40,19 @@ extension EnvironmentProtectionRulesItem: Codable {
 }
 
 extension EnvironmentProtectionRulesItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(EnvironmentProtectionRulesItemWithWaitTimer.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .environmentProtectionRulesItemWithWaitTimer(value)
-        }
-        if let value = try? container.decode(EnvironmentProtectionRulesItemWithPreventSelfReview.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .environmentProtectionRulesItemWithPreventSelfReview(value)
-        }
-        if let value = try? container.decode(
-            EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            EnvironmentProtectionRulesItemWithWaitTimer.self,
+            as: Self.environmentProtectionRulesItemWithWaitTimer
+        )
+        closest.offer(
+            EnvironmentProtectionRulesItemWithPreventSelfReview.self,
+            as: Self.environmentProtectionRulesItemWithPreventSelfReview
+        )
+        closest.offer(
+            EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview.self,
+            as: Self.environmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview
+        )
     }
 }
 
@@ -81,15 +77,11 @@ extension EnvironmentProtectionRulesItem {
     }
 }
 
-/// Required object value serialized in the `protection_rules[]` wire field.
-public struct EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview: Codable, Sendable {
     /// - Example: 3515
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDQ6R2F0ZTM1MTU="
     public var nodeId: String
-    /// Required `string` value serialized in the `type` wire field.
     /// - Example: "branch_policy"
     public var type: String
 
@@ -115,15 +107,11 @@ extension EnvironmentProtectionRulesItemWithoutWaitTimerWithoutPreventSelfReview
     }
 }
 
-/// Required object value serialized in the `protection_rules[]` wire field.
-public struct EnvironmentProtectionRulesItemWithWaitTimer: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct EnvironmentProtectionRulesItemWithWaitTimer: Codable, Sendable {
     /// - Example: 3515
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDQ6R2F0ZTM1MTU="
     public var nodeId: String
-    /// Required `string` value serialized in the `type` wire field.
     /// - Example: "wait_timer"
     public var type: String
     /// The amount of time to delay a job after the job is initially triggered. The time (in minutes) must be an
@@ -156,7 +144,7 @@ extension EnvironmentProtectionRulesItemWithWaitTimer {
     }
 }
 
-public indirect enum EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer {
+public indirect enum EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer: Sendable {
     case simpleUser(SimpleUser)
     case team(Team)
 }
@@ -165,9 +153,10 @@ extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReview
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -188,14 +177,9 @@ extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReview
 }
 
 extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SimpleUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .simpleUser(value)
-        }
-        if let value = try? container.decode(Team.self), sdkKeepsEveryKey(value, of: raw) {
-            return .team(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SimpleUser.self, as: Self.simpleUser)
+        closest.offer(Team.self, as: Self.team)
     }
 }
 
@@ -208,20 +192,17 @@ extension EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReview
 }
 
 /// Details of a deployment environment
-public struct Environment: Codable, SdkResource {
+public struct Environment: Codable, Sendable, SdkResource {
     /// The id of the environment.
     /// - Example: 56780428
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDExOkVudmlyb25tZW50NTY3ODA0Mjg="
     public var nodeId: String
     /// The name of the environment.
     /// - Example: "staging"
     public var name: String
-    /// Required `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/environments/staging"
     public var url: String
-    /// Required `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/hello-world/deployments/activity_log?environments_filter=staging"
     public var htmlUrl: String
     /// The time that the environment was created, in ISO 8601 format.
@@ -290,12 +271,10 @@ extension Environment {
     }
 }
 
-/// Required object value serialized in the `reviewers[]` wire field.
-public struct EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem: Codable {
+public struct EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem: Codable, Sendable {
     /// The type of reviewer.
     /// - Example: "User"
     public var type: DeploymentReviewerType?
-    /// Optional API value serialized in the `reviewer` wire field.
     public var reviewer: EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItemReviewer?
 
     enum CodingKeys: String, CodingKey {
@@ -324,15 +303,11 @@ public typealias EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersLis
     EnvironmentProtectionRulesItemWithPreventSelfReviewReviewersItem
 ]
 
-/// Required object value serialized in the `protection_rules[]` wire field.
-public struct EnvironmentProtectionRulesItemWithPreventSelfReview: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct EnvironmentProtectionRulesItemWithPreventSelfReview: Codable, Sendable {
     /// - Example: 3755
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDQ6R2F0ZTM3NTU="
     public var nodeId: String
-    /// Required `string` value serialized in the `type` wire field.
     /// - Example: "required_reviewers"
     public var type: String
     /// Whether deployments to this environment can be approved by the user who created the deployment.

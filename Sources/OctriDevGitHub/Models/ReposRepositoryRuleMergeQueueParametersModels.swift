@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ReposRepositoryRule domain models
-
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleMergeQueueParameters: Codable {
+public struct RepositoryRuleMergeQueueParameters: Codable, Sendable {
     /// Maximum time for a required status check to report a conclusion. After this much time has elapsed, checks
     /// that have not reported a conclusion will be assumed to have failed
     public var checkResponseTimeoutMinutes: Int
@@ -159,7 +156,7 @@ extension RepositoryRuleMergeQueueParameters {
 }
 
 /// A workflow that must run for this rule to pass
-public struct RepositoryRuleParamsWorkflowFileReference: Codable {
+public struct RepositoryRuleParamsWorkflowFileReference: Codable, Sendable {
     /// The path to the workflow file
     public var path: String
     /// The ID of the repository where the workflow is defined
@@ -194,8 +191,7 @@ extension RepositoryRuleParamsWorkflowFileReference {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleCommitMessagePatternParameters: Codable {
+public struct RepositoryRuleCommitMessagePatternParameters: Codable, Sendable {
     /// The operator to use for matching.
     public var `operator`: RepositoryRuleCommitMessagePatternParametersOperator
     /// The pattern to match with.
@@ -235,8 +231,7 @@ extension RepositoryRuleCommitMessagePatternParameters {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleFilePathRestrictionParameters: Codable {
+public struct RepositoryRuleFilePathRestrictionParameters: Codable, Sendable {
     /// The file paths that are restricted from being pushed to the commit graph.
     public var restrictedFilePaths: [String]
 
@@ -257,7 +252,7 @@ extension RepositoryRuleFilePathRestrictionParameters {
 }
 
 /// A required reviewing team
-public struct RepositoryRuleParamsReviewer: Codable {
+public struct RepositoryRuleParamsReviewer: Codable, Sendable {
     /// ID of the reviewer which must review changes to matching files.
     public var id: Int
     /// The type of the reviewer
@@ -282,8 +277,7 @@ extension RepositoryRuleParamsReviewer {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleRequiredDeploymentsParameters: Codable {
+public struct RepositoryRuleRequiredDeploymentsParameters: Codable, Sendable {
     /// The environments that must be successfully deployed to before branches can be merged.
     public var requiredDeploymentEnvironments: [String]
 
@@ -305,10 +299,8 @@ extension RepositoryRuleRequiredDeploymentsParameters {
 
 /// Request Copilot code review for new pull requests automatically if the author has access to Copilot code review
 /// and AI credits.
-public struct RepositoryRuleCopilotCodeReview: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleCopilotCodeReview: Codable, Sendable {
     public var type: RepositoryRuleCopilotCodeReviewType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleCopilotCodeReviewParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -337,10 +329,8 @@ extension RepositoryRuleCopilotCodeReview {
 
 /// Choose which status checks must pass before the ref is updated. When enabled, commits must first be pushed to
 /// another ref where the checks pass.
-public struct RepositoryRuleRequiredStatusChecks: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleRequiredStatusChecks: Codable, Sendable {
     public var type: RepositoryRuleRequiredStatusChecksType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleRequiredStatusChecksParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -368,10 +358,8 @@ extension RepositoryRuleRequiredStatusChecks {
 }
 
 /// Prevent commits that include files with specified file extensions from being pushed to the commit graph.
-public struct RepositoryRuleFileExtensionRestriction: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleFileExtensionRestriction: Codable, Sendable {
     public var type: RepositoryRuleFileExtensionRestrictionType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleFileExtensionRestrictionParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -406,8 +394,7 @@ extension RepositoryRuleFileExtensionRestriction {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRulePullRequestParameters: Codable {
+public struct RepositoryRulePullRequestParameters: Codable, Sendable {
     /// New, reviewable commits pushed will dismiss previous pull request review approvals.
     public var dismissStaleReviewsOnPush: Bool
     /// Require an approving review in pull requests that modify files that have a designated code owner.
@@ -493,7 +480,7 @@ extension RepositoryRulePullRequestParameters {
 }
 
 /// Specify people, teams, or apps allowed to dismiss pull request reviews.
-public struct RepositoryRuleParamsDismissalRestriction: Codable {
+public struct RepositoryRuleParamsDismissalRestriction: Codable, Sendable {
     /// Whether to restrict review dismissal to specific actors.
     public var enabled: Bool
     /// Specify people, teams, or apps allowed to dismiss pull request reviews.
@@ -519,8 +506,7 @@ extension RepositoryRuleParamsDismissalRestriction {
 }
 
 /// Only allow users with bypass permissions to delete matching refs.
-public struct RepositoryRuleDeletion: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleDeletion: Codable, Sendable {
     public var type: RepositoryRuleDeletionType
 
     enum CodingKeys: String, CodingKey {
@@ -542,10 +528,8 @@ extension RepositoryRuleDeletion {
 }
 
 /// Parameters to be used for the branch_name_pattern rule
-public struct RepositoryRuleBranchNamePattern: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct RepositoryRuleBranchNamePattern: Codable, Sendable {
     public var type: RepositoryRuleBranchNamePatternType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: RepositoryRuleBranchNamePatternParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -572,8 +556,7 @@ extension RepositoryRuleBranchNamePattern {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct RepositoryRuleRequiredStatusChecksParameters: Codable {
+public struct RepositoryRuleRequiredStatusChecksParameters: Codable, Sendable {
     /// Status checks that are required.
     public var requiredStatusChecks: [RepositoryRuleParamsStatusCheckConfiguration]
     /// Whether pull requests targeting a matching branch must be tested with the latest code. This setting will not
@@ -605,5 +588,32 @@ extension RepositoryRuleRequiredStatusChecksParameters {
         self.requiredStatusChecks = try container.sdkDecodeRequired(.requiredStatusChecks)
         self.strictRequiredStatusChecksPolicy = try container.sdkDecodeRequired(.strictRequiredStatusChecksPolicy)
         self.doNotEnforceOnCreate = try container.sdkDecodeIfPresent(.doNotEnforceOnCreate)
+    }
+}
+
+/// Choose which tools must provide code scanning results before the reference is updated. When configured, code
+/// scanning must be enabled and have results for both the commit and the reference being updated.
+public struct RepositoryRuleCodeScanning: Codable, Sendable {
+    public var type: RepositoryRuleCodeScanningType
+    public var parameters: RepositoryRuleCodeScanningParameters?
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case parameters
+    }
+
+    public init(type: RepositoryRuleCodeScanningType, parameters: RepositoryRuleCodeScanningParameters? = nil) throws {
+        self.type = type
+        self.parameters = parameters
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeScanningType.allCases.map(\.rawValue))
+    }
+}
+
+extension RepositoryRuleCodeScanning {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+            try sdkValidateRawEnum("type", self.type, RepositoryRuleCodeScanningType.allCases.map(\.rawValue))
     }
 }

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseUser: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -162,7 +160,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemTeamParent: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -245,7 +244,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoPushedAt {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -287,7 +286,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoPermissions: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoPermissions: Codable,
+    Sendable {
     public var admin: Bool
     public var pull: Bool
     public var push: Bool
@@ -322,7 +322,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?

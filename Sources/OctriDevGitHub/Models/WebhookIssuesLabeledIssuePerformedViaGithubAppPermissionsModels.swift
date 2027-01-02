@@ -3,80 +3,44 @@
 
 import Foundation
 
-// WebhookIssuesLabeled domain models
-
 /// The set of permissions for the GitHub app
-public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissions: Codable {
-    /// Optional enumerated value serialized in the `actions` wire field.
+public struct WebhookIssuesLabeledIssuePerformedViaGithubAppPermissions: Codable, Sendable {
     public var actions: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsActions?
-    /// Optional enumerated value serialized in the `administration` wire field.
     public var administration: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsAdministration?
-    /// Optional enumerated value serialized in the `checks` wire field.
     public var checks: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsChecks?
-    /// Optional enumerated value serialized in the `content_references` wire field.
     public var contentReferences: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsContentReferences?
-    /// Optional enumerated value serialized in the `contents` wire field.
     public var contents: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsContents?
-    /// Optional enumerated value serialized in the `deployments` wire field.
     public var deployments: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsDeployments?
-    /// Optional enumerated value serialized in the `discussions` wire field.
     public var discussions: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsDiscussions?
-    /// Optional enumerated value serialized in the `emails` wire field.
     public var emails: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsEmails?
-    /// Optional enumerated value serialized in the `environments` wire field.
     public var environments: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsEnvironments?
-    /// Optional enumerated value serialized in the `issues` wire field.
     public var issues: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsIssues?
-    /// Optional enumerated value serialized in the `keys` wire field.
     public var keys: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsKeys?
-    /// Optional enumerated value serialized in the `members` wire field.
     public var members: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsMembers?
-    /// Optional enumerated value serialized in the `metadata` wire field.
     public var metadata: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsMetadata?
-    /// Optional enumerated value serialized in the `organization_administration` wire field.
     public var organizationAdministration:
         WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationAdministration?
-    /// Optional enumerated value serialized in the `organization_hooks` wire field.
     public var organizationHooks: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationHooks?
-    /// Optional enumerated value serialized in the `organization_packages` wire field.
     public var organizationPackages: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationPackages?
-    /// Optional enumerated value serialized in the `organization_plan` wire field.
     public var organizationPlan: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationPlan?
-    /// Optional enumerated value serialized in the `organization_projects` wire field.
     public var organizationProjects: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationProjects?
-    /// Optional enumerated value serialized in the `organization_secrets` wire field.
     public var organizationSecrets: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationSecrets?
-    /// Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
     public var organizationSelfHostedRunners:
         WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationSelfHostedRunners?
-    /// Optional enumerated value serialized in the `organization_user_blocking` wire field.
     public var organizationUserBlocking:
         WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsOrganizationUserBlocking?
-    /// Optional enumerated value serialized in the `packages` wire field.
     public var packages: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsPackages?
-    /// Optional enumerated value serialized in the `pages` wire field.
     public var pages: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsPages?
-    /// Optional enumerated value serialized in the `pull_requests` wire field.
     public var pullRequests: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsPullRequests?
-    /// Optional enumerated value serialized in the `repository_hooks` wire field.
     public var repositoryHooks: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsRepositoryHooks?
-    /// Optional enumerated value serialized in the `repository_projects` wire field.
     public var repositoryProjects: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsRepositoryProjects?
-    /// Optional enumerated value serialized in the `secret_scanning_alerts` wire field.
     public var secretScanningAlerts: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecretScanningAlerts?
-    /// Optional enumerated value serialized in the `secrets` wire field.
     public var secrets: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecrets?
-    /// Optional enumerated value serialized in the `security_events` wire field.
     public var securityEvents: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecurityEvents?
-    /// Optional enumerated value serialized in the `security_scanning_alert` wire field.
     public var securityScanningAlert: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSecurityScanningAlert?
-    /// Optional enumerated value serialized in the `single_file` wire field.
     public var singleFile: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsSingleFile?
-    /// Optional enumerated value serialized in the `statuses` wire field.
     public var statuses: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsStatuses?
-    /// Optional enumerated value serialized in the `vulnerability_alerts` wire field.
     public var vulnerabilityAlerts: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsVulnerabilityAlerts?
-    /// Optional enumerated value serialized in the `workflows` wire field.
     public var workflows: WebhookIssuesLabeledIssuePerformedViaGithubAppPermissionsWorkflows?
 
     enum CodingKeys: String, CodingKey {
@@ -232,51 +196,28 @@ extension WebhookIssuesLabeledIssuePerformedViaGithubAppPermissions {
     }
 }
 
-/// Required object value serialized in the `user` wire field.
-public struct WebhookIssuesLabeledIssueUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhookIssuesLabeledIssueUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookIssuesLabeledIssueUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -412,27 +353,16 @@ extension WebhookIssuesLabeledIssueUser {
     }
 }
 
-/// Required object value serialized in the `reactions` wire field.
-public struct WebhookIssuesLabeledIssueReactions: Codable {
-    /// Required `integer` value serialized in the `+1` wire field.
+public struct WebhookIssuesLabeledIssueReactions: Codable, Sendable {
     public var plus1: Int
-    /// Required `integer` value serialized in the `-1` wire field.
     public var minus1: Int
-    /// Required `integer` value serialized in the `confused` wire field.
     public var confused: Int
-    /// Required `integer` value serialized in the `eyes` wire field.
     public var eyes: Int
-    /// Required `integer` value serialized in the `heart` wire field.
     public var heart: Int
-    /// Required `integer` value serialized in the `hooray` wire field.
     public var hooray: Int
-    /// Required `integer` value serialized in the `laugh` wire field.
     public var laugh: Int
-    /// Required `integer` value serialized in the `rocket` wire field.
     public var rocket: Int
-    /// Required `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -491,23 +421,18 @@ extension WebhookIssuesLabeledIssueReactions {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookIssuesLabeledIssueLabelsItem: Codable {
+public struct WebhookIssuesLabeledIssueLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
     /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
     public var archivedAt: Date?
     /// The user who archived the label, or `null` if it has not been archived.
     public var archivedBy: SimpleUser?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String

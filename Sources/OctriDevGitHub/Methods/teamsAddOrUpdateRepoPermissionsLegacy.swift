@@ -28,6 +28,7 @@ extension TeamsMethods {
     ///     determine what permission to grant the team on this repository.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func teamsAddOrUpdateRepoPermissionsLegacy(
         config: ClientConfig,
         teamId: Int,

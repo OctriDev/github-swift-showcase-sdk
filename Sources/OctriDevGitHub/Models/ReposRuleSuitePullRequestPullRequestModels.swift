@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ReposRule domain models
-
 /// The pull request associated with the rule evaluation.
-public struct RuleSuitePullRequestPullRequest: Codable {
+public struct RuleSuitePullRequestPullRequest: Codable, Sendable {
     /// The unique identifier of the pull request.
     public var id: Int?
     /// The number of the pull request.
@@ -53,7 +51,7 @@ extension RuleSuitePullRequestPullRequest {
 }
 
 /// The proof of presence evaluation for the pull request. Null if proof of presence was not evaluated.
-public struct RuleSuitePullRequestPullRequestProofOfPresence: Codable {
+public struct RuleSuitePullRequestPullRequestProofOfPresence: Codable, Sendable {
     /// The state of the proof of presence evaluation.
     public var state: String?
     /// A code describing the reason for the proof of presence state.
@@ -119,7 +117,7 @@ extension RuleSuitePullRequestPullRequestProofOfPresence {
 }
 
 /// The user who created the pull request.
-public struct RuleSuitePullRequestPullRequestUser: Codable {
+public struct RuleSuitePullRequestPullRequestUser: Codable, Sendable {
     /// The unique identifier of the user.
     public var id: Int?
     /// The handle for the GitHub user account.
@@ -171,8 +169,7 @@ public struct RuleSuiteResult: SdkOpenEnum {
     public static let bypass: Self = "bypass"
 }
 
-/// Optional enumerated value serialized in the `rule_type` wire field.
-public enum RuleSuitePullRequestRuleType: String, CaseIterable, Codable {
+public enum RuleSuitePullRequestRuleType: String, CaseIterable, Codable, Sendable {
     case pullRequest = "pull_request"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -211,8 +208,7 @@ public struct RuleSuitesItemEvaluationResult: SdkOpenEnum {
     public static let bypass: Self = "bypass"
 }
 
-/// Optional enumerated value serialized in the `rule_type` wire field.
-public enum RuleSuiteRequiredStatusChecksRuleType: String, CaseIterable, Codable {
+public enum RuleSuiteRequiredStatusChecksRuleType: String, CaseIterable, Codable, Sendable {
     case requiredStatusChecks = "required_status_checks"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

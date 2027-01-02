@@ -39,47 +39,55 @@ extension GistsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Creates a new gist containing one or more files. Supply file names and their `content` in `files`; `public`
-    /// defaults to false when omitted. Avoid names that match Gist’s automatic `gistfile` numbering pattern.
-    ///
-    /// Allows you to add a new gist with one or more files. > [!NOTE] > Don't name your files "gistfile" with a
-    /// numerical suffix. This is the format of the automatic naming scheme that Gist uses internally.
+    /// Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:
     ///
     /// - Parameters:
-    ///   - files: Names and content for the files that make up the gist
-    ///   - description: Description of the gist
-    public static func gistsCreate(
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func gistsListPaginated(
         config: ClientConfig,
-        files: [String: GistsCreateRequestBodyFilesValue],
-        description: String? = nil,
-        public: GistsCreateRequestBodyPublic? = nil,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> GistSimple {
-        let requestBody = GistsCreateRequestBody(files: files, description: description, public: `public`)
-
-        let responseEnvelope: SdkResponse<GistSimple> = try await sdkRequest(
-            "POST",
-            "/gists",
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: "gistsCreate",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<BaseGist, Swift.Error> {
+        sdkItems(
+            gistsListPages(config: config, since: since, perPage: perPage, page: page, requestOptions: requestOptions)
+        ) { $0.items }
     }
-}
 
-struct GistsCreateRequestBody: Encodable {
-    let files: [String: GistsCreateRequestBodyFilesValue]
-    var description: String?
-    var `public`: GistsCreateRequestBodyPublic?
+    public struct GistsListPage: Sendable {
+        public let data: [BaseGist]
+        public let items: [BaseGist]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.files, forKey: SdkCodingKey("files"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.`public`, forKey: SdkCodingKey("public"))
+    public static func gistsListPages(
+        config: ClientConfig,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistsListPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await gistsList(
+                    config: config,
+                    since: since,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(GistsListPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

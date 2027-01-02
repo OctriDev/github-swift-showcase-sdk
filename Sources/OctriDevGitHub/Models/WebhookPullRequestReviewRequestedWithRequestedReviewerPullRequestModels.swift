@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequest: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequest: Codable, Sendable {
     public var links: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinks
     public var activeLockReason: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestActiveLockReason?
     /// User
@@ -396,7 +394,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequest {
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksReviewComments: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksReviewComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -415,7 +413,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksRevi
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoOwner: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoOwner: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -572,7 +570,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoO
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPermissions: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPermissions: Codable, Sendable {
     public var admin: Bool
     public var pull: Bool
     public var push: Bool
@@ -607,7 +605,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseR
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksComments: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {

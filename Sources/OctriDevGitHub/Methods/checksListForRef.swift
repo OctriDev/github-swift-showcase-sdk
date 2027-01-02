@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ChecksMethods {
-    public struct ChecksListForRefOptions: Codable {
+    public struct ChecksListForRefOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var ref: String
@@ -99,5 +99,76 @@ extension ChecksMethods {
                 SdkQueryParameter("app_id", value: options.appId),
             ], decoder: .json, operationId: "checksListForRef", options: requestOptions)
         return responseEnvelope.data
+    }
+
+    /// Lists check runs for a Git reference in a repository. Set `ref` to a commit SHA, branch name, or tag name, and
+    /// use `check_name`, `status`, `filter`, or `app_id` to narrow the results; use `page` and `per_page` to paginate
+    /// the results. If the reference has more than 1,000 check suites, results are limited to the 1,000 most recent
+    /// suites; use the check-suite endpoints to retrieve additional runs.
+    ///
+    /// Lists check runs for a commit ref. The `ref` can be a SHA, branch name, or a tag name. > [!NOTE] > The endpoints
+    /// to manage checks only look for pushes in the repository where the check suite or check run were created. Pushes
+    /// to a branch in a forked repository are not detected and return an empty `pull_requests` array. If there are more
+    /// than 1000 check suites on a single git reference, this endpoint will limit check runs to the 1000 most recent
+    /// check suites. To iterate over all possible check runs, use the List check suites for a Git reference endpoint
+    /// and provide the `check_suite_id` parameter to the List check runs in a check suite endpoint. OAuth app tokens
+    /// and personal access tokens (classic) need the `repo` scope to use this endpoint on a private repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - ref: The commit reference. Can be a commit SHA, branch name
+    ///     (`heads/BRANCH_NAME`), or tag name (`tags/TAG_NAME`). For more information,
+    ///     see "[Git
+    ///     References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in
+    ///     the Git documentation.
+    ///   - checkName: Returns check runs with the specified `name`.
+    ///   - status: Returns check runs with the specified `status`.
+    ///   - filter: Filters check runs by their `completed_at` timestamp. `latest`
+    ///     returns the most recent check runs.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func checksListForRefPaginated(
+        config: ClientConfig,
+        options: ChecksListForRefOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CheckRun, Swift.Error> {
+        sdkItems(checksListForRefPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
+    }
+
+    public struct ChecksListForRefPage: Sendable {
+        public let data: ChecksListForRefResponse
+        public let items: [CheckRun]
+        public let hasMore: Bool
+    }
+
+    public static func checksListForRefPages(
+        config: ClientConfig,
+        options: ChecksListForRefOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ChecksListForRefPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageResponse = try await checksListForRef(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.checkRuns
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(ChecksListForRefPage(data: pageResponse, items: pageItems, hasMore: hasMore))
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

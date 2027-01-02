@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposListForAuthenticatedUserOptions: Codable {
+    public struct ReposListForAuthenticatedUserOptions: Codable, Sendable {
         public var visibility: ReposListForAuthenticatedUserVisibility?
         public var affiliation: String?
         public var type: ReposListForAuthenticatedUserType?
@@ -103,5 +103,74 @@ extension ReposMethods {
             options: requestOptions,
             errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self])
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists repositories that the authenticated user has explicit permission (`:read`, `:write`, or `:admin`) to
+    /// access. The authenticated user has explicit permission to access repositories they own, repositories where they
+    /// are a collaborator, and repositories that they can access through an organization membership.
+    ///
+    /// - Parameters:
+    ///   - visibility: Limit results to repositories with the specified visibility.
+    ///   - affiliation: Comma-separated list of values. Can include: * `owner`:
+    ///     Repositories that are owned by the authenticated user. * `collaborator`:
+    ///     Repositories that the user has been added to as a collaborator. *
+    ///     `organization_member`: Repositories that the user has access to through
+    ///     being a member of an organization. This includes every repository on every
+    ///     team that the user is on.
+    ///   - type: Limit results to repositories of the specified type. Will cause a
+    ///     `422` error if used in the same request as **visibility** or
+    ///     **affiliation**.
+    ///   - sort: The property to sort the results by.
+    ///   - direction: The order to sort by. Default: `asc` when using `full_name`,
+    ///     otherwise `desc`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - since: Only show repositories updated after the given time. This is a
+    ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - before: Only show repositories updated before the given time. This is a
+    ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    public static func reposListForAuthenticatedUserPaginated(
+        config: ClientConfig,
+        options: ReposListForAuthenticatedUserOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Repository, Swift.Error> {
+        sdkItems(
+            reposListForAuthenticatedUserPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ReposListForAuthenticatedUserPage: Sendable {
+        public let data: [Repository]
+        public let items: [Repository]
+        public let hasMore: Bool
+    }
+
+    public static func reposListForAuthenticatedUserPages(
+        config: ClientConfig,
+        options: ReposListForAuthenticatedUserOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListForAuthenticatedUserPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await reposListForAuthenticatedUser(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ReposListForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

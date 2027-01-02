@@ -52,7 +52,7 @@ extension ProjectsMethods {
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("q", value: q),
-                SdkQueryParameter("fields", value: fields),
+                SdkQueryParameter("fields", object: fields, style: "form", explode: true),
             ],
             decoder: .json,
             operationId: "projectsListItemsForUser",

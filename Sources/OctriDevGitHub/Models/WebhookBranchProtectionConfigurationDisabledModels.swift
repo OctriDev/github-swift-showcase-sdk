@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookBranchProtectionConfigurationDisabled domain models
-
-/// Typed representation of the `WebhookBranchProtectionConfigurationDisabled` API schema.
-public struct WebhookBranchProtectionConfigurationDisabled: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookBranchProtectionConfigurationDisabled: Codable, Sendable {
     public var action: WebhookBranchProtectionConfigurationDisabledAction
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -63,7 +59,6 @@ extension WebhookBranchProtectionConfigurationDisabled {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookBranchProtectionConfigurationDisabledAction: SdkOpenEnum {
     public let rawValue: String
 

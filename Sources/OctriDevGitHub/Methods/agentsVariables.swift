@@ -36,4 +36,68 @@ extension AgentsMethods {
             ], decoder: .json, operationId: "agentsListOrgVariables", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Lists all agent variables available in an organization. Returned variables include their values. Authenticated
+    /// users must have collaborator access to a repository to create, update, or read variables. OAuth app tokens and
+    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
+    /// the `repo` scope is also required.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 30). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func agentsListOrgVariablesPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationActionsVariable, Swift.Error> {
+        sdkItems(
+            agentsListOrgVariablesPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct AgentsListOrgVariablesPage: Sendable {
+        public let data: AgentsListOrgVariablesResponse
+        public let items: [OrganizationActionsVariable]
+        public let hasMore: Bool
+    }
+
+    public static func agentsListOrgVariablesPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentsListOrgVariablesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await agentsListOrgVariables(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.variables
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    AgentsListOrgVariablesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

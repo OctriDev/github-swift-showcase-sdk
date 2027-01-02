@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension PullsNamespace {
-/// Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether or
-/// not the pull request has been merged; the response body is empty.
+    /// Checks if a pull request has been merged into the base branch. The HTTP status of the response indicates whether
+    /// or not the pull request has been merged; the response body is empty.
     @discardableResult
     public func checkIfMerged(
         owner: String,
@@ -26,10 +26,10 @@ extension PullsNamespace {
         )
     }
 
-/// > [!NOTE] > We recommend using the asynchronous merge API instead. This endpoint does not support stacked pull
-/// requests or merging with a merge queue. Merges a pull request into the base branch. This endpoint triggers
-/// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
-/// information, see "Rate limits for the API" and "Best practices for using the REST API."
+    /// > [!NOTE] > We recommend using the asynchronous merge API instead. This endpoint does not support stacked pull
+    /// requests or merging with a merge queue. Merges a pull request into the base branch. This endpoint triggers
+    /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
+    /// information, see "Rate limits for the API" and "Best practices for using the REST API."
     public func merge(
         owner: String,
         repo: String,

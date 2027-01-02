@@ -3,9 +3,7 @@
 
 import Foundation
 
-// IssuesIssues domain models
-
-public indirect enum IssuesCreateRequestLabelsItem {
+public indirect enum IssuesCreateRequestLabelsItem: Sendable {
     case stringValue(String)
     case issuesCreateRequestLabelsItemObject(IssuesCreateRequestLabelsItemObject)
 }
@@ -38,7 +36,7 @@ extension IssuesCreateRequestLabelsItem: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct IssuesCreateRequestLabelsItemObject: Codable {
+public struct IssuesCreateRequestLabelsItemObject: Codable, Sendable {
     public var id: Int?
     public var name: String?
     public var description: String?
@@ -54,7 +52,7 @@ public struct IssuesCreateRequestLabelsItemObject: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
         case color
     }

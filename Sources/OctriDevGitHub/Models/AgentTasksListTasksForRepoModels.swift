@@ -3,9 +3,7 @@
 
 import Foundation
 
-// AgentTasks domain models
-
-public indirect enum AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData {
+public indirect enum AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData: Sendable {
     case agentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId(
         AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId
     )
@@ -18,9 +16,10 @@ extension AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData: Codable 
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -41,18 +40,15 @@ extension AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData: Codable 
 }
 
 extension AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId(value)
-        }
-        if let value = try? container.decode(
-            AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId.self,
+            as: Self.agentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId
+        )
+        closest.offer(
+            AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef.self,
+            as: Self.agentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef
+        )
     }
 }
 
@@ -73,7 +69,7 @@ extension AgentTasksListTasksForRepoResponseTasksItemArtifactsItemData {
 }
 
 /// A GitHub resource (pull request, issue, etc.)
-public struct AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId: Codable {
+public struct AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId: Codable, Sendable {
     /// GitHub resource ID
     public var id: Int
     /// GraphQL global ID
@@ -100,7 +96,7 @@ extension AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithId {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksListTasksForRepoNotFoundError: Codable {
+public struct AgentTasksListTasksForRepoNotFoundError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -136,7 +132,7 @@ extension AgentTasksListTasksForRepoNotFoundError {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksListTasksForRepoBadRequestError: Codable {
+public struct AgentTasksListTasksForRepoBadRequestError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -171,7 +167,7 @@ extension AgentTasksListTasksForRepoBadRequestError {
 }
 
 /// A single validation error
-public struct AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem: Codable {
+public struct AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -197,7 +193,7 @@ extension AgentTasksListTasksForRepoUnprocessableEntityErrorErrorsItem {
 }
 
 /// A single validation error
-public struct AgentTasksListTasksForRepoUnauthorizedErrorErrorsItem: Codable {
+public struct AgentTasksListTasksForRepoUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksListTasksForRepoUnauthorizedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -223,7 +219,7 @@ extension AgentTasksListTasksForRepoUnauthorizedErrorErrorsItem {
 }
 
 /// A single validation error
-public struct AgentTasksListTasksForRepoBadRequestErrorErrorsItem: Codable {
+public struct AgentTasksListTasksForRepoBadRequestErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksListTasksForRepoBadRequestErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -249,7 +245,7 @@ extension AgentTasksListTasksForRepoBadRequestErrorErrorsItem {
 }
 
 /// A single validation error
-public struct AgentTasksListTasksForRepoNotFoundErrorErrorsItem: Codable {
+public struct AgentTasksListTasksForRepoNotFoundErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksListTasksForRepoNotFoundErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -276,7 +272,7 @@ extension AgentTasksListTasksForRepoNotFoundErrorErrorsItem {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksListTasksForRepoUnprocessableEntityError: Codable {
+public struct AgentTasksListTasksForRepoUnprocessableEntityError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -312,7 +308,7 @@ extension AgentTasksListTasksForRepoUnprocessableEntityError {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksListTasksForRepoUnauthorizedError: Codable {
+public struct AgentTasksListTasksForRepoUnauthorizedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -347,7 +343,7 @@ extension AgentTasksListTasksForRepoUnauthorizedError {
 }
 
 /// A single validation error
-public struct AgentTasksListTasksForRepoPermissionDeniedErrorErrorsItem: Codable {
+public struct AgentTasksListTasksForRepoPermissionDeniedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentTasksListTasksForRepoPermissionDeniedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -373,7 +369,7 @@ extension AgentTasksListTasksForRepoPermissionDeniedErrorErrorsItem {
 }
 
 /// A Git branch reference
-public struct AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef: Codable {
+public struct AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRef: Codable, Sendable {
     /// Head branch name
     public var headRef: String
     /// Base branch name
@@ -400,7 +396,7 @@ extension AgentTasksListTasksForRepoResponseTasksItemArtifactsItemDataWithHeadRe
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentTasksListTasksForRepoPermissionDeniedError: Codable {
+public struct AgentTasksListTasksForRepoPermissionDeniedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation

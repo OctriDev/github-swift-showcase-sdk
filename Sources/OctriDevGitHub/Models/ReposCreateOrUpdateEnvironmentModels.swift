@@ -3,6 +3,4 @@
 
 import Foundation
 
-// Repos domain models
-
 public typealias PreventSelfReview = Bool

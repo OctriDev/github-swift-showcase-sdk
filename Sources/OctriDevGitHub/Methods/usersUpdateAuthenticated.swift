@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension UsersMethods {
-    public struct UsersUpdateAuthenticatedOptions: Codable {
+    public struct UsersUpdateAuthenticatedOptions: Codable, Sendable {
         public var name: String?
         public var email: String?
         public var blog: String?

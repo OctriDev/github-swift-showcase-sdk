@@ -60,4 +60,81 @@ extension IssuesMethods {
             errors: ["301": BasicError.self, "404": BasicError.self, "410": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists issues related to an issue in a repository. Use `owner`, `repo`, and `issue_number` to identify the issue,
+    /// then use `page` and `per_page` to paginate the results.
+    ///
+    /// You can use the REST API to list the issues that are related to an issue. This endpoint supports the following
+    /// custom media types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the
+    /// raw Markdown body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
+    /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
+    /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
+    /// representations. Response will include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - issueNumber: The number that identifies the issue.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListRelatesToPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Issue, Swift.Error> {
+        sdkItems(
+            issuesListRelatesToPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                issueNumber: issueNumber,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct IssuesListRelatesToPage: Sendable {
+        public let data: [Issue]
+        public let items: [Issue]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListRelatesToPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListRelatesToPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await issuesListRelatesTo(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    issueNumber: issueNumber,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListRelatesToPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

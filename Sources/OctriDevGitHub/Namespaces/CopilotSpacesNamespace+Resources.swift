@@ -8,11 +8,11 @@ import Foundation
 #endif
 
 extension CopilotSpacesNamespace {
-/// Lists all resources attached to a specific Copilot Space owned by an organization. The authenticated user must have
-/// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the `read:org`
-/// scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to
-/// the organization that owns the space. They must also have been granted access to every repository referenced by
-/// resources in the space.
+    /// Lists all resources attached to a specific Copilot Space owned by an organization. The authenticated user must
+    /// have appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
+    /// granted access to the organization that owns the space. They must also have been granted access to every
+    /// repository referenced by resources in the space.
     public func listResourcesForOrg(
         org: String,
         spaceNumber: Int,
@@ -26,14 +26,14 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Creates a new resource in a specific Copilot Space owned by an organization. The authenticated user must have write
-/// permissions on the space. The following resource types are supported: `repository`, `github_file`, `free_text`,
-/// `github_issue`, `github_pull_request`. The `uploaded_text_file` and `media_content` types are not supported via this
-/// endpoint. For `github_file` resources, if a resource with the same repository, file path, and SHA already exists,
-/// the existing resource is returned with a `200` status. OAuth app tokens and personal access tokens (classic) need
-/// the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
-/// granted access to the organization that owns the space. They must also have been granted access to every repository
-/// referenced by resources in the space, including the resource being created.
+    /// Creates a new resource in a specific Copilot Space owned by an organization. The authenticated user must have
+    /// write permissions on the space. The following resource types are supported: `repository`, `github_file`,
+    /// `free_text`, `github_issue`, `github_pull_request`. The `uploaded_text_file` and `media_content` types are not
+    /// supported via this endpoint. For `github_file` resources, if a resource with the same repository, file path, and
+    /// SHA already exists, the existing resource is returned with a `200` status. OAuth app tokens and personal access
+    /// tokens (classic) need the `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access
+    /// tokens must have been granted access to the organization that owns the space. They must also have been granted
+    /// access to every repository referenced by resources in the space, including the resource being created.
     public func createResourceForOrg(
         org: String,
         spaceNumber: Int,
@@ -51,11 +51,11 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Gets a specific resource attached to a Copilot Space owned by an organization. The authenticated user must have
-/// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the `read:org`
-/// scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to
-/// the organization that owns the space. They must also have been granted access to every repository referenced by
-/// resources in the space.
+    /// Gets a specific resource attached to a Copilot Space owned by an organization. The authenticated user must have
+    /// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
+    /// granted access to the organization that owns the space. They must also have been granted access to every
+    /// repository referenced by resources in the space.
     public func getResourceForOrg(
         org: String,
         spaceNumber: Int,
@@ -71,11 +71,11 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Updates the metadata of a resource in a specific Copilot Space owned by an organization. The authenticated user must
-/// have write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:org`
-/// scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to
-/// the organization that owns the space. They must also have been granted access to every repository referenced by
-/// resources in the space, including the resource being updated.
+    /// Updates the metadata of a resource in a specific Copilot Space owned by an organization. The authenticated user
+    /// must have write permissions on the space. OAuth app tokens and personal access tokens (classic) need the
+    /// `write:org` scope to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been
+    /// granted access to the organization that owns the space. They must also have been granted access to every
+    /// repository referenced by resources in the space, including the resource being updated.
     public func updateResourceForOrg(
         org: String,
         spaceNumber: Int,
@@ -93,11 +93,11 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Deletes a resource from a specific Copilot Space owned by an organization. The authenticated user must have write
-/// permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:org` scope to use
-/// this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to the
-/// organization that owns the space. They must also have been granted access to every repository referenced by
-/// resources in the space.
+    /// Deletes a resource from a specific Copilot Space owned by an organization. The authenticated user must have
+    /// write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:org` scope
+    /// to use this endpoint. Fine-grained tokens and GitHub App user access tokens must have been granted access to the
+    /// organization that owns the space. They must also have been granted access to every repository referenced by
+    /// resources in the space.
     @discardableResult
     public func deleteResourceForOrg(
         org: String,
@@ -114,9 +114,9 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Lists all resources attached to a specific Copilot Space owned by a user. The authenticated user must have
-/// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
-/// `read:user` scope to use this endpoint.
+    /// Lists all resources attached to a specific Copilot Space owned by a user. The authenticated user must have
+    /// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:user` scope to use this endpoint.
     public func listResourcesForUser(
         username: String,
         spaceNumber: Int,
@@ -130,12 +130,12 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Creates a new resource in a specific Copilot Space owned by a user. The authenticated user must have write
-/// permissions on the space. The following resource types are supported: `repository`, `github_file`, `free_text`,
-/// `github_issue`, `github_pull_request`. The `uploaded_text_file` and `media_content` types are not supported via this
-/// endpoint. For `github_file` resources, if a resource with the same repository, file path, and SHA already exists,
-/// the existing resource is returned with a `200` status. OAuth app tokens and personal access tokens (classic) need
-/// the `write:user` scope to use this endpoint.
+    /// Creates a new resource in a specific Copilot Space owned by a user. The authenticated user must have write
+    /// permissions on the space. The following resource types are supported: `repository`, `github_file`, `free_text`,
+    /// `github_issue`, `github_pull_request`. The `uploaded_text_file` and `media_content` types are not supported via
+    /// this endpoint. For `github_file` resources, if a resource with the same repository, file path, and SHA already
+    /// exists, the existing resource is returned with a `200` status. OAuth app tokens and personal access tokens
+    /// (classic) need the `write:user` scope to use this endpoint.
     public func createResourceForUser(
         username: String,
         spaceNumber: Int,
@@ -153,9 +153,9 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Gets a specific resource attached to a Copilot Space owned by a user. The authenticated user must have appropriate
-/// permissions to view the space. OAuth app tokens and personal access tokens (classic) need the `read:user` scope to
-/// use this endpoint.
+    /// Gets a specific resource attached to a Copilot Space owned by a user. The authenticated user must have
+    /// appropriate permissions to view the space. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:user` scope to use this endpoint.
     public func getResourceForUser(
         username: String,
         spaceNumber: Int,
@@ -173,9 +173,9 @@ extension CopilotSpacesNamespace {
 }
 
 extension CopilotSpacesNamespace {
-/// Updates the metadata of a resource in a specific Copilot Space owned by a user. The authenticated user must have
-/// write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:user` scope to
-/// use this endpoint.
+    /// Updates the metadata of a resource in a specific Copilot Space owned by a user. The authenticated user must have
+    /// write permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:user`
+    /// scope to use this endpoint.
     public func updateResourceForUser(
         username: String,
         spaceNumber: Int,
@@ -193,9 +193,9 @@ extension CopilotSpacesNamespace {
         )
     }
 
-/// Deletes a resource from a specific Copilot Space owned by a user. The authenticated user must have write permissions
-/// on the space. OAuth app tokens and personal access tokens (classic) need the `write:user` scope to use this
-/// endpoint.
+    /// Deletes a resource from a specific Copilot Space owned by a user. The authenticated user must have write
+    /// permissions on the space. OAuth app tokens and personal access tokens (classic) need the `write:user` scope to
+    /// use this endpoint.
     @discardableResult
     public func deleteResourceForUser(
         username: String,

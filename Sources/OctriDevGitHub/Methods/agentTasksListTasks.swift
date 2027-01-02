@@ -73,4 +73,89 @@ extension AgentTasksMethods {
             ])
         return responseEnvelope.data
     }
+
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Returns a list of tasks for the
+    /// authenticated user **Fine-grained access tokens for "List tasks"** This endpoint works with the following
+    /// fine-grained token types: * GitHub App user access tokens * Fine-grained personal access tokens The fine-grained
+    /// token must have the following permission set: * "Agent tasks" repository permissions (read) GitHub App
+    /// installation access tokens are not supported for this endpoint.
+    ///
+    /// - Parameters:
+    ///   - perPage: The number of results per page (max 100).
+    ///   - page: The page number of the results to fetch.
+    ///   - sort: The field to sort results by. Can be `updated_at` or `created_at`.
+    ///   - direction: The direction to sort results. Can be `asc` or `desc`.
+    ///   - state: Comma-separated list of task states to filter by. Can be any
+    ///     combination of: `queued`, `in_progress`, `completed`, `failed`, `idle`,
+    ///     `waiting_for_user`, `timed_out`, `cancelled`.
+    ///   - isArchived: Filter by archived status. When `true`, returns only archived
+    ///     tasks. When `false` or omitted, returns only non-archived tasks. Defaults to
+    ///     `false`.
+    ///   - since: Only show tasks updated at or after this time (ISO 8601 timestamp)
+    public static func agentTasksListTasksPaginated(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        sort: AgentTasksListTasksSort? = nil,
+        direction: AgentTasksListTasksDirection? = nil,
+        state: String? = nil,
+        isArchived: Bool? = nil,
+        since: Date? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentTasksListTasksResponseTasksItem, Swift.Error> {
+        sdkItems(
+            agentTasksListTasksPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                sort: sort,
+                direction: direction,
+                state: state,
+                isArchived: isArchived,
+                since: since,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct AgentTasksListTasksPage: Sendable {
+        public let data: AgentTasksListTasksResponse
+        public let items: [AgentTasksListTasksResponseTasksItem]
+        public let hasMore: Bool
+    }
+
+    public static func agentTasksListTasksPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        sort: AgentTasksListTasksSort? = nil,
+        direction: AgentTasksListTasksDirection? = nil,
+        state: String? = nil,
+        isArchived: Bool? = nil,
+        since: Date? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AgentTasksListTasksPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await agentTasksListTasks(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    sort: sort,
+                    direction: direction,
+                    state: state,
+                    isArchived: isArchived,
+                    since: since,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.tasks
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(AgentTasksListTasksPage(data: pageResponse, items: pageItems, hasMore: hasMore))
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

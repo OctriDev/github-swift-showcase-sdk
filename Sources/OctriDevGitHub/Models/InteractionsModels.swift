@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Interactions domain models
-
 /// A list of user logins to add or remove from the pull request creation cap bypass list.
-public struct InteractionLimitPullRequestBypassList: Codable {
+public struct InteractionLimitPullRequestBypassList: Codable, Sendable {
     /// A list of user logins to add or remove from the bypass list.
     /// - Example: ["octocat","monalisa"]
     public var users: [String]
@@ -28,15 +26,13 @@ extension InteractionLimitPullRequestBypassList {
 }
 
 /// Interaction limit settings.
-public struct InteractionLimitResponse: Codable, SdkResource {
+public struct InteractionLimitResponse: Codable, Sendable, SdkResource {
     /// The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit
     /// is in effect.
     /// - Example: "collaborators_only"
     public var limit: InteractionGroup
-    /// Required `string` value serialized in the `origin` wire field.
     /// - Example: "repository"
     public var origin: String
-    /// Required `date-time`-formatted value serialized in the `expires_at` wire field.
     /// - Example: "2018-08-17T04:18:39Z"
     public var expiresAt: Date
     public var sdkResource = SdkResourceContext()
@@ -66,7 +62,7 @@ extension InteractionLimitResponse {
 }
 
 /// Limit interactions to a specific type of user for a specified duration
-public struct InteractionLimit: Codable {
+public struct InteractionLimit: Codable, Sendable {
     /// The type of GitHub user that can comment, open issues, or create pull requests while the interaction limit
     /// is in effect.
     /// - Example: "collaborators_only"

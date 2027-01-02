@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookDiscussionCommentDeleted domain models
-
-/// Typed representation of the `WebhookDiscussionCommentDeleted` API schema.
-public struct WebhookDiscussionCommentDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDiscussionCommentDeleted: Codable, Sendable {
     public var action: WebhookDiscussionCommentDeletedAction
-    /// Required object value serialized in the `comment` wire field.
     public var comment: WebhooksComment
     /// A Discussion in a repository.
     public var discussion: Discussion
@@ -75,7 +70,6 @@ extension WebhookDiscussionCommentDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDiscussionCommentDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

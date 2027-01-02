@@ -3,18 +3,13 @@
 
 import Foundation
 
-// WebhookWorkflowJobQueued domain models
-
-/// Typed representation of the `WebhookWorkflowJobQueued` API schema.
-public struct WebhookWorkflowJobQueued: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookWorkflowJobQueued: Codable, Sendable {
     public var action: WebhookWorkflowJobQueuedAction
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required object value serialized in the `workflow_job` wire field.
     public var workflowJob: WebhookWorkflowJobQueuedWorkflowJob
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -75,53 +70,32 @@ extension WebhookWorkflowJobQueued {
     }
 }
 
-/// Required object value serialized in the `workflow_job` wire field.
-public struct WebhookWorkflowJobQueuedWorkflowJob: Codable {
-    /// Required `uri`-formatted value serialized in the `check_run_url` wire field.
+public struct WebhookWorkflowJobQueuedWorkflowJob: Codable, Sendable {
     public var checkRunUrl: String
-    /// Required `string` value serialized in the `completed_at` wire field.
     public var completedAt: String?
-    /// Required `string` value serialized in the `conclusion` wire field.
     public var conclusion: String?
     /// The time that the job created.
     public var createdAt: String
-    /// Required `string` value serialized in the `head_sha` wire field.
     public var headSha: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [String]
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `run_attempt` wire field.
     public var runAttempt: Int
-    /// Required `number` value serialized in the `run_id` wire field.
     public var runId: Double
-    /// Required `uri`-formatted value serialized in the `run_url` wire field.
     public var runUrl: String
-    /// Required `integer` value serialized in the `runner_group_id` wire field.
     public var runnerGroupId: Int?
-    /// Required `string` value serialized in the `runner_group_name` wire field.
     public var runnerGroupName: String?
-    /// Required `integer` value serialized in the `runner_id` wire field.
     public var runnerId: Int?
-    /// Required `string` value serialized in the `runner_name` wire field.
     public var runnerName: String?
-    /// Required `date-time`-formatted value serialized in the `started_at` wire field.
     public var startedAt: Date
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: WebhookWorkflowJobQueuedWorkflowJobStatus
     /// The name of the current branch.
     public var headBranch: String?
     /// The name of the workflow.
     public var workflowName: String?
-    /// Required array value serialized in the `steps` wire field.
     public var steps: [WebhookWorkflowJobQueuedWorkflowJobStepsItem]
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -240,19 +214,12 @@ extension WebhookWorkflowJobQueuedWorkflowJob {
     }
 }
 
-/// Required object value serialized in the `steps[]` wire field.
-public struct WebhookWorkflowJobQueuedWorkflowJobStepsItem: Codable {
-    /// Required `string` value serialized in the `completed_at` wire field.
+public struct WebhookWorkflowJobQueuedWorkflowJobStepsItem: Codable, Sendable {
     public var completedAt: String?
-    /// Required enumerated value serialized in the `conclusion` wire field.
     public var conclusion: WebhookWorkflowJobQueuedWorkflowJobStepsItemConclusion?
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `string` value serialized in the `started_at` wire field.
     public var startedAt: String?
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: WebhookWorkflowJobQueuedWorkflowJobStepsItemStatus
 
     enum CodingKeys: String, CodingKey {
@@ -293,7 +260,6 @@ extension WebhookWorkflowJobQueuedWorkflowJobStepsItem {
     }
 }
 
-/// Required enumerated value serialized in the `conclusion` wire field.
 public struct WebhookWorkflowJobQueuedWorkflowJobStepsItemConclusion: SdkOpenEnum {
     public let rawValue: String
 
@@ -305,7 +271,6 @@ public struct WebhookWorkflowJobQueuedWorkflowJobStepsItemConclusion: SdkOpenEnu
     public static let cancelled: Self = "cancelled"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookWorkflowJobQueuedAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -314,7 +279,6 @@ public struct WebhookWorkflowJobQueuedAction: SdkOpenEnum {
     public static let queued: Self = "queued"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct WebhookWorkflowJobQueuedWorkflowJobStepsItemStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -326,7 +290,6 @@ public struct WebhookWorkflowJobQueuedWorkflowJobStepsItemStatus: SdkOpenEnum {
     public static let pending: Self = "pending"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct WebhookWorkflowJobQueuedWorkflowJobStatus: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookProjectsV2ProjectClosed domain models
-
-/// Typed representation of the `WebhookProjectsV2ProjectClosed` API schema.
-public struct WebhookProjectsV2ProjectClosed: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectsV2ProjectClosed: Codable, Sendable {
     public var action: WebhookProjectsV2ProjectClosedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -54,7 +50,6 @@ extension WebhookProjectsV2ProjectClosed {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectsV2ProjectClosedAction: SdkOpenEnum {
     public let rawValue: String
 

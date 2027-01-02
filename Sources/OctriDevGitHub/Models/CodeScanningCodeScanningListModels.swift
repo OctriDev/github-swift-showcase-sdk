@@ -3,8 +3,6 @@
 
 import Foundation
 
-// CodeScanningCodeScanningList domain models
-
 public struct CodeScanningListAlertsForRepoSort: SdkOpenEnum {
     public let rawValue: String
 

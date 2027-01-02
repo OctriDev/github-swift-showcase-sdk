@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestEdited domain models
-
-/// Optional object value serialized in the `body` wire field.
-public struct WebhookPullRequestEditedChangesBody: Codable {
+public struct WebhookPullRequestEditedChangesBody: Codable, Sendable {
     /// The previous version of the body if the action was `edited`.
     public var from: String
 
@@ -27,12 +24,9 @@ extension WebhookPullRequestEditedChangesBody {
 }
 
 /// The changes to the comment if the action was `edited`.
-public struct WebhookPullRequestEditedChanges: Codable {
-    /// Optional object value serialized in the `base` wire field.
+public struct WebhookPullRequestEditedChanges: Codable, Sendable {
     public var base: WebhookPullRequestEditedChangesBase?
-    /// Optional object value serialized in the `body` wire field.
     public var body: WebhookPullRequestEditedChangesBody?
-    /// Optional object value serialized in the `title` wire field.
     public var title: WebhookPullRequestEditedChangesTitle?
 
     enum CodingKeys: String, CodingKey {
@@ -61,11 +55,8 @@ extension WebhookPullRequestEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `base` wire field.
-public struct WebhookPullRequestEditedChangesBase: Codable {
-    /// Required object value serialized in the `ref` wire field.
+public struct WebhookPullRequestEditedChangesBase: Codable, Sendable {
     public var ref: WebhookPullRequestEditedChangesBaseRef
-    /// Required object value serialized in the `sha` wire field.
     public var sha: WebhookPullRequestEditedChangesBaseSha
 
     enum CodingKeys: String, CodingKey {
@@ -87,9 +78,7 @@ extension WebhookPullRequestEditedChangesBase {
     }
 }
 
-/// Required object value serialized in the `ref` wire field.
-public struct WebhookPullRequestEditedChangesBaseRef: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookPullRequestEditedChangesBaseRef: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -108,9 +97,7 @@ extension WebhookPullRequestEditedChangesBaseRef {
     }
 }
 
-/// Required object value serialized in the `sha` wire field.
-public struct WebhookPullRequestEditedChangesBaseSha: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookPullRequestEditedChangesBaseSha: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -129,15 +116,12 @@ extension WebhookPullRequestEditedChangesBaseSha {
     }
 }
 
-/// Typed representation of the `WebhookPullRequestEdited` API schema.
-public struct WebhookPullRequestEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPullRequestEdited: Codable, Sendable {
     public var action: WebhookPullRequestEditedAction
     /// The changes to the comment if the action was `edited`.
     public var changes: WebhookPullRequestEditedChanges
     /// The pull request number.
     public var number: WebhooksNumber
-    /// Required API value serialized in the `pull_request` wire field.
     public var pullRequest: PullRequestWebhook
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -205,8 +189,7 @@ extension WebhookPullRequestEdited {
     }
 }
 
-/// Optional object value serialized in the `title` wire field.
-public struct WebhookPullRequestEditedChangesTitle: Codable {
+public struct WebhookPullRequestEditedChangesTitle: Codable, Sendable {
     /// The previous version of the title if the action was `edited`.
     public var from: String
 
@@ -226,7 +209,6 @@ extension WebhookPullRequestEditedChangesTitle {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPullRequestEditedAction: SdkOpenEnum {
     public let rawValue: String
 

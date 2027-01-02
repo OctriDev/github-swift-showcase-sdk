@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedCommit domain models
-
-public indirect enum CommitAuthor {
+public indirect enum CommitAuthor: Sendable {
     case simpleUser(SimpleUser)
     case emptyObject(EmptyObject)
 }
@@ -14,9 +12,10 @@ extension CommitAuthor: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension CommitAuthor: Codable {
 }
 
 extension CommitAuthor {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SimpleUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .simpleUser(value)
-        }
-        if let value = try? container.decode(EmptyObject.self), sdkKeepsEveryKey(value, of: raw) {
-            return .emptyObject(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SimpleUser.self, as: Self.simpleUser)
+        closest.offer(EmptyObject.self, as: Self.emptyObject)
     }
 }
 
@@ -56,7 +50,7 @@ extension CommitAuthor {
     }
 }
 
-public indirect enum CommitCommitter {
+public indirect enum CommitCommitter: Sendable {
     case simpleUser(SimpleUser)
     case emptyObject(EmptyObject)
 }
@@ -65,9 +59,10 @@ extension CommitCommitter: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -88,14 +83,9 @@ extension CommitCommitter: Codable {
 }
 
 extension CommitCommitter {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SimpleUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .simpleUser(value)
-        }
-        if let value = try? container.decode(EmptyObject.self), sdkKeepsEveryKey(value, of: raw) {
-            return .emptyObject(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SimpleUser.self, as: Self.simpleUser)
+        closest.offer(EmptyObject.self, as: Self.emptyObject)
     }
 }
 
@@ -107,16 +97,12 @@ extension CommitCommitter {
     }
 }
 
-/// Required object value serialized in the `parents[]` wire field.
-public struct CommitParentsItem: Codable {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct CommitParentsItem: Codable, Sendable {
     /// - Example: "7638417db6d59f3c431d3e1f261cc637155684cd"
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example:
     /// "https://api.github.com/repos/octocat/Hello-World/commits/7638417db6d59f3c431d3e1f261cc637155684cd"
     public var url: String
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/commit/7638417db6d59f3c431d3e1f261cc637155684cd"
     public var htmlUrl: String?
 
@@ -150,13 +136,9 @@ extension CommitParentsItem {
     }
 }
 
-/// Optional object value serialized in the `stats` wire field.
-public struct CommitStats: Codable {
-    /// Optional `integer` value serialized in the `additions` wire field.
+public struct CommitStats: Codable, Sendable {
     public var additions: Int?
-    /// Optional `integer` value serialized in the `deletions` wire field.
     public var deletions: Int?
-    /// Optional `integer` value serialized in the `total` wire field.
     public var total: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -181,9 +163,7 @@ extension CommitStats {
     }
 }
 
-/// Required object value serialized in the `commit` wire field.
-public struct CommitCommit: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct CommitCommit: Codable, Sendable {
     /// - Example:
     /// "https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e"
     public var url: String
@@ -191,14 +171,11 @@ public struct CommitCommit: Codable {
     public var author: NullableGitUser?
     /// Metaproperties for Git author/committer information.
     public var committer: NullableGitUser?
-    /// Required `string` value serialized in the `message` wire field.
     /// - Example: "Fix all the bugs"
     public var message: String
-    /// Required `integer` value serialized in the `comment_count` wire field.
     public var commentCount: Int
-    /// Required object value serialized in the `tree` wire field.
     public var tree: CommitCommitTree
-    /// Optional object value serialized in the `verification` wire field.
+    /// Verification
     public var verification: Verification?
 
     enum CodingKeys: String, CodingKey {
@@ -246,35 +223,24 @@ extension CommitCommit {
 }
 
 /// Commit
-public struct Commit: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct Commit: Codable, Sendable, SdkResource {
     /// - Example:
     /// "https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e"
     public var url: String
-    /// Required `string` value serialized in the `sha` wire field.
     /// - Example: "6dcb09b5b57875f334f61aebed695e2e4193db5e"
     public var sha: String
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDY6Q29tbWl0NmRjYjA5YjViNTc4NzVmMzM0ZjYxYWViZWQ2OTVlMmU0MTkzZGI1ZQ=="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/commit/6dcb09b5b57875f334f61aebed695e2e4193db5e"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     /// - Example:
     /// "https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e/comments"
     public var commentsUrl: String
-    /// Required object value serialized in the `commit` wire field.
     public var commit: CommitCommit
-    /// Required API value serialized in the `author` wire field.
     public var author: CommitAuthor?
-    /// Required API value serialized in the `committer` wire field.
     public var committer: CommitCommitter?
-    /// Required array value serialized in the `parents` wire field.
     public var parents: [CommitParentsItem]
-    /// Optional object value serialized in the `stats` wire field.
     public var stats: CommitStats?
-    /// Optional array value serialized in the `files` wire field.
     public var files: [DiffEntry]?
     public var sdkResource = SdkResourceContext()
 
@@ -342,12 +308,9 @@ extension Commit {
     }
 }
 
-/// Required object value serialized in the `tree` wire field.
-public struct CommitCommitTree: Codable {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct CommitCommitTree: Codable, Sendable {
     /// - Example: "827efc6d56897b048c772eb4087f854f46256132"
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/tree/827efc6d56897b048c772eb4087f854f46256132"
     public var url: String
 
@@ -373,35 +336,24 @@ extension CommitCommitTree {
 }
 
 /// Commit Comment
-public struct CommitComment: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
+public struct CommitComment: Codable, Sendable, SdkResource {
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String?
-    /// Required `integer` value serialized in the `position` wire field.
     public var position: Int?
-    /// Required `integer` value serialized in the `line` wire field.
     public var line: Int?
-    /// Required `string` value serialized in the `commit_id` wire field.
     public var commitId: String
     /// A GitHub user.
     public var user: NullableSimpleUser?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reaction Rollup
     public var reactions: ReactionRollup?
     public var sdkResource = SdkResourceContext()
 

@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookRepositoryDispatchSample domain models
-
-/// Typed representation of the `WebhookRepositoryDispatchSample` API schema.
-public struct WebhookRepositoryDispatchSample: Codable {
+public struct WebhookRepositoryDispatchSample: Codable, Sendable {
     /// The `event_type` that was specified in the `POST /repos/{owner}/{repo}/dispatches` request body.
     public var action: String
-    /// Required `string` value serialized in the `branch` wire field.
     public var branch: String
     /// The `client_payload` that was specified in the `POST /repos/{owner}/{repo}/dispatches` request body.
     public var clientPayload: [String: JSONValue]?

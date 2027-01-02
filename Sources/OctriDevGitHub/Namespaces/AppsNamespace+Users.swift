@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Enables an authenticated GitHub App to find the user’s installation information. You must use a JWT to access this
-/// endpoint.
+    /// Enables an authenticated GitHub App to find the user’s installation information. You must use a JWT to access
+    /// this endpoint.
     public func getUserInstallation(
         username: String,
         requestOptions: RequestOptions? = nil

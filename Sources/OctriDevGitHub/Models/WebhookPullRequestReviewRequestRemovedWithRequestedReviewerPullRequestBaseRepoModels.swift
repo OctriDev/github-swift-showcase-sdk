@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
 extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepo {
     enum CodingKeys: String, CodingKey {
         case archiveUrl = "archive_url"
@@ -464,7 +462,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPushedAt {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -506,7 +504,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHead
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoPushedAt {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -548,7 +546,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepoPermissions: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepoPermissions: Codable, Sendable {
     public var admin: Bool
     public var pull: Bool
     public var push: Bool

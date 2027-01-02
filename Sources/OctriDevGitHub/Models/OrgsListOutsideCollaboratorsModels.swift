@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Orgs domain models
-
 public struct OrgsListOutsideCollaboratorsFilter: SdkOpenEnum {
     public let rawValue: String
 

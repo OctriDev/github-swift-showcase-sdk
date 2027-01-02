@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SecurityAdvisories domain models
-
 /// The name of the package affected by the vulnerability.
-public struct RepositoryAdvisoryUpdateVulnerabilitiesItemPackage: Codable {
+public struct RepositoryAdvisoryUpdateVulnerabilitiesItemPackage: Codable, Sendable {
     /// The package's language or package management ecosystem.
     public var ecosystem: SecurityAdvisoryEcosystems
     /// The unique package name within its ecosystem.
@@ -20,7 +18,7 @@ public struct RepositoryAdvisoryUpdateVulnerabilitiesItemPackage: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case name
     }
 
@@ -48,8 +46,7 @@ extension RepositoryAdvisoryUpdateVulnerabilitiesItemPackage {
     }
 }
 
-/// Required object value serialized in the `credits[]` wire field.
-public struct RepositoryAdvisoryUpdateCreditsItem: Codable {
+public struct RepositoryAdvisoryUpdateCreditsItem: Codable, Sendable {
     /// The username of the user credited.
     public var login: String
     /// The type of credit the user is receiving.
@@ -74,8 +71,7 @@ extension RepositoryAdvisoryUpdateCreditsItem {
     }
 }
 
-/// Typed representation of the `RepositoryAdvisoryUpdate` API schema.
-public struct RepositoryAdvisoryUpdate: Codable {
+public struct RepositoryAdvisoryUpdate: Codable, Sendable {
     /// A short summary of the advisory.
     public var summary: String?
     /// A detailed description of what the advisory impacts.
@@ -117,7 +113,7 @@ public struct RepositoryAdvisoryUpdate: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cveId = "cve_id"
         case cweIds = "cwe_ids"
         case credits
@@ -203,8 +199,7 @@ extension RepositoryAdvisoryUpdate {
     }
 }
 
-/// Required object value serialized in the `vulnerabilities[]` wire field.
-public struct RepositoryAdvisoryUpdateVulnerabilitiesItem: Codable {
+public struct RepositoryAdvisoryUpdateVulnerabilitiesItem: Codable, Sendable {
     /// The name of the package affected by the vulnerability.
     public var package: RepositoryAdvisoryUpdateVulnerabilitiesItemPackage
     /// The range of the package versions affected by the vulnerability.
@@ -224,7 +219,7 @@ public struct RepositoryAdvisoryUpdateVulnerabilitiesItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case vulnerableVersionRange = "vulnerable_version_range"
         case patchedVersions = "patched_versions"
         case vulnerableFunctions = "vulnerable_functions"

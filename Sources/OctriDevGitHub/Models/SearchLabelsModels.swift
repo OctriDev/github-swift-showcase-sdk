@@ -3,31 +3,21 @@
 
 import Foundation
 
-// Search domain models
-
 /// Label Search Result Item
-public struct LabelSearchResultItem: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct LabelSearchResultItem: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `color` wire field.
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
     /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
     public var archivedAt: Date?
     /// The user who archived the label, or `null` if it has not been archived.
     public var archivedBy: SimpleUser?
-    /// Required `number` value serialized in the `score` wire field.
     public var score: Double
-    /// Optional array value serialized in the `text_matches` wire field.
+    /// Search Result Text Matches
     public var textMatches: SearchResultTextMatches?
 
     enum CodingKeys: String, CodingKey {

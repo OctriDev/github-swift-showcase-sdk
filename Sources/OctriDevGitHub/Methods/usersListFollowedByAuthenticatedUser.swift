@@ -36,53 +36,56 @@ extension UsersMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Verifies whether the authenticated user follows a specified GitHub user account. Use `username` to identify the
-    /// account whose follow status you want to check; the response distinguishes followed from not followed.
+    /// Lists the people who the authenticated user follows.
     ///
     /// - Parameters:
-    ///   - username: The handle for the GitHub user account.
-    public static func usersCheckPersonIsFollowedByAuthenticated(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func usersListFollowedByAuthenticatedUserPaginated(
         config: ClientConfig,
-        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "GET",
-            ["/user/following/", sdkPathParameter("username", username)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "usersCheckPersonIsFollowedByAuthenticated",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            usersListFollowedByAuthenticatedUserPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
 
-    /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
-    /// see "HTTP verbs." OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this
-    /// endpoint.
-    ///
-    /// - Parameters:
-    ///   - username: The handle for the GitHub user account.
-    public static func usersFollow(
+    public struct UsersListFollowedByAuthenticatedUserPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
+
+    public static func usersListFollowedByAuthenticatedUserPages(
         config: ClientConfig,
-        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            ["/user/following/", sdkPathParameter("username", username)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "usersFollow",
-            options: requestOptions,
-            errors: [
-                "401": BasicError.self,
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "422": ValidationError.self
-            ]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<UsersListFollowedByAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await usersListFollowedByAuthenticatedUser(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    UsersListFollowedByAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

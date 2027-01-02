@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HostedCompute domain models
-
 /// A hosted compute network settings resource.
-public struct NetworkSettings: Codable, SdkResource {
+public struct NetworkSettings: Codable, Sendable, SdkResource {
     /// The unique identifier of the network settings resource.
     /// - Example: "220F78DACB92BBFBC5E6F22DE1CCF52309D"
     public var id: String
@@ -15,8 +13,7 @@ public struct NetworkSettings: Codable, SdkResource {
     public var name: String
     /// The subnet this network settings resource is configured for.
     /// - Example:
-    /// "/subscriptions/14839728-3ad9-43ab-bd2b-fa6ad0f75e2a/resourceGroups/my-rg/providers/Microsoft.Network/virtua
-    /// lNetworks/my-vnet/subnets/my-subnet"
+    /// "/subscriptions/14839728-3ad9-43ab-bd2b-fa6ad0f75e2a/resourceGroups/my-rg/providers/Microsoft.Network/virtualNetworks/my-vnet/subnets/my-subnet"
     public var subnetId: String
     /// The location of the subnet this network settings resource is configured for.
     /// - Example: "eastus"
@@ -55,7 +52,7 @@ extension NetworkSettings {
 }
 
 /// A hosted compute network configuration.
-public struct NetworkConfiguration: Codable, SdkResource {
+public struct NetworkConfiguration: Codable, Sendable, SdkResource {
     /// The unique identifier of the network configuration.
     /// - Example: "123ABC456DEF789"
     public var id: String

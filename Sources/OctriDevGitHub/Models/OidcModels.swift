@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Oidc domain models
-
 /// An OIDC custom property inclusion for repository properties
-public struct OidcCustomPropertyInclusion: Codable, SdkResource {
+public struct OidcCustomPropertyInclusion: Codable, Sendable, SdkResource {
     /// The name of the custom property that is included in the OIDC token
     public var customPropertyName: String
     /// Whether the inclusion was defined at the organization or enterprise level
@@ -34,7 +32,7 @@ extension OidcCustomPropertyInclusion {
 }
 
 /// Input for creating an OIDC custom property inclusion
-public struct OidcCustomPropertyInclusionInput: Codable {
+public struct OidcCustomPropertyInclusionInput: Codable, Sendable {
     /// The name of the custom property to include in the OIDC token
     public var customPropertyName: String
 
@@ -55,7 +53,7 @@ extension OidcCustomPropertyInclusionInput {
 }
 
 /// Actions OIDC Subject customization
-public struct OidcCustomSub: Codable, SdkResource {
+public struct OidcCustomSub: Codable, Sendable, SdkResource {
     /// Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.
     public var includeClaimKeys: [String]
     /// Whether to opt in to the immutable OIDC subject claim format for the organization. When `true`, new OIDC

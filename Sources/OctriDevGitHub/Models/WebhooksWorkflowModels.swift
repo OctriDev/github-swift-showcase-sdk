@@ -3,29 +3,16 @@
 
 import Foundation
 
-// WebhooksWorkflow domain models
-
-/// Typed representation of the `WebhooksWorkflow` API schema.
-public struct WebhooksWorkflow: Codable {
-    /// Required `uri`-formatted value serialized in the `badge_url` wire field.
+public struct WebhooksWorkflow: Codable, Sendable {
     public var badgeUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `string` value serialized in the `state` wire field.
     public var state: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -92,23 +79,14 @@ extension WebhooksWorkflow {
     }
 }
 
-/// Typed representation of the `WebhooksWorkflowJobRun` API schema.
-public struct WebhooksWorkflowJobRun: Codable {
-    /// Required API value serialized in the `conclusion` wire field.
+public struct WebhooksWorkflowJobRun: Codable, Sendable {
     public var conclusion: JSONValue?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `environment` wire field.
     public var environment: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required API value serialized in the `name` wire field.
     public var name: JSONValue?
-    /// Required `string` value serialized in the `status` wire field.
     public var status: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
 
     enum CodingKeys: String, CodingKey {

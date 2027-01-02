@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookTeamCreated domain models
-
 extension WebhookTeamCreatedRepository {
     // swiftlint:disable:next function_body_length
     public init(
@@ -228,7 +226,7 @@ extension WebhookTeamCreatedRepository {
     }
 }
 
-public indirect enum WebhookTeamCreatedRepositoryCreatedAt {
+public indirect enum WebhookTeamCreatedRepositoryCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -270,51 +268,28 @@ extension WebhookTeamCreatedRepositoryCreatedAt: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookTeamCreatedRepositoryOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookTeamCreatedRepositoryOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookTeamCreatedRepositoryOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -450,7 +425,7 @@ extension WebhookTeamCreatedRepositoryOwner {
     }
 }
 
-public indirect enum WebhookTeamCreatedRepositoryPushedAt {
+public indirect enum WebhookTeamCreatedRepositoryPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -492,17 +467,11 @@ extension WebhookTeamCreatedRepositoryPushedAt: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-/// Required object value serialized in the `license` wire field.
-public struct WebhookTeamCreatedRepositoryLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookTeamCreatedRepositoryLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -539,9 +508,7 @@ extension WebhookTeamCreatedRepositoryLicense {
     }
 }
 
-/// Typed representation of the `WebhookTeamCreated` API schema.
-public struct WebhookTeamCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookTeamCreated: Codable, Sendable {
     public var action: WebhookTeamCreatedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -600,4 +567,49 @@ extension WebhookTeamCreated {
         self.installation = try container.sdkDecodeIfPresent(.installation)
         self.repository = try container.sdkDecodeIfPresent(.repository)
     }
+}
+
+public struct WebhookTeamCreatedRepositoryPermissions: Codable, Sendable {
+    public var admin: Bool
+    public var pull: Bool
+    public var push: Bool
+    public var maintain: Bool?
+    public var triage: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case admin
+        case pull
+        case push
+        case maintain
+        case triage
+    }
+
+    public init(admin: Bool, pull: Bool, push: Bool, maintain: Bool? = nil, triage: Bool? = nil) {
+        self.admin = admin
+        self.pull = pull
+        self.push = push
+        self.maintain = maintain
+        self.triage = triage
+    }
+}
+
+extension WebhookTeamCreatedRepositoryPermissions {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.admin = try container.sdkDecodeRequired(.admin)
+        self.pull = try container.sdkDecodeRequired(.pull)
+        self.push = try container.sdkDecodeRequired(.push)
+        self.maintain = try container.sdkDecodeIfPresent(.maintain)
+        self.triage = try container.sdkDecodeIfPresent(.triage)
+    }
+}
+
+public struct WebhookTeamCreatedRepositoryVisibility: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let `public`: Self = "public"
+    public static let `private`: Self = "private"
+    public static let `internal`: Self = "internal"
 }

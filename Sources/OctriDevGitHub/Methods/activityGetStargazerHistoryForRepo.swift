@@ -59,4 +59,75 @@ extension ActivityMethods {
             errors: ["422": ValidationError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Returns repository stars grouped by calendar weeks, most recent first. Pages move backward toward the
+    /// repository's creation week, and weeks within a page are ordered newest to oldest, so concatenating pages
+    /// produces one continuous series. Weeks without stars contain zero counts. Week and day boundaries are not
+    /// guaranteed to align with UTC. The `days` array contains the number of stars created on each day of the week,
+    /// starting on Sunday.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - perPage: The number of results per page (max 30). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch (max 100). For more
+    ///     information, see "Using pagination in the REST API."
+    public static func activityGetStargazerHistoryForRepoPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<StargazerHistory, Swift.Error> {
+        sdkItems(
+            activityGetStargazerHistoryForRepoPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityGetStargazerHistoryForRepoPage: Sendable {
+        public let data: [StargazerHistory]
+        public let items: [StargazerHistory]
+        public let hasMore: Bool
+    }
+
+    public static func activityGetStargazerHistoryForRepoPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityGetStargazerHistoryForRepoPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityGetStargazerHistoryForRepo(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                let hasMore = perPage.map { $0 > 30 || pageItems.count >= $0 } ?? true
+                pageContinuation.yield(
+                    ActivityGetStargazerHistoryForRepoPage(data: pageItems, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

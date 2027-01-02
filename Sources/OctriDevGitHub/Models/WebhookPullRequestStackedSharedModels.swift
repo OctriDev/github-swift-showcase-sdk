@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestStacked domain models
-
-/// Required object value serialized in the `commits` wire field.
-public struct WebhookPullRequestStackedPullRequestLinksCommits: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestStackedPullRequestLinksCommits: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -26,17 +22,11 @@ extension WebhookPullRequestStackedPullRequestLinksCommits {
     }
 }
 
-/// Required object value serialized in the `license` wire field.
-public struct WebhookPullRequestStackedPullRequestBaseRepoLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookPullRequestStackedPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -74,30 +64,22 @@ extension WebhookPullRequestStackedPullRequestBaseRepoLicense {
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestStackedPullRequestRequestedTeamsItem: Codable {
+public struct WebhookPullRequestStackedPullRequestRequestedTeamsItem: Codable, Sendable {
     /// Unique identifier of the team
     public var id: Int
     /// Name of the team
     public var name: String
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
     /// Description of the team
     public var description: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `members_url` wire field.
     public var membersUrl: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional object value serialized in the `parent` wire field.
     public var parent: WebhookPullRequestStackedPullRequestRequestedTeamsItemParent?
     /// Permission that the team will have for its repositories
     public var permission: String?
-    /// Optional enumerated value serialized in the `privacy` wire field.
     public var privacy: WebhookPullRequestStackedPullRequestRequestedTeamsItemPrivacy?
-    /// Optional `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String?
-    /// Optional `string` value serialized in the `slug` wire field.
     public var slug: String?
     /// URL for the team
     public var url: String?
@@ -187,12 +169,12 @@ extension WebhookPullRequestStackedPullRequestRequestedTeamsItem {
 }
 
 /// The status of auto merging a pull request.
-public struct WebhookPullRequestStackedPullRequestAutoMerge: Codable {
+public struct WebhookPullRequestStackedPullRequestAutoMerge: Codable, Sendable {
     /// Commit message for the merge commit.
     public var commitMessage: String?
     /// Title for the merge commit message.
     public var commitTitle: String?
-    /// Required object value serialized in the `enabled_by` wire field.
+    /// User
     public var enabledBy: WebhookPullRequestStackedPullRequestAutoMergeEnabledBy?
     /// The merge method to use.
     public var mergeMethod: WebhookPullRequestStackedPullRequestAutoMergeMergeMethod
@@ -227,23 +209,22 @@ extension WebhookPullRequestStackedPullRequestAutoMerge {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct WebhookPullRequestStackedPullRequestLinks: Codable {
-    /// Required object value serialized in the `comments` wire field.
+public struct WebhookPullRequestStackedPullRequestLinks: Codable, Sendable {
+    /// Link
     public var comments: WebhookPullRequestStackedPullRequestLinksComments
-    /// Required object value serialized in the `commits` wire field.
+    /// Link
     public var commits: WebhookPullRequestStackedPullRequestLinksCommits
-    /// Required object value serialized in the `html` wire field.
+    /// Link
     public var html: WebhookPullRequestStackedPullRequestLinksHtml
-    /// Required object value serialized in the `issue` wire field.
+    /// Link
     public var issue: WebhookPullRequestStackedPullRequestLinksIssue
-    /// Required object value serialized in the `review_comment` wire field.
+    /// Link
     public var reviewComment: WebhookPullRequestStackedPullRequestLinksReviewComment
-    /// Required object value serialized in the `review_comments` wire field.
+    /// Link
     public var reviewComments: WebhookPullRequestStackedPullRequestLinksReviewComments
-    /// Required object value serialized in the `self` wire field.
+    /// Link
     public var `self`: WebhookPullRequestStackedPullRequestLinksSelf
-    /// Required object value serialized in the `statuses` wire field.
+    /// Link
     public var statuses: WebhookPullRequestStackedPullRequestLinksStatuses
 
     enum CodingKeys: String, CodingKey {
@@ -292,19 +273,14 @@ extension WebhookPullRequestStackedPullRequestLinks {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct WebhookPullRequestStackedPullRequestLabelsItem: Codable {
+public struct WebhookPullRequestStackedPullRequestLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -353,51 +329,28 @@ extension WebhookPullRequestStackedPullRequestLabelsItem {
     }
 }
 
-/// Required object value serialized in the `user` wire field.
-public struct WebhookPullRequestStackedPullRequestBaseUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhookPullRequestStackedPullRequestBaseUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestStackedPullRequestBaseUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {

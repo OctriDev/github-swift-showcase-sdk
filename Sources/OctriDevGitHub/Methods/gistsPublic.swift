@@ -46,4 +46,64 @@ extension GistsMethods {
             errors: ["403": BasicError.self, "422": ValidationError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// List public gists sorted by most recently updated to least recently updated. Note: With
+    /// [pagination](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api), you can fetch up to 3000
+    /// gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per page.
+    ///
+    /// - Parameters:
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func gistsListPublicPaginated(
+        config: ClientConfig,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<BaseGist, Swift.Error> {
+        sdkItems(
+            gistsListPublicPages(
+                config: config,
+                since: since,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct GistsListPublicPage: Sendable {
+        public let data: [BaseGist]
+        public let items: [BaseGist]
+        public let hasMore: Bool
+    }
+
+    public static func gistsListPublicPages(
+        config: ClientConfig,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistsListPublicPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await gistsListPublic(
+                    config: config,
+                    since: since,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(GistsListPublicPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

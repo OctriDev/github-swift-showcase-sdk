@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension CodeScanningMethods {
-    public struct CodeScanningUpdateAlertOptions: Codable {
+    public struct CodeScanningUpdateAlertOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var alertNumber: AlertNumber

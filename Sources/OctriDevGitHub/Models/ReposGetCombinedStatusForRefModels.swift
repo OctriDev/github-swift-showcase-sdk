@@ -3,23 +3,15 @@
 
 import Foundation
 
-// Repos domain models
-
 /// Combined Commit Status
-public struct CombinedCommitStatus: Codable, SdkResource {
-    /// Required `string` value serialized in the `state` wire field.
+public struct CombinedCommitStatus: Codable, Sendable, SdkResource {
     public var state: String
-    /// Required array value serialized in the `statuses` wire field.
     public var statuses: [SimpleCommitStatus]
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int
     /// Minimal Repository
     public var repository: MinimalRepository
-    /// Required `uri`-formatted value serialized in the `commit_url` wire field.
     public var commitUrl: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
     public var sdkResource = SdkResourceContext()
 
@@ -69,29 +61,17 @@ extension CombinedCommitStatus {
     }
 }
 
-/// Typed representation of the `SimpleCommitStatus` API schema.
-public struct SimpleCommitStatus: Codable {
-    /// Required `string` value serialized in the `description` wire field.
+public struct SimpleCommitStatus: Codable, Sendable {
     public var description: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `state` wire field.
     public var state: String
-    /// Required `string` value serialized in the `context` wire field.
     public var context: String
-    /// Required `uri`-formatted value serialized in the `target_url` wire field.
     public var targetUrl: String?
-    /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Optional `boolean` value serialized in the `required` wire field.
     public var required: Bool?
 
     enum CodingKeys: String, CodingKey {

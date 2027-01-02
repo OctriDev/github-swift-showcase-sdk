@@ -31,34 +31,4 @@ extension AppsMethods {
         )
         return responseEnvelope.sdkResource()
     }
-
-    /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
-    /// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
-    /// endpoint.
-    ///
-    /// - Parameters:
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func appsListPlans(
-        config: ClientConfig,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [MarketplaceListingPlan] {
-        let responseEnvelope: SdkResponse<[MarketplaceListingPlan]> = try await sdkRequest(
-            "GET",
-            "/marketplace_listing/plans",
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "appsListPlans",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "404": BasicError.self])
-        return responseEnvelope.sdkResources()
-    }
 }

@@ -3,15 +3,10 @@
 
 import Foundation
 
-// Orgs domain models
-
 /// Permissions requested, categorized by type of permission.
-public struct OrganizationProgrammaticAccessGrantPermissions: Codable {
-    /// Optional object value serialized in the `organization` wire field.
+public struct OrganizationProgrammaticAccessGrantPermissions: Codable, Sendable {
     public var organization: [String: String]?
-    /// Optional object value serialized in the `repository` wire field.
     public var repository: [String: String]?
-    /// Optional object value serialized in the `other` wire field.
     public var other: [String: String]?
 
     enum CodingKeys: String, CodingKey {
@@ -41,7 +36,7 @@ extension OrganizationProgrammaticAccessGrantPermissions {
 }
 
 /// Minimal representation of an organization programmatic access grant for enumerations
-public struct OrganizationProgrammaticAccessGrant: Codable, SdkResource {
+public struct OrganizationProgrammaticAccessGrant: Codable, Sendable, SdkResource {
     /// Unique identifier of the fine-grained personal access token grant. The `pat_id` used to get details about an
     /// approved fine-grained personal access token.
     public var id: Int

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ActionsActionsPolicy domain models
-
-public indirect enum ActionsPolicyConditions {
+public indirect enum ActionsPolicyConditions: Sendable {
     case actionsPolicyRepoConditions(ActionsPolicyRepoConditions)
     case actionsPolicyOrgConditions(ActionsPolicyOrgConditions)
     case actionsPolicyEnterpriseConditions(ActionsPolicyEnterpriseConditions)
@@ -15,9 +13,10 @@ extension ActionsPolicyConditions: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,17 +38,10 @@ extension ActionsPolicyConditions: Codable {
 }
 
 extension ActionsPolicyConditions {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ActionsPolicyRepoConditions.self), sdkKeepsEveryKey(value, of: raw) {
-            return .actionsPolicyRepoConditions(value)
-        }
-        if let value = try? container.decode(ActionsPolicyOrgConditions.self), sdkKeepsEveryKey(value, of: raw) {
-            return .actionsPolicyOrgConditions(value)
-        }
-        if let value = try? container.decode(ActionsPolicyEnterpriseConditions.self), sdkKeepsEveryKey(value, of: raw) {
-            return .actionsPolicyEnterpriseConditions(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ActionsPolicyRepoConditions.self, as: Self.actionsPolicyRepoConditions)
+        closest.offer(ActionsPolicyOrgConditions.self, as: Self.actionsPolicyOrgConditions)
+        closest.offer(ActionsPolicyEnterpriseConditions.self, as: Self.actionsPolicyEnterpriseConditions)
     }
 }
 
@@ -68,7 +60,7 @@ extension ActionsPolicyConditions {
     }
 }
 
-public indirect enum ActionsPolicyEnterpriseConditions {
+public indirect enum ActionsPolicyEnterpriseConditions: Sendable {
     case jsonValue([String: JSONValue])
 }
 
@@ -91,7 +83,7 @@ extension ActionsPolicyEnterpriseConditions: Codable {
     }
 }
 
-public indirect enum ActionsPolicyOrgConditions {
+public indirect enum ActionsPolicyOrgConditions: Sendable {
     case actionsPolicyOrgConditionsWithRepositoryName(ActionsPolicyOrgConditionsWithRepositoryName)
     case actionsPolicyOrgConditionsWithRepositoryId(ActionsPolicyOrgConditionsWithRepositoryId)
     case actionsPolicyOrgConditionsWithRepositoryProperty(ActionsPolicyOrgConditionsWithRepositoryProperty)
@@ -101,9 +93,10 @@ extension ActionsPolicyOrgConditions: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -125,20 +118,19 @@ extension ActionsPolicyOrgConditions: Codable {
 }
 
 extension ActionsPolicyOrgConditions {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ActionsPolicyOrgConditionsWithRepositoryName.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .actionsPolicyOrgConditionsWithRepositoryName(value)
-        }
-        if let value = try? container.decode(ActionsPolicyOrgConditionsWithRepositoryId.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .actionsPolicyOrgConditionsWithRepositoryId(value)
-        }
-        if let value = try? container.decode(ActionsPolicyOrgConditionsWithRepositoryProperty.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .actionsPolicyOrgConditionsWithRepositoryProperty(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            ActionsPolicyOrgConditionsWithRepositoryName.self,
+            as: Self.actionsPolicyOrgConditionsWithRepositoryName
+        )
+        closest.offer(
+            ActionsPolicyOrgConditionsWithRepositoryId.self,
+            as: Self.actionsPolicyOrgConditionsWithRepositoryId
+        )
+        closest.offer(
+            ActionsPolicyOrgConditionsWithRepositoryProperty.self,
+            as: Self.actionsPolicyOrgConditionsWithRepositoryProperty
+        )
     }
 }
 
@@ -163,7 +155,7 @@ extension ActionsPolicyOrgConditions {
     }
 }
 
-public indirect enum ActionsPolicyRepoConditions {
+public indirect enum ActionsPolicyRepoConditions: Sendable {
     case jsonValue([String: JSONValue])
     case actionsPolicyRepoConditionsObject(ActionsPolicyRepoConditionsObject)
 }
@@ -192,11 +184,8 @@ extension ActionsPolicyRepoConditions: Codable {
     }
 }
 
-/// Optional API value serialized in the `conditions` wire field.
-public struct ActionsPolicyOrgConditionsWithRepositoryId: Codable {
-    /// Required object value serialized in the `repository_id` wire field.
+public struct ActionsPolicyOrgConditionsWithRepositoryId: Codable, Sendable {
     public var repositoryId: RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
-    /// Optional object value serialized in the `workflow_path` wire field.
     public var workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath?
 
     enum CodingKeys: String, CodingKey {
@@ -222,12 +211,9 @@ extension ActionsPolicyOrgConditionsWithRepositoryId {
 }
 
 /// Conditions to target organizations by property and repositories by property
-public struct ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty: Codable {
-    /// Required object value serialized in the `organization_property` wire field.
+public struct ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProperty: Codable, Sendable {
     public var organizationProperty: EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
-    /// Required object value serialized in the `repository_property` wire field.
     public var repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
-    /// Optional object value serialized in the `workflow_path` wire field.
     public var workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath?
 
     enum CodingKeys: String, CodingKey {
@@ -256,8 +242,7 @@ extension ActionsPolicyEnterpriseConditionsOrganizationPropertyAndRepositoryProp
     }
 }
 
-/// Optional object value serialized in the `self` wire field.
-public struct ActionsPolicyLinksSelf: Codable {
+public struct ActionsPolicyLinksSelf: Codable, Sendable {
     /// The URL of the policy
     public var href: String?
 
@@ -278,7 +263,7 @@ extension ActionsPolicyLinksSelf {
 }
 
 /// An Actions policy defines rules for workflow execution protection.
-public struct ActionsPolicy: Codable, SdkResource {
+public struct ActionsPolicy: Codable, Sendable, SdkResource {
     /// The ID of the policy
     public var id: Int
     /// The name of the policy
@@ -298,13 +283,9 @@ public struct ActionsPolicy: Codable, SdkResource {
     public var conditions: ActionsPolicyConditions?
     /// An array of rules within the policy
     public var rules: [ActionsRule]?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional object value serialized in the `_links` wire field.
     public var links: ActionsPolicyLinks?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     public var sdkResource = SdkResourceContext()
 
@@ -382,9 +363,7 @@ extension ActionsPolicy {
     }
 }
 
-/// Optional object value serialized in the `conditions` wire field.
-public struct ActionsPolicyRepoConditionsObject: Codable {
-    /// Optional object value serialized in the `workflow_path` wire field.
+public struct ActionsPolicyRepoConditionsObject: Codable, Sendable {
     public var workflowPath: ActionsPolicyRepoConditionsObjectWorkflowPath
 
     enum CodingKeys: String, CodingKey {
@@ -404,12 +383,9 @@ extension ActionsPolicyRepoConditionsObject {
 }
 
 /// Conditions to target organizations by id and repositories by name
-public struct ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName: Codable {
-    /// Required object value serialized in the `organization_id` wire field.
+public struct ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName: Codable, Sendable {
     public var organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
-    /// Required object value serialized in the `repository_name` wire field.
     public var repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
-    /// Optional object value serialized in the `workflow_path` wire field.
     public var workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath?
 
     enum CodingKeys: String, CodingKey {
@@ -439,12 +415,9 @@ extension ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryName {
 }
 
 /// Conditions to target organizations by name and repositories by property
-public struct ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty: Codable {
-    /// Required object value serialized in the `organization_name` wire field.
+public struct ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty: Codable, Sendable {
     public var organizationName: EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName
-    /// Required object value serialized in the `repository_property` wire field.
     public var repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
-    /// Optional object value serialized in the `workflow_path` wire field.
     public var workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath?
 
     enum CodingKeys: String, CodingKey {
@@ -473,11 +446,8 @@ extension ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryProperty
     }
 }
 
-/// Optional API value serialized in the `conditions` wire field.
-public struct ActionsPolicyOrgConditionsWithRepositoryProperty: Codable {
-    /// Required object value serialized in the `repository_property` wire field.
+public struct ActionsPolicyOrgConditionsWithRepositoryProperty: Codable, Sendable {
     public var repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
-    /// Optional object value serialized in the `workflow_path` wire field.
     public var workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath?
 
     enum CodingKeys: String, CodingKey {
@@ -502,8 +472,7 @@ extension ActionsPolicyOrgConditionsWithRepositoryProperty {
     }
 }
 
-/// Optional object value serialized in the `workflow_path` wire field.
-public struct ActionsPolicyRepoConditionsObjectWorkflowPath: Codable {
+public struct ActionsPolicyRepoConditionsObjectWorkflowPath: Codable, Sendable {
     /// Array of workflow file paths or glob patterns to include. An empty array includes all workflows not matched
     /// by an excluded pattern. Use `~ALL` by itself to include all workflows. `~ALL` cannot be combined with other
     /// included patterns.
@@ -532,12 +501,9 @@ extension ActionsPolicyRepoConditionsObjectWorkflowPath {
 }
 
 /// Conditions to target organizations by id and repositories by property
-public struct ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty: Codable {
-    /// Required object value serialized in the `organization_id` wire field.
+public struct ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty: Codable, Sendable {
     public var organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
-    /// Required object value serialized in the `repository_property` wire field.
     public var repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
-    /// Optional object value serialized in the `workflow_path` wire field.
     public var workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath?
 
     enum CodingKeys: String, CodingKey {
@@ -567,12 +533,9 @@ extension ActionsPolicyEnterpriseConditionsOrganizationIdAndRepositoryProperty {
 }
 
 /// Conditions to target organizations by name and repositories by name
-public struct ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName: Codable {
-    /// Required object value serialized in the `organization_name` wire field.
+public struct ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName: Codable, Sendable {
     public var organizationName: EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName
-    /// Required object value serialized in the `repository_name` wire field.
     public var repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
-    /// Optional object value serialized in the `workflow_path` wire field.
     public var workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath?
 
     enum CodingKeys: String, CodingKey {
@@ -597,6 +560,53 @@ extension ActionsPolicyEnterpriseConditionsOrganizationNameAndRepositoryName {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.organizationName = try container.sdkDecodeRequired(.organizationName)
         self.repositoryName = try container.sdkDecodeRequired(.repositoryName)
+        self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
+    }
+}
+
+public struct ActionsPolicyLinks: Codable, Sendable {
+    public var `self`: ActionsPolicyLinksSelf?
+    public var html: ActionsPolicyLinksHtml?
+
+    enum CodingKeys: String, CodingKey {
+        case `self`
+        case html
+    }
+
+    public init(`self` selfValue: ActionsPolicyLinksSelf? = nil, html: ActionsPolicyLinksHtml? = nil) {
+        self.`self` = selfValue
+        self.html = html
+    }
+}
+
+extension ActionsPolicyLinks {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.`self` = try container.sdkDecodeIfPresent(.`self`)
+        self.html = try container.sdkDecodeIfPresent(.html)
+    }
+}
+
+/// Parameters for an Actions policy workflow path condition. Omitting `workflow_path` when creating a policy
+/// targets all workflows without storing an explicit condition. Omitting it when updating a policy preserves the
+/// existing workflow targeting. For new or changed workflow conditions, the API requires at least one included or
+/// excluded pattern. This is validated server-side rather than by this schema, which can also describe existing
+/// stored conditions.
+public struct ActionsPolicyWorkflowPathCondition: Codable, Sendable {
+    public var workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath?
+
+    enum CodingKeys: String, CodingKey {
+        case workflowPath = "workflow_path"
+    }
+
+    public init(workflowPath: ActionsPolicyWorkflowPathConditionWorkflowPath? = nil) {
+        self.workflowPath = workflowPath
+    }
+}
+
+extension ActionsPolicyWorkflowPathCondition {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
         self.workflowPath = try container.sdkDecodeIfPresent(.workflowPath)
     }
 }

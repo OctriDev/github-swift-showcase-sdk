@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Actions domain models
-
 /// Actions OIDC subject customization for a repository
-public struct OidcCustomSubRepo: Codable, SdkResource {
+public struct OidcCustomSubRepo: Codable, Sendable, SdkResource {
     /// Whether to use the default template or not. If `true`, the `include_claim_keys` field is ignored.
     public var useDefault: Bool
     /// Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.

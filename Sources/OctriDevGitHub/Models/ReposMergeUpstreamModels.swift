@@ -3,15 +3,10 @@
 
 import Foundation
 
-// Repos domain models
-
 /// Results of a successful merge upstream request
-public struct MergedUpstream: Codable, SdkResource {
-    /// Optional `string` value serialized in the `message` wire field.
+public struct MergedUpstream: Codable, Sendable, SdkResource {
     public var message: String?
-    /// Optional enumerated value serialized in the `merge_type` wire field.
     public var mergeType: MergedUpstreamMergeType?
-    /// Optional `string` value serialized in the `base_branch` wire field.
     public var baseBranch: String?
     public var sdkResource = SdkResourceContext()
 
@@ -37,7 +32,6 @@ extension MergedUpstream {
     }
 }
 
-/// Optional enumerated value serialized in the `merge_type` wire field.
 public struct MergedUpstreamMergeType: SdkOpenEnum {
     public let rawValue: String
 

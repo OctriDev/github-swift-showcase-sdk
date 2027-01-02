@@ -10,7 +10,7 @@ import Foundation
 public enum PullsMethods {}
 
 extension PullsMethods {
-    public struct PullsListOptions: Codable {
+    public struct PullsListOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var state: PullsListState?
@@ -100,5 +100,73 @@ extension PullsMethods {
                 SdkQueryParameter("page", value: options.page),
             ], decoder: .json, operationId: "pullsList", options: requestOptions, errors: ["422": ValidationError.self])
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists pull requests in a specified repository. Draft pull requests are available in public repositories with
+    /// GitHub Free and GitHub Free for organizations, GitHub Pro, and legacy per-repository billing plans, and in
+    /// public and private repositories with GitHub Team and GitHub Enterprise Cloud. For more information, see GitHub's
+    /// products in the GitHub Help documentation. This endpoint supports the following custom media types. For more
+    /// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response
+    /// will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will
+    /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+    /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
+    /// representations. Response will include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - state: Either `open`, `closed`, or `all` to filter by state.
+    ///   - head: Filter pulls by head user or head organization and branch name in
+    ///     the format of `user:ref-name` or `organization:ref-name`. For example:
+    ///     `github:new-script-format` or `octocat:test-branch`.
+    ///   - base: Filter pulls by base branch name. Example: `gh-pages`.
+    ///   - sort: What to sort results by. `popularity` will sort by the number of
+    ///     comments. `long-running` will sort by date created and will limit the
+    ///     results to pull requests that have been open for more than a month and have
+    ///     had activity within the past month.
+    ///   - direction: The direction of the sort. Default: `desc` when sort is
+    ///     `created` or sort is not specified, otherwise `asc`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func pullsListPaginated(
+        config: ClientConfig,
+        options: PullsListOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullRequestSimple, Swift.Error> {
+        sdkItems(pullsListPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
+    }
+
+    public struct PullsListPage: Sendable {
+        public let data: [PullRequestSimple]
+        public let items: [PullRequestSimple]
+        public let hasMore: Bool
+    }
+
+    public static func pullsListPages(
+        config: ClientConfig,
+        options: PullsListOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullsListPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await pullsList(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(PullsListPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

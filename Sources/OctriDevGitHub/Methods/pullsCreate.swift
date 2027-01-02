@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension PullsMethods {
-    public struct PullsCreateOptions: Codable {
+    public struct PullsCreateOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var head: String

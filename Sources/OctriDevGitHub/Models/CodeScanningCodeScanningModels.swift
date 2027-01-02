@@ -3,12 +3,10 @@
 
 import Foundation
 
-// CodeScanningCodeScanning domain models
-
 public typealias CodeScanningRefFull = String
 
 /// A CodeQL database.
-public struct CodeScanningCodeqlDatabase: Codable, SdkResource {
+public struct CodeScanningCodeqlDatabase: Codable, Sendable, SdkResource {
     /// The ID of the CodeQL database.
     public var id: Int
     /// The name of the CodeQL database.
@@ -92,8 +90,7 @@ extension CodeScanningCodeqlDatabase {
     }
 }
 
-/// Typed representation of the `CodeScanningOrganizationAlertItems` API schema.
-public struct CodeScanningOrganizationAlertItems: Codable, SdkResource {
+public struct CodeScanningOrganizationAlertItems: Codable, Sendable, SdkResource {
     /// The security alert number.
     public var number: AlertNumber
     /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -112,11 +109,8 @@ public struct CodeScanningOrganizationAlertItems: Codable, SdkResource {
     public var dismissedAt: AlertDismissedAt?
     /// **Required when the state is dismissed.** The reason for dismissing or closing the alert.
     public var dismissedReason: CodeScanningAlertDismissedReason?
-    /// Required object value serialized in the `rule` wire field.
     public var rule: CodeScanningAlertRuleSummary
-    /// Required object value serialized in the `tool` wire field.
     public var tool: CodeScanningAnalysisTool
-    /// Required object value serialized in the `most_recent_instance` wire field.
     public var mostRecentInstance: CodeScanningAlertInstance
     /// A GitHub repository.
     public var repository: SimpleRepository
@@ -129,7 +123,6 @@ public struct CodeScanningOrganizationAlertItems: Codable, SdkResource {
     public var dismissedComment: CodeScanningAlertDismissedComment?
     /// A GitHub user.
     public var dismissalApprovedBy: NullableSimpleUser?
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]?
     public var sdkResource = SdkResourceContext()
 

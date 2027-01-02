@@ -3,29 +3,16 @@
 
 import Foundation
 
-// WebhookDiscussionCategoryChanged domain models
-
-/// Required object value serialized in the `from` wire field.
-public struct WebhookDiscussionCategoryChangedChangesCategoryFrom: Codable {
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
+public struct WebhookDiscussionCategoryChangedChangesCategoryFrom: Codable, Sendable {
     public var createdAt: Date
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String
-    /// Required `string` value serialized in the `emoji` wire field.
     public var emoji: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `boolean` value serialized in the `is_answerable` wire field.
     public var isAnswerable: Bool
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `integer` value serialized in the `repository_id` wire field.
     public var repositoryId: Int
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
 
     enum CodingKeys: String, CodingKey {
@@ -84,11 +71,8 @@ extension WebhookDiscussionCategoryChangedChangesCategoryFrom {
     }
 }
 
-/// Typed representation of the `WebhookDiscussionCategoryChanged` API schema.
-public struct WebhookDiscussionCategoryChanged: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDiscussionCategoryChanged: Codable, Sendable {
     public var action: WebhookDiscussionCategoryChangedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookDiscussionCategoryChangedChanges
     /// A Discussion in a repository.
     public var discussion: Discussion
@@ -154,9 +138,7 @@ extension WebhookDiscussionCategoryChanged {
     }
 }
 
-/// Required object value serialized in the `category` wire field.
-public struct WebhookDiscussionCategoryChangedChangesCategory: Codable {
-    /// Required object value serialized in the `from` wire field.
+public struct WebhookDiscussionCategoryChangedChangesCategory: Codable, Sendable {
     public var from: WebhookDiscussionCategoryChangedChangesCategoryFrom
 
     enum CodingKeys: String, CodingKey {
@@ -175,9 +157,7 @@ extension WebhookDiscussionCategoryChangedChangesCategory {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookDiscussionCategoryChangedChanges: Codable {
-    /// Required object value serialized in the `category` wire field.
+public struct WebhookDiscussionCategoryChangedChanges: Codable, Sendable {
     public var category: WebhookDiscussionCategoryChangedChangesCategory
 
     enum CodingKeys: String, CodingKey {
@@ -196,7 +176,6 @@ extension WebhookDiscussionCategoryChangedChanges {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDiscussionCategoryChangedAction: SdkOpenEnum {
     public let rawValue: String
 

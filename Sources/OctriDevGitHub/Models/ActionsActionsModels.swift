@@ -3,14 +3,11 @@
 
 import Foundation
 
-// ActionsActions domain models
-
 public typealias ActionsCanApprovePullRequestReviews = Bool
 
 public typealias ActionsEnabled = Bool
 
-/// Typed representation of the `ActionsRepositoryPermissions` API schema.
-public struct ActionsRepositoryPermissions: Codable, SdkResource {
+public struct ActionsRepositoryPermissions: Codable, Sendable, SdkResource {
     /// Whether GitHub Actions is enabled on the repository.
     public var enabled: ActionsEnabled
     /// The permissions policy that controls the actions and reusable workflows that are allowed to run.
@@ -52,8 +49,7 @@ extension ActionsRepositoryPermissions {
     }
 }
 
-/// Typed representation of the `ActionsOrganizationPermissions` API schema.
-public struct ActionsOrganizationPermissions: Codable, SdkResource {
+public struct ActionsOrganizationPermissions: Codable, Sendable, SdkResource {
     /// The policy that controls the repositories in the organization that are allowed to run GitHub Actions.
     public var enabledRepositories: EnabledRepositories
     /// The API URL to use to get or set the selected repositories that are allowed to run GitHub Actions, when
@@ -102,8 +98,7 @@ extension ActionsOrganizationPermissions {
     }
 }
 
-/// Typed representation of the `ActionsSetDefaultWorkflowPermissions` API schema.
-public struct ActionsSetDefaultWorkflowPermissions: Codable {
+public struct ActionsSetDefaultWorkflowPermissions: Codable, Sendable {
     /// The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
     public var defaultWorkflowPermissions: ActionsDefaultWorkflowPermissions?
     /// Whether GitHub Actions can approve pull requests. Enabling this can be a security risk.
@@ -131,8 +126,7 @@ extension ActionsSetDefaultWorkflowPermissions {
     }
 }
 
-/// Typed representation of the `ActionsWorkflowAccessToRepository` API schema.
-public struct ActionsWorkflowAccessToRepository: Codable, SdkResource {
+public struct ActionsWorkflowAccessToRepository: Codable, Sendable, SdkResource {
     /// Defines the level of access that workflows outside of the repository have to actions and reusable workflows
     /// within the repository. `none` means the access is only possible from workflows in this repository. `user`
     /// level access allows sharing across user owned private repositories only. `organization` level access allows

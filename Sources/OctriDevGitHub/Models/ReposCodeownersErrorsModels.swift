@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Repos domain models
-
 /// A list of errors found in a repo's CODEOWNERS file
-public struct CodeownersErrors: Codable, SdkResource {
-    /// Required array value serialized in the `errors` wire field.
+public struct CodeownersErrors: Codable, Sendable, SdkResource {
     public var errors: [CodeownersErrorsErrorsItem]
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +24,7 @@ extension CodeownersErrors {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct CodeownersErrorsErrorsItem: Codable {
+public struct CodeownersErrorsErrorsItem: Codable, Sendable {
     /// The line number where this errors occurs.
     /// - Example: 7
     public var line: Int

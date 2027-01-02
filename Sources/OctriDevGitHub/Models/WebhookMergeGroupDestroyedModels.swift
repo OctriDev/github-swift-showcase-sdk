@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookMergeGroupDestroyed domain models
-
-/// Typed representation of the `WebhookMergeGroupDestroyed` API schema.
-public struct WebhookMergeGroupDestroyed: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMergeGroupDestroyed: Codable, Sendable {
     public var action: WebhookMergeGroupDestroyedAction
     /// A group of pull requests that the merge queue has grouped together to be merged.
     public var mergeGroup: MergeGroup
@@ -80,7 +76,6 @@ public struct WebhookMergeGroupDestroyedReason: SdkOpenEnum {
     public static let dequeued: Self = "dequeued"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMergeGroupDestroyedAction: SdkOpenEnum {
     public let rawValue: String
 

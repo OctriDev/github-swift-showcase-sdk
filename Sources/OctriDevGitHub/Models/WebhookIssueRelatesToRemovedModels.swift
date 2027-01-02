@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookIssueRelatesToRemoved domain models
-
-/// Typed representation of the `WebhookIssueRelatesToRemoved` API schema.
-public struct WebhookIssueRelatesToRemoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssueRelatesToRemoved: Codable, Sendable {
     public var action: WebhookIssueRelatesToRemovedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -79,7 +75,6 @@ extension WebhookIssueRelatesToRemoved {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookIssueRelatesToRemovedAction: SdkOpenEnum {
     public let rawValue: String
 

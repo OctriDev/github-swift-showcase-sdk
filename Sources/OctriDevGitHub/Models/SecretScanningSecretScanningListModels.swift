@@ -3,8 +3,6 @@
 
 import Foundation
 
-// SecretScanningSecretScanningList domain models
-
 public struct SecretScanningListOrgCustomPatternsState: SdkOpenEnum {
     public let rawValue: String
 

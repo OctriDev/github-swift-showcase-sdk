@@ -8,14 +8,29 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// Lists all organizations, in the order that they were created. > [!NOTE] > Pagination is powered exclusively by the
-/// `since` parameter. Use the Link header to get the URL for the next page of organizations.
+    /// Lists all organizations, in the order that they were created. > [!NOTE] > Pagination is powered exclusively by
+    /// the `since` parameter. Use the Link header to get the URL for the next page of organizations.
     public func list(
         since: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationSimple] {
         return try await OrgsMethods.orgsList(
+            config: config,
+            since: since,
+            perPage: perPage,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists all organizations, in the order that they were created. > [!NOTE] > Pagination is powered exclusively by
+    /// the `since` parameter. Use the Link header to get the URL for the next page of organizations.
+    public func listPaginated(
+        since: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationSimple, Swift.Error> {
+        return OrgsMethods.orgsListPaginated(
             config: config,
             since: since,
             perPage: perPage,

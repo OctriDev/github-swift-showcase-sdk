@@ -3,82 +3,52 @@
 
 import Foundation
 
-// Search domain models
-
 /// Issue Search Result Item
-public struct IssueSearchResultItem: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct IssueSearchResultItem: Codable, Sendable {
     public var url: String
-    /// Required `uri`-formatted value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
-    /// Required `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
     /// A GitHub user.
     public var user: NullableSimpleUser?
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [IssueSearchResultItemLabelsItem]
-    /// Required `string` value serialized in the `state` wire field.
     public var state: String
     /// A GitHub user.
     public var assignee: NullableSimpleUser?
     /// A collection of related issues and pull requests.
     public var milestone: NullableMilestone?
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     public var closedAt: Date?
-    /// Required `number` value serialized in the `score` wire field.
     public var score: Double
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation
-    /// Optional `string` value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: String?
-    /// Optional array value serialized in the `assignees` wire field.
     public var assignees: [SimpleUser]?
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary?
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary?
-    /// Optional array value serialized in the `issue_field_values` wire field.
     public var issueFieldValues: [IssueFieldValue]?
-    /// Optional `string` value serialized in the `state_reason` wire field.
     public var stateReason: String?
-    /// Optional array value serialized in the `text_matches` wire field.
+    /// Search Result Text Matches
     public var textMatches: SearchResultTextMatches?
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: IssueSearchResultItemPullRequest?
-    /// Optional `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
     /// A repository on GitHub.
     public var repository: Repository?
-    /// Optional `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String?
-    /// Optional `string` value serialized in the `body_text` wire field.
     public var bodyText: String?
-    /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
     public var timelineUrl: String?
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -89,7 +59,7 @@ public struct IssueSearchResultItem: Codable {
     public var performedViaGithubApp: NullableIntegration?
     /// Comments provide a way for people to collaborate on an issue.
     public var pinnedComment: NullableIssueComment?
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reaction Rollup
     public var reactions: ReactionRollup?
 
     enum CodingKeys: String, CodingKey {
@@ -286,21 +256,13 @@ extension IssueSearchResultItem {
     }
 }
 
-/// Required object value serialized in the `labels[]` wire field.
-public struct IssueSearchResultItemLabelsItem: Codable {
-    /// Optional `int64`-formatted value serialized in the `id` wire field.
+public struct IssueSearchResultItemLabelsItem: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `color` wire field.
     public var color: String?
-    /// Optional `boolean` value serialized in the `default` wire field.
     public var `default`: Bool?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
     /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
     public var archivedAt: Date?
@@ -363,17 +325,11 @@ extension IssueSearchResultItemLabelsItem {
     }
 }
 
-/// Optional object value serialized in the `pull_request` wire field.
-public struct IssueSearchResultItemPullRequest: Codable {
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
+public struct IssueSearchResultItemPullRequest: Codable, Sendable {
     public var diffUrl: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
 
     enum CodingKeys: String, CodingKey {

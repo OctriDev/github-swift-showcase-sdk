@@ -3,20 +3,16 @@
 
 import Foundation
 
-// WebhookMembershipAdded domain models
-
-/// Typed representation of the `WebhookMembershipAdded` API schema.
-public struct WebhookMembershipAdded: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMembershipAdded: Codable, Sendable {
     public var action: WebhookMembershipAddedAction
-    /// Required object value serialized in the `member` wire field.
+    /// User
     public var member: WebhooksUser?
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
     public var organization: OrganizationSimpleWebhooks
     /// The scope of the membership. Currently, can only be `team`.
     public var scope: WebhookMembershipAddedScope
-    /// Required object value serialized in the `sender` wire field.
+    /// User
     public var sender: WebhookMembershipAddedSender?
     /// Groups of organization members that gives permissions on specified repositories.
     public var team: WebhooksTeam
@@ -81,51 +77,28 @@ extension WebhookMembershipAdded {
     }
 }
 
-/// Required object value serialized in the `sender` wire field.
-public struct WebhookMembershipAddedSender: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookMembershipAddedSender: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookMembershipAddedSenderType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -261,7 +234,6 @@ extension WebhookMembershipAddedSender {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMembershipAddedAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -270,7 +242,6 @@ public struct WebhookMembershipAddedAction: SdkOpenEnum {
     public static let added: Self = "added"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookMembershipAddedSenderType: SdkOpenEnum {
     public let rawValue: String
 

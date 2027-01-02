@@ -3,17 +3,11 @@
 
 import Foundation
 
-// Users domain models
-
 /// A public SSH key used to sign Git commits
-public struct SshSigningKey: Codable, SdkResource {
-    /// Required `string` value serialized in the `key` wire field.
+public struct SshSigningKey: Codable, Sendable, SdkResource {
     public var key: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
     public var sdkResource = SdkResourceContext()
 
@@ -44,11 +38,8 @@ extension SshSigningKey {
     }
 }
 
-/// Required object value serialized in the `emails[]` wire field.
-public struct GpgKeyEmailsItem: Codable {
-    /// Optional `string` value serialized in the `email` wire field.
+public struct GpgKeyEmailsItem: Codable, Sendable {
     public var email: String?
-    /// Optional `boolean` value serialized in the `verified` wire field.
     public var verified: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -71,22 +62,14 @@ extension GpgKeyEmailsItem {
 }
 
 /// Key
-public struct Key: Codable, SdkResource {
-    /// Required `string` value serialized in the `key` wire field.
+public struct Key: Codable, Sendable, SdkResource {
     public var key: String
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `boolean` value serialized in the `verified` wire field.
     public var verified: Bool
-    /// Required `boolean` value serialized in the `read_only` wire field.
     public var readOnly: Bool
-    /// Optional `date-time`-formatted value serialized in the `last_used` wire field.
     public var lastUsed: Date?
     public var sdkResource = SdkResourceContext()
 
@@ -144,35 +127,20 @@ extension Key {
     }
 }
 
-/// Required object value serialized in the `subkeys[]` wire field.
-public struct GpgKeySubkeysItem: Codable {
-    /// Optional `int64`-formatted value serialized in the `id` wire field.
+public struct GpgKeySubkeysItem: Codable, Sendable {
     public var id: Int?
-    /// Optional `integer` value serialized in the `primary_key_id` wire field.
     public var primaryKeyId: Int?
-    /// Optional `string` value serialized in the `key_id` wire field.
     public var keyId: String?
-    /// Optional `string` value serialized in the `public_key` wire field.
     public var publicKey: String?
-    /// Optional array value serialized in the `emails` wire field.
     public var emails: [GpgKeySubkeysItemEmailsItem]?
-    /// Optional array value serialized in the `subkeys` wire field.
     public var subkeys: [JSONValue]?
-    /// Optional `boolean` value serialized in the `can_sign` wire field.
     public var canSign: Bool?
-    /// Optional `boolean` value serialized in the `can_encrypt_comms` wire field.
     public var canEncryptComms: Bool?
-    /// Optional `boolean` value serialized in the `can_encrypt_storage` wire field.
     public var canEncryptStorage: Bool?
-    /// Optional `boolean` value serialized in the `can_certify` wire field.
     public var canCertify: Bool?
-    /// Optional `string` value serialized in the `created_at` wire field.
     public var createdAt: String?
-    /// Optional `string` value serialized in the `expires_at` wire field.
     public var expiresAt: String?
-    /// Optional `string` value serialized in the `raw_key` wire field.
     public var rawKey: String?
-    /// Optional `boolean` value serialized in the `revoked` wire field.
     public var revoked: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -242,5 +210,416 @@ extension GpgKeySubkeysItem {
         self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
         self.rawKey = try container.sdkDecodeIfPresent(.rawKey)
         self.revoked = try container.sdkDecodeIfPresent(.revoked)
+    }
+}
+
+/// Private User
+public struct PrivateUser: Codable, Sendable, SdkResource {
+    /// - Example: "octocat"
+    public var login: String
+    /// - Example: 1
+    public var id: Int
+    /// - Example: "MDQ6VXNlcjE="
+    public var nodeId: String
+    /// - Example: "https://github.com/images/error/octocat_happy.gif"
+    public var avatarUrl: String
+    /// - Example: "41d064eb2195891e12d0413f63227ea7"
+    public var gravatarId: String?
+    /// - Example: "https://api.github.com/users/octocat"
+    public var url: String
+    /// - Example: "https://github.com/octocat"
+    public var htmlUrl: String
+    /// - Example: "https://api.github.com/users/octocat/followers"
+    public var followersUrl: String
+    /// - Example: "https://api.github.com/users/octocat/following{/other_user}"
+    public var followingUrl: String
+    /// - Example: "https://api.github.com/users/octocat/gists{/gist_id}"
+    public var gistsUrl: String
+    /// - Example: "https://api.github.com/users/octocat/starred{/owner}{/repo}"
+    public var starredUrl: String
+    /// - Example: "https://api.github.com/users/octocat/subscriptions"
+    public var subscriptionsUrl: String
+    /// - Example: "https://api.github.com/users/octocat/orgs"
+    public var organizationsUrl: String
+    /// - Example: "https://api.github.com/users/octocat/repos"
+    public var reposUrl: String
+    /// - Example: "https://api.github.com/users/octocat/events{/privacy}"
+    public var eventsUrl: String
+    /// - Example: "https://api.github.com/users/octocat/received_events"
+    public var receivedEventsUrl: String
+    /// - Example: "User"
+    public var type: String
+    public var siteAdmin: Bool
+    /// - Example: "monalisa octocat"
+    public var name: String?
+    /// - Example: "GitHub"
+    public var company: String?
+    /// - Example: "https://github.com/blog"
+    public var blog: String?
+    /// - Example: "San Francisco"
+    public var location: String?
+    /// - Example: "octocat@github.com"
+    public var email: String?
+    public var hireable: Bool?
+    /// - Example: "There once was..."
+    public var bio: String?
+    /// - Example: 2
+    public var publicRepos: Int
+    /// - Example: 1
+    public var publicGists: Int
+    /// - Example: 20
+    public var followers: Int
+    public var following: Int
+    /// - Example: "2008-01-14T04:33:35Z"
+    public var createdAt: Date
+    /// - Example: "2008-01-14T04:33:35Z"
+    public var updatedAt: Date
+    /// - Example: 81
+    public var privateGists: Int
+    /// - Example: 100
+    public var totalPrivateRepos: Int
+    /// - Example: 100
+    public var ownedPrivateRepos: Int
+    /// - Example: 10000
+    public var diskUsage: Int
+    /// - Example: 8
+    public var collaborators: Int
+    /// - Example: true
+    public var twoFactorAuthentication: Bool
+    public var userViewType: String? = .none
+    /// - Example: "octocat@github.com"
+    public var notificationEmail: String? = .none
+    /// - Example: "monalisa"
+    public var twitterUsername: String? = .none
+    public var plan: PrivateUserPlan? = .none
+    public var businessPlus: Bool? = .none
+    public var ldapDn: String? = .none
+    public var sdkResource = SdkResourceContext()
+
+    init(
+        sdkRequiredFields login: String,
+        id: Int,
+        nodeId: String,
+        avatarUrl: String,
+        gravatarId: String?,
+        url: String,
+        htmlUrl: String,
+        followersUrl: String,
+        followingUrl: String,
+        gistsUrl: String,
+        starredUrl: String,
+        subscriptionsUrl: String,
+        organizationsUrl: String,
+        reposUrl: String,
+        eventsUrl: String,
+        receivedEventsUrl: String,
+        type: String,
+        siteAdmin: Bool,
+        name: String?,
+        company: String?,
+        blog: String?,
+        location: String?,
+        email: String?,
+        hireable: Bool?,
+        bio: String?,
+        publicRepos: Int,
+        publicGists: Int,
+        followers: Int,
+        following: Int,
+        createdAt: Date,
+        updatedAt: Date,
+        privateGists: Int,
+        totalPrivateRepos: Int,
+        ownedPrivateRepos: Int,
+        diskUsage: Int,
+        collaborators: Int,
+        twoFactorAuthentication: Bool
+    ) {
+        self.login = login
+        self.id = id
+        self.nodeId = nodeId
+        self.avatarUrl = avatarUrl
+        self.gravatarId = gravatarId
+        self.url = url
+        self.htmlUrl = htmlUrl
+        self.followersUrl = followersUrl
+        self.followingUrl = followingUrl
+        self.gistsUrl = gistsUrl
+        self.starredUrl = starredUrl
+        self.subscriptionsUrl = subscriptionsUrl
+        self.organizationsUrl = organizationsUrl
+        self.reposUrl = reposUrl
+        self.eventsUrl = eventsUrl
+        self.receivedEventsUrl = receivedEventsUrl
+        self.type = type
+        self.siteAdmin = siteAdmin
+        self.name = name
+        self.company = company
+        self.blog = blog
+        self.location = location
+        self.email = email
+        self.hireable = hireable
+        self.bio = bio
+        self.publicRepos = publicRepos
+        self.publicGists = publicGists
+        self.followers = followers
+        self.following = following
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+        self.privateGists = privateGists
+        self.totalPrivateRepos = totalPrivateRepos
+        self.ownedPrivateRepos = ownedPrivateRepos
+        self.diskUsage = diskUsage
+        self.collaborators = collaborators
+        self.twoFactorAuthentication = twoFactorAuthentication
+    }
+}
+
+extension PrivateUser {
+    enum CodingKeys: String, CodingKey {
+        case login
+        case id
+        case nodeId = "node_id"
+        case avatarUrl = "avatar_url"
+        case gravatarId = "gravatar_id"
+        case url
+        case htmlUrl = "html_url"
+        case followersUrl = "followers_url"
+        case followingUrl = "following_url"
+        case gistsUrl = "gists_url"
+        case starredUrl = "starred_url"
+        case subscriptionsUrl = "subscriptions_url"
+        case organizationsUrl = "organizations_url"
+        case reposUrl = "repos_url"
+        case eventsUrl = "events_url"
+        case receivedEventsUrl = "received_events_url"
+        case type
+        case siteAdmin = "site_admin"
+        case name
+        case company
+        case blog
+        case location
+        case email
+        case hireable
+        case bio
+        case publicRepos = "public_repos"
+        case publicGists = "public_gists"
+        case followers
+        case following
+        case createdAt = "created_at"
+        case updatedAt = "updated_at"
+        case privateGists = "private_gists"
+        case totalPrivateRepos = "total_private_repos"
+        case ownedPrivateRepos = "owned_private_repos"
+        case diskUsage = "disk_usage"
+        case collaborators
+        case twoFactorAuthentication = "two_factor_authentication"
+        case userViewType = "user_view_type"
+        case notificationEmail = "notification_email"
+        case twitterUsername = "twitter_username"
+        case plan
+        case businessPlus = "business_plus"
+        case ldapDn = "ldap_dn"
+    }
+}
+
+extension PrivateUser {
+    // swiftlint:disable:next function_body_length
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            sdkRequiredFields: try container.sdkDecodeRequired(.login),
+            id: try container.sdkDecodeRequired(.id),
+            nodeId: try container.sdkDecodeRequired(.nodeId),
+            avatarUrl: try container.sdkDecodeRequired(.avatarUrl),
+            gravatarId: try container.sdkDecodeIfPresent(.gravatarId),
+            url: try container.sdkDecodeRequired(.url),
+            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
+            followersUrl: try container.sdkDecodeRequired(.followersUrl),
+            followingUrl: try container.sdkDecodeRequired(.followingUrl),
+            gistsUrl: try container.sdkDecodeRequired(.gistsUrl),
+            starredUrl: try container.sdkDecodeRequired(.starredUrl),
+            subscriptionsUrl: try container.sdkDecodeRequired(.subscriptionsUrl),
+            organizationsUrl: try container.sdkDecodeRequired(.organizationsUrl),
+            reposUrl: try container.sdkDecodeRequired(.reposUrl),
+            eventsUrl: try container.sdkDecodeRequired(.eventsUrl),
+            receivedEventsUrl: try container.sdkDecodeRequired(.receivedEventsUrl),
+            type: try container.sdkDecodeRequired(.type),
+            siteAdmin: try container.sdkDecodeRequired(.siteAdmin),
+            name: try container.sdkDecodeIfPresent(.name),
+            company: try container.sdkDecodeIfPresent(.company),
+            blog: try container.sdkDecodeIfPresent(.blog),
+            location: try container.sdkDecodeIfPresent(.location),
+            email: try container.sdkDecodeIfPresent(.email),
+            hireable: try container.sdkDecodeIfPresent(.hireable),
+            bio: try container.sdkDecodeIfPresent(.bio),
+            publicRepos: try container.sdkDecodeRequired(.publicRepos),
+            publicGists: try container.sdkDecodeRequired(.publicGists),
+            followers: try container.sdkDecodeRequired(.followers),
+            following: try container.sdkDecodeRequired(.following),
+            createdAt: try container.sdkDecodeRequired(.createdAt),
+            updatedAt: try container.sdkDecodeRequired(.updatedAt),
+            privateGists: try container.sdkDecodeRequired(.privateGists),
+            totalPrivateRepos: try container.sdkDecodeRequired(.totalPrivateRepos),
+            ownedPrivateRepos: try container.sdkDecodeRequired(.ownedPrivateRepos),
+            diskUsage: try container.sdkDecodeRequired(.diskUsage),
+            collaborators: try container.sdkDecodeRequired(.collaborators),
+            twoFactorAuthentication: try container.sdkDecodeRequired(.twoFactorAuthentication)
+        )
+        self.userViewType = try container.sdkDecodeIfPresent(.userViewType)
+        self.notificationEmail = try container.sdkDecodeIfPresent(.notificationEmail)
+        self.twitterUsername = try container.sdkDecodeIfPresent(.twitterUsername)
+        self.plan = try container.sdkDecodeIfPresent(.plan)
+        self.businessPlus = try container.sdkDecodeIfPresent(.businessPlus)
+        self.ldapDn = try container.sdkDecodeIfPresent(.ldapDn)
+        try sdkValidateConstraints()
+    }
+}
+
+extension PrivateUser {
+    // swiftlint:disable:next function_body_length
+    public init(
+        login: String,
+        id: Int,
+        nodeId: String,
+        avatarUrl: String,
+        gravatarId: String?,
+        url: String,
+        htmlUrl: String,
+        followersUrl: String,
+        followingUrl: String,
+        gistsUrl: String,
+        starredUrl: String,
+        subscriptionsUrl: String,
+        organizationsUrl: String,
+        reposUrl: String,
+        eventsUrl: String,
+        receivedEventsUrl: String,
+        type: String,
+        siteAdmin: Bool,
+        name: String?,
+        company: String?,
+        blog: String?,
+        location: String?,
+        email: String?,
+        hireable: Bool?,
+        bio: String?,
+        publicRepos: Int,
+        publicGists: Int,
+        followers: Int,
+        following: Int,
+        createdAt: Date,
+        updatedAt: Date,
+        privateGists: Int,
+        totalPrivateRepos: Int,
+        ownedPrivateRepos: Int,
+        diskUsage: Int,
+        collaborators: Int,
+        twoFactorAuthentication: Bool,
+        userViewType: String? = nil,
+        notificationEmail: String? = nil,
+        twitterUsername: String? = nil,
+        plan: PrivateUserPlan? = nil,
+        businessPlus: Bool? = nil,
+        ldapDn: String? = nil
+    ) throws {
+        self.init(
+            sdkRequiredFields: login,
+            id: id,
+            nodeId: nodeId,
+            avatarUrl: avatarUrl,
+            gravatarId: gravatarId,
+            url: url,
+            htmlUrl: htmlUrl,
+            followersUrl: followersUrl,
+            followingUrl: followingUrl,
+            gistsUrl: gistsUrl,
+            starredUrl: starredUrl,
+            subscriptionsUrl: subscriptionsUrl,
+            organizationsUrl: organizationsUrl,
+            reposUrl: reposUrl,
+            eventsUrl: eventsUrl,
+            receivedEventsUrl: receivedEventsUrl,
+            type: type,
+            siteAdmin: siteAdmin,
+            name: name,
+            company: company,
+            blog: blog,
+            location: location,
+            email: email,
+            hireable: hireable,
+            bio: bio,
+            publicRepos: publicRepos,
+            publicGists: publicGists,
+            followers: followers,
+            following: following,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            privateGists: privateGists,
+            totalPrivateRepos: totalPrivateRepos,
+            ownedPrivateRepos: ownedPrivateRepos,
+            diskUsage: diskUsage,
+            collaborators: collaborators,
+            twoFactorAuthentication: twoFactorAuthentication
+        )
+        self.userViewType = userViewType
+        self.notificationEmail = notificationEmail
+        self.twitterUsername = twitterUsername
+        self.plan = plan
+        self.businessPlus = businessPlus
+        self.ldapDn = ldapDn
+        try sdkValidateConstraints()
+    }
+}
+
+extension PrivateUser {
+    func sdkValidateConstraints() throws {
+            try sdkValidateUri("avatar_url", self.avatarUrl)
+            try sdkValidateUri("url", self.url)
+            try sdkValidateUri("html_url", self.htmlUrl)
+            try sdkValidateUri("followers_url", self.followersUrl)
+            try sdkValidateUri("subscriptions_url", self.subscriptionsUrl)
+            try sdkValidateUri("organizations_url", self.organizationsUrl)
+            try sdkValidateUri("repos_url", self.reposUrl)
+            try sdkValidateUri("received_events_url", self.receivedEventsUrl)
+        if let value = self.email {
+            try sdkValidateEmail("email", value)
+        }
+            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        if let value = self.notificationEmail {
+            try sdkValidateEmail("notification_email", value)
+        }
+    }
+}
+
+public struct PrivateUserPlan: Codable, Sendable {
+    public var collaborators: Int
+    public var name: String
+    public var space: Int
+    public var privateRepos: Int
+
+    enum CodingKeys: String, CodingKey {
+        case collaborators
+        case name
+        case space
+        case privateRepos = "private_repos"
+    }
+
+    public init(collaborators: Int, name: String, space: Int, privateRepos: Int) {
+        self.collaborators = collaborators
+        self.name = name
+        self.space = space
+        self.privateRepos = privateRepos
+    }
+}
+
+extension PrivateUserPlan {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.collaborators = try container.sdkDecodeRequired(.collaborators)
+        self.name = try container.sdkDecodeRequired(.name)
+        self.space = try container.sdkDecodeRequired(.space)
+        self.privateRepos = try container.sdkDecodeRequired(.privateRepos)
     }
 }

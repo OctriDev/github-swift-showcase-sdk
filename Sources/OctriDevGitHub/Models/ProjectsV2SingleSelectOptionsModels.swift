@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Projects domain models
-
 /// An option for a single select field
-public struct ProjectsV2SingleSelectOptions: Codable {
+public struct ProjectsV2SingleSelectOptions: Codable, Sendable {
     /// The unique identifier of the option.
     public var id: String
     /// The display name of the option, in raw text and HTML formats.
@@ -47,12 +45,11 @@ extension ProjectsV2SingleSelectOptions {
 }
 
 /// Configuration for iteration fields.
-public struct ProjectsV2FieldConfiguration: Codable {
+public struct ProjectsV2FieldConfiguration: Codable, Sendable {
     /// The day of the week when the iteration starts.
     public var startDay: Int?
     /// The duration of the iteration in days.
     public var duration: Int?
-    /// Optional array value serialized in the `iterations` wire field.
     public var iterations: [ProjectsV2IterationSettings]?
 
     enum CodingKeys: String, CodingKey {
@@ -78,7 +75,7 @@ extension ProjectsV2FieldConfiguration {
 }
 
 /// An iteration setting for an iteration field
-public struct ProjectsV2IterationSetting: Codable {
+public struct ProjectsV2IterationSetting: Codable, Sendable {
     /// The unique identifier of the iteration setting.
     public var id: String
     /// The iteration title.
@@ -131,7 +128,7 @@ extension ProjectsV2IterationSetting {
 }
 
 /// A field inside a projects v2 project
-public struct ProjectsV2Field: Codable, SdkResource {
+public struct ProjectsV2Field: Codable, Sendable, SdkResource {
     /// The unique identifier of the field.
     public var id: Int
     /// The API URL of the project that contains the field.

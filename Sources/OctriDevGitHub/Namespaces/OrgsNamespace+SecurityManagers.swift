@@ -8,10 +8,11 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
-/// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+    /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func listSecurityManagerTeams(
         org: String,
         requestOptions: RequestOptions? = nil
@@ -23,10 +24,11 @@ extension OrgsNamespace {
         )
     }
 
-/// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
-/// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+    /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func addSecurityManagerTeam(
         org: String,
@@ -41,10 +43,11 @@ extension OrgsNamespace {
         )
     }
 
-/// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
-/// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
+    /// > [!WARNING] > **Closing down notice:** This operation is closing down and will be removed starting January 1, 2026.
+    /// Please use the "[Organization Roles](https://docs.github.com/rest/orgs/organization-roles)" endpoints instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func removeSecurityManagerTeam(
         org: String,

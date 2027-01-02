@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ActionsPending domain models
-
-public indirect enum PendingDeploymentReviewersItemReviewer {
+public indirect enum PendingDeploymentReviewersItemReviewer: Sendable {
     case simpleUser(SimpleUser)
     case team(Team)
 }
@@ -14,9 +12,10 @@ extension PendingDeploymentReviewersItemReviewer: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension PendingDeploymentReviewersItemReviewer: Codable {
 }
 
 extension PendingDeploymentReviewersItemReviewer {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SimpleUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .simpleUser(value)
-        }
-        if let value = try? container.decode(Team.self), sdkKeepsEveryKey(value, of: raw) {
-            return .team(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SimpleUser.self, as: Self.simpleUser)
+        closest.offer(Team.self, as: Self.team)
     }
 }
 
@@ -57,8 +51,7 @@ extension PendingDeploymentReviewersItemReviewer {
 }
 
 /// Details of a deployment that is waiting for protection rules to pass
-public struct PendingDeployment: Codable, SdkResource {
-    /// Required object value serialized in the `environment` wire field.
+public struct PendingDeployment: Codable, Sendable, SdkResource {
     public var environment: PendingDeploymentEnvironment
     /// The set duration of the wait timer
     /// - Example: 30
@@ -115,21 +108,17 @@ extension PendingDeployment {
     }
 }
 
-/// Required object value serialized in the `environment` wire field.
-public struct PendingDeploymentEnvironment: Codable {
+public struct PendingDeploymentEnvironment: Codable, Sendable {
     /// The id of the environment.
     /// - Example: 56780428
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     /// - Example: "MDExOkVudmlyb25tZW50NTY3ODA0Mjg="
     public var nodeId: String?
     /// The name of the environment.
     /// - Example: "staging"
     public var name: String?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/environments/staging"
     public var url: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/hello-world/deployments/activity_log?environments_filter=staging"
     public var htmlUrl: String?
 
@@ -167,12 +156,10 @@ extension PendingDeploymentEnvironment {
     }
 }
 
-/// Required object value serialized in the `reviewers[]` wire field.
-public struct PendingDeploymentReviewersItem: Codable {
+public struct PendingDeploymentReviewersItem: Codable, Sendable {
     /// The type of reviewer.
     /// - Example: "User"
     public var type: DeploymentReviewerType?
-    /// Optional API value serialized in the `reviewer` wire field.
     public var reviewer: PendingDeploymentReviewersItemReviewer?
 
     enum CodingKeys: String, CodingKey {

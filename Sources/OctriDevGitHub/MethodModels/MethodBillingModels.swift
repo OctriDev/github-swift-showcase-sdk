@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct BillingUpdateBudgetOrgRequestBodyBudgetAlerting: Codable {
+public struct BillingUpdateBudgetOrgRequestBodyBudgetAlerting: Codable, Sendable {
     /// Whether alerts are enabled for this budget. Ignored for user-scopes as alerting is always disabled for them.
     public var willAlert: Bool?
     /// Array of user login names who will receive alerts. Ignored for user-scopes as alerting is always disabled
@@ -33,7 +33,7 @@ extension BillingUpdateBudgetOrgRequestBodyBudgetAlerting {
     }
 }
 
-public indirect enum BillingUpdateBudgetOrgRequestBodyExpiresAt {
+public indirect enum BillingUpdateBudgetOrgRequestBodyExpiresAt: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -79,7 +79,7 @@ extension BillingUpdateBudgetOrgRequestBodyExpiresAt: ExpressibleByStringLiteral
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct BillingCreateOrganizationBudgetRequestBodyBudgetAlerting: Codable {
+public struct BillingCreateOrganizationBudgetRequestBodyBudgetAlerting: Codable, Sendable {
     /// Whether alerts are enabled for this budget. Rejected for user-scope as alerting is always disabled for them.
     public var willAlert: Bool?
     /// Array of user login names who will receive alerts. Rejected for user-scope as alerting is always disabled

@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookIssuesUnlocked domain models
-
-/// Required object value serialized in the `user` wire field.
-public struct WebhookIssuesUnlockedIssueUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhookIssuesUnlockedIssueUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookIssuesUnlockedIssueUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,51 +160,28 @@ extension WebhookIssuesUnlockedIssueUser {
     }
 }
 
-/// Optional object value serialized in the `assignee` wire field.
-public struct WebhookIssuesUnlockedIssueAssignee: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookIssuesUnlockedIssueAssignee: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookIssuesUnlockedIssueAssigneeType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -366,76 +318,55 @@ extension WebhookIssuesUnlockedIssueAssignee {
 }
 
 /// The issue itself.
-public struct WebhookIssuesUnlockedIssue: Codable {
-    /// Required enumerated value serialized in the `active_lock_reason` wire field.
+public struct WebhookIssuesUnlockedIssue: Codable, Sendable {
     public var activeLockReason: WebhookIssuesUnlockedIssueActiveLockReason?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [WebhookIssuesUnlockedIssueAssigneesItem?]
     /// How the author is associated with the repository.
     public var authorAssociation: WebhookIssuesUnlockedIssueAuthorAssociation
     /// Contents of the issue
     public var body: String?
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     public var closedAt: Date?
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required enumerated value serialized in the `locked` wire field.
     public var locked: Bool
     /// A collection of related issues and pull requests.
     public var milestone: WebhookIssuesUnlockedIssueMilestone?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required object value serialized in the `reactions` wire field.
+    /// Reactions
     public var reactions: WebhookIssuesUnlockedIssueReactions
-    /// Required `uri`-formatted value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
     /// Title of the issue
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// URL for the issue
     public var url: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookIssuesUnlockedIssueUser?
-    /// Optional object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookIssuesUnlockedIssueAssignee?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional array value serialized in the `labels` wire field.
     public var labels: [WebhookIssuesUnlockedIssueLabelsItem?]?
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
     /// webhooks. GitHub apps are first class actors within GitHub.
     public var performedViaGithubApp: WebhookIssuesUnlockedIssuePerformedViaGithubApp?
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: WebhookIssuesUnlockedIssuePullRequest?
     /// Comments provide a way for people to collaborate on an issue.
     public var pinnedComment: NullableIssueComment?
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary?
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary?
-    /// Optional array value serialized in the `issue_field_values` wire field.
     public var issueFieldValues: [IssueFieldValue]?
     /// State of the issue; either 'open' or 'closed'
     public var state: WebhookIssuesUnlockedIssueState?
-    /// Optional `string` value serialized in the `state_reason` wire field.
     public var stateReason: String?
-    /// Optional `uri`-formatted value serialized in the `timeline_url` wire field.
     public var timelineUrl: String?
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -611,6 +542,77 @@ extension WebhookIssuesUnlockedIssue {
             try sdkValidateUri("url", self.url)
         if let value = self.timelineUrl {
             try sdkValidateUri("timeline_url", value)
+        }
+    }
+}
+
+public struct WebhookIssuesUnlockedIssuePullRequest: Codable, Sendable {
+    public var diffUrl: String?
+    public var htmlUrl: String?
+    public var mergedAt: Date?
+    public var patchUrl: String?
+    public var url: String?
+
+    enum CodingKeys: String, CodingKey {
+        case diffUrl = "diff_url"
+        case htmlUrl = "html_url"
+        case mergedAt = "merged_at"
+        case patchUrl = "patch_url"
+        case url
+    }
+
+    public init(
+        diffUrl: String? = nil,
+        htmlUrl: String? = nil,
+        mergedAt: Date? = nil,
+        patchUrl: String? = nil,
+        url: String? = nil
+    ) throws {
+        self.diffUrl = diffUrl
+        self.htmlUrl = htmlUrl
+        self.mergedAt = mergedAt
+        self.patchUrl = patchUrl
+        self.url = url
+        if let value = self.diffUrl {
+            try sdkValidateUri("diff_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.mergedAt {
+            try sdkValidateDateTime("merged_at", sdkWireString(value))
+        }
+        if let value = self.patchUrl {
+            try sdkValidateUri("patch_url", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
+    }
+}
+
+extension WebhookIssuesUnlockedIssuePullRequest {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.diffUrl = try container.sdkDecodeIfPresent(.diffUrl)
+        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        self.mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
+        self.patchUrl = try container.sdkDecodeIfPresent(.patchUrl)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        if let value = self.diffUrl {
+            try sdkValidateUri("diff_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.mergedAt {
+            try sdkValidateDateTime("merged_at", sdkWireString(value))
+        }
+        if let value = self.patchUrl {
+            try sdkValidateUri("patch_url", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
         }
     }
 }

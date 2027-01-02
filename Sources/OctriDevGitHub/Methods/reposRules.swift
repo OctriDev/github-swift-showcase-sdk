@@ -51,4 +51,77 @@ extension ReposMethods {
             ], decoder: .json, operationId: "reposGetBranchRules", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Returns all active rules that apply to the specified branch. The branch does not need to exist; rules that would
+    /// apply to a branch with that name will be returned. All active rules that apply will be returned, regardless of
+    /// the level at which they are configured (e.g. repository or organization). Rules in rulesets with "evaluate" or
+    /// "disabled" enforcement statuses are not returned.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - branch: The name of the branch. Cannot contain wildcard characters. To use
+    ///     wildcard characters in branch names, use [the GraphQL
+    ///     API](https://docs.github.com/graphql).
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposGetBranchRulesPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        branch: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RepositoryRuleDetailed, Swift.Error> {
+        sdkItems(
+            reposGetBranchRulesPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                branch: branch,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposGetBranchRulesPage: Sendable {
+        public let data: [RepositoryRuleDetailed]
+        public let items: [RepositoryRuleDetailed]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetBranchRulesPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        branch: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetBranchRulesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposGetBranchRules(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    branch: branch,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposGetBranchRulesPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

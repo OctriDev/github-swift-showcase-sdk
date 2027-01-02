@@ -41,42 +41,65 @@ extension CodespacesMethods {
         return responseEnvelope.data
     }
 
-    /// Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app
-    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - username: The handle for the GitHub user account.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func codespacesGetCodespacesForUserInOrg(
+    public static func codespacesListInOrganizationPaginated(
         config: ClientConfig,
         org: String,
-        username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> CodespacesGetCodespacesForUserInOrgResponse {
-        let responseEnvelope: SdkResponse<CodespacesGetCodespacesForUserInOrgResponse> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/members/",
-                sdkPathParameter("username", username),
-                "/codespaces"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "codespacesGetCodespacesForUserInOrg",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<Codespace, Swift.Error> {
+        sdkItems(
+            codespacesListInOrganizationPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct CodespacesListInOrganizationPage: Sendable {
+        public let data: CodespacesListInOrganizationResponse
+        public let items: [Codespace]
+        public let hasMore: Bool
+    }
+
+    public static func codespacesListInOrganizationPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodespacesListInOrganizationPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await codespacesListInOrganization(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.codespaces
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    CodespacesListInOrganizationPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

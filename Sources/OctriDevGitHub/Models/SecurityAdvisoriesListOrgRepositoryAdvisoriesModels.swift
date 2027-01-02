@@ -3,8 +3,6 @@
 
 import Foundation
 
-// SecurityAdvisories domain models
-
 public struct SecurityAdvisoriesListOrgRepositoryAdvisoriesSort: SdkOpenEnum {
     public let rawValue: String
 

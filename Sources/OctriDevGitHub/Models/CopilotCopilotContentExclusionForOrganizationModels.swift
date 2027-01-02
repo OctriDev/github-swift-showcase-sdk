@@ -3,6 +3,4 @@
 
 import Foundation
 
-// Copilot domain models
-
 public typealias CopilotOrganizationContentExclusionDetails = [String: [String]]

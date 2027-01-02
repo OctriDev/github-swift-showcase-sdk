@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Orgs domain models
-
 /// Custom property set payload
-public struct CustomPropertySetPayload: Codable {
+public struct CustomPropertySetPayload: Codable, Sendable {
     /// The type of the value for the property
     /// - Example: "single_select"
     public var valueType: CustomPropertySetPayloadValueType
@@ -37,7 +35,7 @@ public struct CustomPropertySetPayload: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case defaultValue = "default_value"
         case description
         case allowedValues = "allowed_values"
@@ -92,7 +90,7 @@ extension CustomPropertySetPayload {
     }
 }
 
-public indirect enum CustomPropertySetPayloadDefaultValue {
+public indirect enum CustomPropertySetPayloadDefaultValue: Sendable {
     case stringValue(String)
     case stringList([String])
 }

@@ -9571,8 +9571,8 @@
         "owner": "octocat",
         "repo": "Hello-World",
         "jobId": 1,
-        "enableDebugLogging": true,
-        "enableDebugger": true
+        "enableDebugLogging": null,
+        "enableDebugger": null
       },
       "wireNames": {
         "owner": "owner",
@@ -9607,8 +9607,8 @@
         "owner": "octocat",
         "repo": "Hello-World",
         "jobId": 1,
-        "enableDebugLogging": true,
-        "enableDebugger": true
+        "enableDebugLogging": null,
+        "enableDebugger": null
       },
       "wireNames": {
         "owner": "owner",
@@ -9649,7 +9649,7 @@
         "owner": "octocat",
         "repo": "Hello-World",
         "runId": 1,
-        "enableDebugLogging": true
+        "enableDebugLogging": null
       },
       "wireNames": {
         "owner": "owner",
@@ -9682,7 +9682,7 @@
         "owner": "octocat",
         "repo": "Hello-World",
         "runId": 1,
-        "enableDebugLogging": true
+        "enableDebugLogging": null
       },
       "wireNames": {
         "owner": "owner",

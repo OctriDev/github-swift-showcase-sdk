@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testCodespacesSetCodespacesAccess() async throws {
         let client = try mockClient()
         let example = try MethodExample("codespacesSetCodespacesAccess")
@@ -16,6 +17,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testCodespacesSetCodespacesAccess404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("codespacesSetCodespacesAccess", "404")

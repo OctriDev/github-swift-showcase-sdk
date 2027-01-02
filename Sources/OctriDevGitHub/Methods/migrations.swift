@@ -39,4 +39,66 @@ extension MigrationsMethods {
             ], decoder: .json, operationId: "migrationsListForOrg", options: requestOptions)
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the most recent migrations, including both exports (which can be started through the REST API) and imports
+    /// (which cannot be started using the REST API). A list of `repositories` is only returned for export migrations.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - exclude: Exclude attributes from the API response to improve performance
+    public static func migrationsListForOrgPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        exclude: [MigrationsListForOrgExclude]? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Migration, Swift.Error> {
+        sdkItems(
+            migrationsListForOrgPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                exclude: exclude,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct MigrationsListForOrgPage: Sendable {
+        public let data: [Migration]
+        public let items: [Migration]
+        public let hasMore: Bool
+    }
+
+    public static func migrationsListForOrgPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        exclude: [MigrationsListForOrgExclude]? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MigrationsListForOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await migrationsListForOrg(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    exclude: exclude,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(MigrationsListForOrgPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

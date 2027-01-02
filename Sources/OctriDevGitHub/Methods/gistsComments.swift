@@ -40,42 +40,61 @@ extension GistsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Creates a comment on a gist. This endpoint supports the following custom media types. For more information, see
+    /// Lists the comments on a gist. This endpoint supports the following custom media types. For more information, see
     /// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do
     /// not pass any specific media type.
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    ///   - body: The comment text.
-    public static func gistsCreateComment(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func gistsListCommentsPaginated(
         config: ClientConfig,
         gistId: String,
-        body: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> GistComment {
-        try validateLength("body", body, max: 65535)
-
-        let requestBody = GistsCreateCommentRequestBody(body: body)
-
-        let responseEnvelope: SdkResponse<GistComment> = try await sdkRequest(
-            "POST",
-            ["/gists/", sdkPathParameter("gist_id", gistId), "/comments"].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: "gistsCreateComment",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<GistComment, Swift.Error> {
+        sdkItems(
+            gistsListCommentsPages(
+                config: config,
+                gistId: gistId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct GistsCreateCommentRequestBody: Encodable {
-    let body: String
+    public struct GistsListCommentsPage: Sendable {
+        public let data: [GistComment]
+        public let items: [GistComment]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
+    public static func gistsListCommentsPages(
+        config: ClientConfig,
+        gistId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistsListCommentsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await gistsListComments(
+                    config: config,
+                    gistId: gistId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(GistsListCommentsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

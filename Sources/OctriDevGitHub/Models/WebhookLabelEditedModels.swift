@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookLabelEdited domain models
-
 /// The changes to the label if the action was `edited`.
-public struct WebhookLabelEditedChanges: Codable {
-    /// Optional object value serialized in the `color` wire field.
+public struct WebhookLabelEditedChanges: Codable, Sendable {
     public var color: WebhookLabelEditedChangesColor?
-    /// Optional object value serialized in the `description` wire field.
     public var description: WebhookLabelEditedChangesDescription?
-    /// Optional object value serialized in the `name` wire field.
     public var name: WebhookLabelEditedChangesName?
 
     enum CodingKeys: String, CodingKey {
@@ -40,8 +35,7 @@ extension WebhookLabelEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `name` wire field.
-public struct WebhookLabelEditedChangesName: Codable {
+public struct WebhookLabelEditedChangesName: Codable, Sendable {
     /// The previous version of the name if the action was `edited`.
     public var from: String
 
@@ -61,8 +55,7 @@ extension WebhookLabelEditedChangesName {
     }
 }
 
-/// Optional object value serialized in the `description` wire field.
-public struct WebhookLabelEditedChangesDescription: Codable {
+public struct WebhookLabelEditedChangesDescription: Codable, Sendable {
     /// The previous version of the description if the action was `edited`.
     public var from: String
 
@@ -82,11 +75,9 @@ extension WebhookLabelEditedChangesDescription {
     }
 }
 
-/// Typed representation of the `WebhookLabelEdited` API schema.
-public struct WebhookLabelEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookLabelEdited: Codable, Sendable {
     public var action: WebhookLabelEditedAction
-    /// Required object value serialized in the `label` wire field.
+    /// Label
     public var label: WebhooksLabel
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -152,8 +143,7 @@ extension WebhookLabelEdited {
     }
 }
 
-/// Optional object value serialized in the `color` wire field.
-public struct WebhookLabelEditedChangesColor: Codable {
+public struct WebhookLabelEditedChangesColor: Codable, Sendable {
     /// The previous version of the color if the action was `edited`.
     public var from: String
 
@@ -173,7 +163,6 @@ extension WebhookLabelEditedChangesColor {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookLabelEditedAction: SdkOpenEnum {
     public let rawValue: String
 

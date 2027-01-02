@@ -38,25 +38,59 @@ extension GistsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Creates a fork of a gist for the authenticated user. Supply the gist identifier to select the gist to fork; the
-    /// response contains the created fork.
+    /// Lists forks of a gist, returning the forked gist objects. Use `page` and `per_page` to paginate the results.
     ///
     /// - Parameters:
     ///   - gistId: The unique identifier of the gist.
-    public static func gistsFork(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func gistsListForksPaginated(
         config: ClientConfig,
         gistId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> BaseGist {
-        let responseEnvelope: SdkResponse<BaseGist> = try await sdkRequest(
-            "POST",
-            ["/gists/", sdkPathParameter("gist_id", gistId), "/forks"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "gistsFork",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "422": ValidationError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<GistSimple, Swift.Error> {
+        sdkItems(
+            gistsListForksPages(
+                config: config,
+                gistId: gistId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct GistsListForksPage: Sendable {
+        public let data: [GistSimple]
+        public let items: [GistSimple]
+        public let hasMore: Bool
+    }
+
+    public static func gistsListForksPages(
+        config: ClientConfig,
+        gistId: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GistsListForksPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await gistsListForks(
+                    config: config,
+                    gistId: gistId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(GistsListForksPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

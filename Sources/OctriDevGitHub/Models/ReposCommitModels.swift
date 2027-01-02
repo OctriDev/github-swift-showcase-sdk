@@ -3,46 +3,32 @@
 
 import Foundation
 
-// ReposCommit domain models
-
 /// Commit Comparison
-public struct CommitComparison: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct CommitComparison: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/compare/master...topic"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/compare/master...topic"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `permalink_url` wire field.
     /// - Example:
-    /// "https://github.com/octocat/Hello-World/compare/octocat:bbcd538c8e72b8c175046e27cc8f907076331401...octocat:0
-    /// 328041d1152db8ae77652d1618a02e57f745f17"
+    /// "https://github.com/octocat/Hello-World/compare/octocat:bbcd538c8e72b8c175046e27cc8f907076331401...octocat:0328041d1152db8ae77652d1618a02e57f745f17"
     public var permalinkUrl: String
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/compare/master...topic.diff"
     public var diffUrl: String
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/compare/master...topic.patch"
     public var patchUrl: String
     /// Commit
     public var baseCommit: Commit
     /// Commit
     public var mergeBaseCommit: Commit
-    /// Required enumerated value serialized in the `status` wire field.
     /// - Example: "ahead"
     public var status: CommitComparisonStatus
-    /// Required `integer` value serialized in the `ahead_by` wire field.
     /// - Example: 4
     public var aheadBy: Int
-    /// Required `integer` value serialized in the `behind_by` wire field.
     /// - Example: 5
     public var behindBy: Int
-    /// Required `integer` value serialized in the `total_commits` wire field.
     /// - Example: 6
     public var totalCommits: Int
-    /// Required array value serialized in the `commits` wire field.
     public var commits: [Commit]
-    /// Optional array value serialized in the `files` wire field.
     public var files: [DiffEntry]?
     public var sdkResource = SdkResourceContext()
 
@@ -123,14 +109,11 @@ extension CommitComparison {
 }
 
 /// Commit Activity
-public struct CommitActivity: Codable, SdkResource {
-    /// Required array value serialized in the `days` wire field.
+public struct CommitActivity: Codable, Sendable, SdkResource {
     /// - Example: [0,3,26,20,39,1,0]
     public var days: [Int]
-    /// Required `integer` value serialized in the `total` wire field.
     /// - Example: 89
     public var total: Int
-    /// Required `integer` value serialized in the `week` wire field.
     /// - Example: 1336280400
     public var week: Int
     public var sdkResource = SdkResourceContext()
@@ -157,7 +140,6 @@ extension CommitActivity {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct CommitComparisonStatus: SdkOpenEnum {
     public let rawValue: String
 

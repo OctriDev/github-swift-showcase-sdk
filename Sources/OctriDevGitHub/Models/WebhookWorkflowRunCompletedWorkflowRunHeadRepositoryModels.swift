@@ -3,101 +3,56 @@
 
 import Foundation
 
-// WebhookWorkflowRunCompleted domain models
-
-/// Required object value serialized in the `head_repository` wire field.
-public struct WebhookWorkflowRunCompletedWorkflowRunHeadRepository: Codable {
-    /// Required `uri-template`-formatted value serialized in the `archive_url` wire field.
+public struct WebhookWorkflowRunCompletedWorkflowRunHeadRepository: Codable, Sendable {
     public var archiveUrl: String
-    /// Required `uri-template`-formatted value serialized in the `assignees_url` wire field.
     public var assigneesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `blobs_url` wire field.
     public var blobsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `branches_url` wire field.
     public var branchesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `collaborators_url` wire field.
     public var collaboratorsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `compare_url` wire field.
     public var compareUrl: String
-    /// Required `uri-template`-formatted value serialized in the `contents_url` wire field.
     public var contentsUrl: String
-    /// Required `uri`-formatted value serialized in the `contributors_url` wire field.
     public var contributorsUrl: String
-    /// Required `uri`-formatted value serialized in the `deployments_url` wire field.
     public var deploymentsUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `downloads_url` wire field.
     public var downloadsUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `boolean` value serialized in the `fork` wire field.
     public var fork: Bool
-    /// Required `uri`-formatted value serialized in the `forks_url` wire field.
     public var forksUrl: String
-    /// Required `string` value serialized in the `full_name` wire field.
     public var fullName: String
-    /// Required `uri-template`-formatted value serialized in the `git_commits_url` wire field.
     public var gitCommitsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `git_refs_url` wire field.
     public var gitRefsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `git_tags_url` wire field.
     public var gitTagsUrl: String
-    /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
     public var hooksUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the repository
     public var id: Int
-    /// Required `uri-template`-formatted value serialized in the `issue_comment_url` wire field.
     public var issueCommentUrl: String
-    /// Required `uri-template`-formatted value serialized in the `issue_events_url` wire field.
     public var issueEventsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
     public var issuesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
     public var keysUrl: String
-    /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `uri`-formatted value serialized in the `languages_url` wire field.
     public var languagesUrl: String
-    /// Required `uri`-formatted value serialized in the `merges_url` wire field.
     public var mergesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `milestones_url` wire field.
     public var milestonesUrl: String
     /// The name of the repository.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
     public var notificationsUrl: String
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwner?
     /// Whether the repository is private or public.
     public var `private`: Bool
-    /// Required `uri-template`-formatted value serialized in the `pulls_url` wire field.
     public var pullsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `releases_url` wire field.
     public var releasesUrl: String
-    /// Required `uri`-formatted value serialized in the `stargazers_url` wire field.
     public var stargazersUrl: String
-    /// Required `uri-template`-formatted value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
-    /// Required `uri`-formatted value serialized in the `subscribers_url` wire field.
     public var subscribersUrl: String
-    /// Required `uri`-formatted value serialized in the `subscription_url` wire field.
     public var subscriptionUrl: String
-    /// Required `uri`-formatted value serialized in the `tags_url` wire field.
     public var tagsUrl: String
-    /// Required `uri`-formatted value serialized in the `teams_url` wire field.
     public var teamsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `trees_url` wire field.
     public var treesUrl: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     init(
@@ -433,13 +388,9 @@ extension WebhookWorkflowRunCompletedWorkflowRunHeadRepository {
     }
 }
 
-/// Required object value serialized in the `referenced_workflows[]` wire field.
-public struct WebhookWorkflowRunCompletedWorkflowRunReferencedWorkflowsItem: Codable {
-    /// Required `string` value serialized in the `path` wire field.
+public struct WebhookWorkflowRunCompletedWorkflowRunReferencedWorkflowsItem: Codable, Sendable {
     public var path: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Optional `string` value serialized in the `ref` wire field.
     public var ref: String?
 
     enum CodingKeys: String, CodingKey {
@@ -464,13 +415,10 @@ extension WebhookWorkflowRunCompletedWorkflowRunReferencedWorkflowsItem {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemBase: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemBase: Codable, Sendable {
     public var ref: String
-    /// Required object value serialized in the `repo` wire field.
+    /// Repo Ref
     public var repo: WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemBaseRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
 
     enum CodingKeys: String, CodingKey {
@@ -495,7 +443,6 @@ extension WebhookWorkflowRunCompletedWorkflowRunPullRequestsItemBase {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookWorkflowRunCompletedWorkflowRunTriggeringActorType: SdkOpenEnum {
     public let rawValue: String
 
@@ -506,7 +453,6 @@ public struct WebhookWorkflowRunCompletedWorkflowRunTriggeringActorType: SdkOpen
     public static let organization: Self = "Organization"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookWorkflowRunCompletedWorkflowRunActorType: SdkOpenEnum {
     public let rawValue: String
 
@@ -517,7 +463,6 @@ public struct WebhookWorkflowRunCompletedWorkflowRunActorType: SdkOpenEnum {
     public static let organization: Self = "Organization"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -528,7 +473,6 @@ public struct WebhookWorkflowRunCompletedWorkflowRunRepositoryOwnerType: SdkOpen
     public static let organization: Self = "Organization"
 }
 
-/// Required enumerated value serialized in the `conclusion` wire field.
 public struct WebhookWorkflowRunCompletedWorkflowRunConclusion: SdkOpenEnum {
     public let rawValue: String
 
@@ -545,7 +489,6 @@ public struct WebhookWorkflowRunCompletedWorkflowRunConclusion: SdkOpenEnum {
     public static let startupFailure: Self = "startup_failure"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct WebhookWorkflowRunCompletedWorkflowRunStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -559,7 +502,6 @@ public struct WebhookWorkflowRunCompletedWorkflowRunStatus: SdkOpenEnum {
     public static let waiting: Self = "waiting"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookWorkflowRunCompletedAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -568,7 +510,6 @@ public struct WebhookWorkflowRunCompletedAction: SdkOpenEnum {
     public static let completed: Self = "completed"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookWorkflowRunCompletedWorkflowRunHeadRepositoryOwnerType: SdkOpenEnum {
     public let rawValue: String
 

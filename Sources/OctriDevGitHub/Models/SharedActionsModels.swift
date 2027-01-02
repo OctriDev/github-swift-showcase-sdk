@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedActions domain models
-
-/// Typed representation of the `ActionsVariable` API schema.
-public struct ActionsVariable: Codable, SdkResource {
+public struct ActionsVariable: Codable, Sendable, SdkResource {
     /// The name of the variable.
     /// - Example: "USERNAME"
     public var name: String
@@ -51,23 +48,19 @@ extension ActionsVariable {
 }
 
 /// The public key used for setting Actions Secrets.
-public struct ActionsPublicKey: Codable, SdkResource {
+public struct ActionsPublicKey: Codable, Sendable, SdkResource {
     /// The identifier for the key.
     /// - Example: "1234567"
     public var keyId: String
     /// The Base64 encoded public key.
     /// - Example: "hBT5WZEj8ZoOv6TYJsfWq7MxTEQopZO5/IT3ZCVQPzs="
     public var key: String
-    /// Optional `integer` value serialized in the `id` wire field.
     /// - Example: 2
     public var id: Int?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/user/keys/2"
     public var url: String?
-    /// Optional `string` value serialized in the `title` wire field.
     /// - Example: "ssh-rsa AAAAB3NzaC1yc2EAAA"
     public var title: String?
-    /// Optional `string` value serialized in the `created_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var createdAt: String?
     public var sdkResource = SdkResourceContext()
@@ -111,13 +104,11 @@ extension ActionsPublicKey {
 }
 
 /// Set secrets for GitHub Actions.
-public struct ActionsSecret: Codable, SdkResource {
+public struct ActionsSecret: Codable, Sendable, SdkResource {
     /// The name of the secret.
     /// - Example: "SECRET_TOKEN"
     public var name: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     public var sdkResource = SdkResourceContext()
 

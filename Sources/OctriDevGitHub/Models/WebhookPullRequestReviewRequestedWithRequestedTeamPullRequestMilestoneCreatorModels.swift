@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMilestoneCreator: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMilestoneCreator: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -162,7 +160,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMilestone
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksIssue: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksIssue: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -181,7 +179,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinks
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksReviewComment: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksReviewComment: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -200,7 +198,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksRevi
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoOwner: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoOwner: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -357,7 +355,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoO
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinks: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinks: Codable, Sendable {
     /// Link
     public var comments: WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksComments
     /// Link
@@ -421,7 +419,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinks
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoLicense: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
     public var name: String
     public var nodeId: String
@@ -462,7 +460,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoL
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoOwner: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoOwner: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?

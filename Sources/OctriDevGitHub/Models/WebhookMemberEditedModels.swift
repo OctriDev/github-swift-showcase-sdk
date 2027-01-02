@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookMemberEdited domain models
-
-/// Optional object value serialized in the `old_permission` wire field.
-public struct WebhookMemberEditedChangesOldPermission: Codable {
+public struct WebhookMemberEditedChangesOldPermission: Codable, Sendable {
     /// The previous permissions of the collaborator if the action was edited.
     public var from: String
 
@@ -27,10 +24,8 @@ extension WebhookMemberEditedChangesOldPermission {
 }
 
 /// The changes to the collaborator permissions
-public struct WebhookMemberEditedChanges: Codable {
-    /// Optional object value serialized in the `old_permission` wire field.
+public struct WebhookMemberEditedChanges: Codable, Sendable {
     public var oldPermission: WebhookMemberEditedChangesOldPermission?
-    /// Optional object value serialized in the `permission` wire field.
     public var permission: WebhookMemberEditedChangesPermission?
 
     enum CodingKeys: String, CodingKey {
@@ -55,13 +50,11 @@ extension WebhookMemberEditedChanges {
     }
 }
 
-/// Typed representation of the `WebhookMemberEdited` API schema.
-public struct WebhookMemberEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMemberEdited: Codable, Sendable {
     public var action: WebhookMemberEditedAction
     /// The changes to the collaborator permissions
     public var changes: WebhookMemberEditedChanges
-    /// Required object value serialized in the `member` wire field.
+    /// User
     public var member: WebhooksUser?
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -125,11 +118,8 @@ extension WebhookMemberEdited {
     }
 }
 
-/// Optional object value serialized in the `permission` wire field.
-public struct WebhookMemberEditedChangesPermission: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookMemberEditedChangesPermission: Codable, Sendable {
     public var from: String?
-    /// Optional `string` value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -151,7 +141,6 @@ extension WebhookMemberEditedChangesPermission {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMemberEditedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ChecksUpdateRequestBodyWithStatusQueued: Codable {
+public struct ChecksUpdateRequestBodyWithStatusQueued: Codable, Sendable {
     /// The name of the check. For example, "code-coverage".
     public var name: String?
     /// The URL of the integrator's site that has the full details of the check.
@@ -147,7 +147,7 @@ public struct ChecksUpdateRequestBodyWithStatusQueuedConclusion: SdkOpenEnum {
 
 /// Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can
 /// optionally provide descriptive details about the run.
-public struct ChecksUpdateRequestBodyWithStatusQueuedOutput: Codable {
+public struct ChecksUpdateRequestBodyWithStatusQueuedOutput: Codable, Sendable {
     /// Can contain Markdown.
     public var summary: String
     /// **Required**.
@@ -211,7 +211,7 @@ extension ChecksUpdateRequestBodyWithStatusQueuedOutput {
     }
 }
 
-public struct ChecksCreateRequestBodyOutputImagesItem: Codable {
+public struct ChecksCreateRequestBodyOutputImagesItem: Codable, Sendable {
     /// The alternative text for the image.
     public var alt: String
     /// The full URL of the image.
@@ -241,7 +241,7 @@ extension ChecksCreateRequestBodyOutputImagesItem {
     }
 }
 
-public struct ChecksListForRefResponse: Codable {
+public struct ChecksListForRefResponse: Codable, Sendable {
     public var totalCount: Int
     public var checkRuns: [CheckRun]
 
@@ -266,7 +266,7 @@ extension ChecksListForRefResponse {
 
 /// Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can
 /// optionally provide descriptive details about the run.
-public struct ChecksCreateRequestBodyOutput: Codable {
+public struct ChecksCreateRequestBodyOutput: Codable, Sendable {
     /// The title of the check run.
     public var title: String
     /// The summary of the check run. This parameter supports Markdown. **Maximum length**: 65535 characters.
@@ -330,7 +330,7 @@ extension ChecksCreateRequestBodyOutput {
     }
 }
 
-public struct ChecksUpdateRequestBodyCompletedOutputAnnotationsItem: Codable {
+public struct ChecksUpdateRequestBodyCompletedOutputAnnotationsItem: Codable, Sendable {
     /// The path of the file to add an annotation to. For example, `assets/css/main.css`.
     public var path: String
     /// The start line of the annotation. Line numbers start at 1.
@@ -413,7 +413,7 @@ public struct ChecksUpdateRequestBodyCompletedOutputAnnotationsItemAnnotationLev
     public static let failure: Self = "failure"
 }
 
-public struct ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem: Codable {
+public struct ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem: Codable, Sendable {
     /// The `id` of the GitHub App.
     public var appId: Int
     /// Set to `true` to enable automatic creation of CheckSuite events upon pushes to the repository, or `false` to
@@ -439,7 +439,7 @@ extension ChecksSetSuitesPreferencesRequestBodyAutoTriggerChecksItem {
     }
 }
 
-public struct ChecksUpdateRequestBodyCompleted: Codable {
+public struct ChecksUpdateRequestBodyCompleted: Codable, Sendable {
     /// **Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check.
     /// **Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot
     /// change a check run conclusion to `stale`, only GitHub can set this.
@@ -576,7 +576,7 @@ public struct ChecksUpdateRequestBodyCompletedStatus: SdkOpenEnum {
     public static let completed: Self = "completed"
 }
 
-public struct ChecksListForSuiteResponse: Codable {
+public struct ChecksListForSuiteResponse: Codable, Sendable {
     public var totalCount: Int
     public var checkRuns: [CheckRun]
 

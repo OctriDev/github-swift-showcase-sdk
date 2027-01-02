@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookDiscussionTransferred domain models
-
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookDiscussionTransferredChanges: Codable {
+public struct WebhookDiscussionTransferredChanges: Codable, Sendable {
     /// A Discussion in a repository.
     public var newDiscussion: Discussion
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
@@ -32,11 +29,8 @@ extension WebhookDiscussionTransferredChanges {
     }
 }
 
-/// Typed representation of the `WebhookDiscussionTransferred` API schema.
-public struct WebhookDiscussionTransferred: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDiscussionTransferred: Codable, Sendable {
     public var action: WebhookDiscussionTransferredAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookDiscussionTransferredChanges
     /// A Discussion in a repository.
     public var discussion: Discussion
@@ -102,7 +96,6 @@ extension WebhookDiscussionTransferred {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDiscussionTransferredAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -59,4 +59,88 @@ extension PackagesMethods {
             errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists package versions for a package owned by an organization. OAuth app tokens and personal access tokens
+    /// (classic) need the `read:packages` scope to use this endpoint. For more information, see "About permissions for
+    /// GitHub Packages."
+    ///
+    /// - Parameters:
+    ///   - packageType: The type of supported package. Packages in GitHub's Gradle
+    ///     registry have the type `maven`. Docker images pushed to GitHub's Container
+    ///     registry (`ghcr.io`) have the type `container`. You can use the type
+    ///     `docker` to find images that were pushed to GitHub's Docker registry
+    ///     (`docker.pkg.github.com`), even if these have now been migrated to the
+    ///     Container registry.
+    ///   - packageName: The name of the package.
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - state: The state of the package, either active or deleted.
+    public static func packagesGetAllPackageVersionsForPackageOwnedByOrgPaginated(
+        config: ClientConfig,
+        packageType: PackagesGetPackageForOrganizationPackageType,
+        packageName: String,
+        org: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PackageVersion, Swift.Error> {
+        sdkItems(
+            packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
+                config: config,
+                packageType: packageType,
+                packageName: packageName,
+                org: org,
+                page: page,
+                perPage: perPage,
+                state: state,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct PackagesGetAllPackageVersionsForPackageOwnedByOrgPage: Sendable {
+        public let data: [PackageVersion]
+        public let items: [PackageVersion]
+        public let hasMore: Bool
+    }
+
+    public static func packagesGetAllPackageVersionsForPackageOwnedByOrgPages(
+        config: ClientConfig,
+        packageType: PackagesGetPackageForOrganizationPackageType,
+        packageName: String,
+        org: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        state: PackagesGetAllPackageVersionsForPackageOwnedByOrgState? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PackagesGetAllPackageVersionsForPackageOwnedByOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await packagesGetAllPackageVersionsForPackageOwnedByOrg(
+                    config: config,
+                    packageType: packageType,
+                    packageName: packageName,
+                    org: org,
+                    page: pageNumber,
+                    perPage: perPage,
+                    state: state,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    PackagesGetAllPackageVersionsForPackageOwnedByOrgPage(
+                        data: pageItems,
+                        items: pageItems,
+                        hasMore: true
+                    )
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

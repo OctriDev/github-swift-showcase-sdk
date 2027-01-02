@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookCreate domain models
-
-/// Typed representation of the `WebhookCreate` API schema.
-public struct WebhookCreate: Codable {
+public struct WebhookCreate: Codable, Sendable {
     /// The repository's current description.
     public var description: String?
     /// The name of the repository's default branch (usually `main`).

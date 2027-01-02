@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Codespaces domain models
-
 /// Permission check result for a given devcontainer config.
-public struct CodespacesPermissionsCheckForDevcontainer: Codable, SdkResource {
+public struct CodespacesPermissionsCheckForDevcontainer: Codable, Sendable, SdkResource {
     /// Whether the user has accepted the permissions defined by the devcontainer config
     /// - Example: true
     public var accepted: Bool

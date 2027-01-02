@@ -3,8 +3,6 @@
 
 import Foundation
 
-// SharedApps domain models
-
 public struct AppsListAccountsForPlanSort: SdkOpenEnum {
     public let rawValue: String
 

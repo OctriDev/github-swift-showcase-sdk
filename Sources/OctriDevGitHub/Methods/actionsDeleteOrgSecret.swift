@@ -37,41 +37,4 @@ extension ActionsMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists all repositories that have been selected when the `visibility` for repository access to a secret is set to
-    /// `selected`. Authenticated users must have collaborator access to a repository to create, update, or read
-    /// secrets. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
-    /// If the repository is private, the `repo` scope is also required.
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - secretName: The name of the secret.
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    public static func actionsListSelectedReposForOrgSecret(
-        config: ClientConfig,
-        org: String,
-        secretName: String,
-        page: Int? = nil,
-        perPage: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> ActionsListSelectedReposForOrgSecretResponse {
-        let responseEnvelope: SdkResponse<ActionsListSelectedReposForOrgSecretResponse> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/actions/secrets/",
-                sdkPathParameter("secret_name", secretName),
-                "/repositories"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("page", value: page),
-                SdkQueryParameter("per_page", value: perPage),
-            ], decoder: .json, operationId: "actionsListSelectedReposForOrgSecret", options: requestOptions)
-        return responseEnvelope.data
-    }
 }

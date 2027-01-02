@@ -8,10 +8,11 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Gets the preferred README for a repository. This endpoint supports the following custom media types. For more
-/// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is the
-/// default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in HTML.
-/// Markup languages are rendered to HTML using GitHub's open-source [Markup library](https://github.com/github/markup).
+    /// Gets the preferred README for a repository. This endpoint supports the following custom media types. For more
+    /// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
+    /// the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
+    /// HTML. Markup languages are rendered to HTML using GitHub's open-source [Markup
+    /// library](https://github.com/github/markup).
     public func getReadme(
         owner: String,
         repo: String,
@@ -27,10 +28,11 @@ extension ReposNamespace {
         )
     }
 
-/// Gets the README from a repository directory. This endpoint supports the following custom media types. For more
-/// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is the
-/// default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in HTML.
-/// Markup languages are rendered to HTML using GitHub's open-source [Markup library](https://github.com/github/markup).
+    /// Gets the README from a repository directory. This endpoint supports the following custom media types. For more
+    /// information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw file contents. This is
+    /// the default if you do not specify a media type. - **`application/vnd.github.html+json`**: Returns the README in
+    /// HTML. Markup languages are rendered to HTML using GitHub's open-source [Markup
+    /// library](https://github.com/github/markup).
     public func getReadmeInDirectory(
         owner: String,
         repo: String,

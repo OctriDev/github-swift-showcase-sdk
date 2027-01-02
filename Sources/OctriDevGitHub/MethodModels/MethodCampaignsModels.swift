@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem: Codable {
+public struct CampaignsCreateCampaignRequestBodyCodeScanningAlertsItem: Codable, Sendable {
     /// The repository id
     public var repositoryId: Int
     /// The alert numbers

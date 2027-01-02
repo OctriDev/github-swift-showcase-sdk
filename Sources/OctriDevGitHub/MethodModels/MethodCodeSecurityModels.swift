@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CodeSecuritySetConfigurationAsDefaultResponse: Codable {
+public struct CodeSecuritySetConfigurationAsDefaultResponse: Codable, Sendable {
     /// Specifies which types of repository this security configuration is applied to by default.
     public var defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultResponseDefaultForNewRepos?
     /// A code security configuration
@@ -48,7 +48,8 @@ public struct CodeSecuritySetConfigurationAsDefaultResponseDefaultForNewRepos: S
 }
 
 /// Feature options for Automatic dependency submission
-public struct CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions: Codable {
+public struct CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAutosubmitActionOptions: Codable,
+    Sendable {
     /// Whether to use runners labeled with 'dependency-submission' or standard GitHub runners.
     public var labeledRunners: Bool?
 
@@ -69,7 +70,7 @@ extension CodeSecurityUpdateEnterpriseConfigurationRequestBodyDependencyGraphAut
 }
 
 /// Feature options for Automatic dependency submission
-public struct CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions: Codable {
+public struct CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions: Codable, Sendable {
     /// Whether to use runners labeled with 'dependency-submission' or standard GitHub runners.
     public var labeledRunners: Bool?
 
@@ -89,7 +90,7 @@ extension CodeSecurityUpdateConfigurationRequestBodyDependencyGraphAutosubmitAct
     }
 }
 
-public struct CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse: Codable {
+public struct CodeSecuritySetConfigurationAsDefaultForEnterpriseResponse: Codable, Sendable {
     /// Specifies which types of repository this security configuration is applied to by default.
     public var defaultForNewRepos: CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultForNewRepos?
     /// A code security configuration
@@ -130,7 +131,7 @@ public struct CodeSecuritySetConfigurationAsDefaultForEnterpriseResponseDefaultF
 }
 
 /// Feature options for Automatic dependency submission
-public struct CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions: Codable {
+public struct CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitActionOptions: Codable, Sendable {
     /// Whether to use runners labeled with 'dependency-submission' or standard GitHub runners.
     public var labeledRunners: Bool?
 
@@ -150,7 +151,8 @@ extension CodeSecurityCreateConfigurationRequestBodyDependencyGraphAutosubmitAct
     }
 }
 
-public struct CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersItem: Codable {
+public struct CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersItem: Codable,
+    Sendable {
     /// The ID of the team or role selected as a bypass reviewer
     public var reviewerId: Int
     /// The type of the bypass reviewer
@@ -205,7 +207,8 @@ public struct CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedB
     public static let exempt: Self = "EXEMPT"
 }
 
-public struct CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersItem: Codable {
+public struct CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersItem: Codable,
+    Sendable {
     /// The ID of the team or role selected as a bypass reviewer
     public var reviewerId: Int
     /// The type of the bypass reviewer
@@ -265,7 +268,7 @@ public typealias CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegat
 ]
 
 /// Feature options for secret scanning delegated bypass
-public struct CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptions: Codable {
+public struct CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptions: Codable, Sendable {
     /// The bypass reviewers for secret scanning delegated bypass
     public var reviewers: CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersList?
 
@@ -288,7 +291,8 @@ extension CodeSecurityUpdateConfigurationRequestBodySecretScanningDelegatedBypas
 }
 
 /// Feature options for Automatic dependency submission
-public struct CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions: Codable {
+public struct CodeSecurityCreateConfigurationForEnterpriseRequestBodyDependencyGraphAutosubmitActionOptions: Codable,
+    Sendable {
     /// Whether to use runners labeled with 'dependency-submission' or standard GitHub runners.
     public var labeledRunners: Bool?
 
@@ -313,7 +317,7 @@ public typealias CodeSecurityCreateConfigurationRequestBodySecretScanningDelegat
 ]
 
 /// Feature options for secret scanning delegated bypass
-public struct CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptions: Codable {
+public struct CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptions: Codable, Sendable {
     /// The bypass reviewers for secret scanning delegated bypass
     public var reviewers: CodeSecurityCreateConfigurationRequestBodySecretScanningDelegatedBypassOptionsReviewersList?
 

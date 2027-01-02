@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposUpdateWebhookOptions: Codable {
+    public struct ReposUpdateWebhookOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var hookId: Int

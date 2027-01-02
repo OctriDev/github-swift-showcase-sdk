@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// Lists requests from organization members to access organization resources with a fine-grained personal access token.
-/// Only GitHub Apps can use this endpoint.
+    /// Lists requests from organization members to access organization resources with a fine-grained personal access
+    /// token. Only GitHub Apps can use this endpoint.
     public func listPatGrantRequests(
         options: OrgsMethods.OrgsListPatGrantRequestsOptions,
         requestOptions: RequestOptions? = nil
@@ -21,8 +21,21 @@ extension OrgsNamespace {
         )
     }
 
-/// Approves or denies multiple pending requests to access organization resources via a fine-grained personal access
-/// token. Only GitHub Apps can use this endpoint.
+    /// Lists requests from organization members to access organization resources with a fine-grained personal access
+    /// token. Only GitHub Apps can use this endpoint.
+    public func listPatGrantRequestsPaginated(
+        options: OrgsMethods.OrgsListPatGrantRequestsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationProgrammaticAccessGrantRequest, Swift.Error> {
+        return OrgsMethods.orgsListPatGrantRequestsPaginated(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Approves or denies multiple pending requests to access organization resources via a fine-grained personal access
+    /// token. Only GitHub Apps can use this endpoint.
     public func reviewPatGrantRequestsInBulk(
         org: String,
         action: OrgsReviewPatGrantRequestsInBulkRequestBodyAction,
@@ -40,8 +53,8 @@ extension OrgsNamespace {
         )
     }
 
-/// Approves or denies a pending request to access organization resources via a fine-grained personal access token. Only
-/// GitHub Apps can use this endpoint.
+    /// Approves or denies a pending request to access organization resources via a fine-grained personal access token.
+    /// Only GitHub Apps can use this endpoint.
     @discardableResult
     public func reviewPatGrantRequest(
         org: String,
@@ -60,8 +73,8 @@ extension OrgsNamespace {
         )
     }
 
-/// Lists the repositories a fine-grained personal access token request is requesting access to. Only GitHub Apps can
-/// use this endpoint.
+    /// Lists the repositories a fine-grained personal access token request is requesting access to. Only GitHub Apps
+    /// can use this endpoint.
     public func listPatGrantRequestRepositories(
         org: String,
         patRequestId: Int,
@@ -70,6 +83,25 @@ extension OrgsNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
         return try await OrgsMethods.orgsListPatGrantRequestRepositories(
+            config: config,
+            org: org,
+            patRequestId: patRequestId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the repositories a fine-grained personal access token request is requesting access to. Only GitHub Apps
+    /// can use this endpoint.
+    public func listPatGrantRequestRepositoriesPaginated(
+        org: String,
+        patRequestId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        return OrgsMethods.orgsListPatGrantRequestRepositoriesPaginated(
             config: config,
             org: org,
             patRequestId: patRequestId,

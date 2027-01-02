@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReposOrg domain models
-
-public indirect enum OrgRules {
+public indirect enum OrgRules: Sendable {
     case repositoryRuleCreation(RepositoryRuleCreation)
     case repositoryRuleUpdate(RepositoryRuleUpdate)
     case repositoryRuleDeletion(RepositoryRuleDeletion)
@@ -165,7 +163,7 @@ extension OrgRules {
     }
 }
 
-public indirect enum OrgRulesetConditions {
+public indirect enum OrgRulesetConditions: Sendable {
     case jsonValue([String: JSONValue])
 }
 
@@ -189,10 +187,8 @@ extension OrgRulesetConditions: Codable {
 }
 
 /// Conditions to target repositories by id and refs by name
-public struct OrgRulesetConditionsRepositoryIdAndRefName: Codable {
-    /// Required object value serialized in the `repository_id` wire field.
+public struct OrgRulesetConditionsRepositoryIdAndRefName: Codable, Sendable {
     public var repositoryId: RepositoryRulesetConditionsRepositoryIdTargetRepositoryId
-    /// Optional object value serialized in the `ref_name` wire field.
     public var refName: RepositoryRulesetConditionsRefName?
 
     enum CodingKeys: String, CodingKey {
@@ -218,10 +214,8 @@ extension OrgRulesetConditionsRepositoryIdAndRefName {
 }
 
 /// Conditions to target repositories by name and refs by name
-public struct OrgRulesetConditionsRepositoryNameAndRefName: Codable {
-    /// Required object value serialized in the `repository_name` wire field.
+public struct OrgRulesetConditionsRepositoryNameAndRefName: Codable, Sendable {
     public var repositoryName: RepositoryRulesetConditionsRepositoryNameTargetRepositoryName
-    /// Optional object value serialized in the `ref_name` wire field.
     public var refName: RepositoryRulesetConditionsRefName?
 
     enum CodingKeys: String, CodingKey {
@@ -247,10 +241,8 @@ extension OrgRulesetConditionsRepositoryNameAndRefName {
 }
 
 /// Conditions to target repositories by property and refs by name
-public struct OrgRulesetConditionsRepositoryPropertyAndRefName: Codable {
-    /// Required object value serialized in the `repository_property` wire field.
+public struct OrgRulesetConditionsRepositoryPropertyAndRefName: Codable, Sendable {
     public var repositoryProperty: RepositoryRulesetConditionsRepositoryPropertyTargetRepositoryProperty
-    /// Optional object value serialized in the `ref_name` wire field.
     public var refName: RepositoryRulesetConditionsRefName?
 
     enum CodingKeys: String, CodingKey {

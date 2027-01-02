@@ -3,9 +3,8 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksReviewComment: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksReviewComment: Codable,
+    Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -24,7 +23,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneesItem: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssigneesItem: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -181,7 +180,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssi
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoOwner: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoOwner: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -338,7 +337,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewer: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewer: Codable, Sendable {
     public var action: WebhookPullRequestReviewRequestRemovedWithRequestedReviewerAction
     /// The pull request number.
     public var number: Int
@@ -412,7 +411,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewer {
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAssignee: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// CodeScanningCodeScanningAnalysis domain models
-
 public typealias CodeScanningAnalysisAnalysisKey = String
 
 public typealias CodeScanningAnalysisCategory = String
@@ -27,8 +25,7 @@ public typealias CodeScanningAnalysisToolVersion = String
 
 public typealias CodeScanningAnalysisUrl = String
 
-/// Typed representation of the `CodeScanningAnalysisTool` API schema.
-public struct CodeScanningAnalysisTool: Codable {
+public struct CodeScanningAnalysisTool: Codable, Sendable {
     /// The name of the tool used to generate the code scanning analysis.
     public var name: CodeScanningAnalysisToolName?
     /// The version of the tool used to generate the code scanning analysis.
@@ -63,7 +60,7 @@ extension CodeScanningAnalysisTool {
 }
 
 /// Successful deletion of a code scanning analysis
-public struct CodeScanningAnalysisDeletion: Codable, SdkResource {
+public struct CodeScanningAnalysisDeletion: Codable, Sendable, SdkResource {
     /// Next deletable analysis in chain, without last analysis deletion confirmation
     public var nextAnalysisUrl: String?
     /// Next deletable analysis in chain, with last analysis deletion confirmation
@@ -101,8 +98,7 @@ extension CodeScanningAnalysisDeletion {
     }
 }
 
-/// Typed representation of the `CodeScanningAnalysis` API schema.
-public struct CodeScanningAnalysis: Codable, SdkResource {
+public struct CodeScanningAnalysis: Codable, Sendable, SdkResource {
     /// The Git reference, formatted as `refs/pull/<number>/merge`, `refs/pull/<number>/head`, `refs/heads/<branch
     /// name>` or simply `<branch name>`.
     public var ref: CodeScanningRef
@@ -113,7 +109,6 @@ public struct CodeScanningAnalysis: Codable, SdkResource {
     public var analysisKey: CodeScanningAnalysisAnalysisKey
     /// Identifies the variable values associated with the environment in which this analysis was performed.
     public var environment: CodeScanningAnalysisEnvironment
-    /// Required `string` value serialized in the `error` wire field.
     /// - Example: "error reading field xyz"
     public var error: String
     /// The time that the analysis was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -129,9 +124,7 @@ public struct CodeScanningAnalysis: Codable, SdkResource {
     /// An identifier for the upload.
     /// - Example: "6c81cd8e-b078-4ac3-a3be-1dad7dbd0b53"
     public var sarifId: CodeScanningAnalysisSarifId
-    /// Required object value serialized in the `tool` wire field.
     public var tool: CodeScanningAnalysisTool
-    /// Required `boolean` value serialized in the `deletable` wire field.
     public var deletable: Bool
     /// Warning generated when processing the analysis
     /// - Example: "123 results were ignored"

@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookProjectsV2ItemConverted domain models
-
-/// Typed representation of the `WebhookProjectsV2ItemConverted` API schema.
-public struct WebhookProjectsV2ItemConverted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectsV2ItemConverted: Codable, Sendable {
     public var action: WebhookProjectsV2ItemConvertedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookProjectsV2ItemConvertedChanges
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -60,9 +55,7 @@ extension WebhookProjectsV2ItemConverted {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookProjectsV2ItemConvertedChanges: Codable {
-    /// Optional object value serialized in the `content_type` wire field.
+public struct WebhookProjectsV2ItemConvertedChanges: Codable, Sendable {
     public var contentType: WebhookProjectsV2ItemConvertedChangesContentType?
 
     enum CodingKeys: String, CodingKey {
@@ -81,11 +74,8 @@ extension WebhookProjectsV2ItemConvertedChanges {
     }
 }
 
-/// Optional object value serialized in the `content_type` wire field.
-public struct WebhookProjectsV2ItemConvertedChangesContentType: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookProjectsV2ItemConvertedChangesContentType: Codable, Sendable {
     public var from: String?
-    /// Optional `string` value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -107,7 +97,6 @@ extension WebhookProjectsV2ItemConvertedChangesContentType {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectsV2ItemConvertedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookSecretScanningAlertReopened domain models
-
-/// Typed representation of the `WebhookSecretScanningAlertReopened` API schema.
-public struct WebhookSecretScanningAlertReopened: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSecretScanningAlertReopened: Codable, Sendable {
     public var action: WebhookSecretScanningAlertReopenedAction
-    /// Required object value serialized in the `alert` wire field.
     public var alert: SecretScanningAlertWebhook
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -69,7 +64,6 @@ extension WebhookSecretScanningAlertReopened {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSecretScanningAlertReopenedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -46,4 +46,78 @@ extension BillingMethods {
             errors: ["403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.sdkResource()
     }
+
+    /// Gets all budgets for an organization. The authenticated user must be an organization admin or billing manager.
+    /// Each page returns up to 100 budgets.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - page: The page number of the results to fetch.
+    ///   - perPage: The number of results per page (max 100).
+    ///   - scope: Filter budgets by scope type. - `organization`: Budgets scoped to
+    ///     the organization. - `repository`: Budgets scoped to a repository. -
+    ///     `multi_user_customer`: Universal budgets that apply to all users in the
+    ///     organization. - `user`: Budgets scoped to an individual user.
+    ///   - user: Filter consumed amount details for budgets by the specified user
+    ///     login.
+    public static func billingGetAllBudgetsOrgPaginated(
+        config: ClientConfig,
+        org: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        scope: BillingGetAllBudgetsOrgScope? = nil,
+        user: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Budget, Swift.Error> {
+        sdkItems(
+            billingGetAllBudgetsOrgPages(
+                config: config,
+                org: org,
+                page: page,
+                perPage: perPage,
+                scope: scope,
+                user: user,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct BillingGetAllBudgetsOrgPage: Sendable {
+        public let data: GetAllBudgets
+        public let items: [Budget]
+        public let hasMore: Bool
+    }
+
+    public static func billingGetAllBudgetsOrgPages(
+        config: ClientConfig,
+        org: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        scope: BillingGetAllBudgetsOrgScope? = nil,
+        user: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<BillingGetAllBudgetsOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await billingGetAllBudgetsOrg(
+                    config: config,
+                    org: org,
+                    page: pageNumber,
+                    perPage: perPage,
+                    scope: scope,
+                    user: user,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.budgets
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    BillingGetAllBudgetsOrgPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

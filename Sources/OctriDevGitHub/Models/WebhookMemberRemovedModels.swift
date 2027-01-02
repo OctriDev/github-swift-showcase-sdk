@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookMemberRemoved domain models
-
-/// Typed representation of the `WebhookMemberRemoved` API schema.
-public struct WebhookMemberRemoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMemberRemoved: Codable, Sendable {
     public var action: WebhookMemberRemovedAction
-    /// Required object value serialized in the `member` wire field.
+    /// User
     public var member: WebhooksUser?
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -69,7 +65,6 @@ extension WebhookMemberRemoved {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMemberRemovedAction: SdkOpenEnum {
     public let rawValue: String
 

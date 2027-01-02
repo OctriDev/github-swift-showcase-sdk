@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposCreateForAuthenticatedUserOptions: Codable {
+    public struct ReposCreateForAuthenticatedUserOptions: Codable, Sendable {
         public var name: String
         public var description: String?
         public var homepage: String?

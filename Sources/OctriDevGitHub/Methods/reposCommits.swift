@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposListCommitsOptions: Codable {
+    public struct ReposListCommitsOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var sha: String?
@@ -136,5 +136,88 @@ extension ReposMethods {
                 "500": BasicError.self
             ])
         return responseEnvelope.sdkResources()
+    }
+
+    /// **Signature verification object** The response will include a `verification` object that describes the result of
+    /// verifying the commit's signature. The following fields are included in the `verification` object: | Name | Type |
+    /// Description | | ---- | ---- | ----------- | | `verified` | `boolean` | Indicates whether GitHub considers the
+    /// signature in this commit to be verified. | | `reason` | `string` | The reason for verified value. Possible
+    /// values and their meanings are enumerated in table below. | | `signature` | `string` | The signature that was
+    /// extracted from the commit. | | `payload` | `string` | The value that was signed. | | `verified_at` | `string` |
+    /// The date the signature was verified by GitHub. | These are the possible values for `reason` in the
+    /// `verification` object: | Value | Description | | ----- | ----------- | | `expired_key` | The key that made the
+    /// signature is expired. | | `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key
+    /// that made the signature. | | `gpgverify_error` | There was an error communicating with the signature
+    /// verification service. | | `gpgverify_unavailable` | The signature verification service is currently unavailable. | |
+    /// `unsigned` | The object does not include a signature. | | `unknown_signature_type` | A non-PGP signature was
+    /// found in the commit. | | `no_user` | No user was associated with the `committer` email address in the commit. | |
+    /// `unverified_email` | The `committer` email address in the commit was associated with a user, but the email
+    /// address is not verified on their account. | | `bad_email` | The `committer` email address in the commit is not
+    /// included in the identities of the PGP key that made the signature. | | `unknown_key` | The key that made the
+    /// signature has not been registered with any user's account. | | `malformed_signature` | There was an error
+    /// parsing the signature. | | `invalid` | The signature could not be cryptographically verified using the key whose
+    /// key-id was found in the…
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - sha: SHA or branch to start listing commits from. Default: the
+    ///     repository’s default branch (usually `main`).
+    ///   - path: Only commits containing this file path will be returned.
+    ///   - author: GitHub username or email address to use to filter by commit
+    ///     author.
+    ///   - committer: GitHub username or email address to use to filter by commit
+    ///     committer.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`. Due to limitations of Git, timestamps must be
+    ///     between 1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be
+    ///     returned.
+    ///   - until: Only commits before this date will be returned. This is a timestamp
+    ///     in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`. Due to limitations of Git, timestamps must be
+    ///     between 1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be
+    ///     returned.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListCommitsPaginated(
+        config: ClientConfig,
+        options: ReposListCommitsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Commit, Swift.Error> {
+        sdkItems(reposListCommitsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
+    }
+
+    public struct ReposListCommitsPage: Sendable {
+        public let data: [Commit]
+        public let items: [Commit]
+        public let hasMore: Bool
+    }
+
+    public static func reposListCommitsPages(
+        config: ClientConfig,
+        options: ReposListCommitsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListCommitsPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await reposListCommits(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposListCommitsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

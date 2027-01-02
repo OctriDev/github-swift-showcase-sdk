@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerRequestedReviewer: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerRequestedReviewer: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -163,7 +161,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerRequestedRe
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedTeamsItem: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedTeamsItem: Codable, Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String

@@ -3,29 +3,20 @@
 
 import Foundation
 
-// WebhookPullRequestUnassigned domain models
-
-/// Optional object value serialized in the `parent` wire field.
-public struct WebhookPullRequestUnassignedPullRequestRequestedTeamsItemParent: Codable {
+public struct WebhookPullRequestUnassignedPullRequestRequestedTeamsItemParent: Codable, Sendable {
     /// Description of the team
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the team
     public var id: Int
-    /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
     public var membersUrl: String
     /// Name of the team
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Permission that the team will have for its repositories
     public var permission: String
-    /// Required enumerated value serialized in the `privacy` wire field.
     public var privacy: WebhookPullRequestUnassignedPullRequestRequestedTeamsItemParentPrivacy
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
     /// URL for the team
     public var url: String
@@ -94,23 +85,22 @@ extension WebhookPullRequestUnassignedPullRequestRequestedTeamsItemParent {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct WebhookPullRequestUnassignedPullRequestLinks: Codable {
-    /// Required object value serialized in the `comments` wire field.
+public struct WebhookPullRequestUnassignedPullRequestLinks: Codable, Sendable {
+    /// Link
     public var comments: WebhookPullRequestUnassignedPullRequestLinksComments
-    /// Required object value serialized in the `commits` wire field.
+    /// Link
     public var commits: WebhookPullRequestUnassignedPullRequestLinksCommits
-    /// Required object value serialized in the `html` wire field.
+    /// Link
     public var html: WebhookPullRequestUnassignedPullRequestLinksHtml
-    /// Required object value serialized in the `issue` wire field.
+    /// Link
     public var issue: WebhookPullRequestUnassignedPullRequestLinksIssue
-    /// Required object value serialized in the `review_comment` wire field.
+    /// Link
     public var reviewComment: WebhookPullRequestUnassignedPullRequestLinksReviewComment
-    /// Required object value serialized in the `review_comments` wire field.
+    /// Link
     public var reviewComments: WebhookPullRequestUnassignedPullRequestLinksReviewComments
-    /// Required object value serialized in the `self` wire field.
+    /// Link
     public var `self`: WebhookPullRequestUnassignedPullRequestLinksSelf
-    /// Required object value serialized in the `statuses` wire field.
+    /// Link
     public var statuses: WebhookPullRequestUnassignedPullRequestLinksStatuses
 
     enum CodingKeys: String, CodingKey {
@@ -159,17 +149,13 @@ extension WebhookPullRequestUnassignedPullRequestLinks {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct WebhookPullRequestUnassignedPullRequestBase: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct WebhookPullRequestUnassignedPullRequestBase: Codable, Sendable {
     public var label: String?
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A git repository
     public var repo: WebhookPullRequestUnassignedPullRequestBaseRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestUnassignedPullRequestBaseUser?
 
     enum CodingKeys: String, CodingKey {
@@ -206,51 +192,28 @@ extension WebhookPullRequestUnassignedPullRequestBase {
     }
 }
 
-/// Required object value serialized in the `enabled_by` wire field.
-public struct WebhookPullRequestUnassignedPullRequestAutoMergeEnabledBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestUnassignedPullRequestAutoMergeEnabledBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestUnassignedPullRequestAutoMergeEnabledByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -386,17 +349,13 @@ extension WebhookPullRequestUnassignedPullRequestAutoMergeEnabledBy {
     }
 }
 
-/// Required object value serialized in the `head` wire field.
-public struct WebhookPullRequestUnassignedPullRequestHead: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct WebhookPullRequestUnassignedPullRequestHead: Codable, Sendable {
     public var label: String?
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A git repository
     public var repo: WebhookPullRequestUnassignedPullRequestHeadRepo?
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestUnassignedPullRequestHeadUser?
 
     enum CodingKeys: String, CodingKey {
@@ -433,51 +392,28 @@ extension WebhookPullRequestUnassignedPullRequestHead {
     }
 }
 
-/// Required object value serialized in the `user` wire field.
-public struct WebhookPullRequestUnassignedPullRequestUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhookPullRequestUnassignedPullRequestUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestUnassignedPullRequestUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -610,5 +546,79 @@ extension WebhookPullRequestUnassignedPullRequestUser {
         if let value = self.url {
             try sdkValidateUri("url", value)
         }
+    }
+}
+
+public struct WebhookPullRequestUnassigned: Codable, Sendable {
+    public var action: WebhookPullRequestUnassignedAction
+    /// The pull request number.
+    public var number: WebhooksNumber
+    /// Pull Request
+    public var pullRequest: WebhookPullRequestUnassignedPullRequest
+    /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
+    /// the event occurs from activity in a repository.
+    public var repository: RepositoryWebhooks
+    /// A GitHub user.
+    public var sender: SimpleUser
+    /// User
+    public var assignee: WebhooksUserMannequin?
+    /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
+    /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
+    /// "About enterprise accounts."
+    public var enterprise: EnterpriseWebhooks?
+    /// The GitHub App installation. Webhook payloads contain the `installation` property when the event is
+    /// configured for and sent to a GitHub App. For more information, see "Using webhooks with GitHub Apps."
+    public var installation: SimpleInstallation?
+    /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
+    /// for an organization, or when the event occurs from activity in a repository owned by an organization.
+    public var organization: OrganizationSimpleWebhooks?
+
+    enum CodingKeys: String, CodingKey {
+        case action
+        case number
+        case pullRequest = "pull_request"
+        case repository
+        case sender
+        case assignee
+        case enterprise
+        case installation
+        case organization
+    }
+
+    public init(
+        action: WebhookPullRequestUnassignedAction,
+        number: WebhooksNumber,
+        pullRequest: WebhookPullRequestUnassignedPullRequest,
+        repository: RepositoryWebhooks,
+        sender: SimpleUser,
+        assignee: WebhooksUserMannequin? = nil,
+        enterprise: EnterpriseWebhooks? = nil,
+        installation: SimpleInstallation? = nil,
+        organization: OrganizationSimpleWebhooks? = nil
+    ) {
+        self.action = action
+        self.number = number
+        self.pullRequest = pullRequest
+        self.repository = repository
+        self.sender = sender
+        self.assignee = assignee
+        self.enterprise = enterprise
+        self.installation = installation
+        self.organization = organization
+    }
+}
+
+extension WebhookPullRequestUnassigned {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.action = try container.sdkDecodeRequired(.action)
+        self.number = try container.sdkDecodeRequired(.number)
+        self.pullRequest = try container.sdkDecodeRequired(.pullRequest)
+        self.repository = try container.sdkDecodeRequired(.repository)
+        self.sender = try container.sdkDecodeRequired(.sender)
+        self.assignee = try container.sdkDecodeIfPresent(.assignee)
+        self.enterprise = try container.sdkDecodeIfPresent(.enterprise)
+        self.installation = try container.sdkDecodeIfPresent(.installation)
+        self.organization = try container.sdkDecodeIfPresent(.organization)
     }
 }

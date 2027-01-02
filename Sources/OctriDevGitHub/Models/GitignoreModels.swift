@@ -3,14 +3,10 @@
 
 import Foundation
 
-// Gitignore domain models
-
 /// Gitignore Template
-public struct GitignoreTemplate: Codable, SdkResource {
-    /// Required `string` value serialized in the `name` wire field.
+public struct GitignoreTemplate: Codable, Sendable, SdkResource {
     /// - Example: "C"
     public var name: String
-    /// Required `string` value serialized in the `source` wire field.
     /// - Example: "# Object files\n*.o\n\n# Libraries\n*.lib\n*.a\n\n# Shared objects (inc. Windows
     /// DLLs)\n*.dll\n*.so\n*.so.*\n*.dylib\n\n# Executables\n*.exe\n*.out\n*.app\n"
     public var source: String

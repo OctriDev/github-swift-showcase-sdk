@@ -60,4 +60,82 @@ extension ActivityMethods {
             errors: ["401": BasicError.self, "403": BasicError.self, "422": ValidationError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// List all notifications for the current user, sorted by most recently updated.
+    ///
+    /// - Parameters:
+    ///   - all: If `true`, show notifications marked as read.
+    ///   - participating: If `true`, only shows notifications in which the user is
+    ///     directly participating or mentioned.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - before: Only show notifications updated before the given time. This is a
+    ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 50). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func activityListNotificationsForAuthenticatedUserPaginated(
+        config: ClientConfig,
+        all: Bool? = nil,
+        participating: Bool? = nil,
+        since: Date? = nil,
+        before: Date? = nil,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ThreadModel, Swift.Error> {
+        sdkItems(
+            activityListNotificationsForAuthenticatedUserPages(
+                config: config,
+                all: all,
+                participating: participating,
+                since: since,
+                before: before,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityListNotificationsForAuthenticatedUserPage: Sendable {
+        public let data: [ThreadModel]
+        public let items: [ThreadModel]
+        public let hasMore: Bool
+    }
+
+    public static func activityListNotificationsForAuthenticatedUserPages(
+        config: ClientConfig,
+        all: Bool? = nil,
+        participating: Bool? = nil,
+        since: Date? = nil,
+        before: Date? = nil,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListNotificationsForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityListNotificationsForAuthenticatedUser(
+                    config: config,
+                    all: all,
+                    participating: participating,
+                    since: since,
+                    before: before,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ActivityListNotificationsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

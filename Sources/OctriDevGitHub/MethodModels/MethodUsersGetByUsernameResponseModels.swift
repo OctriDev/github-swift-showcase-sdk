@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum UsersGetByUsernameResponse {
+public indirect enum UsersGetByUsernameResponse: Sendable {
     case privateUser(PrivateUser)
     case publicUser(PublicUser)
     /// A member whose `user_view_type` names no branch this SDK knows, kept as received.
@@ -72,7 +72,7 @@ extension UsersGetByUsernameResponse {
 /// Deletes one or more email addresses from your GitHub account. Must contain at least one email address. **Note:**
 /// Alternatively, you can pass a single email address or an `array` of emails addresses directly, but we recommend
 /// that you pass an object using the `emails` key.
-public struct UsersDeleteEmailForAuthenticatedUserRequestBodyObject: Codable {
+public struct UsersDeleteEmailForAuthenticatedUserRequestBodyObject: Codable, Sendable {
     /// Email addresses associated with the GitHub user account.
     public var emails: [String]
 
@@ -94,7 +94,7 @@ extension UsersDeleteEmailForAuthenticatedUserRequestBodyObject {
     }
 }
 
-public indirect enum UsersDeleteAttestationsBulkRequestBody {
+public indirect enum UsersDeleteAttestationsBulkRequestBody: Sendable {
     case usersDeleteAttestationsBulkRequestBodyWithSubjectDigests(
         UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests
     )
@@ -107,9 +107,10 @@ extension UsersDeleteAttestationsBulkRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -130,16 +131,15 @@ extension UsersDeleteAttestationsBulkRequestBody: Codable {
 }
 
 extension UsersDeleteAttestationsBulkRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .usersDeleteAttestationsBulkRequestBodyWithSubjectDigests(value)
-        }
-        if let value = try? container.decode(UsersDeleteAttestationsBulkRequestBodyWithAttestationIds.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .usersDeleteAttestationsBulkRequestBodyWithAttestationIds(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests.self,
+            as: Self.usersDeleteAttestationsBulkRequestBodyWithSubjectDigests
+        )
+        closest.offer(
+            UsersDeleteAttestationsBulkRequestBodyWithAttestationIds.self,
+            as: Self.usersDeleteAttestationsBulkRequestBodyWithAttestationIds
+        )
     }
 }
 
@@ -159,7 +159,7 @@ extension UsersDeleteAttestationsBulkRequestBody {
     }
 }
 
-public struct UsersListAttestationsResponse: Codable {
+public struct UsersListAttestationsResponse: Codable, Sendable {
     public var attestations: [UsersListAttestationsResponseAttestationsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -179,7 +179,7 @@ extension UsersListAttestationsResponse {
 }
 
 /// The bundle of the attestation.
-public struct UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle: Codable {
+public struct UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle: Codable, Sendable {
     public var mediaType: String?
     public var verificationMaterial: [String: JSONValue]?
     public var dsseEnvelope: [String: JSONValue]?
@@ -211,7 +211,7 @@ extension UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBu
 }
 
 /// Information about the current page.
-public struct UsersListAttestationsBulkResponsePageInfo: Codable {
+public struct UsersListAttestationsBulkResponsePageInfo: Codable, Sendable {
     /// Indicates whether there is a next page.
     public var hasNext: Bool?
     /// Indicates whether there is a previous page.
@@ -246,7 +246,7 @@ extension UsersListAttestationsBulkResponsePageInfo {
     }
 }
 
-public struct UsersListAttestationsBulkResponse: Codable {
+public struct UsersListAttestationsBulkResponse: Codable, Sendable {
     /// Mapping of subject digest to bundles.
     public var attestationsSubjectDigests:
         [String: [UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem]?]?
@@ -276,7 +276,7 @@ extension UsersListAttestationsBulkResponse {
     }
 }
 
-public struct UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem: Codable {
+public struct UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem: Codable, Sendable {
     /// The bundle of the attestation.
     public var bundle: UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle?
     public var repositoryId: Int?
@@ -308,7 +308,7 @@ extension UsersListAttestationsBulkResponseAttestationsSubjectDigestsValueItem {
     }
 }
 
-public indirect enum UsersGetByIdResponse {
+public indirect enum UsersGetByIdResponse: Sendable {
     case privateUser(PrivateUser)
     case publicUser(PublicUser)
     /// A member whose `user_view_type` names no branch this SDK knows, kept as received.
@@ -371,7 +371,7 @@ extension UsersGetByIdResponse {
 }
 
 /// The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
-public struct UsersListAttestationsResponseAttestationsItemBundle: Codable {
+public struct UsersListAttestationsResponseAttestationsItemBundle: Codable, Sendable {
     public var mediaType: String?
     public var verificationMaterial: [String: JSONValue]?
     public var dsseEnvelope: [String: JSONValue]?
@@ -402,7 +402,7 @@ extension UsersListAttestationsResponseAttestationsItemBundle {
     }
 }
 
-public indirect enum UsersAddEmailForAuthenticatedUserRequestBody {
+public indirect enum UsersAddEmailForAuthenticatedUserRequestBody: Sendable {
     case usersAddEmailForAuthenticatedUserRequestBodyObject(UsersAddEmailForAuthenticatedUserRequestBodyObject)
     case stringList([String])
     case stringValue(String)
@@ -445,7 +445,7 @@ extension UsersAddEmailForAuthenticatedUserRequestBody: ExpressibleByArrayLitera
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public struct UsersListAttestationsResponseAttestationsItem: Codable {
+public struct UsersListAttestationsResponseAttestationsItem: Codable, Sendable {
     /// The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
     public var bundle: UsersListAttestationsResponseAttestationsItemBundle?
     public var repositoryId: Int?
@@ -482,7 +482,7 @@ extension UsersListAttestationsResponseAttestationsItem {
     }
 }
 
-public indirect enum UsersDeleteEmailForAuthenticatedUserRequestBody {
+public indirect enum UsersDeleteEmailForAuthenticatedUserRequestBody: Sendable {
     case usersDeleteEmailForAuthenticatedUserRequestBodyObject(UsersDeleteEmailForAuthenticatedUserRequestBodyObject)
     case stringList([String])
     case stringValue(String)
@@ -525,7 +525,7 @@ extension UsersDeleteEmailForAuthenticatedUserRequestBody: ExpressibleByArrayLit
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public struct UsersDeleteAttestationsBulkRequestBodyWithAttestationIds: Codable {
+public struct UsersDeleteAttestationsBulkRequestBodyWithAttestationIds: Codable, Sendable {
     /// List of unique IDs associated with the artifact attestations to delete.
     public var attestationIds: [Int]
 
@@ -547,7 +547,7 @@ extension UsersDeleteAttestationsBulkRequestBodyWithAttestationIds {
     }
 }
 
-public struct UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests: Codable {
+public struct UsersDeleteAttestationsBulkRequestBodyWithSubjectDigests: Codable, Sendable {
     /// List of subject digests associated with the artifact attestations to delete.
     public var subjectDigests: [String]
 

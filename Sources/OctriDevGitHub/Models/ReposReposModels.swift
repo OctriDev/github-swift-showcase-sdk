@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReposRepos domain models
-
-public indirect enum ReposCreateDeploymentRequestPayload {
+public indirect enum ReposCreateDeploymentRequestPayload: Sendable {
     case jsonValue([String: JSONValue])
     case stringValue(String)
 }
@@ -38,7 +36,7 @@ extension ReposCreateDeploymentRequestPayload: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum ReposCreateOrUpdateFileContentsConflictError {
+public indirect enum ReposCreateOrUpdateFileContentsConflictError: Sendable {
     case basicError(BasicError)
     case repositoryRuleViolationError(RepositoryRuleViolationError)
 }
@@ -47,9 +45,10 @@ extension ReposCreateOrUpdateFileContentsConflictError: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -70,14 +69,9 @@ extension ReposCreateOrUpdateFileContentsConflictError: Codable {
 }
 
 extension ReposCreateOrUpdateFileContentsConflictError {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(BasicError.self), sdkKeepsEveryKey(value, of: raw) {
-            return .basicError(value)
-        }
-        if let value = try? container.decode(RepositoryRuleViolationError.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRuleViolationError(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(BasicError.self, as: Self.basicError)
+        closest.offer(RepositoryRuleViolationError.self, as: Self.repositoryRuleViolationError)
     }
 }
 
@@ -91,7 +85,7 @@ extension ReposCreateOrUpdateFileContentsConflictError {
     }
 }
 
-public indirect enum ReposGetPagesDeploymentPagesDeploymentId {
+public indirect enum ReposGetPagesDeploymentPagesDeploymentId: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -137,7 +131,7 @@ extension ReposGetPagesDeploymentPagesDeploymentId: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum ReposUpdateInformationAboutPagesSiteRequestSource {
+public indirect enum ReposUpdateInformationAboutPagesSiteRequestSource: Sendable {
     case stringValue(String)
     case reposUpdateInformationAboutPagesSiteRequestSourceObject(
         ReposUpdateInformationAboutPagesSiteRequestSourceObject
@@ -172,11 +166,8 @@ extension ReposUpdateInformationAboutPagesSiteRequestSource: ExpressibleByString
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `ReposDeletePermissionDeniedError` API schema.
-public struct ReposDeletePermissionDeniedError: Codable {
-    /// Optional `string` value serialized in the `message` wire field.
+public struct ReposDeletePermissionDeniedError: Codable, Sendable {
     public var message: String?
-    /// Optional `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -199,7 +190,7 @@ extension ReposDeletePermissionDeniedError {
 }
 
 /// Update the source for the repository. Must include the branch name and path.
-public struct ReposUpdateInformationAboutPagesSiteRequestSourceObject: Codable {
+public struct ReposUpdateInformationAboutPagesSiteRequestSourceObject: Codable, Sendable {
     /// The repository branch used to publish your site's source files.
     public var branch: String
     /// The repository directory that includes the source files for the Pages site. Allowed paths are `/` or

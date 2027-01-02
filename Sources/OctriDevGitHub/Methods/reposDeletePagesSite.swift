@@ -34,41 +34,4 @@ extension ReposMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists builts of a GitHub Pages site. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-    /// to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - owner: The account owner of the repository. The name is not case
-    ///     sensitive.
-    ///   - repo: The name of the repository without the `.git` extension. The name is
-    ///     not case sensitive.
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func reposListPagesBuilds(
-        config: ClientConfig,
-        owner: String,
-        repo: String,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [PageBuild] {
-        let responseEnvelope: SdkResponse<[PageBuild]> = try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/pages/builds"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListPagesBuilds", options: requestOptions)
-        return responseEnvelope.sdkResources()
-    }
 }

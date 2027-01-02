@@ -3,19 +3,11 @@
 
 import Foundation
 
-// WebhookTeamAddedToRepository domain models
-
-/// Required object value serialized in the `license` wire field.
-public struct WebhookTeamAddedToRepositoryRepositoryLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookTeamAddedToRepositoryRepositoryLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -52,7 +44,7 @@ extension WebhookTeamAddedToRepositoryRepositoryLicense {
     }
 }
 
-public indirect enum WebhookTeamAddedToRepositoryRepositoryCreatedAt {
+public indirect enum WebhookTeamAddedToRepositoryRepositoryCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -95,154 +87,91 @@ extension WebhookTeamAddedToRepositoryRepositoryCreatedAt: ExpressibleByIntegerL
 }
 
 /// A git repository
-public struct WebhookTeamAddedToRepositoryRepository: Codable {
-    /// Required `uri-template`-formatted value serialized in the `archive_url` wire field.
+public struct WebhookTeamAddedToRepositoryRepository: Codable, Sendable {
     public var archiveUrl: String
     /// Whether the repository is archived.
     public var archived: Bool
-    /// Required `uri-template`-formatted value serialized in the `assignees_url` wire field.
     public var assigneesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `blobs_url` wire field.
     public var blobsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `branches_url` wire field.
     public var branchesUrl: String
-    /// Required `uri`-formatted value serialized in the `clone_url` wire field.
     public var cloneUrl: String
-    /// Required `uri-template`-formatted value serialized in the `collaborators_url` wire field.
     public var collaboratorsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `compare_url` wire field.
     public var compareUrl: String
-    /// Required `uri-template`-formatted value serialized in the `contents_url` wire field.
     public var contentsUrl: String
-    /// Required `uri`-formatted value serialized in the `contributors_url` wire field.
     public var contributorsUrl: String
-    /// Required API value serialized in the `created_at` wire field.
     public var createdAt: WebhookTeamAddedToRepositoryRepositoryCreatedAt
     /// The default branch of the repository.
     public var defaultBranch: String
-    /// Required `uri`-formatted value serialized in the `deployments_url` wire field.
     public var deploymentsUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `downloads_url` wire field.
     public var downloadsUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `boolean` value serialized in the `fork` wire field.
     public var fork: Bool
-    /// Required `integer` value serialized in the `forks` wire field.
     public var forks: Int
-    /// Required `integer` value serialized in the `forks_count` wire field.
     public var forksCount: Int
-    /// Required `uri`-formatted value serialized in the `forks_url` wire field.
     public var forksUrl: String
-    /// Required `string` value serialized in the `full_name` wire field.
     public var fullName: String
-    /// Required `uri-template`-formatted value serialized in the `git_commits_url` wire field.
     public var gitCommitsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `git_refs_url` wire field.
     public var gitRefsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `git_tags_url` wire field.
     public var gitTagsUrl: String
-    /// Required `uri`-formatted value serialized in the `git_url` wire field.
     public var gitUrl: String
     /// Whether downloads are enabled.
     public var hasDownloads: Bool
     /// Whether issues are enabled.
     public var hasIssues: Bool
-    /// Required `boolean` value serialized in the `has_pages` wire field.
     public var hasPages: Bool
     /// Whether projects are enabled.
     public var hasProjects: Bool
     /// Whether the wiki is enabled.
     public var hasWiki: Bool
-    /// Required `string` value serialized in the `homepage` wire field.
     public var homepage: String?
-    /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
     public var hooksUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the repository
     public var id: Int
-    /// Required `uri-template`-formatted value serialized in the `issue_comment_url` wire field.
     public var issueCommentUrl: String
-    /// Required `uri-template`-formatted value serialized in the `issue_events_url` wire field.
     public var issueEventsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
     public var issuesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
     public var keysUrl: String
-    /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `string` value serialized in the `language` wire field.
     public var language: String?
-    /// Required `uri`-formatted value serialized in the `languages_url` wire field.
     public var languagesUrl: String
-    /// Required object value serialized in the `license` wire field.
+    /// License
     public var license: WebhookTeamAddedToRepositoryRepositoryLicense?
-    /// Required `uri`-formatted value serialized in the `merges_url` wire field.
     public var mergesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `milestones_url` wire field.
     public var milestonesUrl: String
-    /// Required `uri`-formatted value serialized in the `mirror_url` wire field.
     public var mirrorUrl: String?
     /// The name of the repository.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
     public var notificationsUrl: String
-    /// Required `integer` value serialized in the `open_issues` wire field.
     public var openIssues: Int
-    /// Required `integer` value serialized in the `open_issues_count` wire field.
     public var openIssuesCount: Int
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookTeamAddedToRepositoryRepositoryOwner?
     /// Whether the repository is private or public.
     public var `private`: Bool
-    /// Required `uri-template`-formatted value serialized in the `pulls_url` wire field.
     public var pullsUrl: String
-    /// Required API value serialized in the `pushed_at` wire field.
     public var pushedAt: WebhookTeamAddedToRepositoryRepositoryPushedAt?
-    /// Required `uri-template`-formatted value serialized in the `releases_url` wire field.
     public var releasesUrl: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `ssh_url` wire field.
     public var sshUrl: String
-    /// Required `integer` value serialized in the `stargazers_count` wire field.
     public var stargazersCount: Int
-    /// Required `uri`-formatted value serialized in the `stargazers_url` wire field.
     public var stargazersUrl: String
-    /// Required `uri-template`-formatted value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
-    /// Required `uri`-formatted value serialized in the `subscribers_url` wire field.
     public var subscribersUrl: String
-    /// Required `uri`-formatted value serialized in the `subscription_url` wire field.
     public var subscriptionUrl: String
-    /// Required `uri`-formatted value serialized in the `svn_url` wire field.
     public var svnUrl: String
-    /// Required `uri`-formatted value serialized in the `tags_url` wire field.
     public var tagsUrl: String
-    /// Required `uri`-formatted value serialized in the `teams_url` wire field.
     public var teamsUrl: String
-    /// Required array value serialized in the `topics` wire field.
     public var topics: [String]
-    /// Required `uri-template`-formatted value serialized in the `trees_url` wire field.
     public var treesUrl: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required enumerated value serialized in the `visibility` wire field.
     public var visibility: WebhookTeamAddedToRepositoryRepositoryVisibility
-    /// Required `integer` value serialized in the `watchers` wire field.
     public var watchers: Int
-    /// Required `integer` value serialized in the `watchers_count` wire field.
     public var watchersCount: Int
     /// Whether to allow auto-merge for pull requests.
     public var allowAutoMerge: Bool? = .none
@@ -254,7 +183,6 @@ public struct WebhookTeamAddedToRepositoryRepository: Codable {
     public var allowRebaseMerge: Bool? = .none
     /// Whether to allow squash merges for pull requests.
     public var allowSquashMerge: Bool? = .none
-    /// Optional `boolean` value serialized in the `allow_update_branch` wire field.
     public var allowUpdateBranch: Bool? = .none
     /// The custom properties that were defined for the repository. The keys are the custom property names, and the
     /// values are the corresponding custom property values.
@@ -263,19 +191,12 @@ public struct WebhookTeamAddedToRepositoryRepository: Codable {
     public var deleteBranchOnMerge: Bool? = .none
     /// Returns whether or not this repository is disabled.
     public var disabled: Bool? = .none
-    /// Optional `boolean` value serialized in the `is_template` wire field.
     public var isTemplate: Bool? = .none
-    /// Optional `string` value serialized in the `master_branch` wire field.
     public var primaryBranch: String? = .none
-    /// Optional `string` value serialized in the `organization` wire field.
     public var organization: String? = .none
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: WebhookTeamAddedToRepositoryRepositoryPermissions? = .none
-    /// Optional `boolean` value serialized in the `public` wire field.
     public var `public`: Bool? = .none
-    /// Optional `string` value serialized in the `role_name` wire field.
     public var roleName: String? = .none
-    /// Optional `integer` value serialized in the `stargazers` wire field.
     public var stargazers: Int? = .none
 
     init(
@@ -523,5 +444,106 @@ extension WebhookTeamAddedToRepositoryRepository {
         case `public`
         case roleName = "role_name"
         case stargazers
+    }
+}
+
+extension WebhookTeamAddedToRepositoryRepository {
+    // swiftlint:disable:next function_body_length
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            sdkRequiredFields: try container.sdkDecodeRequired(.archiveUrl),
+            archived: try container.sdkDecodeRequired(.archived),
+            assigneesUrl: try container.sdkDecodeRequired(.assigneesUrl),
+            blobsUrl: try container.sdkDecodeRequired(.blobsUrl),
+            branchesUrl: try container.sdkDecodeRequired(.branchesUrl),
+            cloneUrl: try container.sdkDecodeRequired(.cloneUrl),
+            collaboratorsUrl: try container.sdkDecodeRequired(.collaboratorsUrl),
+            commentsUrl: try container.sdkDecodeRequired(.commentsUrl),
+            commitsUrl: try container.sdkDecodeRequired(.commitsUrl),
+            compareUrl: try container.sdkDecodeRequired(.compareUrl),
+            contentsUrl: try container.sdkDecodeRequired(.contentsUrl),
+            contributorsUrl: try container.sdkDecodeRequired(.contributorsUrl),
+            createdAt: try container.sdkDecodeRequired(.createdAt),
+            defaultBranch: try container.sdkDecodeRequired(.defaultBranch),
+            deploymentsUrl: try container.sdkDecodeRequired(.deploymentsUrl),
+            description: try container.sdkDecodeIfPresent(.description),
+            downloadsUrl: try container.sdkDecodeRequired(.downloadsUrl),
+            eventsUrl: try container.sdkDecodeRequired(.eventsUrl),
+            fork: try container.sdkDecodeRequired(.fork),
+            forks: try container.sdkDecodeRequired(.forks),
+            forksCount: try container.sdkDecodeRequired(.forksCount),
+            forksUrl: try container.sdkDecodeRequired(.forksUrl),
+            fullName: try container.sdkDecodeRequired(.fullName),
+            gitCommitsUrl: try container.sdkDecodeRequired(.gitCommitsUrl),
+            gitRefsUrl: try container.sdkDecodeRequired(.gitRefsUrl),
+            gitTagsUrl: try container.sdkDecodeRequired(.gitTagsUrl),
+            gitUrl: try container.sdkDecodeRequired(.gitUrl),
+            hasDownloads: try container.sdkDecodeRequired(.hasDownloads),
+            hasIssues: try container.sdkDecodeRequired(.hasIssues),
+            hasPages: try container.sdkDecodeRequired(.hasPages),
+            hasProjects: try container.sdkDecodeRequired(.hasProjects),
+            hasWiki: try container.sdkDecodeRequired(.hasWiki),
+            homepage: try container.sdkDecodeIfPresent(.homepage),
+            hooksUrl: try container.sdkDecodeRequired(.hooksUrl),
+            htmlUrl: try container.sdkDecodeRequired(.htmlUrl),
+            id: try container.sdkDecodeRequired(.id),
+            issueCommentUrl: try container.sdkDecodeRequired(.issueCommentUrl),
+            issueEventsUrl: try container.sdkDecodeRequired(.issueEventsUrl),
+            issuesUrl: try container.sdkDecodeRequired(.issuesUrl),
+            keysUrl: try container.sdkDecodeRequired(.keysUrl),
+            labelsUrl: try container.sdkDecodeRequired(.labelsUrl),
+            language: try container.sdkDecodeIfPresent(.language),
+            languagesUrl: try container.sdkDecodeRequired(.languagesUrl),
+            license: try container.sdkDecodeIfPresent(.license),
+            mergesUrl: try container.sdkDecodeRequired(.mergesUrl),
+            milestonesUrl: try container.sdkDecodeRequired(.milestonesUrl),
+            mirrorUrl: try container.sdkDecodeIfPresent(.mirrorUrl),
+            name: try container.sdkDecodeRequired(.name),
+            nodeId: try container.sdkDecodeRequired(.nodeId),
+            notificationsUrl: try container.sdkDecodeRequired(.notificationsUrl),
+            openIssues: try container.sdkDecodeRequired(.openIssues),
+            openIssuesCount: try container.sdkDecodeRequired(.openIssuesCount),
+            owner: try container.sdkDecodeIfPresent(.owner),
+            `private`: try container.sdkDecodeRequired(.`private`),
+            pullsUrl: try container.sdkDecodeRequired(.pullsUrl),
+            pushedAt: try container.sdkDecodeIfPresent(.pushedAt),
+            releasesUrl: try container.sdkDecodeRequired(.releasesUrl),
+            size: try container.sdkDecodeRequired(.size),
+            sshUrl: try container.sdkDecodeRequired(.sshUrl),
+            stargazersCount: try container.sdkDecodeRequired(.stargazersCount),
+            stargazersUrl: try container.sdkDecodeRequired(.stargazersUrl),
+            statusesUrl: try container.sdkDecodeRequired(.statusesUrl),
+            subscribersUrl: try container.sdkDecodeRequired(.subscribersUrl),
+            subscriptionUrl: try container.sdkDecodeRequired(.subscriptionUrl),
+            svnUrl: try container.sdkDecodeRequired(.svnUrl),
+            tagsUrl: try container.sdkDecodeRequired(.tagsUrl),
+            teamsUrl: try container.sdkDecodeRequired(.teamsUrl),
+            topics: try container.sdkDecodeRequired(.topics),
+            treesUrl: try container.sdkDecodeRequired(.treesUrl),
+            updatedAt: try container.sdkDecodeRequired(.updatedAt),
+            url: try container.sdkDecodeRequired(.url),
+            visibility: try container.sdkDecodeRequired(.visibility),
+            watchers: try container.sdkDecodeRequired(.watchers),
+            watchersCount: try container.sdkDecodeRequired(.watchersCount)
+        )
+        self.allowAutoMerge = try container.sdkDecodeIfPresent(.allowAutoMerge)
+        self.allowForking = try container.sdkDecodeIfPresent(.allowForking)
+        self.allowMergeCommit = try container.sdkDecodeIfPresent(.allowMergeCommit)
+        self.allowRebaseMerge = try container.sdkDecodeIfPresent(.allowRebaseMerge)
+        self.allowSquashMerge = try container.sdkDecodeIfPresent(.allowSquashMerge)
+        self.allowUpdateBranch = try container.sdkDecodeIfPresent(.allowUpdateBranch)
+        self.customProperties = try container.sdkDecodeIfPresent(.customProperties)
+        self.deleteBranchOnMerge = try container.sdkDecodeIfPresent(.deleteBranchOnMerge)
+        self.disabled = try container.sdkDecodeIfPresent(.disabled)
+        self.isTemplate = try container.sdkDecodeIfPresent(.isTemplate)
+        self.primaryBranch = try container.sdkDecodeIfPresent(.primaryBranch)
+        self.organization = try container.sdkDecodeIfPresent(.organization)
+        self.permissions = try container.sdkDecodeIfPresent(.permissions)
+        self.`public` = try container.sdkDecodeIfPresent(.`public`)
+        self.roleName = try container.sdkDecodeIfPresent(.roleName)
+        self.stargazers = try container.sdkDecodeIfPresent(.stargazers)
+        try sdkValidateConstraintsFromCloneUrl()
+        try sdkValidateConstraintsFromStargazersUrl()
     }
 }

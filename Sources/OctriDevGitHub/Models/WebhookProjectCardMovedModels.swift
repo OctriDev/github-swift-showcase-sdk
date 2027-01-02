@@ -3,35 +3,19 @@
 
 import Foundation
 
-// WebhookProjectCardMoved domain models
-
-/// Required object value serialized in the `project_card` wire field.
-public struct WebhookProjectCardMovedProjectCard: Codable {
-    /// Required `number` value serialized in the `after_id` wire field.
+public struct WebhookProjectCardMovedProjectCard: Codable, Sendable {
     public var afterId: Double?
-    /// Required `boolean` value serialized in the `archived` wire field.
     public var archived: Bool
-    /// Required `integer` value serialized in the `column_id` wire field.
     public var columnId: Int
-    /// Required `string` value serialized in the `column_url` wire field.
     public var columnUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required object value serialized in the `creator` wire field.
     public var creator: WebhookProjectCardMovedProjectCardCreator?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `note` wire field.
     public var note: String?
-    /// Required `string` value serialized in the `project_url` wire field.
     public var projectUrl: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Optional `uri`-formatted value serialized in the `content_url` wire field.
     public var contentUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -106,15 +90,11 @@ extension WebhookProjectCardMovedProjectCard {
     }
 }
 
-/// Typed representation of the `WebhookProjectCardMoved` API schema.
-public struct WebhookProjectCardMoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectCardMoved: Codable, Sendable {
     public var action: WebhookProjectCardMovedAction
-    /// Required object value serialized in the `project_card` wire field.
     public var projectCard: WebhookProjectCardMovedProjectCard
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Optional object value serialized in the `changes` wire field.
     public var changes: WebhookProjectCardMovedChanges?
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -176,43 +156,24 @@ extension WebhookProjectCardMoved {
     }
 }
 
-/// Required object value serialized in the `creator` wire field.
-public struct WebhookProjectCardMovedProjectCardCreator: Codable {
-    /// Optional `string` value serialized in the `avatar_url` wire field.
+public struct WebhookProjectCardMovedProjectCardCreator: Codable, Sendable {
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -301,9 +262,7 @@ extension WebhookProjectCardMovedProjectCardCreator {
     }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookProjectCardMovedChanges: Codable {
-    /// Required object value serialized in the `column_id` wire field.
+public struct WebhookProjectCardMovedChanges: Codable, Sendable {
     public var columnId: WebhookProjectCardMovedChangesColumnId
 
     enum CodingKeys: String, CodingKey {
@@ -322,9 +281,7 @@ extension WebhookProjectCardMovedChanges {
     }
 }
 
-/// Required object value serialized in the `column_id` wire field.
-public struct WebhookProjectCardMovedChangesColumnId: Codable {
-    /// Required `integer` value serialized in the `from` wire field.
+public struct WebhookProjectCardMovedChangesColumnId: Codable, Sendable {
     public var from: Int
 
     enum CodingKeys: String, CodingKey {
@@ -343,7 +300,6 @@ extension WebhookProjectCardMovedChangesColumnId {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectCardMovedAction: SdkOpenEnum {
     public let rawValue: String
 

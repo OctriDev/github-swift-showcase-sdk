@@ -9,7 +9,7 @@ import Foundation
 
 /// A summary representation of an automation including repository identity (used in cross-repository list
 /// responses).
-public struct AgentAutomationsListAutomationsResponseItem: Codable {
+public struct AgentAutomationsListAutomationsResponseItem: Codable, Sendable {
     /// The unique identifier of the automation.
     public var id: String
     /// Repository identity for an automation in cross-repository list responses.
@@ -139,7 +139,7 @@ public struct AgentAutomationsListAutomationsResponseItemWriteScope: SdkOpenEnum
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewRequested: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestReviewRequested: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -203,7 +203,7 @@ public typealias AgentAutomationsListAvailableAutomationToolsResponseItemToolsLi
 
 /// A CMC-controlled presentation category for Automation tools. Clients must not depend on group identifiers,
 /// membership, or ordering remaining stable.
-public struct AgentAutomationsListAvailableAutomationToolsResponseItem: Codable {
+public struct AgentAutomationsListAvailableAutomationToolsResponseItem: Codable, Sendable {
     /// A presentation-category identifier controlled by CMC.
     public var id: String
     /// The human-readable group title.
@@ -233,7 +233,7 @@ extension AgentAutomationsListAvailableAutomationToolsResponseItem {
     }
 }
 
-public struct AgentAutomationsGetRepoAutomationResponseTriggersIssueComment: Codable {
+public struct AgentAutomationsGetRepoAutomationResponseTriggersIssueComment: Codable, Sendable {
     /// A case-insensitive substring matched against the event body.
     public var bodySubstring: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -285,7 +285,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRunConcl
     public static let failure: Self = "failure"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRun: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersWorkflowRun: Codable, Sendable {
     /// Workflow names matched against the name in each workflow YAML file.
     public var workflows: [String]
     /// Workflow conclusions to match. The current trigger supports failure.
@@ -360,7 +360,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestComme
     public static let reviewComment: Self = "review_comment"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestComment: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestComment: Codable, Sendable {
     /// Pull request conversation and inline review comment types to match.
     public var commentTypes: AgentAutomationsEditRepoAutomationResponseTriggersPullRequestCommentCommentTypesList
     /// A case-insensitive substring matched against the event body.
@@ -421,7 +421,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionC
     public static let reply: Self = "reply"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionComment: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionComment: Codable, Sendable {
     /// Top-level discussion comments and replies to match. Omit to match both.
     public var commentTypes: AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesList?
     /// Discussion category names matched case-insensitively.
@@ -485,7 +485,7 @@ public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersDiscussionC
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersPullRequestAssigned: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.

@@ -8,11 +8,11 @@ import Foundation
 #endif
 
 extension CopilotNamespace {
-/// Sets the policy for Copilot cloud agent usage across an enterprise. Enterprise owners can configure whether Copilot
-/// cloud agent is enabled for all organizations, disabled for all organizations, configured by individual organization
-/// admins, or enabled for selected organizations only. Only enterprise owners can set the coding agent policy for their
-/// enterprise. OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or
-/// `admin:enterprise` scopes to use this endpoint.
+    /// Sets the policy for Copilot cloud agent usage across an enterprise. Enterprise owners can configure whether
+    /// Copilot cloud agent is enabled for all organizations, disabled for all organizations, configured by individual
+    /// organization admins, or enabled for selected organizations only. Only enterprise owners can set the coding agent
+    /// policy for their enterprise. OAuth app tokens and personal access tokens (classic) need either the
+    /// `manage_billing:copilot` or `admin:enterprise` scopes to use this endpoint.
     @discardableResult
     public func setEnterpriseCodingAgentPolicy(
         enterprise: String,
@@ -27,12 +27,12 @@ extension CopilotNamespace {
         )
     }
 
-/// Enables Copilot cloud agent for the specified organizations within the enterprise. The enterprise's coding agent
-/// policy must be set to `enabled_for_selected_orgs` before using this endpoint. Organizations can be specified by
-/// login or matched via custom properties. Only organizations that have Copilot enabled and belong to the enterprise
-/// will be affected. Only enterprise owners can add organizations to the coding agent policy. OAuth app tokens and
-/// personal access tokens (classic) need either the `manage_billing:copilot` or `admin:enterprise` scopes to use this
-/// endpoint.
+    /// Enables Copilot cloud agent for the specified organizations within the enterprise. The enterprise's coding agent
+    /// policy must be set to `enabled_for_selected_orgs` before using this endpoint. Organizations can be specified by
+    /// login or matched via custom properties. Only organizations that have Copilot enabled and belong to the
+    /// enterprise will be affected. Only enterprise owners can add organizations to the coding agent policy. OAuth app
+    /// tokens and personal access tokens (classic) need either the `manage_billing:copilot` or `admin:enterprise`
+    /// scopes to use this endpoint.
     @discardableResult
     public func addOrganizationsToEnterpriseCodingAgentPolicy(
         enterprise: String,
@@ -49,12 +49,12 @@ extension CopilotNamespace {
         )
     }
 
-/// Disables Copilot cloud agent for the specified organizations within the enterprise. The enterprise's coding agent
-/// policy must be set to `enabled_for_selected_orgs` before using this endpoint. Organizations can be specified by
-/// login or matched via custom properties. Only organizations that have Copilot enabled and belong to the enterprise
-/// will be affected. Only enterprise owners can remove organizations from the coding agent policy. OAuth app tokens and
-/// personal access tokens (classic) need either the `manage_billing:copilot` or `admin:enterprise` scopes to use this
-/// endpoint.
+    /// Disables Copilot cloud agent for the specified organizations within the enterprise. The enterprise's coding
+    /// agent policy must be set to `enabled_for_selected_orgs` before using this endpoint. Organizations can be
+    /// specified by login or matched via custom properties. Only organizations that have Copilot enabled and belong to
+    /// the enterprise will be affected. Only enterprise owners can remove organizations from the coding agent policy.
+    /// OAuth app tokens and personal access tokens (classic) need either the `manage_billing:copilot` or
+    /// `admin:enterprise` scopes to use this endpoint.
     @discardableResult
     public func removeOrganizationsFromEnterpriseCodingAgentPolicy(
         enterprise: String,

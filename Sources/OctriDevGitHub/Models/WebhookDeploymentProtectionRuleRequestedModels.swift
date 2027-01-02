@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookDeploymentProtectionRuleRequested domain models
-
-/// Typed representation of the `WebhookDeploymentProtectionRuleRequested` API schema.
-public struct WebhookDeploymentProtectionRuleRequested: Codable {
-    /// Optional enumerated value serialized in the `action` wire field.
+public struct WebhookDeploymentProtectionRuleRequested: Codable, Sendable {
     public var action: WebhookDeploymentProtectionRuleRequestedAction?
     /// The name of the environment that has the deployment protection rule.
     public var environment: String?
@@ -23,7 +19,6 @@ public struct WebhookDeploymentProtectionRuleRequested: Codable {
     public var deploymentCallbackUrl: String?
     /// A request for a specific ref(branch,sha,tag) to be deployed
     public var deployment: NullableDeployment?
-    /// Optional array value serialized in the `pull_requests` wire field.
     public var pullRequests: [PullRequest]?
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -105,7 +100,6 @@ extension WebhookDeploymentProtectionRuleRequested {
     }
 }
 
-/// Optional enumerated value serialized in the `action` wire field.
 public struct WebhookDeploymentProtectionRuleRequestedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CopilotSpacesListResourcesForOrgResponse: Codable {
+public struct CopilotSpacesListResourcesForOrgResponse: Codable, Sendable {
     /// The list of resources attached to this Copilot Space.
     public var resources: [CopilotSpaceResource]
 
@@ -27,7 +27,7 @@ extension CopilotSpacesListResourcesForOrgResponse {
     }
 }
 
-public struct CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem: Codable {
+public struct CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItem: Codable, Sendable {
     /// The type of resource.
     public var resourceType: CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItemResourceType?
     /// Metadata specific to the resource type.
@@ -70,7 +70,7 @@ public struct CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItemResourc
     public static let uploadedTextFile: Self = "uploaded_text_file"
 }
 
-public struct CopilotSpacesListForOrgResponse: Codable {
+public struct CopilotSpacesListForOrgResponse: Codable, Sendable {
     /// The list of Copilot Spaces on this page of results.
     public var spaces: [CopilotSpace]
 
@@ -91,7 +91,7 @@ extension CopilotSpacesListForOrgResponse {
 }
 
 /// Metadata specific to the resource type.
-public struct CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata: Codable {
+public struct CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata: Codable, Sendable {
     /// Repository ID for repository or file resources.
     public var repositoryId: Int?
     /// File path for file resources.
@@ -137,7 +137,7 @@ extension CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemMetadata {
     }
 }
 
-public struct CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem: Codable {
+public struct CopilotSpacesCreateForUserRequestBodyResourcesAttributesItem: Codable, Sendable {
     /// The type of resource.
     public var resourceType: CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResourceType?
     /// Metadata specific to the resource type.
@@ -180,7 +180,7 @@ public struct CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemResour
     public static let uploadedTextFile: Self = "uploaded_text_file"
 }
 
-public struct CopilotSpacesListCollaboratorsForOrgResponse: Codable {
+public struct CopilotSpacesListCollaboratorsForOrgResponse: Codable, Sendable {
     /// The list of collaborators for this Copilot Space.
     public var collaborators: [CopilotSpaceCollaborator]
 
@@ -201,7 +201,7 @@ extension CopilotSpacesListCollaboratorsForOrgResponse {
 }
 
 /// Metadata specific to the resource type.
-public struct CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItemMetadata: Codable {
+public struct CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItemMetadata: Codable, Sendable {
     /// Repository ID for repository or file resources.
     public var repositoryId: Int?
     /// File path for file resources.
@@ -247,7 +247,7 @@ extension CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItemMetadata {
     }
 }
 
-public struct CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem: Codable {
+public struct CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItem: Codable, Sendable {
     /// The type of resource.
     public var resourceType: CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItemResourceType?
     /// Metadata specific to the resource type.
@@ -291,7 +291,7 @@ public struct CopilotSpacesUpdateForOrgRequestBodyResourcesAttributesItemResourc
 }
 
 /// Metadata specific to the resource type.
-public struct CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata: Codable {
+public struct CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata: Codable, Sendable {
     /// Repository ID for repository or file resources.
     public var repositoryId: Int?
     /// File path for file resources.
@@ -338,7 +338,7 @@ extension CopilotSpacesCreateForUserRequestBodyResourcesAttributesItemMetadata {
 }
 
 /// Metadata specific to the resource type.
-public struct CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItemMetadata: Codable {
+public struct CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItemMetadata: Codable, Sendable {
     /// Repository ID for repository or file resources.
     public var repositoryId: Int?
     /// File path for file resources.
@@ -384,7 +384,7 @@ extension CopilotSpacesCreateForOrgRequestBodyResourcesAttributesItemMetadata {
     }
 }
 
-public struct CopilotSpacesListResourcesForUserResponse: Codable {
+public struct CopilotSpacesListResourcesForUserResponse: Codable, Sendable {
     /// The list of resources attached to this Copilot Space.
     public var resources: [CopilotSpaceResource]
 
@@ -404,7 +404,7 @@ extension CopilotSpacesListResourcesForUserResponse {
     }
 }
 
-public struct CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem: Codable {
+public struct CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItem: Codable, Sendable {
     /// The type of resource.
     public var resourceType: CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResourceType?
     /// Metadata specific to the resource type.
@@ -447,7 +447,7 @@ public struct CopilotSpacesUpdateForUserRequestBodyResourcesAttributesItemResour
     public static let uploadedTextFile: Self = "uploaded_text_file"
 }
 
-public struct CopilotSpacesListForUserResponse: Codable {
+public struct CopilotSpacesListForUserResponse: Codable, Sendable {
     /// The list of Copilot Spaces on this page of results.
     public var spaces: [CopilotSpace]
 
@@ -467,7 +467,7 @@ extension CopilotSpacesListForUserResponse {
     }
 }
 
-public struct CopilotSpacesListCollaboratorsForUserResponse: Codable {
+public struct CopilotSpacesListCollaboratorsForUserResponse: Codable, Sendable {
     /// The list of collaborators for this Copilot Space.
     public var collaborators: [CopilotSpaceCollaborator]
 

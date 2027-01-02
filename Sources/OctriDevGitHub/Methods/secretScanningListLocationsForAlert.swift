@@ -57,4 +57,80 @@ extension SecretScanningMethods {
             errors: ["503": ServiceUnavailable.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists all locations for a given secret scanning alert for an eligible repository. The authenticated user must be
+    /// an administrator for the repository or for the organization that owns the repository to use this endpoint. OAuth
+    /// app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint.
+    /// If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - alertNumber: The number that identifies an alert. You can find this at the
+    ///     end of the URL for a code scanning alert within GitHub, and in the `number`
+    ///     field in the response from the `GET
+    ///     /repos/{owner}/{repo}/code-scanning/alerts` operation.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func secretScanningListLocationsForAlertPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        alertNumber: AlertNumber,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SecretScanningLocation, Swift.Error> {
+        sdkItems(
+            secretScanningListLocationsForAlertPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                alertNumber: alertNumber,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct SecretScanningListLocationsForAlertPage: Sendable {
+        public let data: [SecretScanningLocation]
+        public let items: [SecretScanningLocation]
+        public let hasMore: Bool
+    }
+
+    public static func secretScanningListLocationsForAlertPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        alertNumber: AlertNumber,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SecretScanningListLocationsForAlertPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await secretScanningListLocationsForAlert(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    alertNumber: alertNumber,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    SecretScanningListLocationsForAlertPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

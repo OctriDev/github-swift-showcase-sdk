@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension IssuesMethods {
-    public struct IssuesUpdateOptions: Codable {
+    public struct IssuesUpdateOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var issueNumber: Int

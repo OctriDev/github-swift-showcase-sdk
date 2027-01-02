@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhooksIssue domain models
-
-/// Required object value serialized in the `user` wire field.
-public struct WebhooksIssueUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhooksIssueUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhooksIssueUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,51 +160,28 @@ extension WebhooksIssueUser {
     }
 }
 
-/// Optional object value serialized in the `assignee` wire field.
-public struct WebhooksIssueAssignee: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhooksIssueAssignee: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhooksIssueAssigneeType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -365,27 +317,16 @@ extension WebhooksIssueAssignee {
     }
 }
 
-/// Required object value serialized in the `reactions` wire field.
-public struct WebhooksIssueReactions: Codable {
-    /// Required `integer` value serialized in the `+1` wire field.
+public struct WebhooksIssueReactions: Codable, Sendable {
     public var plus1: Int
-    /// Required `integer` value serialized in the `-1` wire field.
     public var minus1: Int
-    /// Required `integer` value serialized in the `confused` wire field.
     public var confused: Int
-    /// Required `integer` value serialized in the `eyes` wire field.
     public var eyes: Int
-    /// Required `integer` value serialized in the `heart` wire field.
     public var heart: Int
-    /// Required `integer` value serialized in the `hooray` wire field.
     public var hooray: Int
-    /// Required `integer` value serialized in the `laugh` wire field.
     public var laugh: Int
-    /// Required `integer` value serialized in the `rocket` wire field.
     public var rocket: Int
-    /// Required `integer` value serialized in the `total_count` wire field.
     public var totalCount: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -444,7 +385,6 @@ extension WebhooksIssueReactions {
     }
 }
 
-/// Optional enumerated value serialized in the `environments` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsEnvironments: SdkOpenEnum {
     public let rawValue: String
 
@@ -454,7 +394,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsEnvironments: SdkOpen
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `repository_projects` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsRepositoryProjects: SdkOpenEnum {
     public let rawValue: String
 
@@ -464,7 +403,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsRepositoryProjects: S
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `metadata` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsMetadata: SdkOpenEnum {
     public let rawValue: String
 
@@ -474,7 +412,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsMetadata: SdkOpenEnum
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `pages` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsPages: SdkOpenEnum {
     public let rawValue: String
 
@@ -484,7 +421,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsPages: SdkOpenEnum {
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `security_events` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsSecurityEvents: SdkOpenEnum {
     public let rawValue: String
 
@@ -494,7 +430,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsSecurityEvents: SdkOp
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `keys` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsKeys: SdkOpenEnum {
     public let rawValue: String
 
@@ -504,7 +439,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsKeys: SdkOpenEnum {
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `organization_administration` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsOrganizationAdministration: SdkOpenEnum {
     public let rawValue: String
 
@@ -524,7 +458,6 @@ public struct WebhooksIssueMilestoneState: SdkOpenEnum {
     public static let closed: Self = "closed"
 }
 
-/// Optional enumerated value serialized in the `workflows` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsWorkflows: SdkOpenEnum {
     public let rawValue: String
 
@@ -534,7 +467,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsWorkflows: SdkOpenEnu
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `statuses` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsStatuses: SdkOpenEnum {
     public let rawValue: String
 
@@ -544,7 +476,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsStatuses: SdkOpenEnum
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `issues` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsIssues: SdkOpenEnum {
     public let rawValue: String
 
@@ -554,7 +485,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsIssues: SdkOpenEnum {
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhooksIssueCommentUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -566,7 +496,6 @@ public struct WebhooksIssueCommentUserType: SdkOpenEnum {
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Optional enumerated value serialized in the `checks` wire field.
 public struct WebhooksIssuePerformedViaGithubAppPermissionsChecks: SdkOpenEnum {
     public let rawValue: String
 
@@ -576,7 +505,6 @@ public struct WebhooksIssuePerformedViaGithubAppPermissionsChecks: SdkOpenEnum {
     public static let write: Self = "write"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhooksIssuePerformedViaGithubAppOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -585,4 +513,62 @@ public struct WebhooksIssuePerformedViaGithubAppOwnerType: SdkOpenEnum {
     public static let bot: Self = "Bot"
     public static let user: Self = "User"
     public static let organization: Self = "Organization"
+}
+
+public struct WebhooksIssuePerformedViaGithubAppPermissionsOrganizationSecrets: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let read: Self = "read"
+    public static let write: Self = "write"
+}
+
+public struct WebhooksIssueActiveLockReason: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let resolved: Self = "resolved"
+    public static let offTopic: Self = "off-topic"
+    public static let tooHeated: Self = "too heated"
+    public static let spam: Self = "spam"
+}
+
+public struct WebhooksIssuePerformedViaGithubAppPermissionsSecretScanningAlerts: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let read: Self = "read"
+    public static let write: Self = "write"
+}
+
+public struct WebhooksIssuePerformedViaGithubAppPermissionsOrganizationHooks: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let read: Self = "read"
+    public static let write: Self = "write"
+}
+
+public struct WebhooksIssuePerformedViaGithubAppPermissionsOrganizationPackages: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let read: Self = "read"
+    public static let write: Self = "write"
+}
+
+public struct WebhooksIssueAssigneeType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
+    public static let mannequin: Self = "Mannequin"
 }

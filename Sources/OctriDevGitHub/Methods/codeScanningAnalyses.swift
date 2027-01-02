@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension CodeScanningMethods {
-    public struct CodeScanningListRecentAnalysesOptions: Codable {
+    public struct CodeScanningListRecentAnalysesOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var toolName: CodeScanningAnalysisToolName?
@@ -112,5 +112,79 @@ extension CodeScanningMethods {
             options: requestOptions,
             errors: ["403": BasicError.self, "404": BasicError.self, "503": ServiceUnavailable.self])
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists the details of all code scanning analyses for a repository, starting with the most recent. The response is
+    /// paginated and you can use the `page` and `per_page` parameters to list the analyses you're interested in. By
+    /// default 30 analyses are listed per page. The `rules_count` field in the response give the number of rules that
+    /// were run in the analysis. For very old analyses this data is not available, and `0` is returned in this field. >
+    /// [!WARNING] > **Closing down notice:** The `tool_name` field is closing down and will, in future, not be included
+    /// in the response for this endpoint. The example response reflects this change. The tool name can now be found
+    /// inside the `tool` field. OAuth app tokens and personal access tokens (classic) need the `security_events` scope
+    /// to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with
+    /// only public repositories.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - toolName: The name of a code scanning tool. Only results by this tool will
+    ///     be listed. You can specify the tool by using either `tool_name` or
+    ///     `tool_guid`, but not both.
+    ///   - toolGuid: The GUID of a code scanning tool. Only results by this tool will
+    ///     be listed. Note that some code scanning tools may not include a GUID in
+    ///     their analysis data. You can specify the tool by using either `tool_guid` or
+    ///     `tool_name`, but not both.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - pr: The number of the pull request for the results you want to list.
+    ///   - ref: The Git reference for the analyses you want to list. The `ref` for a
+    ///     branch can be formatted either as `refs/heads/<branch name>` or simply
+    ///     `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
+    ///   - sarifId: Filter analyses belonging to the same SARIF upload.
+    ///   - direction: The direction to sort the results by.
+    ///   - sort: The property by which to sort the results.
+    public static func codeScanningListRecentAnalysesPaginated(
+        config: ClientConfig,
+        options: CodeScanningListRecentAnalysesOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodeScanningAnalysis, Swift.Error> {
+        sdkItems(
+            codeScanningListRecentAnalysesPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct CodeScanningListRecentAnalysesPage: Sendable {
+        public let data: [CodeScanningAnalysis]
+        public let items: [CodeScanningAnalysis]
+        public let hasMore: Bool
+    }
+
+    public static func codeScanningListRecentAnalysesPages(
+        config: ClientConfig,
+        options: CodeScanningListRecentAnalysesOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodeScanningListRecentAnalysesPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await codeScanningListRecentAnalyses(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    CodeScanningListRecentAnalysesPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

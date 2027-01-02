@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPush domain models
-
 extension WebhookPushRepository {
     // swiftlint:disable:next function_body_length
     public init(
@@ -237,14 +235,11 @@ extension WebhookPushRepository {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookPushCommitsItemCommitter: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookPushCommitsItemCommitter: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -284,17 +279,11 @@ extension WebhookPushCommitsItemCommitter {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct WebhookPushRepositoryPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct WebhookPushRepositoryPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -326,14 +315,11 @@ extension WebhookPushRepositoryPermissions {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookPushCommitsItemAuthor: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookPushCommitsItemAuthor: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -373,17 +359,11 @@ extension WebhookPushCommitsItemAuthor {
     }
 }
 
-/// Required object value serialized in the `license` wire field.
-public struct WebhookPushRepositoryLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookPushRepositoryLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -421,14 +401,11 @@ extension WebhookPushRepositoryLicense {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookPushHeadCommitCommitter: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookPushHeadCommitCommitter: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -468,7 +445,6 @@ extension WebhookPushHeadCommitCommitter {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPushRepositoryOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -489,7 +465,6 @@ public struct WebhookPushRepositoryPullRequestCreationPolicy: SdkOpenEnum {
     public static let collaboratorsOnly: Self = "collaborators_only"
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 public struct WebhookPushRepositoryVisibility: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,17 +3,12 @@
 
 import Foundation
 
-// WebhookInstallationRepositoriesRemoved domain models
-
-/// Required object value serialized in the `repositories_removed[]` wire field.
-public struct WebhookInstallationRepositoriesRemovedRepositoriesRemovedItem: Codable {
-    /// Required `string` value serialized in the `full_name` wire field.
+public struct WebhookInstallationRepositoriesRemovedRepositoriesRemovedItem: Codable, Sendable {
     public var fullName: String
     /// Unique identifier of the repository
     public var id: Int
     /// The name of the repository.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Whether the repository is private or public.
     public var `private`: Bool
@@ -50,9 +45,7 @@ public typealias WebhookInstallationRepositoriesRemovedRepositoriesRemovedList =
     WebhookInstallationRepositoriesRemovedRepositoriesRemovedItem
 ]
 
-/// Typed representation of the `WebhookInstallationRepositoriesRemoved` API schema.
-public struct WebhookInstallationRepositoriesRemoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookInstallationRepositoriesRemoved: Codable, Sendable {
     public var action: WebhookInstallationRepositoriesRemovedAction
     /// Installation
     public var installation: Installation
@@ -63,7 +56,7 @@ public struct WebhookInstallationRepositoriesRemoved: Codable {
     public var repositoriesRemoved: WebhookInstallationRepositoriesRemovedRepositoriesRemovedList
     /// Describe whether all repositories have been selected or there's a selection involved
     public var repositorySelection: WebhooksRepositorySelection
-    /// Required object value serialized in the `requester` wire field.
+    /// User
     public var requester: WebhooksUser?
     /// A GitHub user.
     public var sender: SimpleUser
@@ -132,7 +125,6 @@ extension WebhookInstallationRepositoriesRemoved {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookInstallationRepositoriesRemovedAction: SdkOpenEnum {
     public let rawValue: String
 

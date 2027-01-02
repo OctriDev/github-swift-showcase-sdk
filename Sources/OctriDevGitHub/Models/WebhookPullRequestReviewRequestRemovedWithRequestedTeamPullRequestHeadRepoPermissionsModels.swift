@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoPermissions: Codable, Sendable {
     public var admin: Bool
     public var pull: Bool
     public var push: Bool
@@ -40,7 +38,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHead
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepoPushedAt {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -82,7 +80,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBase
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksCommits: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksCommits: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -102,7 +100,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamRequestedTeam: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamRequestedTeam: Codable, Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -194,7 +192,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamRequestedTeam {
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -236,7 +234,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinks: Codable, Sendable {
     /// Link
     public var comments: WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments
     /// Link
@@ -301,7 +299,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
 }
 
 /// A collection of related issues and pull requests.
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMilestone: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMilestone: Codable, Sendable {
     public var closedAt: Date?
     public var closedIssues: Int
     public var createdAt: Date
@@ -419,7 +417,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMile
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinks: Codable, Sendable {
     /// Link
     public var comments: WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksComments
     /// Link
@@ -484,7 +482,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
 }
 
 /// The status of auto merging a pull request.
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAutoMerge: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAutoMerge: Codable, Sendable {
     /// Commit message for the merge commit.
     public var commitMessage: String?
     /// Title for the merge commit message.

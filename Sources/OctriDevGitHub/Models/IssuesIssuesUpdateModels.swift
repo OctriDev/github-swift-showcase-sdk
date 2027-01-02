@@ -3,9 +3,7 @@
 
 import Foundation
 
-// IssuesIssues domain models
-
-public indirect enum IssuesUpdateRequestAssigneesItem {
+public indirect enum IssuesUpdateRequestAssigneesItem: Sendable {
     case stringValue(String)
     case issuesUpdateRequestAssigneesItemObject(IssuesUpdateRequestAssigneesItemObject)
 }
@@ -38,7 +36,7 @@ extension IssuesUpdateRequestAssigneesItem: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum IssuesUpdateRequestLabelsItem {
+public indirect enum IssuesUpdateRequestLabelsItem: Sendable {
     case stringValue(String)
     case issuesUpdateRequestLabelsItemObject(IssuesUpdateRequestLabelsItemObject)
 }
@@ -71,7 +69,7 @@ extension IssuesUpdateRequestLabelsItem: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum IssuesUpdateRequestType {
+public indirect enum IssuesUpdateRequestType: Sendable {
     case stringValue(String)
     case issuesUpdateRequestTypeObject(IssuesUpdateRequestTypeObject)
 }
@@ -104,7 +102,7 @@ extension IssuesUpdateRequestType: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct IssuesUpdateRequestLabelsItemObject: Codable {
+public struct IssuesUpdateRequestLabelsItemObject: Codable, Sendable {
     public var id: Int?
     public var name: String?
     public var description: String?
@@ -129,7 +127,7 @@ public struct IssuesUpdateRequestLabelsItemObject: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
         case color
     }
@@ -182,7 +180,7 @@ extension IssuesUpdateRequestLabelsItemObject {
     }
 }
 
-public struct IssuesUpdateRequestAssigneesItemObject: Codable {
+public struct IssuesUpdateRequestAssigneesItemObject: Codable, Sendable {
     public var login: String?
     /// Optional reasoning for selecting this assignee.
     public var rationale: String?
@@ -222,7 +220,7 @@ extension IssuesUpdateRequestAssigneesItemObject {
 }
 
 /// The issue type with optional metadata.
-public struct IssuesUpdateRequestTypeObject: Codable {
+public struct IssuesUpdateRequestTypeObject: Codable, Sendable {
     /// The name of the issue type to associate with this issue, or `null` to remove the current issue type.
     /// - Example: "Epic"
     public var value: String?
@@ -243,7 +241,7 @@ public struct IssuesUpdateRequestTypeObject: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case value
     }
 

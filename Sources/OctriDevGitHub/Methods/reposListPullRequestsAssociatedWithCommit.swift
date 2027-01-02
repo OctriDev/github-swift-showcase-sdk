@@ -53,4 +53,76 @@ extension ReposMethods {
             errors: ["409": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the merged pull request that introduced the commit to the repository. If the commit is not present in the
+    /// default branch, it will return merged and open pull requests associated with the commit. To list the open or
+    /// merged pull requests associated with a branch, you can set the `commit_sha` parameter to the branch name.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - commitSha: The SHA of the commit.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListPullRequestsAssociatedWithCommitPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        commitSha: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PullRequestSimple, Swift.Error> {
+        sdkItems(
+            reposListPullRequestsAssociatedWithCommitPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                commitSha: commitSha,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposListPullRequestsAssociatedWithCommitPage: Sendable {
+        public let data: [PullRequestSimple]
+        public let items: [PullRequestSimple]
+        public let hasMore: Bool
+    }
+
+    public static func reposListPullRequestsAssociatedWithCommitPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        commitSha: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListPullRequestsAssociatedWithCommitPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListPullRequestsAssociatedWithCommit(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    commitSha: commitSha,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ReposListPullRequestsAssociatedWithCommitPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

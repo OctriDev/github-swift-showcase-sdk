@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct HostedComputeListNetworkConfigurationsForOrgResponse: Codable {
+public struct HostedComputeListNetworkConfigurationsForOrgResponse: Codable, Sendable {
     public var totalCount: Int
     public var networkConfigurations: [NetworkConfiguration]
 

@@ -13,8 +13,8 @@ extension SdkMethodTests {
                     owner: "octocat",
                     repo: "Hello-World",
                     jobId: 1,
-                    enableDebugLogging: true,
-                    enableDebugger: true
+                    enableDebugLogging: example.argument("enableDebugLogging"),
+                    enableDebugger: example.argument("enableDebugLogging")
                 )
         try example.expect(actual)
     }
@@ -27,8 +27,8 @@ extension SdkMethodTests {
                     owner: "octocat",
                     repo: "Hello-World",
                     jobId: 1,
-                    enableDebugLogging: true,
-                    enableDebugger: true
+                    enableDebugLogging: example.argument("enableDebugLogging"),
+                    enableDebugger: example.argument("enableDebugLogging")
                 )
         }
     }

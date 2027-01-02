@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Projects domain models
-
 /// A view inside a projects v2 project
-public struct ProjectsV2View: Codable, SdkResource {
+public struct ProjectsV2View: Codable, Sendable, SdkResource {
     /// The unique identifier of the view.
     public var id: Int
     /// The number of the view within the project.
@@ -126,10 +124,8 @@ extension ProjectsV2View {
 }
 
 /// The iteration title, in raw text and HTML formats.
-public struct ProjectsV2IterationSettingsTitle: Codable {
-    /// Required `string` value serialized in the `raw` wire field.
+public struct ProjectsV2IterationSettingsTitle: Codable, Sendable {
     public var raw: String
-    /// Required `string` value serialized in the `html` wire field.
     public var html: String
 
     enum CodingKeys: String, CodingKey {
@@ -151,8 +147,7 @@ extension ProjectsV2IterationSettingsTitle {
     }
 }
 
-/// Required object value serialized in the `iterations[]` wire field.
-public struct ProjectsV2FieldIterationConfigurationIterationsItem: Codable {
+public struct ProjectsV2FieldIterationConfigurationIterationsItem: Codable, Sendable {
     /// The title of the iteration.
     public var title: String
     /// The start date of the iteration.
@@ -185,7 +180,7 @@ extension ProjectsV2FieldIterationConfigurationIterationsItem {
 }
 
 /// A draft issue in a project
-public struct ProjectsV2DraftIssue: Codable {
+public struct ProjectsV2DraftIssue: Codable, Sendable {
     /// The ID of the draft issue
     public var id: Double
     /// The node ID of the draft issue
@@ -248,7 +243,7 @@ extension ProjectsV2DraftIssue {
 }
 
 /// An item belonging to a project
-public struct ProjectsV2ItemWithContent: Codable, SdkResource {
+public struct ProjectsV2ItemWithContent: Codable, Sendable, SdkResource {
     /// The unique identifier of the project item.
     public var id: Double
     /// The type of content tracked in a project item
@@ -359,7 +354,7 @@ extension ProjectsV2ItemWithContent {
 }
 
 /// An status update belonging to a project
-public struct NullableProjectsV2StatusUpdate: Codable {
+public struct NullableProjectsV2StatusUpdate: Codable, Sendable {
     /// The unique identifier of the status update.
     public var id: Double
     /// The node ID of the status update.
@@ -457,7 +452,7 @@ extension NullableProjectsV2StatusUpdate {
 }
 
 /// An item belonging to a project
-public struct ProjectsV2Item: Codable {
+public struct ProjectsV2Item: Codable, Sendable {
     /// The unique identifier of the project item.
     public var id: Double
     /// The node ID of the content represented by this item.
@@ -541,7 +536,7 @@ extension ProjectsV2Item {
 }
 
 /// An iteration setting for an iteration field
-public struct ProjectsV2IterationSettings: Codable {
+public struct ProjectsV2IterationSettings: Codable, Sendable {
     /// The unique identifier of the iteration setting.
     public var id: String
     /// The start date of the iteration.

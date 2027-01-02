@@ -3,9 +3,7 @@
 
 import Foundation
 
-// NullableDeployment domain models
-
-public indirect enum NullableDeploymentPayload {
+public indirect enum NullableDeploymentPayload: Sendable {
     case jsonValue([String: JSONValue])
     case stringValue(String)
 }
@@ -39,17 +37,14 @@ extension NullableDeploymentPayload: ExpressibleByStringLiteral {
 }
 
 /// A request for a specific ref(branch,sha,tag) to be deployed
-public struct NullableDeployment: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct NullableDeployment: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/octocat/example/deployments/1"
     public var url: String
     /// Unique identifier of the deployment
     /// - Example: 42
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOkRlcGxveW1lbnQx"
     public var nodeId: String
-    /// Required `string` value serialized in the `sha` wire field.
     /// - Example: "a84d88e7554fc1fa21bcbc4efae3c782a70d2b9d"
     public var sha: String
     /// The ref to deploy. This can be a branch, tag, or sha.
@@ -58,29 +53,22 @@ public struct NullableDeployment: Codable {
     /// Parameter to specify a task to execute
     /// - Example: "deploy"
     public var task: String
-    /// Required API value serialized in the `payload` wire field.
     public var payload: NullableDeploymentPayload
     /// Name for the target deployment environment.
     /// - Example: "production"
     public var environment: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "Deploy request from hubot"
     public var description: String?
     /// A GitHub user.
     public var creator: NullableSimpleUser?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2012-07-20T01:19:13Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2012-07-20T01:19:13Z"
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/example/deployments/1/statuses"
     public var statusesUrl: String
-    /// Required `uri`-formatted value serialized in the `repository_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/example"
     public var repositoryUrl: String
-    /// Optional `string` value serialized in the `original_environment` wire field.
     /// - Example: "staging"
     public var originalEnvironment: String?
     /// Specifies if the given environment is will no longer exist at some point in the future. Default: false.

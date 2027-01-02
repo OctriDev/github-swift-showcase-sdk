@@ -46,4 +46,69 @@ extension SearchMethods {
             ], decoder: .json, operationId: "searchTopics", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Find topics via various criteria. Results are sorted by best match. This method returns up to 100 results [per
+    /// page](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api). See "[Searching
+    /// topics](https://docs.github.com/articles/searching-topics/)" for a detailed list of qualifiers. When searching
+    /// for topics, you can get text match metadata for the topic's **short\_description**, **description**, **name**,
+    /// or **display\_name** field when you pass the `text-match` media type. For more details about how to receive
+    /// highlighted search results, see [Text match
+    /// metadata](https://docs.github.com/rest/search/search#text-match-metadata). For example, if you want to search
+    /// for topics related to Ruby that are featured on https://github.com/topics. Your query might look like this:
+    /// `q=ruby+is:featured` This query searches for topics with the keyword `ruby` and limits the results to find only
+    /// topics that are featured. The topics that are the best match for the query appear first in the search results.
+    ///
+    /// - Parameters:
+    ///   - q: The query contains one or more search keywords and qualifiers.
+    ///     Qualifiers allow you to limit your search to specific areas of GitHub. The
+    ///     REST API supports the same qualifiers as the web interface for GitHub. To
+    ///     learn more about the format of the query, see Constructing a search query.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func searchTopicsPaginated(
+        config: ClientConfig,
+        q: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<TopicSearchResultItem, Swift.Error> {
+        sdkItems(
+            searchTopicsPages(config: config, q: q, perPage: perPage, page: page, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct SearchTopicsPage: Sendable {
+        public let data: SearchTopicsResponse
+        public let items: [TopicSearchResultItem]
+        public let hasMore: Bool
+    }
+
+    public static func searchTopicsPages(
+        config: ClientConfig,
+        q: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SearchTopicsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await searchTopics(
+                    config: config,
+                    q: q,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.items
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(SearchTopicsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

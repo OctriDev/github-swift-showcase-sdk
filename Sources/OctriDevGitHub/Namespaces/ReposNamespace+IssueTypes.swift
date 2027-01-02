@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal access tokens (classic)
-/// need the `repo` scope to use this endpoint. Fine-grained access tokens require the "Metadata" repository permission
-/// (read).
+    /// Lists enabled issue types inherited from the repository owner. OAuth app tokens and personal access tokens
+    /// (classic) need the `repo` scope to use this endpoint. Fine-grained access tokens require the "Metadata"
+    /// repository permission (read).
     public func listIssueTypes(
         owner: String,
         repo: String,

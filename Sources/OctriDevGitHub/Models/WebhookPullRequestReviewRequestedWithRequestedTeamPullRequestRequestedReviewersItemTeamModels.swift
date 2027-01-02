@@ -3,10 +3,9 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequestedReviewersItemTeam: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequestedReviewersItemTeam: Codable,
+    Sendable {
     /// Unique identifier of the team
     public var id: Int
     /// Name of the team
@@ -110,7 +109,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequested
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksIssue: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksIssue: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -129,7 +128,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksIssu
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAutoMergeEnabledBy: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAutoMergeEnabledBy: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -286,7 +285,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAutoM
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -329,7 +328,8 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseR
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -424,7 +424,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestReque
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam: Codable, Sendable {
     /// Unique identifier of the team
     public var id: Int
     /// Name of the team
@@ -528,7 +528,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamRequestedTeam {
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoPermissions: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoPermissions: Codable, Sendable {
     public var admin: Bool
     public var pull: Bool
     public var push: Bool

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// SecretScanningSecretScanningAlert domain models
-
 public typealias SecretScanningAlertAssignee = String
 
 public typealias SecretScanningAlertResolutionComment = String

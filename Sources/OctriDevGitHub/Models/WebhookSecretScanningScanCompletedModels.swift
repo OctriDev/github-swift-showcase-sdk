@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookSecretScanningScanCompleted domain models
-
-/// Typed representation of the `WebhookSecretScanningScanCompleted` API schema.
-public struct WebhookSecretScanningScanCompleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSecretScanningScanCompleted: Codable, Sendable {
     public var action: WebhookSecretScanningScanCompletedAction
     /// What type of scan was completed
     public var type: WebhookSecretScanningScanCompletedType
@@ -109,7 +105,6 @@ extension WebhookSecretScanningScanCompleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSecretScanningScanCompletedAction: SdkOpenEnum {
     public let rawValue: String
 

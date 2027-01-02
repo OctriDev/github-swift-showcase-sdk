@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueAssigned: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueAssigned: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Affected assignee logins matched case-insensitively.
@@ -65,7 +65,7 @@ public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetRepoAutomationResponseTriggersIssueAssigned: Codable {
+public struct AgentAutomationsGetRepoAutomationResponseTriggersIssueAssigned: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Affected assignee logins matched case-insensitively.
@@ -123,7 +123,7 @@ public struct AgentAutomationsGetRepoAutomationResponseTriggersIssueAssignedWrit
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConflict: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -183,7 +183,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersPullRequestMergeConfl
 
 /// Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
 /// trigger-specific configuration schema.
-public struct AgentAutomationsEditRepoAutomationResponseTriggers: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggers: Codable, Sendable {
     public var interval: AgentAutomationsEditRepoAutomationResponseTriggersInterval?
     public var issueOpened: AgentAutomationsEditRepoAutomationResponseTriggersIssueOpened?
     public var issueLabeled: AgentAutomationsEditRepoAutomationResponseTriggersIssueLabeled?
@@ -304,7 +304,7 @@ extension AgentAutomationsEditRepoAutomationResponseTriggers {
     }
 }
 
-public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueLabeled: Codable {
+public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggersIssueLabeled: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
@@ -359,7 +359,7 @@ public struct AgentAutomationsListRepoAutomationsResponseAutomationsItemTriggers
 
 /// Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
 /// trigger-specific configuration schema.
-public struct AgentAutomationsListAutomationsResponseItemTriggers: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggers: Codable, Sendable {
     public var interval: AgentAutomationsListAutomationsResponseItemTriggersInterval?
     public var issueOpened: AgentAutomationsListAutomationsResponseItemTriggersIssueOpened?
     public var issueLabeled: AgentAutomationsListAutomationsResponseItemTriggersIssueLabeled?
@@ -484,7 +484,7 @@ extension AgentAutomationsListAutomationsResponseItemTriggers {
     }
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersPullRequestOpened: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersPullRequestOpened: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -542,7 +542,7 @@ public struct AgentAutomationsGetAutomationResponseTriggersPullRequestOpenedWrit
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestReadyForReview: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestReadyForReview: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Pulls domain models
-
 public struct PullsListReviewCommentsForRepoDirection: SdkOpenEnum {
     public let rawValue: String
 

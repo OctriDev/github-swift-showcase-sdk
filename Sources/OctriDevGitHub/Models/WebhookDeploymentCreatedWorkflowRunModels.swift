@@ -3,79 +3,43 @@
 
 import Foundation
 
-// WebhookDeploymentCreated domain models
-
-/// Required object value serialized in the `workflow_run` wire field.
-public struct WebhookDeploymentCreatedWorkflowRun: Codable {
-    /// Required object value serialized in the `actor` wire field.
+public struct WebhookDeploymentCreatedWorkflowRun: Codable, Sendable {
+    /// User
     public var actor: WebhookDeploymentCreatedWorkflowRunActor?
-    /// Required `integer` value serialized in the `check_suite_id` wire field.
     public var checkSuiteId: Int
-    /// Required `string` value serialized in the `check_suite_node_id` wire field.
     public var checkSuiteNodeId: String
-    /// Required enumerated value serialized in the `conclusion` wire field.
     public var conclusion: WebhookDeploymentCreatedWorkflowRunConclusion?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `string` value serialized in the `display_title` wire field.
     public var displayTitle: String
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `head_branch` wire field.
     public var headBranch: String
-    /// Required `string` value serialized in the `head_sha` wire field.
     public var headSha: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required array value serialized in the `pull_requests` wire field.
     public var pullRequests: [WebhookDeploymentCreatedWorkflowRunPullRequestsItem]
-    /// Required `integer` value serialized in the `run_attempt` wire field.
     public var runAttempt: Int
-    /// Required `integer` value serialized in the `run_number` wire field.
     public var runNumber: Int
-    /// Required `date-time`-formatted value serialized in the `run_started_at` wire field.
     public var runStartedAt: Date
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: WebhookDeploymentCreatedWorkflowRunStatus
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `integer` value serialized in the `workflow_id` wire field.
     public var workflowId: Int
-    /// Optional `string` value serialized in the `artifacts_url` wire field.
     public var artifactsUrl: String?
-    /// Optional `string` value serialized in the `cancel_url` wire field.
     public var cancelUrl: String?
-    /// Optional `string` value serialized in the `check_suite_url` wire field.
     public var checkSuiteUrl: String?
-    /// Optional API value serialized in the `head_commit` wire field.
     public var headCommit: JSONValue?
-    /// Optional object value serialized in the `head_repository` wire field.
     public var headRepository: WebhookDeploymentCreatedWorkflowRunHeadRepository?
-    /// Optional `string` value serialized in the `jobs_url` wire field.
     public var jobsUrl: String?
-    /// Optional `string` value serialized in the `logs_url` wire field.
     public var logsUrl: String?
-    /// Optional API value serialized in the `previous_attempt_url` wire field.
     public var previousAttemptUrl: JSONValue?
-    /// Optional array value serialized in the `referenced_workflows` wire field.
     public var referencedWorkflows: [WebhookDeploymentCreatedWorkflowRunReferencedWorkflowsItem]?
-    /// Optional object value serialized in the `repository` wire field.
     public var repository: WebhookDeploymentCreatedWorkflowRunRepository?
-    /// Optional `string` value serialized in the `rerun_url` wire field.
     public var rerunUrl: String?
-    /// Optional object value serialized in the `triggering_actor` wire field.
+    /// User
     public var triggeringActor: WebhookDeploymentCreatedWorkflowRunTriggeringActor?
-    /// Optional `string` value serialized in the `workflow_url` wire field.
     public var workflowUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -242,51 +206,28 @@ extension WebhookDeploymentCreatedWorkflowRun {
     }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookDeploymentCreatedDeploymentPerformedViaGithubAppOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookDeploymentCreatedDeploymentPerformedViaGithubAppOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookDeploymentCreatedDeploymentPerformedViaGithubAppOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -422,51 +363,28 @@ extension WebhookDeploymentCreatedDeploymentPerformedViaGithubAppOwner {
     }
 }
 
-/// Required object value serialized in the `creator` wire field.
-public struct WebhookDeploymentCreatedDeploymentCreator: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookDeploymentCreatedDeploymentCreator: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookDeploymentCreatedDeploymentCreatorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -599,5 +517,32 @@ extension WebhookDeploymentCreatedDeploymentCreator {
         if let value = self.url {
             try sdkValidateUri("url", value)
         }
+    }
+}
+
+public struct WebhookDeploymentCreatedWorkflowRunReferencedWorkflowsItem: Codable, Sendable {
+    public var path: String
+    public var sha: String
+    public var ref: String?
+
+    enum CodingKeys: String, CodingKey {
+        case path
+        case sha
+        case ref
+    }
+
+    public init(path: String, sha: String, ref: String? = nil) {
+        self.path = path
+        self.sha = sha
+        self.ref = ref
+    }
+}
+
+extension WebhookDeploymentCreatedWorkflowRunReferencedWorkflowsItem {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.path = try container.sdkDecodeRequired(.path)
+        self.sha = try container.sdkDecodeRequired(.sha)
+        self.ref = try container.sdkDecodeIfPresent(.ref)
     }
 }

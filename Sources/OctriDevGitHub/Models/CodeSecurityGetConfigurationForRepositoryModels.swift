@@ -3,10 +3,8 @@
 
 import Foundation
 
-// CodeSecurity domain models
-
 /// Code security configuration associated with a repository and attachment status
-public struct CodeSecurityConfigurationForRepository: Codable, SdkResource {
+public struct CodeSecurityConfigurationForRepository: Codable, Sendable, SdkResource {
     /// The attachment status of the code security configuration on the repository.
     public var status: CodeSecurityConfigurationForRepositoryStatus?
     /// A code security configuration

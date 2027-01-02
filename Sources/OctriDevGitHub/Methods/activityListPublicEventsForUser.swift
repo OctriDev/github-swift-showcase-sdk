@@ -35,10 +35,8 @@ extension ActivityMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// These are events that you've received by watching repositories and following users. If you are authenticated as
-    /// the given user, you will see private events. Otherwise, you'll only see public events. > [!NOTE] > This API is
-    /// not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to
-    /// 6h.
+    /// > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time of day, event latency can
+    /// be anywhere from 30s to 6h.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
@@ -46,21 +44,53 @@ extension ActivityMethods {
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListReceivedEventsForUser(
+    public static func activityListPublicEventsForUserPaginated(
         config: ClientConfig,
         username: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> [Event] {
-        let responseEnvelope: SdkResponse<[Event]> = try await sdkRequest(
-            "GET",
-            ["/users/", sdkPathParameter("username", username), "/received_events"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListReceivedEventsForUser", options: requestOptions)
-        return responseEnvelope.sdkResources()
+    ) -> AsyncThrowingStream<Event, Swift.Error> {
+        sdkItems(
+            activityListPublicEventsForUserPages(
+                config: config,
+                username: username,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityListPublicEventsForUserPage: Sendable {
+        public let data: [Event]
+        public let items: [Event]
+        public let hasMore: Bool
+    }
+
+    public static func activityListPublicEventsForUserPages(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListPublicEventsForUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityListPublicEventsForUser(
+                    config: config,
+                    username: username,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ActivityListPublicEventsForUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

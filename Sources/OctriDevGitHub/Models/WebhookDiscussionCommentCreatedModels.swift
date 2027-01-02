@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookDiscussionCommentCreated domain models
-
-/// Typed representation of the `WebhookDiscussionCommentCreated` API schema.
-public struct WebhookDiscussionCommentCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDiscussionCommentCreated: Codable, Sendable {
     public var action: WebhookDiscussionCommentCreatedAction
-    /// Required object value serialized in the `comment` wire field.
     public var comment: WebhooksComment
     /// A Discussion in a repository.
     public var discussion: Discussion
@@ -75,7 +70,6 @@ extension WebhookDiscussionCommentCreated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDiscussionCommentCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

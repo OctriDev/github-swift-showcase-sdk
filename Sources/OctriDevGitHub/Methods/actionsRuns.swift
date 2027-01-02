@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ActionsMethods {
-    public struct ActionsListWorkflowRunsForRepoOptions: Codable {
+    public struct ActionsListWorkflowRunsForRepoOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var actor: String?
@@ -117,5 +117,83 @@ extension ActionsMethods {
                 SdkQueryParameter("head_sha", value: options.headSha),
             ], decoder: .json, operationId: "actionsListWorkflowRunsForRepo", options: requestOptions)
         return responseEnvelope.data
+    }
+
+    /// Lists all workflow runs for a repository. You can use parameters to narrow the list of results. For more
+    /// information about using parameters, see Parameters. Anyone with read access to the repository can use this
+    /// endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with
+    /// a private repository. This endpoint will return up to 1,000 results for each search when using the following
+    /// parameters: `actor`, `branch`, `check_suite_id`, `created`, `event`, `head_sha`, `status`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - actor: Returns someone's workflow runs. Use the login for the user who
+    ///     created the `push` associated with the check suite or workflow run.
+    ///   - branch: Returns workflow runs associated with a branch. Use the name of
+    ///     the branch of the `push`.
+    ///   - event: Returns workflow run triggered by the event you specify. For
+    ///     example, `push`, `pull_request` or `issue`. For more information, see
+    ///     "Events that trigger workflows."
+    ///   - status: Returns workflow runs with the check run `status` or `conclusion`
+    ///     that you specify. For example, a conclusion can be `success` or a status can
+    ///     be `in_progress`. Only GitHub Actions can set a status of `waiting`,
+    ///     `pending`, or `requested`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - created: Returns workflow runs created within the given date-time range.
+    ///     For more information on the syntax, see "Understanding the search syntax."
+    ///   - excludePullRequests: If `true` pull requests are omitted from the response
+    ///     (empty array).
+    ///   - checkSuiteId: Returns workflow runs with the `check_suite_id` that you
+    ///     specify.
+    ///   - headSha: Only returns workflow runs that are associated with the specified
+    ///     `head_sha`.
+    public static func actionsListWorkflowRunsForRepoPaginated(
+        config: ClientConfig,
+        options: ActionsListWorkflowRunsForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<WorkflowRun, Swift.Error> {
+        sdkItems(
+            actionsListWorkflowRunsForRepoPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ActionsListWorkflowRunsForRepoPage: Sendable {
+        public let data: ActionsListWorkflowRunsForRepoResponse
+        public let items: [WorkflowRun]
+        public let hasMore: Bool
+    }
+
+    public static func actionsListWorkflowRunsForRepoPages(
+        config: ClientConfig,
+        options: ActionsListWorkflowRunsForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListWorkflowRunsForRepoPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageResponse = try await actionsListWorkflowRunsForRepo(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.workflowRuns
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListWorkflowRunsForRepoPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

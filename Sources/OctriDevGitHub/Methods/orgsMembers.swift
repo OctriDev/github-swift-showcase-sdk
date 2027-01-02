@@ -50,25 +50,75 @@ extension OrgsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Check if a user is, publicly or privately, a member of the organization.
+    /// List all users who are members of an organization. If the authenticated user is also a member of this
+    /// organization then both concealed and public members will be returned.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - username: The handle for the GitHub user account.
-    public static func orgsCheckMembershipForUser(
+    ///   - filter: Filter members returned in the list. `2fa_disabled` means that
+    ///     only members without [two-factor
+    ///     authentication](https://github.com/blog/1614-two-factor-authentication)
+    ///     enabled will be returned. `2fa_insecure` means that only members with
+    ///     insecure 2FA methods will be returned. These options are only available for
+    ///     organization owners.
+    ///   - role: Filter members returned by their role.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListMembersPaginated(
         config: ClientConfig,
         org: String,
-        username: String,
+        filter: OrgsListMembersFilter? = nil,
+        role: OrgsListMembersRole? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/members/", sdkPathParameter("username", username)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "orgsCheckMembershipForUser",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            orgsListMembersPages(
+                config: config,
+                org: org,
+                filter: filter,
+                role: role,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsListMembersPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListMembersPages(
+        config: ClientConfig,
+        org: String,
+        filter: OrgsListMembersFilter? = nil,
+        role: OrgsListMembersRole? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListMembersPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsListMembers(
+                    config: config,
+                    org: org,
+                    filter: filter,
+                    role: role,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsListMembersPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

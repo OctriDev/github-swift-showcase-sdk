@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum UsersGetAuthenticatedResponse {
+public indirect enum UsersGetAuthenticatedResponse: Sendable {
     case privateUser(PrivateUser)
     case publicUser(PublicUser)
     /// A member whose `user_view_type` names no branch this SDK knows, kept as received.
@@ -69,7 +69,7 @@ extension UsersGetAuthenticatedResponse {
     }
 }
 
-public struct UsersAddEmailForAuthenticatedUserRequestBodyObject: Codable {
+public struct UsersAddEmailForAuthenticatedUserRequestBodyObject: Codable, Sendable {
     /// Adds one or more email addresses to your GitHub account. Must contain at least one email address. **Note:**
     /// Alternatively, you can pass a single email address or an `array` of emails addresses directly, but we
     /// recommend that you pass an object using the `emails` key.

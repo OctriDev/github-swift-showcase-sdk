@@ -39,33 +39,71 @@ extension ActionsMethods {
         return responseEnvelope.data
     }
 
-    /// Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version and
-    /// the dates when registration and runtime support will end. Authenticated users must have admin access to the
+    /// Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
     /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-    /// scope to use this endpoint.
+    /// scope to use this endpoint. If the repository is private, the `repo` scope is also required.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - version: The runner version to look up.
-    public static func actionsGetRunnerVersionDeprecationForOrg(
+    ///   - name: The name of a self-hosted runner.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func actionsListSelfHostedRunnersForOrgPaginated(
         config: ClientConfig,
         org: String,
-        version: String,
+        name: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> ActionsGetRunnerVersionDeprecationForOrgResponse {
-        let responseEnvelope: SdkResponse<ActionsGetRunnerVersionDeprecationForOrgResponse> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/actions/runners/deprecations/",
-                sdkPathParameter("version", version)
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "actionsGetRunnerVersionDeprecationForOrg",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<Runner, Swift.Error> {
+        sdkItems(
+            actionsListSelfHostedRunnersForOrgPages(
+                config: config,
+                org: org,
+                name: name,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsListSelfHostedRunnersForOrgPage: Sendable {
+        public let data: ActionsListSelfHostedRunnersForOrgResponse
+        public let items: [Runner]
+        public let hasMore: Bool
+    }
+
+    public static func actionsListSelfHostedRunnersForOrgPages(
+        config: ClientConfig,
+        org: String,
+        name: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListSelfHostedRunnersForOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListSelfHostedRunnersForOrg(
+                    config: config,
+                    org: org,
+                    name: name,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.runners
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListSelfHostedRunnersForOrgPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

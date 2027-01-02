@@ -3,70 +3,49 @@
 
 import Foundation
 
-// Pulls domain models
-
 /// Legacy Review Comment
-public struct ReviewComment: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct ReviewComment: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/comments/1"
     public var url: String
-    /// Required `int64`-formatted value serialized in the `pull_request_review_id` wire field.
     /// - Example: 42
     public var pullRequestReviewId: Int?
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     /// - Example: 10
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDI0OlB1bGxSZXF1ZXN0UmV2aWV3Q29tbWVudDEw"
     public var nodeId: String
-    /// Required `string` value serialized in the `diff_hunk` wire field.
     /// - Example: "@@ -16,33 +16,40 @@ public class Connection : IConnection..."
     public var diffHunk: String
-    /// Required `string` value serialized in the `path` wire field.
     /// - Example: "file1.txt"
     public var path: String
-    /// Required `integer` value serialized in the `position` wire field.
     /// - Example: 1
     public var position: Int?
-    /// Required `integer` value serialized in the `original_position` wire field.
     /// - Example: 4
     public var originalPosition: Int
-    /// Required `string` value serialized in the `commit_id` wire field.
     /// - Example: "6dcb09b5b57875f334f61aebed695e2e4193db5e"
     public var commitId: String
-    /// Required `string` value serialized in the `original_commit_id` wire field.
     /// - Example: "9c48853fa3dc5c1c3d6f1f1cd1f2743e72652840"
     public var originalCommitId: String
     /// A GitHub user.
     public var user: NullableSimpleUser?
-    /// Required `string` value serialized in the `body` wire field.
     /// - Example: "Great stuff"
     public var body: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-04-14T16:00:49Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-04-14T16:00:49Z"
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/pull/1#discussion-diff-1"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `pull_request_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World/pulls/1"
     public var pullRequestUrl: String
     /// How the author is associated with the repository.
     /// - Example: "OWNER"
     public var authorAssociation: AuthorAssociation
-    /// Required object value serialized in the `_links` wire field.
     public var links: ReviewCommentLinks
-    /// Optional `integer` value serialized in the `in_reply_to_id` wire field.
     /// - Example: 8
     public var inReplyToId: Int?
-    /// Optional `string` value serialized in the `body_text` wire field.
     public var bodyText: String?
-    /// Optional `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String?
-    /// Optional object value serialized in the `reactions` wire field.
+    /// Reaction Rollup
     public var reactions: ReactionRollup?
     /// The side of the first line of the range for a multi-line comment.
     public var side: ReviewCommentSide?
@@ -229,8 +208,7 @@ extension ReviewComment {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct ReviewCommentLinks: Codable {
+public struct ReviewCommentLinks: Codable, Sendable {
     /// Hypermedia Link
     public var `self`: Link
     /// Hypermedia Link

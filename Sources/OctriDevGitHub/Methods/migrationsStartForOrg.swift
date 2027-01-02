@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension MigrationsMethods {
-    public struct MigrationsStartForOrgOptions: Codable {
+    public struct MigrationsStartForOrgOptions: Codable, Sendable {
         public var org: String
         public var repositories: [String]
         public var lockRepositories: Bool?

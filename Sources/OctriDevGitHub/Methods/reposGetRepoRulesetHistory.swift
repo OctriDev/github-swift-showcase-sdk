@@ -55,4 +55,76 @@ extension ReposMethods {
             errors: ["404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
+    /// `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
+    /// time.
+    ///
+    /// Get the history of a repository ruleset.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - rulesetId: The ID of the ruleset.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposGetRepoRulesetHistoryPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        rulesetId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RulesetVersion, Swift.Error> {
+        sdkItems(
+            reposGetRepoRulesetHistoryPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                rulesetId: rulesetId,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposGetRepoRulesetHistoryPage: Sendable {
+        public let data: [RulesetVersion]
+        public let items: [RulesetVersion]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetRepoRulesetHistoryPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        rulesetId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetRepoRulesetHistoryPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposGetRepoRulesetHistory(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    rulesetId: rulesetId,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposGetRepoRulesetHistoryPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

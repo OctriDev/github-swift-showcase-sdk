@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ActionsNamespace {
-/// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and personal access tokens
-/// (classic) need the `repo` scope to use this endpoint.
+    /// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth tokens and personal access
+    /// tokens (classic) need the `repo` scope to use this endpoint.
     public func getCustomOidcSubClaimForRepo(
         owner: String,
         repo: String,
@@ -23,8 +23,8 @@ extension ActionsNamespace {
         )
     }
 
-/// Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for a
-/// repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Sets the customization template and `opt-in` or `opt-out` flag for an OpenID Connect (OIDC) subject claim for a
+    /// repository. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     public func setCustomOidcSubClaimForRepo(
         owner: String,
         repo: String,

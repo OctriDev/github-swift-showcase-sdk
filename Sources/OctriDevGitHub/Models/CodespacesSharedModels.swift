@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Codespaces domain models
-
 /// Secrets for a GitHub Codespace.
-public struct CodespacesOrgSecret: Codable, SdkResource {
+public struct CodespacesOrgSecret: Codable, Sendable, SdkResource {
     /// The name of the secret
     /// - Example: "SECRET_NAME"
     public var name: String
@@ -66,7 +64,7 @@ extension CodespacesOrgSecret {
 }
 
 /// Details about the codespace's git repository.
-public struct CodespaceGitStatus: Codable {
+public struct CodespaceGitStatus: Codable, Sendable {
     /// The number of commits the local repository is ahead of the remote.
     public var ahead: Int?
     /// The number of commits the local repository is behind the remote.
@@ -113,8 +111,7 @@ extension CodespaceGitStatus {
     }
 }
 
-/// Optional object value serialized in the `runtime_constraints` wire field.
-public struct CodespaceRuntimeConstraints: Codable {
+public struct CodespaceRuntimeConstraints: Codable, Sendable {
     /// The privacy settings a user can select from when forwarding a port.
     public var allowedPortPrivacySettings: [String]?
 
@@ -135,7 +132,7 @@ extension CodespaceRuntimeConstraints {
 }
 
 /// A description of the machine powering a codespace.
-public struct CodespaceMachine: Codable {
+public struct CodespaceMachine: Codable, Sendable {
     /// The name of the machine.
     /// - Example: "standardLinux"
     public var name: String
@@ -204,23 +201,19 @@ extension CodespaceMachine {
 }
 
 /// The public key used for setting Codespaces secrets.
-public struct CodespacesPublicKey: Codable, SdkResource {
+public struct CodespacesPublicKey: Codable, Sendable, SdkResource {
     /// The identifier for the key.
     /// - Example: "1234567"
     public var keyId: String
     /// The Base64 encoded public key.
     /// - Example: "hBT5WZEj8ZoOv6TYJsfWq7MxTEQopZO5/IT3ZCVQPzs="
     public var key: String
-    /// Optional `integer` value serialized in the `id` wire field.
     /// - Example: 2
     public var id: Int?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/user/keys/2"
     public var url: String?
-    /// Optional `string` value serialized in the `title` wire field.
     /// - Example: "ssh-rsa AAAAB3NzaC1yc2EAAA"
     public var title: String?
-    /// Optional `string` value serialized in the `created_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var createdAt: String?
     public var sdkResource = SdkResourceContext()
@@ -264,8 +257,7 @@ extension CodespacesPublicKey {
 }
 
 /// A codespace.
-public struct Codespace: Codable, SdkResource {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct Codespace: Codable, Sendable, SdkResource {
     /// - Example: 1
     public var id: Int
     /// Automatically generated name of this codespace.
@@ -284,10 +276,8 @@ public struct Codespace: Codable, SdkResource {
     public var machine: NullableCodespaceMachine?
     /// Whether the codespace was created from a prebuild.
     public var prebuild: Bool?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var updatedAt: Date
     /// Last known time this codespace was started.
@@ -316,7 +306,6 @@ public struct Codespace: Codable, SdkResource {
     public var stopUrl: String
     /// API URL for the Pull Request associated with this codespace, if any.
     public var pullsUrl: String?
-    /// Required array value serialized in the `recent_folders` wire field.
     public var recentFolders: [String]
     /// Display name for this codespace.
     /// - Example: "bookish space pancake"
@@ -326,7 +315,6 @@ public struct Codespace: Codable, SdkResource {
     public var devcontainerPath: String?
     /// API URL to publish this codespace to a new repository.
     public var publishUrl: String?
-    /// Optional object value serialized in the `runtime_constraints` wire field.
     public var runtimeConstraints: CodespaceRuntimeConstraints?
     /// Whether or not a codespace has a pending async operation. This would mean that the codespace is temporarily
     /// unavailable. The only thing that you can do with a codespace in this state is delete it.
@@ -514,13 +502,11 @@ extension Codespace {
 }
 
 /// Set repository secrets for GitHub Codespaces.
-public struct RepoCodespacesSecret: Codable, SdkResource {
+public struct RepoCodespacesSecret: Codable, Sendable, SdkResource {
     /// The name of the secret.
     /// - Example: "SECRET_TOKEN"
     public var name: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     public var sdkResource = SdkResourceContext()
 
@@ -551,7 +537,7 @@ extension RepoCodespacesSecret {
 }
 
 /// Secrets for a GitHub Codespace.
-public struct CodespacesSecret: Codable, SdkResource {
+public struct CodespacesSecret: Codable, Sendable, SdkResource {
     /// The name of the secret
     /// - Example: "SECRET_NAME"
     public var name: String

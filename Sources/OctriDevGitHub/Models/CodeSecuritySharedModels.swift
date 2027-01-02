@@ -3,12 +3,10 @@
 
 import Foundation
 
-// CodeSecurity domain models
-
 public typealias CodeSecurityDefaultConfigurations = [CodeSecurityDefaultConfigurationsItem]
 
 /// Feature options for code scanning default setup
-public struct CodeScanningDefaultSetupOptions: Codable {
+public struct CodeScanningDefaultSetupOptions: Codable, Sendable {
     /// Whether to use labeled runners or standard GitHub runners.
     public var runnerType: CodeScanningDefaultSetupOptionsRunnerType?
     /// The label of the runner to use for code scanning default setup when runner_type is 'labeled'.
@@ -22,7 +20,7 @@ public struct CodeScanningDefaultSetupOptions: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case runnerLabel = "runner_label"
     }
 
@@ -55,7 +53,7 @@ extension CodeScanningDefaultSetupOptions {
 }
 
 /// Feature options for code scanning
-public struct CodeSecurityConfigurationCodeScanningOptions: Codable {
+public struct CodeSecurityConfigurationCodeScanningOptions: Codable, Sendable {
     /// Whether to allow repos which use advanced setup
     public var allowAdvanced: Bool?
 
@@ -76,7 +74,7 @@ extension CodeSecurityConfigurationCodeScanningOptions {
 }
 
 /// Feature options for code scanning default setup
-public struct CodeSecurityConfigurationCodeScanningDefaultSetupOptions: Codable {
+public struct CodeSecurityConfigurationCodeScanningDefaultSetupOptions: Codable, Sendable {
     /// Whether to use labeled runners or standard GitHub runners.
     public var runnerType: CodeSecurityConfigurationCodeScanningDefaultSetupOptionsRunnerType?
     /// The label of the runner to use for code scanning when runner_type is 'labeled'.
@@ -105,7 +103,7 @@ extension CodeSecurityConfigurationCodeScanningDefaultSetupOptions {
 }
 
 /// Feature options for Automatic dependency submission
-public struct CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions: Codable {
+public struct CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions: Codable, Sendable {
     /// Whether to use runners labeled with 'dependency-submission' or standard GitHub runners.
     public var labeledRunners: Bool?
 
@@ -125,8 +123,7 @@ extension CodeSecurityConfigurationDependencyGraphAutosubmitActionOptions {
     }
 }
 
-/// Required object value serialized in the `reviewers[]` wire field.
-public struct CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem: Codable {
+public struct CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersItem: Codable, Sendable {
     /// The ID of the team or role selected as a bypass reviewer
     public var reviewerId: Int
     /// The type of the bypass reviewer
@@ -166,7 +163,7 @@ extension CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewers
     }
 }
 
-public struct CodeSecurityDefaultConfigurationsItem: Codable {
+public struct CodeSecurityDefaultConfigurationsItem: Codable, Sendable {
     /// The visibility of newly created repositories for which the code security configuration will be applied to by
     /// default
     public var defaultForNewRepos: CodeSecurityDefaultConfigurationsItemDefaultForNewRepos?
@@ -196,7 +193,7 @@ extension CodeSecurityDefaultConfigurationsItem {
 }
 
 /// Security Configuration feature options for code scanning
-public struct CodeScanningOptions: Codable {
+public struct CodeScanningOptions: Codable, Sendable {
     /// Whether to allow repos which use advanced setup
     public var allowAdvanced: Bool?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
@@ -207,7 +204,7 @@ public struct CodeScanningOptions: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowAdvanced = "allow_advanced"
     }
 
@@ -233,7 +230,7 @@ extension CodeScanningOptions {
 }
 
 /// Repositories associated with a code security configuration and attachment status
-public struct CodeSecurityConfigurationRepositories: Codable, SdkResource {
+public struct CodeSecurityConfigurationRepositories: Codable, Sendable, SdkResource {
     /// The attachment status of the code security configuration on the repository.
     public var status: CodeSecurityConfigurationRepositoriesStatus?
     /// A GitHub repository.
@@ -260,7 +257,7 @@ extension CodeSecurityConfigurationRepositories {
 }
 
 /// A code security configuration
-public struct CodeSecurityConfiguration: Codable, SdkResource {
+public struct CodeSecurityConfiguration: Codable, Sendable, SdkResource {
     /// The ID of the code security configuration
     public var id: Int?
     /// The name of the code security configuration. Must be unique within the organization.
@@ -317,9 +314,7 @@ public struct CodeSecurityConfiguration: Codable, SdkResource {
     public var url: String?
     /// The URL of the configuration
     public var htmlUrl: String?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     public var sdkResource = SdkResourceContext()
 
@@ -490,7 +485,7 @@ public typealias CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsRe
 ]
 
 /// Feature options for secret scanning delegated bypass
-public struct CodeSecurityConfigurationSecretScanningDelegatedBypassOptions: Codable {
+public struct CodeSecurityConfigurationSecretScanningDelegatedBypassOptions: Codable, Sendable {
     /// The bypass reviewers for secret scanning delegated bypass
     public var reviewers: CodeSecurityConfigurationSecretScanningDelegatedBypassOptionsReviewersList?
 

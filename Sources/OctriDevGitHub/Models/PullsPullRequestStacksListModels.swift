@@ -3,25 +3,15 @@
 
 import Foundation
 
-// Pulls domain models
-
-/// Typed representation of the `PullRequestStackMinimal` API schema.
-public struct PullRequestStackMinimal: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct PullRequestStackMinimal: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `base` wire field.
     public var base: PullRequestStackMinimalBase
     /// Whether the stack has any open pull request. False when all pull requests are merged or closed.
     public var open: Bool
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required array value serialized in the `pull_requests` wire field.
     public var pullRequests: [PullRequestStackMinimalPullRequestsItem]
     public var sdkResource = SdkResourceContext()
 
@@ -75,9 +65,7 @@ extension PullRequestStackMinimal {
     }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct PullRequestStackMinimalBase: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct PullRequestStackMinimalBase: Codable, Sendable {
     public var ref: String
 
     enum CodingKeys: String, CodingKey {
@@ -96,11 +84,8 @@ extension PullRequestStackMinimalBase {
     }
 }
 
-/// Required object value serialized in the `head` wire field.
-public struct PullRequestStackMinimalPullRequestsItemHead: Codable {
-    /// Required `string` value serialized in the `ref` wire field.
+public struct PullRequestStackMinimalPullRequestsItemHead: Codable, Sendable {
     public var ref: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
 
     enum CodingKeys: String, CodingKey {
@@ -122,17 +107,11 @@ extension PullRequestStackMinimalPullRequestsItemHead {
     }
 }
 
-/// Required object value serialized in the `pull_requests[]` wire field.
-public struct PullRequestStackMinimalPullRequestsItem: Codable {
-    /// Required `integer` value serialized in the `number` wire field.
+public struct PullRequestStackMinimalPullRequestsItem: Codable, Sendable {
     public var number: Int
-    /// Required enumerated value serialized in the `state` wire field.
     public var state: PullRequestStackMinimalPullRequestsItemState
-    /// Required `boolean` value serialized in the `draft` wire field.
     public var draft: Bool
-    /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
-    /// Required object value serialized in the `head` wire field.
     public var head: PullRequestStackMinimalPullRequestsItemHead
 
     enum CodingKeys: String, CodingKey {
@@ -175,7 +154,6 @@ extension PullRequestStackMinimalPullRequestsItem {
     }
 }
 
-/// Required enumerated value serialized in the `state` wire field.
 public struct PullRequestStackMinimalPullRequestsItemState: SdkOpenEnum {
     public let rawValue: String
 

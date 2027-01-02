@@ -3,12 +3,9 @@
 
 import Foundation
 
-// SecretScanningSecretScanningAlert domain models
-
 public typealias SecretScanningAlertMetadata = [SecretScanningAlertMetadataItem]
 
-/// Typed representation of the `SecretScanningAlertWebhook` API schema.
-public struct SecretScanningAlertWebhook: Codable {
+public struct SecretScanningAlertWebhook: Codable, Sendable {
     /// The security alert number.
     public var number: AlertNumber?
     /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -240,8 +237,7 @@ extension SecretScanningAlertWebhook {
     }
 }
 
-/// Required object value serialized in the `metadata[]` wire field.
-public struct SecretScanningAlertMetadataItem: Codable {
+public struct SecretScanningAlertMetadataItem: Codable, Sendable {
     /// The metadata key.
     public var key: String
     /// The metadata value.
@@ -266,8 +262,7 @@ extension SecretScanningAlertMetadataItem {
     }
 }
 
-/// Typed representation of the `SecretScanningAlertWithMetadata` API schema.
-public struct SecretScanningAlertWithMetadata: Codable, SdkResource {
+public struct SecretScanningAlertWithMetadata: Codable, Sendable, SdkResource {
     /// The security alert number.
     public var number: AlertNumber?
     /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.

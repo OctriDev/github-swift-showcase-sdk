@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class CodespacesNamespace {
+public final class CodespacesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens (classic)
-/// need the `admin:org` scope to use this endpoint.
+    /// Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
     public func listInOrganization(
         org: String,
         perPage: Int? = nil,
@@ -30,8 +30,25 @@ public class CodespacesNamespace {
         )
     }
 
-/// Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app tokens
-/// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Lists the codespaces associated to a specified organization. OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
+    public func listInOrganizationPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Codespace, Swift.Error> {
+        return CodespacesMethods.codespacesListInOrganizationPaginated(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app
+    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     public func getCodespacesForUserInOrg(
         org: String,
         username: String,
@@ -49,8 +66,27 @@ public class CodespacesNamespace {
         )
     }
 
-/// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use
-/// this endpoint.
+    /// Lists the codespaces that a member of an organization has for repositories in that organization. OAuth app
+    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    public func getCodespacesForUserInOrgPaginated(
+        org: String,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Codespace, Swift.Error> {
+        return CodespacesMethods.codespacesGetCodespacesForUserInOrgPaginated(
+            config: config,
+            org: org,
+            username: username,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to
+    /// use this endpoint.
     public func deleteFromOrganization(
         org: String,
         username: String,
@@ -66,8 +102,8 @@ public class CodespacesNamespace {
         )
     }
 
-/// Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and personal
-/// access tokens (classic) need the `codespace` scope to use this endpoint.
+    /// Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
+    /// personal access tokens (classic) need the `codespace` scope to use this endpoint.
     public func listInRepositoryForAuthenticatedUser(
         owner: String,
         repo: String,
@@ -85,8 +121,27 @@ public class CodespacesNamespace {
         )
     }
 
-/// Creates a codespace owned by the authenticated user in the specified repository. OAuth app tokens and personal
-/// access tokens (classic) need the `codespace` scope to use this endpoint.
+    /// Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
+    /// personal access tokens (classic) need the `codespace` scope to use this endpoint.
+    public func listInRepositoryForAuthenticatedUserPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Codespace, Swift.Error> {
+        return CodespacesMethods.codespacesListInRepositoryForAuthenticatedUserPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a codespace owned by the authenticated user in the specified repository. OAuth app tokens and personal
+    /// access tokens (classic) need the `codespace` scope to use this endpoint.
     public func createWithRepoForAuthenticatedUser(
         options: CodespacesMethods.CodespacesCreateWithRepoForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -97,9 +152,11 @@ public class CodespacesNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Creates a codespace owned by the authenticated user for the specified pull request. OAuth app tokens and personal
-/// access tokens (classic) need the `codespace` scope to use this endpoint.
+extension CodespacesNamespace {
+    /// Creates a codespace owned by the authenticated user for the specified pull request. OAuth app tokens and
+    /// personal access tokens (classic) need the `codespace` scope to use this endpoint.
     public func createWithPrForAuthenticatedUser(
         options: CodespacesMethods.CodespacesCreateWithPrForAuthenticatedUserOptions,
         requestOptions: RequestOptions? = nil
@@ -111,8 +168,8 @@ public class CodespacesNamespace {
         )
     }
 
-/// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
-/// `codespace` scope to use this endpoint.
+    /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
+    /// `codespace` scope to use this endpoint.
     public func listForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -128,9 +185,26 @@ public class CodespacesNamespace {
         )
     }
 
-/// Creates a codespace owned by the authenticated user for a repository or pull request. Provide either `repository_id`
-/// or `pull_request`, but not both, and use `geo` to select a region when needed. A 202 response indicates that
-/// creation partially failed and is being retried in the background.
+    /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
+    /// `codespace` scope to use this endpoint.
+    public func listForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        repositoryId: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Codespace, Swift.Error> {
+        return CodespacesMethods.codespacesListForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            repositoryId: repositoryId,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a codespace owned by the authenticated user for a repository or pull request. Provide either
+    /// `repository_id` or `pull_request`, but not both, and use `geo` to select a region when needed. A 202 response
+    /// indicates that creation partially failed and is being retried in the background.
     ///
     /// Creates a new codespace, owned by the authenticated user. This endpoint requires either a `repository_id` OR a
     /// `pull_request` but not both. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
@@ -145,11 +219,9 @@ public class CodespacesNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension CodespacesNamespace {
-/// Gets information about a user's codespace. OAuth app tokens and personal access tokens (classic) need the
-/// `codespace` scope to use this endpoint.
+    /// Gets information about a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+    /// `codespace` scope to use this endpoint.
     public func getForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil
@@ -161,10 +233,10 @@ extension CodespacesNamespace {
         )
     }
 
-/// Updates a codespace owned by the authenticated user. Currently only the codespace's machine type and recent folders
-/// can be modified using this endpoint. If you specify a new machine type it will be applied the next time your
-/// codespace is started. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use this
-/// endpoint.
+    /// Updates a codespace owned by the authenticated user. Currently only the codespace's machine type and recent
+    /// folders can be modified using this endpoint. If you specify a new machine type it will be applied the next time
+    /// your codespace is started. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
+    /// use this endpoint.
     public func updateForAuthenticatedUser(
         codespaceName: String,
         machine: String? = nil,
@@ -182,8 +254,8 @@ extension CodespacesNamespace {
         )
     }
 
-/// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to use
-/// this endpoint.
+    /// Deletes a user's codespace. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
+    /// use this endpoint.
     public func deleteForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil

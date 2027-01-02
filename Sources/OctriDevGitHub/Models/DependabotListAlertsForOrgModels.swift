@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Dependabot domain models
-
-public indirect enum DependabotListAlertsForOrgHas {
+public indirect enum DependabotListAlertsForOrgHas: Sendable {
     case stringValue(String)
     case stringList([String])
 }

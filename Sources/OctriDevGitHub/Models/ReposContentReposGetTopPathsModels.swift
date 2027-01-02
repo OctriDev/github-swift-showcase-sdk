@@ -3,20 +3,14 @@
 
 import Foundation
 
-// ReposContent domain models
-
 /// Content Traffic
-public struct ContentTraffic: Codable, SdkResource {
-    /// Required `string` value serialized in the `path` wire field.
+public struct ContentTraffic: Codable, Sendable, SdkResource {
     /// - Example: "/github/hubot"
     public var path: String
-    /// Required `string` value serialized in the `title` wire field.
     /// - Example: "github/hubot: A customizable life embetterment robot."
     public var title: String
-    /// Required `integer` value serialized in the `count` wire field.
     /// - Example: 3542
     public var count: Int
-    /// Required `integer` value serialized in the `uniques` wire field.
     /// - Example: 2225
     public var uniques: Int
     public var sdkResource = SdkResourceContext()

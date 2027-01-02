@@ -3,26 +3,18 @@
 
 import Foundation
 
-// ReposStatus domain models
-
 /// Status Check Policy
-public struct StatusCheckPolicy: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct StatusCheckPolicy: Codable, Sendable, SdkResource {
     /// - Example:
     /// "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_status_checks"
     public var url: String
-    /// Required `boolean` value serialized in the `strict` wire field.
     /// - Example: true
     public var strict: Bool
-    /// Required array value serialized in the `contexts` wire field.
     /// - Example: ["continuous-integration/travis-ci"]
     public var contexts: [String]
-    /// Required array value serialized in the `checks` wire field.
     public var checks: [StatusCheckPolicyChecksItem]
-    /// Required `uri`-formatted value serialized in the `contexts_url` wire field.
     /// - Example:
-    /// "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_status_checks/contexts
-    /// "
+    /// "https://api.github.com/repos/octocat/Hello-World/branches/master/protection/required_status_checks/contexts"
     public var contextsUrl: String
     public var sdkResource = SdkResourceContext()
 
@@ -64,12 +56,9 @@ extension StatusCheckPolicy {
     }
 }
 
-/// Required object value serialized in the `checks[]` wire field.
-public struct StatusCheckPolicyChecksItem: Codable {
-    /// Required `string` value serialized in the `context` wire field.
+public struct StatusCheckPolicyChecksItem: Codable, Sendable {
     /// - Example: "continuous-integration/travis-ci"
     public var context: String
-    /// Required `integer` value serialized in the `app_id` wire field.
     public var appId: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -92,26 +81,16 @@ extension StatusCheckPolicyChecksItem {
 }
 
 /// The status of a commit.
-public struct Status: Codable, SdkResource {
-    /// Required `string` value serialized in the `url` wire field.
+public struct Status: Codable, Sendable, SdkResource {
     public var url: String
-    /// Required `string` value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `state` wire field.
     public var state: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `string` value serialized in the `target_url` wire field.
     public var targetUrl: String?
-    /// Required `string` value serialized in the `context` wire field.
     public var context: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
     /// A GitHub user.
     public var creator: NullableSimpleUser?

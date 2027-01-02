@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class EmojisNamespace {
+public final class EmojisNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists the emojis available to use on GitHub. Use the emoji names as keys and their string values to identify the
-/// corresponding entries.
+    /// Lists the emojis available to use on GitHub. Use the emoji names as keys and their string values to identify the
+    /// corresponding entries.
     ///
     /// Lists all the emojis available to use on GitHub.
     public func get(requestOptions: RequestOptions? = nil) async throws -> [String: String] {

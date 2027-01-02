@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Pulls domain models
-
-public indirect enum PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem {
+public indirect enum PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -52,12 +50,9 @@ extension PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItem: Ex
 }
 
 /// Validation Error
-public struct PullRequestStacksCreateUnprocessableEntityError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct PullRequestStacksCreateUnprocessableEntityError: Codable, Sendable {
     public var message: String
-    /// Required `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String
-    /// Optional array value serialized in the `errors` wire field.
     public var errors: [PullRequestStacksCreateUnprocessableEntityErrorErrorsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -86,19 +81,12 @@ extension PullRequestStacksCreateUnprocessableEntityError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct PullRequestStacksCreateUnprocessableEntityErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `code` wire field.
+public struct PullRequestStacksCreateUnprocessableEntityErrorErrorsItem: Codable, Sendable {
     public var code: String
-    /// Optional `string` value serialized in the `resource` wire field.
     public var resource: String?
-    /// Optional `string` value serialized in the `field` wire field.
     public var field: String?
-    /// Optional `string` value serialized in the `message` wire field.
     public var message: String?
-    /// Optional `integer` value serialized in the `index` wire field.
     public var index: Int?
-    /// Optional API value serialized in the `value` wire field.
     public var value: PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue?
 
     enum CodingKeys: String, CodingKey {
@@ -139,7 +127,7 @@ extension PullRequestStacksCreateUnprocessableEntityErrorErrorsItem {
     }
 }
 
-public indirect enum PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue {
+public indirect enum PullRequestStacksCreateUnprocessableEntityErrorErrorsItemValue: Sendable {
     case stringValue(String)
     case intValue(Int)
     case pullRequestStacksCreateUnprocessableEntityErrorErrorsItemValueItemList(

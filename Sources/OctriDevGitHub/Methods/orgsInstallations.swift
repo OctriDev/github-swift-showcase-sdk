@@ -35,4 +35,67 @@ extension OrgsMethods {
             ], decoder: .json, operationId: "orgsListAppInstallations", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Lists all GitHub Apps in an organization. The installation count includes all GitHub Apps installed on
+    /// repositories in the organization. The authenticated user must be an organization owner to use this endpoint.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:read` scope to use this endpoint.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func orgsListAppInstallationsPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Installation, Swift.Error> {
+        sdkItems(
+            orgsListAppInstallationsPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsListAppInstallationsPage: Sendable {
+        public let data: OrgsListAppInstallationsResponse
+        public let items: [Installation]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListAppInstallationsPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListAppInstallationsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await orgsListAppInstallations(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.installations
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    OrgsListAppInstallationsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

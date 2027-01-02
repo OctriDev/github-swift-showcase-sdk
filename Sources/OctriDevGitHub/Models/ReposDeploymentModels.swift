@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ReposDeployment domain models
-
 /// Deployment protection rule
-public struct DeploymentProtectionRule: Codable, SdkResource {
+public struct DeploymentProtectionRule: Codable, Sendable, SdkResource {
     /// The unique identifier for the deployment protection rule.
     /// - Example: 3515
     public var id: Int
@@ -45,8 +43,7 @@ extension DeploymentProtectionRule {
     }
 }
 
-/// Typed representation of the `DeploymentBranchPolicyNamePatternWithType` API schema.
-public struct DeploymentBranchPolicyNamePatternWithType: Codable {
+public struct DeploymentBranchPolicyNamePatternWithType: Codable, Sendable {
     /// The name pattern that branches or tags must match in order to deploy to the environment. Wildcard characters
     /// will not match `/`. For example, to match branches that begin with `release/` and contain an additional
     /// single slash, use `release/*/*`. For more information about pattern matching syntax, see the Ruby
@@ -77,11 +74,10 @@ extension DeploymentBranchPolicyNamePatternWithType {
 }
 
 /// Details of a deployment branch or tag policy.
-public struct DeploymentBranchPolicy: Codable, SdkResource {
+public struct DeploymentBranchPolicy: Codable, Sendable, SdkResource {
     /// The unique identifier of the branch or tag policy.
     /// - Example: 361471
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     /// - Example: "MDE2OkdhdGVCcmFuY2hQb2xpY3kzNjE0NzE="
     public var nodeId: String?
     /// The name pattern that branches or tags must match in order to deploy to the environment.
@@ -118,14 +114,11 @@ extension DeploymentBranchPolicy {
 }
 
 /// The status of a deployment.
-public struct DeploymentStatus: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct DeploymentStatus: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/repos/octocat/example/deployments/42/statuses/1"
     public var url: String
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDE2OkRlcGxveW1lbnRTdGF0dXMx"
     public var nodeId: String
     /// The state of the status.
@@ -139,16 +132,12 @@ public struct DeploymentStatus: Codable, SdkResource {
     /// Closing down notice: the URL to associate with this status.
     /// - Example: "https://example.com/deployment/42/output"
     public var targetUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2012-07-20T01:19:13Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2012-07-20T01:19:13Z"
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `deployment_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/example/deployments/42"
     public var deploymentUrl: String
-    /// Required `uri`-formatted value serialized in the `repository_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/example"
     public var repositoryUrl: String
     /// The environment of the deployment that the status is for.
@@ -261,7 +250,7 @@ extension DeploymentStatus {
 }
 
 /// The type of deployment branch policy for this environment. To allow all branches to deploy, set to `null`.
-public struct DeploymentBranchPolicySettings: Codable {
+public struct DeploymentBranchPolicySettings: Codable, Sendable {
     /// Whether only branches with branch protection rules can deploy to this environment. If `protected_branches`
     /// is `true`, `custom_branch_policies` must be `false`; if `protected_branches` is `false`,
     /// `custom_branch_policies` must be `true`.
@@ -290,8 +279,7 @@ extension DeploymentBranchPolicySettings {
     }
 }
 
-/// Typed representation of the `DeploymentBranchPolicyNamePattern` API schema.
-public struct DeploymentBranchPolicyNamePattern: Codable {
+public struct DeploymentBranchPolicyNamePattern: Codable, Sendable {
     /// The name pattern that branches must match in order to deploy to the environment. Wildcard characters will
     /// not match `/`. For example, to match branches that begin with `release/` and contain an additional single
     /// slash, use `release/*/*`. For more information about pattern matching syntax, see the Ruby File.fnmatch

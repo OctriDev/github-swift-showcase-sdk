@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Codespaces domain models
-
-/// Optional object value serialized in the `runtime_constraints` wire field.
-public struct CodespaceWithFullRepositoryRuntimeConstraints: Codable {
+public struct CodespaceWithFullRepositoryRuntimeConstraints: Codable, Sendable {
     /// The privacy settings a user can select from when forwarding a port.
     public var allowedPortPrivacySettings: [String]?
 
@@ -27,8 +24,7 @@ extension CodespaceWithFullRepositoryRuntimeConstraints {
 }
 
 /// A codespace.
-public struct CodespaceWithFullRepository: Codable, SdkResource {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct CodespaceWithFullRepository: Codable, Sendable, SdkResource {
     /// - Example: 1
     public var id: Int
     /// Automatically generated name of this codespace.
@@ -47,10 +43,8 @@ public struct CodespaceWithFullRepository: Codable, SdkResource {
     public var machine: NullableCodespaceMachine?
     /// Whether the codespace was created from a prebuild.
     public var prebuild: Bool?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var updatedAt: Date
     /// Last known time this codespace was started.
@@ -79,7 +73,6 @@ public struct CodespaceWithFullRepository: Codable, SdkResource {
     public var stopUrl: String
     /// API URL for the Pull Request associated with this codespace, if any.
     public var pullsUrl: String?
-    /// Required array value serialized in the `recent_folders` wire field.
     public var recentFolders: [String]
     /// Display name for this codespace.
     /// - Example: "bookish space pancake"
@@ -89,7 +82,6 @@ public struct CodespaceWithFullRepository: Codable, SdkResource {
     public var devcontainerPath: String?
     /// API URL to publish this codespace to a new repository.
     public var publishUrl: String?
-    /// Optional object value serialized in the `runtime_constraints` wire field.
     public var runtimeConstraints: CodespaceWithFullRepositoryRuntimeConstraints?
     /// Whether or not a codespace has a pending async operation. This would mean that the codespace is temporarily
     /// unavailable. The only thing that you can do with a codespace in this state is delete it.
@@ -270,7 +262,7 @@ extension CodespaceWithFullRepository {
 }
 
 /// Details about the codespace's git repository.
-public struct CodespaceWithFullRepositoryGitStatus: Codable {
+public struct CodespaceWithFullRepositoryGitStatus: Codable, Sendable {
     /// The number of commits the local repository is ahead of the remote.
     public var ahead: Int?
     /// The number of commits the local repository is behind the remote.

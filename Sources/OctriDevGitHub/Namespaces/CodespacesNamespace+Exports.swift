@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension CodespacesNamespace {
-/// Triggers an export of the specified codespace and returns a URL and ID where the status of the export can be
-/// monitored. If changes cannot be pushed to the codespace's repository, they will be pushed to a new or
-/// previously-existing fork instead. OAuth app tokens and personal access tokens (classic) need the `codespace` scope
-/// to use this endpoint.
+    /// Triggers an export of the specified codespace and returns a URL and ID where the status of the export can be
+    /// monitored. If changes cannot be pushed to the codespace's repository, they will be pushed to a new or
+    /// previously-existing fork instead. OAuth app tokens and personal access tokens (classic) need the `codespace`
+    /// scope to use this endpoint.
     public func exportForAuthenticatedUser(
         codespaceName: String,
         requestOptions: RequestOptions? = nil
@@ -23,8 +23,8 @@ extension CodespacesNamespace {
         )
     }
 
-/// Gets information about an export of a codespace. OAuth app tokens and personal access tokens (classic) need the
-/// `codespace` scope to use this endpoint.
+    /// Gets information about an export of a codespace. OAuth app tokens and personal access tokens (classic) need the
+    /// `codespace` scope to use this endpoint.
     public func getExportDetailsForAuthenticatedUser(
         codespaceName: String,
         exportId: String,

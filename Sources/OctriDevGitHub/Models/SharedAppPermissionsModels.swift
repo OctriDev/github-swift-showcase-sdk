@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Shared domain models
-
 /// The permissions granted to the fine-grained access token.
-public struct AppPermissions: Codable {
+public struct AppPermissions: Codable, Sendable {
     /// The level of permission to grant the access token for GitHub Actions workflows, workflow runs, and
     /// artifacts.
     public var actions: AppPermissionsActions? = .none
@@ -403,7 +401,7 @@ extension AppPermissions {
     }
 }
 
-public indirect enum CustomPropertyValueValue {
+public indirect enum CustomPropertyValueValue: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -441,7 +439,7 @@ extension CustomPropertyValueValue: ExpressibleByArrayLiteral {
 }
 
 /// Custom property name and associated value
-public struct CustomPropertyValue: Codable, SdkResource {
+public struct CustomPropertyValue: Codable, Sendable, SdkResource {
     /// The name of the property
     public var propertyName: String
     /// The value assigned to the property
@@ -475,17 +473,11 @@ extension CustomPropertyValue {
     }
 }
 
-/// Optional object value serialized in the `license` wire field.
-public struct MinimalRepositoryLicense: Codable {
-    /// Optional `string` value serialized in the `key` wire field.
+public struct MinimalRepositoryLicense: Codable, Sendable {
     public var key: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
 
     enum CodingKeys: String, CodingKey {
@@ -522,17 +514,11 @@ extension MinimalRepositoryLicense {
     }
 }
 
-/// Typed representation of the `Verification` API schema.
-public struct Verification: Codable {
-    /// Required `boolean` value serialized in the `verified` wire field.
+public struct Verification: Codable, Sendable {
     public var verified: Bool
-    /// Required `string` value serialized in the `reason` wire field.
     public var reason: String
-    /// Required `string` value serialized in the `payload` wire field.
     public var payload: String?
-    /// Required `string` value serialized in the `signature` wire field.
     public var signature: String?
-    /// Required `string` value serialized in the `verified_at` wire field.
     public var verifiedAt: String?
 
     enum CodingKeys: String, CodingKey {
@@ -596,6 +582,16 @@ public struct AppPermissionsPages: SdkOpenEnum {
 
 /// The level of permission to grant the access token for checks on code.
 public struct AppPermissionsChecks: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let read: Self = "read"
+    public static let write: Self = "write"
+}
+
+/// The level of permission to grant the access token to manage the post-receive hooks for a repository.
+public struct AppPermissionsRepositoryHooks: SdkOpenEnum {
     public let rawValue: String
 
     public init(rawValue: String) { self.rawValue = rawValue }

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public indirect enum WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem {
+public indirect enum WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem: Sendable {
     case webhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser(
         WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser
     )
@@ -18,9 +16,10 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestReque
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -43,20 +42,15 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestReque
 }
 
 extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(
-            WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser(value)
-        }
-        if let value = try? container.decode(
-            WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser.self,
+            as: Self.webhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser
+        )
+        closest.offer(
+            WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam.self,
+            as: Self.webhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemTeam
+        )
     }
 }
 
@@ -76,7 +70,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestReque
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAssigneesItem: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAssigneesItem: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -234,7 +228,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAssig
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedTeamsItem: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedTeamsItem: Codable, Sendable {
     /// Unique identifier of the team
     public var id: Int
     /// Name of the team
@@ -338,7 +332,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestReque
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksReviewComments: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinksReviewComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -357,7 +351,8 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestLinks
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedReviewersItemUser: Codable,
+    Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -514,7 +509,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestReque
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBase: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBase: Codable, Sendable {
     public var label: String
     public var ref: String
     /// A git repository

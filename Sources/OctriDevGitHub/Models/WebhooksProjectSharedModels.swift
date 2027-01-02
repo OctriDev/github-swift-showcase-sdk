@@ -3,35 +3,22 @@
 
 import Foundation
 
-// WebhooksProject domain models
-
-/// Typed representation of the `WebhooksProjectCard` API schema.
-public struct WebhooksProjectCard: Codable {
+public struct WebhooksProjectCard: Codable, Sendable {
     /// Whether or not the card is archived
     public var archived: Bool
-    /// Required `integer` value serialized in the `column_id` wire field.
     public var columnId: Int
-    /// Required `uri`-formatted value serialized in the `column_url` wire field.
     public var columnUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required object value serialized in the `creator` wire field.
+    /// User
     public var creator: WebhooksProjectCardCreator?
     /// The project card's ID
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `note` wire field.
     public var note: String?
-    /// Required `uri`-formatted value serialized in the `project_url` wire field.
     public var projectUrl: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Optional `integer` value serialized in the `after_id` wire field.
     public var afterId: Int?
-    /// Optional `uri`-formatted value serialized in the `content_url` wire field.
     public var contentUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -116,25 +103,17 @@ extension WebhooksProjectCard {
     }
 }
 
-/// Typed representation of the `WebhooksProjectColumn` API schema.
-public struct WebhooksProjectColumn: Codable {
-    /// Required `uri`-formatted value serialized in the `cards_url` wire field.
+public struct WebhooksProjectColumn: Codable, Sendable {
     public var cardsUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
     /// The unique identifier of the project column
     public var id: Int
     /// Name of the project column
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `project_url` wire field.
     public var projectUrl: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Optional `integer` value serialized in the `after_id` wire field.
     public var afterId: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -197,33 +176,23 @@ extension WebhooksProjectColumn {
     }
 }
 
-/// Typed representation of the `WebhooksProject` API schema.
-public struct WebhooksProject: Codable {
+public struct WebhooksProject: Codable, Sendable {
     /// Body of the project
     public var body: String?
-    /// Required `uri`-formatted value serialized in the `columns_url` wire field.
     public var columnsUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required object value serialized in the `creator` wire field.
+    /// User
     public var creator: WebhooksProjectCreator?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// Name of the project
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `uri`-formatted value serialized in the `owner_url` wire field.
     public var ownerUrl: String
     /// State of the project; either 'open' or 'closed'
     public var state: WebhooksProjectState
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -304,11 +273,8 @@ extension WebhooksProject {
     }
 }
 
-/// Optional object value serialized in the `archived_at` wire field.
-public struct WebhooksProjectChangesArchivedAt: Codable {
-    /// Optional `date-time`-formatted value serialized in the `from` wire field.
+public struct WebhooksProjectChangesArchivedAt: Codable, Sendable {
     public var from: Date?
-    /// Optional `date-time`-formatted value serialized in the `to` wire field.
     public var to: Date?
 
     enum CodingKeys: String, CodingKey {
@@ -342,9 +308,7 @@ extension WebhooksProjectChangesArchivedAt {
     }
 }
 
-/// Typed representation of the `WebhooksProjectChanges` API schema.
-public struct WebhooksProjectChanges: Codable {
-    /// Optional object value serialized in the `archived_at` wire field.
+public struct WebhooksProjectChanges: Codable, Sendable {
     public var archivedAt: WebhooksProjectChangesArchivedAt?
 
     enum CodingKeys: String, CodingKey {
@@ -363,51 +327,28 @@ extension WebhooksProjectChanges {
     }
 }
 
-/// Required object value serialized in the `creator` wire field.
-public struct WebhooksProjectCardCreator: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhooksProjectCardCreator: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhooksProjectCardCreatorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {

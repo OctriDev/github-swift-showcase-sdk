@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
 extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepo {
     enum CodingKeys: String, CodingKey {
         case archiveUrl = "archive_url"
@@ -460,7 +458,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepo 
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequestedTeamsItemParent: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequestedTeamsItemParent: Codable, Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -542,7 +540,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequested
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHead: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHead: Codable, Sendable {
     public var label: String
     public var ref: String
     /// A git repository

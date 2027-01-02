@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Dependabot domain models
-
 /// A GitHub repository.
-public struct NullableSimpleRepository: Codable {
+public struct NullableSimpleRepository: Codable, Sendable {
     /// A unique identifier of the repository.
     /// - Example: 1296269
     public var id: Int
@@ -477,7 +475,7 @@ extension NullableSimpleRepository {
 }
 
 /// An advisory identifier.
-public struct DependabotAlertSecurityAdvisoryIdentifiersItem: Codable {
+public struct DependabotAlertSecurityAdvisoryIdentifiersItem: Codable, Sendable {
     /// The type of advisory identifier.
     public var type: DependabotAlertSecurityAdvisoryIdentifiersItemType
     /// The value of the advisory identifer.
@@ -503,7 +501,7 @@ extension DependabotAlertSecurityAdvisoryIdentifiersItem {
 }
 
 /// A CWE weakness assigned to the advisory.
-public struct DependabotAlertSecurityAdvisoryCwesItem: Codable {
+public struct DependabotAlertSecurityAdvisoryCwesItem: Codable, Sendable {
     /// The unique CWE ID.
     public var cweId: String
     /// The short, plain text name of the CWE.

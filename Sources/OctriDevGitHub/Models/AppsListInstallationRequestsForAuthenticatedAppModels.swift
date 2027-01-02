@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Apps domain models
-
-public indirect enum IntegrationInstallationRequestAccount {
+public indirect enum IntegrationInstallationRequestAccount: Sendable {
     case simpleUser(SimpleUser)
     case enterprise(Enterprise)
 }
@@ -14,9 +12,10 @@ extension IntegrationInstallationRequestAccount: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension IntegrationInstallationRequestAccount: Codable {
 }
 
 extension IntegrationInstallationRequestAccount {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SimpleUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .simpleUser(value)
-        }
-        if let value = try? container.decode(Enterprise.self), sdkKeepsEveryKey(value, of: raw) {
-            return .enterprise(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SimpleUser.self, as: Self.simpleUser)
+        closest.offer(Enterprise.self, as: Self.enterprise)
     }
 }
 
@@ -57,18 +51,15 @@ extension IntegrationInstallationRequestAccount {
 }
 
 /// Request to install an integration on a target
-public struct IntegrationInstallationRequest: Codable, SdkResource {
+public struct IntegrationInstallationRequest: Codable, Sendable, SdkResource {
     /// Unique identifier of the request installation.
     /// - Example: 42
     public var id: Int
-    /// Required API value serialized in the `account` wire field.
     public var account: IntegrationInstallationRequestAccount
     /// A GitHub user.
     public var requester: SimpleUser
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2022-07-08T16:18:44-04:00"
     public var createdAt: Date
-    /// Optional `string` value serialized in the `node_id` wire field.
     /// - Example: "MDExOkludGVncmF0aW9uMQ=="
     public var nodeId: String?
     public var sdkResource = SdkResourceContext()

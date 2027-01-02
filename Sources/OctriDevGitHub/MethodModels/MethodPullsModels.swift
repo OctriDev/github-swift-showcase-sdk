@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct PullRequestStacksCreateResponseBase: Codable {
+public struct PullRequestStacksCreateResponseBase: Codable, Sendable {
     public var ref: String
 
     enum CodingKeys: String, CodingKey {
@@ -26,7 +26,7 @@ extension PullRequestStacksCreateResponseBase {
     }
 }
 
-public struct PullRequestStacksGetResponse: Codable {
+public struct PullRequestStacksGetResponse: Codable, Sendable {
     public var id: Int
     public var number: Int
     public var nodeId: String
@@ -87,7 +87,7 @@ extension PullRequestStacksGetResponse {
     }
 }
 
-public struct PullRequestStacksUnstackResponseBase: Codable {
+public struct PullRequestStacksUnstackResponseBase: Codable, Sendable {
     public var ref: String
 
     enum CodingKeys: String, CodingKey {
@@ -106,7 +106,7 @@ extension PullRequestStacksUnstackResponseBase {
     }
 }
 
-public struct PullRequestStacksAddResponse: Codable {
+public struct PullRequestStacksAddResponse: Codable, Sendable {
     public var id: Int
     public var number: Int
     public var nodeId: String
@@ -167,7 +167,7 @@ extension PullRequestStacksAddResponse {
     }
 }
 
-public struct PullsCreateReviewRequestBodyCommentsItem: Codable {
+public struct PullsCreateReviewRequestBodyCommentsItem: Codable, Sendable {
     /// The relative path to the file that necessitates a review comment.
     public var path: String
     /// Text of the review comment.
@@ -229,7 +229,7 @@ extension PullsCreateReviewRequestBodyCommentsItem {
     }
 }
 
-public struct PullRequestStacksCreateResponse: Codable {
+public struct PullRequestStacksCreateResponse: Codable, Sendable {
     public var id: Int
     public var number: Int
     public var nodeId: String
@@ -290,7 +290,7 @@ extension PullRequestStacksCreateResponse {
     }
 }
 
-public struct PullsUpdateBranchResponse: Codable {
+public struct PullsUpdateBranchResponse: Codable, Sendable {
     public var message: String?
     public var url: String?
 
@@ -313,7 +313,7 @@ extension PullsUpdateBranchResponse {
     }
 }
 
-public struct PullRequestStacksAddResponseBase: Codable {
+public struct PullRequestStacksAddResponseBase: Codable, Sendable {
     public var ref: String
 
     enum CodingKeys: String, CodingKey {
@@ -332,7 +332,7 @@ extension PullRequestStacksAddResponseBase {
     }
 }
 
-public struct PullRequestStacksUnstackResponse: Codable {
+public struct PullRequestStacksUnstackResponse: Codable, Sendable {
     public var id: Int
     public var number: Int
     public var nodeId: String
@@ -393,7 +393,7 @@ extension PullRequestStacksUnstackResponse {
     }
 }
 
-public struct PullRequestStacksGetResponseBase: Codable {
+public struct PullRequestStacksGetResponseBase: Codable, Sendable {
     public var ref: String
 
     enum CodingKeys: String, CodingKey {

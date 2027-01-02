@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public indirect enum WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoPushedAt {
+public indirect enum WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -47,7 +45,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoP
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadUser: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -205,7 +203,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadUser 
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequestedTeamsItem: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequestedTeamsItem: Codable, Sendable {
     /// Unique identifier of the team
     public var id: Int
     /// Name of the team
@@ -309,7 +307,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestRequested
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewer: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewer: Codable, Sendable {
     public var action: WebhookPullRequestReviewRequestedWithRequestedReviewerAction
     /// The pull request number.
     public var number: Int
@@ -383,7 +381,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewer {
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAssignee: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestAssignee: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?

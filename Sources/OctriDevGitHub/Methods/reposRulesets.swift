@@ -53,4 +53,83 @@ extension ReposMethods {
             errors: ["404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
+    /// `targets` to filter by a comma-separated list of rule targets.
+    ///
+    /// Get all the rulesets for a repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - includesParents: Include rulesets configured at higher levels that apply
+    ///     to this repository
+    ///   - targets: A comma-separated list of rule targets to filter by. If provided,
+    ///     only rulesets that apply to the specified targets will be returned. For
+    ///     example, `branch,tag,push`.
+    public static func reposGetRepoRulesetsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        includesParents: Bool? = nil,
+        targets: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RepositoryRuleset, Swift.Error> {
+        sdkItems(
+            reposGetRepoRulesetsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                includesParents: includesParents,
+                targets: targets,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposGetRepoRulesetsPage: Sendable {
+        public let data: [RepositoryRuleset]
+        public let items: [RepositoryRuleset]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetRepoRulesetsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        includesParents: Bool? = nil,
+        targets: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetRepoRulesetsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposGetRepoRulesets(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    includesParents: includesParents,
+                    targets: targets,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposGetRepoRulesetsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

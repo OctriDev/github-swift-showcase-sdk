@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub App.
-/// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also see
-/// the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
-/// authentication with their client ID and client secret to access this endpoint.
+    /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
+    /// App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
+    /// also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use
+    /// basic authentication with their client ID and client secret to access this endpoint.
     public func getSubscriptionPlanForAccount(
         accountId: Int,
         requestOptions: RequestOptions? = nil
@@ -23,8 +23,9 @@ extension AppsNamespace {
         )
     }
 
-/// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
-/// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this endpoint.
+    /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
+    /// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
+    /// endpoint.
     public func listPlans(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -38,11 +39,27 @@ extension AppsNamespace {
         )
     }
 
-/// Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
-/// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
-/// someone submits a plan change that won't be processed until the end of their billing cycle, you will also see the
-/// upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
-/// authentication with their client ID and client secret to access this endpoint.
+    /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
+    /// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
+    /// endpoint.
+    public func listPlansPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MarketplaceListingPlan, Swift.Error> {
+        return AppsMethods.appsListPlansPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
+    /// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased.
+    /// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also
+    /// see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
+    /// authentication with their client ID and client secret to access this endpoint.
     public func listAccountsForPlan(
         planId: Int,
         sort: AppsListAccountsForPlanSort? = nil,
@@ -62,10 +79,34 @@ extension AppsNamespace {
         )
     }
 
-/// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub App.
-/// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also see
-/// the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
-/// authentication with their client ID and client secret to access this endpoint.
+    /// Returns user and organization accounts associated with the specified plan, including free plans. For per-seat
+    /// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased.
+    /// When someone submits a plan change that won't be processed until the end of their billing cycle, you will also
+    /// see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
+    /// authentication with their client ID and client secret to access this endpoint.
+    public func listAccountsForPlanPaginated(
+        planId: Int,
+        sort: AppsListAccountsForPlanSort? = nil,
+        direction: AppsListAccountsForPlanDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MarketplacePurchase, Swift.Error> {
+        return AppsMethods.appsListAccountsForPlanPaginated(
+            config: config,
+            planId: planId,
+            sort: sort,
+            direction: direction,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Shows whether the user or organization account actively subscribes to a plan listed by the authenticated GitHub
+    /// App. When someone submits a plan change that won't be processed until the end of their billing cycle, you will
+    /// also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use
+    /// basic authentication with their client ID and client secret to access this endpoint.
     public func getSubscriptionPlanForAccountStubbed(
         accountId: Int,
         requestOptions: RequestOptions? = nil
@@ -77,8 +118,9 @@ extension AppsNamespace {
         )
     }
 
-/// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
-/// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this endpoint.
+    /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
+    /// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
+    /// endpoint.
     public func listPlansStubbed(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -92,11 +134,29 @@ extension AppsNamespace {
         )
     }
 
-/// Returns repository and organization accounts associated with the specified plan, including free plans. For per-seat
-/// pricing, you see the list of accounts that have purchased the plan, including the number of seats purchased. When
-/// someone submits a plan change that won't be processed until the end of their billing cycle, you will also see the
-/// upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must use basic
-/// authentication with their client ID and client secret to access this endpoint.
+    /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
+    /// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
+    /// endpoint.
+    public func listPlansStubbedPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MarketplaceListingPlan, Swift.Error> {
+        return AppsMethods.appsListPlansStubbedPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+}
+
+extension AppsNamespace {
+    /// Returns repository and organization accounts associated with the specified plan, including free plans. For
+    /// per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
+    /// purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
+    /// will also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must
+    /// use basic authentication with their client ID and client secret to access this endpoint.
     public func listAccountsForPlanStubbed(
         planId: Int,
         sort: AppsListAccountsForPlanSort? = nil,
@@ -106,6 +166,30 @@ extension AppsNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [MarketplacePurchase] {
         return try await AppsMethods.appsListAccountsForPlanStubbed(
+            config: config,
+            planId: planId,
+            sort: sort,
+            direction: direction,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Returns repository and organization accounts associated with the specified plan, including free plans. For
+    /// per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
+    /// purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
+    /// will also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must
+    /// use basic authentication with their client ID and client secret to access this endpoint.
+    public func listAccountsForPlanStubbedPaginated(
+        planId: Int,
+        sort: AppsListAccountsForPlanSort? = nil,
+        direction: AppsListAccountsForPlanStubbedDirection? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MarketplacePurchase, Swift.Error> {
+        return AppsMethods.appsListAccountsForPlanStubbedPaginated(
             config: config,
             planId: planId,
             sort: sort,

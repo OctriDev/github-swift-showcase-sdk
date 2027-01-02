@@ -40,55 +40,65 @@ extension CodespacesMethods {
         return responseEnvelope.data
     }
 
-    /// Creates a codespace owned by the authenticated user for a repository or pull request. Provide either
-    /// `repository_id` or `pull_request`, but not both, and use `geo` to select a region when needed. A 202 response
-    /// indicates that creation partially failed and is being retried in the background.
-    ///
-    /// Creates a new codespace, owned by the authenticated user. This endpoint requires either a `repository_id` OR a
-    /// `pull_request` but not both. OAuth app tokens and personal access tokens (classic) need the `codespace` scope to
-    /// use this endpoint.
-    public static func codespacesCreateForAuthenticatedUser(
-        config: ClientConfig,
-        body: CodespacesCreateForAuthenticatedUserRequestBody,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> Codespace {
-        let responseEnvelope: SdkResponse<Codespace> = try await sdkRequest(
-            "POST",
-            "/user/codespaces",
-            config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
-            decoder: .json,
-            operationId: "codespacesCreateForAuthenticatedUser",
-            options: requestOptions,
-            errors: [
-                "401": BasicError.self,
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "503": ServiceUnavailable.self
-            ]
-        )
-        return responseEnvelope.sdkResource()
-    }
-
-    /// Gets information about a user's codespace. OAuth app tokens and personal access tokens (classic) need the
+    /// Lists the authenticated user's codespaces. OAuth app tokens and personal access tokens (classic) need the
     /// `codespace` scope to use this endpoint.
     ///
     /// - Parameters:
-    ///   - codespaceName: The name of the codespace.
-    public static func codespacesGetForAuthenticatedUser(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - repositoryId: ID of the Repository to filter on
+    public static func codespacesListForAuthenticatedUserPaginated(
         config: ClientConfig,
-        codespaceName: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        repositoryId: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> Codespace {
-        let responseEnvelope: SdkResponse<Codespace> = try await sdkRequest(
-            "GET",
-            ["/user/codespaces/", sdkPathParameter("codespace_name", codespaceName)].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "codespacesGetForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self]
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<Codespace, Swift.Error> {
+        sdkItems(
+            codespacesListForAuthenticatedUserPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                repositoryId: repositoryId,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct CodespacesListForAuthenticatedUserPage: Sendable {
+        public let data: CodespacesListForAuthenticatedUserResponse
+        public let items: [Codespace]
+        public let hasMore: Bool
+    }
+
+    public static func codespacesListForAuthenticatedUserPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        repositoryId: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodespacesListForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await codespacesListForAuthenticatedUser(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    repositoryId: repositoryId,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.codespaces
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    CodespacesListForAuthenticatedUserPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

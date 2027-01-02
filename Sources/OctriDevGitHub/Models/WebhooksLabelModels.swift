@@ -3,25 +3,18 @@
 
 import Foundation
 
-// WebhooksLabel domain models
-
-/// Typed representation of the `WebhooksLabel` API schema.
-public struct WebhooksLabel: Codable {
+public struct WebhooksLabel: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
     /// Timestamp indicating when the label was archived, or `null` if it has not been archived.
     public var archivedAt: Date?
     /// The user who archived the label, or `null` if it has not been archived.
     public var archivedBy: SimpleUser?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -84,23 +77,18 @@ extension WebhooksLabel {
     }
 }
 
-/// Typed representation of the `WebhooksLabelArchived` API schema.
-public struct WebhooksLabelArchived: Codable {
+public struct WebhooksLabelArchived: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
     /// Timestamp indicating when the label was archived.
     public var archivedAt: Date
     /// The user who archived the label.
     public var archivedBy: SimpleUser
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String
@@ -159,23 +147,18 @@ extension WebhooksLabelArchived {
     }
 }
 
-/// Typed representation of the `WebhooksLabelUnarchived` API schema.
-public struct WebhooksLabelUnarchived: Codable {
+public struct WebhooksLabelUnarchived: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
-    /// Required `boolean` value serialized in the `default` wire field.
     public var `default`: Bool
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
     /// Timestamp indicating when the label was archived. This is `null` after the label is unarchived.
     public var archivedAt: Date?
     /// The user who archived the label. This is `null` after the label is unarchived.
     public var archivedBy: SimpleUser?
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
     /// The name of the label.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// URL for the label
     public var url: String

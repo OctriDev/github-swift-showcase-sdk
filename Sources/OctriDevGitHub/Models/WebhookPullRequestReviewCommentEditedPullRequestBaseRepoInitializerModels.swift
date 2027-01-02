@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewCommentEdited domain models
-
 extension WebhookPullRequestReviewCommentEditedPullRequestBaseRepo {
     // swiftlint:disable:next function_body_length
     public init(
@@ -247,12 +245,12 @@ extension WebhookPullRequestReviewCommentEditedPullRequestBaseRepo {
 }
 
 /// The status of auto merging a pull request.
-public struct WebhookPullRequestReviewCommentEditedPullRequestAutoMerge: Codable {
+public struct WebhookPullRequestReviewCommentEditedPullRequestAutoMerge: Codable, Sendable {
     /// Commit message for the merge commit.
     public var commitMessage: String?
     /// Title for the merge commit message.
     public var commitTitle: String?
-    /// Required object value serialized in the `enabled_by` wire field.
+    /// User
     public var enabledBy: WebhookPullRequestReviewCommentEditedPullRequestAutoMergeEnabledBy?
     /// The merge method to use.
     public var mergeMethod: WebhookPullRequestReviewCommentEditedPullRequestAutoMergeMergeMethod
@@ -287,9 +285,7 @@ extension WebhookPullRequestReviewCommentEditedPullRequestAutoMerge {
     }
 }
 
-/// Required object value serialized in the `comments` wire field.
-public struct WebhookPullRequestReviewCommentEditedPullRequestLinksComments: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestReviewCommentEditedPullRequestLinksComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -308,7 +304,7 @@ extension WebhookPullRequestReviewCommentEditedPullRequestLinksComments {
     }
 }
 
-public indirect enum WebhookPullRequestReviewCommentEditedPullRequestBaseRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewCommentEditedPullRequestBaseRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -350,17 +346,13 @@ extension WebhookPullRequestReviewCommentEditedPullRequestBaseRepoCreatedAt: Exp
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-/// Required object value serialized in the `base` wire field.
-public struct WebhookPullRequestReviewCommentEditedPullRequestBase: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct WebhookPullRequestReviewCommentEditedPullRequestBase: Codable, Sendable {
     public var label: String
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A git repository
     public var repo: WebhookPullRequestReviewCommentEditedPullRequestBaseRepo
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestReviewCommentEditedPullRequestBaseUser?
 
     enum CodingKeys: String, CodingKey {
@@ -397,7 +389,7 @@ extension WebhookPullRequestReviewCommentEditedPullRequestBase {
     }
 }
 
-public indirect enum WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt {
+public indirect enum WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -439,15 +431,12 @@ extension WebhookPullRequestReviewCommentEditedPullRequestBaseRepoPushedAt: Expr
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-/// Typed representation of the `WebhookPullRequestReviewCommentEdited` API schema.
-public struct WebhookPullRequestReviewCommentEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPullRequestReviewCommentEdited: Codable, Sendable {
     public var action: WebhookPullRequestReviewCommentEditedAction
     /// The changes to the comment.
     public var changes: WebhooksChanges
     /// The comment itself.
     public var comment: WebhooksReviewComment
-    /// Required object value serialized in the `pull_request` wire field.
     public var pullRequest: WebhookPullRequestReviewCommentEditedPullRequest
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.

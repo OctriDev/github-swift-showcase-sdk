@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAssignee: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAssignee: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -162,7 +160,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAssignee 
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoLicense: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadRepoLicense: Codable, Sendable {
     public var key: String
     public var name: String
     public var nodeId: String
@@ -204,7 +202,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestHeadR
 }
 
 /// A collection of related issues and pull requests.
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMilestone: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMilestone: Codable, Sendable {
     public var closedAt: Date?
     public var closedIssues: Int
     public var createdAt: Date
@@ -322,7 +320,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestMilestone
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksStatuses: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksStatuses: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -341,7 +339,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestLinksStat
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoPushedAt {
+public indirect enum WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -383,7 +381,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoP
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public indirect enum WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -425,7 +423,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoC
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public indirect enum WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestBaseRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }

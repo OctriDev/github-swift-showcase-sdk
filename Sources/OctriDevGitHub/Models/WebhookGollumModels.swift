@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookGollum domain models
-
-/// Typed representation of the `WebhookGollum` API schema.
-public struct WebhookGollum: Codable {
+public struct WebhookGollum: Codable, Sendable {
     /// The pages that were updated.
     public var pages: [WebhookGollumPagesItem]
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
@@ -63,8 +60,7 @@ extension WebhookGollum {
     }
 }
 
-/// Required object value serialized in the `pages[]` wire field.
-public struct WebhookGollumPagesItem: Codable {
+public struct WebhookGollumPagesItem: Codable, Sendable {
     /// The action that was performed on the page. Can be `created` or `edited`.
     public var action: WebhookGollumPagesItemAction
     /// Points to the HTML wiki page.
@@ -73,7 +69,6 @@ public struct WebhookGollumPagesItem: Codable {
     public var pageName: String
     /// The latest commit SHA of the page.
     public var sha: String
-    /// Required `string` value serialized in the `summary` wire field.
     public var summary: String?
     /// The current page title.
     public var title: String

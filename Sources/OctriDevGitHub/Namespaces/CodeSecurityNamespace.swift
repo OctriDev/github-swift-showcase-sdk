@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class CodeSecurityNamespace {
+public final class CodeSecurityNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists all code security configurations available in an enterprise. The authenticated user must be an administrator
-/// of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-/// `read:enterprise` scope to use this endpoint.
+    /// Lists all code security configurations available in an enterprise. The authenticated user must be an
+    /// administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
+    /// (classic) need the `read:enterprise` scope to use this endpoint.
     public func getConfigurationsForEnterprise(
         enterprise: String,
         perPage: Int? = nil,
@@ -33,9 +33,9 @@ public class CodeSecurityNamespace {
         )
     }
 
-/// Creates a code security configuration in an enterprise. The authenticated user must be an administrator of the
-/// enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-/// `admin:enterprise` scope to use this endpoint.
+    /// Creates a code security configuration in an enterprise. The authenticated user must be an administrator of the
+    /// enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:enterprise` scope to use this endpoint.
     public func createConfigurationForEnterprise(
         options: CodeSecurityMethods.CodeSecurityCreateConfigurationForEnterpriseOptions,
         requestOptions: RequestOptions? = nil
@@ -47,9 +47,9 @@ public class CodeSecurityNamespace {
         )
     }
 
-/// Lists the default code security configurations for an enterprise. The authenticated user must be an administrator of
-/// the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-/// `read:enterprise` scope to use this endpoint.
+    /// Lists the default code security configurations for an enterprise. The authenticated user must be an
+    /// administrator of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens
+    /// (classic) need the `read:enterprise` scope to use this endpoint.
     public func getDefaultConfigurationsForEnterprise(
         enterprise: String,
         requestOptions: RequestOptions? = nil
@@ -61,9 +61,9 @@ public class CodeSecurityNamespace {
         )
     }
 
-/// Gets a code security configuration available in an enterprise. The authenticated user must be an administrator of
-/// the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-/// `read:enterprise` scope to use this endpoint.
+    /// Gets a code security configuration available in an enterprise. The authenticated user must be an administrator
+    /// of the enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:enterprise` scope to use this endpoint.
     public func getSingleConfigurationForEnterprise(
         enterprise: String,
         configurationId: Int,
@@ -77,9 +77,9 @@ public class CodeSecurityNamespace {
         )
     }
 
-/// Updates a code security configuration in an enterprise. The authenticated user must be an administrator of the
-/// enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
-/// `admin:enterprise` scope to use this endpoint.
+    /// Updates a code security configuration in an enterprise. The authenticated user must be an administrator of the
+    /// enterprise in order to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:enterprise` scope to use this endpoint.
     public func updateEnterpriseConfiguration(
         options: CodeSecurityMethods.CodeSecurityUpdateEnterpriseConfigurationOptions,
         requestOptions: RequestOptions? = nil
@@ -91,10 +91,10 @@ public class CodeSecurityNamespace {
         )
     }
 
-/// Deletes a code security configuration from an enterprise. Repositories attached to the configuration will retain
-/// their settings but will no longer be associated with the configuration. The authenticated user must be an
-/// administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens (classic) need
-/// the `admin:enterprise` scope to use this endpoint.
+    /// Deletes a code security configuration from an enterprise. Repositories attached to the configuration will retain
+    /// their settings but will no longer be associated with the configuration. The authenticated user must be an
+    /// administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens (classic)
+    /// need the `admin:enterprise` scope to use this endpoint.
     @discardableResult
     public func deleteConfigurationForEnterprise(
         enterprise: String,
@@ -109,11 +109,11 @@ public class CodeSecurityNamespace {
         )
     }
 
-/// Attaches an enterprise code security configuration to repositories. If the repositories specified are already
-/// attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS licenses
-/// are available to attach the configuration to a repository, only free features will be enabled. The authenticated
-/// user must be an administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:enterprise` scope to use this endpoint.
+    /// Attaches an enterprise code security configuration to repositories. If the repositories specified are already
+    /// attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS
+    /// licenses are available to attach the configuration to a repository, only free features will be enabled. The
+    /// authenticated user must be an administrator for the enterprise to use this endpoint. OAuth app tokens and
+    /// personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
     public func attachEnterpriseConfiguration(
         enterprise: String,
         configurationId: Int,
@@ -129,11 +129,11 @@ public class CodeSecurityNamespace {
         )
     }
 
-/// Sets a code security configuration as a default to be applied to new repositories in your enterprise. This
-/// configuration will be applied by default to the matching repository type when created, but only for organizations
-/// within the enterprise that do not already have a default code security configuration set. The authenticated user
-/// must be an administrator for the enterprise to use this endpoint. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:enterprise` scope to use this endpoint.
+    /// Sets a code security configuration as a default to be applied to new repositories in your enterprise. This
+    /// configuration will be applied by default to the matching repository type when created, but only for
+    /// organizations within the enterprise that do not already have a default code security configuration set. The
+    /// authenticated user must be an administrator for the enterprise to use this endpoint. OAuth app tokens and
+    /// personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
     public func setConfigurationAsDefaultForEnterprise(
         enterprise: String,
         configurationId: Int,
@@ -151,9 +151,9 @@ public class CodeSecurityNamespace {
 }
 
 extension CodeSecurityNamespace {
-/// Lists the repositories associated with an enterprise code security configuration in an organization. The
-/// authenticated user must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens and
-/// personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
+    /// Lists the repositories associated with an enterprise code security configuration in an organization. The
+    /// authenticated user must be an administrator of the enterprise in order to use this endpoint. OAuth app tokens
+    /// and personal access tokens (classic) need the `read:enterprise` scope to use this endpoint.
     public func getRepositoriesForEnterpriseConfiguration(
         enterprise: String,
         configurationId: Int,
@@ -175,9 +175,9 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Lists all code security configurations available in an organization. The authenticated user must be an administrator
-/// or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-/// need the `read:org` scope to use this endpoint.
+    /// Lists all code security configurations available in an organization. The authenticated user must be an
+    /// administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:org` scope to use this endpoint.
     public func getConfigurationsForOrg(
         org: String,
         targetType: CodeSecurityGetConfigurationsForOrgTargetType? = nil,
@@ -197,9 +197,9 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Creates a code security configuration in an organization. The authenticated user must be an administrator or
-/// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-/// need the `write:org` scope to use this endpoint.
+    /// Creates a code security configuration in an organization. The authenticated user must be an administrator or
+    /// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
+    /// (classic) need the `write:org` scope to use this endpoint.
     public func createConfiguration(
         options: CodeSecurityMethods.CodeSecurityCreateConfigurationOptions,
         requestOptions: RequestOptions? = nil
@@ -211,9 +211,9 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Lists the default code security configurations for an organization. The authenticated user must be an administrator
-/// or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-/// need the `read:org` scope to use this endpoint.
+    /// Lists the default code security configurations for an organization. The authenticated user must be an
+    /// administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:org` scope to use this endpoint.
     public func getDefaultConfigurations(
         org: String,
         requestOptions: RequestOptions? = nil
@@ -225,14 +225,14 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Detach code security configuration(s) from a set of repositories. Repositories will retain their settings but will
-/// no longer be associated with the configuration. The authenticated user must be an administrator or security manager
-/// for the organization to use this endpoint. Repositories with active enterprise-enforced attachments are skipped
-/// unless the authenticated user can manage the enterprise's code security settings; the rest are detached. Inactive
-/// enterprise-enforced attachments, such as failed attachments, are detached. The request still returns `204` if every
-/// repository is skipped. OAuth app tokens and classic PATs require the `write:org` scope. Managing enterprise-enforced
-/// configurations also requires `admin:enterprise` and is not supported by fine-grained PATs or GitHub App access
-/// tokens.
+    /// Detach code security configuration(s) from a set of repositories. Repositories will retain their settings but
+    /// will no longer be associated with the configuration. The authenticated user must be an administrator or security
+    /// manager for the organization to use this endpoint. Repositories with active enterprise-enforced attachments are
+    /// skipped unless the authenticated user can manage the enterprise's code security settings; the rest are detached.
+    /// Inactive enterprise-enforced attachments, such as failed attachments, are detached. The request still returns
+    /// `204` if every repository is skipped. OAuth app tokens and classic PATs require the `write:org` scope. Managing
+    /// enterprise-enforced configurations also requires `admin:enterprise` and is not supported by fine-grained PATs or
+    /// GitHub App access tokens.
     @discardableResult
     public func detachConfiguration(
         org: String,
@@ -247,9 +247,9 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Gets a code security configuration available in an organization. The authenticated user must be an administrator or
-/// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-/// need the `write:org` scope to use this endpoint.
+    /// Gets a code security configuration available in an organization. The authenticated user must be an administrator
+    /// or security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
+    /// (classic) need the `write:org` scope to use this endpoint.
     public func getConfiguration(
         org: String,
         configurationId: Int,
@@ -263,9 +263,9 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Updates a code security configuration in an organization. The authenticated user must be an administrator or
-/// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens (classic)
-/// need the `write:org` scope to use this endpoint.
+    /// Updates a code security configuration in an organization. The authenticated user must be an administrator or
+    /// security manager for the organization to use this endpoint. OAuth app tokens and personal access tokens
+    /// (classic) need the `write:org` scope to use this endpoint.
     public func updateConfiguration(
         options: CodeSecurityMethods.CodeSecurityUpdateConfigurationOptions,
         requestOptions: RequestOptions? = nil
@@ -277,10 +277,10 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Deletes the desired code security configuration from an organization. Repositories attached to the configuration
-/// will retain their settings but will no longer be associated with the configuration. The authenticated user must be
-/// an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal access
-/// tokens (classic) need the `write:org` scope to use this endpoint.
+    /// Deletes the desired code security configuration from an organization. Repositories attached to the configuration
+    /// will retain their settings but will no longer be associated with the configuration. The authenticated user must
+    /// be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
+    /// access tokens (classic) need the `write:org` scope to use this endpoint.
     @discardableResult
     public func deleteConfiguration(
         org: String,
@@ -297,17 +297,17 @@ extension CodeSecurityNamespace {
 }
 
 extension CodeSecurityNamespace {
-/// Attach a code security configuration to a set of repositories. If the repositories specified are already attached to
-/// a configuration, they will be re-attached to the provided configuration. If insufficient GHAS licenses are available
-/// to attach the configuration to a repository, only free features will be enabled. The authenticated user must be an
-/// administrator or security manager for the organization to use this endpoint. Directly applying an
-/// enterprise-enforced configuration also requires permission to manage the enterprise's code security settings.
-/// Without it, the request returns `403` and no repositories change. When applying a different configuration,
-/// repositories with active enterprise-enforced attachments are skipped unless the authenticated user can manage the
-/// enterprise's code security settings; the remaining repositories are updated. The request still returns `202` if
-/// every repository is skipped. OAuth app tokens and classic PATs require the `write:org` scope. Directly applying an
-/// enterprise-enforced configuration also requires `admin:enterprise` and is not supported by fine-grained PATs or
-/// GitHub App access tokens.
+    /// Attach a code security configuration to a set of repositories. If the repositories specified are already
+    /// attached to a configuration, they will be re-attached to the provided configuration. If insufficient GHAS
+    /// licenses are available to attach the configuration to a repository, only free features will be enabled. The
+    /// authenticated user must be an administrator or security manager for the organization to use this endpoint.
+    /// Directly applying an enterprise-enforced configuration also requires permission to manage the enterprise's code
+    /// security settings. Without it, the request returns `403` and no repositories change. When applying a different
+    /// configuration, repositories with active enterprise-enforced attachments are skipped unless the authenticated
+    /// user can manage the enterprise's code security settings; the remaining repositories are updated. The request
+    /// still returns `202` if every repository is skipped. OAuth app tokens and classic PATs require the `write:org`
+    /// scope. Directly applying an enterprise-enforced configuration also requires `admin:enterprise` and is not
+    /// supported by fine-grained PATs or GitHub App access tokens.
     public func attachConfiguration(
         org: String,
         configurationId: Int,
@@ -325,15 +325,16 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Sets a code security configuration as a default to be applied to new repositories in your organization. This
-/// configuration will be applied to the matching repository type (all, none, public, private and internal) by default
-/// when they are created. The authenticated user must be an administrator or security manager for the organization to
-/// use this endpoint. Setting an enterprise-enforced configuration as the default also requires permission to manage
-/// the enterprise's code security settings. A default set with this endpoint is an organization default, even if the
-/// configuration is owned or enforced by the enterprise. An enterprise-enforced configuration set as an
-/// enterprise-level default for the same repository visibility takes precedence. OAuth app tokens and classic PATs
-/// require the `write:org` scope; setting an enterprise-enforced configuration as the default also requires
-/// `admin:enterprise`. Fine-grained PATs and GitHub App access tokens cannot perform that action.
+    /// Sets a code security configuration as a default to be applied to new repositories in your organization. This
+    /// configuration will be applied to the matching repository type (all, none, public, private and internal) by
+    /// default when they are created. The authenticated user must be an administrator or security manager for the
+    /// organization to use this endpoint. Setting an enterprise-enforced configuration as the default also requires
+    /// permission to manage the enterprise's code security settings. A default set with this endpoint is an
+    /// organization default, even if the configuration is owned or enforced by the enterprise. An enterprise-enforced
+    /// configuration set as an enterprise-level default for the same repository visibility takes precedence. OAuth app
+    /// tokens and classic PATs require the `write:org` scope; setting an enterprise-enforced configuration as the
+    /// default also requires `admin:enterprise`. Fine-grained PATs and GitHub App access tokens cannot perform that
+    /// action.
     public func setConfigurationAsDefault(
         org: String,
         configurationId: Int,
@@ -349,9 +350,9 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Lists the repositories associated with a code security configuration in an organization. The authenticated user must
-/// be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
-/// access tokens (classic) need the `read:org` scope to use this endpoint.
+    /// Lists the repositories associated with a code security configuration in an organization. The authenticated user
+    /// must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
+    /// personal access tokens (classic) need the `read:org` scope to use this endpoint.
     public func getRepositoriesForConfiguration(
         org: String,
         configurationId: Int,
@@ -373,9 +374,9 @@ extension CodeSecurityNamespace {
         )
     }
 
-/// Get the code security configuration that manages a repository's code security settings. The authenticated user must
-/// be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and personal
-/// access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Get the code security configuration that manages a repository's code security settings. The authenticated user
+    /// must be an administrator or security manager for the organization to use this endpoint. OAuth app tokens and
+    /// personal access tokens (classic) need the `repo` scope to use this endpoint.
     public func getConfigurationForRepository(
         owner: String,
         repo: String,

@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension PullsNamespace {
-/// Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a review,
-/// they are no longer considered a requested reviewer. Their review will instead be returned by the List reviews for a
-/// pull request operation.
+    /// Gets the users or teams whose review is requested for a pull request. Once a requested reviewer submits a
+    /// review, they are no longer considered a requested reviewer. Their review will instead be returned by the List
+    /// reviews for a pull request operation.
     public func listRequestedReviewers(
         owner: String,
         repo: String,
@@ -26,9 +26,9 @@ extension PullsNamespace {
         )
     }
 
-/// Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers notifications.
-/// Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-/// "Rate limits for the API" and "Best practices for using the REST API."
+    /// Requests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
+    /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
+    /// information, see "Rate limits for the API" and "Best practices for using the REST API."
     public func requestReviewers(
         owner: String,
         repo: String,
@@ -48,7 +48,7 @@ extension PullsNamespace {
         )
     }
 
-/// Removes review requests from a pull request for a given set of users and/or teams.
+    /// Removes review requests from a pull request for a given set of users and/or teams.
     public func removeRequestedReviewers(
         owner: String,
         repo: String,
@@ -68,9 +68,9 @@ extension PullsNamespace {
         )
     }
 
-/// Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers notifications.
-/// Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see
-/// "Rate limits for the API" and "Best practices for using the REST API."
+    /// Rerequests reviews for a pull request from a given set of users and/or teams. This endpoint triggers
+    /// notifications. Creating content too quickly using this endpoint may result in secondary rate limiting. For more
+    /// information, see "Rate limits for the API" and "Best practices for using the REST API."
     public func rerequestReviewers(
         owner: String,
         repo: String,

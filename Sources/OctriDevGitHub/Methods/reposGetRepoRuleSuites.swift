@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposGetRepoRuleSuitesOptions: Codable {
+    public struct ReposGetRepoRuleSuitesOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var ref: String?
@@ -100,5 +100,73 @@ extension ReposMethods {
             options: requestOptions,
             errors: ["404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.data
+    }
+
+    /// Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
+    /// repository."
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - ref: The name of the ref. Cannot contain wildcard characters. Optionally
+    ///     prefix with `refs/heads/` to limit to branches or `refs/tags/` to limit to
+    ///     tags. Omit the prefix to search across all refs. When specified, only rule
+    ///     evaluations triggered for this ref will be returned.
+    ///   - timePeriod: The time period to filter by. For example, `day` will filter
+    ///     for rule suites that occurred in the past 24 hours, and `week` will filter
+    ///     for rule suites that occurred in the past 7 days (168 hours).
+    ///   - actorName: The handle for the GitHub user account to filter on. When
+    ///     specified, only rule evaluations triggered by this actor will be returned.
+    ///   - ruleSuiteResult: The rule suite results to filter on. When specified, only
+    ///     suites with this result will be returned.
+    ///   - evaluateStatus: The evaluate status to filter on. When specified, only
+    ///     rule suites resulting from rulesets with the specified evaluate status will
+    ///     be returned. - `all` - all rule suites will be returned. - `active` - only
+    ///     rule suites resulting from rulesets in active (non-evaluate) mode will be
+    ///     returned. - `evaluate` - only rule suites resulting from rulesets in
+    ///     evaluate mode will be returned.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposGetRepoRuleSuitesPaginated(
+        config: ClientConfig,
+        options: ReposGetRepoRuleSuitesOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RuleSuitesItem, Swift.Error> {
+        sdkItems(
+            reposGetRepoRuleSuitesPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ReposGetRepoRuleSuitesPage: Sendable {
+        public let data: RuleSuites
+        public let items: [RuleSuitesItem]
+        public let hasMore: Bool
+    }
+
+    public static func reposGetRepoRuleSuitesPages(
+        config: ClientConfig,
+        options: ReposGetRepoRuleSuitesOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposGetRepoRuleSuitesPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await reposGetRepoRuleSuites(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposGetRepoRuleSuitesPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

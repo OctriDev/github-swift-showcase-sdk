@@ -14,6 +14,7 @@ extension ClassroomMethods {
     /// information, see the [GitHub Classroom sunset notice](https://gh.io/classroom-sunset).
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func classroomListClassrooms(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
@@ -40,6 +41,7 @@ extension ClassroomMethods {
     ///   - classroomId: The unique identifier of the classroom.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func classroomGetAClassroom(
         config: ClientConfig,
         classroomId: Int,

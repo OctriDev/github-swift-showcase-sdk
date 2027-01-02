@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Teams domain models
-
 public struct TeamsListMembersLegacyRole: SdkOpenEnum {
     public let rawValue: String
 

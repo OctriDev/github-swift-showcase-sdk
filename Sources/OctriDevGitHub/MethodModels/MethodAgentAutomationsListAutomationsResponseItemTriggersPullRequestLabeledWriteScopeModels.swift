@@ -18,7 +18,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersPullRequestLabe
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment: Codable {
+public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueComment: Codable, Sendable {
     /// A case-insensitive substring matched against the event body.
     public var bodySubstring: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -58,7 +58,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersIssueCommentW
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReview: Codable {
+public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyForReview: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -116,7 +116,7 @@ public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReadyF
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersIssueLabeled: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersIssueLabeled: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Label names matched case-insensitively against the label added by the event. Omit or use an empty array to
@@ -182,7 +182,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCom
     public static let reply: Self = "reply"
 }
 
-public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment: Codable {
+public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionComment: Codable, Sendable {
     /// Top-level discussion comments and replies to match. Omit to match both.
     public var commentTypes: AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCommentCommentTypesList?
     /// Discussion category names matched case-insensitively.
@@ -246,7 +246,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersDiscussionCom
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestReviewRequested: Codable {
+public struct AgentAutomationsCreateRepoAutomationRequestBodyTriggersPullRequestReviewRequested: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -317,7 +317,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestCom
     public static let reviewComment: Self = "review_comment"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestComment: Codable, Sendable {
     /// Pull request conversation and inline review comment types to match.
     public var commentTypes: AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestCommentCommentTypesList
     /// A case-insensitive substring matched against the event body.
@@ -365,7 +365,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestCom
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewRequested: Codable {
+public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestReviewRequested: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -423,7 +423,7 @@ public struct AgentAutomationsEditRepoAutomationResponseTriggersPullRequestRevie
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded: Codable {
+public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Override the Automation `write_scope` for runs started by this trigger. If omitted, the automation's
@@ -469,7 +469,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersSubIssueAdded
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsGetAutomationResponseTriggersIssueAssigned: Codable {
+public struct AgentAutomationsGetAutomationResponseTriggersIssueAssigned: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Affected assignee logins matched case-insensitively.

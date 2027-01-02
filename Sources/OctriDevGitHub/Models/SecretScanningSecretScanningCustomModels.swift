@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SecretScanningSecretScanningCustom domain models
-
 /// A custom pattern to delete in a bulk operation.
-public struct SecretScanningCustomPatternToDelete: Codable {
+public struct SecretScanningCustomPatternToDelete: Codable, Sendable {
     /// The ID of the custom pattern to delete.
     public var patternId: Int
     /// The version of the entity. This is used to confirm you're updating the current version of the entity and
@@ -21,7 +19,7 @@ public struct SecretScanningCustomPatternToDelete: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case customPatternVersion = "custom_pattern_version"
     }
 
@@ -55,7 +53,7 @@ extension SecretScanningCustomPatternToDelete {
 
 /// Fields to update on a custom pattern. At least one updatable field (`pattern`, `start_delimiter`,
 /// `end_delimiter`, `must_match`, or `must_not_match`) must also be provided. Only provided fields will be updated.
-public struct SecretScanningCustomPatternToUpdate: Codable {
+public struct SecretScanningCustomPatternToUpdate: Codable, Sendable {
     /// The version of the entity. This is used to confirm you're updating the current version of the entity and
     /// mitigate unintentionally overriding someone else's update.
     public var customPatternVersion: SecretScanningRowVersion?
@@ -121,7 +119,7 @@ extension SecretScanningCustomPatternToUpdate {
 }
 
 /// A custom pattern for secret scanning.
-public struct SecretScanningCustomPattern: Codable, SdkResource {
+public struct SecretScanningCustomPattern: Codable, Sendable, SdkResource {
     /// The ID of the custom pattern.
     public var id: Int
     /// The name of the custom pattern.
@@ -230,7 +228,7 @@ extension SecretScanningCustomPattern {
 }
 
 /// A validation error for a custom pattern in a batch operation.
-public struct SecretScanningCustomPatternValidationError: Codable {
+public struct SecretScanningCustomPatternValidationError: Codable, Sendable {
     /// A machine-readable code describing the error.
     public var code: SecretScanningCustomPatternValidationErrorCode?
     /// A human-readable description of the error.
@@ -256,7 +254,7 @@ extension SecretScanningCustomPatternValidationError {
 }
 
 /// A custom pattern to create in a bulk operation.
-public struct SecretScanningCustomPatternToCreate: Codable {
+public struct SecretScanningCustomPatternToCreate: Codable, Sendable {
     /// The name of the custom pattern.
     public var name: String
     /// The regular expression of the custom pattern.

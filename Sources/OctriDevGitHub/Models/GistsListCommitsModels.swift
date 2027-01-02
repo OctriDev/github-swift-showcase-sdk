@@ -3,15 +3,9 @@
 
 import Foundation
 
-// Gists domain models
-
-/// Required object value serialized in the `change_status` wire field.
-public struct GistCommitChangeStatus: Codable {
-    /// Optional `integer` value serialized in the `total` wire field.
+public struct GistCommitChangeStatus: Codable, Sendable {
     public var total: Int?
-    /// Optional `integer` value serialized in the `additions` wire field.
     public var additions: Int?
-    /// Optional `integer` value serialized in the `deletions` wire field.
     public var deletions: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -37,18 +31,14 @@ extension GistCommitChangeStatus {
 }
 
 /// Gist Commit
-public struct GistCommit: Codable, SdkResource {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct GistCommit: Codable, Sendable, SdkResource {
     /// - Example: "https://api.github.com/gists/aa5a315d61ae9438b18d/57a7f021a713b1c5a6a199b54cc514735d2d462f"
     public var url: String
-    /// Required `string` value serialized in the `version` wire field.
     /// - Example: "57a7f021a713b1c5a6a199b54cc514735d2d462f"
     public var version: String
     /// A GitHub user.
     public var user: NullableSimpleUser?
-    /// Required object value serialized in the `change_status` wire field.
     public var changeStatus: GistCommitChangeStatus
-    /// Required `date-time`-formatted value serialized in the `committed_at` wire field.
     /// - Example: "2010-04-14T02:15:15Z"
     public var committedAt: Date
     public var sdkResource = SdkResourceContext()

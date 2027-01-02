@@ -3,16 +3,12 @@
 
 import Foundation
 
-// WebhookRepositoryImport domain models
-
-/// Typed representation of the `WebhookRepositoryImport` API schema.
-public struct WebhookRepositoryImport: Codable {
+public struct WebhookRepositoryImport: Codable, Sendable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: WebhookRepositoryImportStatus
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -63,7 +59,6 @@ extension WebhookRepositoryImport {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct WebhookRepositoryImportStatus: SdkOpenEnum {
     public let rawValue: String
 

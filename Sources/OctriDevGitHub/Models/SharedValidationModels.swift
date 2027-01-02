@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedValidation domain models
-
-public indirect enum ValidationErrorErrorsItemValue {
+public indirect enum ValidationErrorErrorsItemValue: Sendable {
     case stringValue(String)
     case intValue(Int)
     case stringList([String])
@@ -62,12 +60,9 @@ extension ValidationErrorErrorsItemValue: ExpressibleByArrayLiteral {
 }
 
 /// Validation Error
-public struct ValidationError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct ValidationError: Codable, Sendable {
     public var message: String
-    /// Required `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String
-    /// Optional array value serialized in the `errors` wire field.
     public var errors: [ValidationErrorErrorsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -93,12 +88,9 @@ extension ValidationError {
 }
 
 /// Validation Error Simple
-public struct ValidationErrorSimple: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct ValidationErrorSimple: Codable, Sendable {
     public var message: String
-    /// Required `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String
-    /// Optional array value serialized in the `errors` wire field.
     public var errors: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -123,19 +115,12 @@ extension ValidationErrorSimple {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct ValidationErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `code` wire field.
+public struct ValidationErrorErrorsItem: Codable, Sendable {
     public var code: String
-    /// Optional `string` value serialized in the `resource` wire field.
     public var resource: String?
-    /// Optional `string` value serialized in the `field` wire field.
     public var field: String?
-    /// Optional `string` value serialized in the `message` wire field.
     public var message: String?
-    /// Optional `integer` value serialized in the `index` wire field.
     public var index: Int?
-    /// Optional API value serialized in the `value` wire field.
     public var value: ValidationErrorErrorsItemValue?
 
     enum CodingKeys: String, CodingKey {

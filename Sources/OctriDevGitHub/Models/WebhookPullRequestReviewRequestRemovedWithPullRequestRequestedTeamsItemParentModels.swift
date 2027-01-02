@@ -3,9 +3,8 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItemParent: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItemParent: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -88,7 +87,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksStatuses: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -107,7 +106,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseUser: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -264,7 +263,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBase
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoPermissions: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoPermissions: Codable,
+    Sendable {
     public var admin: Bool
     public var pull: Bool
     public var push: Bool
@@ -300,7 +300,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
 }
 
 /// A git repository
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepo: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepo: Codable, Sendable {
     public var archiveUrl: String
     /// Whether the repository is archived.
     public var archived: Bool

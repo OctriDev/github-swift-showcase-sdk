@@ -3,10 +3,7 @@
 
 import Foundation
 
-// CodeScanningCodeScanningAlert domain models
-
-/// Typed representation of the `CodeScanningAlertInstanceList` API schema.
-public struct CodeScanningAlertInstanceList: Codable, SdkResource {
+public struct CodeScanningAlertInstanceList: Codable, Sendable, SdkResource {
     /// The Git reference, formatted as `refs/pull/<number>/merge`, `refs/pull/<number>/head`, `refs/heads/<branch
     /// name>` or simply `<branch name>`.
     public var ref: CodeScanningRef?
@@ -21,13 +18,10 @@ public struct CodeScanningAlertInstanceList: Codable, SdkResource {
     public var category: CodeScanningAnalysisCategory?
     /// State of a code scanning alert instance.
     public var state: CodeScanningAlertInstanceState?
-    /// Optional `string` value serialized in the `commit_sha` wire field.
     public var commitSha: String?
-    /// Optional object value serialized in the `message` wire field.
     public var message: CodeScanningAlertInstanceListMessage?
     /// Describe a region within a file for the alert.
     public var location: CodeScanningAlertLocation?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
     /// Classifications that have been applied to the file that triggered the alert. For example identifying it as
     /// documentation, or a generated file.
@@ -88,9 +82,7 @@ extension CodeScanningAlertInstanceList {
     }
 }
 
-/// Optional object value serialized in the `message` wire field.
-public struct CodeScanningAlertInstanceListMessage: Codable {
-    /// Optional `string` value serialized in the `text` wire field.
+public struct CodeScanningAlertInstanceListMessage: Codable, Sendable {
     public var text: String?
 
     enum CodingKeys: String, CodingKey {

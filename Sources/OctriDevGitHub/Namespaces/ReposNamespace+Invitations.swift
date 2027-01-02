@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
-/// repository invitations.
+    /// When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
+    /// repository invitations.
     public func listInvitations(
         owner: String,
         repo: String,
@@ -27,9 +27,28 @@ extension ReposNamespace {
         )
     }
 
-/// Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's access level; accepted
-/// values are read, write, maintain, triage, and admin. A 200 response returns the updated invitation, including its
-/// repository, invitee, inviter, and permissions.
+    /// When authenticating as a user with admin rights to a repository, this endpoint will list all currently open
+    /// repository invitations.
+    public func listInvitationsPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RepositoryInvitation, Swift.Error> {
+        return ReposMethods.reposListInvitationsPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Updates the permissions on a repository invitation. Supply `permissions` to set the invitee's access level;
+    /// accepted values are read, write, maintain, triage, and admin. A 200 response returns the updated invitation,
+    /// including its repository, invitee, inviter, and permissions.
     public func updateInvitation(
         owner: String,
         repo: String,
@@ -47,9 +66,9 @@ extension ReposNamespace {
         )
     }
 
-/// Deletes a repository invitation from a repository. Use the repository owner, repository name, and invitation
-/// identifier to select the invitation to remove. A 204 response confirms the invitation was deleted and contains no
-/// response body.
+    /// Deletes a repository invitation from a repository. Use the repository owner, repository name, and invitation
+    /// identifier to select the invitation to remove. A 204 response confirms the invitation was deleted and contains
+    /// no response body.
     @discardableResult
     public func deleteInvitation(
         owner: String,

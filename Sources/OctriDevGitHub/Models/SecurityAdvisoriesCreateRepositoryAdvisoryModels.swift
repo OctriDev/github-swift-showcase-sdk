@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SecurityAdvisories domain models
-
-/// Required object value serialized in the `vulnerabilities[]` wire field.
-public struct RepositoryAdvisoryCreateVulnerabilitiesItem: Codable {
+public struct RepositoryAdvisoryCreateVulnerabilitiesItem: Codable, Sendable {
     /// The name of the package affected by the vulnerability.
     public var package: RepositoryAdvisoryCreateVulnerabilitiesItemPackage
     /// The range of the package versions affected by the vulnerability.
@@ -26,7 +23,7 @@ public struct RepositoryAdvisoryCreateVulnerabilitiesItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case vulnerableVersionRange = "vulnerable_version_range"
         case patchedVersions = "patched_versions"
         case vulnerableFunctions = "vulnerable_functions"
@@ -68,8 +65,7 @@ extension RepositoryAdvisoryCreateVulnerabilitiesItem {
     }
 }
 
-/// Typed representation of the `RepositoryAdvisoryCreate` API schema.
-public struct RepositoryAdvisoryCreate: Codable {
+public struct RepositoryAdvisoryCreate: Codable, Sendable {
     /// A short summary of the advisory.
     public var summary: String
     /// A detailed description of what the advisory impacts.
@@ -105,7 +101,7 @@ public struct RepositoryAdvisoryCreate: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cveId = "cve_id"
         case cweIds = "cwe_ids"
         case credits
@@ -173,8 +169,7 @@ extension RepositoryAdvisoryCreate {
     }
 }
 
-/// Required object value serialized in the `credits[]` wire field.
-public struct RepositoryAdvisoryCreateCreditsItem: Codable {
+public struct RepositoryAdvisoryCreateCreditsItem: Codable, Sendable {
     /// The username of the user credited.
     public var login: String
     /// The type of credit the user is receiving.
@@ -200,7 +195,7 @@ extension RepositoryAdvisoryCreateCreditsItem {
 }
 
 /// The name of the package affected by the vulnerability.
-public struct RepositoryAdvisoryCreateVulnerabilitiesItemPackage: Codable {
+public struct RepositoryAdvisoryCreateVulnerabilitiesItemPackage: Codable, Sendable {
     /// The package's language or package management ecosystem.
     public var ecosystem: SecurityAdvisoryEcosystems
     /// The unique package name within its ecosystem.
@@ -214,7 +209,7 @@ public struct RepositoryAdvisoryCreateVulnerabilitiesItemPackage: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case name
     }
 

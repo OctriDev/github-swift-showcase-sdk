@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookProjectCardEdited domain models
-
-/// Typed representation of the `WebhookProjectCardEdited` API schema.
-public struct WebhookProjectCardEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectCardEdited: Codable, Sendable {
     public var action: WebhookProjectCardEditedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookProjectCardEditedChanges
-    /// Required object value serialized in the `project_card` wire field.
+    /// Project Card
     public var projectCard: WebhooksProjectCard
     /// A GitHub user.
     public var sender: SimpleUser
@@ -75,9 +70,7 @@ extension WebhookProjectCardEdited {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookProjectCardEditedChanges: Codable {
-    /// Required object value serialized in the `note` wire field.
+public struct WebhookProjectCardEditedChanges: Codable, Sendable {
     public var note: WebhookProjectCardEditedChangesNote
 
     enum CodingKeys: String, CodingKey {
@@ -96,9 +89,7 @@ extension WebhookProjectCardEditedChanges {
     }
 }
 
-/// Required object value serialized in the `note` wire field.
-public struct WebhookProjectCardEditedChangesNote: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookProjectCardEditedChangesNote: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -117,7 +108,6 @@ extension WebhookProjectCardEditedChangesNote {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectCardEditedAction: SdkOpenEnum {
     public let rawValue: String
 

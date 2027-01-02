@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Gets all custom property values that are set for a repository. Users with read access to the repository can use this
-/// endpoint.
+    /// Gets all custom property values that are set for a repository. Users with read access to the repository can use
+    /// this endpoint.
     public func customPropertiesForReposGetRepositoryValues(
         owner: String,
         repo: String,
@@ -23,9 +23,9 @@ extension ReposNamespace {
         )
     }
 
-/// Create new or update existing custom property values for a repository. Using a value of `null` for a custom property
-/// will remove or 'unset' the property value from the repository. Repository admins and other users with the
-/// repository-level "edit custom property values" fine-grained permission can use this endpoint.
+    /// Create new or update existing custom property values for a repository. Using a value of `null` for a custom
+    /// property will remove or 'unset' the property value from the repository. Repository admins and other users with
+    /// the repository-level "edit custom property values" fine-grained permission can use this endpoint.
     @discardableResult
     public func customPropertiesForReposCreateOrUpdateRepositoryValues(
         owner: String,

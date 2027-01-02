@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct PrivateRegistriesGetOrgPublicKeyResponse: Codable {
+public struct PrivateRegistriesGetOrgPublicKeyResponse: Codable, Sendable {
     /// The identifier for the key.
     /// - Example: "012345678912345678"
     public var keyId: String
@@ -34,7 +34,7 @@ extension PrivateRegistriesGetOrgPublicKeyResponse {
     }
 }
 
-public struct PrivateRegistriesListOrgPrivateRegistriesResponse: Codable {
+public struct PrivateRegistriesListOrgPrivateRegistriesResponse: Codable, Sendable {
     public var totalCount: Int
     public var configurations: [OrgPrivateRegistryConfiguration]
 

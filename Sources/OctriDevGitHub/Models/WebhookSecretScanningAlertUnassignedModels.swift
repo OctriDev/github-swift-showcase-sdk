@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookSecretScanningAlertUnassigned domain models
-
-/// Typed representation of the `WebhookSecretScanningAlertUnassigned` API schema.
-public struct WebhookSecretScanningAlertUnassigned: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSecretScanningAlertUnassigned: Codable, Sendable {
     public var action: WebhookSecretScanningAlertUnassignedAction
-    /// Required object value serialized in the `alert` wire field.
     public var alert: SecretScanningAlertWebhook
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -75,7 +70,6 @@ extension WebhookSecretScanningAlertUnassigned {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSecretScanningAlertUnassignedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Checks domain models
-
 public struct ChecksListForRefFilter: SdkOpenEnum {
     public let rawValue: String
 

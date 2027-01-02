@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Orgs domain models
-
 public struct OrgsListPendingInvitationsInvitationSource: SdkOpenEnum {
     public let rawValue: String
 

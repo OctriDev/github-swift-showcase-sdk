@@ -8,15 +8,15 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// Lists all issue fields for an organization. OAuth app tokens and personal access tokens (classic) need the read:org
-/// scope to use this endpoint.
+    /// Lists all issue fields for an organization. OAuth app tokens and personal access tokens (classic) need the
+    /// read:org scope to use this endpoint.
     public func listIssueFields(org: String, requestOptions: RequestOptions? = nil) async throws -> [IssueField?] {
         return try await OrgsMethods.orgsListIssueFields(config: config, org: org, requestOptions: requestOptions)
     }
 
-/// Creates a new issue field for an organization. You can find out more about issue fields in Managing issue fields in
-/// an organization. To use this endpoint, the authenticated user must be an administrator for the organization. OAuth
-/// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Creates a new issue field for an organization. You can find out more about issue fields in Managing issue fields
+    /// in an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     public func createIssueField(
         org: String,
         name: String,
@@ -38,9 +38,9 @@ extension OrgsNamespace {
         )
     }
 
-/// Updates an issue field for an organization. You can find out more about issue fields in Managing issue fields in an
-/// organization. To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app
-/// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Updates an issue field for an organization. You can find out more about issue fields in Managing issue fields in
+    /// an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     public func updateIssueField(
         org: String,
         issueFieldId: Int,
@@ -62,9 +62,9 @@ extension OrgsNamespace {
         )
     }
 
-/// Deletes an issue field for an organization. You can find out more about issue fields in Managing issue fields in an
-/// organization. To use this endpoint, the authenticated user must be an administrator for the organization. OAuth app
-/// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Deletes an issue field for an organization. You can find out more about issue fields in Managing issue fields in
+    /// an organization. To use this endpoint, the authenticated user must be an administrator for the organization.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     @discardableResult
     public func deleteIssueField(
         org: String,

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookGithubAppAuthorizationRevoked domain models
-
-/// Typed representation of the `WebhookGithubAppAuthorizationRevoked` API schema.
-public struct WebhookGithubAppAuthorizationRevoked: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookGithubAppAuthorizationRevoked: Codable, Sendable {
     public var action: WebhookGithubAppAuthorizationRevokedAction
     /// A GitHub user.
     public var sender: SimpleUser
@@ -31,7 +27,6 @@ extension WebhookGithubAppAuthorizationRevoked {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookGithubAppAuthorizationRevokedAction: SdkOpenEnum {
     public let rawValue: String
 

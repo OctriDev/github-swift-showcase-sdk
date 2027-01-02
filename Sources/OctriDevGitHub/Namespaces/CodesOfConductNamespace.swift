@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class CodesOfConductNamespace {
+public final class CodesOfConductNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists all codes of conduct available on GitHub. Use the response's `key`, `name`, and URL fields to identify a code
-/// and retrieve its details.
+    /// Lists all codes of conduct available on GitHub. Use the response's `key`, `name`, and URL fields to identify a
+    /// code and retrieve its details.
     ///
     /// Returns array of all GitHub's codes of conduct.
     public func getAllCodesOfConduct(requestOptions: RequestOptions? = nil) async throws -> [CodeOfConduct] {
@@ -24,8 +24,8 @@ public class CodesOfConductNamespace {
         )
     }
 
-/// Retrieves information about a specific code of conduct. Supply the code's `key` to select the code whose details you
-/// need.
+    /// Retrieves information about a specific code of conduct. Supply the code's `key` to select the code whose details
+    /// you need.
     ///
     /// Returns information about the specified GitHub code of conduct.
     public func getConductCode(key: String, requestOptions: RequestOptions? = nil) async throws -> CodeOfConduct {

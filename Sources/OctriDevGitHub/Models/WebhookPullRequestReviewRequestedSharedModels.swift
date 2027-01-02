@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public indirect enum WebhookPullRequestReviewRequested {
+public indirect enum WebhookPullRequestReviewRequested: Sendable {
     case webhookPullRequestReviewRequestedWithRequestedReviewer(WebhookPullRequestReviewRequestedWithRequestedReviewer)
     case webhookPullRequestReviewRequestedWithRequestedTeam(WebhookPullRequestReviewRequestedWithRequestedTeam)
 }
@@ -14,9 +12,10 @@ extension WebhookPullRequestReviewRequested: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,16 +36,15 @@ extension WebhookPullRequestReviewRequested: Codable {
 }
 
 extension WebhookPullRequestReviewRequested {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(WebhookPullRequestReviewRequestedWithRequestedReviewer.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestedWithRequestedReviewer(value)
-        }
-        if let value = try? container.decode(WebhookPullRequestReviewRequestedWithRequestedTeam.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .webhookPullRequestReviewRequestedWithRequestedTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            WebhookPullRequestReviewRequestedWithRequestedReviewer.self,
+            as: Self.webhookPullRequestReviewRequestedWithRequestedReviewer
+        )
+        closest.offer(
+            WebhookPullRequestReviewRequestedWithRequestedTeam.self,
+            as: Self.webhookPullRequestReviewRequestedWithRequestedTeam
+        )
     }
 }
 
@@ -66,7 +64,7 @@ extension WebhookPullRequestReviewRequested {
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoLicense: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoLicense: Codable, Sendable {
     public var key: String
     public var name: String
     public var nodeId: String
@@ -107,7 +105,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepoL
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestUser: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -264,7 +262,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestUser 
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMergedBy: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMergedBy: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -422,7 +420,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMerge
 }
 
 /// The status of auto merging a pull request.
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAutoMerge: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAutoMerge: Codable, Sendable {
     /// Commit message for the merge commit.
     public var commitMessage: String?
     /// Title for the merge commit message.
@@ -462,7 +460,8 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAutoMerge
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedTeamsItemParent: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestRequestedTeamsItemParent: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ActionsMethods {
-    public struct ActionsGetActionsCacheListOptions: Codable {
+    public struct ActionsGetActionsCacheListOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var perPage: Int?
@@ -83,5 +83,69 @@ extension ActionsMethods {
                 SdkQueryParameter("direction", value: options.direction),
             ], decoder: .json, operationId: "actionsGetActionsCacheList", options: requestOptions)
         return responseEnvelope.sdkResource()
+    }
+
+    /// Lists the GitHub Actions caches for a repository. OAuth tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - ref: The full Git reference for narrowing down the cache. The `ref` for a
+    ///     branch should be formatted as `refs/heads/<branch name>`. To reference a
+    ///     pull request use `refs/pull/<number>/merge`.
+    ///   - key: An explicit key or prefix for identifying the cache
+    ///   - sort: The property to sort the results by. `created_at` means when the
+    ///     cache was created. `last_accessed_at` means when the cache was last
+    ///     accessed. `size_in_bytes` is the size of the cache in bytes.
+    ///   - direction: The direction to sort the results by.
+    public static func actionsGetActionsCacheListPaginated(
+        config: ClientConfig,
+        options: ActionsGetActionsCacheListOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsCacheListActionsCachesItem, Swift.Error> {
+        sdkItems(
+            actionsGetActionsCacheListPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ActionsGetActionsCacheListPage: Sendable {
+        public let data: ActionsCacheList
+        public let items: [ActionsCacheListActionsCachesItem]
+        public let hasMore: Bool
+    }
+
+    public static func actionsGetActionsCacheListPages(
+        config: ClientConfig,
+        options: ActionsGetActionsCacheListOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsGetActionsCacheListPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageResponse = try await actionsGetActionsCacheList(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.actionsCaches
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsGetActionsCacheListPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

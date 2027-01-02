@@ -3,11 +3,8 @@
 
 import Foundation
 
-// DependencyGraph domain models
-
 /// A schema for the SPDX JSON format returned by the Dependency Graph.
-public struct DependencyGraphSpdxSbom: Codable, SdkResource {
-    /// Required object value serialized in the `sbom` wire field.
+public struct DependencyGraphSpdxSbom: Codable, Sendable, SdkResource {
     public var sbom: DependencyGraphSpdxSbomSbom
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +24,7 @@ extension DependencyGraphSpdxSbom {
     }
 }
 
-/// Required object value serialized in the `packages[]` wire field.
-public struct DependencyGraphSpdxSbomSbomPackagesItem: Codable {
+public struct DependencyGraphSpdxSbomSbomPackagesItem: Codable, Sendable {
     /// A unique SPDX identifier for the package.
     /// - Example: "SPDXRef-Package"
     public var spdxid: String?
@@ -57,7 +53,6 @@ public struct DependencyGraphSpdxSbomSbomPackagesItem: Codable {
     /// The copyright holders of the package, and any dates present with those notices, if available.
     /// - Example: "Copyright (c) 1985 GitHub.com"
     public var copyrightText: String?
-    /// Optional array value serialized in the `externalRefs` wire field.
     public var externalRefs: [DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -114,8 +109,7 @@ extension DependencyGraphSpdxSbomSbomPackagesItem {
     }
 }
 
-/// Required object value serialized in the `relationships[]` wire field.
-public struct DependencyGraphSpdxSbomSbomRelationshipsItem: Codable {
+public struct DependencyGraphSpdxSbomSbomRelationshipsItem: Codable, Sendable {
     /// The type of relationship between the two SPDX elements.
     /// - Example: "DEPENDS_ON"
     public var relationshipType: String?
@@ -146,8 +140,7 @@ extension DependencyGraphSpdxSbomSbomRelationshipsItem {
     }
 }
 
-/// Required object value serialized in the `externalRefs[]` wire field.
-public struct DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem: Codable {
+public struct DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem: Codable, Sendable {
     /// The category of reference to an external resource this reference refers to.
     /// - Example: "PACKAGE-MANAGER"
     public var referenceCategory: String
@@ -180,15 +173,13 @@ extension DependencyGraphSpdxSbomSbomPackagesItemExternalRefsItem {
     }
 }
 
-/// Required object value serialized in the `sbom` wire field.
-public struct DependencyGraphSpdxSbomSbom: Codable {
+public struct DependencyGraphSpdxSbomSbom: Codable, Sendable {
     /// The SPDX identifier for the SPDX document.
     /// - Example: "SPDXRef-DOCUMENT"
     public var spdxid: String
     /// The version of the SPDX specification that this document conforms to.
     /// - Example: "SPDX-2.3"
     public var spdxVersion: String
-    /// Required object value serialized in the `creationInfo` wire field.
     public var creationInfo: DependencyGraphSpdxSbomSbomCreationInfo
     /// The name of the SPDX document.
     /// - Example: "github/github"
@@ -199,13 +190,11 @@ public struct DependencyGraphSpdxSbomSbom: Codable {
     /// The namespace for the SPDX document.
     /// - Example: "https://spdx.org/spdxdocs/protobom/15e41dd2-f961-4f4d-b8dc-f8f57ad70d57"
     public var documentNamespace: String
-    /// Required array value serialized in the `packages` wire field.
     public var packages: [DependencyGraphSpdxSbomSbomPackagesItem]
     /// An optional comment about the SPDX document.
     /// - Example: "Exact versions could not be resolved for some packages. For more information:
     /// https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/"
     public var comment: String?
-    /// Optional array value serialized in the `relationships` wire field.
     public var relationships: [DependencyGraphSpdxSbomSbomRelationshipsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -258,8 +247,7 @@ extension DependencyGraphSpdxSbomSbom {
     }
 }
 
-/// Required object value serialized in the `creationInfo` wire field.
-public struct DependencyGraphSpdxSbomSbomCreationInfo: Codable {
+public struct DependencyGraphSpdxSbomSbomCreationInfo: Codable, Sendable {
     /// The date and time the SPDX document was created.
     /// - Example: "2021-11-03T00:00:00Z"
     public var created: String

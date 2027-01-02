@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookDependabotAlertWithdrawn domain models
-
-/// Typed representation of the `WebhookDependabotAlertWithdrawn` API schema.
-public struct WebhookDependabotAlertWithdrawn: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDependabotAlertWithdrawn: Codable, Sendable {
     public var action: WebhookDependabotAlertWithdrawnAction
     /// Identifiers for a withdrawn Dependabot alert, captured before deletion so that consumers can reconcile
     /// external records. This is not a full alert representation.
@@ -70,7 +66,6 @@ extension WebhookDependabotAlertWithdrawn {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDependabotAlertWithdrawnAction: SdkOpenEnum {
     public let rawValue: String
 

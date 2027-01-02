@@ -3,13 +3,8 @@
 
 import Foundation
 
-// Repos domain models
-
-/// Typed representation of the `ParticipationStats` API schema.
-public struct ParticipationStats: Codable, SdkResource {
-    /// Required array value serialized in the `all` wire field.
+public struct ParticipationStats: Codable, Sendable, SdkResource {
     public var all: [Int]
-    /// Required array value serialized in the `owner` wire field.
     public var owner: [Int]
     public var sdkResource = SdkResourceContext()
 

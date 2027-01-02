@@ -3,18 +3,12 @@
 
 import Foundation
 
-// CodeScanningCodeScanningVariant domain models
-
 /// Information about repositories that were skipped from processing. This information is only available to the user
 /// that initiated the variant analysis.
-public struct CodeScanningVariantAnalysisSkippedRepositories: Codable {
-    /// Required object value serialized in the `access_mismatch_repos` wire field.
+public struct CodeScanningVariantAnalysisSkippedRepositories: Codable, Sendable {
     public var accessMismatchRepos: CodeScanningVariantAnalysisSkippedRepoGroup
-    /// Required object value serialized in the `not_found_repos` wire field.
     public var notFoundRepos: CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos
-    /// Required object value serialized in the `no_codeql_db_repos` wire field.
     public var noCodeqlDbRepos: CodeScanningVariantAnalysisSkippedRepoGroup
-    /// Required object value serialized in the `over_limit_repos` wire field.
     public var overLimitRepos: CodeScanningVariantAnalysisSkippedRepoGroup
 
     enum CodingKeys: String, CodingKey {
@@ -47,8 +41,7 @@ extension CodeScanningVariantAnalysisSkippedRepositories {
     }
 }
 
-/// Required object value serialized in the `scanned_repositories[]` wire field.
-public struct CodeScanningVariantAnalysisScannedRepositoriesItem: Codable {
+public struct CodeScanningVariantAnalysisScannedRepositoriesItem: Codable, Sendable {
     /// Repository Identifier
     public var repository: CodeScanningVariantAnalysisRepository
     /// The new status of the CodeQL variant analysis repository task.
@@ -94,8 +87,7 @@ extension CodeScanningVariantAnalysisScannedRepositoriesItem {
     }
 }
 
-/// Typed representation of the `CodeScanningVariantAnalysisRepoTask` API schema.
-public struct CodeScanningVariantAnalysisRepoTask: Codable, SdkResource {
+public struct CodeScanningVariantAnalysisRepoTask: Codable, Sendable, SdkResource {
     /// A GitHub repository.
     public var repository: SimpleRepository
     /// The new status of the CodeQL variant analysis repository task.
@@ -161,7 +153,7 @@ extension CodeScanningVariantAnalysisRepoTask {
 }
 
 /// A run of a CodeQL query against one or more repositories.
-public struct CodeScanningVariantAnalysis: Codable, SdkResource {
+public struct CodeScanningVariantAnalysis: Codable, Sendable, SdkResource {
     /// The ID of the variant analysis.
     public var id: Int
     /// A GitHub repository.
@@ -172,7 +164,6 @@ public struct CodeScanningVariantAnalysis: Codable, SdkResource {
     public var queryLanguage: CodeScanningVariantAnalysisLanguage
     /// The download url for the query pack.
     public var queryPackUrl: String
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: CodeScanningVariantAnalysisStatusValue
     /// The date and time at which the variant analysis was created, in ISO 8601 format':' YYYY-MM-DDTHH:MM:SSZ.
     public var createdAt: Date?
@@ -187,7 +178,6 @@ public struct CodeScanningVariantAnalysis: Codable, SdkResource {
     public var actionsWorkflowRunId: Int?
     /// The reason for a failure of the variant analysis. This is only available if the variant analysis has failed.
     public var failureReason: CodeScanningVariantAnalysisFailureReason?
-    /// Optional array value serialized in the `scanned_repositories` wire field.
     public var scannedRepositories: [CodeScanningVariantAnalysisScannedRepositoriesItem]?
     /// Information about repositories that were skipped from processing. This information is only available to the
     /// user that initiated the variant analysis.
@@ -278,8 +268,7 @@ extension CodeScanningVariantAnalysis {
     }
 }
 
-/// Required object value serialized in the `not_found_repos` wire field.
-public struct CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos: Codable {
+public struct CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos: Codable, Sendable {
     /// The total number of repositories that were skipped for this reason.
     /// - Example: 2
     public var repositoryCount: Int
@@ -306,8 +295,7 @@ extension CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos {
     }
 }
 
-/// Typed representation of the `CodeScanningVariantAnalysisSkippedRepoGroup` API schema.
-public struct CodeScanningVariantAnalysisSkippedRepoGroup: Codable {
+public struct CodeScanningVariantAnalysisSkippedRepoGroup: Codable, Sendable {
     /// The total number of repositories that were skipped for this reason.
     /// - Example: 2
     public var repositoryCount: Int
@@ -335,7 +323,7 @@ extension CodeScanningVariantAnalysisSkippedRepoGroup {
 }
 
 /// Repository Identifier
-public struct CodeScanningVariantAnalysisRepository: Codable {
+public struct CodeScanningVariantAnalysisRepository: Codable, Sendable {
     /// A unique identifier of the repository.
     /// - Example: 1296269
     public var id: Int
@@ -347,10 +335,8 @@ public struct CodeScanningVariantAnalysisRepository: Codable {
     public var fullName: String
     /// Whether the repository is private.
     public var `private`: Bool
-    /// Required `integer` value serialized in the `stargazers_count` wire field.
     /// - Example: 80
     public var stargazersCount: Int
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-01-26T19:14:43Z"
     public var updatedAt: Date?
 
@@ -398,7 +384,6 @@ extension CodeScanningVariantAnalysisRepository {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct CodeScanningVariantAnalysisStatusValue: SdkOpenEnum {
     public let rawValue: String
 

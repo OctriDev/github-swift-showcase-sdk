@@ -35,39 +35,4 @@ extension ActionsMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists the GitHub-hosted runners in an organization group. OAuth app tokens and personal access tokens (classic)
-    /// need the `admin:org` scope to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func actionsListGithubHostedRunnersInGroupForOrg(
-        config: ClientConfig,
-        org: String,
-        runnerGroupId: Int,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> ActionsListGithubHostedRunnersInGroupForOrgResponse {
-        let responseEnvelope: SdkResponse<ActionsListGithubHostedRunnersInGroupForOrgResponse> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/actions/runner-groups/",
-                sdkPathParameter("runner_group_id", runnerGroupId),
-                "/hosted-runners"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "actionsListGithubHostedRunnersInGroupForOrg", options: requestOptions)
-        return responseEnvelope.data
-    }
 }

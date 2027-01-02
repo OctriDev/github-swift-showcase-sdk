@@ -7,32 +7,25 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AppsCreateFromManifestResponse: Codable {
+public struct AppsCreateFromManifestResponse: Codable, Sendable {
     /// Unique identifier of the GitHub app
     /// - Example: 37
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDExOkludGVncmF0aW9uMQ=="
     public var nodeId: String
     public var clientId: String
-    /// Required API value serialized in the `owner` wire field.
     public var owner: IntegrationOwner
     /// The name of the GitHub app
     /// - Example: "Probot Owners"
     public var name: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "The description of the app."
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `external_url` wire field.
     /// - Example: "https://example.com"
     public var externalUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/apps/super-ci"
     public var htmlUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2017-07-08T16:18:44-04:00"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2017-07-08T16:18:44-04:00"
     public var updatedAt: Date
     /// The set of permissions for the GitHub app
@@ -174,7 +167,7 @@ public typealias AppsListReposAccessibleToInstallationResponseRepositoriesList =
     AppsListReposAccessibleToInstallationResponseRepositoriesItem
 ]
 
-public struct AppsListReposAccessibleToInstallationResponse: Codable {
+public struct AppsListReposAccessibleToInstallationResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: AppsListReposAccessibleToInstallationResponseRepositoriesList
     /// - Example: "selected"
@@ -207,10 +200,9 @@ extension AppsListReposAccessibleToInstallationResponse {
 }
 
 /// The status of the code search index for this repository
-public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus: Codable {
-    /// Optional `boolean` value serialized in the `lexical_search_ok` wire field.
+public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemCodeSearchIndexStatus: Codable,
+    Sendable {
     public var lexicalSearchOk: Bool?
-    /// Optional `string` value serialized in the `lexical_commit_sha` wire field.
     public var lexicalCommitSha: String?
 
     enum CodingKeys: String, CodingKey {
@@ -232,7 +224,7 @@ extension AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemC
     }
 }
 
-public struct AppsListInstallationsForAuthenticatedUserResponse: Codable {
+public struct AppsListInstallationsForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var installations: [Installation]
 
@@ -255,17 +247,11 @@ extension AppsListInstallationsForAuthenticatedUserResponse {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -296,17 +282,11 @@ extension AppsListReposAccessibleToInstallationResponseRepositoriesItemPermissio
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -338,10 +318,8 @@ extension AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemP
 }
 
 /// The status of the code search index for this repository
-public struct AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus: Codable {
-    /// Optional `boolean` value serialized in the `lexical_search_ok` wire field.
+public struct AppsListReposAccessibleToInstallationResponseRepositoriesItemCodeSearchIndexStatus: Codable, Sendable {
     public var lexicalSearchOk: Bool?
-    /// Optional `string` value serialized in the `lexical_commit_sha` wire field.
     public var lexicalCommitSha: String?
 
     enum CodingKeys: String, CodingKey {
@@ -367,7 +345,7 @@ public typealias AppsListInstallationReposForAuthenticatedUserResponseRepositori
     AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem
 ]
 
-public struct AppsListInstallationReposForAuthenticatedUserResponse: Codable {
+public struct AppsListInstallationReposForAuthenticatedUserResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesList
     public var repositorySelection: String?

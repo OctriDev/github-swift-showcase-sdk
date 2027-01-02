@@ -3,9 +3,7 @@
 
 import Foundation
 
-// CopilotSpaces domain models
-
-public indirect enum CopilotSpaceCollaborator {
+public indirect enum CopilotSpaceCollaborator: Sendable {
     case copilotSpaceCollaboratorUser(CopilotSpaceCollaboratorUser)
     case copilotSpaceCollaboratorTeam(CopilotSpaceCollaboratorTeam)
 }
@@ -14,9 +12,10 @@ extension CopilotSpaceCollaborator: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension CopilotSpaceCollaborator: Codable {
 }
 
 extension CopilotSpaceCollaborator {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(CopilotSpaceCollaboratorUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .copilotSpaceCollaboratorUser(value)
-        }
-        if let value = try? container.decode(CopilotSpaceCollaboratorTeam.self), sdkKeepsEveryKey(value, of: raw) {
-            return .copilotSpaceCollaboratorTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(CopilotSpaceCollaboratorUser.self, as: Self.copilotSpaceCollaboratorUser)
+        closest.offer(CopilotSpaceCollaboratorTeam.self, as: Self.copilotSpaceCollaboratorTeam)
     }
 }
 
@@ -60,7 +54,7 @@ extension CopilotSpaceCollaborator {
     }
 }
 
-public indirect enum CopilotSpaceOwner {
+public indirect enum CopilotSpaceOwner: Sendable {
     case simpleUser(SimpleUser)
     case organizationSimple(OrganizationSimple)
 }
@@ -69,9 +63,10 @@ extension CopilotSpaceOwner: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -92,14 +87,9 @@ extension CopilotSpaceOwner: Codable {
 }
 
 extension CopilotSpaceOwner {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SimpleUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .simpleUser(value)
-        }
-        if let value = try? container.decode(OrganizationSimple.self), sdkKeepsEveryKey(value, of: raw) {
-            return .organizationSimple(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SimpleUser.self, as: Self.simpleUser)
+        closest.offer(OrganizationSimple.self, as: Self.organizationSimple)
     }
 }
 
@@ -111,72 +101,50 @@ extension CopilotSpaceOwner {
     }
 }
 
-public struct CopilotSpaceCollaboratorUser: Codable {
-    /// Required `string` value serialized in the `login` wire field.
+public struct CopilotSpaceCollaboratorUser: Codable, Sendable {
     /// - Example: "octocat"
     public var login: String
-    /// Required `int64`-formatted value serialized in the `id` wire field.
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDQ6VXNlcjE="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
     /// - Example: "https://github.com/images/error/octocat_happy.gif"
     public var avatarUrl: String
-    /// Required `string` value serialized in the `gravatar_id` wire field.
     /// - Example: "41d064eb2195891e12d0413f63227ea7"
     public var gravatarId: String?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/users/octocat"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `followers_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/followers"
     public var followersUrl: String
-    /// Required `string` value serialized in the `following_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/following{/other_user}"
     public var followingUrl: String
-    /// Required `string` value serialized in the `gists_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/gists{/gist_id}"
     public var gistsUrl: String
-    /// Required `string` value serialized in the `starred_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/starred{/owner}{/repo}"
     public var starredUrl: String
-    /// Required `uri`-formatted value serialized in the `subscriptions_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/subscriptions"
     public var subscriptionsUrl: String
-    /// Required `uri`-formatted value serialized in the `organizations_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/orgs"
     public var organizationsUrl: String
-    /// Required `uri`-formatted value serialized in the `repos_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/repos"
     public var reposUrl: String
-    /// Required `string` value serialized in the `events_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/events{/privacy}"
     public var eventsUrl: String
-    /// Required `uri`-formatted value serialized in the `received_events_url` wire field.
     /// - Example: "https://api.github.com/users/octocat/received_events"
     public var receivedEventsUrl: String
-    /// Required `string` value serialized in the `type` wire field.
     /// - Example: "User"
     public var type: String
-    /// Required `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool
     /// The collaborator actor type.
     public var actorType: CopilotSpaceCollaboratorUserActorType
     /// The role granted to the collaborator
     public var role: CopilotSpaceCollaboratorUserRole
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `string` value serialized in the `starred_at` wire field.
     /// - Example: "\"2020-07-09T00:17:55Z\""
     public var starredAt: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     /// - Example: "public"
     public var userViewType: String?
 
@@ -310,8 +278,7 @@ extension CopilotSpaceCollaboratorUser {
     }
 }
 
-/// Required object value serialized in the `resources_attributes[]` wire field.
-public struct CopilotSpaceResourcesAttributesItem: Codable {
+public struct CopilotSpaceResourcesAttributesItem: Codable, Sendable {
     /// The unique identifier of the resource.
     public var id: Int?
     /// The type of resource.
@@ -376,7 +343,7 @@ extension CopilotSpaceResourcesAttributesItem {
 }
 
 /// A resource attached to a Copilot Space.
-public struct CopilotSpaceResource: Codable, SdkResource {
+public struct CopilotSpaceResource: Codable, Sendable, SdkResource {
     /// The unique identifier of the resource.
     public var id: Int
     /// The type of the resource.
@@ -433,7 +400,7 @@ extension CopilotSpaceResource {
     }
 }
 
-public struct CopilotSpaceCollaboratorTeam: Codable {
+public struct CopilotSpaceCollaboratorTeam: Codable, Sendable {
     /// The collaborator actor type.
     public var actorType: CopilotSpaceCollaboratorTeamActorType
     /// The role granted to the collaborator
@@ -556,5 +523,82 @@ extension CopilotSpaceCollaboratorTeam {
         if let value = self.repositoriesUrl {
             try sdkValidateUri("repositories_url", value)
         }
+    }
+}
+
+/// Metadata specific to the resource type.
+public struct CopilotSpaceResourcesAttributesItemMetadata: Codable, Sendable {
+    /// Repository ID for repository or file resources.
+    public var repositoryId: Int?
+    /// File path for file resources.
+    public var filePath: String?
+    /// Text content for free text resources.
+    public var text: String?
+    /// Name for the resource.
+    public var name: String?
+    /// Issue or PR number.
+    public var number: Int?
+    /// Chat attachment ID for uploaded files or media.
+    public var copilotChatAttachmentId: Int?
+    /// Media type for media content resources.
+    public var mediaType: String?
+    /// URL for media content resources.
+    public var url: String?
+    /// Height for media content resources.
+    public var height: Int?
+    /// Width for media content resources.
+    public var width: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case repositoryId = "repository_id"
+        case filePath = "file_path"
+        case text
+        case name
+        case number
+        case copilotChatAttachmentId = "copilot_chat_attachment_id"
+        case mediaType = "media_type"
+        case url
+        case height
+        case width
+    }
+
+    public init(
+        repositoryId: Int? = nil,
+        filePath: String? = nil,
+        text: String? = nil,
+        name: String? = nil,
+        number: Int? = nil,
+        copilotChatAttachmentId: Int? = nil,
+        mediaType: String? = nil,
+        url: String? = nil,
+        height: Int? = nil,
+        width: Int? = nil
+    ) {
+        self.repositoryId = repositoryId
+        self.filePath = filePath
+        self.text = text
+        self.name = name
+        self.number = number
+        self.copilotChatAttachmentId = copilotChatAttachmentId
+        self.mediaType = mediaType
+        self.url = url
+        self.height = height
+        self.width = width
+    }
+}
+
+extension CopilotSpaceResourcesAttributesItemMetadata {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.repositoryId = try container.sdkDecodeIfPresent(.repositoryId)
+        self.filePath = try container.sdkDecodeIfPresent(.filePath)
+        self.text = try container.sdkDecodeIfPresent(.text)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.number = try container.sdkDecodeIfPresent(.number)
+        self.copilotChatAttachmentId = try container.sdkDecodeIfPresent(.copilotChatAttachmentId)
+        self.mediaType = try container.sdkDecodeIfPresent(.mediaType)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        self.height = try container.sdkDecodeIfPresent(.height)
+        self.width = try container.sdkDecodeIfPresent(.width)
     }
 }

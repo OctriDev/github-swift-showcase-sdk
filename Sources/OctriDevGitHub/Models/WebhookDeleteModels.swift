@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookDelete domain models
-
-/// Typed representation of the `WebhookDelete` API schema.
-public struct WebhookDelete: Codable {
+public struct WebhookDelete: Codable, Sendable {
     /// The pusher type for the event. Can be either `user` or a deploy key.
     public var pusherType: WebhooksDeployPusherType
     /// The `git ref` resource.

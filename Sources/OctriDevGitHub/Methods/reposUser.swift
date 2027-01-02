@@ -36,47 +36,56 @@ extension ReposMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-    /// accept. A 204 response confirms acceptance without returning a response body.
+    /// When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
     ///
     /// - Parameters:
-    ///   - invitationId: The unique identifier of the invitation.
-    public static func reposAcceptInvitationForAuthenticatedUser(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListInvitationsForAuthenticatedUserPaginated(
         config: ClientConfig,
-        invitationId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PATCH",
-            ["/user/repository_invitations/", sdkPathParameter("invitation_id", invitationId)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "reposAcceptInvitationForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "409": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<RepositoryInvitation, Swift.Error> {
+        sdkItems(
+            reposListInvitationsForAuthenticatedUserPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
 
-    /// Declines a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-    /// decline. A 204 response confirms the invitation was declined without returning a response body.
-    ///
-    /// - Parameters:
-    ///   - invitationId: The unique identifier of the invitation.
-    public static func reposDeclineInvitationForAuthenticatedUser(
+    public struct ReposListInvitationsForAuthenticatedUserPage: Sendable {
+        public let data: [RepositoryInvitation]
+        public let items: [RepositoryInvitation]
+        public let hasMore: Bool
+    }
+
+    public static func reposListInvitationsForAuthenticatedUserPages(
         config: ClientConfig,
-        invitationId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "DELETE",
-            ["/user/repository_invitations/", sdkPathParameter("invitation_id", invitationId)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "reposDeclineInvitationForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["403": BasicError.self, "404": BasicError.self, "409": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<ReposListInvitationsForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListInvitationsForAuthenticatedUser(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ReposListInvitationsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

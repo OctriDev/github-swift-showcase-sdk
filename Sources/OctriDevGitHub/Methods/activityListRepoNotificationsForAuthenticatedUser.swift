@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ActivityMethods {
-    public struct ActivityListRepoNotificationsForAuthenticatedUserOptions: Codable {
+    public struct ActivityListRepoNotificationsForAuthenticatedUserOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var all: Bool?
@@ -94,5 +94,74 @@ extension ActivityMethods {
             operationId: "activityListRepoNotificationsForAuthenticatedUser",
             options: requestOptions)
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists all notifications for the current user in the specified repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - all: If `true`, show notifications marked as read.
+    ///   - participating: If `true`, only shows notifications in which the user is
+    ///     directly participating or mentioned.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - before: Only show notifications updated before the given time. This is a
+    ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func activityListRepoNotificationsForAuthenticatedUserPaginated(
+        config: ClientConfig,
+        options: ActivityListRepoNotificationsForAuthenticatedUserOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ThreadModel, Swift.Error> {
+        sdkItems(
+            activityListRepoNotificationsForAuthenticatedUserPages(
+                config: config,
+                options: options,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityListRepoNotificationsForAuthenticatedUserPage: Sendable {
+        public let data: [ThreadModel]
+        public let items: [ThreadModel]
+        public let hasMore: Bool
+    }
+
+    public static func activityListRepoNotificationsForAuthenticatedUserPages(
+        config: ClientConfig,
+        options: ActivityListRepoNotificationsForAuthenticatedUserOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListRepoNotificationsForAuthenticatedUserPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await activityListRepoNotificationsForAuthenticatedUser(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ActivityListRepoNotificationsForAuthenticatedUserPage(
+                        data: pageItems,
+                        items: pageItems,
+                        hasMore: true
+                    )
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

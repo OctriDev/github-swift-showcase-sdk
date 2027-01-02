@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Get all the repository rulesets for an organization.
+    /// Get all the repository rulesets for an organization.
     public func getOrgRulesets(
         org: String,
         perPage: Int? = nil,
@@ -26,9 +26,27 @@ extension ReposNamespace {
         )
     }
 
-/// Creates a repository ruleset for an organization. Set the required `name` and `enforcement`, and optionally
-/// configure the target, bypass actors, conditions, and rules. Use `evaluate` to test rules before enforcing them; this
-/// enforcement level is available only with GitHub Enterprise.
+    /// Get all the repository rulesets for an organization.
+    public func getOrgRulesetsPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        targets: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RepositoryRuleset, Swift.Error> {
+        return ReposMethods.reposGetOrgRulesetsPaginated(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            targets: targets,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a repository ruleset for an organization. Set the required `name` and `enforcement`, and optionally
+    /// configure the target, bypass actors, conditions, and rules. Use `evaluate` to test rules before enforcing them;
+    /// this enforcement level is available only with GitHub Enterprise.
     ///
     /// Create a repository ruleset for an organization.
     public func createOrgRuleset(
@@ -54,8 +72,8 @@ extension ReposNamespace {
         )
     }
 
-/// Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
-/// repositories in your organization."
+    /// Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
+    /// repositories in your organization."
     public func getOrgRuleSuites(
         options: ReposMethods.ReposGetOrgRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -67,8 +85,21 @@ extension ReposNamespace {
         )
     }
 
-/// Gets information about a suite of rule evaluations from within an organization. For more information, see "Managing
-/// rulesets for repositories in your organization."
+    /// Lists suites of rule evaluations at the organization level. For more information, see "Managing rulesets for
+    /// repositories in your organization."
+    public func getOrgRuleSuitesPaginated(
+        options: ReposMethods.ReposGetOrgRuleSuitesOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RuleSuitesItem, Swift.Error> {
+        return ReposMethods.reposGetOrgRuleSuitesPaginated(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets information about a suite of rule evaluations from within an organization. For more information, see
+    /// "Managing rulesets for repositories in your organization."
     public func getOrgRuleSuite(
         org: String,
         ruleSuiteId: Int,
@@ -84,8 +115,8 @@ extension ReposNamespace {
         )
     }
 
-/// Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive information, the
-/// `bypass_actors` property is only returned if the user making the API request has write access to the ruleset.
+    /// Get a repository ruleset for an organization. **Note:** To prevent leaking sensitive information, the
+    /// `bypass_actors` property is only returned if the user making the API request has write access to the ruleset.
     public func getOrgRuleset(
         org: String,
         rulesetId: Int,
@@ -99,9 +130,9 @@ extension ReposNamespace {
         )
     }
 
-/// Replaces an organization repository ruleset. Supply the ruleset properties you want to change, including `target`
-/// and `enforcement` where applicable; `bypass_actors`, `conditions`, and `rules` configure access and matching
-/// behavior. A 200 response returns the updated ruleset.
+    /// Replaces an organization repository ruleset. Supply the ruleset properties you want to change, including
+    /// `target` and `enforcement` where applicable; `bypass_actors`, `conditions`, and `rules` configure access and
+    /// matching behavior. A 200 response returns the updated ruleset.
     ///
     /// Update a ruleset for an organization.
     public func updateOrgRuleset(
@@ -114,9 +145,11 @@ extension ReposNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to identify the organization
-/// ruleset to remove. A 204 response confirms deletion and has no response body.
+extension ReposNamespace {
+    /// Deletes a ruleset from an organization. Use the `org` and `ruleset_id` path parameters to identify the
+    /// organization ruleset to remove. A 204 response confirms deletion and has no response body.
     ///
     /// Delete a ruleset for an organization.
     @discardableResult

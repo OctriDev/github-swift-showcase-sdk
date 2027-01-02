@@ -7,173 +7,120 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem: Codable {
+public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItem: Codable, Sendable {
     /// Unique identifier of the repository
     /// - Example: 42
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
     public var nodeId: String
     /// The name of the repository.
     /// - Example: "Team Environment"
     public var name: String
-    /// Required `string` value serialized in the `full_name` wire field.
     /// - Example: "octocat/Hello-World"
     public var fullName: String
     /// License Simple
     public var license: NullableLicenseSimple?
-    /// Required `integer` value serialized in the `forks` wire field.
     public var forks: Int
     /// A GitHub user.
     public var owner: SimpleUser
     /// Whether the repository is private or public.
     public var `private`: Bool
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World"
     public var htmlUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "This your first repo!"
     public var description: String?
-    /// Required `boolean` value serialized in the `fork` wire field.
     public var fork: Bool
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/Hello-World"
     public var url: String
-    /// Required `string` value serialized in the `archive_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/{archive_format}{/ref}"
     public var archiveUrl: String
-    /// Required `string` value serialized in the `assignees_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/assignees{/user}"
     public var assigneesUrl: String
-    /// Required `string` value serialized in the `blobs_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/blobs{/sha}"
     public var blobsUrl: String
-    /// Required `string` value serialized in the `branches_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/branches{/branch}"
     public var branchesUrl: String
-    /// Required `string` value serialized in the `collaborators_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/collaborators{/collaborator}"
     public var collaboratorsUrl: String
-    /// Required `string` value serialized in the `comments_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/comments{/number}"
     public var commentsUrl: String
-    /// Required `string` value serialized in the `commits_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/commits{/sha}"
     public var commitsUrl: String
-    /// Required `string` value serialized in the `compare_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/compare/{base}...{head}"
     public var compareUrl: String
-    /// Required `string` value serialized in the `contents_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/contents/{+path}"
     public var contentsUrl: String
-    /// Required `uri`-formatted value serialized in the `contributors_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/contributors"
     public var contributorsUrl: String
-    /// Required `uri`-formatted value serialized in the `deployments_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/deployments"
     public var deploymentsUrl: String
-    /// Required `uri`-formatted value serialized in the `downloads_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/downloads"
     public var downloadsUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/events"
     public var eventsUrl: String
-    /// Required `uri`-formatted value serialized in the `forks_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/forks"
     public var forksUrl: String
-    /// Required `string` value serialized in the `git_commits_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/commits{/sha}"
     public var gitCommitsUrl: String
-    /// Required `string` value serialized in the `git_refs_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/refs{/sha}"
     public var gitRefsUrl: String
-    /// Required `string` value serialized in the `git_tags_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/tags{/sha}"
     public var gitTagsUrl: String
-    /// Required `string` value serialized in the `git_url` wire field.
     /// - Example: "git:github.com/octocat/Hello-World.git"
     public var gitUrl: String
-    /// Required `string` value serialized in the `issue_comment_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/issues/comments{/number}"
     public var issueCommentUrl: String
-    /// Required `string` value serialized in the `issue_events_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/issues/events{/number}"
     public var issueEventsUrl: String
-    /// Required `string` value serialized in the `issues_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/issues{/number}"
     public var issuesUrl: String
-    /// Required `string` value serialized in the `keys_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/keys{/key_id}"
     public var keysUrl: String
-    /// Required `string` value serialized in the `labels_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/labels{/name}"
     public var labelsUrl: String
-    /// Required `uri`-formatted value serialized in the `languages_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/languages"
     public var languagesUrl: String
-    /// Required `uri`-formatted value serialized in the `merges_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/merges"
     public var mergesUrl: String
-    /// Required `string` value serialized in the `milestones_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/milestones{/number}"
     public var milestonesUrl: String
-    /// Required `string` value serialized in the `notifications_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}"
     public var notificationsUrl: String
-    /// Required `string` value serialized in the `pulls_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/pulls{/number}"
     public var pullsUrl: String
-    /// Required `string` value serialized in the `releases_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/releases{/id}"
     public var releasesUrl: String
-    /// Required `string` value serialized in the `ssh_url` wire field.
     /// - Example: "git@github.com:octocat/Hello-World.git"
     public var sshUrl: String
-    /// Required `uri`-formatted value serialized in the `stargazers_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/stargazers"
     public var stargazersUrl: String
-    /// Required `string` value serialized in the `statuses_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/statuses/{sha}"
     public var statusesUrl: String
-    /// Required `uri`-formatted value serialized in the `subscribers_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/subscribers"
     public var subscribersUrl: String
-    /// Required `uri`-formatted value serialized in the `subscription_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/subscription"
     public var subscriptionUrl: String
-    /// Required `uri`-formatted value serialized in the `tags_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/tags"
     public var tagsUrl: String
-    /// Required `uri`-formatted value serialized in the `teams_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/teams"
     public var teamsUrl: String
-    /// Required `string` value serialized in the `trees_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/git/trees{/sha}"
     public var treesUrl: String
-    /// Required `string` value serialized in the `clone_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World.git"
     public var cloneUrl: String
-    /// Required `uri`-formatted value serialized in the `mirror_url` wire field.
     /// - Example: "git:git.example.com/octocat/Hello-World"
     public var mirrorUrl: String?
-    /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
     /// - Example: "http://api.github.com/repos/octocat/Hello-World/hooks"
     public var hooksUrl: String
-    /// Required `uri`-formatted value serialized in the `svn_url` wire field.
     /// - Example: "https://svn.github.com/octocat/Hello-World"
     public var svnUrl: String
-    /// Required `uri`-formatted value serialized in the `homepage` wire field.
     /// - Example: "https://github.com"
     public var homepage: String?
-    /// Required `string` value serialized in the `language` wire field.
     public var language: String?
-    /// Required `integer` value serialized in the `forks_count` wire field.
     /// - Example: 9
     public var forksCount: Int
-    /// Required `integer` value serialized in the `stargazers_count` wire field.
     /// - Example: 80
     public var stargazersCount: Int
-    /// Required `integer` value serialized in the `watchers_count` wire field.
     /// - Example: 80
     public var watchersCount: Int
     /// The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially created,
@@ -183,7 +130,6 @@ public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesI
     /// The default branch of the repository.
     /// - Example: "master"
     public var defaultBranch: String
-    /// Required `integer` value serialized in the `open_issues_count` wire field.
     public var openIssuesCount: Int
     /// Whether issues are enabled.
     /// - Example: true
@@ -194,7 +140,6 @@ public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesI
     /// Whether the wiki is enabled.
     /// - Example: true
     public var hasWiki: Bool
-    /// Required `boolean` value serialized in the `has_pages` wire field.
     public var hasPages: Bool
     /// Whether downloads are enabled.
     /// - Example: true
@@ -203,25 +148,18 @@ public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesI
     public var archived: Bool
     /// Returns whether or not this repository disabled.
     public var disabled: Bool
-    /// Required `date-time`-formatted value serialized in the `pushed_at` wire field.
     /// - Example: "2011-01-26T19:06:43Z"
     public var pushedAt: Date?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2011-01-26T19:01:12Z"
     public var createdAt: Date?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2011-01-26T19:14:43Z"
     public var updatedAt: Date?
-    /// Required `integer` value serialized in the `open_issues` wire field.
     public var openIssues: Int
-    /// Required `integer` value serialized in the `watchers` wire field.
     public var watchers: Int
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: AppsListInstallationReposForAuthenticatedUserResponseRepositoriesItemPermissions? = .none
     /// Whether this repository acts as a template that can be used to generate new repositories.
     /// - Example: true
     public var isTemplate: Bool? = .none
-    /// Optional array value serialized in the `topics` wire field.
     public var topics: [String]? = .none
     /// Whether discussions are enabled.
     /// - Example: true
@@ -238,7 +176,6 @@ public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesI
     /// Whether to allow rebase merges for pull requests.
     /// - Example: true
     public var allowRebaseMerge: Bool? = .none
-    /// Optional `string` value serialized in the `temp_clone_token` wire field.
     public var tempCloneToken: String? = .none
     /// Whether to allow squash merges for pull requests.
     /// - Example: true
@@ -278,9 +215,7 @@ public struct AppsListInstallationReposForAuthenticatedUserResponseRepositoriesI
     public var allowForking: Bool? = .none
     /// Whether to require contributors to sign off on web-based commits
     public var webCommitSignoffRequired: Bool? = .none
-    /// Optional `string` value serialized in the `master_branch` wire field.
     public var primaryBranch: String? = .none
-    /// Optional `string` value serialized in the `starred_at` wire field.
     /// - Example: "\"2020-07-09T00:17:42Z\""
     public var starredAt: String? = .none
     /// Whether anonymous git access is enabled for this repository

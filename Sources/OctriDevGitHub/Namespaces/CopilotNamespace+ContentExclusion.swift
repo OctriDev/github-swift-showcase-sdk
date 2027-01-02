@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension CopilotNamespace {
-/// Retrieves the Copilot content exclusion rules configured for an organization. Use this endpoint to view the
-/// organization's path rules; organization owners can view these details. The response does not include comments, and
-/// duplicate keys are represented by their last occurrence.
+    /// Retrieves the Copilot content exclusion rules configured for an organization. Use this endpoint to view the
+    /// organization's path rules; organization owners can view these details. The response does not include comments,
+    /// and duplicate keys are represented by their last occurrence.
     ///
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets information about an
     /// organization's Copilot content exclusion path rules. To configure these settings, go to the organization's
@@ -32,9 +32,9 @@ extension CopilotNamespace {
         )
     }
 
-/// Sets Copilot content exclusion rules for an organization. Submit rule keys mapped to arrays of excluded paths or
-/// conditional matching rules; duplicate keys overwrite earlier entries. Existing comments are deleted because the API
-/// does not support comments.
+    /// Sets Copilot content exclusion rules for an organization. Submit rule keys mapped to arrays of excluded paths or
+    /// conditional matching rules; duplicate keys overwrite earlier entries. Existing comments are deleted because the
+    /// API does not support comments.
     ///
     /// > [!NOTE] > This endpoint is in public preview and is subject to change. Sets Copilot content exclusion path
     /// rules for an organization. To configure these settings, go to the organization's settings on GitHub. For more

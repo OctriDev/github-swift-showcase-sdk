@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestAssignee: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -163,7 +161,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedTeamsItem: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -255,7 +254,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAutoMergeEnabledBy: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAutoMergeEnabledBy: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -412,7 +411,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestAuto
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestoneCreator: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestoneCreator: Codable,
+    Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?

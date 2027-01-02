@@ -3,19 +3,13 @@
 
 import Foundation
 
-// WebhookPullRequestReviewSubmitted domain models
-
-/// Required object value serialized in the `head` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestHead: Codable {
-    /// Required `string` value serialized in the `label` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestHead: Codable, Sendable {
     public var label: String?
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// A git repository
     public var repo: WebhookPullRequestReviewSubmittedPullRequestHeadRepo?
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestReviewSubmittedPullRequestHeadUser?
 
     enum CodingKeys: String, CodingKey {
@@ -52,17 +46,11 @@ extension WebhookPullRequestReviewSubmittedPullRequestHead {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestBaseRepoPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestBaseRepoPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -94,30 +82,22 @@ extension WebhookPullRequestReviewSubmittedPullRequestBaseRepoPermissions {
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem: Codable {
+public struct WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem: Codable, Sendable {
     /// Unique identifier of the team
     public var id: Int
     /// Name of the team
     public var name: String
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
     /// Description of the team
     public var description: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `members_url` wire field.
     public var membersUrl: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional object value serialized in the `parent` wire field.
     public var parent: WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemParent?
     /// Permission that the team will have for its repositories
     public var permission: String?
-    /// Optional enumerated value serialized in the `privacy` wire field.
     public var privacy: WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItemPrivacy?
-    /// Optional `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String?
-    /// Optional `string` value serialized in the `slug` wire field.
     public var slug: String?
     /// URL for the team
     public var url: String?
@@ -206,17 +186,11 @@ extension WebhookPullRequestReviewSubmittedPullRequestRequestedTeamsItem {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestHeadRepoPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestHeadRepoPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -247,51 +221,28 @@ extension WebhookPullRequestReviewSubmittedPullRequestHeadRepoPermissions {
     }
 }
 
-/// Required object value serialized in the `user` wire field.
-public struct WebhookPullRequestReviewSubmittedPullRequestUser: Codable {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct WebhookPullRequestReviewSubmittedPullRequestUser: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestReviewSubmittedPullRequestUserType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -427,7 +378,7 @@ extension WebhookPullRequestReviewSubmittedPullRequestUser {
     }
 }
 
-public indirect enum WebhookPullRequestReviewSubmittedPullRequestBaseRepoPushedAt {
+public indirect enum WebhookPullRequestReviewSubmittedPullRequestBaseRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -467,4 +418,194 @@ extension WebhookPullRequestReviewSubmittedPullRequestBaseRepoPushedAt: SdkNumer
 
 extension WebhookPullRequestReviewSubmittedPullRequestBaseRepoPushedAt: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) { self = .intValue(value) }
+}
+
+public struct WebhookPullRequestReviewSubmittedPullRequestAssigneesItem: Codable, Sendable {
+    public var id: Int
+    public var login: String
+    public var avatarUrl: String?
+    public var deleted: Bool?
+    public var email: String?
+    public var eventsUrl: String?
+    public var followersUrl: String?
+    public var followingUrl: String?
+    public var gistsUrl: String?
+    public var gravatarId: String?
+    public var htmlUrl: String?
+    public var name: String?
+    public var nodeId: String?
+    public var organizationsUrl: String?
+    public var receivedEventsUrl: String?
+    public var reposUrl: String?
+    public var siteAdmin: Bool?
+    public var starredUrl: String?
+    public var subscriptionsUrl: String?
+    public var type: WebhookPullRequestReviewSubmittedPullRequestAssigneesItemType?
+    public var url: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case login
+        case avatarUrl = "avatar_url"
+        case deleted
+        case email
+        case eventsUrl = "events_url"
+        case followersUrl = "followers_url"
+        case followingUrl = "following_url"
+        case gistsUrl = "gists_url"
+        case gravatarId = "gravatar_id"
+        case htmlUrl = "html_url"
+        case name
+        case nodeId = "node_id"
+        case organizationsUrl = "organizations_url"
+        case receivedEventsUrl = "received_events_url"
+        case reposUrl = "repos_url"
+        case siteAdmin = "site_admin"
+        case starredUrl = "starred_url"
+        case subscriptionsUrl = "subscriptions_url"
+        case type
+        case url
+    }
+
+    public init(
+        id: Int,
+        login: String,
+        avatarUrl: String? = nil,
+        deleted: Bool? = nil,
+        email: String? = nil,
+        eventsUrl: String? = nil,
+        followersUrl: String? = nil,
+        followingUrl: String? = nil,
+        gistsUrl: String? = nil,
+        gravatarId: String? = nil,
+        htmlUrl: String? = nil,
+        name: String? = nil,
+        nodeId: String? = nil,
+        organizationsUrl: String? = nil,
+        receivedEventsUrl: String? = nil,
+        reposUrl: String? = nil,
+        siteAdmin: Bool? = nil,
+        starredUrl: String? = nil,
+        subscriptionsUrl: String? = nil,
+        type: WebhookPullRequestReviewSubmittedPullRequestAssigneesItemType? = nil,
+        url: String? = nil
+    ) throws {
+        self.id = id
+        self.login = login
+        self.avatarUrl = avatarUrl
+        self.deleted = deleted
+        self.email = email
+        self.eventsUrl = eventsUrl
+        self.followersUrl = followersUrl
+        self.followingUrl = followingUrl
+        self.gistsUrl = gistsUrl
+        self.gravatarId = gravatarId
+        self.htmlUrl = htmlUrl
+        self.name = name
+        self.nodeId = nodeId
+        self.organizationsUrl = organizationsUrl
+        self.receivedEventsUrl = receivedEventsUrl
+        self.reposUrl = reposUrl
+        self.siteAdmin = siteAdmin
+        self.starredUrl = starredUrl
+        self.subscriptionsUrl = subscriptionsUrl
+        self.type = type
+        self.url = url
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookPullRequestReviewSubmittedPullRequestAssigneesItem {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.login = try container.sdkDecodeRequired(.login)
+        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        self.email = try container.sdkDecodeIfPresent(.email)
+        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
+        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
+        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
+        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
+        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
+        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
+        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
+        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
+        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
+        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
+        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        try sdkValidateConstraints()
+    }
+}
+
+extension WebhookPullRequestReviewSubmittedPullRequestAssigneesItem {
+    func sdkValidateConstraints() throws {
+        if let value = self.avatarUrl {
+            try sdkValidateUri("avatar_url", value)
+        }
+        if let value = self.followersUrl {
+            try sdkValidateUri("followers_url", value)
+        }
+        if let value = self.htmlUrl {
+            try sdkValidateUri("html_url", value)
+        }
+        if let value = self.organizationsUrl {
+            try sdkValidateUri("organizations_url", value)
+        }
+        if let value = self.receivedEventsUrl {
+            try sdkValidateUri("received_events_url", value)
+        }
+        if let value = self.reposUrl {
+            try sdkValidateUri("repos_url", value)
+        }
+        if let value = self.subscriptionsUrl {
+            try sdkValidateUri("subscriptions_url", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
+    }
+}
+
+public struct WebhookPullRequestReviewSubmittedPullRequestLinksComments: Codable, Sendable {
+    public var href: String
+
+    enum CodingKeys: String, CodingKey {
+        case href
+    }
+
+    public init(href: String) {
+        self.href = href
+    }
+}
+
+extension WebhookPullRequestReviewSubmittedPullRequestLinksComments {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.href = try container.sdkDecodeRequired(.href)
+    }
+}
+
+public struct WebhookPullRequestReviewSubmittedPullRequestLinksCommits: Codable, Sendable {
+    public var href: String
+
+    enum CodingKeys: String, CodingKey {
+        case href
+    }
+
+    public init(href: String) {
+        self.href = href
+    }
+}
+
+extension WebhookPullRequestReviewSubmittedPullRequestLinksCommits {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.href = try container.sdkDecodeRequired(.href)
+    }
 }

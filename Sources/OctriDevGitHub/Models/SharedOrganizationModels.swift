@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedOrganization domain models
-
 /// Organization variable for GitHub Actions.
-public struct OrganizationActionsVariable: Codable, SdkResource {
+public struct OrganizationActionsVariable: Codable, Sendable, SdkResource {
     /// The name of the variable.
     /// - Example: "USERNAME"
     public var name: String
@@ -21,7 +19,6 @@ public struct OrganizationActionsVariable: Codable, SdkResource {
     public var updatedAt: Date
     /// Visibility of a variable
     public var visibility: OrganizationActionsVariableVisibility
-    /// Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
     /// - Example: "https://api.github.com/organizations/org/variables/USERNAME/repositories"
     public var selectedRepositoriesUrl: String?
     public var sdkResource = SdkResourceContext()
@@ -75,32 +72,21 @@ extension OrganizationActionsVariable {
 }
 
 /// Organization Invitation
-public struct OrganizationInvitation: Codable, SdkResource {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct OrganizationInvitation: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Required `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Required `string` value serialized in the `role` wire field.
     public var role: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// A GitHub user.
     public var inviter: SimpleUser
-    /// Required `integer` value serialized in the `team_count` wire field.
     public var teamCount: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "\"MDIyOk9yZ2FuaXphdGlvbkludml0YXRpb24x\""
     public var nodeId: String
-    /// Required `string` value serialized in the `invitation_teams_url` wire field.
     /// - Example: "\"https://api.github.com/organizations/16/invitations/1/teams\""
     public var invitationTeamsUrl: String
-    /// Optional `string` value serialized in the `failed_at` wire field.
     public var failedAt: String?
-    /// Optional `string` value serialized in the `failed_reason` wire field.
     public var failedReason: String?
-    /// Optional `string` value serialized in the `invitation_source` wire field.
     /// - Example: "\"member\""
     public var invitationSource: String?
     public var sdkResource = SdkResourceContext()
@@ -168,17 +154,14 @@ extension OrganizationInvitation {
 }
 
 /// Secrets for GitHub Actions for an organization.
-public struct OrganizationActionsSecret: Codable, SdkResource {
+public struct OrganizationActionsSecret: Codable, Sendable, SdkResource {
     /// The name of the secret.
     /// - Example: "SECRET_TOKEN"
     public var name: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// Visibility of a secret
     public var visibility: OrganizationActionsSecretVisibility
-    /// Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
     /// - Example: "https://api.github.com/organizations/org/secrets/my_secret/repositories"
     public var selectedRepositoriesUrl: String?
     public var sdkResource = SdkResourceContext()
@@ -228,41 +211,29 @@ extension OrganizationActionsSecret {
 }
 
 /// A GitHub organization.
-public struct OrganizationSimple: Codable, SdkResource {
-    /// Required `string` value serialized in the `login` wire field.
+public struct OrganizationSimple: Codable, Sendable, SdkResource {
     /// - Example: "github"
     public var login: String
-    /// Required `integer` value serialized in the `id` wire field.
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEyOk9yZ2FuaXphdGlvbjE="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/orgs/github"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `repos_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/repos"
     public var reposUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/events"
     public var eventsUrl: String
-    /// Required `string` value serialized in the `hooks_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/hooks"
     public var hooksUrl: String
-    /// Required `string` value serialized in the `issues_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/issues"
     public var issuesUrl: String
-    /// Required `string` value serialized in the `members_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/members{/member}"
     public var membersUrl: String
-    /// Required `string` value serialized in the `public_members_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/public_members{/member}"
     public var publicMembersUrl: String
-    /// Required `string` value serialized in the `avatar_url` wire field.
     /// - Example: "https://github.com/images/error/octocat_happy.gif"
     public var avatarUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "A great organization"
     public var description: String?
     public var sdkResource = SdkResourceContext()

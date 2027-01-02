@@ -3,13 +3,9 @@
 
 import Foundation
 
-// ReposRepository domain models
-
 /// Repository Collaborator Permission
-public struct RepositoryCollaboratorPermission: Codable, SdkResource {
-    /// Required `string` value serialized in the `permission` wire field.
+public struct RepositoryCollaboratorPermission: Codable, Sendable, SdkResource {
     public var permission: String
-    /// Required `string` value serialized in the `role_name` wire field.
     /// - Example: "admin"
     public var roleName: String
     /// Collaborator
@@ -39,7 +35,7 @@ extension RepositoryCollaboratorPermission {
 }
 
 /// Repository hash algorithm
-public struct RepositoryHashAlgorithm: Codable, SdkResource {
+public struct RepositoryHashAlgorithm: Codable, Sendable, SdkResource {
     /// The Git hash algorithm used by this repository.
     /// - Example: "sha1"
     public var hashAlgorithm: RepositoryHashAlgorithmHashAlgorithm
@@ -62,7 +58,7 @@ extension RepositoryHashAlgorithm {
 }
 
 /// Repository invitations let you manage who you collaborate with.
-public struct RepositoryInvitation: Codable, SdkResource {
+public struct RepositoryInvitation: Codable, Sendable, SdkResource {
     /// Unique identifier of the repository invitation.
     /// - Example: 42
     public var id: Int
@@ -75,16 +71,13 @@ public struct RepositoryInvitation: Codable, SdkResource {
     /// The permission associated with the invitation.
     /// - Example: "read"
     public var permissions: RepositoryInvitationPermissions
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2016-06-13T14:52:50-05:00"
     public var createdAt: Date
     /// URL for the repository invitation
     /// - Example: "https://api.github.com/user/repository-invitations/1"
     public var url: String
-    /// Required `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/octocat/Hello-World/invitations"
     public var htmlUrl: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Whether or not the invitation has expired
     public var expired: Bool?

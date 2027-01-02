@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Returns a redirect to a tar archive for a repository. Use `ref` to select a branch, tag, or commit; if you omit it,
-/// the repository's default branch is used. Follow the redirect or use its `Location` header to make a second GET
-/// request; download links for private repositories expire after five minutes.
+    /// Returns a redirect to a tar archive for a repository. Use `ref` to select a branch, tag, or commit; if you omit
+    /// it, the repository's default branch is used. Follow the redirect or use its `Location` header to make a second
+    /// GET request; download links for private repositories expire after five minutes.
     ///
     /// Gets a redirect URL to download a tar archive for a repository. If you omit `:ref`, the repository’s default
     /// branch (usually `main`) will be used. Please make sure your HTTP framework is configured to follow redirects or

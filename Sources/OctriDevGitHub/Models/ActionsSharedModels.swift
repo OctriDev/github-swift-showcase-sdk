@@ -3,12 +3,10 @@
 
 import Foundation
 
-// Actions domain models
-
 public typealias ShaPinningRequired = Bool
 
 /// Provides details of Public IP for a GitHub-hosted larger runners
-public struct PublicIp: Codable {
+public struct PublicIp: Codable, Sendable {
     /// Whether public IP is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -42,19 +40,17 @@ extension PublicIp {
 }
 
 /// Authentication Token
-public struct AuthenticationToken: Codable, SdkResource {
+public struct AuthenticationToken: Codable, Sendable, SdkResource {
     /// The token used for authentication
     /// - Example: "v1.1f699f1069f60xxx"
     public var token: String
     /// The time this token expires
     /// - Example: "2016-07-11T22:14:10Z"
     public var expiresAt: Date
-    /// Optional object value serialized in the `permissions` wire field.
     /// - Example: {"issues":"read","deployments":"write"}
     public var permissions: [String: JSONValue]?
     /// The repositories this token has access to
     public var repositories: [Repository]?
-    /// Optional `string` value serialized in the `single_file` wire field.
     /// - Example: "config.yaml"
     public var singleFile: String?
     /// Describe whether all repositories have been selected or there's a selection involved
@@ -102,11 +98,9 @@ extension AuthenticationToken {
 }
 
 /// An artifact
-public struct Artifact: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct Artifact: Codable, Sendable, SdkResource {
     /// - Example: 5
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOkNoZWNrU3VpdGU1"
     public var nodeId: String
     /// The name of the artifact.
@@ -115,25 +109,19 @@ public struct Artifact: Codable, SdkResource {
     /// The size in bytes of the artifact.
     /// - Example: 12345
     public var sizeInBytes: Int
-    /// Required `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/actions/artifacts/5"
     public var url: String
-    /// Required `string` value serialized in the `archive_download_url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/actions/artifacts/5/zip"
     public var archiveDownloadUrl: String
     /// Whether or not the artifact has expired.
     public var expired: Bool
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Required `date-time`-formatted value serialized in the `expires_at` wire field.
     public var expiresAt: Date?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     /// The SHA256 digest of the artifact. This field will only be populated on artifacts uploaded with
     /// upload-artifact v4 or newer. For older versions, this field will be null.
     /// - Example: "sha256:cfc3236bdad15b5898bca8408945c9e19e1917da8704adc20eaa618444290a8c"
     public var digest: String?
-    /// Optional object value serialized in the `workflow_run` wire field.
     public var workflowRun: ArtifactWorkflowRun?
     public var sdkResource = SdkResourceContext()
 
@@ -217,21 +205,15 @@ extension Artifact {
     }
 }
 
-/// Optional object value serialized in the `workflow_run` wire field.
-public struct ArtifactWorkflowRun: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct ArtifactWorkflowRun: Codable, Sendable {
     /// - Example: 10
     public var id: Int?
-    /// Optional `integer` value serialized in the `repository_id` wire field.
     /// - Example: 42
     public var repositoryId: Int?
-    /// Optional `integer` value serialized in the `head_repository_id` wire field.
     /// - Example: 42
     public var headRepositoryId: Int?
-    /// Optional `string` value serialized in the `head_branch` wire field.
     /// - Example: "main"
     public var headBranch: String?
-    /// Optional `string` value serialized in the `head_sha` wire field.
     /// - Example: "009b8a3a9ccbb128af87f9b1c0f4c62e8a304f6d"
     public var headSha: String?
 
@@ -269,8 +251,7 @@ extension ArtifactWorkflowRun {
     }
 }
 
-/// Required object value serialized in the `steps[]` wire field.
-public struct JobStepsItem: Codable {
+public struct JobStepsItem: Codable, Sendable {
     /// The phase of the lifecycle that the job is currently in.
     /// - Example: "queued"
     public var status: JobStepsItemStatus
@@ -280,7 +261,6 @@ public struct JobStepsItem: Codable {
     /// The name of the job.
     /// - Example: "test-coverage"
     public var name: String
-    /// Required `integer` value serialized in the `number` wire field.
     /// - Example: 1
     public var number: Int
     /// The time that the step started, in ISO 8601 format.
@@ -341,12 +321,9 @@ extension JobStepsItem {
 }
 
 /// A workflow referenced/reused by the initial caller workflow
-public struct ReferencedWorkflow: Codable {
-    /// Required `string` value serialized in the `path` wire field.
+public struct ReferencedWorkflow: Codable, Sendable {
     public var path: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Optional `string` value serialized in the `ref` wire field.
     public var ref: String?
 
     enum CodingKeys: String, CodingKey {
@@ -372,26 +349,22 @@ extension ReferencedWorkflow {
 }
 
 /// Information of a job execution in a workflow run
-public struct Job: Codable, SdkResource {
+public struct Job: Codable, Sendable, SdkResource {
     /// The id of the job.
     /// - Example: 21
     public var id: Int
     /// The id of the associated workflow run.
     /// - Example: 5
     public var runId: Int
-    /// Required `string` value serialized in the `run_url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/actions/runs/5"
     public var runUrl: String
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDg6Q2hlY2tSdW40"
     public var nodeId: String
     /// The SHA of the commit that is being run.
     /// - Example: "009b8a3a9ccbb128af87f9b1c0f4c62e8a304f6d"
     public var headSha: String
-    /// Required `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/actions/jobs/21"
     public var url: String
-    /// Required `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/hello-world/runs/4"
     public var htmlUrl: String?
     /// The phase of the lifecycle that the job is currently in.
@@ -412,7 +385,6 @@ public struct Job: Codable, SdkResource {
     /// The name of the job.
     /// - Example: "test-coverage"
     public var name: String
-    /// Required `string` value serialized in the `check_run_url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/check-runs/4"
     public var checkRunUrl: String
     /// Labels for the workflow job. Specified by the "runs_on" attribute in the action's workflow file.
@@ -612,4 +584,25 @@ public struct JobStatus: SdkOpenEnum {
     public static let waiting: Self = "waiting"
     public static let requested: Self = "requested"
     public static let pending: Self = "pending"
+}
+
+/// The phase of the lifecycle that the job is currently in.
+public struct JobStepsItemStatus: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let queued: Self = "queued"
+    public static let inProgress: Self = "in_progress"
+    public static let completed: Self = "completed"
+}
+
+/// Describe whether all repositories have been selected or there's a selection involved
+public struct AuthenticationTokenRepositorySelection: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let all: Self = "all"
+    public static let selected: Self = "selected"
 }

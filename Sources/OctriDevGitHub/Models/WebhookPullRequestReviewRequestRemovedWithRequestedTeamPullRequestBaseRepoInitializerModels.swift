@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
 extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepo {
     // swiftlint:disable:next function_body_length
     public init(
@@ -252,7 +250,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBase
 }
 
 /// A git repository
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepo: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepo: Codable, Sendable {
     public var archiveUrl: String
     /// Whether the repository is archived.
     public var archived: Bool

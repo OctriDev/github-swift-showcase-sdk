@@ -38,44 +38,51 @@ extension AppsMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Returns repository and organization accounts associated with the specified plan, including free plans. For
-    /// per-seat pricing, you see the list of accounts that have purchased the plan, including the number of seats
-    /// purchased. When someone submits a plan change that won't be processed until the end of their billing cycle, you
-    /// will also see the upcoming pending change. GitHub Apps must use a JWT to access this endpoint. OAuth apps must
-    /// use basic authentication with their client ID and client secret to access this endpoint.
+    /// Lists all plans that are part of your GitHub Marketplace listing. GitHub Apps must use a JWT to access this
+    /// endpoint. OAuth apps must use basic authentication with their client ID and client secret to access this
+    /// endpoint.
     ///
     /// - Parameters:
-    ///   - planId: The unique identifier of the plan.
-    ///   - sort: The property to sort the results by.
-    ///   - direction: To return the oldest accounts first, set to `asc`. Ignored
-    ///     without the `sort` parameter.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func appsListAccountsForPlanStubbed(
+    public static func appsListPlansStubbedPaginated(
         config: ClientConfig,
-        planId: Int,
-        sort: AppsListAccountsForPlanSort? = nil,
-        direction: AppsListAccountsForPlanStubbedDirection? = nil,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> [MarketplacePurchase] {
-        let responseEnvelope: SdkResponse<[MarketplacePurchase]> = try await sdkRequest(
-            "GET",
-            ["/marketplace_listing/stubbed/plans/", sdkPathParameter("plan_id", planId), "/accounts"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("sort", value: sort),
-                SdkQueryParameter("direction", value: direction),
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "appsListAccountsForPlanStubbed",
-            options: requestOptions,
-            errors: ["401": BasicError.self])
-        return responseEnvelope.sdkResources()
+    ) -> AsyncThrowingStream<MarketplaceListingPlan, Swift.Error> {
+        sdkItems(
+            appsListPlansStubbedPages(config: config, perPage: perPage, page: page, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct AppsListPlansStubbedPage: Sendable {
+        public let data: [MarketplaceListingPlan]
+        public let items: [MarketplaceListingPlan]
+        public let hasMore: Bool
+    }
+
+    public static func appsListPlansStubbedPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AppsListPlansStubbedPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await appsListPlansStubbed(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(AppsListPlansStubbedPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

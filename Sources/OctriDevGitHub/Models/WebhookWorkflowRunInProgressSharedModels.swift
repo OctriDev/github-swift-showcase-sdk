@@ -3,15 +3,9 @@
 
 import Foundation
 
-// WebhookWorkflowRunInProgress domain models
-
-/// Required object value serialized in the `referenced_workflows[]` wire field.
-public struct WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem: Codable {
-    /// Required `string` value serialized in the `path` wire field.
+public struct WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem: Codable, Sendable {
     public var path: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Optional `string` value serialized in the `ref` wire field.
     public var ref: String?
 
     enum CodingKeys: String, CodingKey {
@@ -36,13 +30,9 @@ extension WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem {
     }
 }
 
-/// Required object value serialized in the `repo` wire field.
-public struct WebhookWorkflowRunInProgressWorkflowRunPullRequestsItemHeadRepo: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookWorkflowRunInProgressWorkflowRunPullRequestsItemHeadRepo: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -73,75 +63,45 @@ public typealias WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsList 
     WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsItem
 ]
 
-/// Required object value serialized in the `workflow_run` wire field.
-public struct WebhookWorkflowRunInProgressWorkflowRun: Codable {
-    /// Required object value serialized in the `actor` wire field.
+public struct WebhookWorkflowRunInProgressWorkflowRun: Codable, Sendable {
+    /// User
     public var actor: WebhookWorkflowRunInProgressWorkflowRunActor?
-    /// Required `uri`-formatted value serialized in the `artifacts_url` wire field.
     public var artifactsUrl: String
-    /// Required `uri`-formatted value serialized in the `cancel_url` wire field.
     public var cancelUrl: String
-    /// Required `integer` value serialized in the `check_suite_id` wire field.
     public var checkSuiteId: Int
-    /// Required `string` value serialized in the `check_suite_node_id` wire field.
     public var checkSuiteNodeId: String
-    /// Required `uri`-formatted value serialized in the `check_suite_url` wire field.
     public var checkSuiteUrl: String
-    /// Required enumerated value serialized in the `conclusion` wire field.
     public var conclusion: WebhookWorkflowRunInProgressWorkflowRunConclusion?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `string` value serialized in the `event` wire field.
     public var event: String
-    /// Required `string` value serialized in the `head_branch` wire field.
     public var headBranch: String?
-    /// Required object value serialized in the `head_commit` wire field.
+    /// SimpleCommit
     public var headCommit: WebhookWorkflowRunInProgressWorkflowRunHeadCommit
-    /// Required object value serialized in the `head_repository` wire field.
+    /// Repository Lite
     public var headRepository: WebhookWorkflowRunInProgressWorkflowRunHeadRepository
-    /// Required `string` value serialized in the `head_sha` wire field.
     public var headSha: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `jobs_url` wire field.
     public var jobsUrl: String
-    /// Required `uri`-formatted value serialized in the `logs_url` wire field.
     public var logsUrl: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `uri`-formatted value serialized in the `previous_attempt_url` wire field.
     public var previousAttemptUrl: String?
-    /// Required array value serialized in the `pull_requests` wire field.
     public var pullRequests: [WebhookWorkflowRunInProgressWorkflowRunPullRequestsItem?]
-    /// Required object value serialized in the `repository` wire field.
+    /// Repository Lite
     public var repository: WebhookWorkflowRunInProgressWorkflowRunRepository
-    /// Required `uri`-formatted value serialized in the `rerun_url` wire field.
     public var rerunUrl: String
-    /// Required `integer` value serialized in the `run_attempt` wire field.
     public var runAttempt: Int
-    /// Required `integer` value serialized in the `run_number` wire field.
     public var runNumber: Int
-    /// Required `date-time`-formatted value serialized in the `run_started_at` wire field.
     public var runStartedAt: Date
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: WebhookWorkflowRunInProgressWorkflowRunStatus
-    /// Required object value serialized in the `triggering_actor` wire field.
+    /// User
     public var triggeringActor: WebhookWorkflowRunInProgressWorkflowRunTriggeringActor?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `integer` value serialized in the `workflow_id` wire field.
     public var workflowId: Int
-    /// Required `uri`-formatted value serialized in the `workflow_url` wire field.
     public var workflowUrl: String
-    /// Optional array value serialized in the `referenced_workflows` wire field.
     public var referencedWorkflows: WebhookWorkflowRunInProgressWorkflowRunReferencedWorkflowsList?
 
     enum CodingKeys: String, CodingKey {
@@ -323,49 +283,27 @@ extension WebhookWorkflowRunInProgressWorkflowRun {
     }
 }
 
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookWorkflowRunInProgressWorkflowRunRepositoryOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookWorkflowRunInProgressWorkflowRunRepositoryOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookWorkflowRunInProgressWorkflowRunRepositoryOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -497,19 +435,14 @@ extension WebhookWorkflowRunInProgressWorkflowRunRepositoryOwner {
     }
 }
 
-/// Required object value serialized in the `head_commit` wire field.
-public struct WebhookWorkflowRunInProgressWorkflowRunHeadCommit: Codable {
+public struct WebhookWorkflowRunInProgressWorkflowRunHeadCommit: Codable, Sendable {
     /// Metaproperties for Git author/committer information.
     public var author: WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor
     /// Metaproperties for Git author/committer information.
     public var committer: WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
-    /// Required `string` value serialized in the `timestamp` wire field.
     public var timestamp: String
-    /// Required `string` value serialized in the `tree_id` wire field.
     public var treeId: String
 
     enum CodingKeys: String, CodingKey {
@@ -551,14 +484,11 @@ extension WebhookWorkflowRunInProgressWorkflowRunHeadCommit {
 }
 
 /// Metaproperties for Git author/committer information.
-public struct WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter: Codable {
-    /// Required `email`-formatted value serialized in the `email` wire field.
+public struct WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter: Codable, Sendable {
     public var email: String?
     /// The git author's name.
     public var name: String
-    /// Optional `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -583,6 +513,51 @@ public struct WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter: Codabl
 }
 
 extension WebhookWorkflowRunInProgressWorkflowRunHeadCommitCommitter {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.email = try container.sdkDecodeIfPresent(.email)
+        self.name = try container.sdkDecodeRequired(.name)
+        self.date = try container.sdkDecodeIfPresent(.date)
+        self.username = try container.sdkDecodeIfPresent(.username)
+        if let value = self.email {
+            try sdkValidateEmail("email", value)
+        }
+        if let value = self.date {
+            try sdkValidateDateTime("date", sdkWireString(value))
+        }
+    }
+}
+
+/// Metaproperties for Git author/committer information.
+public struct WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor: Codable, Sendable {
+    public var email: String?
+    /// The git author's name.
+    public var name: String
+    public var date: Date?
+    public var username: String?
+
+    enum CodingKeys: String, CodingKey {
+        case email
+        case name
+        case date
+        case username
+    }
+
+    public init(email: String?, name: String, date: Date? = nil, username: String? = nil) throws {
+        self.email = email
+        self.name = name
+        self.date = date
+        self.username = username
+        if let value = self.email {
+            try sdkValidateEmail("email", value)
+        }
+        if let value = self.date {
+            try sdkValidateDateTime("date", sdkWireString(value))
+        }
+    }
+}
+
+extension WebhookWorkflowRunInProgressWorkflowRunHeadCommitAuthor {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.email = try container.sdkDecodeIfPresent(.email)

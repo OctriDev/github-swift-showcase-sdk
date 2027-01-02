@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the temporary `code` to retrieve
-/// the app details and credentials, including its `id`, `pem`, and `webhook_secret`.
+    /// Creates a GitHub App from a manifest to complete the GitHub App Manifest flow. Use the temporary `code` to
+    /// retrieve the app details and credentials, including its `id`, `pem`, and `webhook_secret`.
     ///
     /// Use this endpoint to complete the handshake necessary when implementing the GitHub App Manifest flow. When you
     /// create a GitHub App with the manifest flow, you receive a temporary `code` used to retrieve the GitHub App's

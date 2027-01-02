@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Packages domain models
-
 public struct PackagesListPackagesForAuthenticatedUserPackageType: SdkOpenEnum {
     public let rawValue: String
 

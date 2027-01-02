@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookPersonalAccessTokenRequestDenied domain models
-
-/// Typed representation of the `WebhookPersonalAccessTokenRequestDenied` API schema.
-public struct WebhookPersonalAccessTokenRequestDenied: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPersonalAccessTokenRequestDenied: Codable, Sendable {
     public var action: WebhookPersonalAccessTokenRequestDeniedAction
     /// Details of a Personal Access Token Request.
     public var personalAccessTokenRequest: PersonalAccessTokenRequest
@@ -62,7 +58,6 @@ extension WebhookPersonalAccessTokenRequestDenied {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPersonalAccessTokenRequestDeniedAction: SdkOpenEnum {
     public let rawValue: String
 

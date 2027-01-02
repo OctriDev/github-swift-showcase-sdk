@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SecretScanning domain models
-
-/// Typed representation of the `OrganizationSecretScanningAlert` API schema.
-public struct OrganizationSecretScanningAlert: Codable, SdkResource {
+public struct OrganizationSecretScanningAlert: Codable, Sendable, SdkResource {
     /// The security alert number.
     public var number: AlertNumber?
     /// The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.

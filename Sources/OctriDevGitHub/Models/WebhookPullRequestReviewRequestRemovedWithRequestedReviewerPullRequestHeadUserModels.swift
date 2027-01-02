@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadUser: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -162,7 +160,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksCommits: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -181,7 +179,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeamParent: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeamParent: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -264,7 +263,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequ
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadUser: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -421,7 +420,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHead
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksComments: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -440,7 +439,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemUser: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemUser: Codable,
+    Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?

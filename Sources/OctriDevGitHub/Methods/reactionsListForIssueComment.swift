@@ -56,4 +56,81 @@ extension ReactionsMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// List the reactions to an [issue comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment).
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - commentId: The unique identifier of the comment.
+    ///   - content: Returns a single [reaction
+    ///     type](https://docs.github.com/rest/reactions/reactions#about-reactions).
+    ///     Omit this parameter to list all reactions to an issue comment.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reactionsListForIssueCommentPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        commentId: Int,
+        content: ReactionsListForIssueCommentContent? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Reaction, Swift.Error> {
+        sdkItems(
+            reactionsListForIssueCommentPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                commentId: commentId,
+                content: content,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReactionsListForIssueCommentPage: Sendable {
+        public let data: [Reaction]
+        public let items: [Reaction]
+        public let hasMore: Bool
+    }
+
+    public static func reactionsListForIssueCommentPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        commentId: Int,
+        content: ReactionsListForIssueCommentContent? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReactionsListForIssueCommentPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reactionsListForIssueComment(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    commentId: commentId,
+                    content: content,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ReactionsListForIssueCommentPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookRepositoryCreated domain models
-
-/// Typed representation of the `WebhookRepositoryCreated` API schema.
-public struct WebhookRepositoryCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookRepositoryCreated: Codable, Sendable {
     public var action: WebhookRepositoryCreatedAction
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -63,7 +59,6 @@ extension WebhookRepositoryCreated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookRepositoryCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

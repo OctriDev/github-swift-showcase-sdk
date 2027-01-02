@@ -8,11 +8,11 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must provide a
-/// valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted. Deleting an
-/// application's grant will also delete all OAuth tokens associated with the application for the user. Once deleted,
-/// the application will have no access to the user's account and will no longer be listed on [the application
-/// authorizations settings screen within GitHub](https://github.com/settings/applications#authorized).
+    /// OAuth and GitHub application owners can revoke a grant for their application and a specific user. You must
+    /// provide a valid OAuth `access_token` as an input parameter and the grant for the token's owner will be deleted.
+    /// Deleting an application's grant will also delete all OAuth tokens associated with the application for the user.
+    /// Once deleted, the application will have no access to the user's account and will no longer be listed on [the
+    /// application authorizations settings screen within GitHub](https://github.com/settings/applications#authorized).
     @discardableResult
     public func deleteAuthorization(
         clientId: String,
@@ -27,9 +27,9 @@ extension AppsNamespace {
         )
     }
 
-/// OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth
-/// token validity without exceeding the normal rate limits for failed login attempts. Authentication works differently
-/// with this particular endpoint. Invalid tokens will return `404 NOT FOUND`.
+    /// OAuth applications and GitHub applications with OAuth authorizations can use this API method for checking OAuth
+    /// token validity without exceeding the normal rate limits for failed login attempts. Authentication works
+    /// differently with this particular endpoint. Invalid tokens will return `404 NOT FOUND`.
     public func checkToken(
         clientId: String,
         accessToken: String,
@@ -43,9 +43,9 @@ extension AppsNamespace {
         )
     }
 
-/// OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid OAuth
-/// token without end-user involvement. Applications must save the "token" property in the response because changes take
-/// effect immediately. Invalid tokens will return `404 NOT FOUND`.
+    /// OAuth applications and GitHub applications with OAuth authorizations can use this API method to reset a valid
+    /// OAuth token without end-user involvement. Applications must save the "token" property in the response because
+    /// changes take effect immediately. Invalid tokens will return `404 NOT FOUND`.
     public func resetToken(
         clientId: String,
         accessToken: String,
@@ -59,8 +59,8 @@ extension AppsNamespace {
         )
     }
 
-/// OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application with
-/// an OAuth authorization.
+    /// OAuth or GitHub application owners can revoke a single token for an OAuth application or a GitHub application
+    /// with an OAuth authorization.
     @discardableResult
     public func deleteToken(
         clientId: String,
@@ -75,9 +75,9 @@ extension AppsNamespace {
         )
     }
 
-/// Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You can
-/// specify which repositories the token can access and which permissions are granted to the token. Invalid tokens will
-/// return `404 NOT FOUND`.
+    /// Use a non-scoped user access token to create a repository-scoped and/or permission-scoped user access token. You
+    /// can specify which repositories the token can access and which permissions are granted to the token. Invalid
+    /// tokens will return `404 NOT FOUND`.
     public func scopeToken(
         clientId: String,
         accessToken: String,

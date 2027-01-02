@@ -3,105 +3,65 @@
 
 import Foundation
 
-// WebhookPullRequestAssigned domain models
-
-/// Required object value serialized in the `pull_request` wire field.
-public struct WebhookPullRequestAssignedPullRequest: Codable {
-    /// Required object value serialized in the `_links` wire field.
+public struct WebhookPullRequestAssignedPullRequest: Codable, Sendable {
     public var links: WebhookPullRequestAssignedPullRequestLinks
-    /// Required enumerated value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: WebhookPullRequestAssignedPullRequestActiveLockReason?
-    /// Required object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookPullRequestAssignedPullRequestAssignee?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [WebhookPullRequestAssignedPullRequestAssigneesItem?]
     /// How the author is associated with the repository.
     public var authorAssociation: WebhookPullRequestAssignedPullRequestAuthorAssociation
     /// The status of auto merging a pull request.
     public var autoMerge: WebhookPullRequestAssignedPullRequestAutoMerge?
-    /// Required object value serialized in the `base` wire field.
     public var base: WebhookPullRequestAssignedPullRequestBase
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     public var closedAt: Date?
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
     public var diffUrl: String
     /// Indicates whether or not the pull request is a draft.
     public var draft: Bool
-    /// Required object value serialized in the `head` wire field.
     public var head: WebhookPullRequestAssignedPullRequestHead
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `issue_url` wire field.
     public var issueUrl: String
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [WebhookPullRequestAssignedPullRequestLabelsItem]
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required `string` value serialized in the `merge_commit_sha` wire field.
     public var mergeCommitSha: String?
-    /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
     /// A collection of related issues and pull requests.
     public var milestone: WebhookPullRequestAssignedPullRequestMilestone?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Number uniquely identifying the pull request within its repository.
     public var number: Int
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String
-    /// Required array value serialized in the `requested_reviewers` wire field.
     public var requestedReviewers: [WebhookPullRequestAssignedPullRequestRequestedReviewersItem?]
-    /// Required array value serialized in the `requested_teams` wire field.
     public var requestedTeams: [WebhookPullRequestAssignedPullRequestRequestedTeamsItem]
-    /// Required `uri-template`-formatted value serialized in the `review_comment_url` wire field.
     public var reviewCommentUrl: String
-    /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
     public var reviewCommentsUrl: String
     /// State of this Pull Request. Either `open` or `closed`.
     public var state: WebhookPullRequestAssignedPullRequestState
-    /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
     /// The title of the pull request.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestAssignedPullRequestUser?
-    /// Optional `integer` value serialized in the `additions` wire field.
     public var additions: Int? = .none
-    /// Optional `integer` value serialized in the `changed_files` wire field.
     public var changedFiles: Int? = .none
-    /// Optional `integer` value serialized in the `comments` wire field.
     public var comments: Int? = .none
-    /// Optional `integer` value serialized in the `commits` wire field.
     public var commits: Int? = .none
-    /// Optional `integer` value serialized in the `deletions` wire field.
     public var deletions: Int? = .none
     /// Indicates whether maintainers can modify the pull request.
     public var maintainerCanModify: Bool? = .none
-    /// Optional `boolean` value serialized in the `mergeable` wire field.
     public var mergeable: Bool? = .none
-    /// Optional `string` value serialized in the `mergeable_state` wire field.
     public var mergeableState: String? = .none
-    /// Optional `boolean` value serialized in the `merged` wire field.
     public var merged: Bool? = .none
-    /// Optional object value serialized in the `merged_by` wire field.
+    /// User
     public var mergedBy: WebhookPullRequestAssignedPullRequestMergedBy? = .none
-    /// Optional `boolean` value serialized in the `rebaseable` wire field.
     public var rebaseable: Bool? = .none
-    /// Optional `integer` value serialized in the `review_comments` wire field.
     public var reviewComments: Int? = .none
     /// The stack information associated with a pull request.
     public var stack: PullRequestStack? = .none
@@ -433,17 +393,11 @@ extension WebhookPullRequestAssignedPullRequest {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct WebhookPullRequestAssignedPullRequestBaseRepoPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct WebhookPullRequestAssignedPullRequestBaseRepoPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -474,17 +428,11 @@ extension WebhookPullRequestAssignedPullRequestBaseRepoPermissions {
     }
 }
 
-/// Required object value serialized in the `license` wire field.
-public struct WebhookPullRequestAssignedPullRequestBaseRepoLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookPullRequestAssignedPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -521,9 +469,7 @@ extension WebhookPullRequestAssignedPullRequestBaseRepoLicense {
     }
 }
 
-/// Required object value serialized in the `statuses` wire field.
-public struct WebhookPullRequestAssignedPullRequestLinksStatuses: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestAssignedPullRequestLinksStatuses: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -542,7 +488,7 @@ extension WebhookPullRequestAssignedPullRequestLinksStatuses {
     }
 }
 
-public indirect enum WebhookPullRequestAssignedPullRequestBaseRepoPushedAt {
+public indirect enum WebhookPullRequestAssignedPullRequestBaseRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -582,4 +528,64 @@ extension WebhookPullRequestAssignedPullRequestBaseRepoPushedAt: SdkNumericValue
 
 extension WebhookPullRequestAssignedPullRequestBaseRepoPushedAt: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) { self = .intValue(value) }
+}
+
+/// The status of auto merging a pull request.
+public struct WebhookPullRequestAssignedPullRequestAutoMerge: Codable, Sendable {
+    /// Commit message for the merge commit.
+    public var commitMessage: String?
+    /// Title for the merge commit message.
+    public var commitTitle: String?
+    /// User
+    public var enabledBy: WebhookPullRequestAssignedPullRequestAutoMergeEnabledBy?
+    /// The merge method to use.
+    public var mergeMethod: WebhookPullRequestAssignedPullRequestAutoMergeMergeMethod
+
+    enum CodingKeys: String, CodingKey {
+        case commitMessage = "commit_message"
+        case commitTitle = "commit_title"
+        case enabledBy = "enabled_by"
+        case mergeMethod = "merge_method"
+    }
+
+    public init(
+        commitMessage: String?,
+        commitTitle: String?,
+        enabledBy: WebhookPullRequestAssignedPullRequestAutoMergeEnabledBy?,
+        mergeMethod: WebhookPullRequestAssignedPullRequestAutoMergeMergeMethod
+    ) {
+        self.commitMessage = commitMessage
+        self.commitTitle = commitTitle
+        self.enabledBy = enabledBy
+        self.mergeMethod = mergeMethod
+    }
+}
+
+extension WebhookPullRequestAssignedPullRequestAutoMerge {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.commitMessage = try container.sdkDecodeIfPresent(.commitMessage)
+        self.commitTitle = try container.sdkDecodeIfPresent(.commitTitle)
+        self.enabledBy = try container.sdkDecodeIfPresent(.enabledBy)
+        self.mergeMethod = try container.sdkDecodeRequired(.mergeMethod)
+    }
+}
+
+public struct WebhookPullRequestAssignedPullRequestLinksCommits: Codable, Sendable {
+    public var href: String
+
+    enum CodingKeys: String, CodingKey {
+        case href
+    }
+
+    public init(href: String) {
+        self.href = href
+    }
+}
+
+extension WebhookPullRequestAssignedPullRequestLinksCommits {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.href = try container.sdkDecodeRequired(.href)
+    }
 }

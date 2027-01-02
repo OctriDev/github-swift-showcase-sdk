@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMergedBy: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -162,7 +160,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksReviewComment: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -181,7 +179,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBase: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBase: Codable, Sendable {
     public var label: String
     public var ref: String
     /// A git repository
@@ -224,7 +222,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBase
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksHtml: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksHtml: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -243,7 +241,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksIssue: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksIssue: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -262,7 +260,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksHtml: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -282,7 +280,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
 }
 
 /// A git repository
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepo: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepo: Codable, Sendable {
     public var archiveUrl: String
     /// Whether the repository is archived.
     public var archived: Bool

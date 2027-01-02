@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension CodespacesNamespace {
-/// Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
-/// specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
-/// access tokens (classic) need the `codespace` scope to use this endpoint.
+    /// Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
+    /// specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
+    /// access tokens (classic) need the `codespace` scope to use this endpoint.
     public func listDevcontainersInRepositoryForAuthenticatedUser(
         owner: String,
         repo: String,
@@ -19,6 +19,26 @@ extension CodespacesNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponse {
         return try await CodespacesMethods.codespacesListDevcontainersInRepositoryForAuthenticatedUser(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the devcontainer.json files associated with a specified repository and the authenticated user. These files
+    /// specify launchpoint configurations for codespaces created within the repository. OAuth app tokens and personal
+    /// access tokens (classic) need the `codespace` scope to use this endpoint.
+    public func listDevcontainersInRepositoryForAuthenticatedUserPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem, Swift.Error> {
+        return CodespacesMethods.codespacesListDevcontainersInRepositoryForAuthenticatedUserPaginated(
             config: config,
             owner: owner,
             repo: repo,

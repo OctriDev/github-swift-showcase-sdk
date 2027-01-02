@@ -3,6 +3,4 @@
 
 import Foundation
 
-// SecretScanningSecretScanning domain models
-
 public typealias SecretScanningRowVersion = String

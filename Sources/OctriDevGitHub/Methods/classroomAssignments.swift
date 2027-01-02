@@ -20,6 +20,7 @@ extension ClassroomMethods {
     ///   - assignmentId: The unique identifier of the classroom assignment.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func classroomGetAnAssignment(
         config: ClientConfig,
         assignmentId: Int,
@@ -48,6 +49,7 @@ extension ClassroomMethods {
     ///   - assignmentId: The unique identifier of the classroom assignment.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func classroomListAcceptedAssignmentsForAnAssignment(
         config: ClientConfig,
         assignmentId: Int,

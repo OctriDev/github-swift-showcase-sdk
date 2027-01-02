@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookLabelDeleted domain models
-
-/// Typed representation of the `WebhookLabelDeleted` API schema.
-public struct WebhookLabelDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookLabelDeleted: Codable, Sendable {
     public var action: WebhookLabelDeletedAction
-    /// Required object value serialized in the `label` wire field.
+    /// Label
     public var label: WebhooksLabel
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -69,7 +65,6 @@ extension WebhookLabelDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookLabelDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

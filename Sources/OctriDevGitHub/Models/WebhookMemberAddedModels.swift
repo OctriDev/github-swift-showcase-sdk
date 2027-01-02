@@ -3,20 +3,15 @@
 
 import Foundation
 
-// WebhookMemberAdded domain models
-
-/// Typed representation of the `WebhookMemberAdded` API schema.
-public struct WebhookMemberAdded: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMemberAdded: Codable, Sendable {
     public var action: WebhookMemberAddedAction
-    /// Required object value serialized in the `member` wire field.
+    /// User
     public var member: WebhooksUser?
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Optional object value serialized in the `changes` wire field.
     public var changes: WebhookMemberAddedChanges?
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -78,8 +73,7 @@ extension WebhookMemberAdded {
 /// This field is included for legacy purposes; use the `role_name` field instead. The `maintain` role is mapped to
 /// `write` and the `triage` role is mapped to `read`. To determine the role assigned to the collaborator, use the
 /// `role_name` field instead, which will provide the full role name, including custom roles.
-public struct WebhookMemberAddedChangesPermission: Codable {
-    /// Required enumerated value serialized in the `to` wire field.
+public struct WebhookMemberAddedChangesPermission: Codable, Sendable {
     public var to: WebhookMemberAddedChangesPermissionTo
 
     enum CodingKeys: String, CodingKey {
@@ -99,8 +93,7 @@ extension WebhookMemberAddedChangesPermission {
 }
 
 /// The role assigned to the collaborator.
-public struct WebhookMemberAddedChangesRoleName: Codable {
-    /// Required `string` value serialized in the `to` wire field.
+public struct WebhookMemberAddedChangesRoleName: Codable, Sendable {
     public var to: String
 
     enum CodingKeys: String, CodingKey {
@@ -119,8 +112,7 @@ extension WebhookMemberAddedChangesRoleName {
     }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookMemberAddedChanges: Codable {
+public struct WebhookMemberAddedChanges: Codable, Sendable {
     /// This field is included for legacy purposes; use the `role_name` field instead. The `maintain` role is mapped
     /// to `write` and the `triage` role is mapped to `read`. To determine the role assigned to the collaborator,
     /// use the `role_name` field instead, which will provide the full role name, including custom roles.
@@ -150,7 +142,6 @@ extension WebhookMemberAddedChanges {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMemberAddedAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -159,7 +150,6 @@ public struct WebhookMemberAddedAction: SdkOpenEnum {
     public static let added: Self = "added"
 }
 
-/// Required enumerated value serialized in the `to` wire field.
 public struct WebhookMemberAddedChangesPermissionTo: SdkOpenEnum {
     public let rawValue: String
 

@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Enables an authenticated GitHub App to find the organization's installation information. You must use a JWT to
-/// access this endpoint.
+    /// Enables an authenticated GitHub App to find the organization's installation information. You must use a JWT to
+    /// access this endpoint.
     public func getOrgInstallation(org: String, requestOptions: RequestOptions? = nil) async throws -> Installation {
         return try await AppsMethods.appsGetOrgInstallation(config: config, org: org, requestOptions: requestOptions)
     }

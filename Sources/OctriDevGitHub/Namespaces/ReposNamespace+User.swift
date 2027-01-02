@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
+    /// When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
     public func listInvitationsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -22,8 +22,22 @@ extension ReposNamespace {
         )
     }
 
-/// Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-/// accept. A 204 response confirms acceptance without returning a response body.
+    /// When authenticating as a user, this endpoint will list all currently open repository invitations for that user.
+    public func listInvitationsForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RepositoryInvitation, Swift.Error> {
+        return ReposMethods.reposListInvitationsForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Accepts a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
+    /// accept. A 204 response confirms acceptance without returning a response body.
     @discardableResult
     public func acceptInvitationForAuthenticatedUser(
         invitationId: Int,
@@ -36,8 +50,8 @@ extension ReposNamespace {
         )
     }
 
-/// Declines a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
-/// decline. A 204 response confirms the invitation was declined without returning a response body.
+    /// Declines a repository invitation for the authenticated user. Use `invitation_id` to identify the invitation to
+    /// decline. A 204 response confirms the invitation was declined without returning a response body.
     @discardableResult
     public func declineInvitationForAuthenticatedUser(
         invitationId: Int,

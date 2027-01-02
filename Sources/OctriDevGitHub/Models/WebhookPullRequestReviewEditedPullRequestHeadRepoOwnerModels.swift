@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookPullRequestReviewEdited domain models
-
-/// Required object value serialized in the `owner` wire field.
-public struct WebhookPullRequestReviewEditedPullRequestHeadRepoOwner: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestReviewEditedPullRequestHeadRepoOwner: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestReviewEditedPullRequestHeadRepoOwnerType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,9 +160,7 @@ extension WebhookPullRequestReviewEditedPullRequestHeadRepoOwner {
     }
 }
 
-/// Required object value serialized in the `html` wire field.
-public struct WebhookPullRequestReviewEditedPullRequestLinksHtml: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestReviewEditedPullRequestLinksHtml: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -206,9 +179,7 @@ extension WebhookPullRequestReviewEditedPullRequestLinksHtml {
     }
 }
 
-/// Required object value serialized in the `review_comments` wire field.
-public struct WebhookPullRequestReviewEditedPullRequestLinksReviewComments: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestReviewEditedPullRequestLinksReviewComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -227,17 +198,11 @@ extension WebhookPullRequestReviewEditedPullRequestLinksReviewComments {
     }
 }
 
-/// Required object value serialized in the `license` wire field.
-public struct WebhookPullRequestReviewEditedPullRequestBaseRepoLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookPullRequestReviewEditedPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -275,154 +240,91 @@ extension WebhookPullRequestReviewEditedPullRequestBaseRepoLicense {
 }
 
 /// A git repository
-public struct WebhookPullRequestReviewEditedPullRequestHeadRepo: Codable {
-    /// Required `uri-template`-formatted value serialized in the `archive_url` wire field.
+public struct WebhookPullRequestReviewEditedPullRequestHeadRepo: Codable, Sendable {
     public var archiveUrl: String
     /// Whether the repository is archived.
     public var archived: Bool
-    /// Required `uri-template`-formatted value serialized in the `assignees_url` wire field.
     public var assigneesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `blobs_url` wire field.
     public var blobsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `branches_url` wire field.
     public var branchesUrl: String
-    /// Required `uri`-formatted value serialized in the `clone_url` wire field.
     public var cloneUrl: String
-    /// Required `uri-template`-formatted value serialized in the `collaborators_url` wire field.
     public var collaboratorsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `compare_url` wire field.
     public var compareUrl: String
-    /// Required `uri-template`-formatted value serialized in the `contents_url` wire field.
     public var contentsUrl: String
-    /// Required `uri`-formatted value serialized in the `contributors_url` wire field.
     public var contributorsUrl: String
-    /// Required API value serialized in the `created_at` wire field.
     public var createdAt: WebhookPullRequestReviewEditedPullRequestHeadRepoCreatedAt
     /// The default branch of the repository.
     public var defaultBranch: String
-    /// Required `uri`-formatted value serialized in the `deployments_url` wire field.
     public var deploymentsUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `downloads_url` wire field.
     public var downloadsUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `boolean` value serialized in the `fork` wire field.
     public var fork: Bool
-    /// Required `integer` value serialized in the `forks` wire field.
     public var forks: Int
-    /// Required `integer` value serialized in the `forks_count` wire field.
     public var forksCount: Int
-    /// Required `uri`-formatted value serialized in the `forks_url` wire field.
     public var forksUrl: String
-    /// Required `string` value serialized in the `full_name` wire field.
     public var fullName: String
-    /// Required `uri-template`-formatted value serialized in the `git_commits_url` wire field.
     public var gitCommitsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `git_refs_url` wire field.
     public var gitRefsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `git_tags_url` wire field.
     public var gitTagsUrl: String
-    /// Required `uri`-formatted value serialized in the `git_url` wire field.
     public var gitUrl: String
     /// Whether downloads are enabled.
     public var hasDownloads: Bool
     /// Whether issues are enabled.
     public var hasIssues: Bool
-    /// Required `boolean` value serialized in the `has_pages` wire field.
     public var hasPages: Bool
     /// Whether projects are enabled.
     public var hasProjects: Bool
     /// Whether the wiki is enabled.
     public var hasWiki: Bool
-    /// Required `string` value serialized in the `homepage` wire field.
     public var homepage: String?
-    /// Required `uri`-formatted value serialized in the `hooks_url` wire field.
     public var hooksUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the repository
     public var id: Int
-    /// Required `uri-template`-formatted value serialized in the `issue_comment_url` wire field.
     public var issueCommentUrl: String
-    /// Required `uri-template`-formatted value serialized in the `issue_events_url` wire field.
     public var issueEventsUrl: String
-    /// Required `uri-template`-formatted value serialized in the `issues_url` wire field.
     public var issuesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `keys_url` wire field.
     public var keysUrl: String
-    /// Required `uri-template`-formatted value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `string` value serialized in the `language` wire field.
     public var language: String?
-    /// Required `uri`-formatted value serialized in the `languages_url` wire field.
     public var languagesUrl: String
-    /// Required object value serialized in the `license` wire field.
+    /// License
     public var license: WebhookPullRequestReviewEditedPullRequestHeadRepoLicense?
-    /// Required `uri`-formatted value serialized in the `merges_url` wire field.
     public var mergesUrl: String
-    /// Required `uri-template`-formatted value serialized in the `milestones_url` wire field.
     public var milestonesUrl: String
-    /// Required `uri`-formatted value serialized in the `mirror_url` wire field.
     public var mirrorUrl: String?
     /// The name of the repository.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `uri-template`-formatted value serialized in the `notifications_url` wire field.
     public var notificationsUrl: String
-    /// Required `integer` value serialized in the `open_issues` wire field.
     public var openIssues: Int
-    /// Required `integer` value serialized in the `open_issues_count` wire field.
     public var openIssuesCount: Int
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookPullRequestReviewEditedPullRequestHeadRepoOwner?
     /// Whether the repository is private or public.
     public var `private`: Bool
-    /// Required `uri-template`-formatted value serialized in the `pulls_url` wire field.
     public var pullsUrl: String
-    /// Required API value serialized in the `pushed_at` wire field.
     public var pushedAt: WebhookPullRequestReviewEditedPullRequestHeadRepoPushedAt?
-    /// Required `uri-template`-formatted value serialized in the `releases_url` wire field.
     public var releasesUrl: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `string` value serialized in the `ssh_url` wire field.
     public var sshUrl: String
-    /// Required `integer` value serialized in the `stargazers_count` wire field.
     public var stargazersCount: Int
-    /// Required `uri`-formatted value serialized in the `stargazers_url` wire field.
     public var stargazersUrl: String
-    /// Required `uri-template`-formatted value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
-    /// Required `uri`-formatted value serialized in the `subscribers_url` wire field.
     public var subscribersUrl: String
-    /// Required `uri`-formatted value serialized in the `subscription_url` wire field.
     public var subscriptionUrl: String
-    /// Required `uri`-formatted value serialized in the `svn_url` wire field.
     public var svnUrl: String
-    /// Required `uri`-formatted value serialized in the `tags_url` wire field.
     public var tagsUrl: String
-    /// Required `uri`-formatted value serialized in the `teams_url` wire field.
     public var teamsUrl: String
-    /// Required array value serialized in the `topics` wire field.
     public var topics: [String]
-    /// Required `uri-template`-formatted value serialized in the `trees_url` wire field.
     public var treesUrl: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required enumerated value serialized in the `visibility` wire field.
     public var visibility: WebhookPullRequestReviewEditedPullRequestHeadRepoVisibility
-    /// Required `integer` value serialized in the `watchers` wire field.
     public var watchers: Int
-    /// Required `integer` value serialized in the `watchers_count` wire field.
     public var watchersCount: Int
     /// Whether to allow auto-merge for pull requests.
     public var allowAutoMerge: Bool? = .none
@@ -434,25 +336,17 @@ public struct WebhookPullRequestReviewEditedPullRequestHeadRepo: Codable {
     public var allowRebaseMerge: Bool? = .none
     /// Whether to allow squash merges for pull requests.
     public var allowSquashMerge: Bool? = .none
-    /// Optional `boolean` value serialized in the `allow_update_branch` wire field.
     public var allowUpdateBranch: Bool? = .none
     /// Whether to delete head branches when pull requests are merged
     public var deleteBranchOnMerge: Bool? = .none
     /// Returns whether or not this repository is disabled.
     public var disabled: Bool? = .none
-    /// Optional `boolean` value serialized in the `is_template` wire field.
     public var isTemplate: Bool? = .none
-    /// Optional `string` value serialized in the `master_branch` wire field.
     public var primaryBranch: String? = .none
-    /// Optional `string` value serialized in the `organization` wire field.
     public var organization: String? = .none
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: WebhookPullRequestReviewEditedPullRequestHeadRepoPermissions? = .none
-    /// Optional `boolean` value serialized in the `public` wire field.
     public var `public`: Bool? = .none
-    /// Optional `string` value serialized in the `role_name` wire field.
     public var roleName: String? = .none
-    /// Optional `integer` value serialized in the `stargazers` wire field.
     public var stargazers: Int? = .none
 
     init(
@@ -605,5 +499,99 @@ public struct WebhookPullRequestReviewEditedPullRequestHeadRepo: Codable {
         self.visibility = visibility
         self.watchers = watchers
         self.watchersCount = watchersCount
+    }
+}
+
+extension WebhookPullRequestReviewEditedPullRequestHeadRepo {
+    enum CodingKeys: String, CodingKey {
+        case archiveUrl = "archive_url"
+        case archived
+        case assigneesUrl = "assignees_url"
+        case blobsUrl = "blobs_url"
+        case branchesUrl = "branches_url"
+        case cloneUrl = "clone_url"
+        case collaboratorsUrl = "collaborators_url"
+        case commentsUrl = "comments_url"
+        case commitsUrl = "commits_url"
+        case compareUrl = "compare_url"
+        case contentsUrl = "contents_url"
+        case contributorsUrl = "contributors_url"
+        case createdAt = "created_at"
+        case defaultBranch = "default_branch"
+        case deploymentsUrl = "deployments_url"
+        case description
+        case downloadsUrl = "downloads_url"
+        case eventsUrl = "events_url"
+        case fork
+        case forks
+        case forksCount = "forks_count"
+        case forksUrl = "forks_url"
+        case fullName = "full_name"
+        case gitCommitsUrl = "git_commits_url"
+        case gitRefsUrl = "git_refs_url"
+        case gitTagsUrl = "git_tags_url"
+        case gitUrl = "git_url"
+        case hasDownloads = "has_downloads"
+        case hasIssues = "has_issues"
+        case hasPages = "has_pages"
+        case hasProjects = "has_projects"
+        case hasWiki = "has_wiki"
+        case homepage
+        case hooksUrl = "hooks_url"
+        case htmlUrl = "html_url"
+        case id
+        case issueCommentUrl = "issue_comment_url"
+        case issueEventsUrl = "issue_events_url"
+        case issuesUrl = "issues_url"
+        case keysUrl = "keys_url"
+        case labelsUrl = "labels_url"
+        case language
+        case languagesUrl = "languages_url"
+        case license
+        case mergesUrl = "merges_url"
+        case milestonesUrl = "milestones_url"
+        case mirrorUrl = "mirror_url"
+        case name
+        case nodeId = "node_id"
+        case notificationsUrl = "notifications_url"
+        case openIssues = "open_issues"
+        case openIssuesCount = "open_issues_count"
+        case owner
+        case `private`
+        case pullsUrl = "pulls_url"
+        case pushedAt = "pushed_at"
+        case releasesUrl = "releases_url"
+        case size
+        case sshUrl = "ssh_url"
+        case stargazersCount = "stargazers_count"
+        case stargazersUrl = "stargazers_url"
+        case statusesUrl = "statuses_url"
+        case subscribersUrl = "subscribers_url"
+        case subscriptionUrl = "subscription_url"
+        case svnUrl = "svn_url"
+        case tagsUrl = "tags_url"
+        case teamsUrl = "teams_url"
+        case topics
+        case treesUrl = "trees_url"
+        case updatedAt = "updated_at"
+        case url
+        case visibility
+        case watchers
+        case watchersCount = "watchers_count"
+        case allowAutoMerge = "allow_auto_merge"
+        case allowForking = "allow_forking"
+        case allowMergeCommit = "allow_merge_commit"
+        case allowRebaseMerge = "allow_rebase_merge"
+        case allowSquashMerge = "allow_squash_merge"
+        case allowUpdateBranch = "allow_update_branch"
+        case deleteBranchOnMerge = "delete_branch_on_merge"
+        case disabled
+        case isTemplate = "is_template"
+        case primaryBranch = "master_branch"
+        case organization
+        case permissions
+        case `public`
+        case roleName = "role_name"
+        case stargazers
     }
 }

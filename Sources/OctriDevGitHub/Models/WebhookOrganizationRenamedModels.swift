@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookOrganizationRenamed domain models
-
-/// Optional object value serialized in the `login` wire field.
-public struct WebhookOrganizationRenamedChangesLogin: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookOrganizationRenamedChangesLogin: Codable, Sendable {
     public var from: String?
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension WebhookOrganizationRenamedChangesLogin {
     }
 }
 
-/// Optional object value serialized in the `changes` wire field.
-public struct WebhookOrganizationRenamedChanges: Codable {
-    /// Optional object value serialized in the `login` wire field.
+public struct WebhookOrganizationRenamedChanges: Codable, Sendable {
     public var login: WebhookOrganizationRenamedChangesLogin?
 
     enum CodingKeys: String, CodingKey {
@@ -47,16 +41,13 @@ extension WebhookOrganizationRenamedChanges {
     }
 }
 
-/// Typed representation of the `WebhookOrganizationRenamed` API schema.
-public struct WebhookOrganizationRenamed: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookOrganizationRenamed: Codable, Sendable {
     public var action: WebhookOrganizationRenamedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
     public var organization: OrganizationSimpleWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Optional object value serialized in the `changes` wire field.
     public var changes: WebhookOrganizationRenamedChanges?
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -117,7 +108,6 @@ extension WebhookOrganizationRenamed {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookOrganizationRenamedAction: SdkOpenEnum {
     public let rawValue: String
 

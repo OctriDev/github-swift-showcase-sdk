@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Returns the hash algorithm used to store repository objects.
+    /// Returns the hash algorithm used to store repository objects.
     public func getHashAlgorithm(
         owner: String,
         repo: String,

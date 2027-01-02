@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct OrgsCreateArtifactStorageRecordResponse: Codable {
+public struct OrgsCreateArtifactStorageRecordResponse: Codable, Sendable {
     /// - Example: 1
     public var totalCount: Int
     public var storageRecords: [OrgsCreateArtifactStorageRecordResponseStorageRecordsItem]?
@@ -31,7 +31,7 @@ extension OrgsCreateArtifactStorageRecordResponse {
     }
 }
 
-public struct OrgsSetClusterDeploymentRecordsResponseValue: Codable {
+public struct OrgsSetClusterDeploymentRecordsResponseValue: Codable, Sendable {
     /// The number of deployment records created or updated.
     public var totalCount: Int
     public var deploymentRecords: [ArtifactDeploymentRecord]?
@@ -64,7 +64,7 @@ extension OrgsSetClusterDeploymentRecordsResponseValue {
     }
 }
 
-public struct OrgsListAttestationsBulkResponse: Codable {
+public struct OrgsListAttestationsBulkResponse: Codable, Sendable {
     /// Mapping of subject digest to bundles.
     public var attestationsSubjectDigests:
         [String: [OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItem]?]?
@@ -94,7 +94,7 @@ extension OrgsListAttestationsBulkResponse {
     }
 }
 
-public struct OrgsListAttestationRepositoriesResponseItem: Codable {
+public struct OrgsListAttestationRepositoriesResponseItem: Codable, Sendable {
     public var id: Int?
     public var name: String?
 
@@ -117,7 +117,7 @@ extension OrgsListAttestationRepositoriesResponseItem {
     }
 }
 
-public struct OrgsGetClusterDeploymentRecordsJobResponse: Codable {
+public struct OrgsGetClusterDeploymentRecordsJobResponse: Codable, Sendable {
     /// The ID of the job.
     public var jobId: Int
     /// The current status of the job.
@@ -181,7 +181,7 @@ public struct OrgsGetClusterDeploymentRecordsJobResponseStatus: SdkOpenEnum {
     public static let failed: Self = "failed"
 }
 
-public struct OrgsListAttestationsResponseAttestationsItem: Codable {
+public struct OrgsListAttestationsResponseAttestationsItem: Codable, Sendable {
     /// The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
     public var bundle: OrgsListAttestationsResponseAttestationsItemBundle?
     public var repositoryId: Int?
@@ -219,7 +219,7 @@ extension OrgsListAttestationsResponseAttestationsItem {
 }
 
 /// Key/value pairs to provide settings for this webhook.
-public struct OrgsUpdateWebhookRequestBodyConfig: Codable {
+public struct OrgsUpdateWebhookRequestBodyConfig: Codable, Sendable {
     /// The URL to which the payloads will be delivered.
     /// - Example: "https://example.com/webhook"
     public var url: WebhookConfigUrl
@@ -265,7 +265,7 @@ extension OrgsUpdateWebhookRequestBodyConfig {
     }
 }
 
-public struct OrgsSetClusterDeploymentRecordsResponse: Codable {
+public struct OrgsSetClusterDeploymentRecordsResponse: Codable, Sendable {
     /// The number of deployment records created
     public var totalCount: Int
     public var deploymentRecords: [ArtifactDeploymentRecord]?
@@ -289,7 +289,7 @@ extension OrgsSetClusterDeploymentRecordsResponse {
     }
 }
 
-public struct OrgsListAttestationsResponse: Codable {
+public struct OrgsListAttestationsResponse: Codable, Sendable {
     public var attestations: [OrgsListAttestationsResponseAttestationsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -323,7 +323,7 @@ public struct OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemRun
     public static let sensitiveData: Self = "sensitive-data"
 }
 
-public struct OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem: Codable {
+public struct OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItem: Codable, Sendable {
     /// The name of the artifact.
     public var name: String
     /// The hex encoded digest of the artifact.
@@ -427,7 +427,7 @@ public struct OrgsCreateClusterDeploymentRecordsJobRequestBodyDeploymentsItemSta
     public static let decommissioned: Self = "decommissioned"
 }
 
-public struct OrgsDeleteAttestationsBulkRequestBodyWithAttestationIds: Codable {
+public struct OrgsDeleteAttestationsBulkRequestBodyWithAttestationIds: Codable, Sendable {
     /// List of unique IDs associated with the artifact attestations to delete.
     public var attestationIds: [Int]
 
@@ -449,7 +449,7 @@ extension OrgsDeleteAttestationsBulkRequestBodyWithAttestationIds {
     }
 }
 
-public struct OrgsListArtifactDeploymentRecordsResponse: Codable {
+public struct OrgsListArtifactDeploymentRecordsResponse: Codable, Sendable {
     /// The number of deployment records for this digest and organization
     /// - Example: 3
     public var totalCount: Int?
@@ -474,7 +474,7 @@ extension OrgsListArtifactDeploymentRecordsResponse {
     }
 }
 
-public struct OrgsGetImmutableReleasesSettingsRepositoriesResponse: Codable {
+public struct OrgsGetImmutableReleasesSettingsRepositoriesResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 
@@ -497,7 +497,7 @@ extension OrgsGetImmutableReleasesSettingsRepositoriesResponse {
     }
 }
 
-public struct OrgsCreateArtifactDeploymentRecordResponse: Codable {
+public struct OrgsCreateArtifactDeploymentRecordResponse: Codable, Sendable {
     /// The number of deployment records created
     public var totalCount: Int
     public var deploymentRecords: [ArtifactDeploymentRecord]?
@@ -522,7 +522,7 @@ extension OrgsCreateArtifactDeploymentRecordResponse {
 }
 
 /// The bundle of the attestation.
-public struct OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle: Codable {
+public struct OrgsListAttestationsBulkResponseAttestationsSubjectDigestsValueItemBundle: Codable, Sendable {
     public var mediaType: String?
     public var verificationMaterial: [String: JSONValue]?
     public var dsseEnvelope: [String: JSONValue]?

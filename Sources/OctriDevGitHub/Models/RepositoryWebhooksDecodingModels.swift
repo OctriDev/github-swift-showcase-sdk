@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Repository domain models
-
 extension RepositoryWebhooks {
     // swiftlint:disable:next function_body_length
     public init(from decoder: Decoder) throws {
@@ -374,17 +372,11 @@ extension RepositoryWebhooks {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct RepositoryWebhooksPermissions: Codable {
-    /// Required `boolean` value serialized in the `admin` wire field.
+public struct RepositoryWebhooksPermissions: Codable, Sendable {
     public var admin: Bool
-    /// Required `boolean` value serialized in the `pull` wire field.
     public var pull: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Optional `boolean` value serialized in the `triage` wire field.
     public var triage: Bool?
-    /// Optional `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -415,43 +407,24 @@ extension RepositoryWebhooksPermissions {
     }
 }
 
-/// Optional object value serialized in the `owner` wire field.
-public struct RepositoryWebhooksTemplateRepositoryOwner: Codable {
-    /// Optional `string` value serialized in the `login` wire field.
+public struct RepositoryWebhooksTemplateRepositoryOwner: Codable, Sendable {
     public var login: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `string` value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `string` value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `string` value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional `string` value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `string` value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `string` value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
 
     enum CodingKeys: String, CodingKey {

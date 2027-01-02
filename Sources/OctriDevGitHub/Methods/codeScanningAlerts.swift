@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension CodeScanningMethods {
-    public struct CodeScanningListAlertsForOrgOptions: Codable {
+    public struct CodeScanningListAlertsForOrgOptions: Codable, Sendable {
         public var org: String
         public var toolName: CodeScanningAnalysisToolName?
         public var toolGuid: CodeScanningAnalysisToolGuid?
@@ -113,5 +113,81 @@ extension CodeScanningMethods {
             options: requestOptions,
             errors: ["404": BasicError.self, "503": ServiceUnavailable.self])
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists code scanning alerts for the default branch for all eligible repositories in an organization. Eligible
+    /// repositories are repositories that are owned by organizations that you own or for which you are a security
+    /// manager. For more information, see "Managing security managers in your organization." The authenticated user
+    /// must be an owner or security manager for the organization to use this endpoint. OAuth app tokens and personal
+    /// access tokens (classic) need the `security_events` or `repo`s cope to use this endpoint with private or public
+    /// repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - toolName: The name of a code scanning tool. Only results by this tool will
+    ///     be listed. You can specify the tool by using either `tool_name` or
+    ///     `tool_guid`, but not both.
+    ///   - toolGuid: The GUID of a code scanning tool. Only results by this tool will
+    ///     be listed. Note that some code scanning tools may not include a GUID in
+    ///     their analysis data. You can specify the tool by using either `tool_guid` or
+    ///     `tool_name`, but not both.
+    ///   - before: A cursor, as given in the Link header. If specified, the query
+    ///     only searches for results before this cursor. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - after: A cursor, as given in the Link header. If specified, the query only
+    ///     searches for results after this cursor. For more information, see "Using
+    ///     pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - direction: The direction to sort the results by.
+    ///   - state: If specified, only code scanning alerts with this state will be
+    ///     returned.
+    ///   - sort: The property by which to sort the results.
+    ///   - severity: If specified, only code scanning alerts with this severity will
+    ///     be returned.
+    ///   - assignees: Filter alerts by assignees. Provide a comma-separated list of
+    ///     user handles (e.g., `octocat` or `octocat,hubot`). Use `*` to list alerts
+    ///     with at least one assignee or `none` to list alerts with no assignees.
+    public static func codeScanningListAlertsForOrgPaginated(
+        config: ClientConfig,
+        options: CodeScanningListAlertsForOrgOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodeScanningOrganizationAlertItems, Swift.Error> {
+        sdkItems(
+            codeScanningListAlertsForOrgPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct CodeScanningListAlertsForOrgPage: Sendable {
+        public let data: [CodeScanningOrganizationAlertItems]
+        public let items: [CodeScanningOrganizationAlertItems]
+        public let hasMore: Bool
+    }
+
+    public static func codeScanningListAlertsForOrgPages(
+        config: ClientConfig,
+        options: CodeScanningListAlertsForOrgOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CodeScanningListAlertsForOrgPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await codeScanningListAlertsForOrg(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    CodeScanningListAlertsForOrgPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

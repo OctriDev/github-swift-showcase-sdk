@@ -3,9 +3,7 @@
 
 import Foundation
 
-// IssuesIssues domain models
-
-public indirect enum IssuesAddAssigneesRequestAssigneesItem {
+public indirect enum IssuesAddAssigneesRequestAssigneesItem: Sendable {
     case stringValue(String)
     case issuesAddAssigneesRequestAssigneesItemObject(IssuesAddAssigneesRequestAssigneesItemObject)
 }
@@ -38,7 +36,7 @@ extension IssuesAddAssigneesRequestAssigneesItem: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct IssuesAddAssigneesRequestAssigneesItemObject: Codable {
+public struct IssuesAddAssigneesRequestAssigneesItemObject: Codable, Sendable {
     /// The login of the user to assign.
     public var login: String
     /// Optional reasoning for adding this assignee.

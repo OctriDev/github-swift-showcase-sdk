@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookDependabotAlertFixed domain models
-
-/// Typed representation of the `WebhookDependabotAlertFixed` API schema.
-public struct WebhookDependabotAlertFixed: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDependabotAlertFixed: Codable, Sendable {
     public var action: WebhookDependabotAlertFixedAction
     /// A Dependabot alert.
     public var alert: DependabotAlert
@@ -69,7 +65,6 @@ extension WebhookDependabotAlertFixed {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDependabotAlertFixedAction: SdkOpenEnum {
     public let rawValue: String
 

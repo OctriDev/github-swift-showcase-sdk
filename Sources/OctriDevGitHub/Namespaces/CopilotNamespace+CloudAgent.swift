@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension CopilotNamespace {
-/// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets the Copilot cloud agent configuration
-/// for a repository, including MCP server configuration, enabled review tools, Actions workflow approval settings, and
-/// firewall configuration. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-/// endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Gets the Copilot cloud agent
+    /// configuration for a repository, including MCP server configuration, enabled review tools, Actions workflow
+    /// approval settings, and firewall configuration. OAuth app tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint.
     public func getCopilotCloudAgentConfiguration(
         owner: String,
         repo: String,

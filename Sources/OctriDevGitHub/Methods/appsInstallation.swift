@@ -36,22 +36,59 @@ extension AppsMethods {
         return responseEnvelope.data
     }
 
-    /// Revokes the installation token you're using to authenticate as an installation and access this endpoint. Once an
-    /// installation token is revoked, the token is invalidated and cannot be used. Other endpoints that require the
-    /// revoked installation token must have a new installation token to work. You can create a new token using the
-    /// "Create an installation access token for an app" endpoint.
-    public static func appsRevokeInstallationAccessToken(
+    /// List repositories that an app installation can access.
+    ///
+    /// - Parameters:
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func appsListReposAccessibleToInstallationPaginated(
         config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "DELETE",
-            "/installation/token",
-            config: config,
-            decoder: .empty,
-            operationId: "appsRevokeInstallationAccessToken",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<AppsListReposAccessibleToInstallationResponseRepositoriesItem, Swift.Error> {
+        sdkItems(
+            appsListReposAccessibleToInstallationPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct AppsListReposAccessibleToInstallationPage: Sendable {
+        public let data: AppsListReposAccessibleToInstallationResponse
+        public let items: [AppsListReposAccessibleToInstallationResponseRepositoriesItem]
+        public let hasMore: Bool
+    }
+
+    public static func appsListReposAccessibleToInstallationPages(
+        config: ClientConfig,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<AppsListReposAccessibleToInstallationPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await appsListReposAccessibleToInstallation(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.repositories
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    AppsListReposAccessibleToInstallationPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

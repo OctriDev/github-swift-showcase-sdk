@@ -3,17 +3,13 @@
 
 import Foundation
 
-// Checks domain models
-
 /// A deployment created as the result of an Actions check run from a workflow that references an environment
-public struct DeploymentSimple: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct DeploymentSimple: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/octocat/example/deployments/1"
     public var url: String
     /// Unique identifier of the deployment
     /// - Example: 42
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOkRlcGxveW1lbnQx"
     public var nodeId: String
     /// Parameter to specify a task to execute
@@ -22,22 +18,16 @@ public struct DeploymentSimple: Codable {
     /// Name for the target deployment environment.
     /// - Example: "production"
     public var environment: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "Deploy request from hubot"
     public var description: String?
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2012-07-20T01:19:13Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2012-07-20T01:19:13Z"
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/example/deployments/1/statuses"
     public var statusesUrl: String
-    /// Required `uri`-formatted value serialized in the `repository_url` wire field.
     /// - Example: "https://api.github.com/repos/octocat/example"
     public var repositoryUrl: String
-    /// Optional `string` value serialized in the `original_environment` wire field.
     /// - Example: "staging"
     public var originalEnvironment: String?
     /// Specifies if the given environment is will no longer exist at some point in the future. Default: false.
@@ -131,9 +121,7 @@ extension DeploymentSimple {
     }
 }
 
-/// Required object value serialized in the `check_suite` wire field.
-public struct CheckRunCheckSuite: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct CheckRunCheckSuite: Codable, Sendable {
     public var id: Int
 
     enum CodingKeys: String, CodingKey {
@@ -153,14 +141,11 @@ extension CheckRunCheckSuite {
 }
 
 /// A suite of checks performed on the code of a given code change
-public struct CheckSuite: Codable, SdkResource {
-    /// Required `int64`-formatted value serialized in the `id` wire field.
+public struct CheckSuite: Codable, Sendable, SdkResource {
     /// - Example: 5
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOkNoZWNrU3VpdGU1"
     public var nodeId: String
-    /// Required `string` value serialized in the `head_branch` wire field.
     /// - Example: "master"
     public var headBranch: String?
     /// The SHA of the head commit that is being checked.
@@ -170,19 +155,14 @@ public struct CheckSuite: Codable, SdkResource {
     /// are reserved for GitHub Actions check suites.
     /// - Example: "completed"
     public var status: CheckSuiteStatus?
-    /// Required enumerated value serialized in the `conclusion` wire field.
     /// - Example: "neutral"
     public var conclusion: CheckSuiteConclusion?
-    /// Required `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/check-suites/5"
     public var url: String?
-    /// Required `string` value serialized in the `before` wire field.
     /// - Example: "146e867f55c26428e5f9fade55a9bbf5e95a7912"
     public var before: String?
-    /// Required `string` value serialized in the `after` wire field.
     /// - Example: "d6fde92930d4715a2b49857d24b940956b26d2d3"
     public var after: String?
-    /// Required array value serialized in the `pull_requests` wire field.
     public var pullRequests: [PullRequestMinimal]?
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
@@ -190,19 +170,13 @@ public struct CheckSuite: Codable, SdkResource {
     public var app: NullableIntegration?
     /// Minimal Repository
     public var repository: MinimalRepository
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     /// A commit.
     public var headCommit: SimpleCommit
-    /// Required `integer` value serialized in the `latest_check_runs_count` wire field.
     public var latestCheckRunsCount: Int
-    /// Required `string` value serialized in the `check_runs_url` wire field.
     public var checkRunsUrl: String
-    /// Optional `boolean` value serialized in the `rerequestable` wire field.
     public var rerequestable: Bool?
-    /// Optional `boolean` value serialized in the `runs_rerequestable` wire field.
     public var runsRerequestable: Bool?
     public var sdkResource = SdkResourceContext()
 
@@ -309,47 +283,37 @@ extension CheckSuite {
 }
 
 /// A check performed on the code of a given code change
-public struct CheckRun: Codable, SdkResource {
+public struct CheckRun: Codable, Sendable, SdkResource {
     /// The id of the check.
     /// - Example: 21
     public var id: Int
     /// The SHA of the commit that is being checked.
     /// - Example: "009b8a3a9ccbb128af87f9b1c0f4c62e8a304f6d"
     public var headSha: String
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDg6Q2hlY2tSdW40"
     public var nodeId: String
-    /// Required `string` value serialized in the `external_id` wire field.
     /// - Example: "42"
     public var externalId: String?
-    /// Required `string` value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/repos/github/hello-world/check-runs/4"
     public var url: String
-    /// Required `string` value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/hello-world/runs/4"
     public var htmlUrl: String?
-    /// Required `string` value serialized in the `details_url` wire field.
     /// - Example: "https://example.com"
     public var detailsUrl: String?
     /// The phase of the lifecycle that the check is currently in. Statuses of waiting, requested, and pending are
     /// reserved for GitHub Actions check runs.
     /// - Example: "queued"
     public var status: CheckRunStatus
-    /// Required enumerated value serialized in the `conclusion` wire field.
     /// - Example: "neutral"
     public var conclusion: CheckRunConclusion?
-    /// Required `date-time`-formatted value serialized in the `started_at` wire field.
     /// - Example: "2018-05-04T01:14:52Z"
     public var startedAt: Date?
-    /// Required `date-time`-formatted value serialized in the `completed_at` wire field.
     /// - Example: "2018-05-04T01:14:52Z"
     public var completedAt: Date?
-    /// Required object value serialized in the `output` wire field.
     public var output: CheckRunOutput
     /// The name of the check.
     /// - Example: "test-coverage"
     public var name: String
-    /// Required object value serialized in the `check_suite` wire field.
     public var checkSuite: CheckRunCheckSuite?
     /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user
     /// accounts and granted access to specific repositories. They come with granular permissions and built-in
@@ -457,7 +421,7 @@ extension CheckRun {
 }
 
 /// A commit.
-public struct SimpleCommit: Codable {
+public struct SimpleCommit: Codable, Sendable {
     /// SHA for the commit
     /// - Example: "7638417db6d59f3c431d3e1f261cc637155684cd"
     public var id: String
@@ -515,7 +479,7 @@ extension SimpleCommit {
 }
 
 /// Information about the Git author
-public struct SimpleCommitAuthor: Codable {
+public struct SimpleCommitAuthor: Codable, Sendable {
     /// Name of the commit's author
     /// - Example: "Monalisa Octocat"
     public var name: String
@@ -544,17 +508,11 @@ extension SimpleCommitAuthor {
     }
 }
 
-/// Required object value serialized in the `output` wire field.
-public struct CheckRunOutput: Codable {
-    /// Required `string` value serialized in the `title` wire field.
+public struct CheckRunOutput: Codable, Sendable {
     public var title: String?
-    /// Required `string` value serialized in the `summary` wire field.
     public var summary: String?
-    /// Required `string` value serialized in the `text` wire field.
     public var text: String?
-    /// Required `integer` value serialized in the `annotations_count` wire field.
     public var annotationsCount: Int
-    /// Required `uri`-formatted value serialized in the `annotations_url` wire field.
     public var annotationsUrl: String
 
     enum CodingKeys: String, CodingKey {
@@ -588,7 +546,7 @@ extension CheckRunOutput {
 }
 
 /// Information about the Git committer
-public struct SimpleCommitCommitter: Codable {
+public struct SimpleCommitCommitter: Codable, Sendable {
     /// Name of the commit's committer
     /// - Example: "Monalisa Octocat"
     public var name: String
@@ -615,4 +573,45 @@ extension SimpleCommitCommitter {
         self.email = try container.sdkDecodeRequired(.email)
             try sdkValidateEmail("email", self.email)
     }
+}
+
+/// The phase of the lifecycle that the check suite is currently in. Statuses of waiting, requested, and pending
+/// are reserved for GitHub Actions check suites.
+public struct CheckSuiteStatus: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let queued: Self = "queued"
+    public static let inProgress: Self = "in_progress"
+    public static let completed: Self = "completed"
+    public static let waiting: Self = "waiting"
+    public static let requested: Self = "requested"
+    public static let pending: Self = "pending"
+}
+
+public struct CheckSuiteConclusion: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let success: Self = "success"
+    public static let failure: Self = "failure"
+    public static let neutral: Self = "neutral"
+    public static let cancelled: Self = "cancelled"
+    public static let skipped: Self = "skipped"
+    public static let timedOut: Self = "timed_out"
+    public static let actionRequired: Self = "action_required"
+    public static let startupFailure: Self = "startup_failure"
+    public static let stale: Self = "stale"
+}
+
+public struct ChecksListForSuiteStatus: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let queued: Self = "queued"
+    public static let inProgress: Self = "in_progress"
+    public static let completed: Self = "completed"
 }

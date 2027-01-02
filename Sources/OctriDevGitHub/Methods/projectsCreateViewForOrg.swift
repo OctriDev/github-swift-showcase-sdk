@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ProjectsMethods {
-    public struct ProjectsCreateViewForOrgOptions: Codable {
+    public struct ProjectsCreateViewForOrgOptions: Codable, Sendable {
         public var org: String
         public var projectNumber: Int
         public var name: String

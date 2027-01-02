@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension UsersNamespace {
-/// Lists the GPG keys for a user. This information is accessible by anyone.
+    /// Lists the GPG keys for a user. This information is accessible by anyone.
     public func listGpgKeysForUser(
         username: String,
         perPage: Int? = nil,
@@ -16,6 +16,22 @@ extension UsersNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [GpgKey] {
         return try await UsersMethods.usersListGpgKeysForUser(
+            config: config,
+            username: username,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the GPG keys for a user. This information is accessible by anyone.
+    public func listGpgKeysForUserPaginated(
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GpgKey, Swift.Error> {
+        return UsersMethods.usersListGpgKeysForUserPaginated(
             config: config,
             username: username,
             perPage: perPage,

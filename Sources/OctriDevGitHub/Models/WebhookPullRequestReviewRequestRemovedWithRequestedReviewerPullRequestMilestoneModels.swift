@@ -3,10 +3,8 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
 /// A collection of related issues and pull requests.
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestMilestone: Codable, Sendable {
     public var closedAt: Date?
     public var closedIssues: Int
     public var createdAt: Date
@@ -124,7 +122,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksReviewComments: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksReviewComments: Codable,
+    Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -143,7 +142,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBase: Codable, Sendable {
     public var label: String
     public var ref: String
     /// A git repository
@@ -186,7 +185,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoOwner: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestBaseRepoOwner: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -343,7 +342,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHead: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHead: Codable, Sendable {
     public var label: String
     public var ref: String
     /// A git repository
@@ -386,7 +385,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHead
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoOwner: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoOwner: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?

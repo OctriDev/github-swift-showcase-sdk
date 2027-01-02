@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookCustomPropertyCreated domain models
-
-/// Typed representation of the `WebhookCustomPropertyCreated` API schema.
-public struct WebhookCustomPropertyCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookCustomPropertyCreated: Codable, Sendable {
     public var action: WebhookCustomPropertyCreatedAction
     /// Custom property defined on an organization
     public var definition: CustomProperty
@@ -62,7 +58,6 @@ extension WebhookCustomPropertyCreated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookCustomPropertyCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

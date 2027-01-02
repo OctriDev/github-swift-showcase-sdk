@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
-/// failed and the reason for the failure.
+    /// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
+    /// failed and the reason for the failure.
     public func listFailedInvitations(
         org: String,
         perPage: Int? = nil,
@@ -17,6 +17,23 @@ extension OrgsNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrganizationInvitation] {
         return try await OrgsMethods.orgsListFailedInvitations(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// The return hash contains `failed_at` and `failed_reason` fields which represent the time at which the invitation
+    /// failed and the reason for the failure.
+    public func listFailedInvitationsPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationInvitation, Swift.Error> {
+        return OrgsMethods.orgsListFailedInvitationsPaginated(
             config: config,
             org: org,
             perPage: perPage,

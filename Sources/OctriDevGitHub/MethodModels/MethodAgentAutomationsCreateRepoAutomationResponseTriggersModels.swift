@@ -9,7 +9,7 @@ import Foundation
 
 /// Public trigger configuration keyed by stable public trigger identifier. Each trigger has a closed,
 /// trigger-specific configuration schema.
-public struct AgentAutomationsCreateRepoAutomationResponseTriggers: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggers: Codable, Sendable {
     public var interval: AgentAutomationsCreateRepoAutomationResponseTriggersInterval?
     public var issueOpened: AgentAutomationsCreateRepoAutomationResponseTriggersIssueOpened?
     public var issueLabeled: AgentAutomationsCreateRepoAutomationResponseTriggersIssueLabeled?
@@ -134,7 +134,7 @@ extension AgentAutomationsCreateRepoAutomationResponseTriggers {
     }
 }
 
-public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequested: Codable {
+public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReviewRequested: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -192,7 +192,7 @@ public struct AgentAutomationsGetRepoAutomationResponseTriggersPullRequestReview
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested: Codable {
+public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestReviewRequested: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -250,7 +250,7 @@ public struct AgentAutomationsEditRepoAutomationRequestBodyTriggersPullRequestRe
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssigned: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Affected assignee logins matched case-insensitively.
@@ -308,7 +308,7 @@ public struct AgentAutomationsCreateRepoAutomationResponseTriggersIssueAssignedW
     public static let repository: Self = "repository"
 }
 
-public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned: Codable {
+public struct AgentAutomationsCreateRepoAutomationResponseTriggersPullRequestAssigned: Codable, Sendable {
     /// A GitHub issue or pull request search query.
     public var query: String?
     /// Gitignore-style changed-file path globs.
@@ -391,7 +391,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionComme
     public static let reply: Self = "reply"
 }
 
-public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionComment: Codable {
+public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionComment: Codable, Sendable {
     /// Top-level discussion comments and replies to match. Omit to match both.
     public var commentTypes: AgentAutomationsListAutomationsResponseItemTriggersDiscussionCommentCommentTypesList?
     /// Discussion category names matched case-insensitively.
@@ -456,7 +456,7 @@ public struct AgentAutomationsListAutomationsResponseItemTriggersDiscussionComme
 }
 
 /// A GitHub user
-public struct AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem: Codable {
+public struct AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsItem: Codable, Sendable {
     /// The unique identifier of the user
     public var id: Int?
 
@@ -477,7 +477,7 @@ extension AgentAutomationsListAutomationTasksResponseTasksItemUserCollaboratorsI
 }
 
 /// A full representation of an automation including all configuration fields.
-public struct AgentAutomationsEditRepoAutomationResponse: Codable {
+public struct AgentAutomationsEditRepoAutomationResponse: Codable, Sendable {
     /// The unique identifier of the automation.
     public var id: String
     /// The name of the automation.

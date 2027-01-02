@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Required object value serialized in the `budget_alerting` wire field.
-public struct GetBudgetBudgetAlerting: Codable {
+public struct GetBudgetBudgetAlerting: Codable, Sendable {
     /// Whether alerts are enabled for this budget. Present but not applicable for user-scope as alerting is always
     /// disabled for them.
     /// - Example: true
@@ -35,8 +32,7 @@ extension GetBudgetBudgetAlerting {
     }
 }
 
-/// Typed representation of the `GetBudget` API schema.
-public struct GetBudget: Codable, SdkResource {
+public struct GetBudget: Codable, Sendable, SdkResource {
     /// ID of the budget.
     public var id: String
     /// The type of scope for the budget
@@ -56,7 +52,6 @@ public struct GetBudget: Codable, SdkResource {
     /// The type of pricing for the budget
     /// - Example: "ProductPricing"
     public var budgetType: GetBudgetBudgetType
-    /// Required object value serialized in the `budget_alerting` wire field.
     public var budgetAlerting: GetBudgetBudgetAlerting
     /// The user login when the budget is scoped to a single user (`user` scope).
     /// - Example: "octocat"

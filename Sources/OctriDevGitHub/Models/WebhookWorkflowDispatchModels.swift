@@ -3,20 +3,14 @@
 
 import Foundation
 
-// WebhookWorkflowDispatch domain models
-
-/// Typed representation of the `WebhookWorkflowDispatch` API schema.
-public struct WebhookWorkflowDispatch: Codable {
-    /// Required object value serialized in the `inputs` wire field.
+public struct WebhookWorkflowDispatch: Codable, Sendable {
     public var inputs: [String: JSONValue]?
-    /// Required `string` value serialized in the `ref` wire field.
     public var ref: String
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required `string` value serialized in the `workflow` wire field.
     public var workflow: String
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see

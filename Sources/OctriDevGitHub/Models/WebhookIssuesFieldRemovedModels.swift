@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookIssuesFieldRemoved domain models
-
-/// Typed representation of the `WebhookIssuesFieldRemoved` API schema.
-public struct WebhookIssuesFieldRemoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssuesFieldRemoved: Codable, Sendable {
     public var action: WebhookIssuesFieldRemovedAction
     /// The issue itself.
     public var issue: WebhooksIssue
@@ -82,7 +78,7 @@ extension WebhookIssuesFieldRemoved {
 }
 
 /// The value that was cleared from the issue field.
-public struct WebhookIssuesFieldRemovedIssueFieldValue: Codable {
+public struct WebhookIssuesFieldRemovedIssueFieldValue: Codable, Sendable {
     /// The unique identifier of the issue field value.
     public var id: Int
     /// The value of the field. Present for text, date, and number field types.
@@ -135,14 +131,10 @@ extension WebhookIssuesFieldRemovedIssueFieldValue {
 }
 
 /// The selected option details. Present for single_select field types.
-public struct WebhookIssuesFieldRemovedIssueFieldValueOption: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct WebhookIssuesFieldRemovedIssueFieldValueOption: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `color` wire field.
     public var color: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
 
     enum CodingKeys: String, CodingKey {
@@ -170,15 +162,10 @@ extension WebhookIssuesFieldRemovedIssueFieldValueOption {
     }
 }
 
-/// Required object value serialized in the `options[]` wire field.
-public struct WebhookIssuesFieldRemovedIssueFieldValueOptionsItem: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct WebhookIssuesFieldRemovedIssueFieldValueOptionsItem: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `color` wire field.
     public var color: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
 
     enum CodingKeys: String, CodingKey {
@@ -207,7 +194,7 @@ extension WebhookIssuesFieldRemovedIssueFieldValueOptionsItem {
 }
 
 /// The issue field whose value was cleared from the issue.
-public struct WebhookIssuesFieldRemovedIssueField: Codable {
+public struct WebhookIssuesFieldRemovedIssueField: Codable, Sendable {
     /// The unique identifier of the issue field.
     public var id: Int
     /// The name of the issue field.
@@ -237,7 +224,7 @@ extension WebhookIssuesFieldRemovedIssueField {
     }
 }
 
-public indirect enum WebhookIssuesFieldRemovedIssueFieldValueValue {
+public indirect enum WebhookIssuesFieldRemovedIssueFieldValueValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case intValue(Int)
@@ -290,7 +277,6 @@ extension WebhookIssuesFieldRemovedIssueFieldValueValue: ExpressibleByStringLite
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookIssuesFieldRemovedAction: SdkOpenEnum {
     public let rawValue: String
 

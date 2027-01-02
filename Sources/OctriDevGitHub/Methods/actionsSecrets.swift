@@ -37,57 +37,67 @@ extension ActionsMethods {
         return responseEnvelope.data
     }
 
-    /// Gets your public key, which you need to encrypt secrets. You need to encrypt a secret before you can create or
-    /// update secrets. The authenticated user must have collaborator access to a repository to create, update, or read
-    /// secrets. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint. If
-    /// the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-    /// endpoint.
+    /// Lists all secrets available in an organization without revealing their encrypted values. Authenticated users
+    /// must have collaborator access to a repository to create, update, or read secrets. OAuth app tokens and personal
+    /// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the
+    /// `repo` scope is also required.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    public static func actionsGetOrgPublicKey(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func actionsListOrgSecretsPaginated(
         config: ClientConfig,
         org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> ActionsPublicKey {
-        let responseEnvelope: SdkResponse<ActionsPublicKey> = try await sdkRequest(
-            "GET",
-            ["/orgs/", sdkPathParameter("org", org), "/actions/secrets/public-key"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "actionsGetOrgPublicKey",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<OrganizationActionsSecret, Swift.Error> {
+        sdkItems(
+            actionsListOrgSecretsPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
 
-    /// Gets a single organization secret without revealing its encrypted value. The authenticated user must have
-    /// collaborator access to a repository to create, update, or read secrets OAuth tokens and personal access tokens
-    /// (classic) need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and
-    /// personal access tokens (classic) need the `repo` scope to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - org: The organization name. The name is not case sensitive.
-    ///   - secretName: The name of the secret.
-    public static func actionsGetOrgSecret(
+    public struct ActionsListOrgSecretsPage: Sendable {
+        public let data: ActionsListOrgSecretsResponse
+        public let items: [OrganizationActionsSecret]
+        public let hasMore: Bool
+    }
+
+    public static func actionsListOrgSecretsPages(
         config: ClientConfig,
         org: String,
-        secretName: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> OrganizationActionsSecret {
-        let responseEnvelope: SdkResponse<OrganizationActionsSecret> = try await sdkRequest(
-            "GET",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/actions/secrets/",
-                sdkPathParameter("secret_name", secretName)
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "actionsGetOrgSecret",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<ActionsListOrgSecretsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListOrgSecrets(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.secrets
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListOrgSecretsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookMilestoneClosed domain models
-
-/// Typed representation of the `WebhookMilestoneClosed` API schema.
-public struct WebhookMilestoneClosed: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMilestoneClosed: Codable, Sendable {
     public var action: WebhookMilestoneClosedAction
     /// A collection of related issues and pull requests.
     public var milestone: WebhooksMilestone
@@ -69,7 +65,6 @@ extension WebhookMilestoneClosed {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMilestoneClosedAction: SdkOpenEnum {
     public let rawValue: String
 

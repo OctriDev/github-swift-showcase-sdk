@@ -3,8 +3,6 @@
 
 import Foundation
 
-// SharedAlert domain models
-
 public typealias AlertCreatedAt = Date
 
 public typealias AlertDismissedAt = Date

@@ -3,40 +3,25 @@
 
 import Foundation
 
-// SharedTeam domain models
-
 /// Groups of organization members that gives permissions on specified repositories.
-public struct Team: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct Team: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `string` value serialized in the `permission` wire field.
     public var permission: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/orgs/rails/teams/core"
     public var htmlUrl: String
-    /// Required `string` value serialized in the `members_url` wire field.
     public var membersUrl: String
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String
     /// The ownership type of the team
     public var type: TeamType
     /// Groups of organization members that gives permissions on specified repositories.
     public var parent: NullableTeamSimple?
-    /// Optional `string` value serialized in the `privacy` wire field.
     public var privacy: String?
-    /// Optional `string` value serialized in the `notification_setting` wire field.
     public var notificationSetting: String?
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: TeamPermissions?
     /// How the team's access to the repository was granted. This property is only present when the team is returned
     /// in a repository context, such as `GET /repos/{owner}/{repo}/teams`.
@@ -142,17 +127,11 @@ extension Team {
     }
 }
 
-/// Optional object value serialized in the `permissions` wire field.
-public struct TeamPermissions: Codable {
-    /// Required `boolean` value serialized in the `pull` wire field.
+public struct TeamPermissions: Codable, Sendable {
     public var pull: Bool
-    /// Required `boolean` value serialized in the `triage` wire field.
     public var triage: Bool
-    /// Required `boolean` value serialized in the `push` wire field.
     public var push: Bool
-    /// Required `boolean` value serialized in the `maintain` wire field.
     public var maintain: Bool
-    /// Required `boolean` value serialized in the `admin` wire field.
     public var admin: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -184,17 +163,15 @@ extension TeamPermissions {
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct TeamSimple: Codable, SdkResource {
+public struct TeamSimple: Codable, Sendable, SdkResource {
     /// Unique identifier of the team
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDQ6VGVhbTE="
     public var nodeId: String
     /// URL for the team
     /// - Example: "https://api.github.com/organizations/1/team/1"
     public var url: String
-    /// Required `string` value serialized in the `members_url` wire field.
     /// - Example: "https://api.github.com/organizations/1/team/1/members{/member}"
     public var membersUrl: String
     /// Name of the team
@@ -206,13 +183,10 @@ public struct TeamSimple: Codable, SdkResource {
     /// Permission that the team will have for its repositories
     /// - Example: "admin"
     public var permission: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/orgs/rails/teams/core"
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     /// - Example: "https://api.github.com/organizations/1/team/1/repos"
     public var repositoriesUrl: String
-    /// Required `string` value serialized in the `slug` wire field.
     /// - Example: "justice-league"
     public var slug: String
     /// The ownership type of the team

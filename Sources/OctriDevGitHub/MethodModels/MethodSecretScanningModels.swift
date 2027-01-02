@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct SecretScanningBulkCreateRepoCustomPatternsResponse: Codable {
+public struct SecretScanningBulkCreateRepoCustomPatternsResponse: Codable, Sendable {
     /// The list of successfully created custom patterns.
     public var createdPatterns: [SecretScanningCustomPattern]?
 
@@ -27,7 +27,7 @@ extension SecretScanningBulkCreateRepoCustomPatternsResponse {
     }
 }
 
-public struct SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem: Codable {
+public struct SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSettingsItem: Codable, Sendable {
     /// The ID of the pattern to configure.
     public var tokenType: String?
     /// The version of the entity. This is used to confirm you're updating the current version of the entity and
@@ -46,7 +46,7 @@ public struct SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSetti
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case customPatternVersion = "custom_pattern_version"
     }
 
@@ -93,7 +93,7 @@ public struct SecretScanningUpdateOrgPatternConfigsRequestBodyCustomPatternSetti
     public static let enabled: Self = "enabled"
 }
 
-public struct SecretScanningBulkCreateOrgCustomPatternsResponse: Codable {
+public struct SecretScanningBulkCreateOrgCustomPatternsResponse: Codable, Sendable {
     /// The list of successfully created custom patterns.
     public var createdPatterns: [SecretScanningCustomPattern]?
 
@@ -113,7 +113,7 @@ extension SecretScanningBulkCreateOrgCustomPatternsResponse {
     }
 }
 
-public struct SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem: Codable {
+public struct SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSettingsItem: Codable, Sendable {
     /// The ID of the pattern to configure.
     public var tokenType: String?
     /// Push protection setting to set for the pattern.
@@ -154,7 +154,7 @@ public struct SecretScanningUpdateOrgPatternConfigsRequestBodyProviderPatternSet
     public static let enabled: Self = "enabled"
 }
 
-public struct SecretScanningUpdateOrgPatternConfigsResponse: Codable {
+public struct SecretScanningUpdateOrgPatternConfigsResponse: Codable, Sendable {
     /// The updated pattern configuration version.
     public var patternConfigVersion: String?
 

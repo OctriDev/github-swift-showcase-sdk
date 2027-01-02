@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookSubIssuesSubIssueAdded domain models
-
-/// Typed representation of the `WebhookSubIssuesSubIssueAdded` API schema.
-public struct WebhookSubIssuesSubIssueAdded: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSubIssuesSubIssueAdded: Codable, Sendable {
     public var action: WebhookSubIssuesSubIssueAddedAction
     /// The ID of the parent issue.
     public var parentIssueId: Double
@@ -85,7 +81,6 @@ extension WebhookSubIssuesSubIssueAdded {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSubIssuesSubIssueAddedAction: SdkOpenEnum {
     public let rawValue: String
 

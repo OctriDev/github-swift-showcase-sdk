@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookIssuesAssigned domain models
-
-/// Typed representation of the `WebhookIssuesAssigned` API schema.
-public struct WebhookIssuesAssigned: Codable {
+public struct WebhookIssuesAssigned: Codable, Sendable {
     /// The action that was performed.
     public var action: WebhookIssuesAssignedAction
     /// The issue itself.
@@ -16,7 +13,7 @@ public struct WebhookIssuesAssigned: Codable {
     public var repository: RepositoryWebhooks
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Optional object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhooksUser?
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see

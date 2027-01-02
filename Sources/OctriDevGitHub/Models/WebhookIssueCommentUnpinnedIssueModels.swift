@@ -3,73 +3,43 @@
 
 import Foundation
 
-// WebhookIssueCommentUnpinned domain models
-
 /// The issue the comment belongs to.
-public struct WebhookIssueCommentUnpinnedIssue: Codable {
-    /// Required `string` value serialized in the `active_lock_reason` wire field.
+public struct WebhookIssueCommentUnpinnedIssue: Codable, Sendable {
     public var activeLockReason: String?
-    /// Required object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookIssueCommentUnpinnedIssueAssignee?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [[String: JSONValue]?]
-    /// Required `string` value serialized in the `author_association` wire field.
     public var authorAssociation: String
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `string` value serialized in the `closed_at` wire field.
     public var closedAt: String?
-    /// Required `integer` value serialized in the `comments` wire field.
     public var comments: Int
-    /// Required `string` value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String
-    /// Required `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [WebhookIssueCommentUnpinnedIssueLabelsItem]
-    /// Required `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required object value serialized in the `milestone` wire field.
     public var milestone: [String: JSONValue]?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required object value serialized in the `reactions` wire field.
     public var reactions: WebhookIssueCommentUnpinnedIssueReactions
-    /// Required `string` value serialized in the `repository_url` wire field.
     public var repositoryUrl: String
     /// State of the issue; either 'open' or 'closed'
     public var state: WebhookIssueCommentUnpinnedIssueState
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
     public var user: WebhookIssueCommentUnpinnedIssueUser
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional object value serialized in the `performed_via_github_app` wire field.
     public var performedViaGithubApp: [String: JSONValue]?
-    /// Optional object value serialized in the `pull_request` wire field.
     public var pullRequest: WebhookIssueCommentUnpinnedIssuePullRequest?
-    /// Optional object value serialized in the `sub_issues_summary` wire field.
+    /// Sub-issues Summary
     public var subIssuesSummary: SubIssuesSummary?
-    /// Optional object value serialized in the `issue_dependencies_summary` wire field.
+    /// Issue Dependencies Summary
     public var issueDependenciesSummary: IssueDependenciesSummary?
-    /// Optional `string` value serialized in the `state_reason` wire field.
     public var stateReason: String?
-    /// Optional `string` value serialized in the `timeline_url` wire field.
     public var timelineUrl: String?
     /// The type assigned to the issue. This is only present for issues in repositories where issue types are
     /// supported.
@@ -221,7 +191,6 @@ extension WebhookIssueCommentUnpinnedIssue {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookIssueCommentUnpinnedIssueAssigneeType: SdkOpenEnum {
     public let rawValue: String
 
@@ -233,7 +202,6 @@ public struct WebhookIssueCommentUnpinnedIssueAssigneeType: SdkOpenEnum {
     public static let mannequin: Self = "Mannequin"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookIssueCommentUnpinnedAction: SdkOpenEnum {
     public let rawValue: String
 

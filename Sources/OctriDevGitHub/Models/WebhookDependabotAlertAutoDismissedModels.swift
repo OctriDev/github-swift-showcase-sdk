@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookDependabotAlertAutoDismissed domain models
-
-/// Typed representation of the `WebhookDependabotAlertAutoDismissed` API schema.
-public struct WebhookDependabotAlertAutoDismissed: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDependabotAlertAutoDismissed: Codable, Sendable {
     public var action: WebhookDependabotAlertAutoDismissedAction
     /// A Dependabot alert.
     public var alert: DependabotAlert
@@ -69,7 +65,6 @@ extension WebhookDependabotAlertAutoDismissed {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDependabotAlertAutoDismissedAction: SdkOpenEnum {
     public let rawValue: String
 

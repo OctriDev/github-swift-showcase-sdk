@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension CodespacesMethods {
-    public struct CodespacesCreateWithRepoForAuthenticatedUserOptions: Codable {
+    public struct CodespacesCreateWithRepoForAuthenticatedUserOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var ref: String?

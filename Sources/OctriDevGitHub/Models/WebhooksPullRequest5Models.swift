@@ -3,105 +3,65 @@
 
 import Foundation
 
-// WebhooksPullRequest5 domain models
-
-/// Typed representation of the `WebhooksPullRequest5` API schema.
-public struct WebhooksPullRequest5: Codable {
-    /// Required object value serialized in the `_links` wire field.
+public struct WebhooksPullRequest5: Codable, Sendable {
     public var links: WebhooksPullRequest5Links
-    /// Required enumerated value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: WebhooksPullRequest5ActiveLockReason?
-    /// Required object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhooksPullRequest5Assignee?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: [WebhooksPullRequest5AssigneesItem?]
     /// How the author is associated with the repository.
     public var authorAssociation: WebhooksPullRequest5AuthorAssociation
     /// The status of auto merging a pull request.
     public var autoMerge: WebhooksPullRequest5AutoMerge?
-    /// Required object value serialized in the `base` wire field.
     public var base: WebhooksPullRequest5Base
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `date-time`-formatted value serialized in the `closed_at` wire field.
     public var closedAt: Date?
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
     public var diffUrl: String
     /// Indicates whether or not the pull request is a draft.
     public var draft: Bool
-    /// Required object value serialized in the `head` wire field.
     public var head: WebhooksPullRequest5Head
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `issue_url` wire field.
     public var issueUrl: String
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [WebhooksPullRequest5LabelsItem]
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required `string` value serialized in the `merge_commit_sha` wire field.
     public var mergeCommitSha: String?
-    /// Required `date-time`-formatted value serialized in the `merged_at` wire field.
     public var mergedAt: Date?
     /// A collection of related issues and pull requests.
     public var milestone: WebhooksPullRequest5Milestone?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Number uniquely identifying the pull request within its repository.
     public var number: Int
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String
-    /// Required array value serialized in the `requested_reviewers` wire field.
     public var requestedReviewers: [WebhooksPullRequest5RequestedReviewersItem?]
-    /// Required array value serialized in the `requested_teams` wire field.
     public var requestedTeams: [WebhooksPullRequest5RequestedTeamsItem]
-    /// Required `uri-template`-formatted value serialized in the `review_comment_url` wire field.
     public var reviewCommentUrl: String
-    /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
     public var reviewCommentsUrl: String
     /// State of this Pull Request. Either `open` or `closed`.
     public var state: WebhooksPullRequest5State
-    /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
     /// The title of the pull request.
     public var title: String
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhooksPullRequest5User?
-    /// Optional `integer` value serialized in the `additions` wire field.
     public var additions: Int? = .none
-    /// Optional `integer` value serialized in the `changed_files` wire field.
     public var changedFiles: Int? = .none
-    /// Optional `integer` value serialized in the `comments` wire field.
     public var comments: Int? = .none
-    /// Optional `integer` value serialized in the `commits` wire field.
     public var commits: Int? = .none
-    /// Optional `integer` value serialized in the `deletions` wire field.
     public var deletions: Int? = .none
     /// Indicates whether maintainers can modify the pull request.
     public var maintainerCanModify: Bool? = .none
-    /// Optional `boolean` value serialized in the `mergeable` wire field.
     public var mergeable: Bool? = .none
-    /// Optional `string` value serialized in the `mergeable_state` wire field.
     public var mergeableState: String? = .none
-    /// Optional `boolean` value serialized in the `merged` wire field.
     public var merged: Bool? = .none
-    /// Optional object value serialized in the `merged_by` wire field.
+    /// User
     public var mergedBy: WebhooksPullRequest5MergedBy? = .none
-    /// Optional `boolean` value serialized in the `rebaseable` wire field.
     public var rebaseable: Bool? = .none
-    /// Optional `integer` value serialized in the `review_comments` wire field.
     public var reviewComments: Int? = .none
     /// The stack information associated with a pull request.
     public var stack: PullRequestStack? = .none
@@ -434,30 +394,22 @@ extension WebhooksPullRequest5 {
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhooksPullRequest5RequestedReviewersItemTeam: Codable {
+public struct WebhooksPullRequest5RequestedReviewersItemTeam: Codable, Sendable {
     /// Unique identifier of the team
     public var id: Int
     /// Name of the team
     public var name: String
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
     /// Description of the team
     public var description: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `members_url` wire field.
     public var membersUrl: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional object value serialized in the `parent` wire field.
     public var parent: WebhooksPullRequest5RequestedReviewersItemTeamParent?
     /// Permission that the team will have for its repositories
     public var permission: String?
-    /// Optional enumerated value serialized in the `privacy` wire field.
     public var privacy: WebhooksPullRequest5RequestedReviewersItemTeamPrivacy?
-    /// Optional `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String?
-    /// Optional `string` value serialized in the `slug` wire field.
     public var slug: String?
     /// URL for the team
     public var url: String?

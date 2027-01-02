@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum IssuesCreateRequestBodyIssueFieldValuesItemValue {
+public indirect enum IssuesCreateRequestBodyIssueFieldValuesItemValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case stringList([String])
@@ -59,7 +59,7 @@ extension IssuesCreateRequestBodyIssueFieldValuesItemValue: ExpressibleByArrayLi
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItemValue {
+public indirect enum IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItemValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case stringList([String])
@@ -111,7 +111,7 @@ extension IssuesAddIssueFieldValuesRequestBodyIssueFieldValuesItemValue: Express
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public struct IssuesUpdateResponseSuggestionsAssigneesItem: Codable {
+public struct IssuesUpdateResponseSuggestionsAssigneesItem: Codable, Sendable {
     public var login: String?
     public var rationale: String?
     public var suggest: Bool?
@@ -176,7 +176,7 @@ public struct IssuesUpdateResponseSuggestionsAssigneesItemIgnoredReason: SdkOpen
     public static let issueAlreadyClosed: Self = "issue_already_closed"
 }
 
-public indirect enum IssuesAddLabelsRequestBody {
+public indirect enum IssuesAddLabelsRequestBody: Sendable {
     case issuesAddLabelsRequestBodyObject(IssuesAddLabelsRequestBodyObject)
     case stringList([String])
     case issuesAddLabelsRequestBodyObjectListItemList([IssuesAddLabelsRequestBodyObjectListItem])
@@ -215,7 +215,7 @@ extension IssuesAddLabelsRequestBody: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public indirect enum IssuesCreateRequestBodyMilestone {
+public indirect enum IssuesCreateRequestBodyMilestone: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -261,7 +261,7 @@ extension IssuesCreateRequestBodyMilestone: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue {
+public indirect enum IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case stringList([String])
@@ -313,7 +313,7 @@ extension IssuesUpdateResponseSuggestionsIssueFieldValuesItemValue: ExpressibleB
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public struct IssuesUpdateResponseSuggestionsStateItem: Codable {
+public struct IssuesUpdateResponseSuggestionsStateItem: Codable, Sendable {
     public var value: String?
     public var stateReason: String?
     public var duplicateIssueId: Int?

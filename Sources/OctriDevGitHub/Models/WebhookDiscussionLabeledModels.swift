@@ -3,15 +3,11 @@
 
 import Foundation
 
-// WebhookDiscussionLabeled domain models
-
-/// Typed representation of the `WebhookDiscussionLabeled` API schema.
-public struct WebhookDiscussionLabeled: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDiscussionLabeled: Codable, Sendable {
     public var action: WebhookDiscussionLabeledAction
     /// A Discussion in a repository.
     public var discussion: Discussion
-    /// Required object value serialized in the `label` wire field.
+    /// Label
     public var label: WebhooksLabel
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -75,7 +71,6 @@ extension WebhookDiscussionLabeled {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDiscussionLabeledAction: SdkOpenEnum {
     public let rawValue: String
 

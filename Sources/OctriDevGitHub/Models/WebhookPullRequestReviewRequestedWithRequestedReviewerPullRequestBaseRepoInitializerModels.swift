@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
 extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepo {
     // swiftlint:disable:next function_body_length
     public init(
@@ -251,7 +249,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseR
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAutoMergeEnabledBy: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAutoMergeEnabledBy: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -408,7 +406,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestAutoMerge
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt {
+public indirect enum WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseRepoPushedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -451,7 +449,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseR
 }
 
 /// A collection of related issues and pull requests.
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMilestone: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMilestone: Codable, Sendable {
     public var closedAt: Date?
     public var closedIssues: Int
     public var createdAt: Date
@@ -569,7 +567,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestMiles
     }
 }
 
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBase: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBase: Codable, Sendable {
     public var label: String
     public var ref: String
     /// A git repository

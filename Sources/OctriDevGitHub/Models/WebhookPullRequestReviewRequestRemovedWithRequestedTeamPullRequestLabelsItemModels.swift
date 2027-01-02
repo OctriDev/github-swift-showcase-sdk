@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLabelsItem: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
     public var `default`: Bool
@@ -61,7 +59,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLabe
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLabelsItem: Codable, Sendable {
     /// 6-character hex code, without the leading #, identifying the color
     public var color: String
     public var `default`: Bool
@@ -117,7 +115,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestUser: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -274,7 +272,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestUser
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksSelf: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -293,7 +291,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMergedBy: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMergedBy: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -450,7 +448,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMerg
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoLicense: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoLicense: Codable, Sendable {
     public var key: String
     public var name: String
     public var nodeId: String
@@ -491,7 +489,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksComments: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -511,7 +509,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequestedReviewersItemTeam: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -603,24 +602,5 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestRequ
             try sdkValidateUri("html_url", self.htmlUrl)
             try sdkValidateUri("repositories_url", self.repositoriesUrl)
             try sdkValidateUri("url", self.url)
-    }
-}
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksStatuses: Codable {
-    public var href: String
-
-    enum CodingKeys: String, CodingKey {
-        case href
-    }
-
-    public init(href: String) {
-        self.href = href
-    }
-}
-
-extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestLinksStatuses {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
     }
 }

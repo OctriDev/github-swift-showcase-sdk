@@ -48,51 +48,71 @@ extension CopilotMethods {
         return responseEnvelope.data
     }
 
-    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Replaces the list of selected
-    /// repositories that are enabled for Copilot cloud agent in an organization. This method can only be called when
-    /// the cloud agent repository policy is set to `selected`. OAuth app tokens and personal access tokens (classic)
-    /// need the `admin:org` scope to use this endpoint.
+    /// > [!NOTE] > This endpoint is in public preview and is subject to change. Lists the selected repositories that
+    /// are enabled for Copilot cloud agent in an organization. Organization owners can use this endpoint when the
+    /// coding agent repository policy is set to `selected` to see which repositories have been enabled. OAuth app
+    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - selectedRepositoryIds: List of repository IDs to enable for Copilot cloud
-    ///     agent.
-    public static func copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPaginated(
         config: ClientConfig,
         org: String,
-        selectedRepositoryIds: [Int],
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let requestBody = CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequestBody(
-            selectedRepositoryIds: selectedRepositoryIds
-        )
-
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            ["/orgs/", sdkPathParameter("org", org), "/copilot/coding-agent/permissions/repositories"].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .empty,
-            operationId: "copilotSetCopilotCodingAgentSelectedRepositoriesForOrganization",
-            options: requestOptions,
-            errors: [
-                "401": BasicError.self,
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "409": BasicError.self,
-                "422": ValidationError.self,
-                "500": BasicError.self
-            ]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct CopilotSetCopilotCodingAgentSelectedRepositoriesForOrganizationRequestBody: Encodable {
-    let selectedRepositoryIds: [Int]
+    public struct CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPage: Sendable {
+        public let data: CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationResponse
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+    public static func copilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.repositories
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizationPage(
+                        data: pageResponse,
+                        items: pageItems,
+                        hasMore: hasMore
+                    )
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

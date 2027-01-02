@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookRepositoryRenamed domain models
-
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookRepositoryRenamedChanges: Codable {
-    /// Required object value serialized in the `repository` wire field.
+public struct WebhookRepositoryRenamedChanges: Codable, Sendable {
     public var repository: WebhookRepositoryRenamedChangesRepository
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension WebhookRepositoryRenamedChanges {
     }
 }
 
-/// Required object value serialized in the `name` wire field.
-public struct WebhookRepositoryRenamedChangesRepositoryName: Codable {
-    /// Required `string` value serialized in the `from` wire field.
+public struct WebhookRepositoryRenamedChangesRepositoryName: Codable, Sendable {
     public var from: String
 
     enum CodingKeys: String, CodingKey {
@@ -47,9 +41,7 @@ extension WebhookRepositoryRenamedChangesRepositoryName {
     }
 }
 
-/// Required object value serialized in the `repository` wire field.
-public struct WebhookRepositoryRenamedChangesRepository: Codable {
-    /// Required object value serialized in the `name` wire field.
+public struct WebhookRepositoryRenamedChangesRepository: Codable, Sendable {
     public var name: WebhookRepositoryRenamedChangesRepositoryName
 
     enum CodingKeys: String, CodingKey {
@@ -68,11 +60,8 @@ extension WebhookRepositoryRenamedChangesRepository {
     }
 }
 
-/// Typed representation of the `WebhookRepositoryRenamed` API schema.
-public struct WebhookRepositoryRenamed: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookRepositoryRenamed: Codable, Sendable {
     public var action: WebhookRepositoryRenamedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookRepositoryRenamedChanges
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -132,7 +121,6 @@ extension WebhookRepositoryRenamed {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookRepositoryRenamedAction: SdkOpenEnum {
     public let rawValue: String
 

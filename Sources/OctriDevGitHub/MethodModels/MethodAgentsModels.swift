@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct AgentsListRepoVariablesResponse: Codable {
+public struct AgentsListRepoVariablesResponse: Codable, Sendable {
     public var totalCount: Int
     public var variables: [ActionsVariable]
 
@@ -30,7 +30,7 @@ extension AgentsListRepoVariablesResponse {
     }
 }
 
-public struct AgentsListRepoOrganizationVariablesResponse: Codable {
+public struct AgentsListRepoOrganizationVariablesResponse: Codable, Sendable {
     public var totalCount: Int
     public var variables: [ActionsVariable]
 
@@ -53,7 +53,7 @@ extension AgentsListRepoOrganizationVariablesResponse {
     }
 }
 
-public struct AgentsListOrgSecretsResponse: Codable {
+public struct AgentsListOrgSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [OrganizationActionsSecret]
 
@@ -76,7 +76,7 @@ extension AgentsListOrgSecretsResponse {
     }
 }
 
-public struct AgentsListRepoSecretsResponse: Codable {
+public struct AgentsListRepoSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [ActionsSecret]
 
@@ -99,7 +99,7 @@ extension AgentsListRepoSecretsResponse {
     }
 }
 
-public struct AgentsListRepoOrganizationSecretsResponse: Codable {
+public struct AgentsListRepoOrganizationSecretsResponse: Codable, Sendable {
     public var totalCount: Int
     public var secrets: [ActionsSecret]
 
@@ -122,7 +122,7 @@ extension AgentsListRepoOrganizationSecretsResponse {
     }
 }
 
-public struct AgentsListSelectedReposForOrgSecretResponse: Codable {
+public struct AgentsListSelectedReposForOrgSecretResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 
@@ -145,7 +145,7 @@ extension AgentsListSelectedReposForOrgSecretResponse {
     }
 }
 
-public struct AgentsListOrgVariablesResponse: Codable {
+public struct AgentsListOrgVariablesResponse: Codable, Sendable {
     public var totalCount: Int
     public var variables: [OrganizationActionsVariable]
 
@@ -168,7 +168,7 @@ extension AgentsListOrgVariablesResponse {
     }
 }
 
-public struct AgentsListSelectedReposForOrgVariableResponse: Codable {
+public struct AgentsListSelectedReposForOrgVariableResponse: Codable, Sendable {
     public var totalCount: Int
     public var repositories: [MinimalRepository]
 

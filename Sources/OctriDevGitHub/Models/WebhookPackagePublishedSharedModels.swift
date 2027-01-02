@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookPackagePublished domain models
-
-/// Required object value serialized in the `docker_metadata[]` wire field.
-public struct WebhookPackagePublishedPackagePackageVersionDockerMetadataItem: Codable {
-    /// Optional array value serialized in the `tags` wire field.
+public struct WebhookPackagePublishedPackagePackageVersionDockerMetadataItem: Codable, Sendable {
     public var tags: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension WebhookPackagePublishedPackagePackageVersionDockerMetadataItem {
     }
 }
 
-/// Typed representation of the `WebhookPackagePublished` API schema.
-public struct WebhookPackagePublished: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPackagePublished: Codable, Sendable {
     public var action: WebhookPackagePublishedAction
     /// Information about the package.
     public var package: WebhookPackagePublishedPackage
@@ -90,7 +84,7 @@ extension WebhookPackagePublished {
     }
 }
 
-public indirect enum WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId {
+public indirect enum WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -136,11 +130,8 @@ extension WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId: Expre
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Optional object value serialized in the `tag` wire field.
-public struct WebhookPackagePublishedPackagePackageVersionContainerMetadataTag: Codable {
-    /// Optional `string` value serialized in the `digest` wire field.
+public struct WebhookPackagePublishedPackagePackageVersionContainerMetadataTag: Codable, Sendable {
     public var digest: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
 
     enum CodingKeys: String, CodingKey {
@@ -162,13 +153,9 @@ extension WebhookPackagePublishedPackagePackageVersionContainerMetadataTag {
     }
 }
 
-/// Required object value serialized in the `nuget_metadata[]` wire field.
-public struct WebhookPackagePublishedPackagePackageVersionNugetMetadataItem: Codable {
-    /// Optional API value serialized in the `id` wire field.
+public struct WebhookPackagePublishedPackagePackageVersionNugetMetadataItem: Codable, Sendable {
     public var id: WebhookPackagePublishedPackagePackageVersionNugetMetadataItemId?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional API value serialized in the `value` wire field.
     public var value: WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue?
 
     enum CodingKeys: String, CodingKey {
@@ -197,51 +184,28 @@ extension WebhookPackagePublishedPackagePackageVersionNugetMetadataItem {
     }
 }
 
-/// Required object value serialized in the `author` wire field.
-public struct WebhookPackagePublishedPackagePackageVersionReleaseAuthor: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPackagePublishedPackagePackageVersionReleaseAuthor: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPackagePublishedPackagePackageVersionReleaseAuthorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -377,13 +341,9 @@ extension WebhookPackagePublishedPackagePackageVersionReleaseAuthor {
     }
 }
 
-/// Optional object value serialized in the `container_metadata` wire field.
-public struct WebhookPackagePublishedPackagePackageVersionContainerMetadata: Codable {
-    /// Optional object value serialized in the `labels` wire field.
+public struct WebhookPackagePublishedPackagePackageVersionContainerMetadata: Codable, Sendable {
     public var labels: [String: JSONValue]?
-    /// Optional object value serialized in the `manifest` wire field.
     public var manifest: [String: JSONValue]?
-    /// Optional object value serialized in the `tag` wire field.
     public var tag: WebhookPackagePublishedPackagePackageVersionContainerMetadataTag?
 
     enum CodingKeys: String, CodingKey {
@@ -420,63 +380,35 @@ public typealias WebhookPackagePublishedPackagePackageVersionNugetMetadataList =
     WebhookPackagePublishedPackagePackageVersionNugetMetadataItem
 ]
 
-/// Required object value serialized in the `package_version` wire field.
-public struct WebhookPackagePublishedPackagePackageVersion: Codable {
-    /// Required `string` value serialized in the `description` wire field.
+public struct WebhookPackagePublishedPackagePackageVersion: Codable, Sendable {
     public var description: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `installation_command` wire field.
     public var installationCommand: String
-    /// Required array value serialized in the `metadata` wire field.
     public var metadata: [[String: JSONValue]]
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required array value serialized in the `package_files` wire field.
     public var packageFiles: [WebhookPackagePublishedPackagePackageVersionPackageFilesItem]
-    /// Required `string` value serialized in the `summary` wire field.
     public var summary: String
-    /// Required `string` value serialized in the `version` wire field.
     public var version: String
-    /// Optional object value serialized in the `author` wire field.
+    /// User
     public var author: WebhookPackagePublishedPackagePackageVersionAuthor?
-    /// Optional API value serialized in the `body` wire field.
     public var body: WebhookPackagePublishedPackagePackageVersionBody?
-    /// Optional `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String?
-    /// Optional object value serialized in the `container_metadata` wire field.
     public var containerMetadata: WebhookPackagePublishedPackagePackageVersionContainerMetadata?
-    /// Optional `string` value serialized in the `created_at` wire field.
     public var createdAt: String?
-    /// Optional array value serialized in the `docker_metadata` wire field.
     public var dockerMetadata: WebhookPackagePublishedPackagePackageVersionDockerMetadataList?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional `string` value serialized in the `manifest` wire field.
     public var manifest: String?
-    /// Optional object value serialized in the `npm_metadata` wire field.
     public var npmMetadata: WebhookPackagePublishedPackagePackageVersionNpmMetadata?
-    /// Optional array value serialized in the `nuget_metadata` wire field.
     public var nugetMetadata: WebhookPackagePublishedPackagePackageVersionNugetMetadataList?
-    /// Optional `string` value serialized in the `package_url` wire field.
     public var packageUrl: String?
-    /// Optional `boolean` value serialized in the `prerelease` wire field.
     public var prerelease: Bool?
-    /// Optional object value serialized in the `release` wire field.
     public var release: WebhookPackagePublishedPackagePackageVersionRelease?
-    /// Optional array value serialized in the `rubygems_metadata` wire field.
     public var rubygemsMetadata: [WebhookRubygemsMetadata]?
-    /// Optional `string` value serialized in the `source_url` wire field.
     public var sourceUrl: String?
-    /// Optional `string` value serialized in the `tag_name` wire field.
     public var tagName: String?
-    /// Optional `string` value serialized in the `target_commitish` wire field.
     public var targetCommitish: String?
-    /// Optional `string` value serialized in the `target_oid` wire field.
     public var targetOid: String?
-    /// Optional `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String?
 
     enum CodingKeys: String, CodingKey {

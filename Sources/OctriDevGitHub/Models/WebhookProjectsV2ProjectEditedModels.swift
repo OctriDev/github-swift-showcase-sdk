@@ -3,13 +3,8 @@
 
 import Foundation
 
-// WebhookProjectsV2ProjectEdited domain models
-
-/// Optional object value serialized in the `public` wire field.
-public struct WebhookProjectsV2ProjectEditedChangesPublic: Codable {
-    /// Optional `boolean` value serialized in the `from` wire field.
+public struct WebhookProjectsV2ProjectEditedChangesPublic: Codable, Sendable {
     public var from: Bool?
-    /// Optional `boolean` value serialized in the `to` wire field.
     public var to: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -31,11 +26,8 @@ extension WebhookProjectsV2ProjectEditedChangesPublic {
     }
 }
 
-/// Typed representation of the `WebhookProjectsV2ProjectEdited` API schema.
-public struct WebhookProjectsV2ProjectEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectsV2ProjectEdited: Codable, Sendable {
     public var action: WebhookProjectsV2ProjectEditedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhookProjectsV2ProjectEditedChanges
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -86,11 +78,8 @@ extension WebhookProjectsV2ProjectEdited {
     }
 }
 
-/// Optional object value serialized in the `description` wire field.
-public struct WebhookProjectsV2ProjectEditedChangesDescription: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookProjectsV2ProjectEditedChangesDescription: Codable, Sendable {
     public var from: String?
-    /// Optional `string` value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -112,15 +101,10 @@ extension WebhookProjectsV2ProjectEditedChangesDescription {
     }
 }
 
-/// Required object value serialized in the `changes` wire field.
-public struct WebhookProjectsV2ProjectEditedChanges: Codable {
-    /// Optional object value serialized in the `description` wire field.
+public struct WebhookProjectsV2ProjectEditedChanges: Codable, Sendable {
     public var description: WebhookProjectsV2ProjectEditedChangesDescription?
-    /// Optional object value serialized in the `public` wire field.
     public var `public`: WebhookProjectsV2ProjectEditedChangesPublic?
-    /// Optional object value serialized in the `short_description` wire field.
     public var shortDescription: WebhookProjectsV2ProjectEditedChangesShortDescription?
-    /// Optional object value serialized in the `title` wire field.
     public var title: WebhookProjectsV2ProjectEditedChangesTitle?
 
     enum CodingKeys: String, CodingKey {
@@ -153,11 +137,8 @@ extension WebhookProjectsV2ProjectEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `title` wire field.
-public struct WebhookProjectsV2ProjectEditedChangesTitle: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookProjectsV2ProjectEditedChangesTitle: Codable, Sendable {
     public var from: String?
-    /// Optional `string` value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -179,11 +160,8 @@ extension WebhookProjectsV2ProjectEditedChangesTitle {
     }
 }
 
-/// Optional object value serialized in the `short_description` wire field.
-public struct WebhookProjectsV2ProjectEditedChangesShortDescription: Codable {
-    /// Optional `string` value serialized in the `from` wire field.
+public struct WebhookProjectsV2ProjectEditedChangesShortDescription: Codable, Sendable {
     public var from: String?
-    /// Optional `string` value serialized in the `to` wire field.
     public var to: String?
 
     enum CodingKeys: String, CodingKey {
@@ -205,7 +183,6 @@ extension WebhookProjectsV2ProjectEditedChangesShortDescription {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectsV2ProjectEditedAction: SdkOpenEnum {
     public let rawValue: String
 

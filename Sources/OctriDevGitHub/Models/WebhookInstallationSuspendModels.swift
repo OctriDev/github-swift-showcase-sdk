@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookInstallationSuspend domain models
-
-/// Typed representation of the `WebhookInstallationSuspend` API schema.
-public struct WebhookInstallationSuspend: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookInstallationSuspend: Codable, Sendable {
     public var action: WebhookInstallationSuspendAction
     /// Installation
     public var installation: Installation
@@ -25,7 +21,6 @@ public struct WebhookInstallationSuspend: Codable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks?
-    /// Optional API value serialized in the `requester` wire field.
     public var requester: JSONValue?
 
     enum CodingKeys: String, CodingKey {
@@ -74,7 +69,6 @@ extension WebhookInstallationSuspend {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookInstallationSuspendAction: SdkOpenEnum {
     public let rawValue: String
 

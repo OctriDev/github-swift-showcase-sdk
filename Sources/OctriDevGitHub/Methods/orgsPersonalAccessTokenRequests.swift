@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsMethods {
-    public struct OrgsListPatGrantRequestsOptions: Codable {
+    public struct OrgsListPatGrantRequestsOptions: Codable, Sendable {
         public var org: String
         public var perPage: Int?
         public var page: Int?
@@ -118,5 +118,67 @@ extension OrgsMethods {
                 "500": BasicError.self
             ])
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists requests from organization members to access organization resources with a fine-grained personal access
+    /// token. Only GitHub Apps can use this endpoint.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - sort: The property by which to sort the results.
+    ///   - direction: The direction to sort the results by.
+    ///   - owner: A list of owner usernames to use to filter the results.
+    ///   - repository: The name of the repository to use to filter the results.
+    ///   - permission: The permission to use to filter the results.
+    ///   - lastUsedBefore: Only show fine-grained personal access tokens used before
+    ///     the given time. This is a timestamp in [ISO
+    ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - lastUsedAfter: Only show fine-grained personal access tokens used after
+    ///     the given time. This is a timestamp in [ISO
+    ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - tokenId: The ID of the token
+    public static func orgsListPatGrantRequestsPaginated(
+        config: ClientConfig,
+        options: OrgsListPatGrantRequestsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationProgrammaticAccessGrantRequest, Swift.Error> {
+        sdkItems(
+            orgsListPatGrantRequestsPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct OrgsListPatGrantRequestsPage: Sendable {
+        public let data: [OrganizationProgrammaticAccessGrantRequest]
+        public let items: [OrganizationProgrammaticAccessGrantRequest]
+        public let hasMore: Bool
+    }
+
+    public static func orgsListPatGrantRequestsPages(
+        config: ClientConfig,
+        options: OrgsListPatGrantRequestsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsListPatGrantRequestsPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await orgsListPatGrantRequests(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(OrgsListPatGrantRequestsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

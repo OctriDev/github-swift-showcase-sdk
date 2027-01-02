@@ -3,33 +3,21 @@
 
 import Foundation
 
-// Repos domain models
-
 public typealias CodeFrequencyStat = [Int]
 
 public typealias WaitTimer = Int
 
 /// An SSH key granting access to a single repository.
-public struct DeployKey: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct DeployKey: Codable, Sendable, SdkResource {
     public var id: Int
-    /// Required `string` value serialized in the `key` wire field.
     public var key: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `boolean` value serialized in the `verified` wire field.
     public var verified: Bool
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `boolean` value serialized in the `read_only` wire field.
     public var readOnly: Bool
-    /// Optional `string` value serialized in the `added_by` wire field.
     public var addedBy: String?
-    /// Optional `date-time`-formatted value serialized in the `last_used` wire field.
     public var lastUsed: Date?
-    /// Optional `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool?
     public var sdkResource = SdkResourceContext()
 
@@ -93,17 +81,11 @@ extension DeployKey {
     }
 }
 
-/// Optional object value serialized in the `verification` wire field.
-public struct FileCommitCommitVerification: Codable {
-    /// Optional `boolean` value serialized in the `verified` wire field.
+public struct FileCommitCommitVerification: Codable, Sendable {
     public var verified: Bool?
-    /// Optional `string` value serialized in the `reason` wire field.
     public var reason: String?
-    /// Optional `string` value serialized in the `signature` wire field.
     public var signature: String?
-    /// Optional `string` value serialized in the `payload` wire field.
     public var payload: String?
-    /// Optional `string` value serialized in the `verified_at` wire field.
     public var verifiedAt: String?
 
     enum CodingKeys: String, CodingKey {
@@ -140,13 +122,9 @@ extension FileCommitCommitVerification {
     }
 }
 
-/// Optional object value serialized in the `_links` wire field.
-public struct FileCommitContentLinks: Codable {
-    /// Optional `string` value serialized in the `self` wire field.
+public struct FileCommitContentLinks: Codable, Sendable {
     public var `self`: String?
-    /// Optional `string` value serialized in the `git` wire field.
     public var git: String?
-    /// Optional `string` value serialized in the `html` wire field.
     public var html: String?
 
     enum CodingKeys: String, CodingKey {
@@ -171,13 +149,9 @@ extension FileCommitContentLinks {
     }
 }
 
-/// Optional object value serialized in the `committer` wire field.
-public struct FileCommitCommitCommitter: Codable {
-    /// Optional `string` value serialized in the `date` wire field.
+public struct FileCommitCommitCommitter: Codable, Sendable {
     public var date: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
 
     enum CodingKeys: String, CodingKey {
@@ -203,7 +177,7 @@ extension FileCommitCommitCommitter {
 }
 
 /// A GitHub App that is providing a custom deployment protection rule.
-public struct CustomDeploymentRuleApp: Codable {
+public struct CustomDeploymentRuleApp: Codable, Sendable {
     /// The unique identifier of the deployment protection rule integration.
     /// - Example: 3515
     public var id: Int
@@ -242,11 +216,8 @@ extension CustomDeploymentRuleApp {
     }
 }
 
-/// Optional object value serialized in the `tree` wire field.
-public struct FileCommitCommitTree: Codable {
-    /// Optional `string` value serialized in the `url` wire field.
+public struct FileCommitCommitTree: Codable, Sendable {
     public var url: String?
-    /// Optional `string` value serialized in the `sha` wire field.
     public var sha: String?
 
     enum CodingKeys: String, CodingKey {
@@ -269,10 +240,8 @@ extension FileCommitCommitTree {
 }
 
 /// File Commit
-public struct FileCommit: Codable, SdkResource {
-    /// Required object value serialized in the `content` wire field.
+public struct FileCommit: Codable, Sendable, SdkResource {
     public var content: FileCommitContent?
-    /// Required object value serialized in the `commit` wire field.
     public var commit: FileCommitCommit
     public var sdkResource = SdkResourceContext()
 
@@ -295,13 +264,9 @@ extension FileCommit {
     }
 }
 
-/// Required object value serialized in the `parents[]` wire field.
-public struct FileCommitCommitParentsItem: Codable {
-    /// Optional `string` value serialized in the `url` wire field.
+public struct FileCommitCommitParentsItem: Codable, Sendable {
     public var url: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `sha` wire field.
     public var sha: String?
 
     enum CodingKeys: String, CodingKey {
@@ -326,27 +291,16 @@ extension FileCommitCommitParentsItem {
     }
 }
 
-/// Required object value serialized in the `content` wire field.
-public struct FileCommitContent: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct FileCommitContent: Codable, Sendable {
     public var name: String?
-    /// Optional `string` value serialized in the `path` wire field.
     public var path: String?
-    /// Optional `string` value serialized in the `sha` wire field.
     public var sha: String?
-    /// Optional `integer` value serialized in the `size` wire field.
     public var size: Int?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `git_url` wire field.
     public var gitUrl: String?
-    /// Optional `string` value serialized in the `download_url` wire field.
     public var downloadUrl: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional object value serialized in the `_links` wire field.
     public var links: FileCommitContentLinks?
 
     enum CodingKeys: String, CodingKey {
@@ -404,8 +358,7 @@ extension FileCommitContent {
 }
 
 /// An autolink reference.
-public struct Autolink: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct Autolink: Codable, Sendable, SdkResource {
     /// - Example: 3
     public var id: Int
     /// The prefix of a key that is linkified.
@@ -418,7 +371,6 @@ public struct Autolink: Codable, SdkResource {
     /// matches numeric characters.
     /// - Example: true
     public var isAlphanumeric: Bool
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     public var sdkResource = SdkResourceContext()
 
@@ -456,13 +408,9 @@ extension Autolink {
     }
 }
 
-/// Typed representation of the `Traffic` API schema.
-public struct Traffic: Codable {
-    /// Required `date-time`-formatted value serialized in the `timestamp` wire field.
+public struct Traffic: Codable, Sendable {
     public var timestamp: Date
-    /// Required `integer` value serialized in the `uniques` wire field.
     public var uniques: Int
-    /// Required `integer` value serialized in the `count` wire field.
     public var count: Int
 
     enum CodingKeys: String, CodingKey {
@@ -489,13 +437,9 @@ extension Traffic {
     }
 }
 
-/// Optional object value serialized in the `author` wire field.
-public struct FileCommitCommitAuthor: Codable {
-    /// Optional `string` value serialized in the `date` wire field.
+public struct FileCommitCommitAuthor: Codable, Sendable {
     public var date: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
 
     enum CodingKeys: String, CodingKey {
@@ -521,8 +465,7 @@ extension FileCommitCommitAuthor {
 }
 
 /// A topic aggregates entities that are related to a subject.
-public struct Topic: Codable, SdkResource {
-    /// Required array value serialized in the `names` wire field.
+public struct Topic: Codable, Sendable, SdkResource {
     public var names: [String]
     public var sdkResource = SdkResourceContext()
 
@@ -542,27 +485,16 @@ extension Topic {
     }
 }
 
-/// Required object value serialized in the `commit` wire field.
-public struct FileCommitCommit: Codable {
-    /// Optional `string` value serialized in the `sha` wire field.
+public struct FileCommitCommit: Codable, Sendable {
     public var sha: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional object value serialized in the `author` wire field.
     public var author: FileCommitCommitAuthor?
-    /// Optional object value serialized in the `committer` wire field.
     public var committer: FileCommitCommitCommitter?
-    /// Optional `string` value serialized in the `message` wire field.
     public var message: String?
-    /// Optional object value serialized in the `tree` wire field.
     public var tree: FileCommitCommitTree?
-    /// Optional array value serialized in the `parents` wire field.
     public var parents: [FileCommitCommitParentsItem]?
-    /// Optional object value serialized in the `verification` wire field.
     public var verification: FileCommitCommitVerification?
 
     enum CodingKeys: String, CodingKey {

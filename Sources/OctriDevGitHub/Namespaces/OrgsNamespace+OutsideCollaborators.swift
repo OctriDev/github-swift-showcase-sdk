@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// List all users who are outside collaborators of an organization.
+    /// List all users who are outside collaborators of an organization.
     public func listOutsideCollaborators(
         org: String,
         filter: OrgsListOutsideCollaboratorsFilter? = nil,
@@ -26,11 +26,29 @@ extension OrgsNamespace {
         )
     }
 
-/// When an organization member is converted to an outside collaborator, they'll only have access to the repositories
-/// that their current team membership allows. The user will no longer be a member of the organization. For more
-/// information, see "Converting an organization member to an outside collaborator". Converting an organization member
-/// to an outside collaborator may be restricted by enterprise administrators. For more information, see "Enforcing
-/// repository management policies in your enterprise."
+    /// List all users who are outside collaborators of an organization.
+    public func listOutsideCollaboratorsPaginated(
+        org: String,
+        filter: OrgsListOutsideCollaboratorsFilter? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return OrgsMethods.orgsListOutsideCollaboratorsPaginated(
+            config: config,
+            org: org,
+            filter: filter,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// When an organization member is converted to an outside collaborator, they'll only have access to the
+    /// repositories that their current team membership allows. The user will no longer be a member of the organization.
+    /// For more information, see "Converting an organization member to an outside collaborator". Converting an
+    /// organization member to an outside collaborator may be restricted by enterprise administrators. For more
+    /// information, see "Enforcing repository management policies in your enterprise."
     public func convertMemberToOutsideCollaborator(
         org: String,
         username: String,
@@ -46,7 +64,7 @@ extension OrgsNamespace {
         )
     }
 
-/// Removing a user from this list will remove them from all the organization's repositories.
+    /// Removing a user from this list will remove them from all the organization's repositories.
     @discardableResult
     public func removeOutsideCollaborator(
         org: String,

@@ -10,7 +10,7 @@ import Foundation
 public enum IssuesMethods {}
 
 extension IssuesMethods {
-    public struct IssuesListOptions: Codable {
+    public struct IssuesListOptions: Codable, Sendable {
         public var filter: IssuesListFilter?
         public var state: IssuesListState?
         public var labels: String?
@@ -118,5 +118,79 @@ extension IssuesMethods {
         options: requestOptions,
         errors: ["404": BasicError.self, "422": ValidationError.self])
         return responseEnvelope.sdkResources()
+    }
+
+    /// Lists issues assigned to the authenticated user across repositories the user can access, including owned,
+    /// member, and organization repositories. Use `filter`, `state`, and `labels` to narrow the results, and use `page`
+    /// and `per_page` to paginate the results. Responses can include pull requests; identify them by the `pull_request`
+    /// key, and use the pull requests endpoint to retrieve a pull request ID.
+    ///
+    /// List issues assigned to the authenticated user across all visible repositories including owned repositories,
+    /// member repositories, and organization repositories. You can use the `filter` query parameter to fetch issues
+    /// that are not necessarily assigned to you. > [!NOTE] > GitHub's REST API considers every pull request an issue,
+    /// but not every issue is a pull request. For this reason, "Issues" endpoints may return both issues and pull
+    /// requests in the response. You can identify pull requests by the `pull_request` key. Be aware that the `id` of a
+    /// pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull request id, use the
+    /// "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)" endpoint. This endpoint
+    /// supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - filter: Indicates which sorts of issues to return. `assigned` means issues
+    ///     assigned to you. `created` means issues created by you. `mentioned` means
+    ///     issues mentioning you. `subscribed` means issues you're subscribed to
+    ///     updates for. `all` or `repos` means all issues you can see, regardless of
+    ///     participation or creation.
+    ///   - state: Indicates the state of the issues to return.
+    ///   - labels: A list of comma separated label names. Example: `bug,ui,@high`
+    ///   - sort: What to sort results by.
+    ///   - direction: The direction to sort the results by.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListPaginated(
+        config: ClientConfig,
+        options: IssuesListOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Issue, Swift.Error> {
+        sdkItems(issuesListPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
+    }
+
+    public struct IssuesListPage: Sendable {
+        public let data: [Issue]
+        public let items: [Issue]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListPages(
+        config: ClientConfig,
+        options: IssuesListOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await issuesList(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

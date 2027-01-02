@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension UsersNamespace {
-/// Lists the people who the specified user follows. If the specified user has a private profile, this endpoint returns
-/// an empty list unless the request is authenticated as that user. A request authenticated as the specified user
-/// returns the list even if the token has no OAuth scopes.
+    /// Lists the people who the specified user follows. If the specified user has a private profile, this endpoint
+    /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
+    /// user returns the list even if the token has no OAuth scopes.
     public func listFollowingForUser(
         username: String,
         perPage: Int? = nil,
@@ -26,8 +26,26 @@ extension UsersNamespace {
         )
     }
 
-/// Checks whether one GitHub user follows another user. Use `username` and `target_user` to identify the follower and
-/// the account being checked.
+    /// Lists the people who the specified user follows. If the specified user has a private profile, this endpoint
+    /// returns an empty list unless the request is authenticated as that user. A request authenticated as the specified
+    /// user returns the list even if the token has no OAuth scopes.
+    public func listFollowingForUserPaginated(
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return UsersMethods.usersListFollowingForUserPaginated(
+            config: config,
+            username: username,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Checks whether one GitHub user follows another user. Use `username` and `target_user` to identify the follower
+    /// and the account being checked.
     @discardableResult
     public func checkFollowingForUser(
         username: String,

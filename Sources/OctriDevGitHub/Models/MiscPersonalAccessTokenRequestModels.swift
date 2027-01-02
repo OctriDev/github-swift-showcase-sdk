@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Misc domain models
-
 /// Details of a Personal Access Token Request.
-public struct PersonalAccessTokenRequest: Codable {
+public struct PersonalAccessTokenRequest: Codable, Sendable {
     /// Unique identifier of the request for access via fine-grained personal access token. Used as the
     /// `pat_request_id` parameter in the list and review API calls.
     public var id: Int
@@ -116,14 +114,12 @@ extension PersonalAccessTokenRequest {
 /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured on an
 /// enterprise account or an organization that's part of an enterprise account. For more information, see "About
 /// enterprise accounts."
-public struct EnterpriseWebhooks: Codable {
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
+public struct EnterpriseWebhooks: Codable, Sendable {
     /// - Example: "https://github.com/enterprises/octo-business"
     public var htmlUrl: String
     /// Unique identifier of the enterprise
     /// - Example: 42
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
     public var nodeId: String
     /// The name of the enterprise.
@@ -132,13 +128,10 @@ public struct EnterpriseWebhooks: Codable {
     /// The slug url identifier for the enterprise.
     /// - Example: "octo-business"
     public var slug: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2019-01-26T19:01:12Z"
     public var createdAt: Date?
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2019-01-26T19:14:43Z"
     public var updatedAt: Date?
-    /// Required `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String
     /// A short description of the enterprise.
     public var description: String?
@@ -222,12 +215,9 @@ extension EnterpriseWebhooks {
 }
 
 /// New requested permissions, categorized by type of permission.
-public struct PersonalAccessTokenRequestPermissionsAdded: Codable {
-    /// Optional object value serialized in the `organization` wire field.
+public struct PersonalAccessTokenRequestPermissionsAdded: Codable, Sendable {
     public var organization: [String: String]?
-    /// Optional object value serialized in the `repository` wire field.
     public var repository: [String: String]?
-    /// Optional object value serialized in the `other` wire field.
     public var other: [String: String]?
 
     enum CodingKeys: String, CodingKey {
@@ -258,7 +248,7 @@ extension PersonalAccessTokenRequestPermissionsAdded {
 
 /// A minimal reference to an issue linked from a timeline event (e.g. sub-issue, parent-issue, or dependency
 /// events).
-public struct IssueReference: Codable {
+public struct IssueReference: Codable, Sendable {
     /// The number of the referenced issue.
     public var number: Int
     /// The title of the referenced issue.
@@ -310,17 +300,11 @@ extension IssueReference {
     }
 }
 
-/// Required object value serialized in the `output` wire field.
-public struct CheckRunWithSimpleCheckSuiteOutput: Codable {
-    /// Required `integer` value serialized in the `annotations_count` wire field.
+public struct CheckRunWithSimpleCheckSuiteOutput: Codable, Sendable {
     public var annotationsCount: Int
-    /// Required `uri`-formatted value serialized in the `annotations_url` wire field.
     public var annotationsUrl: String
-    /// Required `string` value serialized in the `summary` wire field.
     public var summary: String?
-    /// Required `string` value serialized in the `text` wire field.
     public var text: String?
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String?
 
     enum CodingKeys: String, CodingKey {
@@ -355,12 +339,9 @@ extension CheckRunWithSimpleCheckSuiteOutput {
 
 /// Permissions requested, categorized by type of permission. This field incorporates `permissions_added` and
 /// `permissions_upgraded`.
-public struct PersonalAccessTokenRequestPermissionsResult: Codable {
-    /// Optional object value serialized in the `organization` wire field.
+public struct PersonalAccessTokenRequestPermissionsResult: Codable, Sendable {
     public var organization: [String: String]?
-    /// Optional object value serialized in the `repository` wire field.
     public var repository: [String: String]?
-    /// Optional object value serialized in the `other` wire field.
     public var other: [String: String]?
 
     enum CodingKeys: String, CodingKey {
@@ -391,41 +372,29 @@ extension PersonalAccessTokenRequestPermissionsResult {
 
 /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for
 /// an organization, or when the event occurs from activity in a repository owned by an organization.
-public struct OrganizationSimpleWebhooks: Codable {
-    /// Required `string` value serialized in the `login` wire field.
+public struct OrganizationSimpleWebhooks: Codable, Sendable {
     /// - Example: "github"
     public var login: String
-    /// Required `integer` value serialized in the `id` wire field.
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDEyOk9yZ2FuaXphdGlvbjE="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/orgs/github"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `repos_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/repos"
     public var reposUrl: String
-    /// Required `uri`-formatted value serialized in the `events_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/events"
     public var eventsUrl: String
-    /// Required `string` value serialized in the `hooks_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/hooks"
     public var hooksUrl: String
-    /// Required `string` value serialized in the `issues_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/issues"
     public var issuesUrl: String
-    /// Required `string` value serialized in the `members_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/members{/member}"
     public var membersUrl: String
-    /// Required `string` value serialized in the `public_members_url` wire field.
     /// - Example: "https://api.github.com/orgs/github/public_members{/member}"
     public var publicMembersUrl: String
-    /// Required `string` value serialized in the `avatar_url` wire field.
     /// - Example: "https://github.com/images/error/octocat_happy.gif"
     public var avatarUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "A great organization"
     public var description: String?
 
@@ -499,12 +468,9 @@ extension OrganizationSimpleWebhooks {
 
 /// Requested permissions that elevate access for a previously approved request for access, categorized by type of
 /// permission.
-public struct PersonalAccessTokenRequestPermissionsUpgraded: Codable {
-    /// Optional object value serialized in the `organization` wire field.
+public struct PersonalAccessTokenRequestPermissionsUpgraded: Codable, Sendable {
     public var organization: [String: String]?
-    /// Optional object value serialized in the `repository` wire field.
     public var repository: [String: String]?
-    /// Optional object value serialized in the `other` wire field.
     public var other: [String: String]?
 
     enum CodingKeys: String, CodingKey {
@@ -569,7 +535,6 @@ public struct CheckRunWithSimpleCheckSuiteStatus: SdkOpenEnum {
     public static let pending: Self = "pending"
 }
 
-/// Required enumerated value serialized in the `conclusion` wire field.
 public struct CheckRunWithSimpleCheckSuiteConclusion: SdkOpenEnum {
     public let rawValue: String
 
@@ -609,4 +574,26 @@ public struct PersonalAccessTokenRequestRepositorySelection: SdkOpenEnum {
     public static let noneValue: Self = "none"
     public static let all: Self = "all"
     public static let subset: Self = "subset"
+}
+
+/// The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
+/// `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+public struct PullRequestWebhookSquashMergeCommitMessage: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let prBody: Self = "PR_BODY"
+    public static let commitMessages: Self = "COMMIT_MESSAGES"
+    public static let blank: Self = "BLANK"
+}
+
+/// Indicates the alert type of a campaign
+public struct CampaignAlertType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let codeScanning: Self = "code_scanning"
+    public static let secretScanning: Self = "secret_scanning"
 }

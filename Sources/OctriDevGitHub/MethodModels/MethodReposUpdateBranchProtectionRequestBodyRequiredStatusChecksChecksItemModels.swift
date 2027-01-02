@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem: Codable {
+public struct ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem: Codable, Sendable {
     /// The name of the required check
     public var context: String
     /// The ID of the GitHub App that must provide this check. Omit this field to automatically select the GitHub
@@ -35,7 +35,7 @@ extension ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksChecksItem {
 }
 
 /// The source branch and directory used to publish your Pages site.
-public struct ReposCreatePagesSiteRequestBodySource: Codable {
+public struct ReposCreatePagesSiteRequestBodySource: Codable, Sendable {
     /// The repository branch used to publish your site's source files.
     public var branch: String
     /// The repository directory that includes the source files for the Pages site. Allowed paths are `/` or
@@ -73,7 +73,7 @@ public struct ReposCreatePagesSiteRequestBodySourcePath: SdkOpenEnum {
 }
 
 /// The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
-public struct ReposListAttestationsResponseAttestationsItemBundle: Codable {
+public struct ReposListAttestationsResponseAttestationsItemBundle: Codable, Sendable {
     public var mediaType: String?
     public var verificationMaterial: [String: JSONValue]?
     public var dsseEnvelope: [String: JSONValue]?
@@ -109,7 +109,7 @@ extension ReposListAttestationsResponseAttestationsItemBundle {
 /// the repository. For more information, see "Managing security managers in your organization." For example, to
 /// enable GitHub Advanced Security, use this data in the body of the `PATCH` request: `{ "security_and_analysis":
 /// {"advanced_security": { "status":…
-public struct ReposUpdateRequestBodySecurityAndAnalysis: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysis: Codable, Sendable {
     /// Use the `status` property to enable or disable GitHub Advanced Security for this repository. For more
     /// information, see "About GitHub Advanced Security." For standalone Code Scanning or Secret Protection
     /// products, this parameter cannot be used.
@@ -200,7 +200,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysis {
 /// Specify which users, teams, and apps can dismiss pull request reviews. Pass an empty `dismissal_restrictions`
 /// object to disable. User and team `dismissal_restrictions` are only available for organization-owned
 /// repositories. Omit this parameter for personal repositories.
-public struct ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions: Codable {
+public struct ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions: Codable, Sendable {
     /// The list of user `login`s with dismissal access
     public var users: [String]?
     /// The list of team `slug`s with dismissal access
@@ -230,7 +230,7 @@ extension ReposUpdatePullRequestReviewProtectionRequestBodyDismissalRestrictions
     }
 }
 
-public struct ReposListAttestationsResponse: Codable {
+public struct ReposListAttestationsResponse: Codable, Sendable {
     public var attestations: [ReposListAttestationsResponseAttestationsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -250,7 +250,7 @@ extension ReposListAttestationsResponse {
 }
 
 /// Use the `status` property to enable or disable GitHub Code Security for this repository.
-public struct ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity: Codable, Sendable {
     /// Can be `enabled` or `disabled`.
     public var status: String?
 
@@ -270,7 +270,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysisCodeSecurity {
     }
 }
 
-public indirect enum ReposRemoveTeamAccessRestrictionsRequestBody {
+public indirect enum ReposRemoveTeamAccessRestrictionsRequestBody: Sendable {
     case reposRemoveTeamAccessRestrictionsRequestBodyObject(ReposRemoveTeamAccessRestrictionsRequestBodyObject)
     case stringList([String])
 }
@@ -303,7 +303,7 @@ extension ReposRemoveTeamAccessRestrictionsRequestBody: ExpressibleByArrayLitera
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-public struct ReposCreateDeploymentResponse: Codable {
+public struct ReposCreateDeploymentResponse: Codable, Sendable {
     public var message: String?
 
     enum CodingKeys: String, CodingKey {
@@ -325,7 +325,7 @@ extension ReposCreateDeploymentResponse {
 /// Specify which users, teams, and apps can dismiss pull request reviews. Pass an empty `dismissal_restrictions`
 /// object to disable. User and team `dismissal_restrictions` are only available for organization-owned
 /// repositories. Omit this parameter for personal repositories.
-public struct ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions: Codable {
+public struct ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismissalRestrictions: Codable, Sendable {
     /// The list of user `login`s with dismissal access
     public var users: [String]?
     /// The list of team `slug`s with dismissal access
@@ -356,7 +356,7 @@ extension ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsDismis
 }
 
 /// The author of the file. Default: The `committer` or the authenticated user if you omit `committer`.
-public struct ReposCreateOrUpdateFileContentsRequestBodyAuthor: Codable {
+public struct ReposCreateOrUpdateFileContentsRequestBodyAuthor: Codable, Sendable {
     /// The name of the author or committer of the commit. You'll receive a `422` status code if `name` is omitted.
     public var name: String
     /// The email of the author or committer of the commit. You'll receive a `422` status code if `email` is

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionsActionsCache domain models
-
-/// Typed representation of the `ActionsCacheUsageOrgEnterprise` API schema.
-public struct ActionsCacheUsageOrgEnterprise: Codable, SdkResource {
+public struct ActionsCacheUsageOrgEnterprise: Codable, Sendable, SdkResource {
     /// The count of active caches across all repositories of an enterprise or an organization.
     public var totalActiveCachesCount: Int
     /// The total size in bytes of all active cache items across all repositories of an enterprise or an
@@ -34,7 +31,7 @@ extension ActionsCacheUsageOrgEnterprise {
 }
 
 /// GitHub Actions cache retention policy for a repository.
-public struct ActionsCacheRetentionLimitForRepository: Codable, SdkResource {
+public struct ActionsCacheRetentionLimitForRepository: Codable, Sendable, SdkResource {
     /// The maximum number of days to keep caches in this repository.
     /// - Example: 14
     public var maxCacheRetentionDays: Int?
@@ -57,7 +54,7 @@ extension ActionsCacheRetentionLimitForRepository {
 }
 
 /// GitHub Actions cache retention policy for an organization.
-public struct ActionsCacheRetentionLimitForOrganization: Codable, SdkResource {
+public struct ActionsCacheRetentionLimitForOrganization: Codable, Sendable, SdkResource {
     /// For repositories in this organization, the maximum duration, in days, for which caches in a repository may
     /// be retained.
     /// - Example: 14
@@ -80,27 +77,19 @@ extension ActionsCacheRetentionLimitForOrganization {
     }
 }
 
-/// Required object value serialized in the `actions_caches[]` wire field.
-public struct ActionsCacheListActionsCachesItem: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct ActionsCacheListActionsCachesItem: Codable, Sendable {
     /// - Example: 2
     public var id: Int?
-    /// Optional `string` value serialized in the `ref` wire field.
     /// - Example: "refs/heads/main"
     public var ref: String?
-    /// Optional `string` value serialized in the `key` wire field.
     /// - Example: "Linux-node-958aff96db2d75d67787d1e634ae70b659de937b"
     public var key: String?
-    /// Optional `string` value serialized in the `version` wire field.
     /// - Example: "73885106f58cc52a7df9ec4d4a5622a5614813162cb516c759a30af6bf56e6f0"
     public var version: String?
-    /// Optional `date-time`-formatted value serialized in the `last_accessed_at` wire field.
     /// - Example: "2019-01-24T22:45:36.000Z"
     public var lastAccessedAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2019-01-24T22:45:36.000Z"
     public var createdAt: Date?
-    /// Optional `integer` value serialized in the `size_in_bytes` wire field.
     /// - Example: 1024
     public var sizeInBytes: Int?
 
@@ -159,7 +148,7 @@ extension ActionsCacheListActionsCachesItem {
 }
 
 /// GitHub Actions Cache Usage by repository.
-public struct ActionsCacheUsageByRepository: Codable, SdkResource {
+public struct ActionsCacheUsageByRepository: Codable, Sendable, SdkResource {
     /// The repository owner and name for the cache usage being shown.
     /// - Example: "octo-org/Hello-World"
     public var fullName: String
@@ -194,7 +183,7 @@ extension ActionsCacheUsageByRepository {
 }
 
 /// GitHub Actions cache storage policy for an enterprise.
-public struct ActionsCacheStorageLimitForEnterprise: Codable, SdkResource {
+public struct ActionsCacheStorageLimitForEnterprise: Codable, Sendable, SdkResource {
     /// For repositories & organizations in an enterprise, the maximum size limit for the sum of all caches in a
     /// repository, in gigabytes.
     /// - Example: 10
@@ -218,7 +207,7 @@ extension ActionsCacheStorageLimitForEnterprise {
 }
 
 /// GitHub Actions cache storage policy for an organization.
-public struct ActionsCacheStorageLimitForOrganization: Codable, SdkResource {
+public struct ActionsCacheStorageLimitForOrganization: Codable, Sendable, SdkResource {
     /// For repositories in the organization, the maximum size limit for the sum of all caches in a repository, in
     /// gigabytes.
     /// - Example: 10
@@ -242,7 +231,7 @@ extension ActionsCacheStorageLimitForOrganization {
 }
 
 /// GitHub Actions cache retention policy for an enterprise.
-public struct ActionsCacheRetentionLimitForEnterprise: Codable, SdkResource {
+public struct ActionsCacheRetentionLimitForEnterprise: Codable, Sendable, SdkResource {
     /// For repositories & organizations in an enterprise, the maximum duration, in days, for which caches in a
     /// repository may be retained.
     /// - Example: 14
@@ -266,7 +255,7 @@ extension ActionsCacheRetentionLimitForEnterprise {
 }
 
 /// Repository actions caches
-public struct ActionsCacheList: Codable, SdkResource {
+public struct ActionsCacheList: Codable, Sendable, SdkResource {
     /// Total number of caches
     /// - Example: 2
     public var totalCount: Int
@@ -294,7 +283,7 @@ extension ActionsCacheList {
 }
 
 /// GitHub Actions cache storage policy for a repository.
-public struct ActionsCacheStorageLimitForRepository: Codable, SdkResource {
+public struct ActionsCacheStorageLimitForRepository: Codable, Sendable, SdkResource {
     /// The maximum total cache size for this repository, in gigabytes.
     /// - Example: 10
     public var maxCacheSizeGb: Int?

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum ActivityListReposStarredByUserResponse {
+public indirect enum ActivityListReposStarredByUserResponse: Sendable {
     case starredRepositoryList([StarredRepository])
     case repositoryList([Repository])
 }
@@ -36,7 +36,7 @@ extension ActivityListReposStarredByUserResponse: Codable {
     }
 }
 
-public struct ActivityGetStargazerCountForRepoResponse: Codable {
+public struct ActivityGetStargazerCountForRepoResponse: Codable, Sendable {
     /// - Example: 42
     public var count: Int
 
@@ -74,7 +74,7 @@ extension ActivityGetStargazerCountForRepoResponse {
     }
 }
 
-public struct ActivityMarkRepoNotificationsAsReadResponse: Codable {
+public struct ActivityMarkRepoNotificationsAsReadResponse: Codable, Sendable {
     public var message: String?
     public var url: String?
 
@@ -97,7 +97,7 @@ extension ActivityMarkRepoNotificationsAsReadResponse {
     }
 }
 
-public indirect enum ActivityListStargazersForRepoResponse {
+public indirect enum ActivityListStargazersForRepoResponse: Sendable {
     case simpleUserList([SimpleUser])
     case stargazerList([Stargazer])
 }
@@ -126,7 +126,7 @@ extension ActivityListStargazersForRepoResponse: Codable {
     }
 }
 
-public struct ActivityMarkNotificationsAsReadResponse: Codable {
+public struct ActivityMarkNotificationsAsReadResponse: Codable, Sendable {
     public var message: String?
 
     enum CodingKeys: String, CodingKey {

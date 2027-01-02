@@ -31,6 +31,7 @@ extension TeamsMethods {
     ///   - role: The role that this user should have in the team.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func teamsAddOrUpdateMembershipForUserLegacy(
         config: ClientConfig,
         teamId: Int,
@@ -75,6 +76,7 @@ extension TeamsMethods {
     ///   - username: The handle for the GitHub user account.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func teamsRemoveMembershipForUserLegacy(
         config: ClientConfig,
         teamId: Int,

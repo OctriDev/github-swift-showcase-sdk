@@ -8,15 +8,15 @@ import Foundation
 #endif
 
 extension IssuesNamespace {
-/// You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
-/// issue, but not every issue is a pull request. By default, issue comments are ordered by ascending ID. This endpoint
-/// supports the following custom media types. For more information, see "Media types." -
-/// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
-/// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text only
-/// representation of the markdown body. Response will include `body_text`. - **`application/vnd.github.html+json`**:
-/// Returns HTML rendered from the body's markdown. Response will include `body_html`. -
-/// **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`,
-/// `body_text`, and `body_html`.
+    /// You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
+    /// issue, but not every issue is a pull request. By default, issue comments are ordered by ascending ID. This
+    /// endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
     public func listCommentsForRepo(
         owner: String,
         repo: String,
@@ -40,14 +40,46 @@ extension IssuesNamespace {
         )
     }
 
-/// You can use the REST API to get comments on issues and pull requests. Every pull request is an issue, but not every
-/// issue is a pull request. This endpoint supports the following custom media types. For more information, see "Media
-/// types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This
-/// is the default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
-/// only representation of the markdown body. Response will include `body_text`. -
-/// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-/// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will
-/// include `body`, `body_text`, and `body_html`.
+    /// You can use the REST API to list comments on issues and pull requests for a repository. Every pull request is an
+    /// issue, but not every issue is a pull request. By default, issue comments are ordered by ascending ID. This
+    /// endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
+    public func listCommentsForRepoPaginated(
+        owner: String,
+        repo: String,
+        sort: AppsListAccountsForPlanSort? = nil,
+        direction: IssuesListCommentsForRepoDirection? = nil,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssueComment, Swift.Error> {
+        return IssuesMethods.issuesListCommentsForRepoPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            sort: sort,
+            direction: direction,
+            since: since,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// You can use the REST API to get comments on issues and pull requests. Every pull request is an issue, but not
+    /// every issue is a pull request. This endpoint supports the following custom media types. For more information,
+    /// see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+    /// `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will
+    /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+    /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
+    /// representations. Response will include `body`, `body_text`, and `body_html`.
     public func getComment(
         owner: String,
         repo: String,
@@ -63,14 +95,14 @@ extension IssuesNamespace {
         )
     }
 
-/// You can use the REST API to update comments on issues and pull requests. Every pull request is an issue, but not
-/// every issue is a pull request. This endpoint supports the following custom media types. For more information, see
-/// "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`.
-/// This is the default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a
-/// text only representation of the markdown body. Response will include `body_text`. -
-/// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
-/// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will
-/// include `body`, `body_text`, and `body_html`.
+    /// You can use the REST API to update comments on issues and pull requests. Every pull request is an issue, but not
+    /// every issue is a pull request. This endpoint supports the following custom media types. For more information,
+    /// see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include
+    /// `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will
+    /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown.
+    /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
+    /// representations. Response will include `body`, `body_text`, and `body_html`.
     public func updateComment(
         owner: String,
         repo: String,
@@ -88,8 +120,8 @@ extension IssuesNamespace {
         )
     }
 
-/// You can use the REST API to delete comments on issues and pull requests. Every pull request is an issue, but not
-/// every issue is a pull request.
+    /// You can use the REST API to delete comments on issues and pull requests. Every pull request is an issue, but not
+    /// every issue is a pull request.
     @discardableResult
     public func deleteComment(
         owner: String,
@@ -106,8 +138,8 @@ extension IssuesNamespace {
         )
     }
 
-/// Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to identify the comment to
-/// pin. The response includes the comment and details about who pinned it and when.
+    /// Pins an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to identify the comment
+    /// to pin. The response includes the comment and details about who pinned it and when.
     ///
     /// You can use the REST API to pin comments on issues. This endpoint supports the following custom media types. For
     /// more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns the raw markdown body.
@@ -131,8 +163,8 @@ extension IssuesNamespace {
         )
     }
 
-/// Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to identify
-/// the comment whose pin you want to remove.
+    /// Removes the pin from an issue comment in the specified repository. Use `owner`, `repo`, and `comment_id` to
+    /// identify the comment whose pin you want to remove.
     ///
     /// You can use the REST API to unpin comments on issues.
     @discardableResult
@@ -151,9 +183,9 @@ extension IssuesNamespace {
         )
     }
 
-/// Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to filter
-/// by update time and `page` with `per_page` to paginate results; the response can include raw Markdown, plain text, or
-/// rendered HTML according to the requested media type.
+    /// Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
+    /// filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
+    /// plain text, or rendered HTML according to the requested media type.
     ///
     /// You can use the REST API to list comments on issues and pull requests. Every pull request is an issue, but not
     /// every issue is a pull request. Issue comments are ordered by ascending ID. This endpoint supports the following
@@ -183,10 +215,45 @@ extension IssuesNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Creates a comment on an issue or pull request in a repository. Provide the comment contents in `body`; creating a
-/// comment triggers notifications, and creating content too quickly may result in secondary rate limiting. The response
-/// can include raw Markdown, plain text, or rendered HTML according to the requested media type.
+extension IssuesNamespace {
+    /// Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
+    /// filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
+    /// plain text, or rendered HTML according to the requested media type.
+    ///
+    /// You can use the REST API to list comments on issues and pull requests. Every pull request is an issue, but not
+    /// every issue is a pull request. Issue comments are ordered by ascending ID. This endpoint supports the following
+    /// custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns
+    /// the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media
+    /// type. - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the
+    /// body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text,
+    /// and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    public func listCommentsPaginated(
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssueComment, Swift.Error> {
+        return IssuesMethods.issuesListCommentsPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            issueNumber: issueNumber,
+            since: since,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a comment on an issue or pull request in a repository. Provide the comment contents in `body`; creating
+    /// a comment triggers notifications, and creating content too quickly may result in secondary rate limiting. The
+    /// response can include raw Markdown, plain text, or rendered HTML according to the requested media type.
     ///
     /// You can use the REST API to create comments on issues and pull requests. Every pull request is an issue, but not
     /// every issue is a pull request. This endpoint triggers notifications. Creating content too quickly using this

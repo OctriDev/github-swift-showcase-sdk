@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ActionsNamespace {
-/// Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
-/// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
-/// to use this endpoint. If the repository is private, the `repo` scope is also required.
+    /// Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+    /// scope to use this endpoint. If the repository is private, the `repo` scope is also required.
     public func listSelfHostedRunnersForOrg(
         org: String,
         name: String? = nil,
@@ -28,10 +28,30 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version and the
-/// dates when registration and runtime support will end. Authenticated users must have admin access to the organization
-/// to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
-/// endpoint.
+    /// Lists all self-hosted runners configured in an organization. Authenticated users must have admin access to the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+    /// scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+    public func listSelfHostedRunnersForOrgPaginated(
+        org: String,
+        name: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Runner, Swift.Error> {
+        return ActionsMethods.actionsListSelfHostedRunnersForOrgPaginated(
+            config: config,
+            org: org,
+            name: name,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets the end-of-life schedule for a specific runner version in an organization. Returns the runner version and
+    /// the dates when registration and runtime support will end. Authenticated users must have admin access to the
+    /// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
+    /// scope to use this endpoint.
     public func getRunnerVersionDeprecationForOrg(
         org: String,
         version: String,
@@ -45,9 +65,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Lists binaries for the runner application that you can download and run. Authenticated users must have admin access
-/// to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-/// scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+    /// Lists binaries for the runner application that you can download and run. Authenticated users must have admin
+    /// access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
     public func listRunnerApplicationsForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
@@ -59,10 +79,10 @@ extension ActionsNamespace {
         )
     }
 
-/// Generates a configuration that can be passed to the runner application at startup. The authenticated user must have
-/// admin access to the organization. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use
-/// this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope
-/// to use this endpoint.
+    /// Generates a configuration that can be passed to the runner application at startup. The authenticated user must
+    /// have admin access to the organization. OAuth tokens and personal access tokens (classic) need the`admin:org`
+    /// scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need
+    /// the `repo` scope to use this endpoint.
     public func generateRunnerJitconfigForOrg(
         org: String,
         name: String,
@@ -82,12 +102,12 @@ extension ActionsNamespace {
         )
     }
 
-/// Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
-/// replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
-/// self-hosted runner: ``` ./config.sh --url https://github.com/octo-org --token TOKEN ``` Authenticated users must
-/// have admin access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need
-/// the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access tokens
-/// (classic) need the `repo` scope to use this endpoint.
+    /// Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
+    /// replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
+    /// self-hosted runner: ``` ./config.sh --url https://github.com/octo-org --token TOKEN ``` Authenticated users must
+    /// have admin access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic)
+    /// need the`admin:org` scope to use this endpoint. If the repository is private, OAuth tokens and personal access
+    /// tokens (classic) need the `repo` scope to use this endpoint.
     public func createRegistrationTokenForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
@@ -99,12 +119,13 @@ extension ActionsNamespace {
         )
     }
 
-/// Returns a token that you can pass to the `config` script to remove a self-hosted runner from an organization. The
-/// token expires after one hour. For example, you can replace `TOKEN` in the following example with the registration
-/// token provided by this endpoint to remove your self-hosted runner from an organization: ``` ./config.sh remove
-/// --token TOKEN ``` Authenticated users must have admin access to the organization to use this endpoint. OAuth tokens
-/// and personal access tokens (classic) need the`admin:org` scope to use this endpoint. If the repository is private,
-/// OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Returns a token that you can pass to the `config` script to remove a self-hosted runner from an organization.
+    /// The token expires after one hour. For example, you can replace `TOKEN` in the following example with the
+    /// registration token provided by this endpoint to remove your self-hosted runner from an organization: ```
+    /// ./config.sh remove --token TOKEN ``` Authenticated users must have admin access to the organization to use this
+    /// endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to use this endpoint. If
+    /// the repository is private, OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
+    /// endpoint.
     public func createRemoveTokenForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
@@ -116,9 +137,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets a specific self-hosted runner configured in an organization. Authenticated users must have admin access to the
-/// organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope
-/// to use this endpoint. If the repository is private, the `repo` scope is also required.
+    /// Gets a specific self-hosted runner configured in an organization. Authenticated users must have admin access to
+    /// the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
     public func getSelfHostedRunnerForOrg(
         org: String,
         runnerId: Int,
@@ -131,12 +152,14 @@ extension ActionsNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Forces the removal of a self-hosted runner from an organization. You can use this endpoint to completely remove the
-/// runner when the machine you were using no longer exists. Authenticated users must have admin access to the
-/// organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org` scope to
-/// use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the `repo`
-/// scope to use this endpoint.
+extension ActionsNamespace {
+    /// Forces the removal of a self-hosted runner from an organization. You can use this endpoint to completely remove
+    /// the runner when the machine you were using no longer exists. Authenticated users must have admin access to the
+    /// organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the`admin:org` scope
+    /// to use this endpoint. If the repository is private, OAuth tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint.
     @discardableResult
     public func deleteSelfHostedRunnerFromOrg(
         org: String,
@@ -150,12 +173,10 @@ extension ActionsNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension ActionsNamespace {
-/// Lists all labels for a self-hosted runner configured in an organization. Authenticated users must have admin access
-/// to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org`
-/// scope to use this endpoint. If the repository is private, the `repo` scope is also required.
+    /// Lists all labels for a self-hosted runner configured in an organization. Authenticated users must have admin
+    /// access to the organization to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `admin:org` scope to use this endpoint. If the repository is private, the `repo` scope is also required.
     public func listLabelsForSelfHostedRunnerForOrg(
         org: String,
         runnerId: Int,
@@ -169,9 +190,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Adds custom labels to a self-hosted runner configured in an organization. Authenticated users must have admin access
-/// to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the `admin:org`
-/// scope to use this endpoint.
+    /// Adds custom labels to a self-hosted runner configured in an organization. Authenticated users must have admin
+    /// access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the
+    /// `admin:org` scope to use this endpoint.
     public func addCustomLabelsToSelfHostedRunnerForOrg(
         org: String,
         runnerId: Int,
@@ -187,10 +208,10 @@ extension ActionsNamespace {
         )
     }
 
-/// Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in an
-/// organization. Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens
-/// and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
-/// the `repo` scope is also required.
+    /// Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in
+    /// an organization. Authenticated users must have admin access to the organization to use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository
+    /// is private, the `repo` scope is also required.
     public func setCustomLabelsForSelfHostedRunnerForOrg(
         org: String,
         runnerId: Int,
@@ -206,10 +227,10 @@ extension ActionsNamespace {
         )
     }
 
-/// Remove all custom labels from a self-hosted runner configured in an organization. Returns the remaining read-only
-/// labels from the runner. Authenticated users must have admin access to the organization to use this endpoint. OAuth
-/// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository
-/// is private, the `repo` scope is also required.
+    /// Remove all custom labels from a self-hosted runner configured in an organization. Returns the remaining
+    /// read-only labels from the runner. Authenticated users must have admin access to the organization to use this
+    /// endpoint. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// If the repository is private, the `repo` scope is also required.
     public func removeAllCustomLabelsFromSelfHostedRunnerForOrg(
         org: String,
         runnerId: Int,
@@ -223,11 +244,11 @@ extension ActionsNamespace {
         )
     }
 
-/// Remove a custom label from a self-hosted runner configured in an organization. Returns the remaining labels from the
-/// runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
-/// Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens and personal
-/// access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private, the `repo`
-/// scope is also required.
+    /// Remove a custom label from a self-hosted runner configured in an organization. Returns the remaining labels from
+    /// the runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
+    /// Authenticated users must have admin access to the organization to use this endpoint. OAuth app tokens and
+    /// personal access tokens (classic) need the `admin:org` scope to use this endpoint. If the repository is private,
+    /// the `repo` scope is also required.
     public func removeCustomLabelFromSelfHostedRunnerForOrg(
         org: String,
         runnerId: Int,
@@ -243,9 +264,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
-/// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-/// this endpoint.
+    /// Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
+    /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+    /// use this endpoint.
     public func listSelfHostedRunnersForRepo(
         owner: String,
         repo: String,
@@ -265,10 +286,34 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets the end-of-life schedule for a specific runner version in a repository. Returns the runner version and the
-/// dates when registration and runtime support will end. Authenticated users must have admin access to the repository
-/// to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this
-/// endpoint.
+    /// Lists all self-hosted runners configured in a repository. Authenticated users must have admin access to the
+    /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+    /// use this endpoint.
+    public func listSelfHostedRunnersForRepoPaginated(
+        owner: String,
+        repo: String,
+        name: String? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Runner, Swift.Error> {
+        return ActionsMethods.actionsListSelfHostedRunnersForRepoPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            name: name,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+}
+
+extension ActionsNamespace {
+    /// Gets the end-of-life schedule for a specific runner version in a repository. Returns the runner version and the
+    /// dates when registration and runtime support will end. Authenticated users must have admin access to the
+    /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+    /// use this endpoint.
     public func getRunnerVersionDeprecationForRepo(
         owner: String,
         repo: String,
@@ -284,9 +329,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Lists binaries for the runner application that you can download and run. Authenticated users must have admin access
-/// to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope
-/// to use this endpoint.
+    /// Lists binaries for the runner application that you can download and run. Authenticated users must have admin
+    /// access to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint.
     public func listRunnerApplicationsForRepo(
         owner: String,
         repo: String,
@@ -299,12 +344,10 @@ extension ActionsNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension ActionsNamespace {
-/// Generates a configuration that can be passed to the runner application at startup. The authenticated user must have
-/// admin access to the repository. OAuth tokens and personal access tokens (classic) need the`repo` scope to use this
-/// endpoint.
+    /// Generates a configuration that can be passed to the runner application at startup. The authenticated user must
+    /// have admin access to the repository. OAuth tokens and personal access tokens (classic) need the`repo` scope to
+    /// use this endpoint.
     public func generateRunnerJitconfigForRepo(
         owner: String,
         repo: String,
@@ -326,11 +369,11 @@ extension ActionsNamespace {
         )
     }
 
-/// Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
-/// replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
-/// self-hosted runner: ``` ./config.sh --url https://github.com/octo-org --token TOKEN ``` Authenticated users must
-/// have admin access to the repository to use this endpoint. OAuth tokens and personal access tokens (classic) need the
-/// `repo` scope to use this endpoint.
+    /// Returns a token that you can pass to the `config` script. The token expires after one hour. For example, you can
+    /// replace `TOKEN` in the following example with the registration token provided by this endpoint to configure your
+    /// self-hosted runner: ``` ./config.sh --url https://github.com/octo-org --token TOKEN ``` Authenticated users must
+    /// have admin access to the repository to use this endpoint. OAuth tokens and personal access tokens (classic) need
+    /// the `repo` scope to use this endpoint.
     public func createRegistrationTokenForRepo(
         owner: String,
         repo: String,
@@ -344,11 +387,11 @@ extension ActionsNamespace {
         )
     }
 
-/// Returns a token that you can pass to the `config` script to remove a self-hosted runner from an repository. The
-/// token expires after one hour. For example, you can replace `TOKEN` in the following example with the registration
-/// token provided by this endpoint to remove your self-hosted runner from an organization: ``` ./config.sh remove
-/// --token TOKEN ``` Authenticated users must have admin access to the repository to use this endpoint. OAuth tokens
-/// and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Returns a token that you can pass to the `config` script to remove a self-hosted runner from an repository. The
+    /// token expires after one hour. For example, you can replace `TOKEN` in the following example with the
+    /// registration token provided by this endpoint to remove your self-hosted runner from an organization: ```
+    /// ./config.sh remove --token TOKEN ``` Authenticated users must have admin access to the repository to use this
+    /// endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     public func createRemoveTokenForRepo(
         owner: String,
         repo: String,
@@ -362,9 +405,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Gets a specific self-hosted runner configured in a repository. Authenticated users must have admin access to the
-/// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use
-/// this endpoint.
+    /// Gets a specific self-hosted runner configured in a repository. Authenticated users must have admin access to the
+    /// repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
+    /// use this endpoint.
     public func getSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
@@ -380,10 +423,10 @@ extension ActionsNamespace {
         )
     }
 
-/// Forces the removal of a self-hosted runner from a repository. You can use this endpoint to completely remove the
-/// runner when the machine you were using no longer exists. Authenticated users must have admin access to the
-/// repository to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to use this
-/// endpoint.
+    /// Forces the removal of a self-hosted runner from a repository. You can use this endpoint to completely remove the
+    /// runner when the machine you were using no longer exists. Authenticated users must have admin access to the
+    /// repository to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to use
+    /// this endpoint.
     @discardableResult
     public func deleteSelfHostedRunnerFromRepo(
         owner: String,
@@ -400,9 +443,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Lists all labels for a self-hosted runner configured in a repository. Authenticated users must have admin access to
-/// the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to
-/// use this endpoint.
+    /// Lists all labels for a self-hosted runner configured in a repository. Authenticated users must have admin access
+    /// to the repository to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo`
+    /// scope to use this endpoint.
     public func listLabelsForSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
@@ -417,10 +460,12 @@ extension ActionsNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Adds custom labels to a self-hosted runner configured in a repository. Authenticated users must have admin access to
-/// the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the `repo` scope to
-/// use this endpoint.
+extension ActionsNamespace {
+    /// Adds custom labels to a self-hosted runner configured in a repository. Authenticated users must have admin
+    /// access to the organization to use this endpoint. OAuth tokens and personal access tokens (classic) need the
+    /// `repo` scope to use this endpoint.
     public func addCustomLabelsToSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
@@ -438,9 +483,9 @@ extension ActionsNamespace {
         )
     }
 
-/// Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in a
-/// repository. Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens and
-/// personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Remove all previous custom labels and set the new custom labels for a specific self-hosted runner configured in
+    /// a repository. Authenticated users must have admin access to the repository to use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     public func setCustomLabelsForSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
@@ -457,12 +502,10 @@ extension ActionsNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension ActionsNamespace {
-/// Remove all custom labels from a self-hosted runner configured in a repository. Returns the remaining read-only
-/// labels from the runner. Authenticated users must have admin access to the repository to use this endpoint. OAuth app
-/// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Remove all custom labels from a self-hosted runner configured in a repository. Returns the remaining read-only
+    /// labels from the runner. Authenticated users must have admin access to the repository to use this endpoint. OAuth
+    /// app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint.
     public func removeAllCustomLabelsFromSelfHostedRunnerForRepo(
         owner: String,
         repo: String,
@@ -478,10 +521,10 @@ extension ActionsNamespace {
         )
     }
 
-/// Remove a custom label from a self-hosted runner configured in a repository. Returns the remaining labels from the
-/// runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
-/// Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens and personal
-/// access tokens (classic) need the `repo` scope to use this endpoint.
+    /// Remove a custom label from a self-hosted runner configured in a repository. Returns the remaining labels from
+    /// the runner. This endpoint returns a `404 Not Found` status if the custom label is not present on the runner.
+    /// Authenticated users must have admin access to the repository to use this endpoint. OAuth app tokens and personal
+    /// access tokens (classic) need the `repo` scope to use this endpoint.
     public func removeCustomLabelFromSelfHostedRunnerForRepo(
         owner: String,
         repo: String,

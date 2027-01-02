@@ -3,19 +3,11 @@
 
 import Foundation
 
-// WebhookStatus domain models
-
-/// Required object value serialized in the `verification` wire field.
-public struct WebhookStatusCommitCommitVerification: Codable {
-    /// Required `string` value serialized in the `payload` wire field.
+public struct WebhookStatusCommitCommitVerification: Codable, Sendable {
     public var payload: String?
-    /// Required enumerated value serialized in the `reason` wire field.
     public var reason: WebhookStatusCommitCommitVerificationReason
-    /// Required `string` value serialized in the `signature` wire field.
     public var signature: String?
-    /// Required `boolean` value serialized in the `verified` wire field.
     public var verified: Bool
-    /// Required `string` value serialized in the `verified_at` wire field.
     public var verifiedAt: String?
 
     enum CodingKeys: String, CodingKey {
@@ -52,13 +44,9 @@ extension WebhookStatusCommitCommitVerification {
     }
 }
 
-/// Required object value serialized in the `parents[]` wire field.
-public struct WebhookStatusCommitParentsItem: Codable {
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
+public struct WebhookStatusCommitParentsItem: Codable, Sendable {
     public var htmlUrl: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -87,11 +75,8 @@ extension WebhookStatusCommitParentsItem {
     }
 }
 
-/// Required object value serialized in the `commit` wire field.
-public struct WebhookStatusBranchesItemCommit: Codable {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct WebhookStatusBranchesItemCommit: Codable, Sendable {
     public var sha: String?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -119,21 +104,13 @@ extension WebhookStatusBranchesItemCommit {
     }
 }
 
-/// Required object value serialized in the `commit` wire field.
-public struct WebhookStatusCommitCommit: Codable {
-    /// Required object value serialized in the `author` wire field.
+public struct WebhookStatusCommitCommit: Codable, Sendable {
     public var author: WebhookStatusCommitCommitAuthor
-    /// Required `integer` value serialized in the `comment_count` wire field.
     public var commentCount: Int
-    /// Required object value serialized in the `committer` wire field.
     public var committer: WebhookStatusCommitCommitCommitter
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
-    /// Required object value serialized in the `tree` wire field.
     public var tree: WebhookStatusCommitCommitTree
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `verification` wire field.
     public var verification: WebhookStatusCommitCommitVerification
 
     enum CodingKeys: String, CodingKey {
@@ -180,22 +157,17 @@ extension WebhookStatusCommitCommit {
     }
 }
 
-/// Typed representation of the `WebhookStatus` API schema.
-public struct WebhookStatus: Codable {
+public struct WebhookStatus: Codable, Sendable {
     /// An array of branch objects containing the status' SHA. Each branch contains the given SHA, but the SHA may
     /// or may not be the head of the branch. The array includes a maximum of 10 branches.
     public var branches: [WebhookStatusBranchesItem]
-    /// Required object value serialized in the `commit` wire field.
     public var commit: WebhookStatusCommit
-    /// Required `string` value serialized in the `context` wire field.
     public var context: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// The optional human-readable description added to the status.
     public var description: String?
     /// The unique identifier of the status.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -208,9 +180,7 @@ public struct WebhookStatus: Codable {
     public var state: WebhookStatusState
     /// The optional link added to the status.
     public var targetUrl: String?
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -311,15 +281,10 @@ extension WebhookStatus {
     }
 }
 
-/// Required object value serialized in the `author` wire field.
-public struct WebhookStatusCommitCommitAuthor: Codable {
-    /// Required `string` value serialized in the `date` wire field.
+public struct WebhookStatusCommitCommitAuthor: Codable, Sendable {
     public var date: String
-    /// Required `string` value serialized in the `email` wire field.
     public var email: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {
@@ -347,13 +312,9 @@ extension WebhookStatusCommitCommitAuthor {
     }
 }
 
-/// Required object value serialized in the `branches[]` wire field.
-public struct WebhookStatusBranchesItem: Codable {
-    /// Required object value serialized in the `commit` wire field.
+public struct WebhookStatusBranchesItem: Codable, Sendable {
     public var commit: WebhookStatusBranchesItemCommit
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `boolean` value serialized in the `protected` wire field.
     public var protected: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -378,49 +339,27 @@ extension WebhookStatusBranchesItem {
     }
 }
 
-/// Required object value serialized in the `author` wire field.
-public struct WebhookStatusCommitAuthor: Codable {
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
+public struct WebhookStatusCommitAuthor: Codable, Sendable {
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `integer` value serialized in the `id` wire field.
     public var id: Int?
-    /// Optional `string` value serialized in the `login` wire field.
     public var login: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookStatusCommitAuthorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -552,15 +491,10 @@ extension WebhookStatusCommitAuthor {
     }
 }
 
-/// Required object value serialized in the `committer` wire field.
-public struct WebhookStatusCommitCommitCommitter: Codable {
-    /// Required `string` value serialized in the `date` wire field.
+public struct WebhookStatusCommitCommitCommitter: Codable, Sendable {
     public var date: String
-    /// Required `string` value serialized in the `email` wire field.
     public var email: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
 
     enum CodingKeys: String, CodingKey {

@@ -40,4 +40,70 @@ extension ReposMethods {
             ], decoder: .json, operationId: "reposListTeams", options: requestOptions, errors: ["404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists the teams that have access to the specified repository and that are also visible to the authenticated
+    /// user. For a public repository, a team is listed only if that team added the public repository explicitly. OAuth
+    /// app tokens and personal access tokens (classic) need the `public_repo` or `repo` scope to use this endpoint with
+    /// a public repository, and `repo` scope to use this endpoint with a private repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListTeamsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Team, Swift.Error> {
+        sdkItems(
+            reposListTeamsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposListTeamsPage: Sendable {
+        public let data: [Team]
+        public let items: [Team]
+        public let hasMore: Bool
+    }
+
+    public static func reposListTeamsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListTeamsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListTeams(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposListTeamsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

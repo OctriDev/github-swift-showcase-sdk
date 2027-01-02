@@ -37,33 +37,64 @@ extension ActivityMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// This is the user's organization dashboard. You must be authenticated as the user to view this. > [!NOTE] > This
-    /// API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from
-    /// 30s to 6h.
+    /// If you are authenticated as the given user, you will see your private events. Otherwise, you'll only see public
+    /// events. _Optional_: use the fine-grained token with following permission set to view private events: "Events"
+    /// user permissions (read). > [!NOTE] > This API is not built to serve real-time use cases. Depending on the time
+    /// of day, event latency can be anywhere from 30s to 6h.
     ///
     /// - Parameters:
     ///   - username: The handle for the GitHub user account.
-    ///   - org: The organization name. The name is not case sensitive.
     ///   - perPage: The number of results per page (max 100). For more information,
     ///     see "Using pagination in the REST API."
     ///   - page: The page number of the results to fetch. For more information, see
     ///     "Using pagination in the REST API."
-    public static func activityListOrgEventsForAuthenticatedUser(
+    public static func activityListEventsForAuthenticatedUserPaginated(
         config: ClientConfig,
         username: String,
-        org: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> [Event] {
-        let responseEnvelope: SdkResponse<[Event]> = try await sdkRequest(
-            "GET",
-            ["/users/", sdkPathParameter("username", username), "/events/orgs/", sdkPathParameter("org", org)].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "activityListOrgEventsForAuthenticatedUser", options: requestOptions)
-        return responseEnvelope.sdkResources()
+    ) -> AsyncThrowingStream<Event, Swift.Error> {
+        sdkItems(
+            activityListEventsForAuthenticatedUserPages(
+                config: config,
+                username: username,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActivityListEventsForAuthenticatedUserPage: Sendable {
+        public let data: [Event]
+        public let items: [Event]
+        public let hasMore: Bool
+    }
+
+    public static func activityListEventsForAuthenticatedUserPages(
+        config: ClientConfig,
+        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActivityListEventsForAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await activityListEventsForAuthenticatedUser(
+                    config: config,
+                    username: username,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    ActivityListEventsForAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookInstallationDeleted domain models
-
-/// Typed representation of the `WebhookInstallationDeleted` API schema.
-public struct WebhookInstallationDeleted: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookInstallationDeleted: Codable, Sendable {
     public var action: WebhookInstallationDeletedAction
     /// Installation
     public var installation: Installation
@@ -25,7 +21,6 @@ public struct WebhookInstallationDeleted: Codable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks?
-    /// Optional API value serialized in the `requester` wire field.
     public var requester: JSONValue?
 
     enum CodingKeys: String, CodingKey {
@@ -74,7 +69,6 @@ extension WebhookInstallationDeleted {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookInstallationDeletedAction: SdkOpenEnum {
     public let rawValue: String
 

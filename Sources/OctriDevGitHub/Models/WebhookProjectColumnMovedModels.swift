@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookProjectColumnMoved domain models
-
-/// Typed representation of the `WebhookProjectColumnMoved` API schema.
-public struct WebhookProjectColumnMoved: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectColumnMoved: Codable, Sendable {
     public var action: WebhookProjectColumnMovedAction
-    /// Required object value serialized in the `project_column` wire field.
+    /// Project Column
     public var projectColumn: WebhooksProjectColumn
     /// A GitHub user.
     public var sender: SimpleUser
@@ -69,7 +65,6 @@ extension WebhookProjectColumnMoved {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectColumnMovedAction: SdkOpenEnum {
     public let rawValue: String
 

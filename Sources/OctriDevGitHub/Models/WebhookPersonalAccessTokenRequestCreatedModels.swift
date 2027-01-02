@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookPersonalAccessTokenRequestCreated domain models
-
-/// Typed representation of the `WebhookPersonalAccessTokenRequestCreated` API schema.
-public struct WebhookPersonalAccessTokenRequestCreated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPersonalAccessTokenRequestCreated: Codable, Sendable {
     public var action: WebhookPersonalAccessTokenRequestCreatedAction
     /// Details of a Personal Access Token Request.
     public var personalAccessTokenRequest: PersonalAccessTokenRequest
@@ -62,7 +58,6 @@ extension WebhookPersonalAccessTokenRequestCreated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookPersonalAccessTokenRequestCreatedAction: SdkOpenEnum {
     public let rawValue: String
 

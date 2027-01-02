@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testMigrationsCancelImport() async throws {
         let client = try mockClient()
         _ = try await client.migrations.cancelImport(
@@ -50,6 +51,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testMigrationsGetCommitAuthors() async throws {
         let client = try mockClient()
         let example = try MethodExample("migrationsGetCommitAuthors")
@@ -61,6 +63,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testMigrationsGetCommitAuthors404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsGetCommitAuthors", "404")
@@ -73,6 +76,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testMigrationsGetImportStatus() async throws {
         let client = try mockClient()
         let example = try MethodExample("migrationsGetImportStatus")
@@ -83,6 +87,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testMigrationsGetImportStatus404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsGetImportStatus", "404")
@@ -94,6 +99,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testMigrationsGetLargeFiles() async throws {
         let client = try mockClient()
         let example = try MethodExample("migrationsGetLargeFiles")
@@ -233,6 +239,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testMigrationsMapCommitAuthor() async throws {
         let client = try mockClient()
         let example = try MethodExample("migrationsMapCommitAuthor")
@@ -246,6 +253,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testMigrationsMapCommitAuthor404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsMapCommitAuthor", "404")
@@ -260,6 +268,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testMigrationsSetLfsPreference() async throws {
         let client = try mockClient()
         let example = try MethodExample("migrationsSetLfsPreference")
@@ -271,6 +280,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testMigrationsSetLfsPreference422() async throws {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("migrationsSetLfsPreference", "422")
@@ -365,6 +375,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testMigrationsStartImport() async throws {
         let client = try mockClient()
         let example = try MethodExample("migrationsStartImport")
@@ -380,6 +391,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testMigrationsStartImport404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("migrationsStartImport", "404")
@@ -436,6 +448,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testMigrationsUpdateImport() async throws {
         let client = try mockClient()
         let example = try MethodExample("migrationsUpdateImport")

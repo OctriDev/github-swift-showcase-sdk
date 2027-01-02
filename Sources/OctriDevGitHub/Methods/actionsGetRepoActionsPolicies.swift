@@ -54,4 +54,81 @@ extension ActionsMethods {
             errors: ["404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.data
     }
+
+    /// Lists Actions policies that apply to a repository. Use `has_parents` to include policies configured at higher
+    /// levels, and `page` and `per_page` to paginate the results.
+    ///
+    /// List all Actions policies for a repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - hasParents: Include policies configured at higher levels that apply to
+    ///     this repository
+    public static func actionsGetRepoActionsPoliciesPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        hasParents: Bool? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsPolicy, Swift.Error> {
+        sdkItems(
+            actionsGetRepoActionsPoliciesPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                hasParents: hasParents,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsGetRepoActionsPoliciesPage: Sendable {
+        public let data: ActionsGetRepoActionsPoliciesResponse
+        public let items: [ActionsPolicy]
+        public let hasMore: Bool
+    }
+
+    public static func actionsGetRepoActionsPoliciesPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        hasParents: Bool? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsGetRepoActionsPoliciesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsGetRepoActionsPolicies(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    hasParents: hasParents,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.policies
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsGetRepoActionsPoliciesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

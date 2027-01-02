@@ -27,6 +27,7 @@ extension MigrationsMethods {
     ///   - name: The new Git author name.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func migrationsMapCommitAuthor(
         config: ClientConfig,
         owner: String,

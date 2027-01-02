@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookDiscussionUnanswered domain models
-
-/// Typed representation of the `WebhookDiscussionUnanswered` API schema.
-public struct WebhookDiscussionUnanswered: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookDiscussionUnanswered: Codable, Sendable {
     public var action: WebhookDiscussionUnansweredAction
     /// A Discussion in a repository.
     public var discussion: Discussion
-    /// Required object value serialized in the `old_answer` wire field.
     public var oldAnswer: WebhooksAnswer
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -60,7 +55,6 @@ extension WebhookDiscussionUnanswered {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookDiscussionUnansweredAction: SdkOpenEnum {
     public let rawValue: String
 

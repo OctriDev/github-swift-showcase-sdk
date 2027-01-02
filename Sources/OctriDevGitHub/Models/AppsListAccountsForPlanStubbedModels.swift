@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Apps domain models
-
 public struct AppsListAccountsForPlanStubbedDirection: SdkOpenEnum {
     public let rawValue: String
 

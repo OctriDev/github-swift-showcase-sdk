@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentTasksMethods {
-    public struct AgentTasksCreateTaskInRepoOptions: Codable {
+    public struct AgentTasksCreateTaskInRepoOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var prompt: String

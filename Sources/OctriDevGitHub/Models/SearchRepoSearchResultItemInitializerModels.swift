@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Search domain models
-
 extension RepoSearchResultItem {
     // swiftlint:disable:next function_body_length
     public init(

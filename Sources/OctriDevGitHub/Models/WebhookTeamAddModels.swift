@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookTeamAdd domain models
-
-/// Typed representation of the `WebhookTeamAdd` API schema.
-public struct WebhookTeamAdd: Codable {
+public struct WebhookTeamAdd: Codable, Sendable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks

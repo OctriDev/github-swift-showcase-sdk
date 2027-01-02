@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequestRemoved domain models
-
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMilestoneCreator: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMilestoneCreator: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -162,7 +160,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestMile
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepoLicense: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
     public var name: String
     public var nodeId: String
@@ -203,7 +201,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestBase
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamRequestedTeamParent: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamRequestedTeamParent: Codable, Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -286,7 +284,8 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamRequestedTeamPa
 }
 
 /// Groups of organization members that gives permissions on specified repositories.
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemTeam: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestRequestedReviewersItemTeam: Codable,
+    Sendable {
     /// Description of the team
     public var description: String?
     public var htmlUrl: String
@@ -381,7 +380,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHead: Codable, Sendable {
     public var label: String
     public var ref: String
     /// A git repository
@@ -424,7 +423,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequest
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHeadRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -466,7 +465,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestHead
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue: Codable {
+public struct WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLinksIssue: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -485,7 +484,7 @@ extension WebhookPullRequestReviewRequestRemovedWithRequestedTeamPullRequestLink
     }
 }
 
-public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewRequestRemovedWithRequestedReviewerPullRequestHeadRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }

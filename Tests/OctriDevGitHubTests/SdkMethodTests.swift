@@ -13,10 +13,10 @@ func decoded<T: Decodable>(_ source: String) throws -> T {
 
 /// A client of the mock server in `test/`, which answers every call with `status` when one is given.
 func mockClient(answering status: Int? = nil) throws -> GitHub {
-    guard let address = ProcessInfo.processInfo.environment["SDK_METHOD_TEST_BASE_URL"] else {
+    guard let address = Foundation.ProcessInfo.processInfo.environment["SDK_METHOD_TEST_BASE_URL"] else {
         throw XCTSkip("./scripts/test starts the mock server these tests call")
     }
-    let baseUrl = address + (status.map { "/__mockStatus/\($0)" } ?? "")
+    let baseUrl = address + "/__example" + (status.map { "/__mockStatus/\($0)" } ?? "")
     return GitHub(config: ClientConfig(baseUrl: baseUrl))
 }
 

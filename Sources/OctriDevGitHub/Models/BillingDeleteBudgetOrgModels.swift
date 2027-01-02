@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `DeleteBudget` API schema.
-public struct DeleteBudget: Codable, SdkResource {
+public struct DeleteBudget: Codable, Sendable, SdkResource {
     /// A message indicating the result of the deletion operation
     public var message: String
     /// The ID of the deleted budget

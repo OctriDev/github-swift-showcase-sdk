@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Shows whether Dependabot security updates are enabled, disabled or paused for a repository. The authenticated user
-/// must have admin read access to the repository. For more information, see "[Configuring Dependabot security
-/// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
+    /// Shows whether Dependabot security updates are enabled, disabled or paused for a repository. The authenticated
+    /// user must have admin read access to the repository. For more information, see "[Configuring Dependabot security
+    /// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
     public func checkAutomatedSecurityFixes(
         owner: String,
         repo: String,
@@ -24,9 +24,9 @@ extension ReposNamespace {
         )
     }
 
-/// Enables Dependabot security updates for a repository. The authenticated user must have admin access to the
-/// repository. For more information, see "[Configuring Dependabot security
-/// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
+    /// Enables Dependabot security updates for a repository. The authenticated user must have admin access to the
+    /// repository. For more information, see "[Configuring Dependabot security
+    /// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
     @discardableResult
     public func enableAutomatedSecurityFixes(
         owner: String,
@@ -41,9 +41,9 @@ extension ReposNamespace {
         )
     }
 
-/// Disables Dependabot security updates for a repository. The authenticated user must have admin access to the
-/// repository. For more information, see "[Configuring Dependabot security
-/// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
+    /// Disables Dependabot security updates for a repository. The authenticated user must have admin access to the
+    /// repository. For more information, see "[Configuring Dependabot security
+    /// updates](https://docs.github.com/articles/configuring-automated-security-fixes)".
     @discardableResult
     public func disableAutomatedSecurityFixes(
         owner: String,

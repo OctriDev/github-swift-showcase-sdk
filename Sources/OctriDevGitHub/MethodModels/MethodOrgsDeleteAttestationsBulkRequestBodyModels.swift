@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum OrgsDeleteAttestationsBulkRequestBody {
+public indirect enum OrgsDeleteAttestationsBulkRequestBody: Sendable {
     case orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests(
         OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests
     )
@@ -20,9 +20,10 @@ extension OrgsDeleteAttestationsBulkRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -43,16 +44,15 @@ extension OrgsDeleteAttestationsBulkRequestBody: Codable {
 }
 
 extension OrgsDeleteAttestationsBulkRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests(value)
-        }
-        if let value = try? container.decode(OrgsDeleteAttestationsBulkRequestBodyWithAttestationIds.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .orgsDeleteAttestationsBulkRequestBodyWithAttestationIds(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            OrgsDeleteAttestationsBulkRequestBodyWithSubjectDigests.self,
+            as: Self.orgsDeleteAttestationsBulkRequestBodyWithSubjectDigests
+        )
+        closest.offer(
+            OrgsDeleteAttestationsBulkRequestBodyWithAttestationIds.self,
+            as: Self.orgsDeleteAttestationsBulkRequestBodyWithAttestationIds
+        )
     }
 }
 
@@ -72,7 +72,7 @@ extension OrgsDeleteAttestationsBulkRequestBody {
     }
 }
 
-public struct OrgsListAppInstallationsResponse: Codable {
+public struct OrgsListAppInstallationsResponse: Codable, Sendable {
     public var totalCount: Int
     public var installations: [Installation]
 

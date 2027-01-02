@@ -3,26 +3,18 @@
 
 import Foundation
 
-// Licenses domain models
-
 /// License Simple
-public struct LicenseSimple: Codable, SdkResource {
-    /// Required `string` value serialized in the `key` wire field.
+public struct LicenseSimple: Codable, Sendable, SdkResource {
     /// - Example: "mit"
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "MIT License"
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/licenses/mit"
     public var url: String?
-    /// Required `string` value serialized in the `spdx_id` wire field.
     /// - Example: "MIT"
     public var spdxId: String?
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDc6TGljZW5zZW1pdA=="
     public var nodeId: String
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
     public var sdkResource = SdkResourceContext()
 
@@ -77,30 +69,18 @@ extension LicenseSimple {
 }
 
 /// License Content
-public struct LicenseContent: Codable, SdkResource {
-    /// Required `string` value serialized in the `name` wire field.
+public struct LicenseContent: Codable, Sendable, SdkResource {
     public var name: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `integer` value serialized in the `size` wire field.
     public var size: Int
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Required `uri`-formatted value serialized in the `git_url` wire field.
     public var gitUrl: String?
-    /// Required `uri`-formatted value serialized in the `download_url` wire field.
     public var downloadUrl: String?
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
-    /// Required `string` value serialized in the `content` wire field.
     public var content: String
-    /// Required `string` value serialized in the `encoding` wire field.
     public var encoding: String
-    /// Required object value serialized in the `_links` wire field.
     public var links: LicenseContentLinks
     /// License Simple
     public var license: NullableLicenseSimple?
@@ -192,13 +172,9 @@ extension LicenseContent {
     }
 }
 
-/// Required object value serialized in the `_links` wire field.
-public struct LicenseContentLinks: Codable {
-    /// Required `uri`-formatted value serialized in the `git` wire field.
+public struct LicenseContentLinks: Codable, Sendable {
     public var git: String?
-    /// Required `uri`-formatted value serialized in the `html` wire field.
     public var html: String?
-    /// Required `uri`-formatted value serialized in the `self` wire field.
     public var `self`: String
 
     enum CodingKeys: String, CodingKey {
@@ -238,44 +214,32 @@ extension LicenseContentLinks {
 }
 
 /// License
-public struct License: Codable, SdkResource {
-    /// Required `string` value serialized in the `key` wire field.
+public struct License: Codable, Sendable, SdkResource {
     /// - Example: "mit"
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "MIT License"
     public var name: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     /// - Example: "MIT"
     public var spdxId: String?
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/licenses/mit"
     public var url: String?
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDc6TGljZW5zZW1pdA=="
     public var nodeId: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "http://choosealicense.com/licenses/mit/"
     public var htmlUrl: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "A permissive license that is short and to the point. It lets people do anything with your code
     /// with proper attribution and without warranty."
     public var description: String
-    /// Required `string` value serialized in the `implementation` wire field.
     /// - Example: "Create a text file (typically named LICENSE or LICENSE.txt) in the root of your source code and
     /// copy the text of the license into the file. Replace [year] with the current year and [fullname] with the
     /// name (or names) of the copyright holders."
     public var implementation: String
-    /// Required array value serialized in the `permissions` wire field.
     /// - Example: ["commercial-use","modifications","distribution","sublicense","private-use"]
     public var permissions: [String]
-    /// Required array value serialized in the `conditions` wire field.
     /// - Example: ["include-copyright"]
     public var conditions: [String]
-    /// Required array value serialized in the `limitations` wire field.
     /// - Example: ["no-liability"]
     public var limitations: [String]
-    /// Required `string` value serialized in the `body` wire field.
     /// - Example: "\n\nThe MIT License (MIT)\n\nCopyright (c) [year] [fullname]\n\nPermission is hereby granted,
     /// free of charge, to any person obtaining a copy\nof this software and associated documentation files (the
     /// \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto
@@ -288,7 +252,6 @@ public struct License: Codable, SdkResource {
     /// OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN
     /// CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
     public var body: String
-    /// Required `boolean` value serialized in the `featured` wire field.
     /// - Example: true
     public var featured: Bool
     public var sdkResource = SdkResourceContext()

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ActionsActionsRule domain models
-
-public indirect enum ActionsRule {
+public indirect enum ActionsRule: Sendable {
     case actionsRuleRestrictActionsActors(ActionsRuleRestrictActionsActors)
     case actionsRuleRestrictActionEvents(ActionsRuleRestrictActionEvents)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -53,10 +51,8 @@ extension ActionsRule {
 }
 
 /// Choose specific GitHub events that will trigger Actions workflows.
-public struct ActionsRuleRestrictActionEvents: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct ActionsRuleRestrictActionEvents: Codable, Sendable {
     public var type: ActionsRuleRestrictActionEventsType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: ActionsRuleRestrictActionEventsParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -83,8 +79,7 @@ extension ActionsRuleRestrictActionEvents {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct ActionsRuleRestrictActionEventsParameters: Codable {
+public struct ActionsRuleRestrictActionEventsParameters: Codable, Sendable {
     /// Select the events that can trigger Actions workflows.
     public var allowedEvents: [ActionsRuleRestrictActionEventsParametersAllowedEventsItem]
 
@@ -104,8 +99,7 @@ extension ActionsRuleRestrictActionEventsParameters {
     }
 }
 
-/// Optional object value serialized in the `parameters` wire field.
-public struct ActionsRuleRestrictActionsActorsParameters: Codable {
+public struct ActionsRuleRestrictActionsActorsParameters: Codable, Sendable {
     /// Select the actors who can run Actions workflows.
     public var allowedActors: [ActionsRuleParamsActor]
 
@@ -126,10 +120,8 @@ extension ActionsRuleRestrictActionsActorsParameters {
 }
 
 /// Choose specific actors that are authorized to trigger Actions workflows.
-public struct ActionsRuleRestrictActionsActors: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct ActionsRuleRestrictActionsActors: Codable, Sendable {
     public var type: ActionsRuleRestrictActionsActorsType
-    /// Optional object value serialized in the `parameters` wire field.
     public var parameters: ActionsRuleRestrictActionsActorsParameters?
 
     enum CodingKeys: String, CodingKey {
@@ -157,7 +149,7 @@ extension ActionsRuleRestrictActionsActors {
 }
 
 /// An actor authorized to trigger Actions workflows
-public struct ActionsRuleParamsActor: Codable {
+public struct ActionsRuleParamsActor: Codable, Sendable {
     /// ID of the actor authorized to trigger Actions workflows.
     public var id: Int
     /// The type of the actor
@@ -182,7 +174,6 @@ extension ActionsRuleParamsActor {
     }
 }
 
-/// Required enumerated value serialized in the `allowed_events[]` wire field.
 public struct ActionsRuleRestrictActionEventsParametersAllowedEventsItem: SdkOpenEnum {
     public let rawValue: String
 
@@ -226,8 +217,7 @@ public struct ActionsRuleRestrictActionEventsParametersAllowedEventsItem: SdkOpe
     public static let workflowRun: Self = "workflow_run"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum ActionsRuleRestrictActionsActorsType: String, CaseIterable, Codable {
+public enum ActionsRuleRestrictActionsActorsType: String, CaseIterable, Codable, Sendable {
     case restrictActionsActors = "restrict_actions_actors"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -260,8 +250,7 @@ public struct ActionsRuleParamsActorType: SdkOpenEnum {
     public static let repositoryRole: Self = "RepositoryRole"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum ActionsRuleRestrictActionEventsType: String, CaseIterable, Codable {
+public enum ActionsRuleRestrictActionEventsType: String, CaseIterable, Codable, Sendable {
     case restrictActionEvents = "restrict_action_events"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

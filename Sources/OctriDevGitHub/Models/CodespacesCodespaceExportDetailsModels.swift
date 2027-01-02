@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Codespaces domain models
-
 /// An export of a codespace. Also, latest export details for a codespace can be fetched with id = latest
-public struct CodespaceExportDetails: Codable, SdkResource {
+public struct CodespaceExportDetails: Codable, Sendable, SdkResource {
     /// State of the latest export
     /// - Example: "succeeded | failed | in_progress"
     public var state: String?
@@ -79,7 +77,7 @@ extension CodespaceExportDetails {
 }
 
 /// A description of the machine powering a codespace.
-public struct NullableCodespaceMachine: Codable {
+public struct NullableCodespaceMachine: Codable, Sendable {
     /// The name of the machine.
     /// - Example: "standardLinux"
     public var name: String

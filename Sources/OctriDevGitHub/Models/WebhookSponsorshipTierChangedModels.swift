@@ -3,17 +3,11 @@
 
 import Foundation
 
-// WebhookSponsorshipTierChanged domain models
-
-/// Typed representation of the `WebhookSponsorshipTierChanged` API schema.
-public struct WebhookSponsorshipTierChanged: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSponsorshipTierChanged: Codable, Sendable {
     public var action: WebhookSponsorshipTierChangedAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhooksChanges8
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required object value serialized in the `sponsorship` wire field.
     public var sponsorship: WebhooksSponsorship
     /// An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
     /// on an enterprise account or an organization that's part of an enterprise account. For more information, see
@@ -75,7 +69,6 @@ extension WebhookSponsorshipTierChanged {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSponsorshipTierChangedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// WebhooksCodeScanning domain models
-
 public typealias WebhooksCodeScanningCommitOid = String
 
 public typealias WebhooksCodeScanningRef = String

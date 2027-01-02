@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsMethods {
-    public struct ApiInsightsGetSubjectStatsOptions: Codable {
+    public struct ApiInsightsGetSubjectStatsOptions: Codable, Sendable {
         public var org: String
         public var minTimestamp: String
         public var maxTimestamp: String?
@@ -79,5 +79,65 @@ extension OrgsMethods {
                 SdkQueryParameter("subject_name_substring", value: options.subjectNameSubstring),
             ], decoder: .json, operationId: "apiInsightsGetSubjectStats", options: requestOptions)
         return responseEnvelope.data
+    }
+
+    /// Get API request statistics for all subjects within an organization within a specified time frame. Subjects can
+    /// be users or GitHub Apps. Under normal conditions, you can expect API data to appear within 4–6 hours after
+    /// making a request. During incidents or periods of unusually high volume, it may take longer to show up.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - minTimestamp: The minimum timestamp to query for stats. This is a
+    ///     timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - maxTimestamp: The maximum timestamp to query for stats. Defaults to the
+    ///     time 30 days ago. This is a timestamp in [ISO
+    ///     8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - direction: The direction to sort the results by.
+    ///   - sort: The property to sort the results by.
+    ///   - subjectNameSubstring: Providing a substring will filter results where the
+    ///     subject name contains the substring. This is a case-insensitive search.
+    public static func apiInsightsGetSubjectStatsPaginated(
+        config: ClientConfig,
+        options: ApiInsightsGetSubjectStatsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ApiInsightsSubjectStatsItem, Swift.Error> {
+        sdkItems(
+            apiInsightsGetSubjectStatsPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ApiInsightsGetSubjectStatsPage: Sendable {
+        public let data: ApiInsightsSubjectStats
+        public let items: [ApiInsightsSubjectStatsItem]
+        public let hasMore: Bool
+    }
+
+    public static func apiInsightsGetSubjectStatsPages(
+        config: ClientConfig,
+        options: ApiInsightsGetSubjectStatsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ApiInsightsGetSubjectStatsPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await apiInsightsGetSubjectStats(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ApiInsightsGetSubjectStatsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

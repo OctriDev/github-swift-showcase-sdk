@@ -3,81 +3,47 @@
 
 import Foundation
 
-// WebhookPullRequestReviewCommentCreated domain models
-
-/// Required object value serialized in the `pull_request` wire field.
-public struct WebhookPullRequestReviewCommentCreatedPullRequest: Codable {
-    /// Required object value serialized in the `_links` wire field.
+public struct WebhookPullRequestReviewCommentCreatedPullRequest: Codable, Sendable {
     public var links: WebhookPullRequestReviewCommentCreatedPullRequestLinks
-    /// Required enumerated value serialized in the `active_lock_reason` wire field.
     public var activeLockReason: WebhookPullRequestReviewCommentCreatedPullRequestActiveLockReason?
-    /// Required object value serialized in the `assignee` wire field.
+    /// User
     public var assignee: WebhookPullRequestReviewCommentCreatedPullRequestAssignee?
-    /// Required array value serialized in the `assignees` wire field.
     public var assignees: WebhookPullRequestReviewCommentCreatedPullRequestAssigneesList
     /// How the author is associated with the repository.
     public var authorAssociation: WebhookPullRequestReviewCommentCreatedPullRequestAuthorAssociation
-    /// Required object value serialized in the `base` wire field.
     public var base: WebhookPullRequestReviewCommentCreatedPullRequestBase
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String?
-    /// Required `string` value serialized in the `closed_at` wire field.
     public var closedAt: String?
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required `uri`-formatted value serialized in the `commits_url` wire field.
     public var commitsUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `uri`-formatted value serialized in the `diff_url` wire field.
     public var diffUrl: String
-    /// Required object value serialized in the `head` wire field.
     public var head: WebhookPullRequestReviewCommentCreatedPullRequestHead
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `uri`-formatted value serialized in the `issue_url` wire field.
     public var issueUrl: String
-    /// Required array value serialized in the `labels` wire field.
     public var labels: [WebhookPullRequestReviewCommentCreatedPullRequestLabelsItem]
-    /// Required `boolean` value serialized in the `locked` wire field.
     public var locked: Bool
-    /// Required `string` value serialized in the `merge_commit_sha` wire field.
     public var mergeCommitSha: String?
-    /// Required `string` value serialized in the `merged_at` wire field.
     public var mergedAt: String?
     /// A collection of related issues and pull requests.
     public var milestone: WebhookPullRequestReviewCommentCreatedPullRequestMilestone?
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `integer` value serialized in the `number` wire field.
     public var number: Int
-    /// Required `uri`-formatted value serialized in the `patch_url` wire field.
     public var patchUrl: String
-    /// Required array value serialized in the `requested_reviewers` wire field.
     public var requestedReviewers: WebhookPullRequestReviewCommentCreatedPullRequestRequestedReviewersList
-    /// Required array value serialized in the `requested_teams` wire field.
     public var requestedTeams: WebhookPullRequestReviewCommentCreatedPullRequestRequestedTeamsList
-    /// Required `uri-template`-formatted value serialized in the `review_comment_url` wire field.
     public var reviewCommentUrl: String
-    /// Required `uri`-formatted value serialized in the `review_comments_url` wire field.
     public var reviewCommentsUrl: String
-    /// Required enumerated value serialized in the `state` wire field.
     public var state: WebhookPullRequestReviewCommentCreatedPullRequestState
-    /// Required `uri`-formatted value serialized in the `statuses_url` wire field.
     public var statusesUrl: String
-    /// Required `string` value serialized in the `title` wire field.
     public var title: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Required object value serialized in the `user` wire field.
+    /// User
     public var user: WebhookPullRequestReviewCommentCreatedPullRequestUser?
     /// The status of auto merging a pull request.
     public var autoMerge: WebhookPullRequestReviewCommentCreatedPullRequestAutoMerge?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
     /// The stack information associated with a pull request.
     public var stack: PullRequestStack?
@@ -260,9 +226,7 @@ extension WebhookPullRequestReviewCommentCreatedPullRequest {
     }
 }
 
-/// Required object value serialized in the `commits` wire field.
-public struct WebhookPullRequestReviewCommentCreatedPullRequestLinksCommits: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestReviewCommentCreatedPullRequestLinksCommits: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -278,5 +242,298 @@ extension WebhookPullRequestReviewCommentCreatedPullRequestLinksCommits {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.href = try container.sdkDecodeRequired(.href)
+    }
+}
+
+/// A git repository
+public struct WebhookPullRequestReviewCommentCreatedPullRequestBaseRepo: Codable, Sendable {
+    public var archiveUrl: String
+    /// Whether the repository is archived.
+    public var archived: Bool
+    public var assigneesUrl: String
+    public var blobsUrl: String
+    public var branchesUrl: String
+    public var cloneUrl: String
+    public var collaboratorsUrl: String
+    public var commentsUrl: String
+    public var commitsUrl: String
+    public var compareUrl: String
+    public var contentsUrl: String
+    public var contributorsUrl: String
+    public var createdAt: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoCreatedAt
+    /// The default branch of the repository.
+    public var defaultBranch: String
+    public var deploymentsUrl: String
+    public var description: String?
+    public var downloadsUrl: String
+    public var eventsUrl: String
+    public var fork: Bool
+    public var forks: Int
+    public var forksCount: Int
+    public var forksUrl: String
+    public var fullName: String
+    public var gitCommitsUrl: String
+    public var gitRefsUrl: String
+    public var gitTagsUrl: String
+    public var gitUrl: String
+    /// Whether downloads are enabled.
+    public var hasDownloads: Bool
+    /// Whether issues are enabled.
+    public var hasIssues: Bool
+    public var hasPages: Bool
+    /// Whether projects are enabled.
+    public var hasProjects: Bool
+    /// Whether the wiki is enabled.
+    public var hasWiki: Bool
+    /// Whether discussions are enabled.
+    public var hasDiscussions: Bool
+    public var homepage: String?
+    public var hooksUrl: String
+    public var htmlUrl: String
+    /// Unique identifier of the repository
+    public var id: Int
+    public var issueCommentUrl: String
+    public var issueEventsUrl: String
+    public var issuesUrl: String
+    public var keysUrl: String
+    public var labelsUrl: String
+    public var language: String?
+    public var languagesUrl: String
+    /// License
+    public var license: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoLicense?
+    public var mergesUrl: String
+    public var milestonesUrl: String
+    public var mirrorUrl: String?
+    /// The name of the repository.
+    public var name: String
+    public var nodeId: String
+    public var notificationsUrl: String
+    public var openIssues: Int
+    public var openIssuesCount: Int
+    /// User
+    public var owner: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoOwner?
+    /// Whether the repository is private or public.
+    public var `private`: Bool
+    public var pullsUrl: String
+    public var pushedAt: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoPushedAt?
+    public var releasesUrl: String
+    public var size: Int
+    public var sshUrl: String
+    public var stargazersCount: Int
+    public var stargazersUrl: String
+    public var statusesUrl: String
+    public var subscribersUrl: String
+    public var subscriptionUrl: String
+    public var svnUrl: String
+    public var tagsUrl: String
+    public var teamsUrl: String
+    public var topics: [String]
+    public var treesUrl: String
+    public var updatedAt: Date
+    public var url: String
+    public var visibility: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility
+    public var watchers: Int
+    public var watchersCount: Int
+    /// Whether to allow auto-merge for pull requests.
+    public var allowAutoMerge: Bool? = .none
+    /// Whether to allow private forks
+    public var allowForking: Bool? = .none
+    /// Whether to allow merge commits for pull requests.
+    public var allowMergeCommit: Bool? = .none
+    /// Whether to allow rebase merges for pull requests.
+    public var allowRebaseMerge: Bool? = .none
+    /// Whether to allow squash merges for pull requests.
+    public var allowSquashMerge: Bool? = .none
+    public var allowUpdateBranch: Bool? = .none
+    /// Whether to delete head branches when pull requests are merged
+    public var deleteBranchOnMerge: Bool? = .none
+    /// Returns whether or not this repository is disabled.
+    public var disabled: Bool? = .none
+    /// Whether pull requests are enabled.
+    public var hasPullRequests: Bool? = .none
+    /// The policy controlling who can create pull requests: all or collaborators_only.
+    public var pullRequestCreationPolicy:
+        WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoPullRequestCreationPolicy? = .none
+    public var isTemplate: Bool? = .none
+    public var primaryBranch: String? = .none
+    /// The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. -
+    /// `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message.
+    public var mergeCommitMessage: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoMergeCommitMessage? = .none
+    /// The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+    /// `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
+    /// branch-name).
+    public var mergeCommitTitle: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoMergeCommitTitle? = .none
+    public var organization: String? = .none
+    public var permissions: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoPermissions? = .none
+    public var `public`: Bool? = .none
+    public var roleName: String? = .none
+    /// The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
+    /// `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+    public var squashMergeCommitMessage:
+        WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitMessage? = .none
+    /// The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
+    /// `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when
+    /// more than one commit).
+    public var squashMergeCommitTitle: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoSquashMergeCommitTitle? =
+        .none
+    public var stargazers: Int? = .none
+    /// Whether a squash merge commit can use the pull request title as default. **This property is closing down.
+    /// Please use `squash_merge_commit_title` instead.
+    public var useSquashPrTitleAsDefault: Bool? = .none
+    /// Whether to require contributors to sign off on web-based commits
+    public var webCommitSignoffRequired: Bool? = .none
+
+    init(
+        sdkRequiredFields archiveUrl: String,
+        archived: Bool,
+        assigneesUrl: String,
+        blobsUrl: String,
+        branchesUrl: String,
+        cloneUrl: String,
+        collaboratorsUrl: String,
+        commentsUrl: String,
+        commitsUrl: String,
+        compareUrl: String,
+        contentsUrl: String,
+        contributorsUrl: String,
+        createdAt: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoCreatedAt,
+        defaultBranch: String,
+        deploymentsUrl: String,
+        description: String?,
+        downloadsUrl: String,
+        eventsUrl: String,
+        fork: Bool,
+        forks: Int,
+        forksCount: Int,
+        forksUrl: String,
+        fullName: String,
+        gitCommitsUrl: String,
+        gitRefsUrl: String,
+        gitTagsUrl: String,
+        gitUrl: String,
+        hasDownloads: Bool,
+        hasIssues: Bool,
+        hasPages: Bool,
+        hasProjects: Bool,
+        hasWiki: Bool,
+        hasDiscussions: Bool,
+        homepage: String?,
+        hooksUrl: String,
+        htmlUrl: String,
+        id: Int,
+        issueCommentUrl: String,
+        issueEventsUrl: String,
+        issuesUrl: String,
+        keysUrl: String,
+        labelsUrl: String,
+        language: String?,
+        languagesUrl: String,
+        license: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoLicense?,
+        mergesUrl: String,
+        milestonesUrl: String,
+        mirrorUrl: String?,
+        name: String,
+        nodeId: String,
+        notificationsUrl: String,
+        openIssues: Int,
+        openIssuesCount: Int,
+        owner: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoOwner?,
+        `private`: Bool,
+        pullsUrl: String,
+        pushedAt: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoPushedAt?,
+        releasesUrl: String,
+        size: Int,
+        sshUrl: String,
+        stargazersCount: Int,
+        stargazersUrl: String,
+        statusesUrl: String,
+        subscribersUrl: String,
+        subscriptionUrl: String,
+        svnUrl: String,
+        tagsUrl: String,
+        teamsUrl: String,
+        topics: [String],
+        treesUrl: String,
+        updatedAt: Date,
+        url: String,
+        visibility: WebhookPullRequestReviewCommentCreatedPullRequestBaseRepoVisibility,
+        watchers: Int,
+        watchersCount: Int
+    ) {
+        self.archiveUrl = archiveUrl
+        self.archived = archived
+        self.assigneesUrl = assigneesUrl
+        self.blobsUrl = blobsUrl
+        self.branchesUrl = branchesUrl
+        self.cloneUrl = cloneUrl
+        self.collaboratorsUrl = collaboratorsUrl
+        self.commentsUrl = commentsUrl
+        self.commitsUrl = commitsUrl
+        self.compareUrl = compareUrl
+        self.contentsUrl = contentsUrl
+        self.contributorsUrl = contributorsUrl
+        self.createdAt = createdAt
+        self.defaultBranch = defaultBranch
+        self.deploymentsUrl = deploymentsUrl
+        self.description = description
+        self.downloadsUrl = downloadsUrl
+        self.eventsUrl = eventsUrl
+        self.fork = fork
+        self.forks = forks
+        self.forksCount = forksCount
+        self.forksUrl = forksUrl
+        self.fullName = fullName
+        self.gitCommitsUrl = gitCommitsUrl
+        self.gitRefsUrl = gitRefsUrl
+        self.gitTagsUrl = gitTagsUrl
+        self.gitUrl = gitUrl
+        self.hasDownloads = hasDownloads
+        self.hasIssues = hasIssues
+        self.hasPages = hasPages
+        self.hasProjects = hasProjects
+        self.hasWiki = hasWiki
+        self.hasDiscussions = hasDiscussions
+        self.homepage = homepage
+        self.hooksUrl = hooksUrl
+        self.htmlUrl = htmlUrl
+        self.id = id
+        self.issueCommentUrl = issueCommentUrl
+        self.issueEventsUrl = issueEventsUrl
+        self.issuesUrl = issuesUrl
+        self.keysUrl = keysUrl
+        self.labelsUrl = labelsUrl
+        self.language = language
+        self.languagesUrl = languagesUrl
+        self.license = license
+        self.mergesUrl = mergesUrl
+        self.milestonesUrl = milestonesUrl
+        self.mirrorUrl = mirrorUrl
+        self.name = name
+        self.nodeId = nodeId
+        self.notificationsUrl = notificationsUrl
+        self.openIssues = openIssues
+        self.openIssuesCount = openIssuesCount
+        self.owner = owner
+        self.`private` = `private`
+        self.pullsUrl = pullsUrl
+        self.pushedAt = pushedAt
+        self.releasesUrl = releasesUrl
+        self.size = size
+        self.sshUrl = sshUrl
+        self.stargazersCount = stargazersCount
+        self.stargazersUrl = stargazersUrl
+        self.statusesUrl = statusesUrl
+        self.subscribersUrl = subscribersUrl
+        self.subscriptionUrl = subscriptionUrl
+        self.svnUrl = svnUrl
+        self.tagsUrl = tagsUrl
+        self.teamsUrl = teamsUrl
+        self.topics = topics
+        self.treesUrl = treesUrl
+        self.updatedAt = updatedAt
+        self.url = url
+        self.visibility = visibility
+        self.watchers = watchers
+        self.watchersCount = watchersCount
     }
 }

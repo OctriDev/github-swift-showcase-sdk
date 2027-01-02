@@ -36,52 +36,56 @@ extension UsersMethods {
         return responseEnvelope.sdkResources()
     }
 
-    /// Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the given user is not
-    /// blocked by the authenticated user, or if the given user account has been identified as spam by GitHub.
+    /// List the users you've blocked on your personal account.
     ///
     /// - Parameters:
-    ///   - username: The handle for the GitHub user account.
-    public static func usersCheckBlocked(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func usersListBlockedByAuthenticatedUserPaginated(
         config: ClientConfig,
-        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "GET",
-            ["/user/blocks/", sdkPathParameter("username", username)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "usersCheckBlocked",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        sdkItems(
+            usersListBlockedByAuthenticatedUserPages(
+                config: config,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
 
-    /// Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is
-    /// returned.
-    ///
-    /// - Parameters:
-    ///   - username: The handle for the GitHub user account.
-    public static func usersBlock(
+    public struct UsersListBlockedByAuthenticatedUserPage: Sendable {
+        public let data: [SimpleUser]
+        public let items: [SimpleUser]
+        public let hasMore: Bool
+    }
+
+    public static func usersListBlockedByAuthenticatedUserPages(
         config: ClientConfig,
-        username: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            ["/user/blocks/", sdkPathParameter("username", username)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "usersBlock",
-            options: requestOptions,
-            errors: [
-                "401": BasicError.self,
-                "403": BasicError.self,
-                "404": BasicError.self,
-                "422": ValidationError.self
-            ]
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<UsersListBlockedByAuthenticatedUserPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await usersListBlockedByAuthenticatedUser(
+                    config: config,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    UsersListBlockedByAuthenticatedUserPage(data: pageItems, items: pageItems, hasMore: true)
+                )
+                pageNumber += 1
+            }
+        }
     }
 }

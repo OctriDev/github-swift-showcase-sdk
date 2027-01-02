@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset, and
-/// use `page` and `per_page` to paginate the results.
+    /// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset,
+    /// and use `page` and `per_page` to paginate the results.
     ///
     /// Get the history of an organization ruleset.
     public func getOrgRulesetHistory(
@@ -29,8 +29,29 @@ extension OrgsNamespace {
         )
     }
 
-/// Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
-/// identify the organization, ruleset, and version to retrieve.
+    /// Lists the historical versions of an organization ruleset. Use `org` and `ruleset_id` to identify the ruleset,
+    /// and use `page` and `per_page` to paginate the results.
+    ///
+    /// Get the history of an organization ruleset.
+    public func getOrgRulesetHistoryPaginated(
+        org: String,
+        rulesetId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RulesetVersion, Swift.Error> {
+        return OrgsMethods.orgsGetOrgRulesetHistoryPaginated(
+            config: config,
+            org: org,
+            rulesetId: rulesetId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Retrieves a specific historical version of an organization ruleset. Use `org`, `ruleset_id`, and `version_id` to
+    /// identify the organization, ruleset, and version to retrieve.
     ///
     /// Get a version of an organization ruleset.
     public func getOrgRulesetVersion(

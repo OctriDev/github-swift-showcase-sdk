@@ -41,45 +41,4 @@ extension ReposMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists the assets attached to a specific release in a repository. Use `page` and `per_page` to paginate the
-    /// results.
-    ///
-    /// - Parameters:
-    ///   - owner: The account owner of the repository. The name is not case
-    ///     sensitive.
-    ///   - repo: The name of the repository without the `.git` extension. The name is
-    ///     not case sensitive.
-    ///   - releaseId: The unique identifier of the release.
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func reposListReleaseAssets(
-        config: ClientConfig,
-        owner: String,
-        repo: String,
-        releaseId: Int,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [ReleaseAsset] {
-        let responseEnvelope: SdkResponse<[ReleaseAsset]> = try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/releases/",
-                sdkPathParameter("release_id", releaseId),
-                "/assets"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ], decoder: .json, operationId: "reposListReleaseAssets", options: requestOptions)
-        return responseEnvelope.sdkResources()
-    }
 }

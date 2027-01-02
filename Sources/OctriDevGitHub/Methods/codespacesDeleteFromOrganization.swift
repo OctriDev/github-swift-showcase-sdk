@@ -40,40 +40,4 @@ extension CodespacesMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists the codespaces associated to a specified repository and the authenticated user. OAuth app tokens and
-    /// personal access tokens (classic) need the `codespace` scope to use this endpoint.
-    ///
-    /// - Parameters:
-    ///   - owner: The account owner of the repository. The name is not case
-    ///     sensitive.
-    ///   - repo: The name of the repository without the `.git` extension. The name is
-    ///     not case sensitive.
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func codespacesListInRepositoryForAuthenticatedUser(
-        config: ClientConfig,
-        owner: String,
-        repo: String,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> CodespacesListInRepositoryForAuthenticatedUserResponse {
-        let responseEnvelope: SdkResponse<CodespacesListInRepositoryForAuthenticatedUserResponse> =
-            try await sdkRequest(
-            "GET",
-            ["/repos/", sdkPathParameter("owner", owner), "/", sdkPathParameter("repo", repo), "/codespaces"].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "codespacesListInRepositoryForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self, "404": BasicError.self, "500": BasicError.self])
-        return responseEnvelope.data
-    }
 }

@@ -3,13 +3,9 @@
 
 import Foundation
 
-// WebhookProjectEdited domain models
-
-/// Typed representation of the `WebhookProjectEdited` API schema.
-public struct WebhookProjectEdited: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookProjectEdited: Codable, Sendable {
     public var action: WebhookProjectEditedAction
-    /// Required object value serialized in the `project` wire field.
+    /// Project
     public var project: WebhooksProject
     /// The changes to the project if the action was `edited`.
     public var changes: WebhookProjectEditedChanges?
@@ -75,8 +71,7 @@ extension WebhookProjectEdited {
     }
 }
 
-/// Optional object value serialized in the `name` wire field.
-public struct WebhookProjectEditedChangesName: Codable {
+public struct WebhookProjectEditedChangesName: Codable, Sendable {
     /// The changes to the project if the action was `edited`.
     public var from: String
 
@@ -97,10 +92,8 @@ extension WebhookProjectEditedChangesName {
 }
 
 /// The changes to the project if the action was `edited`.
-public struct WebhookProjectEditedChanges: Codable {
-    /// Optional object value serialized in the `body` wire field.
+public struct WebhookProjectEditedChanges: Codable, Sendable {
     public var body: WebhookProjectEditedChangesBody?
-    /// Optional object value serialized in the `name` wire field.
     public var name: WebhookProjectEditedChangesName?
 
     enum CodingKeys: String, CodingKey {
@@ -122,8 +115,7 @@ extension WebhookProjectEditedChanges {
     }
 }
 
-/// Optional object value serialized in the `body` wire field.
-public struct WebhookProjectEditedChangesBody: Codable {
+public struct WebhookProjectEditedChangesBody: Codable, Sendable {
     /// The previous version of the body if the action was `edited`.
     public var from: String
 
@@ -143,7 +135,6 @@ extension WebhookProjectEditedChangesBody {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookProjectEditedAction: SdkOpenEnum {
     public let rawValue: String
 

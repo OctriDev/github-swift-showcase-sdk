@@ -71,4 +71,90 @@ extension IssuesMethods {
             errors: ["404": BasicError.self, "410": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists comments on an issue or pull request in a repository, ordered by ascending comment ID. Use `since` to
+    /// filter by update time and `page` with `per_page` to paginate results; the response can include raw Markdown,
+    /// plain text, or rendered HTML according to the requested media type.
+    ///
+    /// You can use the REST API to list comments on issues and pull requests. Every pull request is an issue, but not
+    /// every issue is a pull request. Issue comments are ordered by ascending ID. This endpoint supports the following
+    /// custom media types. For more information, see "Media types." - **`application/vnd.github.raw+json`**: Returns
+    /// the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media
+    /// type. - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body.
+    /// Response will include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the
+    /// body's markdown. Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text,
+    /// and HTML representations. Response will include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - issueNumber: The number that identifies the issue.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListCommentsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssueComment, Swift.Error> {
+        sdkItems(
+            issuesListCommentsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                issueNumber: issueNumber,
+                since: since,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct IssuesListCommentsPage: Sendable {
+        public let data: [IssueComment]
+        public let items: [IssueComment]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListCommentsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        since: Date? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListCommentsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await issuesListComments(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    issueNumber: issueNumber,
+                    since: since,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListCommentsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

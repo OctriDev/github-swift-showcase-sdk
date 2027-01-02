@@ -47,4 +47,78 @@ extension OrgsMethods {
             errors: ["403": BasicError.self, "404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists organization repositories with all of their custom property values. Organization members can read these
+    /// properties.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - repositoryQuery: Finds repositories in the organization with a query
+    ///     containing one or more search keywords and qualifiers. Qualifiers allow you
+    ///     to limit your search to specific areas of GitHub. The REST API supports the
+    ///     same qualifiers as the web interface for GitHub. To learn more about the
+    ///     format of the query, see Constructing a search query. See "[Searching for
+    ///     repositories](https://docs.github.com/articles/searching-for-repositories/)"
+    ///     for a detailed list of qualifiers.
+    public static func orgsCustomPropertiesForReposGetOrganizationValuesPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        repositoryQuery: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgRepoCustomPropertyValues, Swift.Error> {
+        sdkItems(
+            orgsCustomPropertiesForReposGetOrganizationValuesPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                repositoryQuery: repositoryQuery,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct OrgsCustomPropertiesForReposGetOrganizationValuesPage: Sendable {
+        public let data: [OrgRepoCustomPropertyValues]
+        public let items: [OrgRepoCustomPropertyValues]
+        public let hasMore: Bool
+    }
+
+    public static func orgsCustomPropertiesForReposGetOrganizationValuesPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        repositoryQuery: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsCustomPropertiesForReposGetOrganizationValuesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await orgsCustomPropertiesForReposGetOrganizationValues(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    repositoryQuery: repositoryQuery,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(
+                    OrgsCustomPropertiesForReposGetOrganizationValuesPage(
+                        data: pageItems,
+                        items: pageItems,
+                        hasMore: true
+                    )
+                )
+                pageNumber += 1
+            }
+        }
+    }
 }

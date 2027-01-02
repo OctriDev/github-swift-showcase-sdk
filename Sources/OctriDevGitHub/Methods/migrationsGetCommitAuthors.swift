@@ -25,6 +25,7 @@ extension MigrationsMethods {
     ///   - since: A user ID. Only return users with an ID greater than this ID.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func migrationsGetCommitAuthors(
         config: ClientConfig,
         owner: String,
@@ -50,5 +51,72 @@ extension MigrationsMethods {
             options: requestOptions,
             errors: ["404": BasicError.self, "503": BasicError.self])
         return responseEnvelope.sdkResources()
+    }
+
+    /// Each type of source control system represents authors in a different way. For example, a Git commit author has a
+    /// display name and an email address, but a Subversion commit author just has a username. The GitHub Importer will
+    /// make the author information valid, but the author might not be correct. For example, it will change the bare
+    /// Subversion username `hubot` into something like `hubot <hubot@12341234-abab-fefe-8787-fedcba987654>`. This
+    /// endpoint and the Map a commit author endpoint allow you to provide correct Git author information. > [!WARNING] >
+    /// **Endpoint closing down notice:** Due to very low levels of usage and available alternatives, this endpoint is
+    /// closing down and will no longer be available from 00:00 UTC on April 12, 2024. For more details and
+    /// alternatives, see the [changelog](https://gh.io/source-imports-api-deprecation).
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - since: A user ID. Only return users with an ID greater than this ID.
+    ///
+    /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+    public static func migrationsGetCommitAuthorsPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        since: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<PorterAuthor, Swift.Error> {
+        sdkItems(
+            migrationsGetCommitAuthorsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                since: since,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct MigrationsGetCommitAuthorsPage: Sendable {
+        public let data: [PorterAuthor]
+        public let items: [PorterAuthor]
+        public let hasMore: Bool
+    }
+
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+    public static func migrationsGetCommitAuthorsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        since: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MigrationsGetCommitAuthorsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageCursor = since
+            while true {
+                let pageItems = try await migrationsGetCommitAuthors(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    since: pageCursor,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(MigrationsGetCommitAuthorsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageCursor = pageItems[pageItems.count - 1].id
+            }
+        }
     }
 }

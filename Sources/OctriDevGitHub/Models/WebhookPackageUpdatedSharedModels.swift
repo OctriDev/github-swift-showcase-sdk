@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookPackageUpdated domain models
-
-/// Required object value serialized in the `docker_metadata[]` wire field.
-public struct WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem: Codable {
-    /// Optional array value serialized in the `tags` wire field.
+public struct WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem: Codable, Sendable {
     public var tags: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -26,29 +22,18 @@ extension WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem {
     }
 }
 
-/// Optional object value serialized in the `release` wire field.
-public struct WebhookPackageUpdatedPackagePackageVersionRelease: Codable {
-    /// Required object value serialized in the `author` wire field.
+public struct WebhookPackageUpdatedPackagePackageVersionRelease: Codable, Sendable {
+    /// User
     public var author: WebhookPackageUpdatedPackagePackageVersionReleaseAuthor?
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `boolean` value serialized in the `draft` wire field.
     public var draft: Bool
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `boolean` value serialized in the `prerelease` wire field.
     public var prerelease: Bool
-    /// Required `string` value serialized in the `published_at` wire field.
     public var publishedAt: String
-    /// Required `string` value serialized in the `tag_name` wire field.
     public var tagName: String
-    /// Required `string` value serialized in the `target_commitish` wire field.
     public var targetCommitish: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -113,51 +98,28 @@ extension WebhookPackageUpdatedPackagePackageVersionRelease {
     }
 }
 
-/// Required object value serialized in the `author` wire field.
-public struct WebhookPackageUpdatedPackagePackageVersionReleaseAuthor: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPackageUpdatedPackagePackageVersionReleaseAuthor: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPackageUpdatedPackagePackageVersionReleaseAuthorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -294,30 +256,19 @@ extension WebhookPackageUpdatedPackagePackageVersionReleaseAuthor {
 }
 
 /// Information about the package.
-public struct WebhookPackageUpdatedPackage: Codable {
-    /// Required `string` value serialized in the `created_at` wire field.
+public struct WebhookPackageUpdatedPackage: Codable, Sendable {
     public var createdAt: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Required `string` value serialized in the `ecosystem` wire field.
     public var ecosystem: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `namespace` wire field.
     public var namespace: String
-    /// Required object value serialized in the `owner` wire field.
+    /// User
     public var owner: WebhookPackageUpdatedPackageOwner?
-    /// Required `string` value serialized in the `package_type` wire field.
     public var packageType: String
-    /// Required object value serialized in the `package_version` wire field.
     public var packageVersion: WebhookPackageUpdatedPackagePackageVersion
-    /// Required object value serialized in the `registry` wire field.
     public var registry: WebhookPackageUpdatedPackageRegistry?
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
 
     enum CodingKeys: String, CodingKey {
@@ -384,9 +335,7 @@ extension WebhookPackageUpdatedPackage {
     }
 }
 
-/// Typed representation of the `WebhookPackageUpdated` API schema.
-public struct WebhookPackageUpdated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookPackageUpdated: Codable, Sendable {
     public var action: WebhookPackageUpdatedAction
     /// Information about the package.
     public var package: WebhookPackageUpdatedPackage
@@ -448,57 +397,32 @@ extension WebhookPackageUpdated {
     }
 }
 
-/// Required object value serialized in the `package_version` wire field.
-public struct WebhookPackageUpdatedPackagePackageVersion: Codable {
-    /// Required object value serialized in the `author` wire field.
+public struct WebhookPackageUpdatedPackagePackageVersion: Codable, Sendable {
+    /// User
     public var author: WebhookPackageUpdatedPackagePackageVersionAuthor?
-    /// Required `string` value serialized in the `body` wire field.
     public var body: String
-    /// Required `string` value serialized in the `body_html` wire field.
     public var bodyHtml: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `string` value serialized in the `installation_command` wire field.
     public var installationCommand: String
-    /// Required array value serialized in the `metadata` wire field.
     public var metadata: [[String: JSONValue]]
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required array value serialized in the `package_files` wire field.
     public var packageFiles: [WebhookPackageUpdatedPackagePackageVersionPackageFilesItem]
-    /// Required `string` value serialized in the `summary` wire field.
     public var summary: String
-    /// Required `string` value serialized in the `target_commitish` wire field.
     public var targetCommitish: String
-    /// Required `string` value serialized in the `target_oid` wire field.
     public var targetOid: String
-    /// Required `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String
-    /// Required `string` value serialized in the `version` wire field.
     public var version: String
-    /// Optional array value serialized in the `docker_metadata` wire field.
     public var dockerMetadata: [WebhookPackageUpdatedPackagePackageVersionDockerMetadataItem]?
-    /// Optional `boolean` value serialized in the `draft` wire field.
     public var draft: Bool?
-    /// Optional `string` value serialized in the `manifest` wire field.
     public var manifest: String?
-    /// Optional `string` value serialized in the `package_url` wire field.
     public var packageUrl: String?
-    /// Optional `boolean` value serialized in the `prerelease` wire field.
     public var prerelease: Bool?
-    /// Optional object value serialized in the `release` wire field.
     public var release: WebhookPackageUpdatedPackagePackageVersionRelease?
-    /// Optional array value serialized in the `rubygems_metadata` wire field.
     public var rubygemsMetadata: [WebhookRubygemsMetadata]?
-    /// Optional `uri`-formatted value serialized in the `source_url` wire field.
     public var sourceUrl: String?
-    /// Optional `string` value serialized in the `tag_name` wire field.
     public var tagName: String?
 
     enum CodingKeys: String, CodingKey {
@@ -620,5 +544,78 @@ extension WebhookPackageUpdatedPackagePackageVersion {
         if let value = self.sourceUrl {
             try sdkValidateUri("source_url", value)
         }
+    }
+}
+
+public struct WebhookPackageUpdatedPackagePackageVersionPackageFilesItem: Codable, Sendable {
+    public var contentType: String
+    public var createdAt: String
+    public var downloadUrl: String
+    public var id: Int
+    public var md5: String?
+    public var name: String
+    public var sha1: String?
+    public var sha256: String
+    public var size: Int
+    public var state: String
+    public var updatedAt: String
+
+    enum CodingKeys: String, CodingKey {
+        case contentType = "content_type"
+        case createdAt = "created_at"
+        case downloadUrl = "download_url"
+        case id
+        case md5
+        case name
+        case sha1
+        case sha256
+        case size
+        case state
+        case updatedAt = "updated_at"
+    }
+
+    public init(
+        contentType: String,
+        createdAt: String,
+        downloadUrl: String,
+        id: Int,
+        md5: String?,
+        name: String,
+        sha1: String?,
+        sha256: String,
+        size: Int,
+        state: String,
+        updatedAt: String
+    ) throws {
+        self.contentType = contentType
+        self.createdAt = createdAt
+        self.downloadUrl = downloadUrl
+        self.id = id
+        self.md5 = md5
+        self.name = name
+        self.sha1 = sha1
+        self.sha256 = sha256
+        self.size = size
+        self.state = state
+        self.updatedAt = updatedAt
+            try sdkValidateUri("download_url", self.downloadUrl)
+    }
+}
+
+extension WebhookPackageUpdatedPackagePackageVersionPackageFilesItem {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.contentType = try container.sdkDecodeRequired(.contentType)
+        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        self.downloadUrl = try container.sdkDecodeRequired(.downloadUrl)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.md5 = try container.sdkDecodeIfPresent(.md5)
+        self.name = try container.sdkDecodeRequired(.name)
+        self.sha1 = try container.sdkDecodeIfPresent(.sha1)
+        self.sha256 = try container.sdkDecodeRequired(.sha256)
+        self.size = try container.sdkDecodeRequired(.size)
+        self.state = try container.sdkDecodeRequired(.state)
+        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+            try sdkValidateUri("download_url", self.downloadUrl)
     }
 }

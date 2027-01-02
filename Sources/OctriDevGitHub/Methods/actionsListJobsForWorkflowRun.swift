@@ -55,4 +55,87 @@ extension ActionsMethods {
             ], decoder: .json, operationId: "actionsListJobsForWorkflowRun", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Lists jobs for a workflow run. You can use parameters to narrow the list of results. For more information about
+    /// using parameters, see Parameters. Anyone with read access to the repository can use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - runId: The unique identifier of the workflow run.
+    ///   - filter: Filters jobs by their `completed_at` timestamp. `latest` returns
+    ///     jobs from the most recent execution of the workflow run. `all` returns all
+    ///     jobs for a workflow run, including from old executions of the workflow run.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func actionsListJobsForWorkflowRunPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        runId: Int,
+        filter: ActionsListJobsForWorkflowRunFilter? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Job, Swift.Error> {
+        sdkItems(
+            actionsListJobsForWorkflowRunPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                runId: runId,
+                filter: filter,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsListJobsForWorkflowRunPage: Sendable {
+        public let data: ActionsListJobsForWorkflowRunResponse
+        public let items: [Job]
+        public let hasMore: Bool
+    }
+
+    public static func actionsListJobsForWorkflowRunPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        runId: Int,
+        filter: ActionsListJobsForWorkflowRunFilter? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListJobsForWorkflowRunPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListJobsForWorkflowRun(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    runId: runId,
+                    filter: filter,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.jobs
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListJobsForWorkflowRunPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

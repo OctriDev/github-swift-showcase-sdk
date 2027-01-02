@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentAutomations domain models
-
 /// A single validation error
-public struct AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem: Codable {
+public struct AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -37,7 +35,7 @@ public typealias AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsList
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsDeleteRepoAutomationUnauthorizedError: Codable {
+public struct AgentAutomationsDeleteRepoAutomationUnauthorizedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -77,7 +75,7 @@ public typealias AgentAutomationsDeleteRepoAutomationBadRequestErrorErrorsList =
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsDeleteRepoAutomationBadRequestError: Codable {
+public struct AgentAutomationsDeleteRepoAutomationBadRequestError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -112,7 +110,7 @@ extension AgentAutomationsDeleteRepoAutomationBadRequestError {
 }
 
 /// A single validation error
-public struct AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem: Codable {
+public struct AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -138,7 +136,7 @@ extension AgentAutomationsDeleteRepoAutomationUnauthorizedErrorErrorsItem {
 }
 
 /// A single validation error
-public struct AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem: Codable {
+public struct AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -165,7 +163,7 @@ extension AgentAutomationsDeleteRepoAutomationNotFoundErrorErrorsItem {
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsDeleteRepoAutomationNotFoundError: Codable {
+public struct AgentAutomationsDeleteRepoAutomationNotFoundError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation

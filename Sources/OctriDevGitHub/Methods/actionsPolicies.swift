@@ -44,4 +44,74 @@ extension ActionsMethods {
             errors: ["404": BasicError.self, "500": BasicError.self])
         return responseEnvelope.data
     }
+
+    /// Lists Actions policies configured for an organization. Set `has_parents` to include policies configured at
+    /// higher levels that apply to the organization, and use `page` and `per_page` to paginate the results.
+    ///
+    /// List all Actions policies for an organization.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - hasParents: Include policies configured at higher levels that apply to
+    ///     this organization
+    public static func actionsGetOrgActionsPoliciesPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        hasParents: Bool? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsPolicy, Swift.Error> {
+        sdkItems(
+            actionsGetOrgActionsPoliciesPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                hasParents: hasParents,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsGetOrgActionsPoliciesPage: Sendable {
+        public let data: ActionsGetOrgActionsPoliciesResponse
+        public let items: [ActionsPolicy]
+        public let hasMore: Bool
+    }
+
+    public static func actionsGetOrgActionsPoliciesPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        hasParents: Bool? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsGetOrgActionsPoliciesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsGetOrgActionsPolicies(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    hasParents: hasParents,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.policies
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsGetOrgActionsPoliciesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

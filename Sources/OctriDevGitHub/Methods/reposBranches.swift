@@ -48,4 +48,76 @@ extension ReposMethods {
             errors: ["404": BasicError.self])
         return responseEnvelope.sdkResources()
     }
+
+    /// Lists branches in a repository, including each branch's commit and protection status. Use `protected` to filter
+    /// for protected or unprotected branches, or omit it to include all branches; use `page` and `per_page` to paginate
+    /// the results.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - protected: Setting to `true` returns only branches protected by branch
+    ///     protections or rulesets. When set to `false`, only unprotected branches are
+    ///     returned. Omitting this parameter returns all branches.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListBranchesPaginated(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        protected: Bool? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ShortBranch, Swift.Error> {
+        sdkItems(
+            reposListBranchesPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                protected: protected,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ReposListBranchesPage: Sendable {
+        public let data: [ShortBranch]
+        public let items: [ShortBranch]
+        public let hasMore: Bool
+    }
+
+    public static func reposListBranchesPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        protected: Bool? = nil,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListBranchesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageItems = try await reposListBranches(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    protected: protected,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposListBranchesPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
+    }
 }

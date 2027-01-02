@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension CampaignsMethods {
-    public struct CampaignsCreateCampaignOptions: Codable {
+    public struct CampaignsCreateCampaignOptions: Codable, Sendable {
         public var org: String
         public var name: String
         public var description: String

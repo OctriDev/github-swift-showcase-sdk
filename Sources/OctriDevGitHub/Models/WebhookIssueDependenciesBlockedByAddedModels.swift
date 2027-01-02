@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookIssueDependenciesBlockedByAdded domain models
-
-/// Typed representation of the `WebhookIssueDependenciesBlockedByAdded` API schema.
-public struct WebhookIssueDependenciesBlockedByAdded: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookIssueDependenciesBlockedByAdded: Codable, Sendable {
     public var action: WebhookIssueDependenciesBlockedByAddedAction
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
@@ -85,7 +81,6 @@ extension WebhookIssueDependenciesBlockedByAdded {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookIssueDependenciesBlockedByAddedAction: SdkOpenEnum {
     public let rawValue: String
 

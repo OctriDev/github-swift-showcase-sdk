@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookSponsorshipPendingCancellation domain models
-
-/// Typed representation of the `WebhookSponsorshipPendingCancellation` API schema.
-public struct WebhookSponsorshipPendingCancellation: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSponsorshipPendingCancellation: Codable, Sendable {
     public var action: WebhookSponsorshipPendingCancellationAction
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required object value serialized in the `sponsorship` wire field.
     public var sponsorship: WebhooksSponsorship
     /// The `pending_cancellation` and `pending_tier_change` event types will include the date the cancellation or
     /// tier change will take effect.
@@ -76,7 +71,6 @@ extension WebhookSponsorshipPendingCancellation {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSponsorshipPendingCancellationAction: SdkOpenEnum {
     public let rawValue: String
 

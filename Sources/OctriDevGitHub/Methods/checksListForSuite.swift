@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ChecksMethods {
-    public struct ChecksListForSuiteOptions: Codable {
+    public struct ChecksListForSuiteOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var checkSuiteId: Int
@@ -83,5 +83,64 @@ extension ChecksMethods {
                 SdkQueryParameter("page", value: options.page),
             ], decoder: .json, operationId: "checksListForSuite", options: requestOptions)
         return responseEnvelope.data
+    }
+
+    /// Lists check runs for a check suite using its `id`. > [!NOTE] > The endpoints to manage checks only look for
+    /// pushes in the repository where the check suite or check run were created. Pushes to a branch in a forked
+    /// repository are not detected and return an empty `pull_requests` array. OAuth app tokens and personal access
+    /// tokens (classic) need the `repo` scope to use this endpoint on a private repository.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - checkSuiteId: The unique identifier of the check suite.
+    ///   - checkName: Returns check runs with the specified `name`.
+    ///   - status: Returns check runs with the specified `status`.
+    ///   - filter: Filters check runs by their `completed_at` timestamp. `latest`
+    ///     returns the most recent check runs.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func checksListForSuitePaginated(
+        config: ClientConfig,
+        options: ChecksListForSuiteOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<CheckRun, Swift.Error> {
+        sdkItems(checksListForSuitePages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
+    }
+
+    public struct ChecksListForSuitePage: Sendable {
+        public let data: ChecksListForSuiteResponse
+        public let items: [CheckRun]
+        public let hasMore: Bool
+    }
+
+    public static func checksListForSuitePages(
+        config: ClientConfig,
+        options: ChecksListForSuiteOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ChecksListForSuitePage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageResponse = try await checksListForSuite(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.checkRuns
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(ChecksListForSuitePage(data: pageResponse, items: pageItems, hasMore: hasMore))
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

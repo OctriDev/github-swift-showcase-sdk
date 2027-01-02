@@ -47,49 +47,74 @@ extension ActionsMethods {
         return responseEnvelope.data
     }
 
-    /// Replaces the list of repositories that have access to a self-hosted runner group configured in an organization.
-    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Lists the repositories with access to a self-hosted runner group configured in an organization. OAuth app tokens
+    /// and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
     ///   - runnerGroupId: Unique identifier of the self-hosted runner group.
-    ///   - selectedRepositoryIds: List of repository IDs that can access the runner
-    ///     group.
-    public static func actionsSetRepoAccessToSelfHostedRunnerGroupInOrg(
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func actionsListRepoAccessToSelfHostedRunnerGroupInOrgPaginated(
         config: ClientConfig,
         org: String,
         runnerGroupId: Int,
-        selectedRepositoryIds: [Int],
+        page: Int? = nil,
+        perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let requestBody = ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequestBody(
-            selectedRepositoryIds: selectedRepositoryIds
-        )
-
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            [
-                "/orgs/",
-                sdkPathParameter("org", org),
-                "/actions/runner-groups/",
-                sdkPathParameter("runner_group_id", runnerGroupId),
-                "/repositories"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .empty,
-            operationId: "actionsSetRepoAccessToSelfHostedRunnerGroupInOrg",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            actionsListRepoAccessToSelfHostedRunnerGroupInOrgPages(
+                config: config,
+                org: org,
+                runnerGroupId: runnerGroupId,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequestBody: Encodable {
-    let selectedRepositoryIds: [Int]
+    public struct ActionsListRepoAccessToSelfHostedRunnerGroupInOrgPage: Sendable {
+        public let data: ActionsListRepoAccessToSelfHostedRunnerGroupInOrgResponse
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+    public static func actionsListRepoAccessToSelfHostedRunnerGroupInOrgPages(
+        config: ClientConfig,
+        org: String,
+        runnerGroupId: Int,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListRepoAccessToSelfHostedRunnerGroupInOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
+                    config: config,
+                    org: org,
+                    runnerGroupId: runnerGroupId,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.repositories
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListRepoAccessToSelfHostedRunnerGroupInOrgPage(
+                        data: pageResponse,
+                        items: pageItems,
+                        hasMore: hasMore
+                    )
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

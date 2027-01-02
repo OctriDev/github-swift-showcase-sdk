@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension IssuesNamespace {
-/// Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
-/// parent issue, and `page` and `per_page` to paginate the results.
+    /// Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
+    /// parent issue, and `page` and `per_page` to paginate the results.
     ///
     /// You can use the REST API to list the sub-issues on an issue. This endpoint supports the following custom media
     /// types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the raw Markdown
@@ -37,9 +37,38 @@ extension IssuesNamespace {
         )
     }
 
-/// Adds an existing issue as a sub-issue of a parent issue in a repository. Provide the sub-issue's `sub_issue_id`; it
-/// must belong to the same repository owner as the parent, and `replace_parent` transfers it from its current parent
-/// when true. A 201 response returns the added sub-issue.
+    /// Lists the sub-issues attached to an issue in a repository. Use `owner`, `repo`, and `issue_number` to select the
+    /// parent issue, and `page` and `per_page` to paginate the results.
+    ///
+    /// You can use the REST API to list the sub-issues on an issue. This endpoint supports the following custom media
+    /// types. For more information, see Media types. - **`application/vnd.github.raw+json`**: Returns the raw Markdown
+    /// body. Response will include `body`. This is the default if you do not pass any specific media type. -
+    /// **`application/vnd.github.text+json`**: Returns a text only representation of the Markdown body. Response will
+    /// include `body_text`. - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's Markdown.
+    /// Response will include `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML
+    /// representations. Response will include `body`, `body_text`, and `body_html`.
+    public func listSubIssuesPaginated(
+        owner: String,
+        repo: String,
+        issueNumber: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Issue, Swift.Error> {
+        return IssuesMethods.issuesListSubIssuesPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            issueNumber: issueNumber,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Adds an existing issue as a sub-issue of a parent issue in a repository. Provide the sub-issue's `sub_issue_id`;
+    /// it must belong to the same repository owner as the parent, and `replace_parent` transfers it from its current
+    /// parent when true. A 201 response returns the added sub-issue.
     ///
     /// You can use the REST API to add sub-issues to issues. Creating content too quickly using this endpoint may
     /// result in secondary rate limiting. For more information, see "Rate limits for the API" and "Best practices for
@@ -69,7 +98,7 @@ extension IssuesNamespace {
         )
     }
 
-/// You can use the REST API to reprioritize a sub-issue to a different position in the parent list.
+    /// You can use the REST API to reprioritize a sub-issue to a different position in the parent list.
     public func reprioritizeSubIssue(
         owner: String,
         repo: String,

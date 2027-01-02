@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
-/// `targets` to filter by a comma-separated list of rule targets.
+    /// Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
+    /// `targets` to filter by a comma-separated list of rule targets.
     ///
     /// Get all the rulesets for a repository.
     public func getRepoRulesets(
@@ -33,9 +33,34 @@ extension ReposNamespace {
         )
     }
 
-/// Creates a ruleset for a repository to apply rules when its specified conditions are met. Supply a `name` and
-/// `enforcement` level, and use `target`, `conditions`, and `rules` to configure where the ruleset applies and which
-/// rules it enforces. You can also configure actors that can bypass the ruleset with `bypass_actors`.
+    /// Lists the rulesets for a repository. Use `includes_parents` to include rulesets configured at higher levels and
+    /// `targets` to filter by a comma-separated list of rule targets.
+    ///
+    /// Get all the rulesets for a repository.
+    public func getRepoRulesetsPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        includesParents: Bool? = nil,
+        targets: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RepositoryRuleset, Swift.Error> {
+        return ReposMethods.reposGetRepoRulesetsPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            includesParents: includesParents,
+            targets: targets,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a ruleset for a repository to apply rules when its specified conditions are met. Supply a `name` and
+    /// `enforcement` level, and use `target`, `conditions`, and `rules` to configure where the ruleset applies and
+    /// which rules it enforces. You can also configure actors that can bypass the ruleset with `bypass_actors`.
     ///
     /// Create a ruleset for a repository.
     public func createRepoRuleset(
@@ -49,8 +74,8 @@ extension ReposNamespace {
         )
     }
 
-/// Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
-/// repository."
+    /// Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
+    /// repository."
     public func getRepoRuleSuites(
         options: ReposMethods.ReposGetRepoRuleSuitesOptions,
         requestOptions: RequestOptions? = nil
@@ -62,8 +87,21 @@ extension ReposNamespace {
         )
     }
 
-/// Gets information about a suite of rule evaluations from within a repository. For more information, see "Managing
-/// rulesets for a repository."
+    /// Lists suites of rule evaluations at the repository level. For more information, see "Managing rulesets for a
+    /// repository."
+    public func getRepoRuleSuitesPaginated(
+        options: ReposMethods.ReposGetRepoRuleSuitesOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RuleSuitesItem, Swift.Error> {
+        return ReposMethods.reposGetRepoRuleSuitesPaginated(
+            config: config,
+            options: options,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Gets information about a suite of rule evaluations from within a repository. For more information, see "Managing
+    /// rulesets for a repository."
     public func getRepoRuleSuite(
         owner: String,
         repo: String,
@@ -81,8 +119,8 @@ extension ReposNamespace {
         )
     }
 
-/// Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors` property is
-/// only returned if the user making the API request has write access to the ruleset.
+    /// Get a ruleset for a repository. **Note:** To prevent leaking sensitive information, the `bypass_actors` property
+    /// is only returned if the user making the API request has write access to the ruleset.
     public func getRepoRuleset(
         owner: String,
         repo: String,
@@ -100,9 +138,9 @@ extension ReposNamespace {
         )
     }
 
-/// Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties you want to set,
-/// including its target, enforcement level, bypass actors, conditions, or rules. Use `evaluate` to test rules before
-/// enforcement; this option is available only with GitHub Enterprise.
+    /// Replaces a repository ruleset with the supplied configuration. Supply the ruleset properties you want to set,
+    /// including its target, enforcement level, bypass actors, conditions, or rules. Use `evaluate` to test rules
+    /// before enforcement; this option is available only with GitHub Enterprise.
     ///
     /// Update a ruleset for a repository.
     public func updateRepoRuleset(
@@ -115,9 +153,11 @@ extension ReposNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and specify the ruleset with
-/// `ruleset_id`. The operation returns no content when the ruleset is deleted.
+extension ReposNamespace {
+    /// Deletes a ruleset from a repository. Identify the repository with `owner` and `repo`, and specify the ruleset
+    /// with `ruleset_id`. The operation returns no content when the ruleset is deleted.
     ///
     /// Delete a ruleset for a repository.
     @discardableResult
@@ -136,8 +176,9 @@ extension ReposNamespace {
         )
     }
 
-/// Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and `per_page`
-/// to navigate its history. Each result identifies the version, the actor who updated it, and the update time.
+    /// Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
+    /// `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
+    /// time.
     ///
     /// Get the history of a repository ruleset.
     public func getRepoRulesetHistory(
@@ -158,12 +199,34 @@ extension ReposNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension ReposNamespace {
-/// Retrieves a specific historical version of a repository ruleset. Identify the repository and ruleset with `owner`,
-/// `repo`, and `ruleset_id`, then specify the version with `version_id`. The response includes the version details and
-/// the ruleset state for that version.
+    /// Lists historical versions of a repository ruleset. Use `ruleset_id` to select the ruleset and `page` and
+    /// `per_page` to navigate its history. Each result identifies the version, the actor who updated it, and the update
+    /// time.
+    ///
+    /// Get the history of a repository ruleset.
+    public func getRepoRulesetHistoryPaginated(
+        owner: String,
+        repo: String,
+        rulesetId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<RulesetVersion, Swift.Error> {
+        return ReposMethods.reposGetRepoRulesetHistoryPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            rulesetId: rulesetId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Retrieves a specific historical version of a repository ruleset. Identify the repository and ruleset with
+    /// `owner`, `repo`, and `ruleset_id`, then specify the version with `version_id`. The response includes the version
+    /// details and the ruleset state for that version.
     ///
     /// Get a version of a repository ruleset.
     public func getRepoRulesetVersion(

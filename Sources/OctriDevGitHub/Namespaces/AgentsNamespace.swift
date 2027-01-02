@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AgentsNamespace {
+public final class AgentsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config

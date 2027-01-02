@@ -3,9 +3,7 @@
 
 import Foundation
 
-// WebhookPullRequestReviewRequested domain models
-
-public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseUser: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseUser: Codable, Sendable {
     public var id: Int
     public var login: String
     public var avatarUrl: String?
@@ -163,7 +161,7 @@ extension WebhookPullRequestReviewRequestedWithRequestedReviewerPullRequestBaseU
 }
 
 /// A git repository
-public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepo: Codable {
+public struct WebhookPullRequestReviewRequestedWithRequestedTeamPullRequestHeadRepo: Codable, Sendable {
     public var archiveUrl: String
     /// Whether the repository is archived.
     public var archived: Bool

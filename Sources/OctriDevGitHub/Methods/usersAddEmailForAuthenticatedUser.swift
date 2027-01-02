@@ -63,32 +63,4 @@ extension UsersMethods {
         )
         return responseEnvelope.data
     }
-
-    /// Lists the people following the authenticated user.
-    ///
-    /// - Parameters:
-    ///   - perPage: The number of results per page (max 100). For more information,
-    ///     see "Using pagination in the REST API."
-    ///   - page: The page number of the results to fetch. For more information, see
-    ///     "Using pagination in the REST API."
-    public static func usersListFollowersForAuthenticatedUser(
-        config: ClientConfig,
-        perPage: Int? = nil,
-        page: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> [SimpleUser] {
-        let responseEnvelope: SdkResponse<[SimpleUser]> = try await sdkRequest(
-            "GET",
-            "/user/followers",
-            config: config,
-            query: [
-                SdkQueryParameter("per_page", value: perPage),
-                SdkQueryParameter("page", value: page),
-            ],
-            decoder: .json,
-            operationId: "usersListFollowersForAuthenticatedUser",
-            options: requestOptions,
-            errors: ["401": BasicError.self, "403": BasicError.self])
-        return responseEnvelope.sdkResources()
-    }
 }

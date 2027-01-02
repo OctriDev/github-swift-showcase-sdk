@@ -3,15 +3,9 @@
 
 import Foundation
 
-// Search domain models
-
-/// Required object value serialized in the `author` wire field.
-public struct CommitSearchResultItemCommitAuthor: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct CommitSearchResultItemCommitAuthor: Codable, Sendable {
     public var name: String
-    /// Required `string` value serialized in the `email` wire field.
     public var email: String
-    /// Required `date-time`-formatted value serialized in the `date` wire field.
     public var date: Date
 
     enum CodingKeys: String, CodingKey {
@@ -39,30 +33,22 @@ extension CommitSearchResultItemCommitAuthor {
 }
 
 /// Commit Search Result Item
-public struct CommitSearchResultItem: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct CommitSearchResultItem: Codable, Sendable {
     public var url: String
-    /// Required `string` value serialized in the `sha` wire field.
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
-    /// Required `uri`-formatted value serialized in the `comments_url` wire field.
     public var commentsUrl: String
-    /// Required object value serialized in the `commit` wire field.
     public var commit: CommitSearchResultItemCommit
     /// A GitHub user.
     public var author: NullableSimpleUser?
     /// Metaproperties for Git author/committer information.
     public var committer: NullableGitUser?
-    /// Required array value serialized in the `parents` wire field.
     public var parents: [CommitSearchResultItemParentsItem]
     /// Minimal Repository
     public var repository: MinimalRepository
-    /// Required `number` value serialized in the `score` wire field.
     public var score: Double
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Optional array value serialized in the `text_matches` wire field.
+    /// Search Result Text Matches
     public var textMatches: SearchResultTextMatches?
 
     enum CodingKeys: String, CodingKey {
@@ -133,11 +119,8 @@ extension CommitSearchResultItem {
     }
 }
 
-/// Required object value serialized in the `tree` wire field.
-public struct CommitSearchResultItemCommitTree: Codable {
-    /// Required `string` value serialized in the `sha` wire field.
+public struct CommitSearchResultItemCommitTree: Codable, Sendable {
     public var sha: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -161,21 +144,15 @@ extension CommitSearchResultItemCommitTree {
     }
 }
 
-/// Required object value serialized in the `commit` wire field.
-public struct CommitSearchResultItemCommit: Codable {
-    /// Required object value serialized in the `author` wire field.
+public struct CommitSearchResultItemCommit: Codable, Sendable {
     public var author: CommitSearchResultItemCommitAuthor
     /// Metaproperties for Git author/committer information.
     public var committer: NullableGitUser?
-    /// Required `integer` value serialized in the `comment_count` wire field.
     public var commentCount: Int
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
-    /// Required object value serialized in the `tree` wire field.
     public var tree: CommitSearchResultItemCommitTree
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String
-    /// Optional object value serialized in the `verification` wire field.
+    /// Verification
     public var verification: Verification?
 
     enum CodingKeys: String, CodingKey {
@@ -222,13 +199,9 @@ extension CommitSearchResultItemCommit {
     }
 }
 
-/// Required object value serialized in the `parents[]` wire field.
-public struct CommitSearchResultItemParentsItem: Codable {
-    /// Optional `string` value serialized in the `url` wire field.
+public struct CommitSearchResultItemParentsItem: Codable, Sendable {
     public var url: String?
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `sha` wire field.
     public var sha: String?
 
     enum CodingKeys: String, CodingKey {

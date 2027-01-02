@@ -3,7 +3,279 @@
 
 import Foundation
 
-// WebhookPullRequestReviewThreadUnresolved domain models
+/// A git repository
+public struct WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepo: Codable, Sendable {
+    public var archiveUrl: String
+    /// Whether the repository is archived.
+    public var archived: Bool
+    public var assigneesUrl: String
+    public var blobsUrl: String
+    public var branchesUrl: String
+    public var cloneUrl: String
+    public var collaboratorsUrl: String
+    public var commentsUrl: String
+    public var commitsUrl: String
+    public var compareUrl: String
+    public var contentsUrl: String
+    public var contributorsUrl: String
+    public var createdAt: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoCreatedAt
+    /// The default branch of the repository.
+    public var defaultBranch: String
+    public var deploymentsUrl: String
+    public var description: String?
+    public var downloadsUrl: String
+    public var eventsUrl: String
+    public var fork: Bool
+    public var forks: Int
+    public var forksCount: Int
+    public var forksUrl: String
+    public var fullName: String
+    public var gitCommitsUrl: String
+    public var gitRefsUrl: String
+    public var gitTagsUrl: String
+    public var gitUrl: String
+    /// Whether downloads are enabled.
+    public var hasDownloads: Bool
+    /// Whether issues are enabled.
+    public var hasIssues: Bool
+    public var hasPages: Bool
+    /// Whether projects are enabled.
+    public var hasProjects: Bool
+    /// Whether the wiki is enabled.
+    public var hasWiki: Bool
+    /// Whether discussions are enabled.
+    public var hasDiscussions: Bool
+    public var homepage: String?
+    public var hooksUrl: String
+    public var htmlUrl: String
+    /// Unique identifier of the repository
+    public var id: Int
+    public var issueCommentUrl: String
+    public var issueEventsUrl: String
+    public var issuesUrl: String
+    public var keysUrl: String
+    public var labelsUrl: String
+    public var language: String?
+    public var languagesUrl: String
+    /// License
+    public var license: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoLicense?
+    public var mergesUrl: String
+    public var milestonesUrl: String
+    public var mirrorUrl: String?
+    /// The name of the repository.
+    public var name: String
+    public var nodeId: String
+    public var notificationsUrl: String
+    public var openIssues: Int
+    public var openIssuesCount: Int
+    /// User
+    public var owner: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwner?
+    /// Whether the repository is private or public.
+    public var `private`: Bool
+    public var pullsUrl: String
+    public var pushedAt: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt?
+    public var releasesUrl: String
+    public var size: Int
+    public var sshUrl: String
+    public var stargazersCount: Int
+    public var stargazersUrl: String
+    public var statusesUrl: String
+    public var subscribersUrl: String
+    public var subscriptionUrl: String
+    public var svnUrl: String
+    public var tagsUrl: String
+    public var teamsUrl: String
+    public var topics: [String]
+    public var treesUrl: String
+    public var updatedAt: Date
+    public var url: String
+    public var visibility: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoVisibility
+    public var watchers: Int
+    public var watchersCount: Int
+    /// Whether to allow auto-merge for pull requests.
+    public var allowAutoMerge: Bool? = .none
+    /// Whether to allow private forks
+    public var allowForking: Bool? = .none
+    /// Whether to allow merge commits for pull requests.
+    public var allowMergeCommit: Bool? = .none
+    /// Whether to allow rebase merges for pull requests.
+    public var allowRebaseMerge: Bool? = .none
+    /// Whether to allow squash merges for pull requests.
+    public var allowSquashMerge: Bool? = .none
+    public var allowUpdateBranch: Bool? = .none
+    /// Whether to delete head branches when pull requests are merged
+    public var deleteBranchOnMerge: Bool? = .none
+    /// Returns whether or not this repository is disabled.
+    public var disabled: Bool? = .none
+    /// Whether pull requests are enabled.
+    public var hasPullRequests: Bool? = .none
+    /// The policy controlling who can create pull requests: all or collaborators_only.
+    public var pullRequestCreationPolicy:
+        WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPullRequestCreationPolicy? = .none
+    public var isTemplate: Bool? = .none
+    public var primaryBranch: String? = .none
+    public var organization: String? = .none
+    public var permissions: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPermissions? = .none
+    public var `public`: Bool? = .none
+    public var roleName: String? = .none
+    public var stargazers: Int? = .none
+    /// Whether to require contributors to sign off on web-based commits
+    public var webCommitSignoffRequired: Bool? = .none
+
+    init(
+        sdkRequiredFields archiveUrl: String,
+        archived: Bool,
+        assigneesUrl: String,
+        blobsUrl: String,
+        branchesUrl: String,
+        cloneUrl: String,
+        collaboratorsUrl: String,
+        commentsUrl: String,
+        commitsUrl: String,
+        compareUrl: String,
+        contentsUrl: String,
+        contributorsUrl: String,
+        createdAt: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoCreatedAt,
+        defaultBranch: String,
+        deploymentsUrl: String,
+        description: String?,
+        downloadsUrl: String,
+        eventsUrl: String,
+        fork: Bool,
+        forks: Int,
+        forksCount: Int,
+        forksUrl: String,
+        fullName: String,
+        gitCommitsUrl: String,
+        gitRefsUrl: String,
+        gitTagsUrl: String,
+        gitUrl: String,
+        hasDownloads: Bool,
+        hasIssues: Bool,
+        hasPages: Bool,
+        hasProjects: Bool,
+        hasWiki: Bool,
+        hasDiscussions: Bool,
+        homepage: String?,
+        hooksUrl: String,
+        htmlUrl: String,
+        id: Int,
+        issueCommentUrl: String,
+        issueEventsUrl: String,
+        issuesUrl: String,
+        keysUrl: String,
+        labelsUrl: String,
+        language: String?,
+        languagesUrl: String,
+        license: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoLicense?,
+        mergesUrl: String,
+        milestonesUrl: String,
+        mirrorUrl: String?,
+        name: String,
+        nodeId: String,
+        notificationsUrl: String,
+        openIssues: Int,
+        openIssuesCount: Int,
+        owner: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwner?,
+        `private`: Bool,
+        pullsUrl: String,
+        pushedAt: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt?,
+        releasesUrl: String,
+        size: Int,
+        sshUrl: String,
+        stargazersCount: Int,
+        stargazersUrl: String,
+        statusesUrl: String,
+        subscribersUrl: String,
+        subscriptionUrl: String,
+        svnUrl: String,
+        tagsUrl: String,
+        teamsUrl: String,
+        topics: [String],
+        treesUrl: String,
+        updatedAt: Date,
+        url: String,
+        visibility: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoVisibility,
+        watchers: Int,
+        watchersCount: Int
+    ) {
+        self.archiveUrl = archiveUrl
+        self.archived = archived
+        self.assigneesUrl = assigneesUrl
+        self.blobsUrl = blobsUrl
+        self.branchesUrl = branchesUrl
+        self.cloneUrl = cloneUrl
+        self.collaboratorsUrl = collaboratorsUrl
+        self.commentsUrl = commentsUrl
+        self.commitsUrl = commitsUrl
+        self.compareUrl = compareUrl
+        self.contentsUrl = contentsUrl
+        self.contributorsUrl = contributorsUrl
+        self.createdAt = createdAt
+        self.defaultBranch = defaultBranch
+        self.deploymentsUrl = deploymentsUrl
+        self.description = description
+        self.downloadsUrl = downloadsUrl
+        self.eventsUrl = eventsUrl
+        self.fork = fork
+        self.forks = forks
+        self.forksCount = forksCount
+        self.forksUrl = forksUrl
+        self.fullName = fullName
+        self.gitCommitsUrl = gitCommitsUrl
+        self.gitRefsUrl = gitRefsUrl
+        self.gitTagsUrl = gitTagsUrl
+        self.gitUrl = gitUrl
+        self.hasDownloads = hasDownloads
+        self.hasIssues = hasIssues
+        self.hasPages = hasPages
+        self.hasProjects = hasProjects
+        self.hasWiki = hasWiki
+        self.hasDiscussions = hasDiscussions
+        self.homepage = homepage
+        self.hooksUrl = hooksUrl
+        self.htmlUrl = htmlUrl
+        self.id = id
+        self.issueCommentUrl = issueCommentUrl
+        self.issueEventsUrl = issueEventsUrl
+        self.issuesUrl = issuesUrl
+        self.keysUrl = keysUrl
+        self.labelsUrl = labelsUrl
+        self.language = language
+        self.languagesUrl = languagesUrl
+        self.license = license
+        self.mergesUrl = mergesUrl
+        self.milestonesUrl = milestonesUrl
+        self.mirrorUrl = mirrorUrl
+        self.name = name
+        self.nodeId = nodeId
+        self.notificationsUrl = notificationsUrl
+        self.openIssues = openIssues
+        self.openIssuesCount = openIssuesCount
+        self.owner = owner
+        self.`private` = `private`
+        self.pullsUrl = pullsUrl
+        self.pushedAt = pushedAt
+        self.releasesUrl = releasesUrl
+        self.size = size
+        self.sshUrl = sshUrl
+        self.stargazersCount = stargazersCount
+        self.stargazersUrl = stargazersUrl
+        self.statusesUrl = statusesUrl
+        self.subscribersUrl = subscribersUrl
+        self.subscriptionUrl = subscriptionUrl
+        self.svnUrl = svnUrl
+        self.tagsUrl = tagsUrl
+        self.teamsUrl = teamsUrl
+        self.topics = topics
+        self.treesUrl = treesUrl
+        self.updatedAt = updatedAt
+        self.url = url
+        self.visibility = visibility
+        self.watchers = watchers
+        self.watchersCount = watchersCount
+    }
+}
 
 extension WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepo {
     enum CodingKeys: String, CodingKey {
@@ -204,409 +476,5 @@ extension WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepo {
         self.webCommitSignoffRequired = try container.sdkDecodeIfPresent(.webCommitSignoffRequired)
         try sdkValidateConstraintsFromCloneUrl()
         try sdkValidateConstraintsFromStargazersUrl()
-    }
-}
-
-extension WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepo {
-    // swiftlint:disable:next function_body_length
-    public init(
-        archiveUrl: String,
-        archived: Bool,
-        assigneesUrl: String,
-        blobsUrl: String,
-        branchesUrl: String,
-        cloneUrl: String,
-        collaboratorsUrl: String,
-        commentsUrl: String,
-        commitsUrl: String,
-        compareUrl: String,
-        contentsUrl: String,
-        contributorsUrl: String,
-        createdAt: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoCreatedAt,
-        defaultBranch: String,
-        deploymentsUrl: String,
-        description: String?,
-        downloadsUrl: String,
-        eventsUrl: String,
-        fork: Bool,
-        forks: Int,
-        forksCount: Int,
-        forksUrl: String,
-        fullName: String,
-        gitCommitsUrl: String,
-        gitRefsUrl: String,
-        gitTagsUrl: String,
-        gitUrl: String,
-        hasDownloads: Bool,
-        hasIssues: Bool,
-        hasPages: Bool,
-        hasProjects: Bool,
-        hasWiki: Bool,
-        hasDiscussions: Bool,
-        homepage: String?,
-        hooksUrl: String,
-        htmlUrl: String,
-        id: Int,
-        issueCommentUrl: String,
-        issueEventsUrl: String,
-        issuesUrl: String,
-        keysUrl: String,
-        labelsUrl: String,
-        language: String?,
-        languagesUrl: String,
-        license: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoLicense?,
-        mergesUrl: String,
-        milestonesUrl: String,
-        mirrorUrl: String?,
-        name: String,
-        nodeId: String,
-        notificationsUrl: String,
-        openIssues: Int,
-        openIssuesCount: Int,
-        owner: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoOwner?,
-        `private`: Bool,
-        pullsUrl: String,
-        pushedAt: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPushedAt?,
-        releasesUrl: String,
-        size: Int,
-        sshUrl: String,
-        stargazersCount: Int,
-        stargazersUrl: String,
-        statusesUrl: String,
-        subscribersUrl: String,
-        subscriptionUrl: String,
-        svnUrl: String,
-        tagsUrl: String,
-        teamsUrl: String,
-        topics: [String],
-        treesUrl: String,
-        updatedAt: Date,
-        url: String,
-        visibility: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoVisibility,
-        watchers: Int,
-        watchersCount: Int,
-        allowAutoMerge: Bool? = nil,
-        allowForking: Bool? = nil,
-        allowMergeCommit: Bool? = nil,
-        allowRebaseMerge: Bool? = nil,
-        allowSquashMerge: Bool? = nil,
-        allowUpdateBranch: Bool? = nil,
-        deleteBranchOnMerge: Bool? = nil,
-        disabled: Bool? = nil,
-        hasPullRequests: Bool? = nil,
-        pullRequestCreationPolicy: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPullRequestCreationPolicy? =
-            nil,
-        isTemplate: Bool? = nil,
-        primaryBranch: String? = nil,
-        organization: String? = nil,
-        permissions: WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepoPermissions? = nil,
-        `public`: Bool? = nil,
-        roleName: String? = nil,
-        stargazers: Int? = nil,
-        webCommitSignoffRequired: Bool? = nil
-    ) throws {
-        self.init(
-            sdkRequiredFields: archiveUrl,
-            archived: archived,
-            assigneesUrl: assigneesUrl,
-            blobsUrl: blobsUrl,
-            branchesUrl: branchesUrl,
-            cloneUrl: cloneUrl,
-            collaboratorsUrl: collaboratorsUrl,
-            commentsUrl: commentsUrl,
-            commitsUrl: commitsUrl,
-            compareUrl: compareUrl,
-            contentsUrl: contentsUrl,
-            contributorsUrl: contributorsUrl,
-            createdAt: createdAt,
-            defaultBranch: defaultBranch,
-            deploymentsUrl: deploymentsUrl,
-            description: description,
-            downloadsUrl: downloadsUrl,
-            eventsUrl: eventsUrl,
-            fork: fork,
-            forks: forks,
-            forksCount: forksCount,
-            forksUrl: forksUrl,
-            fullName: fullName,
-            gitCommitsUrl: gitCommitsUrl,
-            gitRefsUrl: gitRefsUrl,
-            gitTagsUrl: gitTagsUrl,
-            gitUrl: gitUrl,
-            hasDownloads: hasDownloads,
-            hasIssues: hasIssues,
-            hasPages: hasPages,
-            hasProjects: hasProjects,
-            hasWiki: hasWiki,
-            hasDiscussions: hasDiscussions,
-            homepage: homepage,
-            hooksUrl: hooksUrl,
-            htmlUrl: htmlUrl,
-            id: id,
-            issueCommentUrl: issueCommentUrl,
-            issueEventsUrl: issueEventsUrl,
-            issuesUrl: issuesUrl,
-            keysUrl: keysUrl,
-            labelsUrl: labelsUrl,
-            language: language,
-            languagesUrl: languagesUrl,
-            license: license,
-            mergesUrl: mergesUrl,
-            milestonesUrl: milestonesUrl,
-            mirrorUrl: mirrorUrl,
-            name: name,
-            nodeId: nodeId,
-            notificationsUrl: notificationsUrl,
-            openIssues: openIssues,
-            openIssuesCount: openIssuesCount,
-            owner: owner,
-            `private`: `private`,
-            pullsUrl: pullsUrl,
-            pushedAt: pushedAt,
-            releasesUrl: releasesUrl,
-            size: size,
-            sshUrl: sshUrl,
-            stargazersCount: stargazersCount,
-            stargazersUrl: stargazersUrl,
-            statusesUrl: statusesUrl,
-            subscribersUrl: subscribersUrl,
-            subscriptionUrl: subscriptionUrl,
-            svnUrl: svnUrl,
-            tagsUrl: tagsUrl,
-            teamsUrl: teamsUrl,
-            topics: topics,
-            treesUrl: treesUrl,
-            updatedAt: updatedAt,
-            url: url,
-            visibility: visibility,
-            watchers: watchers,
-            watchersCount: watchersCount
-        )
-        self.allowAutoMerge = allowAutoMerge
-        self.allowForking = allowForking
-        self.allowMergeCommit = allowMergeCommit
-        self.allowRebaseMerge = allowRebaseMerge
-        self.allowSquashMerge = allowSquashMerge
-        self.allowUpdateBranch = allowUpdateBranch
-        self.deleteBranchOnMerge = deleteBranchOnMerge
-        self.disabled = disabled
-        self.hasPullRequests = hasPullRequests
-        self.pullRequestCreationPolicy = pullRequestCreationPolicy
-        self.isTemplate = isTemplate
-        self.primaryBranch = primaryBranch
-        self.organization = organization
-        self.permissions = permissions
-        self.`public` = `public`
-        self.roleName = roleName
-        self.stargazers = stargazers
-        self.webCommitSignoffRequired = webCommitSignoffRequired
-        try sdkValidateConstraintsFromCloneUrl()
-        try sdkValidateConstraintsFromStargazersUrl()
-    }
-}
-
-extension WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepo {
-    func sdkValidateConstraintsFromCloneUrl() throws {
-            try sdkValidateUri("clone_url", self.cloneUrl)
-            try sdkValidateUri("contributors_url", self.contributorsUrl)
-            try sdkValidateUri("deployments_url", self.deploymentsUrl)
-            try sdkValidateUri("downloads_url", self.downloadsUrl)
-            try sdkValidateUri("events_url", self.eventsUrl)
-            try sdkValidateUri("forks_url", self.forksUrl)
-            try sdkValidateUri("git_url", self.gitUrl)
-            try sdkValidateUri("hooks_url", self.hooksUrl)
-            try sdkValidateUri("html_url", self.htmlUrl)
-            try sdkValidateUri("languages_url", self.languagesUrl)
-            try sdkValidateUri("merges_url", self.mergesUrl)
-        if let value = self.mirrorUrl {
-            try sdkValidateUri("mirror_url", value)
-        }
-    }
-}
-
-extension WebhookPullRequestReviewThreadUnresolvedPullRequestHeadRepo {
-    func sdkValidateConstraintsFromStargazersUrl() throws {
-            try sdkValidateUri("stargazers_url", self.stargazersUrl)
-            try sdkValidateUri("subscribers_url", self.subscribersUrl)
-            try sdkValidateUri("subscription_url", self.subscriptionUrl)
-            try sdkValidateUri("svn_url", self.svnUrl)
-            try sdkValidateUri("tags_url", self.tagsUrl)
-            try sdkValidateUri("teams_url", self.teamsUrl)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try sdkValidateUri("url", self.url)
-    }
-}
-
-/// Required object value serialized in the `assignees[]` wire field.
-public struct WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItem: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
-    public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
-    public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-    public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
-    public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
-    public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-    public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
-    public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-    public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-    public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
-    public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
-    public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
-    public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
-    public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-    public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-    public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
-    public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
-    public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-    public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-    public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
-    public var type: WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
-    public var url: String?
-
-    enum CodingKeys: String, CodingKey {
-        case id
-        case login
-        case avatarUrl = "avatar_url"
-        case deleted
-        case email
-        case eventsUrl = "events_url"
-        case followersUrl = "followers_url"
-        case followingUrl = "following_url"
-        case gistsUrl = "gists_url"
-        case gravatarId = "gravatar_id"
-        case htmlUrl = "html_url"
-        case name
-        case nodeId = "node_id"
-        case organizationsUrl = "organizations_url"
-        case receivedEventsUrl = "received_events_url"
-        case reposUrl = "repos_url"
-        case siteAdmin = "site_admin"
-        case starredUrl = "starred_url"
-        case subscriptionsUrl = "subscriptions_url"
-        case type
-        case url
-    }
-
-    public init(
-        id: Int,
-        login: String,
-        avatarUrl: String? = nil,
-        deleted: Bool? = nil,
-        email: String? = nil,
-        eventsUrl: String? = nil,
-        followersUrl: String? = nil,
-        followingUrl: String? = nil,
-        gistsUrl: String? = nil,
-        gravatarId: String? = nil,
-        htmlUrl: String? = nil,
-        name: String? = nil,
-        nodeId: String? = nil,
-        organizationsUrl: String? = nil,
-        receivedEventsUrl: String? = nil,
-        reposUrl: String? = nil,
-        siteAdmin: Bool? = nil,
-        starredUrl: String? = nil,
-        subscriptionsUrl: String? = nil,
-        type: WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItemType? = nil,
-        url: String? = nil
-    ) throws {
-        self.id = id
-        self.login = login
-        self.avatarUrl = avatarUrl
-        self.deleted = deleted
-        self.email = email
-        self.eventsUrl = eventsUrl
-        self.followersUrl = followersUrl
-        self.followingUrl = followingUrl
-        self.gistsUrl = gistsUrl
-        self.gravatarId = gravatarId
-        self.htmlUrl = htmlUrl
-        self.name = name
-        self.nodeId = nodeId
-        self.organizationsUrl = organizationsUrl
-        self.receivedEventsUrl = receivedEventsUrl
-        self.reposUrl = reposUrl
-        self.siteAdmin = siteAdmin
-        self.starredUrl = starredUrl
-        self.subscriptionsUrl = subscriptionsUrl
-        self.type = type
-        self.url = url
-        try sdkValidateConstraints()
-    }
-}
-
-extension WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItem {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.eventsUrl = try container.sdkDecodeIfPresent(.eventsUrl)
-        self.followersUrl = try container.sdkDecodeIfPresent(.followersUrl)
-        self.followingUrl = try container.sdkDecodeIfPresent(.followingUrl)
-        self.gistsUrl = try container.sdkDecodeIfPresent(.gistsUrl)
-        self.gravatarId = try container.sdkDecodeIfPresent(.gravatarId)
-        self.htmlUrl = try container.sdkDecodeIfPresent(.htmlUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.organizationsUrl = try container.sdkDecodeIfPresent(.organizationsUrl)
-        self.receivedEventsUrl = try container.sdkDecodeIfPresent(.receivedEventsUrl)
-        self.reposUrl = try container.sdkDecodeIfPresent(.reposUrl)
-        self.siteAdmin = try container.sdkDecodeIfPresent(.siteAdmin)
-        self.starredUrl = try container.sdkDecodeIfPresent(.starredUrl)
-        self.subscriptionsUrl = try container.sdkDecodeIfPresent(.subscriptionsUrl)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        try sdkValidateConstraints()
-    }
-}
-
-extension WebhookPullRequestReviewThreadUnresolvedPullRequestAssigneesItem {
-    func sdkValidateConstraints() throws {
-        if let value = self.avatarUrl {
-            try sdkValidateUri("avatar_url", value)
-        }
-        if let value = self.followersUrl {
-            try sdkValidateUri("followers_url", value)
-        }
-        if let value = self.htmlUrl {
-            try sdkValidateUri("html_url", value)
-        }
-        if let value = self.organizationsUrl {
-            try sdkValidateUri("organizations_url", value)
-        }
-        if let value = self.receivedEventsUrl {
-            try sdkValidateUri("received_events_url", value)
-        }
-        if let value = self.reposUrl {
-            try sdkValidateUri("repos_url", value)
-        }
-        if let value = self.subscriptionsUrl {
-            try sdkValidateUri("subscriptions_url", value)
-        }
-        if let value = self.url {
-            try sdkValidateUri("url", value)
-        }
     }
 }

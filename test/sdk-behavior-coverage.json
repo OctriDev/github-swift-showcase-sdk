@@ -1,12 +1,14 @@
 {
-  "renderedCases": 1444,
+  "renderedCases": 1455,
   "kinds": [
+    "auth-application",
     "binary-request",
     "empty-response",
     "error-response",
     "json-request",
     "json-response",
     "nullable-model",
+    "pagination",
     "path-serialization",
     "query-serialization",
     "text-response"

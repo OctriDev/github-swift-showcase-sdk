@@ -19,6 +19,7 @@ extension CodespacesMethods {
     ///     collaborators whose codespaces should be billed to the organization.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func codespacesSetCodespacesAccessUsers(
         config: ClientConfig,
         org: String,
@@ -53,6 +54,7 @@ extension CodespacesMethods {
     ///     collaborators whose codespaces should not be billed to the organization.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func codespacesDeleteCodespacesAccessUsers(
         config: ClientConfig,
         org: String,

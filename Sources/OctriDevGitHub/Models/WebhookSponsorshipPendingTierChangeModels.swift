@@ -3,17 +3,11 @@
 
 import Foundation
 
-// WebhookSponsorshipPendingTierChange domain models
-
-/// Typed representation of the `WebhookSponsorshipPendingTierChange` API schema.
-public struct WebhookSponsorshipPendingTierChange: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSponsorshipPendingTierChange: Codable, Sendable {
     public var action: WebhookSponsorshipPendingTierChangeAction
-    /// Required object value serialized in the `changes` wire field.
     public var changes: WebhooksChanges8
     /// A GitHub user.
     public var sender: SimpleUser
-    /// Required object value serialized in the `sponsorship` wire field.
     public var sponsorship: WebhooksSponsorship
     /// The `pending_cancellation` and `pending_tier_change` event types will include the date the cancellation or
     /// tier change will take effect.
@@ -82,7 +76,6 @@ extension WebhookSponsorshipPendingTierChange {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSponsorshipPendingTierChangeAction: SdkOpenEnum {
     public let rawValue: String
 

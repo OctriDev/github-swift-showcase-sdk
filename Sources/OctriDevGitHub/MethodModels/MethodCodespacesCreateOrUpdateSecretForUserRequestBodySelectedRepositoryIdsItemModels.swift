@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem {
+public indirect enum CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedRepositoryIdsItem: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -53,7 +53,7 @@ extension CodespacesCreateOrUpdateSecretForAuthenticatedUserRequestBodySelectedR
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem: Codable {
+public struct CodespacesListDevcontainersInRepositoryForAuthenticatedUserResponseDevcontainersItem: Codable, Sendable {
     public var path: String
     public var name: String?
     public var displayName: String?

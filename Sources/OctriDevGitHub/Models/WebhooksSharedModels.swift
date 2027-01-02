@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Webhooks domain models
-
 public typealias WebhooksEffectiveDate = String
 
 public typealias WebhooksNullableString = String
@@ -15,9 +13,7 @@ public typealias WebhooksRef0 = String
 
 public typealias WebhooksReviewers = [WebhooksReviewersItem]
 
-/// Required object value serialized in the `references[]` wire field.
-public struct WebhooksSecurityAdvisoryReferencesItem: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct WebhooksSecurityAdvisoryReferencesItem: Codable, Sendable {
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -38,29 +34,22 @@ extension WebhooksSecurityAdvisoryReferencesItem {
     }
 }
 
-/// Optional object value serialized in the `parent` wire field.
-public struct WebhooksTeam1Parent: Codable {
+public struct WebhooksTeam1Parent: Codable, Sendable {
     /// Description of the team
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String
     /// Unique identifier of the team
     public var id: Int
-    /// Required `uri-template`-formatted value serialized in the `members_url` wire field.
     public var membersUrl: String
     /// Name of the team
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
     /// Permission that the team will have for its repositories
     public var permission: String
-    /// Required enumerated value serialized in the `privacy` wire field.
     public var privacy: WebhooksTeam1ParentPrivacy
     /// Whether team members will receive notifications when their team is @mentioned
     public var notificationSetting: WebhooksTeam1ParentNotificationSetting
-    /// Required `uri`-formatted value serialized in the `repositories_url` wire field.
     public var repositoriesUrl: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
     /// URL for the team
     public var url: String
@@ -153,51 +142,28 @@ extension WebhooksTeam1Parent {
     }
 }
 
-/// Required object value serialized in the `assignees[]` wire field.
-public struct WebhooksIssue2AssigneesItem: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhooksIssue2AssigneesItem: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhooksIssue2AssigneesItemType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -333,25 +299,15 @@ extension WebhooksIssue2AssigneesItem {
     }
 }
 
-/// Required object value serialized in the `plan` wire field.
-public struct WebhooksPreviousMarketplacePurchasePlan: Codable {
-    /// Required array value serialized in the `bullets` wire field.
+public struct WebhooksPreviousMarketplacePurchasePlan: Codable, Sendable {
     public var bullets: [String]
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String
-    /// Required `boolean` value serialized in the `has_free_trial` wire field.
     public var hasFreeTrial: Bool
-    /// Required `integer` value serialized in the `id` wire field.
     public var id: Int
-    /// Required `integer` value serialized in the `monthly_price_in_cents` wire field.
     public var monthlyPriceInCents: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required enumerated value serialized in the `price_model` wire field.
     public var priceModel: WebhooksPreviousMarketplacePurchasePlanPriceModel
-    /// Required `string` value serialized in the `unit_name` wire field.
     public var unitName: String?
-    /// Required `integer` value serialized in the `yearly_price_in_cents` wire field.
     public var yearlyPriceInCents: Int
 
     enum CodingKeys: String, CodingKey {
@@ -404,51 +360,28 @@ extension WebhooksPreviousMarketplacePurchasePlan {
     }
 }
 
-/// Required object value serialized in the `author` wire field.
-public struct WebhooksRelease1Author: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhooksRelease1Author: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhooksRelease1AuthorType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -584,11 +517,8 @@ extension WebhooksRelease1Author {
     }
 }
 
-/// Required object value serialized in the `package` wire field.
-public struct WebhooksSecurityAdvisoryVulnerabilitiesItemPackage: Codable {
-    /// Required `string` value serialized in the `ecosystem` wire field.
+public struct WebhooksSecurityAdvisoryVulnerabilitiesItemPackage: Codable, Sendable {
     public var ecosystem: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
 
     enum CodingKeys: String, CodingKey {
@@ -607,5 +537,83 @@ extension WebhooksSecurityAdvisoryVulnerabilitiesItemPackage {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.ecosystem = try container.sdkDecodeRequired(.ecosystem)
         self.name = try container.sdkDecodeRequired(.name)
+    }
+}
+
+public struct WebhooksSecurityAdvisoryCvss: Codable, Sendable {
+    public var score: Double
+    public var vectorString: String?
+
+    enum CodingKeys: String, CodingKey {
+        case score
+        case vectorString = "vector_string"
+    }
+
+    public init(score: Double, vectorString: String?) {
+        self.score = score
+        self.vectorString = vectorString
+    }
+}
+
+extension WebhooksSecurityAdvisoryCvss {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.score = try container.sdkDecodeRequired(.score)
+        self.vectorString = try container.sdkDecodeIfPresent(.vectorString)
+    }
+}
+
+public struct WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion: Codable, Sendable {
+    public var identifier: String
+
+    enum CodingKeys: String, CodingKey {
+        case identifier
+    }
+
+    public init(identifier: String) {
+        self.identifier = identifier
+    }
+}
+
+extension WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.identifier = try container.sdkDecodeRequired(.identifier)
+    }
+}
+
+public struct WebhooksSecurityAdvisoryVulnerabilitiesItem: Codable, Sendable {
+    public var firstPatchedVersion: WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?
+    public var package: WebhooksSecurityAdvisoryVulnerabilitiesItemPackage
+    public var severity: String
+    public var vulnerableVersionRange: String
+
+    enum CodingKeys: String, CodingKey {
+        case firstPatchedVersion = "first_patched_version"
+        case package
+        case severity
+        case vulnerableVersionRange = "vulnerable_version_range"
+    }
+
+    public init(
+        firstPatchedVersion: WebhooksSecurityAdvisoryVulnerabilitiesItemFirstPatchedVersion?,
+        package: WebhooksSecurityAdvisoryVulnerabilitiesItemPackage,
+        severity: String,
+        vulnerableVersionRange: String
+    ) {
+        self.firstPatchedVersion = firstPatchedVersion
+        self.package = package
+        self.severity = severity
+        self.vulnerableVersionRange = vulnerableVersionRange
+    }
+}
+
+extension WebhooksSecurityAdvisoryVulnerabilitiesItem {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.firstPatchedVersion = try container.sdkDecodeIfPresent(.firstPatchedVersion)
+        self.package = try container.sdkDecodeRequired(.package)
+        self.severity = try container.sdkDecodeRequired(.severity)
+        self.vulnerableVersionRange = try container.sdkDecodeRequired(.vulnerableVersionRange)
     }
 }

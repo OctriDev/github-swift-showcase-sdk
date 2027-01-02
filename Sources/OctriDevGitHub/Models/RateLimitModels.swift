@@ -3,15 +3,12 @@
 
 import Foundation
 
-// RateLimit domain models
-
 /// Rate limit status for the applicable requester and resource category. Requests authenticated as a user share the
 /// user's rate limit across credentials. Requests without authentication use the requesting IP address. API
 /// requests routed through either an API hostname or a web hostname can count against the same applicable limit.
-public struct RateLimitOverview: Codable, SdkResource {
-    /// Required object value serialized in the `resources` wire field.
+public struct RateLimitOverview: Codable, Sendable, SdkResource {
     public var resources: RateLimitOverviewResources
-    /// Required object value serialized in the `rate` wire field.
+    /// Rate Limit
     public var rate: RateLimit
     public var sdkResource = SdkResourceContext()
 
@@ -34,31 +31,30 @@ extension RateLimitOverview {
     }
 }
 
-/// Required object value serialized in the `resources` wire field.
-public struct RateLimitOverviewResources: Codable {
-    /// Required object value serialized in the `core` wire field.
+public struct RateLimitOverviewResources: Codable, Sendable {
+    /// Rate Limit
     public var core: RateLimit
-    /// Required object value serialized in the `search` wire field.
+    /// Rate Limit
     public var search: RateLimit
-    /// Optional object value serialized in the `graphql` wire field.
+    /// Rate Limit
     public var graphql: RateLimit?
-    /// Optional object value serialized in the `code_search` wire field.
+    /// Rate Limit
     public var codeSearch: RateLimit?
-    /// Optional object value serialized in the `source_import` wire field.
+    /// Rate Limit
     public var sourceImport: RateLimit?
-    /// Optional object value serialized in the `integration_manifest` wire field.
+    /// Rate Limit
     public var integrationManifest: RateLimit?
-    /// Optional object value serialized in the `actions_runner_registration` wire field.
+    /// Rate Limit
     public var actionsRunnerRegistration: RateLimit?
-    /// Optional object value serialized in the `scim` wire field.
+    /// Rate Limit
     public var scim: RateLimit?
-    /// Optional object value serialized in the `dependency_snapshots` wire field.
+    /// Rate Limit
     public var dependencySnapshots: RateLimit?
-    /// Optional object value serialized in the `dependency_sbom` wire field.
+    /// Rate Limit
     public var dependencySbom: RateLimit?
-    /// Optional object value serialized in the `code_scanning_autofix` wire field.
+    /// Rate Limit
     public var codeScanningAutofix: RateLimit?
-    /// Optional object value serialized in the `copilot_usage_records` wire field.
+    /// Rate Limit
     public var copilotUsageRecords: RateLimit?
 
     enum CodingKeys: String, CodingKey {
@@ -123,15 +119,10 @@ extension RateLimitOverviewResources {
     }
 }
 
-/// Typed representation of the `RateLimit` API schema.
-public struct RateLimit: Codable {
-    /// Required `integer` value serialized in the `limit` wire field.
+public struct RateLimit: Codable, Sendable {
     public var limit: Int
-    /// Required `integer` value serialized in the `remaining` wire field.
     public var remaining: Int
-    /// Required `integer` value serialized in the `reset` wire field.
     public var reset: Int
-    /// Required `integer` value serialized in the `used` wire field.
     public var used: Int
 
     enum CodingKeys: String, CodingKey {

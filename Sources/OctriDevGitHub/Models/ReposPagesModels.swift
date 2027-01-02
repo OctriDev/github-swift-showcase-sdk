@@ -3,65 +3,34 @@
 
 import Foundation
 
-// ReposPages domain models
-
-/// Optional object value serialized in the `alt_domain` wire field.
-public struct PagesHealthCheckAltDomain: Codable {
-    /// Optional `string` value serialized in the `host` wire field.
+public struct PagesHealthCheckAltDomain: Codable, Sendable {
     public var host: String?
-    /// Optional `string` value serialized in the `uri` wire field.
     public var uri: String?
-    /// Optional `string` value serialized in the `nameservers` wire field.
     public var nameservers: String?
-    /// Optional `boolean` value serialized in the `dns_resolves` wire field.
     public var dnsResolves: Bool?
-    /// Optional `boolean` value serialized in the `is_proxied` wire field.
     public var isProxied: Bool?
-    /// Optional `boolean` value serialized in the `is_cloudflare_ip` wire field.
     public var isCloudflareIp: Bool?
-    /// Optional `boolean` value serialized in the `is_fastly_ip` wire field.
     public var isFastlyIp: Bool?
-    /// Optional `boolean` value serialized in the `is_old_ip_address` wire field.
     public var isOldIpAddress: Bool?
-    /// Optional `boolean` value serialized in the `is_a_record` wire field.
     public var isARecord: Bool?
-    /// Optional `boolean` value serialized in the `has_cname_record` wire field.
     public var hasCnameRecord: Bool?
-    /// Optional `boolean` value serialized in the `has_mx_records_present` wire field.
     public var hasMxRecordsPresent: Bool?
-    /// Optional `boolean` value serialized in the `is_valid_domain` wire field.
     public var isValidDomain: Bool?
-    /// Optional `boolean` value serialized in the `is_apex_domain` wire field.
     public var isApexDomain: Bool?
-    /// Optional `boolean` value serialized in the `should_be_a_record` wire field.
     public var shouldBeARecord: Bool?
-    /// Optional `boolean` value serialized in the `is_cname_to_github_user_domain` wire field.
     public var isCnameToGithubUserDomain: Bool?
-    /// Optional `boolean` value serialized in the `is_cname_to_pages_dot_github_dot_com` wire field.
     public var isCnameToPagesDotGithubDotCom: Bool?
-    /// Optional `boolean` value serialized in the `is_cname_to_fastly` wire field.
     public var isCnameToFastly: Bool?
-    /// Optional `boolean` value serialized in the `is_pointed_to_github_pages_ip` wire field.
     public var isPointedToGithubPagesIp: Bool?
-    /// Optional `boolean` value serialized in the `is_non_github_pages_ip_present` wire field.
     public var isNonGithubPagesIpPresent: Bool?
-    /// Optional `boolean` value serialized in the `is_pages_domain` wire field.
     public var isPagesDomain: Bool?
-    /// Optional `boolean` value serialized in the `is_served_by_pages` wire field.
     public var isServedByPages: Bool?
-    /// Optional `boolean` value serialized in the `is_valid` wire field.
     public var isValid: Bool?
-    /// Optional `string` value serialized in the `reason` wire field.
     public var reason: String?
-    /// Optional `boolean` value serialized in the `responds_to_https` wire field.
     public var respondsToHttps: Bool?
-    /// Optional `boolean` value serialized in the `enforces_https` wire field.
     public var enforcesHttps: Bool?
-    /// Optional `string` value serialized in the `https_error` wire field.
     public var httpsError: String?
-    /// Optional `boolean` value serialized in the `is_https_eligible` wire field.
     public var isHttpsEligible: Bool?
-    /// Optional `string` value serialized in the `caa_error` wire field.
     public var caaError: String?
 
     enum CodingKeys: String, CodingKey {
@@ -190,11 +159,8 @@ extension PagesHealthCheckAltDomain {
     }
 }
 
-/// Typed representation of the `PagesSourceHash` API schema.
-public struct PagesSourceHash: Codable {
-    /// Required `string` value serialized in the `branch` wire field.
+public struct PagesSourceHash: Codable, Sendable {
     public var branch: String
-    /// Required `string` value serialized in the `path` wire field.
     public var path: String
 
     enum CodingKeys: String, CodingKey {
@@ -217,10 +183,8 @@ extension PagesSourceHash {
 }
 
 /// Pages Health Check Status
-public struct PagesHealthCheck: Codable, SdkResource {
-    /// Optional object value serialized in the `domain` wire field.
+public struct PagesHealthCheck: Codable, Sendable, SdkResource {
     public var domain: PagesHealthCheckDomain?
-    /// Optional object value serialized in the `alt_domain` wire field.
     public var altDomain: PagesHealthCheckAltDomain?
     public var sdkResource = SdkResourceContext()
 
@@ -243,8 +207,7 @@ extension PagesHealthCheck {
     }
 }
 
-/// Typed representation of the `PagesDeploymentStatus` API schema.
-public struct PagesDeploymentStatus: Codable, SdkResource {
+public struct PagesDeploymentStatus: Codable, Sendable, SdkResource {
     /// The current status of the deployment.
     public var status: PagesDeploymentStatusStatus?
     public var sdkResource = SdkResourceContext()
@@ -265,18 +228,14 @@ extension PagesDeploymentStatus {
     }
 }
 
-/// Typed representation of the `PagesHttpsCertificate` API schema.
-public struct PagesHttpsCertificate: Codable {
-    /// Required enumerated value serialized in the `state` wire field.
+public struct PagesHttpsCertificate: Codable, Sendable {
     /// - Example: "approved"
     public var state: PagesHttpsCertificateState
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "Certificate is approved"
     public var description: String
     /// Array of the domain set and its alternate name (if it is configured)
     /// - Example: ["example.com","www.example.com"]
     public var domains: [String]
-    /// Optional `date`-formatted value serialized in the `expires_at` wire field.
     public var expiresAt: String?
 
     enum CodingKeys: String, CodingKey {
@@ -315,63 +274,34 @@ extension PagesHttpsCertificate {
     }
 }
 
-/// Optional object value serialized in the `domain` wire field.
-public struct PagesHealthCheckDomain: Codable {
-    /// Optional `string` value serialized in the `host` wire field.
+public struct PagesHealthCheckDomain: Codable, Sendable {
     public var host: String?
-    /// Optional `string` value serialized in the `uri` wire field.
     public var uri: String?
-    /// Optional `string` value serialized in the `nameservers` wire field.
     public var nameservers: String?
-    /// Optional `boolean` value serialized in the `dns_resolves` wire field.
     public var dnsResolves: Bool?
-    /// Optional `boolean` value serialized in the `is_proxied` wire field.
     public var isProxied: Bool?
-    /// Optional `boolean` value serialized in the `is_cloudflare_ip` wire field.
     public var isCloudflareIp: Bool?
-    /// Optional `boolean` value serialized in the `is_fastly_ip` wire field.
     public var isFastlyIp: Bool?
-    /// Optional `boolean` value serialized in the `is_old_ip_address` wire field.
     public var isOldIpAddress: Bool?
-    /// Optional `boolean` value serialized in the `is_a_record` wire field.
     public var isARecord: Bool?
-    /// Optional `boolean` value serialized in the `has_cname_record` wire field.
     public var hasCnameRecord: Bool?
-    /// Optional `boolean` value serialized in the `has_mx_records_present` wire field.
     public var hasMxRecordsPresent: Bool?
-    /// Optional `boolean` value serialized in the `is_valid_domain` wire field.
     public var isValidDomain: Bool?
-    /// Optional `boolean` value serialized in the `is_apex_domain` wire field.
     public var isApexDomain: Bool?
-    /// Optional `boolean` value serialized in the `should_be_a_record` wire field.
     public var shouldBeARecord: Bool?
-    /// Optional `boolean` value serialized in the `is_cname_to_github_user_domain` wire field.
     public var isCnameToGithubUserDomain: Bool?
-    /// Optional `boolean` value serialized in the `is_cname_to_pages_dot_github_dot_com` wire field.
     public var isCnameToPagesDotGithubDotCom: Bool?
-    /// Optional `boolean` value serialized in the `is_cname_to_fastly` wire field.
     public var isCnameToFastly: Bool?
-    /// Optional `boolean` value serialized in the `is_pointed_to_github_pages_ip` wire field.
     public var isPointedToGithubPagesIp: Bool?
-    /// Optional `boolean` value serialized in the `is_non_github_pages_ip_present` wire field.
     public var isNonGithubPagesIpPresent: Bool?
-    /// Optional `boolean` value serialized in the `is_pages_domain` wire field.
     public var isPagesDomain: Bool?
-    /// Optional `boolean` value serialized in the `is_served_by_pages` wire field.
     public var isServedByPages: Bool?
-    /// Optional `boolean` value serialized in the `is_valid` wire field.
     public var isValid: Bool?
-    /// Optional `string` value serialized in the `reason` wire field.
     public var reason: String?
-    /// Optional `boolean` value serialized in the `responds_to_https` wire field.
     public var respondsToHttps: Bool?
-    /// Optional `boolean` value serialized in the `enforces_https` wire field.
     public var enforcesHttps: Bool?
-    /// Optional `string` value serialized in the `https_error` wire field.
     public var httpsError: String?
-    /// Optional `boolean` value serialized in the `is_https_eligible` wire field.
     public var isHttpsEligible: Bool?
-    /// Optional `string` value serialized in the `caa_error` wire field.
     public var caaError: String?
 
     enum CodingKeys: String, CodingKey {
@@ -500,7 +430,6 @@ extension PagesHealthCheckDomain {
     }
 }
 
-/// Required enumerated value serialized in the `state` wire field.
 public struct PagesHttpsCertificateState: SdkOpenEnum {
     public let rawValue: String
 

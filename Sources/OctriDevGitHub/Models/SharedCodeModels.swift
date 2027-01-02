@@ -3,22 +3,16 @@
 
 import Foundation
 
-// SharedCode domain models
-
 public typealias CodeScanningRef = String
 
 /// Code of Conduct Simple
-public struct CodeOfConductSimple: Codable {
-    /// Required `uri`-formatted value serialized in the `url` wire field.
+public struct CodeOfConductSimple: Codable, Sendable {
     /// - Example: "https://api.github.com/repos/github/docs/community/code_of_conduct"
     public var url: String
-    /// Required `string` value serialized in the `key` wire field.
     /// - Example: "citizen_code_of_conduct"
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "Citizen Code of Conduct"
     public var name: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/github/docs/blob/main/CODE_OF_CONDUCT.md"
     public var htmlUrl: String?
 
@@ -56,19 +50,14 @@ extension CodeOfConductSimple {
 }
 
 /// Code Of Conduct
-public struct CodeOfConduct: Codable, SdkResource {
-    /// Required `string` value serialized in the `key` wire field.
+public struct CodeOfConduct: Codable, Sendable, SdkResource {
     /// - Example: "contributor_covenant"
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "Contributor Covenant"
     public var name: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     /// - Example: "https://api.github.com/codes_of_conduct/contributor_covenant"
     public var url: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `body` wire field.
     /// - Example: "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of fostering an open
     /// and welcoming environment, we as contributors and maintainers pledge to making participation in our project
     /// and our community a harassment-free experience for everyone, regardless of age, body size, disability,

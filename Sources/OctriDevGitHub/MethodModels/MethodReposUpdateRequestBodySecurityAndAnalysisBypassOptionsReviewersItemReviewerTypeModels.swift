@@ -27,7 +27,7 @@ public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBy
     public static let exempt: Self = "EXEMPT"
 }
 
-public struct ReposCheckPrivateVulnerabilityReportingResponse: Codable {
+public struct ReposCheckPrivateVulnerabilityReportingResponse: Codable, Sendable {
     /// Whether or not private vulnerability reporting is enabled for the repository.
     public var enabled: Bool
 
@@ -47,7 +47,7 @@ extension ReposCheckPrivateVulnerabilityReportingResponse {
     }
 }
 
-public struct ReposListDeploymentBranchPoliciesResponse: Codable {
+public struct ReposListDeploymentBranchPoliciesResponse: Codable, Sendable {
     /// The number of deployment branch policies for the environment.
     /// - Example: 2
     public var totalCount: Int
@@ -72,7 +72,7 @@ extension ReposListDeploymentBranchPoliciesResponse {
     }
 }
 
-public struct ReposCreateAttestationResponse: Codable {
+public struct ReposCreateAttestationResponse: Codable, Sendable {
     /// The ID of the attestation.
     public var id: Int?
 
@@ -92,7 +92,7 @@ extension ReposCreateAttestationResponse {
     }
 }
 
-public struct ReposSetTeamAccessRestrictionsRequestBodyObject: Codable {
+public struct ReposSetTeamAccessRestrictionsRequestBodyObject: Codable, Sendable {
     /// The slug values for teams
     public var teams: [String]
 
@@ -112,7 +112,7 @@ extension ReposSetTeamAccessRestrictionsRequestBodyObject {
     }
 }
 
-public struct ReposGetAllEnvironmentsResponse: Codable {
+public struct ReposGetAllEnvironmentsResponse: Codable, Sendable {
     /// The number of environments in this repository
     /// - Example: 5
     public var totalCount: Int?
@@ -139,7 +139,7 @@ extension ReposGetAllEnvironmentsResponse {
 
 /// Restrict who can push to the protected branch. User, app, and team `restrictions` are only available for
 /// organization-owned repositories. Set to `null` to disable.
-public struct ReposUpdateBranchProtectionRequestBodyRestrictions: Codable {
+public struct ReposUpdateBranchProtectionRequestBodyRestrictions: Codable, Sendable {
     /// The list of user `login`s with push access
     public var users: [String]
     /// The list of team `slug`s with push access
@@ -176,7 +176,7 @@ public typealias ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegate
 /// Feature options for secret scanning delegated bypass. This object is only honored when
 /// `security_and_analysis.secret_scanning_delegated_bypass.status` is set to `enabled`. You can send this object in
 /// the same request as `secret_scanning_delegated_bypass`, or update just the options in a separate request.
-public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptions: Codable, Sendable {
     /// The bypass reviewers for secret scanning delegated bypass. If you omit this field, the existing set of
     /// reviewers is unchanged.
     public var reviewers: ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersList?
@@ -201,7 +201,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass
 
 /// Use the `status` property to enable or disable secret scanning for this repository. For more information, see
 /// "About secret scanning."
-public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanning: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanning: Codable, Sendable {
     /// Can be `enabled` or `disabled`.
     public var status: String?
 
@@ -221,7 +221,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanning {
     }
 }
 
-public struct ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem: Codable {
+public struct ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem: Codable, Sendable {
     /// The type of reviewer.
     /// - Example: "User"
     public var type: DeploymentReviewerType?
@@ -249,7 +249,7 @@ extension ReposCreateOrUpdateEnvironmentRequestBodyReviewersItem {
 }
 
 /// Key/value pairs to provide settings for this webhook.
-public struct ReposCreateWebhookRequestBodyConfig: Codable {
+public struct ReposCreateWebhookRequestBodyConfig: Codable, Sendable {
     /// The URL to which the payloads will be delivered.
     /// - Example: "https://example.com/webhook"
     public var url: WebhookConfigUrl?
@@ -299,7 +299,7 @@ extension ReposCreateWebhookRequestBodyConfig {
     }
 }
 
-public indirect enum ReposSetStatusCheckContextsRequestBody {
+public indirect enum ReposSetStatusCheckContextsRequestBody: Sendable {
     case reposSetStatusCheckContextsRequestBodyObject(ReposSetStatusCheckContextsRequestBodyObject)
     case stringList([String])
 }
@@ -333,7 +333,7 @@ extension ReposSetStatusCheckContextsRequestBody: ExpressibleByArrayLiteral {
 }
 
 /// object containing information about the committer.
-public struct ReposDeleteFileRequestBodyCommitter: Codable {
+public struct ReposDeleteFileRequestBodyCommitter: Codable, Sendable {
     /// The name of the author (or committer) of the commit
     public var name: String?
     /// The email of the author (or committer) of the commit
@@ -361,7 +361,7 @@ extension ReposDeleteFileRequestBodyCommitter {
 /// Use the `status` property to enable or disable GitHub Advanced Security for this repository. For more
 /// information, see "About GitHub Advanced Security." For standalone Code Scanning or Secret Protection products,
 /// this parameter cannot be used.
-public struct ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity: Codable, Sendable {
     /// Can be `enabled` or `disabled`.
     public var status: String?
 
@@ -381,7 +381,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysisAdvancedSecurity {
     }
 }
 
-public struct ReposListAttestationsResponseAttestationsItem: Codable {
+public struct ReposListAttestationsResponseAttestationsItem: Codable, Sendable {
     /// The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
     public var bundle: ReposListAttestationsResponseAttestationsItemBundle?
     public var repositoryId: Int?
@@ -419,7 +419,8 @@ extension ReposListAttestationsResponseAttestationsItem {
 }
 
 /// Allow specific users, teams, or apps to bypass pull request requirements.
-public struct ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances: Codable {
+public struct ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypassPullRequestAllowances: Codable,
+    Sendable {
     /// The list of user `login`s allowed to bypass pull request requirements.
     public var users: [String]?
     /// The list of team `slug`s allowed to bypass pull request requirements.
@@ -449,7 +450,7 @@ extension ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviewsBypass
     }
 }
 
-public indirect enum ReposAddStatusCheckContextsRequestBody {
+public indirect enum ReposAddStatusCheckContextsRequestBody: Sendable {
     case reposAddStatusCheckContextsRequestBodyObject(ReposAddStatusCheckContextsRequestBodyObject)
     case stringList([String])
 }
@@ -484,7 +485,7 @@ extension ReposAddStatusCheckContextsRequestBody: ExpressibleByArrayLiteral {
 
 /// Use the `status` property to enable or disable secret scanning push protection for this repository. For more
 /// information, see "Protecting pushes with secret scanning."
-public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningPushProtection: Codable, Sendable {
     /// Can be `enabled` or `disabled`.
     public var status: String?
 
@@ -509,7 +510,7 @@ public typealias ReposUpdateBranchProtectionRequestBodyRequiredStatusChecksCheck
 ]
 
 /// Require status checks to pass before merging. Set to `null` to disable.
-public struct ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks: Codable {
+public struct ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks: Codable, Sendable {
     /// Require branches to be up to date before merging.
     public var strict: Bool
     /// **Closing down notice**: The list of status checks to require in order to merge into this branch. If any of
@@ -546,7 +547,7 @@ extension ReposUpdateBranchProtectionRequestBodyRequiredStatusChecks {
 }
 
 /// Use the `status` property to enable or disable secret scanning delegated bypass for this repository.
-public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass: Codable, Sendable {
     /// Can be `enabled` or `disabled`.
     public var status: String?
 
@@ -566,7 +567,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypass
     }
 }
 
-public indirect enum ReposRemoveStatusCheckContextsRequestBody {
+public indirect enum ReposRemoveStatusCheckContextsRequestBody: Sendable {
     case reposRemoveStatusCheckContextsRequestBodyObject(ReposRemoveStatusCheckContextsRequestBodyObject)
     case stringList([String])
 }

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsMethods {
-    public struct OrgsCreateArtifactStorageRecordOptions: Codable {
+    public struct OrgsCreateArtifactStorageRecordOptions: Codable, Sendable {
         public var org: String
         public var name: String
         public var digest: String

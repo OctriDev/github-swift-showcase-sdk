@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionsReview domain models
-
-/// Typed representation of the `ReviewCustomGatesStateRequired` API schema.
-public struct ReviewCustomGatesStateRequired: Codable {
+public struct ReviewCustomGatesStateRequired: Codable, Sendable {
     /// The name of the environment to approve or reject.
     public var environmentName: String
     /// Whether to approve or reject deployment to the specified environments.
@@ -36,8 +33,7 @@ extension ReviewCustomGatesStateRequired {
     }
 }
 
-/// Typed representation of the `ReviewCustomGatesCommentRequired` API schema.
-public struct ReviewCustomGatesCommentRequired: Codable {
+public struct ReviewCustomGatesCommentRequired: Codable, Sendable {
     /// The name of the environment to approve or reject.
     public var environmentName: String
     /// Comment associated with the pending deployment protection rule. **Required when state is not provided.**

@@ -8,20 +8,20 @@ import Foundation
 #endif
 
 extension UsersNamespace {
-/// OAuth app tokens and personal access tokens (classic) need the `read:user` scope, or the broader `user` scope, for
-/// this endpoint to return the private user response. The private user response includes additional fields such as
-/// `private_gists`, `total_private_repos`, `owned_private_repos`, `disk_usage`, `collaborators`, and
-/// `two_factor_authentication`. Tokens without these scopes receive the public user response. The private and public
-/// user response types are unrelated to the private profile setting. A token without scopes still authenticates as the
-/// token's owner, so values subject to private profile visibility, such as `followers` and `following`, may differ from
-/// an unauthenticated response.
+    /// OAuth app tokens and personal access tokens (classic) need the `read:user` scope, or the broader `user` scope,
+    /// for this endpoint to return the private user response. The private user response includes additional fields such
+    /// as `private_gists`, `total_private_repos`, `owned_private_repos`, `disk_usage`, `collaborators`, and
+    /// `two_factor_authentication`. Tokens without these scopes receive the public user response. The private and
+    /// public user response types are unrelated to the private profile setting. A token without scopes still
+    /// authenticates as the token's owner, so values subject to private profile visibility, such as `followers` and
+    /// `following`, may differ from an unauthenticated response.
     public func getAuthenticated(requestOptions: RequestOptions? = nil) async throws -> UsersGetAuthenticatedResponse {
         return try await UsersMethods.usersGetAuthenticated(config: config, requestOptions: requestOptions)
     }
 
-/// **Note:** If your email is set to private and you send an `email` parameter as part of this request to update your
-/// profile, your privacy settings are still enforced: the email address will not be displayed on your public profile or
-/// via the API.
+    /// **Note:** If your email is set to private and you send an `email` parameter as part of this request to update
+    /// your profile, your privacy settings are still enforced: the email address will not be displayed on your public
+    /// profile or via the API.
     public func updateAuthenticated(
         options: UsersMethods.UsersUpdateAuthenticatedOptions,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension UsersNamespace {
         )
     }
 
-/// List the users you've blocked on your personal account.
+    /// List the users you've blocked on your personal account.
     public func listBlockedByAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -47,8 +47,22 @@ extension UsersNamespace {
         )
     }
 
-/// Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the given user is not blocked
-/// by the authenticated user, or if the given user account has been identified as spam by GitHub.
+    /// List the users you've blocked on your personal account.
+    public func listBlockedByAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return UsersMethods.usersListBlockedByAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Returns a 204 if the given user is blocked by the authenticated user. Returns a 404 if the given user is not
+    /// blocked by the authenticated user, or if the given user account has been identified as spam by GitHub.
     @discardableResult
     public func checkBlocked(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await UsersMethods.usersCheckBlocked(
@@ -58,14 +72,15 @@ extension UsersNamespace {
         )
     }
 
-/// Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is returned.
+    /// Blocks the given user and returns a 204. If the authenticated user cannot block the given user a 422 is
+    /// returned.
     @discardableResult
     public func block(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await UsersMethods.usersBlock(config: config, username: username, requestOptions: requestOptions)
     }
 
-/// Removes a user from the authenticated user's block list. Use `username` to identify the account to unblock; the
-/// request returns no content when the removal succeeds.
+    /// Removes a user from the authenticated user's block list. Use `username` to identify the account to unblock; the
+    /// request returns no content when the removal succeeds.
     ///
     /// Unblocks the given user and returns a 204.
     @discardableResult
@@ -73,7 +88,7 @@ extension UsersNamespace {
         return try await UsersMethods.usersUnblock(config: config, username: username, requestOptions: requestOptions)
     }
 
-/// Sets the visibility for your primary email addresses.
+    /// Sets the visibility for your primary email addresses.
     public func setPrimaryEmailVisibilityForAuthenticatedUser(
         visibility: UsersSetPrimaryEmailVisibilityForAuthenticatedUserRequestBodyVisibility,
         requestOptions: RequestOptions? = nil
@@ -84,9 +99,11 @@ extension UsersNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and personal
-/// access tokens (classic) need the `user:email` scope to use this endpoint.
+extension UsersNamespace {
+    /// Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and
+    /// personal access tokens (classic) need the `user:email` scope to use this endpoint.
     public func listEmailsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -99,12 +116,25 @@ extension UsersNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension UsersNamespace {
-/// Adds one or more email addresses to the authenticated user's account. Supply at least one address in `emails`; the
-/// request can also be a direct email string or array instead of an object. OAuth app tokens and personal access tokens
-/// (classic) need the `user` scope.
+    /// Lists all of your email addresses, and specifies which one is visible to the public. OAuth app tokens and
+    /// personal access tokens (classic) need the `user:email` scope to use this endpoint.
+    public func listEmailsForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Email, Swift.Error> {
+        return UsersMethods.usersListEmailsForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Adds one or more email addresses to the authenticated user's account. Supply at least one address in `emails`;
+    /// the request can also be a direct email string or array instead of an object. OAuth app tokens and personal
+    /// access tokens (classic) need the `user` scope.
     ///
     /// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
     public func addEmailForAuthenticatedUser(
@@ -118,9 +148,9 @@ extension UsersNamespace {
         )
     }
 
-/// Removes one or more email addresses from the authenticated user's account. Supply at least one address in `emails`;
-/// the request can also be a direct email string or array instead of an object. OAuth app tokens and personal access
-/// tokens (classic) need the `user` scope.
+    /// Removes one or more email addresses from the authenticated user's account. Supply at least one address in
+    /// `emails`; the request can also be a direct email string or array instead of an object. OAuth app tokens and
+    /// personal access tokens (classic) need the `user` scope.
     ///
     /// OAuth app tokens and personal access tokens (classic) need the `user` scope to use this endpoint.
     @discardableResult
@@ -135,7 +165,7 @@ extension UsersNamespace {
         )
     }
 
-/// Lists the people following the authenticated user.
+    /// Lists the people following the authenticated user.
     public func listFollowersForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -149,7 +179,21 @@ extension UsersNamespace {
         )
     }
 
-/// Lists the people who the authenticated user follows.
+    /// Lists the people following the authenticated user.
+    public func listFollowersForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return UsersMethods.usersListFollowersForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the people who the authenticated user follows.
     public func listFollowedByAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -163,8 +207,24 @@ extension UsersNamespace {
         )
     }
 
-/// Verifies whether the authenticated user follows a specified GitHub user account. Use `username` to identify the
-/// account whose follow status you want to check; the response distinguishes followed from not followed.
+    /// Lists the people who the authenticated user follows.
+    public func listFollowedByAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return UsersMethods.usersListFollowedByAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+}
+
+extension UsersNamespace {
+    /// Verifies whether the authenticated user follows a specified GitHub user account. Use `username` to identify the
+    /// account whose follow status you want to check; the response distinguishes followed from not followed.
     @discardableResult
     public func checkPersonIsFollowedByAuthenticated(
         username: String,
@@ -177,22 +237,22 @@ extension UsersNamespace {
         )
     }
 
-/// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information, see
-/// "HTTP verbs." OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this
-/// endpoint.
+    /// Note that you'll need to set `Content-Length` to zero when calling out to this endpoint. For more information,
+    /// see "HTTP verbs." OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this
+    /// endpoint.
     @discardableResult
     public func follow(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await UsersMethods.usersFollow(config: config, username: username, requestOptions: requestOptions)
     }
 
-/// OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
+    /// OAuth app tokens and personal access tokens (classic) need the `user:follow` scope to use this endpoint.
     @discardableResult
     public func unfollow(username: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await UsersMethods.usersUnfollow(config: config, username: username, requestOptions: requestOptions)
     }
 
-/// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
-/// scope to use this endpoint.
+    /// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
+    /// scope to use this endpoint.
     public func listGpgKeysForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -205,11 +265,24 @@ extension UsersNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension UsersNamespace {
-/// Adds a GPG key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens (classic)
-/// need the `write:gpg_key` scope to use this endpoint.
+    /// Lists the current user's GPG keys. OAuth app tokens and personal access tokens (classic) need the `read:gpg_key`
+    /// scope to use this endpoint.
+    public func listGpgKeysForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<GpgKey, Swift.Error> {
+        return UsersMethods.usersListGpgKeysForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Adds a GPG key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens (classic)
+    /// need the `write:gpg_key` scope to use this endpoint.
     public func createGpgKeyForAuthenticatedUser(
         armoredPublicKey: String,
         name: String? = nil,
@@ -223,8 +296,8 @@ extension UsersNamespace {
         )
     }
 
-/// View extended details for a single GPG key. OAuth app tokens and personal access tokens (classic) need the
-/// `read:gpg_key` scope to use this endpoint.
+    /// View extended details for a single GPG key. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:gpg_key` scope to use this endpoint.
     public func getGpgKeyForAuthenticatedUser(
         gpgKeyId: Int,
         requestOptions: RequestOptions? = nil
@@ -236,8 +309,8 @@ extension UsersNamespace {
         )
     }
 
-/// Removes a GPG key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:gpg_key` scope to use this endpoint.
+    /// Removes a GPG key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:gpg_key` scope to use this endpoint.
     @discardableResult
     public func deleteGpgKeyForAuthenticatedUser(
         gpgKeyId: Int,
@@ -249,9 +322,11 @@ extension UsersNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-/// (classic) need the `read:public_key` scope to use this endpoint.
+extension UsersNamespace {
+    /// Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:public_key` scope to use this endpoint.
     public func listPublicSshKeysForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -265,8 +340,23 @@ extension UsersNamespace {
         )
     }
 
-/// Adds a public SSH key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-/// (classic) need the `write:public_key` scope to use this endpoint.
+    /// Lists the public SSH keys for the authenticated user's GitHub account. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:public_key` scope to use this endpoint.
+    public func listPublicSshKeysForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Key, Swift.Error> {
+        return UsersMethods.usersListPublicSshKeysForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Adds a public SSH key to the authenticated user's GitHub account. OAuth app tokens and personal access tokens
+    /// (classic) need the `write:public_key` scope to use this endpoint.
     public func createPublicSshKeyForAuthenticatedUser(
         key: String,
         title: String? = nil,
@@ -280,8 +370,8 @@ extension UsersNamespace {
         )
     }
 
-/// View extended details for a single public SSH key. OAuth app tokens and personal access tokens (classic) need the
-/// `read:public_key` scope to use this endpoint.
+    /// View extended details for a single public SSH key. OAuth app tokens and personal access tokens (classic) need
+    /// the `read:public_key` scope to use this endpoint.
     public func getPublicSshKeyForAuthenticatedUser(
         keyId: Int,
         requestOptions: RequestOptions? = nil
@@ -293,8 +383,8 @@ extension UsersNamespace {
         )
     }
 
-/// Removes a public SSH key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:public_key` scope to use this endpoint.
+    /// Removes a public SSH key from the authenticated user's GitHub account. OAuth app tokens and personal access
+    /// tokens (classic) need the `admin:public_key` scope to use this endpoint.
     @discardableResult
     public func deletePublicSshKeyForAuthenticatedUser(
         keyId: Int,
@@ -307,9 +397,9 @@ extension UsersNamespace {
         )
     }
 
-/// Lists your publicly visible email address, which you can set with the Set primary email visibility for the
-/// authenticated user endpoint. OAuth app tokens and personal access tokens (classic) need the `user:email` scope to
-/// use this endpoint.
+    /// Lists your publicly visible email address, which you can set with the Set primary email visibility for the
+    /// authenticated user endpoint. OAuth app tokens and personal access tokens (classic) need the `user:email` scope
+    /// to use this endpoint.
     public func listPublicEmailsForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -322,10 +412,24 @@ extension UsersNamespace {
             requestOptions: requestOptions
         )
     }
-}
 
-extension UsersNamespace {
-/// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
+    /// Lists your publicly visible email address, which you can set with the Set primary email visibility for the
+    /// authenticated user endpoint. OAuth app tokens and personal access tokens (classic) need the `user:email` scope
+    /// to use this endpoint.
+    public func listPublicEmailsForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Email, Swift.Error> {
+        return UsersMethods.usersListPublicEmailsForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
     ///
     /// Lists all of your social accounts.
     public func listSocialAccountsForAuthenticatedUser(
@@ -340,9 +444,27 @@ extension UsersNamespace {
             requestOptions: requestOptions
         )
     }
+}
 
-/// Add one or more social accounts to the authenticated user's profile. OAuth app tokens and personal access tokens
-/// (classic) need the `user` scope to use this endpoint.
+extension UsersNamespace {
+    /// Lists the social accounts linked to the authenticated user. Use `page` and `per_page` to paginate the results.
+    ///
+    /// Lists all of your social accounts.
+    public func listSocialAccountsForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SocialAccount, Swift.Error> {
+        return UsersMethods.usersListSocialAccountsForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Add one or more social accounts to the authenticated user's profile. OAuth app tokens and personal access tokens
+    /// (classic) need the `user` scope to use this endpoint.
     public func addSocialAccountForAuthenticatedUser(
         accountUrls: [String],
         requestOptions: RequestOptions? = nil
@@ -354,8 +476,8 @@ extension UsersNamespace {
         )
     }
 
-/// Deletes one or more social accounts from the authenticated user's profile. OAuth app tokens and personal access
-/// tokens (classic) need the `user` scope to use this endpoint.
+    /// Deletes one or more social accounts from the authenticated user's profile. OAuth app tokens and personal access
+    /// tokens (classic) need the `user` scope to use this endpoint.
     @discardableResult
     public func deleteSocialAccountForAuthenticatedUser(
         accountUrls: [String],
@@ -368,8 +490,8 @@ extension UsersNamespace {
         )
     }
 
-/// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-/// (classic) need the `read:ssh_signing_key` scope to use this endpoint.
+    /// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
     public func listSshSigningKeysForAuthenticatedUser(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -383,8 +505,23 @@ extension UsersNamespace {
         )
     }
 
-/// Creates an SSH signing key for the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-/// (classic) need the `write:ssh_signing_key` scope to use this endpoint.
+    /// Lists the SSH signing keys for the authenticated user's GitHub account. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:ssh_signing_key` scope to use this endpoint.
+    public func listSshSigningKeysForAuthenticatedUserPaginated(
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SshSigningKey, Swift.Error> {
+        return UsersMethods.usersListSshSigningKeysForAuthenticatedUserPaginated(
+            config: config,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates an SSH signing key for the authenticated user's GitHub account. OAuth app tokens and personal access
+    /// tokens (classic) need the `write:ssh_signing_key` scope to use this endpoint.
     public func createSshSigningKeyForAuthenticatedUser(
         key: String,
         title: String? = nil,
@@ -396,48 +533,5 @@ extension UsersNamespace {
             title: title,
             requestOptions: requestOptions
         )
-    }
-
-/// Gets extended details for an SSH signing key. OAuth app tokens and personal access tokens (classic) need the
-/// `read:ssh_signing_key` scope to use this endpoint.
-    public func getSshSigningKeyForAuthenticatedUser(
-        sshSigningKeyId: Int,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> SshSigningKey {
-        return try await UsersMethods.usersGetSshSigningKeyForAuthenticatedUser(
-            config: config,
-            sshSigningKeyId: sshSigningKeyId,
-            requestOptions: requestOptions
-        )
-    }
-
-/// Deletes an SSH signing key from the authenticated user's GitHub account. OAuth app tokens and personal access tokens
-/// (classic) need the `admin:ssh_signing_key` scope to use this endpoint.
-    @discardableResult
-    public func deleteSshSigningKeyForAuthenticatedUser(
-        sshSigningKeyId: Int,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        return try await UsersMethods.usersDeleteSshSigningKeyForAuthenticatedUser(
-            config: config,
-            sshSigningKeyId: sshSigningKeyId,
-            requestOptions: requestOptions
-        )
-    }
-
-/// Provides publicly available information about someone with a GitHub account. This method takes their durable user
-/// `ID` instead of their `login`, which can change over time. If you are requesting information about an Enterprise
-/// Managed User, or a GitHub App bot that is installed in an organization that uses Enterprise Managed Users, your
-/// requests must be authenticated as a user or GitHub App that has access to the organization to view that account's
-/// information. If you are not authorized, the request will return a `404 Not Found` status. The `email` key in the
-/// following response is the publicly visible email address from your GitHub [profile
-/// page](https://github.com/settings/profile). When setting up your profile, you can select a primary email address to
-/// be public which provides an email entry for this endpoint. If you do not set a public email address for `email`,
-/// then it will have a value of `null`. You only see publicly visible email addresses when authenticated with GitHub.
-/// For more information, see Authentication. The Emails API enables you to list all of your email addresses, and toggle
-/// a primary email to be visible publicly. For more information, see [Emails
-/// API](https://docs.github.com/rest/users/emails).
-    public func getById(accountId: Int, requestOptions: RequestOptions? = nil) async throws -> UsersGetByIdResponse {
-        return try await UsersMethods.usersGetById(config: config, accountId: accountId, requestOptions: requestOptions)
     }
 }

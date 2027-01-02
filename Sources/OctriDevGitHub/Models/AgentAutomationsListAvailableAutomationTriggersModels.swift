@@ -3,9 +3,7 @@
 
 import Foundation
 
-// AgentAutomations domain models
-
-public indirect enum AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema {
+public indirect enum AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema: Sendable {
     case agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString(
         AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString
     )
@@ -21,9 +19,10 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -45,26 +44,19 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
 }
 
 extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchema {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(
-            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString(value)
-        }
-        if let value = try? container.decode(
-            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray(value)
-        }
-        if let value = try? container.decode(
-            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger.self
-        ),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString.self,
+            as: Self.agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString
+        )
+        closest.offer(
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray.self,
+            as: Self.agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray
+        )
+        closest.offer(
+            AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger.self,
+            as: Self.agentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger
+        )
     }
 }
 
@@ -89,7 +81,7 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
     }
 }
 
-public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger: Codable {
+public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaInteger: Codable, Sendable {
     public var type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerType
 
     enum CodingKeys: String, CodingKey {
@@ -119,7 +111,7 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
 }
 
 /// A single validation error
-public struct AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItem: Codable {
+public struct AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// Machine-readable error code
     public var code: AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorErrorsItemCode
     /// Human-readable message (populated when code is "custom")
@@ -153,7 +145,7 @@ public typealias AgentAutomationsListAvailableAutomationTriggersUnauthorizedErro
 
 /// Structured error response following GitHub REST API conventions. For 422 Unprocessable Entity the errors array
 /// contains validation details; for other error status codes only message and documentation_url are returned.
-public struct AgentAutomationsListAvailableAutomationTriggersUnauthorizedError: Codable {
+public struct AgentAutomationsListAvailableAutomationTriggersUnauthorizedError: Codable, Sendable {
     /// Summary message (e.g. "Validation Failed", "Not Found")
     public var message: String
     /// URL to relevant API documentation
@@ -187,7 +179,7 @@ extension AgentAutomationsListAvailableAutomationTriggersUnauthorizedError {
     }
 }
 
-public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItems: Codable {
+public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItems: Codable, Sendable {
     public var type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItemsType
     /// The minimum accepted string item length.
     public var minLength: Int?
@@ -236,7 +228,7 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
     }
 }
 
-public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString: Codable {
+public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaString: Codable, Sendable {
     public var type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringType
     /// The minimum accepted string length.
     public var minLength: Int?
@@ -295,7 +287,7 @@ extension AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemS
     }
 }
 
-public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray: Codable {
+public struct AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArray: Codable, Sendable {
     public var type: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayType
     public var items: AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayItems
     /// The minimum accepted number of array items.
@@ -417,7 +409,8 @@ public struct AgentAutomationsListAvailableAutomationTriggersUnauthorizedErrorEr
 
 public enum AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaStringType: String,
     CaseIterable,
-    Codable {
+    Codable,
+    Sendable {
     case string
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -436,7 +429,8 @@ public enum AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsIte
 
 public enum AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaArrayType: String,
     CaseIterable,
-    Codable {
+    Codable,
+    Sendable {
     case array
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -455,7 +449,8 @@ public enum AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsIte
 
 public enum AgentAutomationsListAvailableAutomationTriggersResponseItemFieldsItemSchemaIntegerType: String,
     CaseIterable,
-    Codable {
+    Codable,
+    Sendable {
     case integer
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

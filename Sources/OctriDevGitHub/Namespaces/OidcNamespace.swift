@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class OidcNamespace {
+public final class OidcNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists the repository custom properties that are included in the OIDC token for repository actions in an enterprise.
-/// OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint. >
-/// [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API, you
-/// must use an OAuth app token or a personal access token (classic).
+    /// Lists the repository custom properties that are included in the OIDC token for repository actions in an
+    /// enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this
+    /// endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To
+    /// use this API, you must use an OAuth app token or a personal access token (classic).
     public func listOidcCustomPropertyInclusionsForEnterprise(
         enterprise: String,
         requestOptions: RequestOptions? = nil
@@ -28,10 +28,10 @@ public class OidcNamespace {
         )
     }
 
-/// Adds a repository custom property to be included in the OIDC token for repository actions in an enterprise. OAuth
-/// app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint. > [!NOTE] >
-/// The "Enterprise administration" fine-grained permission is not available to callers. To use this API, you must use
-/// an OAuth app token or a personal access token (classic).
+    /// Adds a repository custom property to be included in the OIDC token for repository actions in an enterprise.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint. >
+    /// [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API,
+    /// you must use an OAuth app token or a personal access token (classic).
     public func createOidcCustomPropertyInclusionForEnterprise(
         enterprise: String,
         customPropertyName: String,
@@ -45,10 +45,10 @@ public class OidcNamespace {
         )
     }
 
-/// Removes a repository custom property from being included in the OIDC token for repository actions in an enterprise.
-/// OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint. >
-/// [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To use this API, you
-/// must use an OAuth app token or a personal access token (classic).
+    /// Removes a repository custom property from being included in the OIDC token for repository actions in an
+    /// enterprise. OAuth app tokens and personal access tokens (classic) need the `admin:enterprise` scope to use this
+    /// endpoint. > [!NOTE] > The "Enterprise administration" fine-grained permission is not available to callers. To
+    /// use this API, you must use an OAuth app token or a personal access token (classic).
     @discardableResult
     public func deleteOidcCustomPropertyInclusionForEnterprise(
         enterprise: String,
@@ -63,8 +63,9 @@ public class OidcNamespace {
         )
     }
 
-/// Lists the repository custom properties that are included in the OIDC token for repository actions in an
-/// organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this endpoint.
+    /// Lists the repository custom properties that are included in the OIDC token for repository actions in an
+    /// organization. OAuth app tokens and personal access tokens (classic) need the `read:org` scope to use this
+    /// endpoint.
     public func listOidcCustomPropertyInclusionsForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
@@ -76,8 +77,8 @@ public class OidcNamespace {
         )
     }
 
-/// Adds a repository custom property to be included in the OIDC token for repository actions in an organization. OAuth
-/// app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Adds a repository custom property to be included in the OIDC token for repository actions in an organization.
+    /// OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     public func createOidcCustomPropertyInclusionForOrg(
         org: String,
         customPropertyName: String,
@@ -91,8 +92,9 @@ public class OidcNamespace {
         )
     }
 
-/// Removes a repository custom property from being included in the OIDC token for repository actions in an
-/// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// Removes a repository custom property from being included in the OIDC token for repository actions in an
+    /// organization. OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this
+    /// endpoint.
     @discardableResult
     public func deleteOidcCustomPropertyInclusionForOrg(
         org: String,
@@ -107,8 +109,8 @@ public class OidcNamespace {
         )
     }
 
-/// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and personal access
-/// tokens (classic) need the `read:org` scope to use this endpoint.
+    /// Gets the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and personal access
+    /// tokens (classic) need the `read:org` scope to use this endpoint.
     public func getOidcCustomSubTemplateForOrg(
         org: String,
         requestOptions: RequestOptions? = nil
@@ -120,8 +122,8 @@ public class OidcNamespace {
         )
     }
 
-/// Creates or updates the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and
-/// personal access tokens (classic) need the `write:org` scope to use this endpoint.
+    /// Creates or updates the customization template for an OpenID Connect (OIDC) subject claim. OAuth app tokens and
+    /// personal access tokens (classic) need the `write:org` scope to use this endpoint.
     public func updateOidcCustomSubTemplateForOrg(
         org: String,
         includeClaimKeys: [String]? = nil,

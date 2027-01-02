@@ -3,53 +3,28 @@
 
 import Foundation
 
-// WebhookPullRequestReviewCommentEdited domain models
-
-/// Required object value serialized in the `enabled_by` wire field.
-public struct WebhookPullRequestReviewCommentEditedPullRequestAutoMergeEnabledBy: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestReviewCommentEditedPullRequestAutoMergeEnabledBy: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestReviewCommentEditedPullRequestAutoMergeEnabledByType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -185,9 +160,7 @@ extension WebhookPullRequestReviewCommentEditedPullRequestAutoMergeEnabledBy {
     }
 }
 
-/// Required object value serialized in the `statuses` wire field.
-public struct WebhookPullRequestReviewCommentEditedPullRequestLinksStatuses: Codable {
-    /// Required `uri-template`-formatted value serialized in the `href` wire field.
+public struct WebhookPullRequestReviewCommentEditedPullRequestLinksStatuses: Codable, Sendable {
     public var href: String
 
     enum CodingKeys: String, CodingKey {
@@ -206,17 +179,11 @@ extension WebhookPullRequestReviewCommentEditedPullRequestLinksStatuses {
     }
 }
 
-/// Required object value serialized in the `license` wire field.
-public struct WebhookPullRequestReviewCommentEditedPullRequestBaseRepoLicense: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct WebhookPullRequestReviewCommentEditedPullRequestBaseRepoLicense: Codable, Sendable {
     public var key: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `node_id` wire field.
     public var nodeId: String
-    /// Required `string` value serialized in the `spdx_id` wire field.
     public var spdxId: String
-    /// Required `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
 
     enum CodingKeys: String, CodingKey {
@@ -253,51 +220,28 @@ extension WebhookPullRequestReviewCommentEditedPullRequestBaseRepoLicense {
     }
 }
 
-/// Required object value serialized in the `assignee` wire field.
-public struct WebhookPullRequestReviewCommentEditedPullRequestAssignee: Codable {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct WebhookPullRequestReviewCommentEditedPullRequestAssignee: Codable, Sendable {
     public var id: Int
-    /// Required `string` value serialized in the `login` wire field.
     public var login: String
-    /// Optional `uri`-formatted value serialized in the `avatar_url` wire field.
     public var avatarUrl: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
-    /// Optional `string` value serialized in the `email` wire field.
     public var email: String?
-    /// Optional `uri-template`-formatted value serialized in the `events_url` wire field.
     public var eventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `followers_url` wire field.
     public var followersUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `following_url` wire field.
     public var followingUrl: String?
-    /// Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
     public var gistsUrl: String?
-    /// Optional `string` value serialized in the `gravatar_id` wire field.
     public var gravatarId: String?
-    /// Optional `uri`-formatted value serialized in the `html_url` wire field.
     public var htmlUrl: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional `uri`-formatted value serialized in the `organizations_url` wire field.
     public var organizationsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `received_events_url` wire field.
     public var receivedEventsUrl: String?
-    /// Optional `uri`-formatted value serialized in the `repos_url` wire field.
     public var reposUrl: String?
-    /// Optional `boolean` value serialized in the `site_admin` wire field.
     public var siteAdmin: Bool?
-    /// Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
     public var starredUrl: String?
-    /// Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
     public var subscriptionsUrl: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: WebhookPullRequestReviewCommentEditedPullRequestAssigneeType?
-    /// Optional `uri`-formatted value serialized in the `url` wire field.
     public var url: String?
-    /// Optional `string` value serialized in the `user_view_type` wire field.
     public var userViewType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -433,7 +377,7 @@ extension WebhookPullRequestReviewCommentEditedPullRequestAssignee {
     }
 }
 
-public indirect enum WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt {
+public indirect enum WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -475,7 +419,6 @@ extension WebhookPullRequestReviewCommentEditedPullRequestHeadRepoCreatedAt: Exp
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-/// Required enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestReviewCommentEditedPullRequestRequestedTeamsItemParentPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -486,7 +429,6 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestRequestedTeamsItem
     public static let secret: Self = "secret"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentEditedPullRequestBaseUserType: SdkOpenEnum {
     public let rawValue: String
 
@@ -543,7 +485,6 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestBaseRepoMergeCommi
     public static let blank: Self = "BLANK"
 }
 
-/// Required enumerated value serialized in the `visibility` wire field.
 public struct WebhookPullRequestReviewCommentEditedPullRequestBaseRepoVisibility: SdkOpenEnum {
     public let rawValue: String
 
@@ -566,7 +507,6 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestBaseRepoMergeCommi
     public static let mergeMessage: Self = "MERGE_MESSAGE"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct WebhookPullRequestReviewCommentEditedPullRequestHeadRepoOwnerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -577,7 +517,6 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestHeadRepoOwnerType:
     public static let organization: Self = "Organization"
 }
 
-/// Optional enumerated value serialized in the `privacy` wire field.
 public struct WebhookPullRequestReviewCommentEditedPullRequestRequestedTeamsItemPrivacy: SdkOpenEnum {
     public let rawValue: String
 
@@ -588,7 +527,6 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestRequestedTeamsItem
     public static let secret: Self = "secret"
 }
 
-/// Required enumerated value serialized in the `active_lock_reason` wire field.
 public struct WebhookPullRequestReviewCommentEditedPullRequestActiveLockReason: SdkOpenEnum {
     public let rawValue: String
 
@@ -598,4 +536,48 @@ public struct WebhookPullRequestReviewCommentEditedPullRequestActiveLockReason: 
     public static let offTopic: Self = "off-topic"
     public static let tooHeated: Self = "too heated"
     public static let spam: Self = "spam"
+}
+
+/// The merge method to use.
+public struct WebhookPullRequestReviewCommentEditedPullRequestAutoMergeMergeMethod: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let merge: Self = "merge"
+    public static let squash: Self = "squash"
+    public static let rebase: Self = "rebase"
+}
+
+public struct WebhookPullRequestReviewCommentEditedPullRequestMilestoneCreatorType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
+    public static let mannequin: Self = "Mannequin"
+}
+
+/// The default value for a squash merge commit message: - `PR_BODY` - default to the pull request's body. -
+/// `COMMIT_MESSAGES` - default to the branch's commit messages. - `BLANK` - default to a blank commit message.
+public struct WebhookPullRequestReviewCommentEditedPullRequestBaseRepoSquashMergeCommitMessage: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let prBody: Self = "PR_BODY"
+    public static let commitMessages: Self = "COMMIT_MESSAGES"
+    public static let blank: Self = "BLANK"
+}
+
+public struct WebhookPullRequestReviewCommentEditedPullRequestAutoMergeEnabledByType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let bot: Self = "Bot"
+    public static let user: Self = "User"
+    public static let organization: Self = "Organization"
 }

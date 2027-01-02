@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WebhookPublic domain models
-
-/// Typed representation of the `WebhookPublic` API schema.
-public struct WebhookPublic: Codable {
+public struct WebhookPublic: Codable, Sendable {
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
     public var repository: RepositoryWebhooks

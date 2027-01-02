@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionsNullable domain models
-
 /// Information about the Git committer
-public struct NullableSimpleCommitCommitter: Codable {
+public struct NullableSimpleCommitCommitter: Codable, Sendable {
     /// Name of the commit's committer
     /// - Example: "Monalisa Octocat"
     public var name: String
@@ -36,7 +34,7 @@ extension NullableSimpleCommitCommitter {
 }
 
 /// Information about the Git author
-public struct NullableSimpleCommitAuthor: Codable {
+public struct NullableSimpleCommitAuthor: Codable, Sendable {
     /// Name of the commit's author
     /// - Example: "Monalisa Octocat"
     public var name: String
@@ -66,7 +64,7 @@ extension NullableSimpleCommitAuthor {
 }
 
 /// A commit.
-public struct NullableSimpleCommit: Codable {
+public struct NullableSimpleCommit: Codable, Sendable {
     /// SHA for the commit
     /// - Example: "7638417db6d59f3c431d3e1f261cc637155684cd"
     public var id: String
@@ -124,7 +122,7 @@ extension NullableSimpleCommit {
 }
 
 /// Provides details of a hosted runner image
-public struct NullableActionsHostedRunnerPoolImage: Codable {
+public struct NullableActionsHostedRunnerPoolImage: Codable, Sendable {
     /// The ID of the image. Use this ID for the `image` parameter when creating a new larger runner.
     /// - Example: "ubuntu-20.04"
     public var id: String

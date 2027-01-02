@@ -3,11 +3,8 @@
 
 import Foundation
 
-// ActionsEnterprise domain models
-
 /// Parameters for an organization ID condition
-public struct EnterpriseRulesetConditionsOrganizationIdTarget: Codable {
-    /// Required object value serialized in the `organization_id` wire field.
+public struct EnterpriseRulesetConditionsOrganizationIdTarget: Codable, Sendable {
     public var organizationId: EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId
 
     enum CodingKeys: String, CodingKey {
@@ -27,8 +24,7 @@ extension EnterpriseRulesetConditionsOrganizationIdTarget {
 }
 
 /// Parameters for an organization name condition
-public struct EnterpriseRulesetConditionsOrganizationNameTarget: Codable {
-    /// Required object value serialized in the `organization_name` wire field.
+public struct EnterpriseRulesetConditionsOrganizationNameTarget: Codable, Sendable {
     public var organizationName: EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName
 
     enum CodingKeys: String, CodingKey {
@@ -47,8 +43,7 @@ extension EnterpriseRulesetConditionsOrganizationNameTarget {
     }
 }
 
-/// Required object value serialized in the `organization_property` wire field.
-public struct EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty: Codable {
+public struct EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty: Codable, Sendable {
     /// The organization properties and values to include. All of these properties must match for the condition to
     /// pass.
     public var include: [EnterpriseRulesetConditionsOrganizationPropertySpec]?
@@ -78,8 +73,7 @@ extension EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationPrope
     }
 }
 
-/// Required object value serialized in the `organization_name` wire field.
-public struct EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName: Codable {
+public struct EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName: Codable, Sendable {
     /// Array of organization names or patterns to include. One of these patterns must match for the condition to
     /// pass. Also accepts `~ALL` to include all organizations and ~EMUS to target all enterprise managed user
     /// accounts.
@@ -108,7 +102,7 @@ extension EnterpriseRulesetConditionsOrganizationNameTargetOrganizationName {
 }
 
 /// Parameters for a targeting a organization property
-public struct EnterpriseRulesetConditionsOrganizationPropertySpec: Codable {
+public struct EnterpriseRulesetConditionsOrganizationPropertySpec: Codable, Sendable {
     /// The name of the organization property to target
     public var name: String
     /// The values to match for the organization property
@@ -133,8 +127,7 @@ extension EnterpriseRulesetConditionsOrganizationPropertySpec {
     }
 }
 
-/// Required object value serialized in the `organization_id` wire field.
-public struct EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId: Codable {
+public struct EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId: Codable, Sendable {
     /// The organization IDs that the ruleset applies to. One of these IDs must match for the condition to pass.
     public var organizationIds: [Int]?
 
@@ -155,8 +148,7 @@ extension EnterpriseRulesetConditionsOrganizationIdTargetOrganizationId {
 }
 
 /// Parameters for a organization property condition
-public struct EnterpriseRulesetConditionsOrganizationPropertyTarget: Codable {
-    /// Required object value serialized in the `organization_property` wire field.
+public struct EnterpriseRulesetConditionsOrganizationPropertyTarget: Codable, Sendable {
     public var organizationProperty: EnterpriseRulesetConditionsOrganizationPropertyTargetOrganizationProperty
 
     enum CodingKeys: String, CodingKey {

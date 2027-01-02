@@ -3,11 +3,9 @@
 
 import Foundation
 
-// SharedWebhook domain models
-
 public typealias WebhookConfigContentType = String
 
-public indirect enum WebhookConfigInsecureSsl {
+public indirect enum WebhookConfigInsecureSsl: Sendable {
     case stringValue(String)
     case doubleValue(Double)
 }
@@ -54,7 +52,7 @@ public typealias WebhookConfigSecret = String
 public typealias WebhookConfigUrl = String
 
 /// Configuration object of the webhook
-public struct WebhookConfig: Codable, SdkResource {
+public struct WebhookConfig: Codable, Sendable, SdkResource {
     /// The URL to which the payloads will be delivered.
     /// - Example: "https://example.com/webhook"
     public var url: WebhookConfigUrl?
@@ -66,7 +64,6 @@ public struct WebhookConfig: Codable, SdkResource {
     /// signature headers.
     /// - Example: "\"********\""
     public var secret: WebhookConfigSecret?
-    /// Optional API value serialized in the `insecure_ssl` wire field.
     public var insecureSsl: WebhookConfigInsecureSsl?
     public var sdkResource = SdkResourceContext()
 

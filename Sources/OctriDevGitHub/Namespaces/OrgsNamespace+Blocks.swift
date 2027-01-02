@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
+    /// Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
     ///
     /// List the users blocked by an organization.
     public func listBlockedUsers(
@@ -26,8 +26,26 @@ extension OrgsNamespace {
         )
     }
 
-/// Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
-/// blocking the user, or if the user account has been identified as spam by GitHub.
+    /// Lists users blocked by an organization. Use `per_page` and `page` to paginate the results.
+    ///
+    /// List the users blocked by an organization.
+    public func listBlockedUsersPaginated(
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<SimpleUser, Swift.Error> {
+        return OrgsMethods.orgsListBlockedUsersPaginated(
+            config: config,
+            org: org,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Returns a 204 if the given user is blocked by the given organization. Returns a 404 if the organization is not
+    /// blocking the user, or if the user account has been identified as spam by GitHub.
     @discardableResult
     public func checkBlockedUser(
         org: String,
@@ -42,8 +60,8 @@ extension OrgsNamespace {
         )
     }
 
-/// Blocks the given user on behalf of the specified organization and returns a 204. If the organization cannot block
-/// the given user a 422 is returned.
+    /// Blocks the given user on behalf of the specified organization and returns a 204. If the organization cannot
+    /// block the given user a 422 is returned.
     @discardableResult
     public func blockUser(
         org: String,
@@ -58,7 +76,7 @@ extension OrgsNamespace {
         )
     }
 
-/// Unblocks the given user on behalf of the specified organization.
+    /// Unblocks the given user on behalf of the specified organization.
     @discardableResult
     public func unblockUser(
         org: String,

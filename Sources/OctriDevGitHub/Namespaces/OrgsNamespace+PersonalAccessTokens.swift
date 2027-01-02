@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension OrgsNamespace {
-/// Lists approved fine-grained personal access tokens owned by organization members that can access organization
-/// resources. Only GitHub Apps can use this endpoint.
+    /// Lists approved fine-grained personal access tokens owned by organization members that can access organization
+    /// resources. Only GitHub Apps can use this endpoint.
     public func listPatGrants(
         options: OrgsMethods.OrgsListPatGrantsOptions,
         requestOptions: RequestOptions? = nil
@@ -17,8 +17,17 @@ extension OrgsNamespace {
         return try await OrgsMethods.orgsListPatGrants(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Updates the access organization members have to organization resources via fine-grained personal access tokens.
-/// Limited to revoking a token's existing access. Only GitHub Apps can use this endpoint.
+    /// Lists approved fine-grained personal access tokens owned by organization members that can access organization
+    /// resources. Only GitHub Apps can use this endpoint.
+    public func listPatGrantsPaginated(
+        options: OrgsMethods.OrgsListPatGrantsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrganizationProgrammaticAccessGrant, Swift.Error> {
+        return OrgsMethods.orgsListPatGrantsPaginated(config: config, options: options, requestOptions: requestOptions)
+    }
+
+    /// Updates the access organization members have to organization resources via fine-grained personal access tokens.
+    /// Limited to revoking a token's existing access. Only GitHub Apps can use this endpoint.
     public func updatePatAccesses(
         org: String,
         action: OrgsUpdatePatAccessesRequestBodyAction,
@@ -34,9 +43,9 @@ extension OrgsNamespace {
         )
     }
 
-/// Updates the access an organization member has to organization resources via a fine-grained personal access token.
-/// Limited to revoking the token's existing access. Limited to revoking a token's existing access. Only GitHub Apps can
-/// use this endpoint.
+    /// Updates the access an organization member has to organization resources via a fine-grained personal access
+    /// token. Limited to revoking the token's existing access. Limited to revoking a token's existing access. Only
+    /// GitHub Apps can use this endpoint.
     @discardableResult
     public func updatePatAccess(
         org: String,
@@ -53,7 +62,8 @@ extension OrgsNamespace {
         )
     }
 
-/// Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this endpoint.
+    /// Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this
+    /// endpoint.
     public func listPatGrantRepositories(
         org: String,
         patId: Int,
@@ -62,6 +72,25 @@ extension OrgsNamespace {
         requestOptions: RequestOptions? = nil
     ) async throws -> [MinimalRepository] {
         return try await OrgsMethods.orgsListPatGrantRepositories(
+            config: config,
+            org: org,
+            patId: patId,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Lists the repositories a fine-grained personal access token has access to. Only GitHub Apps can use this
+    /// endpoint.
+    public func listPatGrantRepositoriesPaginated(
+        org: String,
+        patId: Int,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        return OrgsMethods.orgsListPatGrantRepositoriesPaginated(
             config: config,
             org: org,
             patId: patId,

@@ -46,39 +46,73 @@ extension ActionsMethods {
         return responseEnvelope.data
     }
 
-    /// Gets a specific workflow. You can replace `workflow_id` with the workflow file name. For example, you could use
-    /// `main.yaml`. Anyone with read access to the repository can use this endpoint. OAuth app tokens and personal
-    /// access tokens (classic) need the `repo` scope to use this endpoint with a private repository.
+    /// Lists the workflows in a repository. Anyone with read access to the repository can use this endpoint. OAuth app
+    /// tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private
+    /// repository.
     ///
     /// - Parameters:
     ///   - owner: The account owner of the repository. The name is not case
     ///     sensitive.
     ///   - repo: The name of the repository without the `.git` extension. The name is
     ///     not case sensitive.
-    ///   - workflowId: The ID of the workflow. You can also pass the workflow file
-    ///     name as a string.
-    public static func actionsGetWorkflow(
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func actionsListRepoWorkflowsPaginated(
         config: ClientConfig,
         owner: String,
         repo: String,
-        workflowId: ActionsGetWorkflowWorkflowId,
+        perPage: Int? = nil,
+        page: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> Workflow {
-        let responseEnvelope: SdkResponse<Workflow> = try await sdkRequest(
-            "GET",
-            [
-                "/repos/",
-                sdkPathParameter("owner", owner),
-                "/",
-                sdkPathParameter("repo", repo),
-                "/actions/workflows/",
-                sdkPathParameter("workflow_id", workflowId)
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "actionsGetWorkflow",
-            options: requestOptions
-        )
-        return responseEnvelope.sdkResource()
+    ) -> AsyncThrowingStream<Workflow, Swift.Error> {
+        sdkItems(
+            actionsListRepoWorkflowsPages(
+                config: config,
+                owner: owner,
+                repo: repo,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct ActionsListRepoWorkflowsPage: Sendable {
+        public let data: ActionsListRepoWorkflowsResponse
+        public let items: [Workflow]
+        public let hasMore: Bool
+    }
+
+    public static func actionsListRepoWorkflowsPages(
+        config: ClientConfig,
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ActionsListRepoWorkflowsPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await actionsListRepoWorkflows(
+                    config: config,
+                    owner: owner,
+                    repo: repo,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.workflows
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    ActionsListRepoWorkflowsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

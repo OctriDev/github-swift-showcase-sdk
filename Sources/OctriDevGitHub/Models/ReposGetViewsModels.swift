@@ -3,17 +3,12 @@
 
 import Foundation
 
-// Repos domain models
-
 /// View Traffic
-public struct ViewTraffic: Codable, SdkResource {
-    /// Required `integer` value serialized in the `count` wire field.
+public struct ViewTraffic: Codable, Sendable, SdkResource {
     /// - Example: 14850
     public var count: Int
-    /// Required `integer` value serialized in the `uniques` wire field.
     /// - Example: 3782
     public var uniques: Int
-    /// Required array value serialized in the `views` wire field.
     public var views: [Traffic]
     public var sdkResource = SdkResourceContext()
 

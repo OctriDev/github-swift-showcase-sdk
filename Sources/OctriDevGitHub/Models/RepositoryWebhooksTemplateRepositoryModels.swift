@@ -3,169 +3,86 @@
 
 import Foundation
 
-// Repository domain models
-
-/// Optional object value serialized in the `template_repository` wire field.
-public struct RepositoryWebhooksTemplateRepository: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct RepositoryWebhooksTemplateRepository: Codable, Sendable {
     public var id: Int? = .none
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String? = .none
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String? = .none
-    /// Optional `string` value serialized in the `full_name` wire field.
     public var fullName: String? = .none
-    /// Optional object value serialized in the `owner` wire field.
     public var owner: RepositoryWebhooksTemplateRepositoryOwner? = .none
-    /// Optional `boolean` value serialized in the `private` wire field.
     public var `private`: Bool? = .none
-    /// Optional `string` value serialized in the `html_url` wire field.
     public var htmlUrl: String? = .none
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String? = .none
-    /// Optional `boolean` value serialized in the `fork` wire field.
     public var fork: Bool? = .none
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String? = .none
-    /// Optional `string` value serialized in the `archive_url` wire field.
     public var archiveUrl: String? = .none
-    /// Optional `string` value serialized in the `assignees_url` wire field.
     public var assigneesUrl: String? = .none
-    /// Optional `string` value serialized in the `blobs_url` wire field.
     public var blobsUrl: String? = .none
-    /// Optional `string` value serialized in the `branches_url` wire field.
     public var branchesUrl: String? = .none
-    /// Optional `string` value serialized in the `collaborators_url` wire field.
     public var collaboratorsUrl: String? = .none
-    /// Optional `string` value serialized in the `comments_url` wire field.
     public var commentsUrl: String? = .none
-    /// Optional `string` value serialized in the `commits_url` wire field.
     public var commitsUrl: String? = .none
-    /// Optional `string` value serialized in the `compare_url` wire field.
     public var compareUrl: String? = .none
-    /// Optional `string` value serialized in the `contents_url` wire field.
     public var contentsUrl: String? = .none
-    /// Optional `string` value serialized in the `contributors_url` wire field.
     public var contributorsUrl: String? = .none
-    /// Optional `string` value serialized in the `deployments_url` wire field.
     public var deploymentsUrl: String? = .none
-    /// Optional `string` value serialized in the `downloads_url` wire field.
     public var downloadsUrl: String? = .none
-    /// Optional `string` value serialized in the `events_url` wire field.
     public var eventsUrl: String? = .none
-    /// Optional `string` value serialized in the `forks_url` wire field.
     public var forksUrl: String? = .none
-    /// Optional `string` value serialized in the `git_commits_url` wire field.
     public var gitCommitsUrl: String? = .none
-    /// Optional `string` value serialized in the `git_refs_url` wire field.
     public var gitRefsUrl: String? = .none
-    /// Optional `string` value serialized in the `git_tags_url` wire field.
     public var gitTagsUrl: String? = .none
-    /// Optional `string` value serialized in the `git_url` wire field.
     public var gitUrl: String? = .none
-    /// Optional `string` value serialized in the `issue_comment_url` wire field.
     public var issueCommentUrl: String? = .none
-    /// Optional `string` value serialized in the `issue_events_url` wire field.
     public var issueEventsUrl: String? = .none
-    /// Optional `string` value serialized in the `issues_url` wire field.
     public var issuesUrl: String? = .none
-    /// Optional `string` value serialized in the `keys_url` wire field.
     public var keysUrl: String? = .none
-    /// Optional `string` value serialized in the `labels_url` wire field.
     public var labelsUrl: String? = .none
-    /// Optional `string` value serialized in the `languages_url` wire field.
     public var languagesUrl: String? = .none
-    /// Optional `string` value serialized in the `merges_url` wire field.
     public var mergesUrl: String? = .none
-    /// Optional `string` value serialized in the `milestones_url` wire field.
     public var milestonesUrl: String? = .none
-    /// Optional `string` value serialized in the `notifications_url` wire field.
     public var notificationsUrl: String? = .none
-    /// Optional `string` value serialized in the `pulls_url` wire field.
     public var pullsUrl: String? = .none
-    /// Optional `string` value serialized in the `releases_url` wire field.
     public var releasesUrl: String? = .none
-    /// Optional `string` value serialized in the `ssh_url` wire field.
     public var sshUrl: String? = .none
-    /// Optional `string` value serialized in the `stargazers_url` wire field.
     public var stargazersUrl: String? = .none
-    /// Optional `string` value serialized in the `statuses_url` wire field.
     public var statusesUrl: String? = .none
-    /// Optional `string` value serialized in the `subscribers_url` wire field.
     public var subscribersUrl: String? = .none
-    /// Optional `string` value serialized in the `subscription_url` wire field.
     public var subscriptionUrl: String? = .none
-    /// Optional `string` value serialized in the `tags_url` wire field.
     public var tagsUrl: String? = .none
-    /// Optional `string` value serialized in the `teams_url` wire field.
     public var teamsUrl: String? = .none
-    /// Optional `string` value serialized in the `trees_url` wire field.
     public var treesUrl: String? = .none
-    /// Optional `string` value serialized in the `clone_url` wire field.
     public var cloneUrl: String? = .none
-    /// Optional `string` value serialized in the `mirror_url` wire field.
     public var mirrorUrl: String? = .none
-    /// Optional `string` value serialized in the `hooks_url` wire field.
     public var hooksUrl: String? = .none
-    /// Optional `string` value serialized in the `svn_url` wire field.
     public var svnUrl: String? = .none
-    /// Optional `string` value serialized in the `homepage` wire field.
     public var homepage: String? = .none
-    /// Optional `string` value serialized in the `language` wire field.
     public var language: String? = .none
-    /// Optional `integer` value serialized in the `forks_count` wire field.
     public var forksCount: Int? = .none
-    /// Optional `integer` value serialized in the `stargazers_count` wire field.
     public var stargazersCount: Int? = .none
-    /// Optional `integer` value serialized in the `watchers_count` wire field.
     public var watchersCount: Int? = .none
-    /// Optional `integer` value serialized in the `size` wire field.
     public var size: Int? = .none
-    /// Optional `string` value serialized in the `default_branch` wire field.
     public var defaultBranch: String? = .none
-    /// Optional `integer` value serialized in the `open_issues_count` wire field.
     public var openIssuesCount: Int? = .none
-    /// Optional `boolean` value serialized in the `is_template` wire field.
     public var isTemplate: Bool? = .none
-    /// Optional array value serialized in the `topics` wire field.
     public var topics: [String]? = .none
-    /// Optional `boolean` value serialized in the `has_issues` wire field.
     public var hasIssues: Bool? = .none
-    /// Optional `boolean` value serialized in the `has_projects` wire field.
     public var hasProjects: Bool? = .none
-    /// Optional `boolean` value serialized in the `has_wiki` wire field.
     public var hasWiki: Bool? = .none
-    /// Optional `boolean` value serialized in the `has_pages` wire field.
     public var hasPages: Bool? = .none
-    /// Optional `boolean` value serialized in the `has_downloads` wire field.
     public var hasDownloads: Bool? = .none
-    /// Optional `boolean` value serialized in the `archived` wire field.
     public var archived: Bool? = .none
-    /// Optional `boolean` value serialized in the `disabled` wire field.
     public var disabled: Bool? = .none
-    /// Optional `string` value serialized in the `visibility` wire field.
     public var visibility: String? = .none
-    /// Optional `string` value serialized in the `pushed_at` wire field.
     public var pushedAt: String? = .none
-    /// Optional `string` value serialized in the `created_at` wire field.
     public var createdAt: String? = .none
-    /// Optional `string` value serialized in the `updated_at` wire field.
     public var updatedAt: String? = .none
-    /// Optional object value serialized in the `permissions` wire field.
     public var permissions: RepositoryWebhooksTemplateRepositoryPermissions? = .none
-    /// Optional `boolean` value serialized in the `allow_rebase_merge` wire field.
     public var allowRebaseMerge: Bool? = .none
-    /// Optional `string` value serialized in the `temp_clone_token` wire field.
     public var tempCloneToken: String? = .none
-    /// Optional `boolean` value serialized in the `allow_squash_merge` wire field.
     public var allowSquashMerge: Bool? = .none
-    /// Optional `boolean` value serialized in the `allow_auto_merge` wire field.
     public var allowAutoMerge: Bool? = .none
-    /// Optional `boolean` value serialized in the `delete_branch_on_merge` wire field.
     public var deleteBranchOnMerge: Bool? = .none
-    /// Optional `boolean` value serialized in the `allow_update_branch` wire field.
     public var allowUpdateBranch: Bool? = .none
-    /// Optional `boolean` value serialized in the `use_squash_pr_title_as_default` wire field.
     public var useSquashPrTitleAsDefault: Bool? = .none
     /// The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
     /// `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when
@@ -181,11 +98,8 @@ public struct RepositoryWebhooksTemplateRepository: Codable {
     /// The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. -
     /// `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message.
     public var mergeCommitMessage: RepositoryWebhooksTemplateRepositoryMergeCommitMessage? = .none
-    /// Optional `boolean` value serialized in the `allow_merge_commit` wire field.
     public var allowMergeCommit: Bool? = .none
-    /// Optional `integer` value serialized in the `subscribers_count` wire field.
     public var subscribersCount: Int? = .none
-    /// Optional `integer` value serialized in the `network_count` wire field.
     public var networkCount: Int? = .none
 
     init(sdkDefaults _: Void) {}
@@ -606,4 +520,62 @@ public struct RepositoryWebhooksTemplateRepositorySquashMergeCommitTitle: SdkOpe
 
     public static let prTitle: Self = "PR_TITLE"
     public static let commitOrPrTitle: Self = "COMMIT_OR_PR_TITLE"
+}
+
+/// The policy controlling who can create pull requests: all or collaborators_only.
+public struct RepositoryWebhooksPullRequestCreationPolicy: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let all: Self = "all"
+    public static let collaboratorsOnly: Self = "collaborators_only"
+}
+
+/// The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+/// `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
+/// branch-name).
+public struct RepositoryWebhooksTemplateRepositoryMergeCommitTitle: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let prTitle: Self = "PR_TITLE"
+    public static let mergeMessage: Self = "MERGE_MESSAGE"
+}
+
+/// The default value for a merge commit title. - `PR_TITLE` - default to the pull request's title. -
+/// `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from
+/// branch-name).
+public struct RepositoryWebhooksMergeCommitTitle: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let prTitle: Self = "PR_TITLE"
+    public static let mergeMessage: Self = "MERGE_MESSAGE"
+}
+
+/// The default value for a squash merge commit title: - `PR_TITLE` - default to the pull request's title. -
+/// `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when
+/// more than one commit).
+public struct RepositoryWebhooksSquashMergeCommitTitle: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let prTitle: Self = "PR_TITLE"
+    public static let commitOrPrTitle: Self = "COMMIT_OR_PR_TITLE"
+}
+
+/// The default value for a merge commit message. - `PR_TITLE` - default to the pull request's title. -
+/// `PR_BODY` - default to the pull request's body. - `BLANK` - default to a blank commit message.
+public struct RepositoryWebhooksTemplateRepositoryMergeCommitMessage: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let prBody: Self = "PR_BODY"
+    public static let prTitle: Self = "PR_TITLE"
+    public static let blank: Self = "BLANK"
 }

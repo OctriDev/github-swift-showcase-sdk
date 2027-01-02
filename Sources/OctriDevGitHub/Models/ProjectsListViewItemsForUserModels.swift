@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Projects domain models
-
-public indirect enum ProjectsListViewItemsForUserFields {
+public indirect enum ProjectsListViewItemsForUserFields: Sendable {
     case stringValue(String)
     case stringList([String])
 }

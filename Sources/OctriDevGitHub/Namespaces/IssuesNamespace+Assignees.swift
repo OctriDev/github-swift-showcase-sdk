@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension IssuesNamespace {
-/// Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced.
+    /// Adds up to 10 assignees to an issue. Users already assigned to an issue are not replaced.
     public func addAssignees(
         owner: String,
         repo: String,
@@ -26,8 +26,8 @@ extension IssuesNamespace {
         )
     }
 
-/// Removes specified assignees from an issue in a repository. Use `assignees` to identify the usernames to remove;
-/// users without push access cannot remove assignees, and those changes are silently ignored.
+    /// Removes specified assignees from an issue in a repository. Use `assignees` to identify the usernames to remove;
+    /// users without push access cannot remove assignees, and those changes are silently ignored.
     ///
     /// Removes one or more assignees from an issue.
     public func removeAssignees(
@@ -47,8 +47,8 @@ extension IssuesNamespace {
         )
     }
 
-/// Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to identify the user and
-/// the repository and issue parameters to specify where you want to assign them.
+    /// Checks whether a user can be assigned to a specific issue in a repository. Use `assignee` to identify the user
+    /// and the repository and issue parameters to specify where you want to assign them.
     ///
     /// Checks if a user has permission to be assigned to a specific issue. If the `assignee` can be assigned to this
     /// issue, a `204` status code with no content is returned. Otherwise a `404` status code is returned.

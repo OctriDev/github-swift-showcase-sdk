@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ReposMethods {
-    public struct ReposListDeploymentsOptions: Codable {
+    public struct ReposListDeploymentsOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var sha: String?
@@ -80,5 +80,61 @@ extension ReposMethods {
                 SdkQueryParameter("page", value: options.page),
             ], decoder: .json, operationId: "reposListDeployments", options: requestOptions)
         return responseEnvelope.sdkResources()
+    }
+
+    /// Simple filtering of deployments is available via query parameters:
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - sha: The SHA recorded at creation time.
+    ///   - ref: The name of the ref. This can be a branch, tag, or SHA.
+    ///   - task: The name of the task for the deployment (e.g., `deploy` or
+    ///     `deploy:migrations`).
+    ///   - environment: The name of the environment that was deployed to (e.g.,
+    ///     `staging` or `production`).
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func reposListDeploymentsPaginated(
+        config: ClientConfig,
+        options: ReposListDeploymentsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Deployment, Swift.Error> {
+        sdkItems(
+            reposListDeploymentsPages(config: config, options: options, requestOptions: requestOptions)
+        ) { $0.items }
+    }
+
+    public struct ReposListDeploymentsPage: Sendable {
+        public let data: [Deployment]
+        public let items: [Deployment]
+        public let hasMore: Bool
+    }
+
+    public static func reposListDeploymentsPages(
+        config: ClientConfig,
+        options: ReposListDeploymentsOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<ReposListDeploymentsPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await reposListDeployments(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(ReposListDeploymentsPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

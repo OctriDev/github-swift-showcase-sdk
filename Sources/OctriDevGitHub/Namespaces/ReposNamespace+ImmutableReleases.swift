@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Shows whether immutable releases are enabled or disabled. Also identifies whether immutability is being enforced by
-/// the repository owner. The authenticated user must have admin read access to the repository.
+    /// Shows whether immutable releases are enabled or disabled. Also identifies whether immutability is being enforced
+    /// by the repository owner. The authenticated user must have admin read access to the repository.
     public func checkImmutableReleases(
         owner: String,
         repo: String,
@@ -23,7 +23,7 @@ extension ReposNamespace {
         )
     }
 
-/// Enables immutable releases for a repository. The authenticated user must have admin access to the repository.
+    /// Enables immutable releases for a repository. The authenticated user must have admin access to the repository.
     @discardableResult
     public func enableImmutableReleases(
         owner: String,
@@ -38,7 +38,7 @@ extension ReposNamespace {
         )
     }
 
-/// Disables immutable releases for a repository. The authenticated user must have admin access to the repository.
+    /// Disables immutable releases for a repository. The authenticated user must have admin access to the repository.
     @discardableResult
     public func disableImmutableReleases(
         owner: String,

@@ -8,11 +8,12 @@ import Foundation
 #endif
 
 extension CodespacesNamespace {
-/// Sets which users can access codespaces in an organization. This is synonymous with granting or revoking codespaces
-/// access permissions for users according to the visibility. OAuth app tokens and personal access tokens (classic) need
-/// the `admin:org` scope to use this endpoint.
+    /// Sets which users can access codespaces in an organization. This is synonymous with granting or revoking
+    /// codespaces access permissions for users according to the visibility. OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func setCodespacesAccess(
         org: String,
@@ -29,12 +30,13 @@ extension CodespacesNamespace {
         )
     }
 
-/// Codespaces for the specified users will be billed to the organization. To use this endpoint, the access settings for
-/// the organization must be set to `selected_members`. For information on how to change this setting, see "Manage
-/// access control for organization codespaces." OAuth app tokens and personal access tokens (classic) need the
-/// `admin:org` scope to use this endpoint.
+    /// Codespaces for the specified users will be billed to the organization. To use this endpoint, the access settings
+    /// for the organization must be set to `selected_members`. For information on how to change this setting, see
+    /// "Manage access control for organization codespaces." OAuth app tokens and personal access tokens (classic) need
+    /// the `admin:org` scope to use this endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func setCodespacesAccessUsers(
         org: String,
@@ -49,12 +51,13 @@ extension CodespacesNamespace {
         )
     }
 
-/// Codespaces for the specified users will no longer be billed to the organization. To use this endpoint, the access
-/// settings for the organization must be set to `selected_members`. For information on how to change this setting, see
-/// "Manage access control for organization codespaces." OAuth app tokens and personal access tokens (classic) need the
-/// `admin:org` scope to use this endpoint.
+    /// Codespaces for the specified users will no longer be billed to the organization. To use this endpoint, the
+    /// access settings for the organization must be set to `selected_members`. For information on how to change this
+    /// setting, see "Manage access control for organization codespaces." OAuth app tokens and personal access tokens
+    /// (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func deleteCodespacesAccessUsers(
         org: String,

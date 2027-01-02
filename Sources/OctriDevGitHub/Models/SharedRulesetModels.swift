@@ -3,15 +3,11 @@
 
 import Foundation
 
-// SharedRuleset domain models
-
-/// Typed representation of the `RulesetVersionWithState` API schema.
-public struct RulesetVersionWithState: Codable, SdkResource {
+public struct RulesetVersionWithState: Codable, Sendable, SdkResource {
     /// The ID of the previous version of the ruleset
     public var versionId: Int
     /// The actor who updated the ruleset
     public var actor: RulesetVersionActor
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// The state of the ruleset version
     public var state: [String: JSONValue]
@@ -45,10 +41,8 @@ extension RulesetVersionWithState {
 }
 
 /// The actor who updated the ruleset
-public struct RulesetVersionActor: Codable {
-    /// Optional `integer` value serialized in the `id` wire field.
+public struct RulesetVersionActor: Codable, Sendable {
     public var id: Int?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
 
     enum CodingKeys: String, CodingKey {
@@ -71,12 +65,11 @@ extension RulesetVersionActor {
 }
 
 /// The historical version of a ruleset
-public struct RulesetVersion: Codable, SdkResource {
+public struct RulesetVersion: Codable, Sendable, SdkResource {
     /// The ID of the previous version of the ruleset
     public var versionId: Int
     /// The actor who updated the ruleset
     public var actor: RulesetVersionActor
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     public var sdkResource = SdkResourceContext()
 

@@ -3,14 +3,10 @@
 
 import Foundation
 
-// Reactions domain models
-
 /// Reactions to conversations provide a way to help people express their feelings more simply and effectively.
-public struct Reaction: Codable, SdkResource {
-    /// Required `integer` value serialized in the `id` wire field.
+public struct Reaction: Codable, Sendable, SdkResource {
     /// - Example: 1
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDg6UmVhY3Rpb24x"
     public var nodeId: String
     /// A GitHub user.
@@ -18,7 +14,6 @@ public struct Reaction: Codable, SdkResource {
     /// The reaction to use
     /// - Example: "heart"
     public var content: ReactionContent
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2016-05-20T20:09:31Z"
     public var createdAt: Date
     public var sdkResource = SdkResourceContext()

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReposRepositoryRuleset domain models
-
-public indirect enum RepositoryRulesetConditionsValue {
+public indirect enum RepositoryRulesetConditionsValue: Sendable {
     case repositoryRulesetConditions(RepositoryRulesetConditions)
     case orgRulesetConditions(OrgRulesetConditions)
 }
@@ -14,9 +12,10 @@ extension RepositoryRulesetConditionsValue: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension RepositoryRulesetConditionsValue: Codable {
 }
 
 extension RepositoryRulesetConditionsValue {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(RepositoryRulesetConditions.self), sdkKeepsEveryKey(value, of: raw) {
-            return .repositoryRulesetConditions(value)
-        }
-        if let value = try? container.decode(OrgRulesetConditions.self), sdkKeepsEveryKey(value, of: raw) {
-            return .orgRulesetConditions(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(RepositoryRulesetConditions.self, as: Self.repositoryRulesetConditions)
+        closest.offer(OrgRulesetConditions.self, as: Self.orgRulesetConditions)
     }
 }
 
@@ -58,11 +52,8 @@ extension RepositoryRulesetConditionsValue {
     }
 }
 
-/// Optional object value serialized in the `_links` wire field.
-public struct RepositoryRulesetLinks: Codable {
-    /// Optional object value serialized in the `self` wire field.
+public struct RepositoryRulesetLinks: Codable, Sendable {
     public var `self`: RepositoryRulesetLinksSelf?
-    /// Optional object value serialized in the `html` wire field.
     public var html: RepositoryRulesetLinksHtml?
 
     enum CodingKeys: String, CodingKey {
@@ -85,7 +76,7 @@ extension RepositoryRulesetLinks {
 }
 
 /// A set of rules to apply when specified conditions are met.
-public struct RepositoryRuleset: Codable, SdkResource {
+public struct RepositoryRuleset: Codable, Sendable, SdkResource {
     /// The ID of the ruleset
     public var id: Int
     /// The name of the ruleset
@@ -104,17 +95,11 @@ public struct RepositoryRuleset: Codable, SdkResource {
     /// The bypass type of the user making the API request for this ruleset. This field is only returned when
     /// querying the repository-level endpoint.
     public var currentUserCanBypass: RepositoryRulesetCurrentUserCanBypass?
-    /// Optional `string` value serialized in the `node_id` wire field.
     public var nodeId: String?
-    /// Optional object value serialized in the `_links` wire field.
     public var links: RepositoryRulesetLinks?
-    /// Optional API value serialized in the `conditions` wire field.
     public var conditions: RepositoryRulesetConditionsValue?
-    /// Optional array value serialized in the `rules` wire field.
     public var rules: [RepositoryRule]?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date?
     public var sdkResource = SdkResourceContext()
 
@@ -200,8 +185,7 @@ extension RepositoryRuleset {
     }
 }
 
-/// Optional object value serialized in the `ref_name` wire field.
-public struct RepositoryRulesetConditionsRefName: Codable {
+public struct RepositoryRulesetConditionsRefName: Codable, Sendable {
     /// Array of ref names or patterns to include. One of these patterns must match for the condition to pass. Also
     /// accepts `~DEFAULT_BRANCH` to include the default branch or `~ALL` to include all branches.
     public var include: [String]?
@@ -227,8 +211,7 @@ extension RepositoryRulesetConditionsRefName {
     }
 }
 
-/// Optional object value serialized in the `self` wire field.
-public struct RepositoryRulesetLinksSelf: Codable {
+public struct RepositoryRulesetLinksSelf: Codable, Sendable {
     /// The URL of the ruleset
     public var href: String?
 
@@ -249,8 +232,7 @@ extension RepositoryRulesetLinksSelf {
 }
 
 /// Parameters for a repository ruleset ref name condition
-public struct RepositoryRulesetConditions: Codable {
-    /// Optional object value serialized in the `ref_name` wire field.
+public struct RepositoryRulesetConditions: Codable, Sendable {
     public var refName: RepositoryRulesetConditionsRefName?
 
     enum CodingKeys: String, CodingKey {
@@ -269,8 +251,7 @@ extension RepositoryRulesetConditions {
     }
 }
 
-/// Optional object value serialized in the `html` wire field.
-public struct RepositoryRulesetLinksHtml: Codable {
+public struct RepositoryRulesetLinksHtml: Codable, Sendable {
     /// The html URL of the ruleset
     public var href: String?
 
@@ -291,7 +272,7 @@ extension RepositoryRulesetLinksHtml {
 }
 
 /// An actor that can bypass rules in a ruleset
-public struct RepositoryRulesetBypassActor: Codable {
+public struct RepositoryRulesetBypassActor: Codable, Sendable {
     /// The type of actor that can bypass a ruleset.
     public var actorType: RepositoryRulesetBypassActorActorType
     /// The ID of the actor that can bypass a ruleset. Required for `Integration`, `RepositoryRole`, `Team`, and
@@ -313,7 +294,7 @@ public struct RepositoryRulesetBypassActor: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case actorId = "actor_id"
     }
 

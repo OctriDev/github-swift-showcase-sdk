@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedIntegration domain models
-
-public indirect enum IntegrationOwner {
+public indirect enum IntegrationOwner: Sendable {
     case simpleUser(SimpleUser)
     case enterprise(Enterprise)
 }
@@ -14,9 +12,10 @@ extension IntegrationOwner: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension IntegrationOwner: Codable {
 }
 
 extension IntegrationOwner {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SimpleUser.self), sdkKeepsEveryKey(value, of: raw) {
-            return .simpleUser(value)
-        }
-        if let value = try? container.decode(Enterprise.self), sdkKeepsEveryKey(value, of: raw) {
-            return .enterprise(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SimpleUser.self, as: Self.simpleUser)
+        closest.offer(Enterprise.self, as: Self.enterprise)
     }
 }
 
@@ -57,16 +51,11 @@ extension IntegrationOwner {
 }
 
 /// The set of permissions for the GitHub app
-public struct IntegrationPermissions: Codable {
-    /// Optional `string` value serialized in the `issues` wire field.
+public struct IntegrationPermissions: Codable, Sendable {
     public var issues: String?
-    /// Optional `string` value serialized in the `checks` wire field.
     public var checks: String?
-    /// Optional `string` value serialized in the `metadata` wire field.
     public var metadata: String?
-    /// Optional `string` value serialized in the `contents` wire field.
     public var contents: String?
-    /// Optional `string` value serialized in the `deployments` wire field.
     public var deployments: String?
     /// Keys the schema admits beside the declared fields.
     public var additionalProperties: [String: JSONValue] = [:]
@@ -121,31 +110,24 @@ extension IntegrationPermissions {
 /// GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and user accounts
 /// and granted access to specific repositories. They come with granular permissions and built-in webhooks. GitHub
 /// apps are first class actors within GitHub.
-public struct Integration: Codable {
+public struct Integration: Codable, Sendable {
     /// Unique identifier of the GitHub app
     /// - Example: 37
     public var id: Int
-    /// Required `string` value serialized in the `node_id` wire field.
     /// - Example: "MDExOkludGVncmF0aW9uMQ=="
     public var nodeId: String
-    /// Required API value serialized in the `owner` wire field.
     public var owner: IntegrationOwner
     /// The name of the GitHub app
     /// - Example: "Probot Owners"
     public var name: String
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "The description of the app."
     public var description: String?
-    /// Required `uri`-formatted value serialized in the `external_url` wire field.
     /// - Example: "https://example.com"
     public var externalUrl: String
-    /// Required `uri`-formatted value serialized in the `html_url` wire field.
     /// - Example: "https://github.com/apps/super-ci"
     public var htmlUrl: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2017-07-08T16:18:44-04:00"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2017-07-08T16:18:44-04:00"
     public var updatedAt: Date
     /// The set of permissions for the GitHub app
@@ -158,7 +140,6 @@ public struct Integration: Codable {
     /// The slug name of the GitHub app
     /// - Example: "probot-owners"
     public var slug: String?
-    /// Optional `string` value serialized in the `client_id` wire field.
     /// - Example: "\"Iv1.25b5d1e65ffc4022\""
     public var clientId: String?
     /// The number of installations associated with the GitHub app. Only returned when the integration is requesting

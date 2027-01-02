@@ -3,8 +3,6 @@
 
 import Foundation
 
-// CopilotSpaces domain models
-
 public struct CopilotSpacesUpdateCollaboratorForOrgActorType: SdkOpenEnum {
     public let rawValue: String
 

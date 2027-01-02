@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ReposNamespace {
-/// Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each entry
-/// contains key details and its access mode.
+    /// Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each
+    /// entry contains key details and its access mode.
     public func listDeployKeys(
         owner: String,
         repo: String,
@@ -27,8 +27,27 @@ extension ReposNamespace {
         )
     }
 
-/// Creates a deploy key that grants access to a repository. Provide the public key in `key` and optionally set `title`
-/// and `read_only` to name the key and control its access. A 201 response returns the created deploy key.
+    /// Lists the deploy keys associated with a repository. Use `page` and `per_page` to paginate the results; each
+    /// entry contains key details and its access mode.
+    public func listDeployKeysPaginated(
+        owner: String,
+        repo: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<DeployKey, Swift.Error> {
+        return ReposMethods.reposListDeployKeysPaginated(
+            config: config,
+            owner: owner,
+            repo: repo,
+            perPage: perPage,
+            page: page,
+            requestOptions: requestOptions
+        )
+    }
+
+    /// Creates a deploy key that grants access to a repository. Provide the public key in `key` and optionally set
+    /// `title` and `read_only` to name the key and control its access. A 201 response returns the created deploy key.
     ///
     /// You can create a read-only deploy key.
     public func createDeployKey(
@@ -50,8 +69,8 @@ extension ReposNamespace {
         )
     }
 
-/// Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the key whose details you
-/// need.
+    /// Retrieves a specific deploy key associated with a repository. Use `key_id` to identify the key whose details you
+    /// need.
     public func getDeployKey(
         owner: String,
         repo: String,
@@ -67,7 +86,7 @@ extension ReposNamespace {
         )
     }
 
-/// Deploy keys are immutable. If you need to update a key, remove the key and create a new one instead.
+    /// Deploy keys are immutable. If you need to update a key, remove the key and create a new one instead.
     @discardableResult
     public func deleteDeployKey(
         owner: String,

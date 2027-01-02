@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Dependabot domain models
-
 /// Details for the GitHub Security Advisory.
-public struct DependabotAlertSecurityAdvisory: Codable {
+public struct DependabotAlertSecurityAdvisory: Codable, Sendable {
     /// The unique GitHub Security Advisory ID assigned to the advisory.
     public var ghsaId: String
     /// The unique CVE ID assigned to the advisory.
@@ -35,7 +33,6 @@ public struct DependabotAlertSecurityAdvisory: Codable {
     public var withdrawnAt: Date?
     /// The classification of the advisory.
     public var classification: DependabotAlertSecurityAdvisoryClassification?
-    /// Optional object value serialized in the `cvss_severities` wire field.
     public var cvssSeverities: CvssSeverities?
     /// The EPSS scores as calculated by the Exploit Prediction Scoring System.
     public var epss: SecurityAdvisoryEpss?
@@ -131,17 +128,14 @@ extension DependabotAlertSecurityAdvisory {
 }
 
 /// Secrets for GitHub Dependabot for an organization.
-public struct OrganizationDependabotSecret: Codable, SdkResource {
+public struct OrganizationDependabotSecret: Codable, Sendable, SdkResource {
     /// The name of the secret.
     /// - Example: "SECRET_TOKEN"
     public var name: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     public var updatedAt: Date
     /// Visibility of a secret
     public var visibility: OrganizationDependabotSecretVisibility
-    /// Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
     /// - Example: "https://api.github.com/organizations/org/dependabot/secrets/my_secret/repositories"
     public var selectedRepositoriesUrl: String?
     public var sdkResource = SdkResourceContext()
@@ -191,7 +185,7 @@ extension OrganizationDependabotSecret {
 }
 
 /// Identifiers of the advisory that produced the withdrawn alert.
-public struct DependabotAlertWithdrawnWebhookSecurityAdvisory: Codable {
+public struct DependabotAlertWithdrawnWebhookSecurityAdvisory: Codable, Sendable {
     /// The unique GitHub identifier assigned to the advisory.
     public var ghsaId: String
     /// The CVE identifier assigned to the advisory, if any.
@@ -217,7 +211,7 @@ extension DependabotAlertWithdrawnWebhookSecurityAdvisory {
 }
 
 /// Details for the vulnerable package.
-public struct DependabotAlertPackage: Codable {
+public struct DependabotAlertPackage: Codable, Sendable {
     /// The package's language or package management ecosystem.
     public var ecosystem: String
     /// The unique package name within its ecosystem.
@@ -243,7 +237,7 @@ extension DependabotAlertPackage {
 }
 
 /// Details for the advisory pertaining to the Common Vulnerability Scoring System.
-public struct DependabotAlertSecurityAdvisoryCvss: Codable {
+public struct DependabotAlertSecurityAdvisoryCvss: Codable, Sendable {
     /// The overall CVSS score of the advisory.
     public var score: Double
     /// The full CVSS vector string for the advisory.
@@ -287,7 +281,7 @@ extension DependabotAlertSecurityAdvisoryCvss {
 }
 
 /// The public key used for setting Dependabot Secrets.
-public struct DependabotPublicKey: Codable, SdkResource {
+public struct DependabotPublicKey: Codable, Sendable, SdkResource {
     /// The identifier for the key.
     /// - Example: "1234567"
     public var keyId: String
@@ -316,7 +310,7 @@ extension DependabotPublicKey {
 }
 
 /// Details for the vulnerable dependency.
-public struct DependabotAlertDependency: Codable {
+public struct DependabotAlertDependency: Codable, Sendable {
     /// Details for the vulnerable package.
     public var package: DependabotAlertPackage?
     /// The full path to the dependency manifest file, relative to the root of the repository.
@@ -359,7 +353,7 @@ extension DependabotAlertDependency {
 }
 
 /// A Dependabot alert.
-public struct DependabotAlert: Codable, SdkResource {
+public struct DependabotAlert: Codable, Sendable, SdkResource {
     /// The security alert number.
     public var number: AlertNumber
     /// The state of the Dependabot alert.
@@ -504,7 +498,7 @@ extension DependabotAlert {
 
 /// Identifiers for a withdrawn Dependabot alert, captured before deletion so that consumers can reconcile external
 /// records. This is not a full alert representation.
-public struct DependabotAlertWithdrawnWebhook: Codable {
+public struct DependabotAlertWithdrawnWebhook: Codable, Sendable {
     /// The unique identifier of the withdrawn alert.
     public var id: Int
     /// The GraphQL node ID of the withdrawn alert.

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// WebhookSecurityAdvisoryUpdated domain models
-
-/// Typed representation of the `WebhookSecurityAdvisoryUpdated` API schema.
-public struct WebhookSecurityAdvisoryUpdated: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookSecurityAdvisoryUpdated: Codable, Sendable {
     public var action: WebhookSecurityAdvisoryUpdatedAction
     /// The details of the security advisory, including summary, description, and severity.
     public var securityAdvisory: WebhooksSecurityAdvisory
@@ -69,7 +65,6 @@ extension WebhookSecurityAdvisoryUpdated {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookSecurityAdvisoryUpdatedAction: SdkOpenEnum {
     public let rawValue: String
 

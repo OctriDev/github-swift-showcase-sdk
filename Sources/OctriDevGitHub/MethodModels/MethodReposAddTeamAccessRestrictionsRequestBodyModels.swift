@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum ReposAddTeamAccessRestrictionsRequestBody {
+public indirect enum ReposAddTeamAccessRestrictionsRequestBody: Sendable {
     case reposAddTeamAccessRestrictionsRequestBodyObject(ReposAddTeamAccessRestrictionsRequestBodyObject)
     case stringList([String])
 }
@@ -41,7 +41,7 @@ extension ReposAddTeamAccessRestrictionsRequestBody: ExpressibleByArrayLiteral {
 }
 
 /// Allow specific users, teams, or apps to bypass pull request requirements.
-public struct ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances: Codable {
+public struct ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllowances: Codable, Sendable {
     /// The list of user `login`s allowed to bypass pull request requirements.
     public var users: [String]?
     /// The list of team `slug`s allowed to bypass pull request requirements.
@@ -71,7 +71,7 @@ extension ReposUpdatePullRequestReviewProtectionRequestBodyBypassPullRequestAllo
     }
 }
 
-public struct ReposSetStatusCheckContextsRequestBodyObject: Codable {
+public struct ReposSetStatusCheckContextsRequestBodyObject: Codable, Sendable {
     /// The name of the status checks
     public var contexts: [String]
 
@@ -92,7 +92,7 @@ extension ReposSetStatusCheckContextsRequestBodyObject {
 }
 
 /// The person that committed the file. Default: the authenticated user.
-public struct ReposCreateOrUpdateFileContentsRequestBodyCommitter: Codable {
+public struct ReposCreateOrUpdateFileContentsRequestBodyCommitter: Codable, Sendable {
     /// The name of the author or committer of the commit. You'll receive a `422` status code if `name` is omitted.
     public var name: String
     /// The email of the author or committer of the commit. You'll receive a `422` status code if `email` is
@@ -125,7 +125,7 @@ extension ReposCreateOrUpdateFileContentsRequestBodyCommitter {
 
 /// Use the `status` property to enable or disable secret scanning non-provider patterns for this repository. For
 /// more information, see "Supported secret scanning patterns."
-public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatterns: Codable, Sendable {
     /// Can be `enabled` or `disabled`.
     public var status: String?
 
@@ -145,7 +145,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningNonProviderPatt
     }
 }
 
-public struct ReposRemoveStatusCheckContextsRequestBodyObject: Codable {
+public struct ReposRemoveStatusCheckContextsRequestBodyObject: Codable, Sendable {
     /// The name of the status checks
     public var contexts: [String]
 
@@ -165,7 +165,7 @@ extension ReposRemoveStatusCheckContextsRequestBodyObject {
     }
 }
 
-public indirect enum ReposSetTeamAccessRestrictionsRequestBody {
+public indirect enum ReposSetTeamAccessRestrictionsRequestBody: Sendable {
     case reposSetTeamAccessRestrictionsRequestBodyObject(ReposSetTeamAccessRestrictionsRequestBodyObject)
     case stringList([String])
 }
@@ -199,7 +199,7 @@ extension ReposSetTeamAccessRestrictionsRequestBody: ExpressibleByArrayLiteral {
 }
 
 /// Use the `status` property to enable or disable secret scanning delegated alert dismissal for this repository.
-public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertDismissal: Codable, Sendable {
     /// Can be `enabled` or `disabled`.
     public var status: String?
 
@@ -219,7 +219,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedAlertD
     }
 }
 
-public indirect enum ReposGetContentResponse {
+public indirect enum ReposGetContentResponse: Sendable {
     case contentDirectory(ContentDirectory)
     case contentFile(ContentFile)
     case contentSymlink(ContentSymlink)
@@ -289,7 +289,7 @@ extension ReposGetContentResponse {
     }
 }
 
-public struct ReposListCustomDeploymentRuleIntegrationsResponse: Codable {
+public struct ReposListCustomDeploymentRuleIntegrationsResponse: Codable, Sendable {
     /// The total number of custom deployment protection rule integrations available for this environment.
     /// - Example: 35
     public var totalCount: Int?
@@ -321,7 +321,7 @@ extension ReposListCustomDeploymentRuleIntegrationsResponse {
 }
 
 /// Require at least one approving review on a pull request, before merging. Set to `null` to disable.
-public struct ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews: Codable {
+public struct ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews: Codable, Sendable {
     /// Specify which users, teams, and apps can dismiss pull request reviews. Pass an empty
     /// `dismissal_restrictions` object to disable. User and team `dismissal_restrictions` are only available for
     /// organization-owned repositories. Omit this parameter for personal repositories.
@@ -382,7 +382,7 @@ extension ReposUpdateBranchProtectionRequestBodyRequiredPullRequestReviews {
 }
 
 /// The attestation's Sigstore Bundle. Refer to the Sigstore Bundle Specification for more information.
-public struct ReposCreateAttestationRequestBodyBundle: Codable {
+public struct ReposCreateAttestationRequestBodyBundle: Codable, Sendable {
     public var mediaType: String?
     public var verificationMaterial: [String: JSONValue]?
     public var dsseEnvelope: [String: JSONValue]?
@@ -413,7 +413,7 @@ extension ReposCreateAttestationRequestBodyBundle {
     }
 }
 
-public struct ReposAddTeamAccessRestrictionsRequestBodyObject: Codable {
+public struct ReposAddTeamAccessRestrictionsRequestBodyObject: Codable, Sendable {
     /// The slug values for teams
     public var teams: [String]
 
@@ -433,7 +433,7 @@ extension ReposAddTeamAccessRestrictionsRequestBodyObject {
     }
 }
 
-public struct ReposUpdateStatusCheckProtectionRequestBodyChecksItem: Codable {
+public struct ReposUpdateStatusCheckProtectionRequestBodyChecksItem: Codable, Sendable {
     /// The name of the required check
     public var context: String
     /// The ID of the GitHub App that must provide this check. Omit this field to automatically select the GitHub
@@ -462,7 +462,7 @@ extension ReposUpdateStatusCheckProtectionRequestBodyChecksItem {
 
 /// Use the `status` property to enable or disable secret scanning AI detection for this repository. For more
 /// information, see "Responsible detection of generic secrets with AI."
-public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection: Codable, Sendable {
     /// Can be `enabled` or `disabled`.
     public var status: String?
 
@@ -483,7 +483,7 @@ extension ReposUpdateRequestBodySecurityAndAnalysisSecretScanningAiDetection {
 }
 
 /// object containing information about the author.
-public struct ReposDeleteFileRequestBodyAuthor: Codable {
+public struct ReposDeleteFileRequestBodyAuthor: Codable, Sendable {
     /// The name of the author (or committer) of the commit
     public var name: String?
     /// The email of the author (or committer) of the commit
@@ -508,7 +508,7 @@ extension ReposDeleteFileRequestBodyAuthor {
     }
 }
 
-public struct ReposGetAllDeploymentProtectionRulesResponse: Codable {
+public struct ReposGetAllDeploymentProtectionRulesResponse: Codable, Sendable {
     /// The number of enabled custom deployment protection rules for this environment
     /// - Example: 10
     public var totalCount: Int?
@@ -533,7 +533,7 @@ extension ReposGetAllDeploymentProtectionRulesResponse {
     }
 }
 
-public struct ReposRemoveTeamAccessRestrictionsRequestBodyObject: Codable {
+public struct ReposRemoveTeamAccessRestrictionsRequestBodyObject: Codable, Sendable {
     /// The slug values for teams
     public var teams: [String]
 
@@ -553,7 +553,7 @@ extension ReposRemoveTeamAccessRestrictionsRequestBodyObject {
     }
 }
 
-public struct ReposAddStatusCheckContextsRequestBodyObject: Codable {
+public struct ReposAddStatusCheckContextsRequestBodyObject: Codable, Sendable {
     /// The name of the status checks
     public var contexts: [String]
 
@@ -573,7 +573,8 @@ extension ReposAddStatusCheckContextsRequestBodyObject {
     }
 }
 
-public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem: Codable {
+public struct ReposUpdateRequestBodySecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem: Codable,
+    Sendable {
     /// The ID of the team or role selected as a bypass reviewer
     public var reviewerId: Int
     /// The type of the bypass reviewer

@@ -35,46 +35,69 @@ extension OrgsMethods {
         return responseEnvelope.data
     }
 
-    /// Replaces all repositories that have been selected for immutable releases enforcement in an organization. To use
-    /// this endpoint, the organization immutable releases policy for `enforced_repositories` must be configured to
-    /// `selected`. OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+    /// List all of the repositories that have been selected for immutable releases enforcement in an organization.
+    /// OAuth tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
     ///
     /// - Parameters:
     ///   - org: The organization name. The name is not case sensitive.
-    ///   - selectedRepositoryIds: An array of repository ids for which immutable
-    ///     releases enforcement should be applied. You can only provide a list of
-    ///     repository ids when the `enforced_repositories` is set to `selected`. You
-    ///     can add and remove individual repositories using the Enable a selected
-    ///     repository for immutable releases in an organization and Disable a selected
-    ///     repository for immutable releases in an organization endpoints.
-    public static func orgsSetImmutableReleasesSettingsRepositories(
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    public static func orgsGetImmutableReleasesSettingsRepositoriesPaginated(
         config: ClientConfig,
         org: String,
-        selectedRepositoryIds: [Int],
+        page: Int? = nil,
+        perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let requestBody = OrgsSetImmutableReleasesSettingsRepositoriesRequestBody(
-            selectedRepositoryIds: selectedRepositoryIds
-        )
-
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "PUT",
-            ["/orgs/", sdkPathParameter("org", org), "/settings/immutable-releases/repositories"].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .empty,
-            operationId: "orgsSetImmutableReleasesSettingsRepositories",
-            options: requestOptions
-        )
-        return responseEnvelope.data
+    ) -> AsyncThrowingStream<MinimalRepository, Swift.Error> {
+        sdkItems(
+            orgsGetImmutableReleasesSettingsRepositoriesPages(
+                config: config,
+                org: org,
+                page: page,
+                perPage: perPage,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
     }
-}
 
-struct OrgsSetImmutableReleasesSettingsRepositoriesRequestBody: Encodable {
-    let selectedRepositoryIds: [Int]
+    public struct OrgsGetImmutableReleasesSettingsRepositoriesPage: Sendable {
+        public let data: OrgsGetImmutableReleasesSettingsRepositoriesResponse
+        public let items: [MinimalRepository]
+        public let hasMore: Bool
+    }
 
-    func encode(to encoder: Encoder) throws {
-        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.selectedRepositoryIds, forKey: SdkCodingKey("selected_repository_ids"))
+    public static func orgsGetImmutableReleasesSettingsRepositoriesPages(
+        config: ClientConfig,
+        org: String,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<OrgsGetImmutableReleasesSettingsRepositoriesPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await orgsGetImmutableReleasesSettingsRepositories(
+                    config: config,
+                    org: org,
+                    page: pageNumber,
+                    perPage: perPage,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.repositories
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    OrgsGetImmutableReleasesSettingsRepositoriesPage(
+                        data: pageResponse,
+                        items: pageItems,
+                        hasMore: hasMore
+                    )
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
     }
 }

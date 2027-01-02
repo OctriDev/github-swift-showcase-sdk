@@ -3,13 +3,8 @@
 
 import Foundation
 
-// Orgs domain models
-
-/// Typed representation of the `OrgsRemoveOutsideCollaboratorUnprocessableEntityError` API schema.
-public struct OrgsRemoveOutsideCollaboratorUnprocessableEntityError: Codable {
-    /// Optional `string` value serialized in the `message` wire field.
+public struct OrgsRemoveOutsideCollaboratorUnprocessableEntityError: Codable, Sendable {
     public var message: String?
-    /// Optional `string` value serialized in the `documentation_url` wire field.
     public var documentationUrl: String?
 
     enum CodingKeys: String, CodingKey {

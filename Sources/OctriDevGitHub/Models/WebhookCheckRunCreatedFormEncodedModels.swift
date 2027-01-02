@@ -3,10 +3,8 @@
 
 import Foundation
 
-// WebhookCheckRunCreatedFormEncoded domain models
-
 /// The check_run.created webhook encoded with URL encoding
-public struct WebhookCheckRunCreatedFormEncoded: Codable {
+public struct WebhookCheckRunCreatedFormEncoded: Codable, Sendable {
     /// A URL-encoded string of the check_run.created JSON payload. The decoded payload is a JSON object.
     public var payload: String
 

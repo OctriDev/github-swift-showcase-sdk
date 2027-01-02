@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension MigrationsMethods {
-    public struct MigrationsStartForAuthenticatedUserOptions: Codable {
+    public struct MigrationsStartForAuthenticatedUserOptions: Codable, Sendable {
         public var repositories: [String]
         public var lockRepositories: Bool?
         public var excludeMetadata: Bool?

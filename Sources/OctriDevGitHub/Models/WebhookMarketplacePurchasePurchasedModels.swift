@@ -3,15 +3,10 @@
 
 import Foundation
 
-// WebhookMarketplacePurchasePurchased domain models
-
-/// Typed representation of the `WebhookMarketplacePurchasePurchased` API schema.
-public struct WebhookMarketplacePurchasePurchased: Codable {
-    /// Required enumerated value serialized in the `action` wire field.
+public struct WebhookMarketplacePurchasePurchased: Codable, Sendable {
     public var action: WebhookMarketplacePurchasePurchasedAction
-    /// Required `string` value serialized in the `effective_date` wire field.
     public var effectiveDate: String
-    /// Required object value serialized in the `marketplace_purchase` wire field.
+    /// Marketplace Purchase
     public var marketplacePurchase: WebhooksMarketplacePurchase
     /// A GitHub user.
     public var sender: SimpleUser
@@ -25,7 +20,7 @@ public struct WebhookMarketplacePurchasePurchased: Codable {
     /// A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured
     /// for an organization, or when the event occurs from activity in a repository owned by an organization.
     public var organization: OrganizationSimpleWebhooks?
-    /// Optional object value serialized in the `previous_marketplace_purchase` wire field.
+    /// Marketplace Purchase
     public var previousMarketplacePurchase: WebhooksPreviousMarketplacePurchase?
     /// The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property when
     /// the event occurs from activity in a repository.
@@ -81,7 +76,6 @@ extension WebhookMarketplacePurchasePurchased {
     }
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct WebhookMarketplacePurchasePurchasedAction: SdkOpenEnum {
     public let rawValue: String
 

@@ -36,4 +36,70 @@ extension HostedComputeMethods {
             ], decoder: .json, operationId: "hostedComputeListNetworkConfigurationsForOrg", options: requestOptions)
         return responseEnvelope.data
     }
+
+    /// Lists all hosted compute network configurations configured in an organization. OAuth app tokens and personal
+    /// access tokens (classic) need the `read:network_configurations` scope to use this endpoint.
+    ///
+    /// - Parameters:
+    ///   - org: The organization name. The name is not case sensitive.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func hostedComputeListNetworkConfigurationsForOrgPaginated(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<NetworkConfiguration, Swift.Error> {
+        sdkItems(
+            hostedComputeListNetworkConfigurationsForOrgPages(
+                config: config,
+                org: org,
+                perPage: perPage,
+                page: page,
+                requestOptions: requestOptions
+            )
+        ) { $0.items }
+    }
+
+    public struct HostedComputeListNetworkConfigurationsForOrgPage: Sendable {
+        public let data: HostedComputeListNetworkConfigurationsForOrgResponse
+        public let items: [NetworkConfiguration]
+        public let hasMore: Bool
+    }
+
+    public static func hostedComputeListNetworkConfigurationsForOrgPages(
+        config: ClientConfig,
+        org: String,
+        perPage: Int? = nil,
+        page: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<HostedComputeListNetworkConfigurationsForOrgPage, Swift.Error> {
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                let pageResponse = try await hostedComputeListNetworkConfigurationsForOrg(
+                    config: config,
+                    org: org,
+                    perPage: perPage,
+                    page: pageNumber,
+                    requestOptions: requestOptions
+                )
+                let pageItems = pageResponse.networkConfigurations
+                if pageItems.isEmpty { break }
+                let hasMore = true
+                pageContinuation.yield(
+                    HostedComputeListNetworkConfigurationsForOrgPage(
+                        data: pageResponse,
+                        items: pageItems,
+                        hasMore: hasMore
+                    )
+                )
+                if !hasMore { break }
+                pageNumber += 1
+            }
+        }
+    }
 }

@@ -8,15 +8,16 @@ import Foundation
 #endif
 
 extension PackagesNamespace {
-/// Restores an entire package in an organization. You can restore a deleted package under the following conditions: -
-/// The package was deleted within the last 30 days. - The same package namespace and version is still available and not
-/// reused for a new package. If the same package namespace is not available, you will not be able to restore your
-/// package. In this scenario, to restore the deleted package, you must delete the new package that uses the deleted
-/// package's namespace first. The authenticated user must have admin permissions in the organization to use this
-/// endpoint. If the `package_type` belongs to a GitHub Packages registry that supports granular permissions, the
-/// authenticated user must also have admin permissions to the package. For the list of these registries, see "About
-/// permissions for GitHub Packages." OAuth app tokens and personal access tokens (classic) need the `read:packages` and
-/// `write:packages` scopes to use this endpoint. For more information, see "About permissions for GitHub Packages."
+    /// Restores an entire package in an organization. You can restore a deleted package under the following conditions: -
+    /// The package was deleted within the last 30 days. - The same package namespace and version is still available and
+    /// not reused for a new package. If the same package namespace is not available, you will not be able to restore
+    /// your package. In this scenario, to restore the deleted package, you must delete the new package that uses the
+    /// deleted package's namespace first. The authenticated user must have admin permissions in the organization to use
+    /// this endpoint. If the `package_type` belongs to a GitHub Packages registry that supports granular permissions,
+    /// the authenticated user must also have admin permissions to the package. For the list of these registries, see
+    /// "About permissions for GitHub Packages." OAuth app tokens and personal access tokens (classic) need the
+    /// `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About permissions
+    /// for GitHub Packages."
     @discardableResult
     public func restorePackageForOrg(
         packageType: PackagesGetPackageForOrganizationPackageType,
@@ -35,13 +36,13 @@ extension PackagesNamespace {
         )
     }
 
-/// Restores a package owned by the authenticated user. You can restore a deleted package under the following
-/// conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
-/// available and not reused for a new package. If the same package namespace is not available, you will not be able to
-/// restore your package. In this scenario, to restore the deleted package, you must delete the new package that uses
-/// the deleted package's namespace first. OAuth app tokens and personal access tokens (classic) need the
-/// `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About permissions for
-/// GitHub Packages."
+    /// Restores a package owned by the authenticated user. You can restore a deleted package under the following
+    /// conditions: - The package was deleted within the last 30 days. - The same package namespace and version is still
+    /// available and not reused for a new package. If the same package namespace is not available, you will not be able
+    /// to restore your package. In this scenario, to restore the deleted package, you must delete the new package that
+    /// uses the deleted package's namespace first. OAuth app tokens and personal access tokens (classic) need the
+    /// `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About permissions
+    /// for GitHub Packages."
     @discardableResult
     public func restorePackageForAuthenticatedUser(
         packageType: PackagesGetPackageForOrganizationPackageType,
@@ -58,15 +59,15 @@ extension PackagesNamespace {
         )
     }
 
-/// Restores an entire package for a user. You can restore a deleted package under the following conditions: - The
-/// package was deleted within the last 30 days. - The same package namespace and version is still available and not
-/// reused for a new package. If the same package namespace is not available, you will not be able to restore your
-/// package. In this scenario, to restore the deleted package, you must delete the new package that uses the deleted
-/// package's namespace first. If the `package_type` belongs to a GitHub Packages registry that supports granular
-/// permissions, the authenticated user must have admin permissions to the package. For the list of these registries,
-/// see "About permissions for GitHub Packages." OAuth app tokens and personal access tokens (classic) need the
-/// `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About permissions for
-/// GitHub Packages."
+    /// Restores an entire package for a user. You can restore a deleted package under the following conditions: - The
+    /// package was deleted within the last 30 days. - The same package namespace and version is still available and not
+    /// reused for a new package. If the same package namespace is not available, you will not be able to restore your
+    /// package. In this scenario, to restore the deleted package, you must delete the new package that uses the deleted
+    /// package's namespace first. If the `package_type` belongs to a GitHub Packages registry that supports granular
+    /// permissions, the authenticated user must have admin permissions to the package. For the list of these
+    /// registries, see "About permissions for GitHub Packages." OAuth app tokens and personal access tokens (classic)
+    /// need the `read:packages` and `write:packages` scopes to use this endpoint. For more information, see "About
+    /// permissions for GitHub Packages."
     @discardableResult
     public func restorePackageForUser(
         packageType: PackagesGetPackageForOrganizationPackageType,

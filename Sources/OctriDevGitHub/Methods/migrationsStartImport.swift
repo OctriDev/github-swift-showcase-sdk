@@ -31,6 +31,7 @@ extension MigrationsMethods {
     ///     imported.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func migrationsStartImport(
         config: ClientConfig,
         owner: String,

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension IssuesMethods {
-    public struct IssuesListForRepoOptions: Codable {
+    public struct IssuesListForRepoOptions: Codable, Sendable {
         public var owner: String
         public var repo: String
         public var milestone: String?
@@ -147,5 +147,90 @@ extension IssuesMethods {
             options: requestOptions,
             errors: ["301": BasicError.self, "404": BasicError.self, "422": ValidationError.self])
         return responseEnvelope.sdkResources()
+    }
+
+    /// List issues in a repository. Only open issues will be listed. > [!NOTE] > GitHub's REST API considers every pull
+    /// request an issue, but not every issue is a pull request. For this reason, "Issues" endpoints may return both
+    /// issues and pull requests in the response. You can identify pull requests by the `pull_request` key. Be aware
+    /// that the `id` of a pull request returned from "Issues" endpoints will be an _issue id_. To find out the pull
+    /// request id, use the "[List pull requests](https://docs.github.com/rest/pulls/pulls#list-pull-requests)"
+    /// endpoint. This endpoint supports the following custom media types. For more information, see "Media types." -
+    /// **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the
+    /// default if you do not pass any specific media type. - **`application/vnd.github.text+json`**: Returns a text
+    /// only representation of the markdown body. Response will include `body_text`. -
+    /// **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include
+    /// `body_html`. - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response
+    /// will include `body`, `body_text`, and `body_html`.
+    ///
+    /// - Parameters:
+    ///   - owner: The account owner of the repository. The name is not case
+    ///     sensitive.
+    ///   - repo: The name of the repository without the `.git` extension. The name is
+    ///     not case sensitive.
+    ///   - milestone: If an `integer` is passed, it should refer to a milestone by
+    ///     its `number` field. If the string `*` is passed, issues with any milestone
+    ///     are accepted. If the string `none` is passed, issues without milestones are
+    ///     returned.
+    ///   - state: Indicates the state of the issues to return.
+    ///   - assignee: Can be the name of a user. Pass in `none` for issues with no
+    ///     assigned user, and `*` for issues assigned to any user.
+    ///   - type: Can be the name of an issue type. If the string `*` is passed,
+    ///     issues with any type are accepted. If the string `none` is passed, issues
+    ///     without type are returned.
+    ///   - creator: The user that created the issue.
+    ///   - mentioned: A user that's mentioned in the issue.
+    ///   - issueFieldValues: A comma-separated list of issue field filters in
+    ///     `field_slug:value` format. Only issues matching all specified field values
+    ///     are returned. Requires issue fields to be enabled for the repository. Issue
+    ///     fields are not available for user-owned repositories, and field availability
+    ///     for organization-owned public repositories depends on the organization's
+    ///     visibility settings. For example, `priority:Urgent,severity:High` filters
+    ///     issues where the `priority` field is `Urgent` AND the `severity` field is
+    ///     `High`.
+    ///   - labels: A list of comma separated label names. Example: `bug,ui,@high`
+    ///   - sort: What to sort results by.
+    ///   - direction: The direction to sort the results by.
+    ///   - since: Only show results that were last updated after the given time. This
+    ///     is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
+    ///     `YYYY-MM-DDTHH:MM:SSZ`.
+    ///   - perPage: The number of results per page (max 100). For more information,
+    ///     see "Using pagination in the REST API."
+    ///   - page: The page number of the results to fetch. For more information, see
+    ///     "Using pagination in the REST API."
+    public static func issuesListForRepoPaginated(
+        config: ClientConfig,
+        options: IssuesListForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<Issue, Swift.Error> {
+        sdkItems(issuesListForRepoPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
+    }
+
+    public struct IssuesListForRepoPage: Sendable {
+        public let data: [Issue]
+        public let items: [Issue]
+        public let hasMore: Bool
+    }
+
+    public static func issuesListForRepoPages(
+        config: ClientConfig,
+        options: IssuesListForRepoOptions,
+        requestOptions: RequestOptions? = nil
+    ) -> AsyncThrowingStream<IssuesListForRepoPage, Swift.Error> {
+        let page = options.page
+        return sdkProduce { pageContinuation in
+            var pageNumber: Int = page ?? 1
+            while true {
+                var nextOptions = options
+                nextOptions.page = pageNumber
+                let pageItems = try await issuesListForRepo(
+                    config: config,
+                    options: nextOptions,
+                    requestOptions: requestOptions
+                )
+                if pageItems.isEmpty { break }
+                pageContinuation.yield(IssuesListForRepoPage(data: pageItems, items: pageItems, hasMore: true))
+                pageNumber += 1
+            }
+        }
     }
 }

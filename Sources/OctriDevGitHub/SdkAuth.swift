@@ -12,14 +12,41 @@ struct AuthResolved {
     var query: [(String, String?)] = []
 }
 
-func resolveAuth(_ config: ClientConfig) async throws -> AuthResolved {
+/// The credentials of the caller, or the ones in the environment variables this
+/// API names when the caller gives none at all.
+internal func credentials(of given: ClientAuthConfig?, callHeaders: [String]) -> ClientAuthConfig? {
+    if carriesCredential(callHeaders) { return given }
+    if let given {
+        let isGiven = carriesCredential(Array((given.headers ?? [:]).keys))
+            || given.bearerAuth?.isEmpty == false
+        if isGiven { return given }
+    }
+    var found = ClientAuthConfig()
+    found.bearerAuth = environmentValue("GITHUB_TOKEN")
+    return found
+}
 
+/// A variable of the environment. An empty one counts as not set.
+internal func environmentValue(_ name: String) -> String? {
+    Foundation.ProcessInfo.processInfo.environment[name].flatMap { $0.isEmpty ? nil : $0 }
+}
+
+/// Whether the caller sends a credential in a header. A cookie can be one of the
+/// operation itself.
+internal func carriesCredential(_ headers: [String]) -> Bool {
+    let credentials = Set(sdkCredentialHeaders.map { $0.lowercased() }).subtracting(["cookie"])
+    return headers.contains { credentials.contains($0.lowercased()) }
+}
+
+func resolveAuth(_ config: ClientConfig, callHeaders: [String]) async throws -> AuthResolved {
 
     var headers: [String: String] = [:]
     let query: [(String, String?)] = []
-    guard let auth = config.auth else { return AuthResolved(headers: headers, query: query) }
-    if let bearer = auth.bearer { headers["Authorization"] = "Bearer " + bearer }
+    guard let auth = credentials(of: config.auth, callHeaders: callHeaders) else {
+        return AuthResolved(headers: headers, query: query)
+    }
 
+    if let v = auth.bearerAuth { headers["Authorization"] = "Bearer " + v }
 
     return AuthResolved(headers: headers, query: query)
 
